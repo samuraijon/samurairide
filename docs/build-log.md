@@ -5,6 +5,23 @@ is broken, what is next.
 
 ---
 
+## 2026-12-06 — Sources register
+
+`docs/sources.md` now records every third-party resource: what it is used for, its licence, the
+attribution string, and where it appears. It also lists the free wikis worth reading (Wikipedia,
+Wikivoyage, Wikimedia Commons, Wikidata, OSM Wiki, OpenTopoMap, CyclOSM), what may and may not
+be reused, and the six-step check before adding a new source.
+
+Licences were verified rather than assumed: Wikivoyage text is CC BY-SA 4.0, the OSM wiki is
+CC BY-SA 2.0 (distinct from ODbL on the map data), SRTM is a US Government work, Leaflet is
+BSD-2-Clause, DINish is OFL 1.1.
+
+`/credits/` gains a public "Data and software" block so readers see the same facts without
+opening the repo. Open questions are recorded rather than hidden: tile provider before launch,
+content licence, and the terrain generator still living outside the repo.
+
+---
+
 ## 2026-12-06 — Ride import (Strava / GPX)
 
 There is no Strava login in this project and there should not be one. Instead,
