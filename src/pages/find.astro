@@ -192,7 +192,7 @@ const data = destinations.map((d) => ({
           <div class="result">
             <div>
               <h3><a href="${d.path}">${d.title}</a></h3>
-              <p>${d.country} · ${d.reasons.join(' · ')}</p>
+              <p>${d.country !== d.title ? d.country + ' · ' : ''}${d.reasons.join(' · ')}</p>
             </div>
             <span class="score">${d.currency} ${d.costLow}–${d.costHigh}/day</span>
           </div>`

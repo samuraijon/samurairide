@@ -7,6 +7,7 @@ is broken, what is next.
 
 ## 2026-12-06 — Phase 0 + Phase 1 scaffold
 
+
 **Goal:** stand up the Astro site, the two core templates, the finder, and the trust pages.
 
 ### Done
@@ -54,3 +55,20 @@ is broken, what is next.
 - No images. Own photography is the biggest missing asset for E-E-A-T.
 - No ad slots, no consent banner, no analytics. All deliberately deferred until there is traffic.
 - Next build task: second full brief (South East Queensland is the natural one — home roads).
+
+### Verification (same session)
+
+- `bun run build` — 28 pages, exit 0. Sitemap generates 10 URLs (static pages plus the
+  destination-independent cost guide); draft briefs and their routes/climbs are correctly
+  excluded.
+- Dev server on `127.0.0.1:4321`; `/`, `/destinations/`, `/destinations/taiwan/`, `/routes/`,
+  `/routes/wuling-pass-from-puli/`, `/climbs/`, `/guides/`, `/find/`, `/about/`, `/sitemap.xml`,
+  `/robots.txt`, `/rss.xml` all return 200.
+- Rendered home page checked in the browser: nav, hero, featured brief, 12-month strip, route
+  cards, guides and footer all present. No console errors.
+- Bug found and fixed: month cells printed the first word of the rating ("Very" instead of
+  "V. good") because the label was split on a space. Now uses an explicit short-label array.
+- Bug found and fixed: the `stays` glob loader errors when its directory is empty. Reading it
+  through `getStaysSafe()` returns `[]` and lets the destination page show the honest
+  "being verified" notice instead.
+- Sitemap replaced with a custom endpoint so `noindex` pages are not submitted.

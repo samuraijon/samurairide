@@ -12,6 +12,7 @@ const names = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 const word = ['Do not go', 'Poor', 'Workable', 'Good', 'Very good', 'Best'];
+const short = ['No', 'Poor', 'Fair', 'Good', 'V. good', 'Best'];
 ---
 
 <div class="months" role="list" aria-label="Month-by-month riding conditions">
@@ -25,7 +26,7 @@ const word = ['Do not go', 'Poor', 'Workable', 'Good', 'Very good', 'Best'];
       >
         {!compact && <b>{labels[i]}</b>}
         {!compact && <span class="sr-only">{names[i]}</span>}
-        {compact ? labels[i] : word[score].split(' ')[0]}
+        {compact ? labels[i] : short[score]}
       </div>
     ))
   }
