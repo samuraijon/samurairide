@@ -5,6 +5,51 @@ is broken, what is next.
 
 ---
 
+## 2026-12-06 — Real terrain backgrounds, new palette
+
+**What the portfolio actually does.** Read `impressum.html` and `house-style.html`: the faint
+pattern is not decoration, it is real terrain — SRTM contours with the pass road from
+OpenStreetMap — one climb per panel, at ~10% opacity. Fifteen climbs ship as SVG in
+`images/patterns/`.
+
+**Duplicated with new climbs, not copied files.** Generated seven new SVGs from the same two
+sources, using the site's own places rather than the portfolio's European set:
+
+- Wuling Pass / Hehuanshan, Taroko, Sun Moon Lake, Yangmingshan (Taiwan)
+- Sa Calobra (Mallorca), Rocacorba (Girona), Mt Coot-tha (Brisbane)
+
+Method: SRTM terrarium tiles (`elevation-tiles-prod`, AWS Open Data) at z12 → elevation grid →
+40 m contours via d3-contour → polygons simplified (RDP) and exported as stroke-only paths.
+Roads: OSM API map calls (trunk/primary/secondary/tertiary), split into 3–5 cells to stay under
+the 50k-node limit, projected to the same Web Mercator frame and simplified. Contours
+`#7d9d8e` at 0.9 px, roads `#4f7a66` at 1.7 px. Output 800 px wide, 37–160 KB each, 548 KB for
+the set.
+
+Each page assigns three climbs (seeded by pathname) so no page pulls the whole set. Bands
+without `.topo` get the image on `::after` at 0.09; `.topo` bands and the footer at 0.14.
+
+**New palette.** The portfolio's blue is gone; samuraibike now runs on:
+
+| Role | Colour |
+|---|---|
+| Ink | `#101B17` |
+| Deep | `#0A3A2C` |
+| Primary | `#0E6E52` |
+| Soft | `#EDF4EF` |
+| Frame | `#C9DCD2` |
+| Glow stops | `#0E6E52 → #2A8C8C → #D99A2B → #DC5A2E` |
+
+Familiarity kept: DINish, 2 px frames, 16 px radii, pills, location pills, the glow on hover,
+the four-stop gradient. Changed: hues, terrain set, favicon, map pins and vibe colours. The
+sweep was mechanical (37 hex mappings, case-insensitive) with explicit overrides for pins and
+vibes so categories stayed distinguishable.
+
+**Verification.** Build 36 pages, exit 0. In the browser: header `rgba(10,58,44,.92)`, body ink
+`rgb(16,27,23)`, gradient stops green/teal, three distinct pattern URLs per page, all seven
+returning 200, footer carrying a pattern. The old abstract `topo.svg` is deleted.
+
+---
+
 ## 2026-12-06 — The wiki layer
 
 **Goal:** move from four curated briefs toward a wiki-style guide to cycling places.

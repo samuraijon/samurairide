@@ -27,6 +27,20 @@ and re-encoded as JPEG at quality 72. No other alteration was made. CC BY and CC
 attribution (and, for BY-SA, share-alike on adaptations); attribution appears in the caption of
 each photo and on `/credits/`.
 
+## Background maps
+
+The faint contour patterns behind each panel are real climbs: Wuling Pass, Taroko Gorge, Sun
+Moon Lake and Yangmingshan (Taiwan); Sa Calobra (Mallorca); Rocacorba (Girona); Mt Coot-tha
+(Brisbane). Contours every 40 m.
+
+- Terrain: elevation data from the Shuttle Radar Topography Mission (SRTM, NASA/USGS), via the
+  Mapzen terrain tiles on AWS Open Data.
+- Roads: © OpenStreetMap contributors, Open Database License (ODbL).
+- The SVG files in `public/patterns/` were generated for this site from those sources by a
+  one-off script (SRTM terrarium tiles → contour polygons via d3-contour; OSM ways → projected
+  polylines; both simplified and exported as stroke-only SVG).
+- Attribution for both appears on `/credits/` and in every map footer.
+
 ## Type
 
 **DINish** — the open-licence version of DIN 1451. SIL Open Font License 1.1. Self-hosted from

@@ -37,16 +37,16 @@
 }
 
 :root {
-  --ink: #0e1d33;
-  --ink-soft: #34455e;
-  --mute: #5b6b83;
-  --blue: #418fde;
-  --delft: #163f75;
-  --soft: #eaf3fc;
-  --frame: #d3e2f3;
+  --ink: #101b17;
+  --ink-soft: #34473e;
+  --mute: #5b6d63;
+  --blue: #0e6e52;
+  --delft: #0a3a2c;
+  --soft: #edf4ef;
+  --frame: #c9dcd2;
   --white: #ffffff;
-  --glow: linear-gradient(135deg, #418fde, #8e5cf0 33.33%, #ff6fae 66.67%, #ff8a3d);
-  --glow-shadow: 0 10px 30px rgba(142, 92, 240, 0.16);
+  --glow: linear-gradient(135deg, #0e6e52, #2a8c8c 33.33%, #dc5a2e 66.67%, #d99a2b);
+  --glow-shadow: 0 10px 30px rgba(42, 140, 140, 0.16);
 
   --r: 16px;
   --r-in: 10px;
@@ -177,9 +177,10 @@ small {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: url('/images/topo.svg');
-  background-size: 520px 520px;
-  opacity: 0.09;
+  background-image: var(--topo, none);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.12;
   pointer-events: none;
 }
 
@@ -250,7 +251,7 @@ small {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(22, 63, 117, 0.92);
+  background: rgba(10, 58, 44, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: #fff;
@@ -309,7 +310,7 @@ small {
   border-radius: 999px;
   border: 2px solid transparent;
   background:
-    linear-gradient(rgba(22, 63, 117, 0.92), rgba(22, 63, 117, 0.92)) padding-box,
+    linear-gradient(rgba(10, 58, 44, 0.92), rgba(10, 58, 44, 0.92)) padding-box,
     linear-gradient(rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.34)) border-box;
   color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
@@ -322,7 +323,7 @@ small {
 .pill[aria-current='page'] {
   color: #fff;
   background:
-    linear-gradient(rgba(22, 63, 117, 0.92), rgba(22, 63, 117, 0.92)) padding-box,
+    linear-gradient(rgba(10, 58, 44, 0.92), rgba(10, 58, 44, 0.92)) padding-box,
     var(--glow) border-box;
 }
 
@@ -732,14 +733,14 @@ small {
 }
 
 .month[data-score='0'] {
-  background: #f2f5f9;
-  color: #9aa9bd;
-  border-color: #e3ebf5;
+  background: #f3f7f4;
+  color: #9aab9f;
+  border-color: #e6efe9;
 }
-.month[data-score='1'] { background: #f4f8fd; }
-.month[data-score='2'] { background: #e8f1fb; }
-.month[data-score='3'] { background: #d9e9f9; }
-.month[data-score='4'] { background: #c4ddf5; }
+.month[data-score='1'] { background: #f4f9f5; }
+.month[data-score='2'] { background: #eaf3ed; }
+.month[data-score='3'] { background: #dbebe1; }
+.month[data-score='4'] { background: #c6e0d2; }
 .month[data-score='5'] {
   background: var(--blue);
   border-color: var(--blue);
@@ -956,21 +957,21 @@ small {
 }
 
 .badge.draft {
-  border-color: #ffd9b8;
-  background: #fff6ec;
-  color: #9a5a12;
+  border-color: #efdcc4;
+  background: #f8f3e8;
+  color: #8a5a12;
 }
 
 .badge.live {
   border-color: #bcd8c8;
-  background: #eef8f1;
+  background: #eaf4ee;
   color: #24624a;
 }
 
 .draft-banner {
-  border: 2px solid #ffd9b8;
-  background: #fff8f0;
-  color: #7a4708;
+  border: 2px solid #efdcc4;
+  background: #faf6ee;
+  color: #6f4a10;
   padding: 0.85rem 1rem;
   border-radius: var(--r);
   font-size: 0.9rem;
@@ -1030,9 +1031,10 @@ small {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: url('/images/topo.svg');
-  background-size: 520px 520px;
-  opacity: 0.12;
+  background-image: var(--topo, none);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.14;
 }
 
 .footer-grid {
@@ -1073,7 +1075,7 @@ small {
 .footer-grid a:hover {
   color: #fff;
   text-decoration: underline;
-  text-decoration-color: #ff9f6b;
+  text-decoration-color: #d99a2b;
 }
 
 .footer-bottom {
@@ -1115,7 +1117,7 @@ small {
 }
 
 .vibe-chip {
-  --vibe: #418fde;
+  --vibe: #0e6e52;
   font-size: 0.6rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1141,7 +1143,7 @@ small {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 700;
-  color: #7183a0;
+  color: #71877c;
   margin-right: 0.35rem;
 }
 
@@ -1152,22 +1154,22 @@ small {
   cursor: pointer;
   padding: 0.42rem 0.95rem;
   border-radius: 999px;
-  border: 2px solid #d3e2f3;
+  border: 2px solid #c9dcd2;
   background: #fff;
-  color: #163f75;
+  color: #0a3a2c;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
 }
 
 .filter:hover,
 .filter:focus-visible {
   border-color: transparent;
-  box-shadow: 0 0 0 2px #418fde, 0 8px 22px rgba(65, 143, 222, 0.22);
+  box-shadow: 0 0 0 2px #0e6e52, 0 8px 22px rgba(14, 110, 82, 0.22);
   outline: none;
 }
 
 .filter[aria-pressed='true'] {
-  background: #0e1d33;
-  border-color: #0e1d33;
+  background: #101b17;
+  border-color: #101b17;
   color: #fff;
 }
 
@@ -1178,9 +1180,9 @@ small {
 .vibe-tile {
   display: block;
   text-decoration: none;
-  color: #0e1d33;
+  color: #101b17;
   background: #fff;
-  border: 2px solid #d3e2f3;
+  border: 2px solid #c9dcd2;
   border-radius: 16px;
   padding: 1.35rem 1.4rem 1.5rem;
   position: relative;
@@ -1194,7 +1196,7 @@ small {
   inset: 0;
   border-radius: 16px;
   padding: 2px;
-  background: linear-gradient(135deg, #418fde, #8e5cf0 33.33%, #ff6fae 66.67%, #ff8a3d);
+  background: linear-gradient(135deg, #0e6e52, #2a8c8c 33.33%, #dc5a2e 66.67%, #d99a2b);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -1210,7 +1212,7 @@ small {
 
 .vibe-tile:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 34px rgba(14, 29, 51, 0.1);
+  box-shadow: 0 14px 34px rgba(16, 27, 23, 0.1);
 }
 
 .vibe-tile .vibe-kicker {
@@ -1221,7 +1223,7 @@ small {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 700;
-  color: #7183a0;
+  color: #71877c;
   margin-bottom: 0.6rem;
 }
 
@@ -1241,7 +1243,7 @@ small {
 .vibe-tile p {
   margin: 0;
   font-size: 0.92rem;
-  color: #41536d;
+  color: #41544a;
   line-height: 1.5;
 }
 
@@ -1258,24 +1260,24 @@ small {
 }
 
 .map-head p {
-  color: #5a6b85;
+  color: #5a6d63;
   font-size: 0.93rem;
   margin: 0 0 0.85rem;
   max-width: 62ch;
 }
 
 .map-canvas {
-  border: 2px solid #d3e2f3;
+  border: 2px solid #c9dcd2;
   border-radius: 16px;
   overflow: hidden;
-  background: #eaf3fc;
+  background: #edf4ef;
   z-index: 0;
   isolation: isolate;
 }
 
 .map-canvas .leaflet-container {
   font-family: inherit;
-  background: #eaf3fc;
+  background: #edf4ef;
 }
 
 .map-pin {
@@ -1289,7 +1291,7 @@ small {
   height: 16px;
   border-radius: 50%;
   border: 2px solid #fff;
-  box-shadow: 0 2px 7px rgba(14, 29, 51, 0.35);
+  box-shadow: 0 2px 7px rgba(16, 27, 23, 0.35);
 }
 
 .map-foot {
@@ -1311,7 +1313,7 @@ small {
   letter-spacing: 0.11em;
   text-transform: uppercase;
   font-weight: 700;
-  color: #41536d;
+  color: #41544a;
 }
 
 .map-legend li {
@@ -1329,34 +1331,34 @@ small {
 
 .map-credit {
   font-size: 0.74rem;
-  color: #7183a0;
+  color: #71877c;
   margin: 0;
   max-width: 56ch;
 }
 
 .map-credit a {
-  color: #418fde;
+  color: #0e6e52;
 }
 
 .map-popup strong {
   display: block;
   font-size: 0.9rem;
-  color: #0e1d33;
+  color: #101b17;
 }
 
 .map-popup div {
   font-size: 0.8rem;
-  color: #41536d;
+  color: #41544a;
   margin-top: 2px;
 }
 
 .leaflet-popup-content-wrapper {
   border-radius: 12px !important;
-  box-shadow: 0 10px 30px rgba(14, 29, 51, 0.18) !important;
+  box-shadow: 0 10px 30px rgba(16, 27, 23, 0.18) !important;
 }
 
 .leaflet-container a.leaflet-popup-close-button {
-  color: #7183a0;
+  color: #71877c;
 }
 
 /* ==========================================================================
@@ -1377,7 +1379,7 @@ small {
 
 .poster em {
   font-style: normal;
-  background: linear-gradient(135deg, #418fde, #8e5cf0 33.33%, #ff6fae 66.67%, #ff8a3d);
+  background: linear-gradient(135deg, #0e6e52, #2a8c8c 33.33%, #dc5a2e 66.67%, #d99a2b);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1387,13 +1389,13 @@ small {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 0;
-  border-top: 2px solid #d3e2f3;
-  border-bottom: 2px solid #d3e2f3;
+  border-top: 2px solid #c9dcd2;
+  border-bottom: 2px solid #c9dcd2;
 }
 
 .strip > div {
   padding: 1.3rem 1.1rem;
-  border-right: 2px solid #d3e2f3;
+  border-right: 2px solid #c9dcd2;
 }
 
 .strip > div:last-child {
@@ -1406,7 +1408,7 @@ small {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 700;
-  color: #7183a0;
+  color: #71877c;
   margin-bottom: 0.35rem;
 }
 
@@ -1418,7 +1420,7 @@ small {
 }
 
 .quote-band {
-  background: #0e1d33;
+  background: #101b17;
   color: #fff;
   padding: 4.5rem 0;
   position: relative;
@@ -1431,7 +1433,7 @@ small {
   inset: -40% -20% auto auto;
   width: 60vw;
   height: 60vw;
-  background: radial-gradient(circle, rgba(65, 143, 222, 0.35), transparent 62%);
+  background: radial-gradient(circle, rgba(14, 110, 82, 0.35), transparent 62%);
   pointer-events: none;
 }
 
@@ -1447,7 +1449,7 @@ small {
 
 .quote-band blockquote em {
   font-style: normal;
-  color: #8fc2ff;
+  color: #8fd1b4;
 }
 
 .quote-band cite {
@@ -1500,7 +1502,7 @@ small {
 @media (max-width: 760px) {
   .strip > div {
     border-right: 0;
-    border-bottom: 2px solid #d3e2f3;
+    border-bottom: 2px solid #c9dcd2;
   }
 
   .strip > div:last-child {
@@ -1509,11 +1511,30 @@ small {
 }
 
 /* ==========================================================================
+   TERRAIN — real climbs behind every panel
+   SRTM contours + OSM roads, faint, one climb per band. Assigned in Base.astro.
+   ========================================================================== */
+
+.band:not(.topo)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--topo, none) center / cover no-repeat;
+  opacity: 0.09;
+}
+
+.band.topo::before {
+  opacity: 0.14;
+}
+
+/* ==========================================================================
    WIKI — article furniture, indexes and red links
    ========================================================================== */
 
 .infobox {
-  border: 2px solid #d3e2f3;
+  border: 2px solid #c9dcd2;
   border-radius: 16px;
   background: #fff;
   padding: 1.35rem 1.45rem 1.1rem;
@@ -1538,7 +1559,7 @@ small {
   grid-template-columns: 8.5rem minmax(0, 1fr);
   gap: 0.6rem;
   padding: 0.6rem 0;
-  border-top: 1px solid #eaf3fc;
+  border-top: 1px solid #edf4ef;
   align-items: baseline;
 }
 
@@ -1547,20 +1568,20 @@ small {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 700;
-  color: #7183a0;
+  color: #71877c;
 }
 
 .infobox-row dd {
   margin: 0;
   font-weight: 600;
   font-size: 0.94rem;
-  color: #0e1d33;
+  color: #101b17;
 }
 
 .infobox-note {
   margin: 1rem 0 0;
   font-size: 0.78rem;
-  color: #7183a0;
+  color: #71877c;
 }
 
 .wiki-index {
@@ -1572,10 +1593,10 @@ small {
 .wiki-letter h3 {
   font-size: 0.8rem;
   letter-spacing: 0.18em;
-  color: #7183a0;
+  color: #71877c;
   margin: 0 0 0.5rem;
   padding-bottom: 0.35rem;
-  border-bottom: 2px solid #d3e2f3;
+  border-bottom: 2px solid #c9dcd2;
 }
 
 .wiki-letter ul {
@@ -1586,21 +1607,21 @@ small {
 
 .wiki-letter li {
   padding: 0.65rem 0;
-  border-bottom: 1px solid #eaf3fc;
+  border-bottom: 1px solid #edf4ef;
 }
 
 .wikilink {
   font-weight: 700;
   font-size: 1.02rem;
-  color: #163f75;
+  color: #0a3a2c;
   text-decoration: none;
-  border-bottom: 2px solid rgba(65, 143, 222, 0.35);
+  border-bottom: 2px solid rgba(14, 110, 82, 0.35);
 }
 
 .wikilink:hover,
 .wikilink:focus-visible {
-  border-bottom-color: #418fde;
-  color: #0e1d33;
+  border-bottom-color: #0e6e52;
+  color: #101b17;
 }
 
 .wikilink--wanted {
@@ -1619,7 +1640,7 @@ small {
   display: block;
   margin-top: 0.3rem;
   font-size: 0.78rem;
-  color: #7183a0;
+  color: #71877c;
 }
 
 .wiki-meta .vibe-chip {
@@ -1636,21 +1657,21 @@ small {
 }
 
 .wiki-wanted li {
-  border-top: 2px solid #eaf3fc;
+  border-top: 2px solid #edf4ef;
   padding-top: 0.9rem;
 }
 
 .wiki-wanted p {
   margin: 0.4rem 0 0;
   font-size: 0.88rem;
-  color: #41536d;
+  color: #41544a;
   line-height: 1.5;
 }
 
 .wiki-footer {
   margin-top: 3.2rem;
   padding-top: 1.8rem;
-  border-top: 2px solid #d3e2f3;
+  border-top: 2px solid #c9dcd2;
 }
 
 .wiki-footer-grid {
@@ -1663,7 +1684,7 @@ small {
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #7183a0;
+  color: #71877c;
   margin: 0 0 0.7rem;
 }
 
@@ -1675,7 +1696,7 @@ small {
 
 .wiki-footer li {
   font-size: 0.88rem;
-  color: #41536d;
+  color: #41544a;
   margin-bottom: 0.45rem;
   line-height: 1.5;
 }
@@ -1683,12 +1704,12 @@ small {
 .wiki-footer-note {
   margin: 0.9rem 0 0;
   font-size: 0.78rem;
-  color: #7183a0;
+  color: #71877c;
 }
 
 .notice {
-  border: 2px solid #ffd9a8;
-  background: #fff8ee;
+  border: 2px solid #ebd3a6;
+  background: #faf6ec;
   border-radius: 16px;
   padding: 1.3rem 1.4rem;
 }
@@ -1698,7 +1719,7 @@ small {
 }
 
 .notice p {
-  color: #4a3a28;
+  color: #4a4132;
 }
 
 @media (max-width: 860px) {

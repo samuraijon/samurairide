@@ -25,7 +25,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#0e1d33" />
+    <meta name="theme-color" content="#101b17" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -61,5 +61,28 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      // One real climb per panel: SRTM contours + OSM roads, faint. Seeded by path so a
+      // given page always shows the same climb in the same place.
+      (() => {
+        const patterns = [
+          'wuling',
+          'taroko',
+          'sunmoonlake',
+          'yangmingshan',
+          'sacalobra',
+          'rocacorba',
+          'coottha',
+        ];
+        const seed = [...location.pathname].reduce((a, c) => a + c.charCodeAt(0), 0);
+        // Three climbs per page, so a page never pulls the whole set.
+        const page = [0, 3, 5].map((o) => patterns[(seed + o) % patterns.length]);
+        const url = (name) => `url(/patterns/${name}.svg)`;
+        document.querySelectorAll('.band').forEach((el, i) => {
+          el.style.setProperty('--topo', url(page[i % page.length]));
+        });
+        document.querySelector('.site-footer')?.style.setProperty('--topo', url(page[0]));
+      })();
+    </script>
   </body>
 </html>

@@ -26,7 +26,7 @@ const { href, title, summary, meta, eyebrow, img, imgAlt = '', vibes = [], big =
       vibes.length > 0 && (
         <div class="vibe-row">
           {vibes.map((v) => (
-            <span class="vibe-chip" style={`--vibe:${VIBES[v as keyof typeof VIBES]?.colour ?? '#418FDE'}`}>
+            <span class="vibe-chip" style={`--vibe:${VIBES[v as keyof typeof VIBES]?.colour ?? '#0e6e52'}`}>
               {VIBES[v as keyof typeof VIBES]?.short ?? v}
             </span>
           ))}
