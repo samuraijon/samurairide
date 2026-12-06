@@ -14,6 +14,14 @@ highlights:
   - Wenwu Temple
   - The 3 km climb over the ridge between Shuishe and Ita Thao
 verifiedAt: null
+photo:
+  src: "/images/sun-moon-lake.jpg"
+  alt: "Sun Moon Lake and its surrounding hills"
+  location: "Sun Moon Lake, Taiwan"
+  author: "Alankang"
+  licence: "CC BY-SA 4.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Sun_Moon_Lake,_2016-09-11.jpg"
 ---
 
 The classic easy day. The road is good, the traffic is manageable before 08:00, and the

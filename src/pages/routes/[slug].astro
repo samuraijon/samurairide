@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Elevation from '../../components/Elevation.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
+import Photo from '../../components/Photo.astro';
 import { getCollection, render } from 'astro:content';
 import { breadcrumbs, articleLd } from '../../lib/seo';
 
@@ -55,6 +56,8 @@ const crumbs = [
       <h1>{r.title}</h1>
       <p class="lede">{r.summary}</p>
     </header>
+
+    {r.photo && <div style="margin:1.2rem 0 2rem;"><Photo photo={r.photo} priority /></div>}
 
     <DraftBanner verifiedAt={r.verifiedAt} what={`this route (${r.distanceKm} km)`} />
 

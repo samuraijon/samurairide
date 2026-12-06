@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../../lib/seo';
 
@@ -23,12 +24,17 @@ const categories = [...new Set(guides.map((g) => g.data.category))];
     <section class="hero" style="padding-bottom:1rem;">
       <p class="kicker">Guides</p>
       <h1>The boring bits, done properly.</h1>
-      <p class="lede">Seasonality, bike boxes, train rules and the money. The questions that decide whether the trip works.</p>
+      <p class="lede">
+        Seasonality, bike boxes, train rules and the money. The questions that decide whether the
+        trip works.
+      </p>
     </section>
+  </div>
 
-    {
-      categories.map((category) => (
-        <section class="section">
+  {
+    categories.map((category, i) => (
+      <section class={`band ${i % 2 === 0 ? 'soft' : ''}`} style="border-top:2px solid var(--frame);">
+        <div class="wrap">
           <div class="section-head">
             <h2 style="text-transform:capitalize;">{category}</h2>
           </div>
@@ -36,15 +42,19 @@ const categories = [...new Set(guides.map((g) => g.data.category))];
             {guides
               .filter((g) => g.data.category === category)
               .map((guide) => (
-                <a class="card" href={`/guides/${guide.id}/`}>
-                  <h3>{guide.data.title}</h3>
-                  <p>{guide.data.summary}</p>
-                  <span class="meta">Updated {guide.data.updatedAt}</span>
-                </a>
+                <Card
+                  href={`/guides/${guide.id}/`}
+                  eyebrow={guide.data.category}
+                  title={guide.data.title}
+                  summary={guide.data.summary}
+                  meta={`Updated ${guide.data.updatedAt}`}
+                  img={guide.data.photo?.src}
+                  imgAlt={guide.data.photo?.alt}
+                />
               ))}
           </div>
-        </section>
-      ))
-    }
-  </div>
+        </div>
+      </section>
+    ))
+  }
 </Base>

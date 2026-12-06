@@ -1,0 +1,55 @@
+---
+interface Props {
+  photo: {
+    src: string;
+    alt: string;
+    location?: string;
+    author: string;
+    licence: string;
+    licenceUrl: string;
+    source: string;
+  };
+  priority?: boolean;
+  ratio?: '16-10' | '4-3' | 'wide';
+  caption?: boolean;
+}
+
+const { photo, priority = false, ratio = '16-10', caption = true } = Astro.props;
+---
+
+<figure class={`photo photo--${ratio}`}>
+  <div class="photo-frame">
+    <img
+      src={photo.src}
+      alt={photo.alt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={priority ? 'high' : undefined}
+    />
+    {
+      photo.location && (
+        <span class="locpill">
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+            <path
+              d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <circle cx="12" cy="10" r="2.6" fill="currentColor" />
+          </svg>
+          {photo.location}
+        </span>
+      )
+    }
+  </div>
+  {
+    caption && (
+      <figcaption>
+        {photo.alt}. Photo: {photo.author}, <a href={photo.licenceUrl} rel="license noopener" target="_blank">{photo.licence}</a>,
+        via <a href={photo.source} rel="noopener" target="_blank">Wikimedia Commons</a>.
+      </figcaption>
+    )
+  }
+</figure>

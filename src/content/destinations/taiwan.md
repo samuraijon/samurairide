@@ -65,6 +65,14 @@ flightRegion: asia
 status: draft
 noindex: true
 verifiedAt: null
+photo:
+  src: "/images/taroko.jpg"
+  alt: "Marble cliffs and the Liwu river in Taroko Gorge"
+  location: "Taroko Gorge, Taiwan"
+  author: "Balon Greyjoy"
+  licence: "CC0 1.0"
+  licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+  source: "https://commons.wikimedia.org/wiki/File:20190417_Taroko_Gorge-23.jpg"
 ---
 
 Taiwan is the best-value mountain cycling in Asia and it is barely covered in English. The

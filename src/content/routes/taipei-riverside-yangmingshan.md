@@ -14,6 +14,14 @@ highlights:
   - Beitou hot springs
   - The Yangmingshan ridge road and the view over the Taipei basin
 verifiedAt: null
+photo:
+  src: "/images/taipei-track.jpg"
+  alt: "A separated riverside cycle track at Shezidao in Taipei"
+  location: "Shezidao, Taipei"
+  author: "Cypp0847"
+  licence: "CC BY-SA 4.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Taipei_cycling_track_Shezidao_20240116_210819.jpg"
 ---
 
 Taipei is genuinely good for cycling. The riverside paths are separated from traffic for

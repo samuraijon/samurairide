@@ -8,6 +8,14 @@ maxGrade: 12
 summitM: 2216
 approx: true
 verifiedAt: null
+photo:
+  src: "/images/alishan.jpg"
+  alt: "The Alishan forest railway winding through the mountains"
+  location: "Alishan, Taiwan"
+  author: "CEphoto, Uwe Aranas"
+  licence: "CC BY-SA 3.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Alishan_Taiwan_Alishan-Forest-Railway-02.jpg"
 ---
 
 Alishan is the long, patient climb of Taiwanese cycling: 75 km from the coastal plain at

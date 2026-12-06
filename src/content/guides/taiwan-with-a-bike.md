@@ -4,6 +4,14 @@ summary: Flights, bike boxes, trains, and what actually happens when you arrive 
 category: logistics
 destination: taiwan
 updatedAt: '2026-12-06'
+photo:
+  src: "/images/hualien-cycling.jpg"
+  alt: "Cyclists riding in Hualien during Let's Bike Taiwan"
+  location: "Hualien, Taiwan"
+  author: "William Cho"
+  licence: "CC BY-SA 2.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Hualien_Landscapes,_%22Lets_Bike_Taiwan_2009%22_(3980168022).jpg"
 ---
 
 Taiwan is one of the easier Asian destinations for travelling with a bike, provided you accept

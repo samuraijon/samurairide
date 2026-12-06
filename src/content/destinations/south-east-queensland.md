@@ -47,6 +47,14 @@ flightRegion: oceania
 status: writing
 noindex: true
 verifiedAt: null
+photo:
+  src: "/images/gold-coast.jpg"
+  alt: "The Gold Coast seen from the Tamborine hinterland"
+  location: "Mount Tamborine, Queensland"
+  author: "SpringbokSam"
+  licence: "CC0 1.0"
+  licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Gold_Coast_from_Mt_Tamborine_Hinterland.jpg"
 ---
 
 The home patch, and the reason to ride in July. Brisbane sits between a mountain and a bay,

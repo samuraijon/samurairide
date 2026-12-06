@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
+import Photo from '../../components/Photo.astro';
 import { getCollection, render } from 'astro:content';
 import { breadcrumbs, articleLd } from '../../lib/seo';
 
@@ -50,6 +51,8 @@ const crumbs = [
       <h1>{c.title}</h1>
       <p class="lede">{c.summary}</p>
     </header>
+
+    {c.photo && <div style="margin:1.2rem 0 2rem;"><Photo photo={c.photo} priority /></div>}
 
     <DraftBanner verifiedAt={c.verifiedAt} what={`this climb (${c.title})`} />
 

@@ -4,6 +4,14 @@ summary: The dry season is October to April. Everything else depends on where yo
 category: planning
 destination: taiwan
 updatedAt: '2026-12-06'
+photo:
+  src: "/images/hualien-coast.jpg"
+  alt: "The Hualien coast on a clear day"
+  location: "Hualien County, Taiwan"
+  author: "Felix Filnkoessl"
+  licence: "CC BY-SA 2.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:2017-08-04_coast_in_Hualien_County,_Taiwan.jpg"
 ---
 
 Taiwan has two cycling seasons and a long, difficult summer in between.

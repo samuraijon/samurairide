@@ -4,6 +4,18 @@ import { glob } from 'astro/loaders';
 const DISCIPLINES = ['road', 'gravel', 'mtb', 'family'] as const;
 const LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
 
+/** A photograph with the attribution needed to publish it legally. */
+const photo = z.object({
+  src: z.string(),
+  alt: z.string(),
+  /** Shown in the location pill on the image, e.g. "Taroko Gorge, Taiwan". */
+  location: z.string().optional(),
+  author: z.string(),
+  licence: z.string(),
+  licenceUrl: z.string().url(),
+  source: z.string().url(),
+});
+
 /** 12 numbers, 1-5, January to December. 0 = do not go. */
 const monthScores = z
   .array(z.number().min(0).max(5))
@@ -13,7 +25,6 @@ const destinations = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/destinations' }),
   schema: z.object({
     title: z.string(),
-    // URL path under /destinations/, e.g. "taiwan" or "spain/mallorca"
     path: z.string(),
     country: z.string(),
     region: z.string().optional(),
@@ -45,8 +56,7 @@ const destinations = defineCollection({
       basis: z.string(),
     }),
     flightRegion: z.enum(['europe', 'asia', 'oceania', 'americas']).default('europe'),
-    title_i18n: z.string().optional(),
-    heroImage: z.string().optional(),
+    photo: photo.optional(),
     status: z.enum(['draft', 'writing', 'live']).default('draft'),
     noindex: z.boolean().default(true),
     verifiedAt: z.string().nullable().default(null),
@@ -65,10 +75,10 @@ const routes = defineCollection({
     difficulty: z.number().min(1).max(5),
     startPoint: z.string(),
     approx: z.boolean().default(true),
-    // Elevation samples in metres, start to finish. Rendered as an inline SVG.
     profile: z.array(z.number()).default([]),
     gpx: z.string().optional(),
     highlights: z.array(z.string()).default([]),
+    photo: photo.optional(),
     verifiedAt: z.string().nullable().default(null),
   }),
 });
@@ -84,6 +94,7 @@ const climbs = defineCollection({
     maxGrade: z.number().optional(),
     summitM: z.number(),
     approx: z.boolean().default(true),
+    photo: photo.optional(),
     verifiedAt: z.string().nullable().default(null),
   }),
 });
@@ -110,6 +121,7 @@ const guides = defineCollection({
     summary: z.string(),
     category: z.enum(['planning', 'logistics', 'cost', 'packing', 'gear']),
     destination: z.string().optional(),
+    photo: photo.optional(),
     updatedAt: z.string(),
   }),
 });

@@ -41,6 +41,14 @@ flightRegion: europe
 status: writing
 noindex: true
 verifiedAt: null
+photo:
+  src: "/images/girona.jpg"
+  alt: "The old town of Girona above the Onyar river at sunset"
+  location: "Girona, Spain"
+  author: "Soniettte"
+  licence: "CC BY-SA 4.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Girona-BarriVell-PostadeSol.jpg"
 ---
 
 Girona has more cycling infrastructure per capita than anywhere in Europe: bike cafés, mechanics,

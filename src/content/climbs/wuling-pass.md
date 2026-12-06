@@ -8,6 +8,14 @@ maxGrade: 12
 summitM: 3275
 approx: true
 verifiedAt: null
+photo:
+  src: "/images/hehuanshan.jpg"
+  alt: "The high road across Hehuanshan on the way to Wuling"
+  location: "Hehuanshan, Taiwan"
+  author: "Huang Chung Yu"
+  licence: "CC BY-SA 4.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Hehuanshan-Huang_Chung_Yu-202403.jpg"
 ---
 
 Wuling (武嶺) is the roof of Taiwan and the finish of the Taiwan KOM Challenge. From Puli it is

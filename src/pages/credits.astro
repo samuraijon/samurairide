@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../lib/seo';
+
+type Photo = {
+  src: string;
+  alt: string;
+  location?: string;
+  author: string;
+  licence: string;
+  licenceUrl: string;
+  source: string;
+};
+
+const collections = await Promise.all([
+  getCollection('destinations'),
+  getCollection('routes'),
+  getCollection('climbs'),
+  getCollection('guides'),
+]);
+
+const photos: Photo[] = collections
+  .flat()
+  .map((entry) => (entry.data as { photo?: Photo }).photo)
+  .filter((p): p is Photo => Boolean(p));
+
+// De-duplicate by source so an image used twice is credited once.
+const seen = new Set<string>();
+const unique = photos.filter((p) => {
+  if (seen.has(p.source)) return false;
+  seen.add(p.source);
+  return true;
+});
+---
+
+<Base
+  title="Photo credits and licences | samuraibike"
+  description="Every photograph on samuraibike, with its author, licence and source. Openly licensed, credited in full."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Photo credits', path: '/credits/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / Photo credits</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Credits</p>
+      <h1>Every photo, and who made it.</h1>
+      <p class="lede">
+        All photography here is openly licensed. Each image is credited on the page it appears
+        on, and listed again below with its licence and source.
+      </p>
+    </section>
+
+    <section class="band" style="border-top:2px solid var(--frame);">
+      <div class="wrap">
+        <table class="table-plain">
+          <thead>
+            <tr><th>Photo</th><th>Author</th><th>Licence</th><th>Source</th></tr>
+          </thead>
+          <tbody>
+            {
+              unique.map((photo) => (
+                <tr>
+                  <td>
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      width="160"
+                      height="100"
+                      loading="lazy"
+                      style="width:160px; aspect-ratio:16/10; object-fit:cover; border-radius:8px; border:2px solid var(--frame);"
+                    />
+                    <div style="font-size:.82rem; color:var(--mute); margin-top:.4rem;">
+                      {photo.location ?? photo.alt}
+                    </div>
+                  </td>
+                  <td>{photo.author}</td>
+                  <td>
+                    <a href={photo.licenceUrl} rel="license noopener" target="_blank">
+                      {photo.licence}
+                    </a>
+                  </td>
+                  <td>
+                    <a href={photo.source} rel="noopener" target="_blank">Wikimedia Commons</a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+
+        <div class="prose" style="margin-top:2.5rem;">
+          <h2>Type</h2>
+          <p>
+            Set in <strong>DINish</strong>, the open-licence version of DIN 1451 — the German
+            road-sign letter. Licensed under the SIL Open Font License; the licence text ships
+            with the font at <code>/fonts/OFL.txt</code>.
+          </p>
+
+          <h2>Why openly licensed photos</h2>
+          <p>
+            These are place photographs, not ride photography. They are used with full
+            attribution while the first-hand images from our own trips are added. Every one is
+            replaceable: when a photo from the ground exists for a route, it goes in and the
+            credit changes with it.
+          </p>
+
+          <h2>Reporting a credit error</h2>
+          <p>
+            If an attribution here is wrong or incomplete, it is a bug and will be fixed
+            immediately. Every entry links to the original file page so the licence can be checked.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

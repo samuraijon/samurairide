@@ -3,6 +3,14 @@ title: What a cycling holiday actually costs
 summary: A realistic per-day breakdown for a self-guided trip, in euros, with the numbers most guides leave out.
 category: cost
 updatedAt: '2026-12-06'
+photo:
+  src: "/images/brisbane.jpg"
+  alt: "Brisbane at sunrise from Kangaroo Point"
+  location: "Brisbane, Australia"
+  author: "Chris Olszewski"
+  licence: "CC BY-SA 4.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Skylines_of_Brisbane_in_winter_misty_morning_seen_from_Kangaroo_Point,_Queensland_01.jpg"
 ---
 
 Most cycling travel content avoids money. Here is a working budget for a self-guided trip,

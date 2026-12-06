@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
 import { getCollection, render } from 'astro:content';
 import { breadcrumbs, articleLd } from '../../lib/seo';
 
@@ -51,6 +52,8 @@ const crumbs = [
       <h1>{g.title}</h1>
       <p class="lede">{g.summary}</p>
     </header>
+
+    {g.photo && <div style="margin:1.2rem 0 2rem;"><Photo photo={g.photo} priority /></div>}
 
     <article class="prose">
       <Content />

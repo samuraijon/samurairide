@@ -25,6 +25,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0e1d33" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -33,6 +34,20 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="samuraibike" href="/rss.xml" />
+    <link
+      rel="preload"
+      href="/fonts/DINish-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/DINish-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     {
       ld.map((obj) => (
         <script type="application/ld+json" is:inline set:html={JSON.stringify(obj)} />

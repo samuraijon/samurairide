@@ -1,0 +1,23 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  summary?: string;
+  meta?: string;
+  eyebrow?: string;
+  img?: string;
+  imgAlt?: string;
+}
+
+const { href, title, summary, meta, eyebrow, img, imgAlt = '' } = Astro.props;
+---
+
+<a class="card" href={href}>
+  {img && <img class="card-img" src={img} alt={imgAlt} loading="lazy" decoding="async" />}
+  <div class="card-body">
+    {eyebrow && <span class="eyebrow" style="margin:0 0 .2rem">{eyebrow}</span>}
+    <h3>{title}</h3>
+    {summary && <p>{summary}</p>}
+    {meta && <span class="meta">{meta}</span>}
+  </div>
+</a>

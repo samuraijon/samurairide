@@ -1,11 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../../lib/seo';
 
-const routes = (await getCollection('routes')).sort(
-  (a, b) => b.data.distanceKm - a.data.distanceKm
-);
+const routes = (await getCollection('routes')).sort((a, b) => b.data.distanceKm - a.data.distanceKm);
 const destinations = await getCollection('destinations');
 const nameFor = (id: string) => destinations.find((d) => d.id === id)?.data.title ?? id;
 const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
@@ -27,27 +26,29 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
     <section class="hero" style="padding-bottom:1rem;">
       <p class="kicker">Route library</p>
       <h1>Routes, with the numbers.</h1>
-      <p class="lede">Distance, ascent, surface and difficulty — plus the things that actually decide your day.</p>
+      <p class="lede">
+        Distance, ascent, surface and difficulty — plus the things that actually decide your day.
+      </p>
     </section>
+  </div>
 
-    <section class="section" style="border-top:none;">
+  <section class="band soft" style="border-top:2px solid var(--frame);">
+    <div class="wrap">
       <div class="grid">
         {
           routes.map((route) => (
-            <a class="card" href={`/routes/${route.id}/`}>
-              <span class="meta" style="margin:0; padding:0;">
-                {nameFor(route.data.destination)} · {route.data.surface}
-              </span>
-              <h3>{route.data.title}</h3>
-              <p>{route.data.summary}</p>
-              <span class="meta">
-                {route.data.distanceKm} km · {route.data.ascentM.toLocaleString()} m ·{' '}
-                {difficultyName[route.data.difficulty]}
-              </span>
-            </a>
+            <Card
+              href={`/routes/${route.id}/`}
+              eyebrow={`${nameFor(route.data.destination)} · ${route.data.surface}`}
+              title={route.data.title}
+              summary={route.data.summary}
+              meta={`${route.data.distanceKm} km · ${route.data.ascentM.toLocaleString()} m · ${difficultyName[route.data.difficulty]}`}
+              img={route.data.photo?.src}
+              imgAlt={route.data.photo?.alt}
+            />
           ))
         }
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>

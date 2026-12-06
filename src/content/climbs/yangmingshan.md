@@ -8,6 +8,14 @@ maxGrade: 14
 summitM: 1092
 approx: true
 verifiedAt: null
+photo:
+  src: "/images/yangmingshan.jpg"
+  alt: "A trail through the forest on Yangmingshan above Taipei"
+  location: "Yangmingshan, Taiwan"
+  author: "Syced"
+  licence: "CC0 1.0"
+  licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Hiking_Yangmingshan_10.jpg"
 ---
 
 Every Taipei rider has a Yangmingshan story. It is the default training climb: close enough to

@@ -14,6 +14,14 @@ highlights:
   - Tianxiang village at the turn-around
   - The old Central Cross-Island Highway viewpoints
 verifiedAt: null
+photo:
+  src: "/images/central-cross.jpg"
+  alt: "The Central Cross-Island Highway cut into the mountainside"
+  location: "Central Cross-Island Highway, Taiwan"
+  author: "Zairon"
+  licence: "CC BY-SA 4.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Taiwan_Central_Cross_Island_Highway_68.jpg"
 ---
 
 Leave Hualien on Route 8 and follow the Liwu river upstream. The first 15 km are a wide,

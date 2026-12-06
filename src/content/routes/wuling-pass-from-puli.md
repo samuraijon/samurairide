@@ -14,6 +14,14 @@ highlights:
   - Hehuanshan sunrise if you start before 05:00
   - 7-Eleven at 2,050 m — the last reliable water
 verifiedAt: null
+photo:
+  src: "/images/wuling.jpg"
+  alt: "The pavilion at the top of Wuling Pass"
+  location: "Wuling, Taiwan"
+  author: "Ryan Wei"
+  licence: "CC BY-SA 2.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Wuling_Pavilion.jpg"
 ---
 
 Start in Puli before first light. The first 20 km are a gentle warm-up through farmland and

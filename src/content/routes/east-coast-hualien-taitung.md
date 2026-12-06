@@ -15,6 +15,14 @@ highlights:
   - The cross at the Tropic of Cancer
   - Jinzun and Dulan on the final stretch
 verifiedAt: null
+photo:
+  src: "/images/hualien-coast.jpg"
+  alt: "The Pacific coast road in Hualien County"
+  location: "Hualien County, Taiwan"
+  author: "Felix Filnkoessl"
+  licence: "CC BY-SA 2.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+  source: "https://commons.wikimedia.org/wiki/File:2017-08-04_coast_in_Hualien_County,_Taiwan.jpg"
 ---
 
 Route 11 runs south from Hualien along the Pacific. It is not flat — it rolls constantly,

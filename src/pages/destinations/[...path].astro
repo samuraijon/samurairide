@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import MonthGrid from '../../components/MonthGrid.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
+import Photo from '../../components/Photo.astro';
+import Card from '../../components/Card.astro';
 import { getCollection, render } from 'astro:content';
 import { getStaysSafe } from '../../lib/content';
 import { breadcrumbs, articleLd } from '../../lib/seo';
@@ -68,6 +70,8 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
       <p class="lede">{d.headline}</p>
       <p style="max-width:62ch; color:var(--ink-soft);">{d.summary}</p>
     </header>
+
+    {d.photo && <div style="margin:1.2rem 0 2rem;"><Photo photo={d.photo} priority /></div>}
 
     <DraftBanner verifiedAt={d.verifiedAt} status={d.status} what={d.title} />
 
@@ -136,16 +140,15 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
           </div>
           <div class="grid">
             {routes.map((route) => (
-              <a class="card" href={`/routes/${route.id}/`}>
-                <span class="meta" style="margin:0; padding:0;">
-                  {difficultyName[route.data.difficulty]} · {route.data.surface}
-                </span>
-                <h3>{route.data.title}</h3>
-                <p>{route.data.summary}</p>
-                <span class="meta">
-                  {route.data.distanceKm} km · {route.data.ascentM.toLocaleString()} m ascent
-                </span>
-              </a>
+              <Card
+                href={`/routes/${route.id}/`}
+                eyebrow={`${difficultyName[route.data.difficulty]} · ${route.data.surface}`}
+                title={route.data.title}
+                summary={route.data.summary}
+                meta={`${route.data.distanceKm} km · ${route.data.ascentM.toLocaleString()} m ascent`}
+                img={route.data.photo?.src}
+                imgAlt={route.data.photo?.alt}
+              />
             ))}
           </div>
         </section>

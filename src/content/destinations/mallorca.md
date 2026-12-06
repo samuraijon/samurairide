@@ -42,6 +42,14 @@ flightRegion: europe
 status: writing
 noindex: true
 verifiedAt: null
+photo:
+  src: "/images/sa-calobra.jpg"
+  alt: "The road descending to Sa Calobra in the Serra de Tramuntana"
+  location: "Sa Calobra, Mallorca"
+  author: "Geir Hval"
+  licence: "CC BY-SA 4.0"
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  source: "https://commons.wikimedia.org/wiki/File:Sa_Calobra_(2016.05.17).jpg"
 ---
 
 Mallorca is the benchmark: a mountains-to-sea island with a road network built for cycling,
