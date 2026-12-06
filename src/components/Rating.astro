@@ -1,0 +1,13 @@
+---
+interface Props {
+  value: number;
+}
+
+const { value } = Astro.props;
+const rounded = Math.round(value);
+---
+
+<span class="rating" aria-label={`${value} out of 5`}>
+  <span aria-hidden="true">{'★'.repeat(rounded)}{'☆'.repeat(5 - rounded)}</span>
+  <span class="rating-value">{value}/5</span>
+</span>

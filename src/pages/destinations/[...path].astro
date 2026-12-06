@@ -9,7 +9,7 @@ import Infobox from '../../components/Infobox.astro';
 import WikiFooter from '../../components/WikiFooter.astro';
 import { VIBES } from '../../lib/vibes';
 import { getCollection, render } from 'astro:content';
-import { getStaysSafe } from '../../lib/content';
+import { getStaysSafe, getReviewsSafe } from '../../lib/content';
 import { breadcrumbs, articleLd } from '../../lib/seo';
 import type { CollectionEntry } from 'astro:content';
 
@@ -35,6 +35,14 @@ const routes = (await getCollection('routes'))
 
 const climbs = (await getCollection('climbs')).filter((c) => c.data.destination === dest.id);
 const stays = (await getStaysSafe()).filter((s) => s.data.destination === dest.id);
+const reviews = (await getReviewsSafe()).filter(
+  (r) => r.data.destination === dest.id && !r.data.draft
+);
+const baseReview = (name: string) =>
+  reviews.find(
+    (r) => r.data.kind === 'base' && r.data.base?.toLowerCase() === name.toLowerCase()
+  );
+const baseReviewId = (name: string) => baseReview(name)?.id;
 const guides = (await getCollection('guides')).filter((g) => g.data.destination === dest.id);
 
 const crumbs = [
@@ -135,7 +143,14 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
           {
             d.bases.map((base) => (
               <tr>
-                <td><strong>{base.name}</strong></td>
+                <td>
+                  <strong>{base.name}</strong>
+                  {baseReviewId(base.name) && (
+                    <div style="font-size:.82rem; margin-top:.3rem;">
+                      <a href={`/reports/${baseReviewId(base.name)}/`}>Our review →</a>
+                    </div>
+                  )}
+                </td>
                 <td>
                   {base.why}
                   {base.bikeStorage && (
@@ -275,6 +290,36 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
       <div class="prose">
         <Content />
       </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Field notes</h2>
+        <a class="more" href="/reports/">All field notes →</a>
+      </div>
+      {
+        reviews.length > 0 ? (
+          <div class="grid">
+            {reviews.map((r) => (
+              <Card
+                href={`/reports/${r.id}/`}
+                eyebrow={r.data.kind === 'base' ? `Base review · ${r.data.base}` : 'Trip report'}
+                title={r.data.title}
+                summary={r.data.summary}
+                meta={r.data.riddenAt ?? ''}
+                img={r.data.photo?.src}
+                imgAlt={r.data.photo?.alt}
+              />
+            ))}
+          </div>
+        ) : (
+          <div class="draft-banner">
+            <strong>Nothing written up yet.</strong> Trip reports and base reviews go here once
+            they have actually happened — dated, first-hand, and specific about the bits the brief
+            cannot know. <a href="/reports/">See the format →</a>
+          </div>
+        )
+      }
     </section>
 
     {

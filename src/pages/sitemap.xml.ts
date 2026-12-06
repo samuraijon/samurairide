@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { getReviewsSafe } from '../lib/content';
 
 const STATIC_PAGES = [
   '/',
@@ -8,6 +9,7 @@ const STATIC_PAGES = [
   '/climbs/',
   '/guides/',
   '/plan/',
+  '/reports/',
   '/wiki/',
   '/contribute/',
   '/about/',
@@ -40,6 +42,12 @@ export const GET: APIRoute = async ({ site }) => {
   for (const guide of await getCollection('guides')) {
     if (!guide.data.destination || indexableDestination(guide.data.destination)) {
       urls.push(`/guides/${guide.id}/`);
+    }
+  }
+
+  for (const review of await getReviewsSafe()) {
+    if (!review.data.draft && indexableDestination(review.data.destination)) {
+      urls.push(`/reports/${review.id}/`);
     }
   }
 

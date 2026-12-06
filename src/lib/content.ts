@@ -13,3 +13,14 @@ export async function getStaysSafe(): Promise<CollectionEntry<'stays'>[]> {
     return [];
   }
 }
+
+/**
+ * Field notes ship empty until there is a real trip to write up.
+ */
+export async function getReviewsSafe(): Promise<CollectionEntry<'reviews'>[]> {
+  try {
+    return await getCollection('reviews');
+  } catch {
+    return [];
+  }
+}

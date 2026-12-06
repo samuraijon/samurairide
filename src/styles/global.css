@@ -1511,6 +1511,47 @@ small {
 }
 
 /* ==========================================================================
+   FIELD NOTES
+   ========================================================================== */
+
+.rating {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: 0.6rem;
+  color: #d99a2b;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+}
+
+.rating-value {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #71877c;
+}
+
+.template {
+  background: #101b17;
+  color: #edf4ef;
+  padding: 1.25rem 1.35rem;
+  border-radius: 14px;
+  border: 2px solid #c9dcd2;
+  overflow: auto;
+  font-size: 0.79rem;
+  line-height: 1.6;
+  margin: 1rem 0 0;
+}
+
+.template code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* ==========================================================================
    TERRAIN — real climbs behind every panel
    SRTM contours + OSM roads, faint, one climb per band. Assigned in Base.astro.
    ========================================================================== */

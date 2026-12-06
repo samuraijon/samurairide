@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { getCollection } from 'astro:content';
+import { getReviewsSafe } from '../../lib/content';
+import { breadcrumbs } from '../../lib/seo';
+
+const reviews = (await getReviewsSafe())
+  .filter((r) => !r.data.draft)
+  .sort((a, b) => (b.data.riddenAt ?? '').localeCompare(a.data.riddenAt ?? ''));
+
+const destinations = await getCollection('destinations');
+const destFor = (id: string) => destinations.find((d) => d.id === id);
+const trips = reviews.filter((r) => r.data.kind === 'trip');
+const bases = reviews.filter((r) => r.data.kind === 'base');
+---
+
+<Base
+  title="Field notes — trip reports and base reviews | samuraibike"
+  description="First-hand trip reports and reviews of the towns we base in: what the riding was actually like, where we stayed, what we would do differently."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Field notes', path: '/reports/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / Field notes</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Field notes</p>
+      <h1>What it was actually like.</h1>
+      <p class="lede" style="max-width:60ch;">
+        Trip reports and base reviews, written after the fact and dated. The brief tells you what
+        to expect; these tell you what happened — the road that was closed, the hotel that took
+        the bike, the climb that was not worth it.
+      </p>
+    </section>
+  </div>
+
+  {
+    reviews.length === 0 ? (
+      <section class="band soft" style="border-top:2px solid var(--frame);">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>No field notes yet</h2>
+          </div>
+          <p style="max-width:62ch; color:var(--muted);">
+            Nothing has been written up yet, and a review that has not happened is not a review.
+            The first entries go in after the next trip — one per place, plus one per base town
+            worth returning to. Until then, the briefs carry the planning and these pages stay
+            empty on purpose.
+          </p>
+
+          <div class="grid two" style="margin-top:1.8rem;">
+            <div class="card card--plain">
+              <h3 style="margin-top:0;">Trip report</h3>
+              <p style="color:var(--muted); margin-bottom:0;">
+                The whole week: route order, weather, what broke, what you would change. Written
+                once, after the fact, with dates and distances you can check.
+              </p>
+            </div>
+            <div class="card card--plain">
+              <h3 style="margin-top:0;">Base review</h3>
+              <p style="color:var(--muted); margin-bottom:0;">
+                One town: where you slept, whether the bike actually fitted, the café you used
+                every morning, and whether you would base there again.
+              </p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:2.4rem;">The format</h3>
+          <p style="color:var(--muted); max-width:62ch;">
+            One Markdown file per note in <code>src/content/reviews/</code>. Copy this, change the
+            values, write the body.
+          </p>
+          <pre class="template"><code>{`---
+title: "Wuling in the rain, and what it cost us"
+destination: taiwan
+kind: trip            # trip | base
+base: Puli            # required for kind: base
+summary: "Two days, one closed pass, and the best noodles of the trip."
+riddenAt: 2026-11-08
+days: 2
+distanceKm: 106
+rating: 4             # 1-5, optional
+author: Samurai Jon
+draft: true           # flip to false to publish
+---
+
+Write it in the past tense. What you rode, in what order, and what you would
+do differently.`}</code></pre>
+
+          <p style="margin-top:1.4rem; font-size:.92rem;">
+            <a href="/contribute/#field-notes">How field notes are edited →</a>
+          </p>
+        </div>
+      </section>
+    ) : (
+      <>
+        <section class="band soft" style="border-top:2px solid var(--frame);">
+          <div class="wrap">
+            <div class="section-head"><h2>Trip reports</h2></div>
+            <div class="grid">
+              {trips.map((r) => (
+                <Card
+                  href={`/reports/${r.id}/`}
+                  eyebrow={`${destFor(r.data.destination)?.data.title ?? r.data.destination}${r.data.riddenAt ? ` · ${r.data.riddenAt}` : ''}`}
+                  title={r.data.title}
+                  summary={r.data.summary}
+                  meta={`${r.data.days ?? '—'} days · ${r.data.distanceKm ?? '—'} km`}
+                  img={r.data.photo?.src}
+                  imgAlt={r.data.photo?.alt}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="band">
+          <div class="wrap">
+            <div class="section-head"><h2>Base reviews</h2></div>
+            <div class="grid">
+              {bases.map((r) => (
+                <Card
+                  href={`/reports/${r.id}/`}
+                  eyebrow={`${r.data.base ?? 'Base'} · ${destFor(r.data.destination)?.data.title ?? r.data.destination}`}
+                  title={r.data.title}
+                  summary={r.data.summary}
+                  img={r.data.photo?.src}
+                  imgAlt={r.data.photo?.alt}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      </>
+    )
+  }
+</Base>

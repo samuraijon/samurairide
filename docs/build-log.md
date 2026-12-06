@@ -5,6 +5,52 @@ is broken, what is next.
 
 ---
 
+## 2026-12-06 — Field notes: trip reports and base reviews
+
+**Goal:** a place for first-hand writing, per destination and per base town, ready for later.
+
+### Structure
+
+New `reviews` collection (`src/content/reviews/`) with two kinds:
+
+- **Trip report** (`kind: trip`) — the whole week: order, weather, what broke.
+- **Base review** (`kind: base`) — one town, with `base:` naming the town so it can be matched
+  to the base table on the destination page.
+
+Fields: `title`, `destination`, `kind`, `base`, `summary`, `riddenAt`, `days`, `distanceKm`,
+`rating` (1–5, optional), `author`, `photo`, `draft`. Drafts are excluded everywhere, including
+the sitemap.
+
+### Pages
+
+- `/reports/` — index. Empty state explains the two formats and shows the exact frontmatter to
+  copy; once entries exist it splits into trip reports and base reviews.
+- `/reports/[slug]/` — the note: kicker (`Base review · Puli`), summary, star rating, stat strip
+  (days, distance, base, author), prose, and a dated-notes notice.
+- Destination pages get a **Field notes** section (cards, or an honest empty state) and a
+  `Our review →` link under any base that has one.
+- `/contribute/` explains the two formats and links to the template.
+- Footer link and sitemap entry.
+
+### Gotcha found while testing
+
+The pipeline was verified with a temporary entry (built, checked, deleted). Astro's glob loader
+keeps deleted entries in its content store at `node_modules/.astro/data-store.json`, so a
+removed file kept building a page and appearing in the index. Clearing that store (or a clean
+checkout) fixes it — worth knowing before deleting a draft in future.
+
+Also: YAML parses unquoted `riddenAt: 2026-11-08` as a Date, which failed `z.string()`. The
+schema now accepts either and normalises to `YYYY-MM-DD`.
+
+### Verification
+
+- Build 37 pages with the test entry: detail page generated, `aria-label="4 out of 5"`,
+  `Base review · Puli` kicker, listed on `/reports/`, `Our review` link on the Taiwan base
+  table, correctly absent from the sitemap while the destination is noindex.
+- Entry removed: `/reports/` back to the empty state, no stale page after clearing the store.
+
+---
+
 ## 2026-12-06 — Real terrain backgrounds, new palette
 
 **What the portfolio actually does.** Read `impressum.html` and `house-style.html`: the faint

@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Rating from '../../components/Rating.astro';
+import { getCollection, render } from 'astro:content';
+import { getReviewsSafe } from '../../lib/content';
+import { breadcrumbs, articleLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const reviews = await getReviewsSafe();
+  return reviews
+    .filter((r) => !r.data.draft)
+    .map((r) => ({ params: { slug: r.id }, props: { review: r } }));
+}
+
+const { review } = Astro.props;
+const r = review.data;
+const { Content } = await render(review);
+
+const destinations = await getCollection('destinations');
+const dest = destinations.find((d) => d.id === r.destination);
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Field notes', path: '/reports/' },
+  ...(dest ? [{ name: dest.data.title, path: `/destinations/${dest.data.path}/` }] : []),
+  { name: r.title, path: `/reports/${review.id}/` },
+];
+---
+
+<Base
+  title={`${r.title} — field notes | samuraibike`}
+  description={r.summary}
+  noindex={Boolean(dest?.data.noindex)}
+  ogType="article"
+  jsonLd={[
+    articleLd({
+      site: Astro.site,
+      path: `/reports/${review.id}/`,
+      title: r.title,
+      description: r.summary,
+      updated: r.riddenAt,
+    }),
+    breadcrumbs(crumbs, Astro.site),
+  ]}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/reports/">Field notes</a> /
+      {dest && <a href={`/destinations/${dest.data.path}/`}>{dest.data.title}</a>} / {r.title}
+    </nav>
+
+    <header class="hero" style="padding-bottom:.5rem;">
+      <p class="kicker">
+        {r.kind === 'base' ? `Base review · ${r.base}` : 'Trip report'} · {dest?.data.title ?? r.destination}
+        {r.riddenAt ? ` · ${r.riddenAt}` : ''}
+      </p>
+      <h1>{r.title}</h1>
+      <p class="lede">{r.summary}</p>
+      {r.rating && <Rating value={r.rating} />}
+    </header>
+
+    {r.photo && <div style="margin:1.2rem 0 2rem;"><Photo photo={r.photo} priority /></div>}
+
+    {
+      (r.days || r.distanceKm || r.base) && (
+        <div class="stats">
+          {r.days && <div class="stat"><span class="k">Days</span><span class="v">{r.days}</span></div>}
+          {r.distanceKm && (
+            <div class="stat"><span class="k">Distance</span><span class="v">{r.distanceKm} km</span></div>
+          )}
+          {r.base && (
+            <div class="stat"><span class="k">Base</span><span class="v" style="font-size:1.05rem;">{r.base}</span></div>
+          )}
+          <div class="stat"><span class="k">Author</span><span class="v" style="font-size:1.05rem;">{r.author}</span></div>
+        </div>
+      )
+    }
+
+    <article class="prose">
+      <Content />
+    </article>
+
+    <div class="notice" style="margin-top:2.2rem;">
+      <h3 style="margin-top:0;">One rider's notes, not a verdict</h3>
+      <p style="margin-bottom:0;">
+        Conditions change: roads close, hotels change hands, a café shuts. Everything here is dated
+        for that reason. If something is out of date, <a href="/contribute/">say so</a>.
+      </p>
+    </div>
+
+    {
+      dest && (
+        <p style="margin-top:2rem; font-size:.92rem;">
+          <a href={`/destinations/${dest.data.path}/`}>The full {dest.data.title} brief →</a>
+        </p>
+      )
+    }
+  </div>
+</Base>

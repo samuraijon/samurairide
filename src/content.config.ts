@@ -34,6 +34,11 @@ const photo = z.object({
   source: z.string().url(),
 });
 
+/** YAML parses unquoted dates into Date objects; normalise both to YYYY-MM-DD. */
+const isoDate = z
+  .union([z.string(), z.date()])
+  .transform((v) => (typeof v === 'string' ? v : v.toISOString().slice(0, 10)));
+
 /** 12 numbers, 1-5, January to December. 0 = do not go. */
 const monthScores = z
   .array(z.number().min(0).max(5))
@@ -136,6 +141,27 @@ const stays = defineCollection({
   }),
 });
 
+const reviews = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/reviews' }),
+  schema: z.object({
+    title: z.string(),
+    /** Destination id this belongs to, e.g. "taiwan". */
+    destination: z.string(),
+    /** A whole trip, or a review of one base town. */
+    kind: z.enum(['trip', 'base']).default('trip'),
+    /** Base name, required in practice for kind: base. */
+    base: z.string().optional(),
+    summary: z.string(),
+    riddenAt: isoDate.optional(),
+    days: z.number().optional(),
+    distanceKm: z.number().optional(),
+    rating: z.number().min(1).max(5).optional(),
+    author: z.string().default('Samurai Jon'),
+    photo: photo.optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
 const guides = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
   schema: z.object({
@@ -148,4 +174,4 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { destinations, routes, climbs, stays, guides };
+export const collections = { destinations, routes, climbs, stays, guides, reviews };
