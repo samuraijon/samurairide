@@ -8,6 +8,11 @@ node_modules/
 # planning docs (local only)
 PLAN.md
 
+# personal ride exports — never commit raw activity data
+# (only the aggregates in src/data/ridden.json are public)
+data/rides/
+data/strava/
+
 # build output
 dist/
 .astro/

@@ -11,6 +11,7 @@ import { VIBES } from '../../lib/vibes';
 import { getCollection, render } from 'astro:content';
 import { getStaysSafe, getReviewsSafe } from '../../lib/content';
 import { breadcrumbs, articleLd } from '../../lib/seo';
+import ridden from '../../data/ridden.json';
 import type { CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -52,6 +53,7 @@ const crumbs = [
 ];
 
 const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
+const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
 ---
 
 <Base
@@ -101,6 +103,18 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
     {d.photo && <div style="margin:1.2rem 0 2rem;"><Photo photo={d.photo} priority /></div>}
 
     <Infobox dest={dest} />
+
+    {
+      riddenHere && (
+        <div class="ridden-strip">
+          <span class="k">Ridden</span>
+          <span class="v">
+            {riddenHere.rides} ride{riddenHere.rides === 1 ? '' : 's'} · {riddenHere.km} km
+            {riddenHere.last ? ` · last ${riddenHere.last}` : ''}
+          </span>
+        </div>
+      )
+    }
 
     <DraftBanner verifiedAt={d.verifiedAt} status={d.status} what={d.title} />
 

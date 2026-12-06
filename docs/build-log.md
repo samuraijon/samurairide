@@ -5,6 +5,28 @@ is broken, what is next.
 
 ---
 
+## 2026-12-06 — Ride import (Strava / GPX)
+
+There is no Strava login in this project and there should not be one. Instead,
+`scripts/import-rides.ts` reads GPX files from `data/rides/` — a Strava bulk export, a
+StatsHunters export, or anything else that emits GPX — and writes aggregates to
+`src/data/ridden.json`.
+
+- Reads the first track point of each GPX, matches the nearest documented base within 60 km,
+  and records ride count, total km, first/last date and which base.
+- Enriches from `activities.csv` when present (date, distance); otherwise sums haversine along
+  the track.
+- Unmatched rides go to `data/rides/unmatched.json` (gitignored, coordinates rounded to ~1 km)
+  so you can spot places that deserve an article.
+- `data/rides/` and `data/strava/` are gitignored. Only aggregates are committed.
+- Destination pages render a "Ridden — N rides · X km · last DATE" strip when data exists.
+
+Verified with two synthetic GPX files: Taipei matched Taiwan and rendered the strip
+(`1 ride · 2 km · last 2026-11-08`), an Alps ride went to unmatched, Girona showed nothing.
+Test files and data removed afterwards; `ridden.json` is back to empty and the strip is gone.
+
+---
+
 ## 2026-12-06 — Field notes: trip reports and base reviews
 
 **Goal:** a place for first-hand writing, per destination and per base town, ready for later.

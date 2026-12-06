@@ -1510,6 +1510,34 @@ small {
   }
 }
 
+/* Ridden strip — only rendered once an import has produced data */
+.ridden-strip {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  border: 2px solid #c9dcd2;
+  border-left: 6px solid #0e6e52;
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+  margin: 0 0 2rem;
+  background: #f4f9f5;
+}
+
+.ridden-strip .k {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #71877c;
+}
+
+.ridden-strip .v {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #0a3a2c;
+}
+
 /* ==========================================================================
    FIELD NOTES
    ========================================================================== */
