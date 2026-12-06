@@ -1,19 +1,322 @@
 ---
+import { getCollection } from 'astro:content';
+import { VIBES, VIBE_ORDER } from '../lib/vibes';
+
 const path = Astro.url.pathname;
-const current = (prefix: string) => (path.startsWith(prefix) ? ('page' as const) : undefined);
+const destinations = await getCollection('destinations');
+const featured = destinations.find((d) => d.id === 'taiwan') ?? destinations[0];
+
+const placeLinks = destinations.slice(0, 6).map((d) => ({
+  label: d.data.title,
+  href: `/destinations/${d.data.path}/`,
+}));
+
+const menus = [
+  {
+    key: 'explore',
+    label: 'Explore',
+    cols: [
+      {
+        title: 'Places',
+        links: [
+          { label: 'The map', href: '/explore/' },
+          { label: 'All destinations', href: '/destinations/' },
+          ...placeLinks,
+        ],
+      },
+      {
+        title: 'By mood',
+        links: VIBE_ORDER.map((v) => ({ label: VIBES[v].label, href: `/rides/${v}/` })),
+      },
+      {
+        title: 'Start here',
+        links: [
+          { label: 'Find a trip', href: '/find/' },
+          { label: 'How to plan a trip', href: '/plan/' },
+          { label: 'The wiki', href: '/wiki/' },
+        ],
+      },
+    ],
+    feature: featured && featured.data.photo
+      ? {
+          href: `/destinations/${featured.data.path}/`,
+          img: featured.data.photo.src,
+          label: `${featured.data.title} — read the brief`,
+        }
+      : null,
+  },
+  {
+    key: 'routes',
+    label: 'Routes',
+    cols: [
+      {
+        title: 'The library',
+        links: [
+          { label: 'All routes', href: '/routes/' },
+          { label: 'Climbs', href: '/climbs/' },
+          { label: 'Big days', href: '/rides/hype/' },
+          { label: 'Quiet roads', href: '/rides/offbeat/' },
+        ],
+      },
+      {
+        title: 'Ride types',
+        links: VIBE_ORDER.map((v) => ({ label: VIBES[v].label, href: `/rides/${v}/` })),
+      },
+      {
+        title: 'Before you go',
+        links: [
+          { label: 'Trip finder', href: '/find/' },
+          { label: 'Planning checklist', href: '/plan/' },
+          { label: 'Field notes', href: '/reports/' },
+        ],
+      },
+    ],
+    feature: null,
+  },
+  {
+    key: 'notes',
+    label: 'Field notes',
+    cols: [
+      {
+        title: 'First-hand',
+        links: [
+          { label: 'All field notes', href: '/reports/' },
+          { label: 'Trip reports', href: '/reports/?kind=trip' },
+          { label: 'Base reviews', href: '/reports/?kind=base' },
+        ],
+      },
+      {
+        title: 'Take part',
+        links: [
+          { label: 'Contribute a note', href: '/contribute/' },
+          { label: 'Join the community', href: '/community/' },
+          { label: 'How we verify', href: '/about/' },
+        ],
+      },
+      {
+        title: 'The difference',
+        links: [
+          { label: 'Brief vs field note', href: '/about/#verification' },
+          { label: 'Corrections policy', href: '/about/#corrections' },
+          { label: 'Editorial standards', href: '/about/#standards' },
+        ],
+      },
+    ],
+    feature: null,
+  },
+  {
+    key: 'learn',
+    label: 'Learn',
+    cols: [
+      {
+        title: 'Guides',
+        links: [
+          { label: 'All guides', href: '/guides/' },
+          { label: 'Taking a bike on a plane', href: '/guides/bike-on-plane/' },
+          { label: 'Trip costs', href: '/guides/costs/' },
+        ],
+      },
+      {
+        title: 'Knowledge',
+        links: [
+          { label: 'The wiki', href: '/wiki/' },
+          { label: 'Wanted articles', href: '/wiki/#wanted' },
+          { label: 'Credits and sources', href: '/credits/' },
+        ],
+      },
+      {
+        title: 'Tools',
+        links: [
+          { label: 'Trip finder', href: '/find/' },
+          { label: 'Planning tool', href: '/plan/' },
+        ],
+      },
+    ],
+    feature: null,
+  },
+  {
+    key: 'about',
+    label: 'About',
+    cols: [
+      {
+        title: 'The site',
+        links: [
+          { label: 'About samuraibike', href: '/about/' },
+          { label: 'How we verify', href: '/about/#verification' },
+          { label: 'Contact', href: '/contact/' },
+        ],
+      },
+      {
+        title: 'Work with us',
+        links: [
+          { label: 'Partnerships', href: '/work-with-us/' },
+          { label: 'Partner policy', href: '/partner-policy/' },
+          { label: 'Press', href: '/press/' },
+        ],
+      },
+      {
+        title: 'Community',
+        links: [
+          { label: 'Join the community', href: '/community/' },
+          { label: 'Contribute', href: '/contribute/' },
+          { label: 'In the news', href: '/press/#coverage' },
+        ],
+      },
+    ],
+    feature: null,
+  },
+];
 ---
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="wordmark" href="/"><b>samurai</b>bike <span>trip briefs</span></a>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/"><b>samurai</b>bike<span>trip briefs</span></a>
+
     <nav class="nav" aria-label="Main">
-      <a class="pill" href="/destinations/" aria-current={current('/destinations')}>Destinations</a>
-      <a class="pill" href="/routes/" aria-current={current('/routes')}>Routes</a>
-      <a class="pill" href="/wiki/" aria-current={current('/wiki')}>Wiki</a>
-      <a class="pill" href="/guides/" aria-current={current('/guides')}>Guides</a>
-      <a class="pill" href="/plan/" aria-current={current('/plan')}>Plan</a>
-      <a class="pill glow" href="/find/" data-keep>Find a trip</a>
+      {
+        menus.map((m) => (
+          <button
+            class="nav-item"
+            type="button"
+            aria-expanded="false"
+            aria-controls={`mega-${m.key}`}
+            data-menu={m.key}
+            aria-current={path.startsWith(`/${m.key}`) ? 'page' : undefined}
+          >
+            {m.label}
+          </button>
+        ))
+      }
     </nav>
+
+    <a class="header-cta" href="/find/">Find a trip</a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      Menu
+    </button>
   </div>
+
+  {
+    menus.map((m) => (
+      <div class="mega" id={`mega-${m.key}`} data-panel={m.key} data-open="false">
+        <div class="wrap mega-grid">
+          {m.cols.map((c) => (
+            <div>
+              <h3>{c.title}</h3>
+              <ul>
+                {c.links.map((l) => (
+                  <li>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {m.feature ? (
+            <a class="feature" href={m.feature.href}>
+              <img src={m.feature.img} alt="" loading="lazy" />
+              <span>{m.feature.label}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </div>
+      </div>
+    ))
+  }
 </header>
-<hr class="glow-rule" />
+
+<div class="mobile-menu" id="mobile-menu" data-open="false">
+  <a class="btn solid" href="/find/" style="width:100%; margin-bottom:1.6rem;">Find a trip</a>
+  <a class="btn on-dark" href="/explore/" style="width:100%;">Open the map</a>
+  {
+    menus.map((m) => (
+      <div>
+        <h3>{m.label}</h3>
+        <ul>
+          {m.cols
+            .flatMap((c) => c.links)
+            .map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-menu]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const sheet = document.getElementById('mobile-menu');
+  let openKey: string | null = null;
+
+  function setOpen(key: string | null) {
+    openKey = key;
+    panels.forEach((p) => {
+      p.dataset.open = p.dataset.panel === key ? 'true' : 'false';
+    });
+    buttons.forEach((b) => {
+      const isOpen = b.dataset.menu === key;
+      b.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  function closeAll() {
+    setOpen(null);
+  }
+
+  buttons.forEach((b) => {
+    const key = b.dataset.menu!;
+    b.addEventListener('click', () => setOpen(openKey === key ? null : key));
+    b.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(min-width: 861px)').matches) setOpen(key);
+    });
+  });
+
+  header?.addEventListener('mouseleave', closeAll);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAll();
+      closeSheet();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as Node;
+    if (header && !header.contains(t)) closeAll();
+  });
+
+  function openSheet() {
+    if (!sheet || !toggle) return;
+    sheet.dataset.open = 'true';
+    toggle.setAttribute('aria-expanded', 'true');
+    document.body.dataset.menu = 'open';
+    closeAll();
+  }
+
+  function closeSheet() {
+    if (!sheet || !toggle) return;
+    sheet.dataset.open = 'false';
+    toggle.setAttribute('aria-expanded', 'false');
+    delete document.body.dataset.menu;
+  }
+
+  toggle?.addEventListener('click', () => {
+    if (sheet?.dataset.open === 'true') closeSheet();
+    else openSheet();
+  });
+
+  sheet?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeSheet));
+</script>

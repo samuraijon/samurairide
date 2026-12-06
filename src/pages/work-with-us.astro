@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+
+const products = [
+  {
+    name: 'Destination partnership',
+    body: 'A full brief for your region: season, bases, route ladder, climbs, access and costs. Researched and, where possible, ridden before publication. Your team gets corrections credit, never copy approval.',
+    fit: 'Tourism boards, regions, national tourist offices',
+  },
+  {
+    name: 'Field sponsorship',
+    body: 'A labelled field note from a trip your organisation supports — a base review, a route diary, a week of riding. The label is at the top, in plain language, and the verdict stays ours.',
+    fit: 'Hotels, bike hotels, hire companies, events',
+  },
+  {
+    name: 'Display and placements',
+    body: 'Once traffic justifies it: clearly marked display slots, never inside the reading column and never disguised as editorial. No behavioural targeting on this site.',
+    fit: 'Brands with a cycling product',
+  },
+];
+
+const steps = [
+  ['01', 'Read the policy', 'If a paid ranking is the goal, stop here. It is not available at any price.'],
+  ['02', 'Send the place', 'Tell us the region, the season and what makes it genuinely good — and what does not.'],
+  ['03', 'We research', 'If we would not ride it ourselves, we say no. If we would, we scope the brief and the cost.'],
+  ['04', 'Publish labelled', 'The commercial relationship is disclosed at the top of the page. The verdict is written after the riding.'],
+];
+---
+
+<Base
+  title="Work with us — partnerships that don't buy rankings | samuraibike"
+  description="How to partner with samuraibike: destination briefs, field sponsorship and display. What money can and cannot buy, the process, and the partner policy."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Work with us', path: '/work-with-us/' },
+    ],
+    Astro.site
+  )}
+>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Home</a> / Work with us</nav>
+      <p class="kicker">Work with us</p>
+      <h1 style="max-width:17ch;">Buy the research. Not the verdict.</h1>
+      <p class="lede">
+        A small number of places pay to be briefed properly. The label is visible, the riding is
+        real, and the conclusion is written by us — including the parts you will not like.
+      </p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:hello@samuraibike.com?subject=Partnership">Start a conversation</a>
+        <a class="btn ghost" href="/partner-policy/">Read the policy first</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:1rem;">
+    <div class="wrap">
+      <div class="grid three">
+        {
+          products.map((p) => (
+            <div class="card card--plain" data-reveal>
+              <span class="eyebrow" style="margin-bottom:.4rem;">{p.fit}</span>
+              <h3 style="margin-top:0;">{p.name}</h3>
+              <p style="color:var(--muted);">{p.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="cap" style="margin-top:1.2rem;">
+        Rates are quoted per project, after scoping. There is no rate card that buys a position in
+        a list, because positions in lists are not for sale.
+      </p>
+    </div>
+  </section>
+
+  <section class="band ink">
+    <div class="wrap">
+      <div class="grid two">
+        <div data-reveal>
+          <span class="eyebrow" style="color:var(--accent);">The line</span>
+          <h2 style="max-width:14ch;">What money cannot buy.</h2>
+        </div>
+        <div data-reveal>
+          <ul class="list-clean" style="color:rgba(255,255,255,.8);">
+            <li><span class="dot" style="background:var(--accent);"></span> A place in a ranking, a “best of” or a verdict.</li>
+            <li><span class="dot" style="background:var(--accent);"></span> A better month score than the weather deserves.</li>
+            <li><span class="dot" style="background:var(--accent);"></span> Removal of a downside, a traffic note or a closed road.</li>
+            <li><span class="dot" style="background:var(--accent);"></span> Copy approval, or a preview of the verdict before publication.</li>
+            <li><span class="dot" style="background:var(--accent);"></span> A byline on a page we did not research.</li>
+          </ul>
+          <p style="color:rgba(255,255,255,.6); margin-top:1.4rem; max-width:46ch;">
+            These are not negotiating positions. A partner who needs any of them is better served
+            by a site that sells them openly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">The process</span>
+          <h2>Four steps, one honest answer.</h2>
+        </div>
+      </div>
+      <div class="grid four">
+        {
+          steps.map(([n, title, body]) => (
+            <div class="card card--plain" data-reveal>
+              <span class="eyebrow" style="margin:0 0 .5rem;">{n}</span>
+              <h3 style="margin-top:0; font-size:1.05rem;">{title}</h3>
+              <p style="color:var(--muted); margin:0; font-size:.92rem;">{body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="grid two" style="align-items:start;">
+        <div data-reveal>
+          <span class="eyebrow">Before you email</span>
+          <h2>What we need from you.</h2>
+          <ul class="list-clean" style="max-width:46ch;">
+            <li><span class="dot" style="background:var(--forest);"></span> The region, the season and the airport you expect people to use.</li>
+            <li><span class="dot" style="background:var(--forest);"></span> Local knowledge: closures, surfaces, traffic, the road that looks good on a map and isn't.</li>
+            <li><span class="dot" style="background:var(--forest);"></span> Access to the people who can confirm facts, not approve copy.</li>
+            <li><span class="dot" style="background:var(--forest);"></span> Patience. A brief takes weeks, not a press trip weekend.</li>
+          </ul>
+        </div>
+        <div class="card card--plain" data-reveal>
+          <h3 style="margin-top:0;">What you get</h3>
+          <p style="color:var(--muted);">
+            A page that keeps working after the campaign: structured facts, a map with real
+            services, openly licensed photography, and a month-by-month calendar people actually
+            use to choose when to fly.
+          </p>
+          <p style="color:var(--muted); margin-bottom:0;">
+            And a verdict you can quote honestly, because it was not written to please you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

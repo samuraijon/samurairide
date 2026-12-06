@@ -1,69 +1,125 @@
 ---
-import Base from '../layouts/Base.astro';
-import { breadcrumbs } from '../lib/seo';
+import Legal from '../components/Legal.astro';
 ---
 
-<Base
-  title="Privacy — what samuraibike collects"
-  description="What data samuraibike collects, what it does not, and how analytics and affiliate cookies work."
-  jsonLd={breadcrumbs(
-    [
-      { name: 'Home', path: '/' },
-      { name: 'Privacy', path: '/privacy/' },
-    ],
-    Astro.site
-  )}
+<Legal
+  title="Privacy policy"
+  description="What data samuraibike collects, what it does not, how long it is kept, and how to exercise your rights."
+  kicker="Privacy"
+  updated="6 December 2026"
+  current="/privacy/"
 >
-  <div class="wrap">
-    <nav class="crumbs"><a href="/">Home</a> / Privacy</nav>
-    <section class="hero" style="padding-bottom:1rem;">
-      <p class="kicker">Privacy</p>
-      <h1>The short version: very little.</h1>
-    </section>
+  <p>
+    The short version: this is a static site with no accounts, no comments and no tracking
+    scripts. We collect what you send us, and the minimum the server needs to serve a page.
+  </p>
 
-    <div class="prose">
-      <p>
-        This is a static site. There is no account system, no comment section, and no database of
-        users. We do not ask for your name, email or payment details.
-      </p>
+  <h2>1. Who is responsible</h2>
+  <p>
+    The controller is the operator of samuraibike. Privacy questions and requests go to
+    <a href="mailto:hello@samuraibike.com">hello@samuraibike.com</a>.
+  </p>
 
-      <h2>Analytics</h2>
-      <p>
-        Traffic is measured with a privacy-focused, cookieless analytics service that records
-        aggregate page views and referrers. It does not build a profile of you or track you across
-        other sites.
-      </p>
+  <h2>2. What we collect</h2>
+  <table class="table-plain">
+    <thead>
+      <tr>
+        <th>What</th>
+        <th>When</th>
+        <th>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Server logs: IP address, user agent, requested URL, timestamp</td>
+        <td>Every request, held briefly by the hosting CDN</td>
+        <td>Security, abuse prevention, diagnosing errors</td>
+      </tr>
+      <tr>
+        <td>Your email address and what you write</td>
+        <td>When you email us</td>
+        <td>To reply, and to publish a correction you sent</td>
+      </tr>
+      <tr>
+        <td>Your email address</td>
+        <td>When you ask to join the list</td>
+        <td>To send the monthly email you asked for</td>
+      </tr>
+      <tr>
+        <td>Aggregate page views</td>
+        <td>Only if cookieless analytics is enabled</td>
+        <td>To know which briefs are read</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    We do not collect names, payment details, precise location, or behavioural profiles. There is
+    no account system to delete because there are no accounts.
+  </p>
 
-      <h2>Affiliate links</h2>
-      <p>
-        When you click an affiliate link, the destination provider (for example a booking site)
-        may set its own cookies so that a resulting booking is attributed. Those cookies are
-        controlled by that provider, not by us. See <a href="/disclosure/">the disclosure</a>.
-      </p>
+  <h2>3. What we do not do</h2>
+  <ul>
+    <li>No advertising pixels, retargeting or cross-site tracking.</li>
+    <li>No selling, renting or sharing email lists with anyone.</li>
+    <li>No newsletter “co-registration” or partner offers sent to your address.</li>
+    <li>No fingerprinting or hidden identifiers.</li>
+  </ul>
 
-      <h2>Advertising</h2>
-      <p>
-        If display advertising is introduced, the ad network may use cookies or similar
-        technologies. Where the law requires it, you will be asked for consent first, and you can
-        change or withdraw that consent at any time.
-      </p>
+  <h2>4. Legal bases</h2>
+  <p>
+    Where the GDPR applies: server logs rely on legitimate interests (keeping the site available
+    and secure); replies to your email rely on legitimate interests or your request; the
+    newsletter relies on consent, which you can withdraw at any time by replying “Stop”.
+  </p>
 
-      <h2>Hosting</h2>
-      <p>
-        The site is served by a global CDN. Standard server logs (IP address, user agent, requested
-        URL) may be retained briefly for security and abuse prevention.
-      </p>
+  <h2>5. Processors</h2>
+  <ul>
+    <li>A global CDN/hosting provider, for serving pages and security logs.</li>
+    <li>An email provider, for receiving and sending mail.</li>
+    <li>OpenStreetMap tile servers, which receive your IP when a map loads.</li>
+    <li>Affiliate networks, only after you click a labelled affiliate link.</li>
+  </ul>
+  <p>
+    Some processors may handle data outside your country. Where required, transfers rely on
+    standard contractual clauses or an equivalent safeguard.
+  </p>
 
-      <h2>Contact</h2>
-      <p>
-        Questions about this page, or a request to correct content, can be sent through the
-        contact details on the about page.
-      </p>
+  <h2>6. Retention</h2>
+  <p>
+    Server logs are kept briefly, typically days to a few weeks. Emails are kept while the
+    conversation or correction is useful. List addresses are kept until you unsubscribe, plus a
+    suppression record so you are not re-added by accident.
+  </p>
 
-      <p style="font-size:.86rem; color:var(--muted);">
-        <em>This page is a working draft and should be reviewed against the law of the country
-        you operate from before launch.</em>
-      </p>
-    </div>
-  </div>
-</Base>
+  <h2>7. Your rights</h2>
+  <p>
+    Depending on where you live, you may ask to see, correct, delete or export your data, object
+    to processing, or withdraw consent. Email
+    <a href="mailto:hello@samuraibike.com">hello@samuraibike.com</a> and we will respond within the
+    period the law requires. You can also complain to your local data protection authority.
+  </p>
+
+  <h2>8. Children</h2>
+  <p>
+    The site is not aimed at children under 16 and we do not knowingly collect their data.
+  </p>
+
+  <h2>9. Cookies</h2>
+  <p>
+    See the <a href="/cookies/">cookie policy</a> for the current position: no cookies are set by
+    the site itself.
+  </p>
+
+  <h2>10. Changes</h2>
+  <p>
+    If this policy changes materially, the date at the top changes and, for list members, the next
+    email says what changed.
+  </p>
+
+  <p style="font-size:.86rem; color:var(--muted);">
+    <em
+      >This is a working draft and should be reviewed against the law of the country the operator
+      is established in before launch.</em
+    >
+  </p>
+</Legal>

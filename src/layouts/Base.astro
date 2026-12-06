@@ -25,7 +25,8 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#101b17" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -61,6 +62,29 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      // Sections arrive as you scroll, once. No motion if the reader asked for less.
+      (() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const items = document.querySelectorAll('[data-reveal]');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-in'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px 12% 0px', threshold: 0.01 }
+        );
+        items.forEach((el) => io.observe(el));
+      })();
+    </script>
     <script is:inline>
       // One real climb per panel: SRTM contours + OSM roads, faint. Seeded by path so a
       // given page always shows the same climb in the same place.

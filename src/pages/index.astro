@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import MonthGrid from '../components/MonthGrid.astro';
 import Card from '../components/Card.astro';
+import Map from '../components/Map.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../lib/seo';
 import { VIBES, VIBE_ORDER } from '../lib/vibes';
@@ -10,6 +11,7 @@ const destinations = await getCollection('destinations');
 const featured = destinations.find((d) => d.id === 'taiwan') ?? destinations[0];
 const routes = (await getCollection('routes')).slice(0, 3);
 const guides = (await getCollection('guides')).slice(0, 3);
+const reviews = await getCollection('reviews');
 
 const months = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -17,10 +19,27 @@ const months = [
 ];
 const nowMonth = new Date().getMonth();
 const verdicts = ['a poor', 'a poor', 'a workable', 'a good', 'a very good', 'the best'];
+
 const heroPhoto = {
   src: '/images/wuling.jpg',
   alt: 'The pavilion at the top of Wuling Pass, Taiwan',
   location: 'Wuling, Taiwan',
+};
+
+const pins = destinations
+  .filter((d) => d.data.map)
+  .map((d) => ({
+    type: 'base',
+    name: d.data.title,
+    lat: d.data.map!.center[0],
+    lng: d.data.map!.center[1],
+    note: d.data.country,
+  }));
+
+const world = {
+  center: [24, 80] as [number, number],
+  zoom: 3,
+  places: pins,
 };
 ---
 
@@ -60,9 +79,7 @@ const heroPhoto = {
       </p>
       <div class="actions">
         <a class="btn solid" href="/find/">Find a trip</a>
-        <a class="btn on-dark" href={`/destinations/${featured.data.path}/`}>
-          Read the {featured.data.title} brief
-        </a>
+        <a class="btn on-dark" href="/explore/">Open the map</a>
       </div>
       <p style="font-size:.7rem; color:rgba(255,255,255,.62); margin:.9rem 0 0;">
         Photo: Ryan Wei, CC BY-SA 2.0, via Wikimedia Commons.
@@ -72,28 +89,65 @@ const heroPhoto = {
 
   <section class="band" style="padding:0;">
     <div class="wrap" style="padding:0;">
-      <div class="strip">
+      <div class="strip" data-reveal>
         <div><span class="k">Highest road</span><span class="v">3,275 m</span></div>
         <div><span class="k">Longest coast day</span><span class="v">180 km</span></div>
-        <div><span class="k">Destinations</span><span class="v">{destinations.length}</span></div>
+        <div><span class="k">Places briefed</span><span class="v">{destinations.length}</span></div>
         <div><span class="k">Tours sold</span><span class="v">None</span></div>
       </div>
     </div>
   </section>
 
-  <section class="band topo">
+  <section class="band soft">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
-          <span class="eyebrow">Start with a feeling</span>
+          <span class="eyebrow">Start with where</span>
+          <h2>Four places. One map.</h2>
+        </div>
+        <a class="more" href="/explore/">Explore all →</a>
+      </div>
+      <p class="lede" data-reveal>
+        Every brief starts with geography: where the airport is, where you sleep, where the road
+        goes. Open a pin, or open the map full screen.
+      </p>
+      <div data-reveal>
+        <Map
+          map={world}
+          title="Where the briefs are"
+          caption="Pin positions are destination centres. The full map adds airports, bases, climbs, shops and cafés for each place."
+          height={430}
+        />
+      </div>
+      <div class="grid four" style="margin-top:1.2rem;">
+        {
+          destinations.map((d) => (
+            <a class="card card--plain" href={`/destinations/${d.data.path}/`} data-reveal>
+              <span class="meta">{d.data.country}</span>
+              <h3 style="margin:.25rem 0 .3rem;">{d.data.title}</h3>
+              <p style="margin:0; color:var(--muted); font-size:.9rem;">{d.data.headline}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band topo ink">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow" style="color:var(--accent);">Start with a feeling</span>
           <h2>What kind of ride are you after?</h2>
         </div>
-        <a class="more" href="/routes/">All routes →</a>
+        <a class="more" href="/routes/" style="color:#fff; border-color:rgba(255,255,255,.5);"
+          >All routes →</a
+        >
       </div>
       <div class="grid four">
         {
           VIBE_ORDER.map((v) => (
-            <a class="vibe-tile" href={`/rides/${v}/`}>
+            <a class="vibe-tile" href={`/rides/${v}/`} data-reveal>
               <span class="vibe-kicker">
                 <span class="dot" style={`background:${VIBES[v].colour}`} />
                 {VIBES[v].short}
@@ -107,10 +161,10 @@ const heroPhoto = {
     </div>
   </section>
 
-  <section class="band soft" style="border-top:2px solid var(--frame);">
+  <section class="band">
     <div class="wrap">
       <div class="grid two" style="align-items:center;">
-        <div>
+        <div data-reveal>
           <span class="eyebrow">Featured brief</span>
           <h2>{featured.data.title}</h2>
           <p class="lede" style="max-width:36ch;">{featured.data.headline}</p>
@@ -130,10 +184,10 @@ const heroPhoto = {
           </p>
           <a class="btn" href={`/destinations/${featured.data.path}/`}>Read the brief</a>
         </div>
-        <div class="card" style="padding:18px; display:block;">
+        <div class="card card--plain" data-reveal>
           <p class="eyebrow" style="margin-bottom:.6rem;">When to go</p>
           <MonthGrid scores={featured.data.monthScores} notes={featured.data.monthNotes} />
-          <p style="font-size:.85rem; color:var(--mute); margin:.9rem 0 0;">
+          <p style="font-size:.85rem; color:var(--muted); margin:.9rem 0 0;">
             {months[nowMonth]} is {verdicts[featured.data.monthScores[nowMonth]]} month to ride
             {featured.data.title}.
           </p>
@@ -144,16 +198,16 @@ const heroPhoto = {
 
   <section class="quote-band">
     <div class="wrap">
-      <blockquote>
+      <blockquote data-reveal>
         You can ride from a beach to a <em>3,275 m pass</em> and be back for dinner.
       </blockquote>
       <cite>Taiwan brief — the reason it is first</cite>
     </div>
   </section>
 
-  <section class="band">
+  <section class="band soft">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Three rides to start with</h2>
         <a class="more" href="/routes/">All routes →</a>
       </div>
@@ -175,38 +229,53 @@ const heroPhoto = {
     </div>
   </section>
 
-  <section class="band soft">
+  <section class="band">
     <div class="wrap">
       <div class="grid two" style="align-items:center;">
-        <div>
-          <span class="eyebrow">Do it yourself</span>
-          <h2>Build the ride before you book the flight.</h2>
+        <div data-reveal>
+          <span class="eyebrow">First-hand</span>
+          <h2>Field notes, not marketing.</h2>
           <p style="color:var(--muted); max-width:46ch;">
-            Six steps: pick the base, find the airport, put the climb in the middle, find the shop
-            that will rescue you, and leave a day spare for weather. The planning page has the
-            checklist and a map of the things that matter.
+            A brief is what the research says. A field note is what happened: the date, the
+            weather, the road that was closed, the base that was worth it. The two never blur.
           </p>
-          <a class="btn" href="/plan/">Plan your own ride</a>
+          <div class="actions">
+            <a class="btn" href="/reports/">Read the field notes</a>
+            <a class="btn ghost" href="/contribute/">Contribute one</a>
+          </div>
         </div>
-        <div class="card card--plain">
-          <h3 style="margin-top:0;">The short version</h3>
-          <ol style="margin:0 0 0 1.1rem; padding:0; color:var(--muted);">
-            <li>Choose the month, not the destination.</li>
-            <li>Base within 20 km of the first climb.</li>
-            <li>Know the airport-to-bed transfer with a bike box.</li>
-            <li>Find the bike shop before you need it.</li>
-            <li>Ride the big day second, not first.</li>
-            <li>Keep one spare day for weather.</li>
-          </ol>
+        <div data-reveal>
+          {
+            reviews.length > 0 ? (
+              <div class="grid" style="gap:.9rem;">
+                {reviews.slice(0, 2).map((r) => (
+                  <a class="card card--plain" href={`/reports/${r.id}/`}>
+                    <span class="meta">{r.data.kind === 'base' ? 'Base review' : 'Trip report'}</span>
+                    <h3 style="margin:.25rem 0 .3rem;">{r.data.title}</h3>
+                    <p style="margin:0; color:var(--muted); font-size:.9rem;">{r.data.summary}</p>
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <div class="card card--plain">
+                <span class="meta">Empty, honestly</span>
+                <h3 style="margin:.3rem 0 .5rem;">No field notes published yet.</h3>
+                <p style="margin:0; color:var(--muted);">
+                  The first will be Taiwan, when the riding is done and the dates are real. Until
+                  then, the briefs say exactly what they are: research, not a trip report.
+                </p>
+              </div>
+            )
+          }
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band">
+  <section class="band soft">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Guides</h2>
+      <div class="section-head" data-reveal>
+        <h2>Learn the logistics</h2>
         <a class="more" href="/guides/">All guides →</a>
       </div>
       <div class="grid">
@@ -226,9 +295,39 @@ const heroPhoto = {
     </div>
   </section>
 
-  <section class="band topo">
+  <section class="band ink">
     <div class="wrap">
-      <div class="prose">
+      <div class="grid two" style="align-items:center;">
+        <div data-reveal>
+          <span class="eyebrow" style="color:var(--accent);">Join the community</span>
+          <h2 style="max-width:16ch;">One email a month. One place, properly.</h2>
+          <p style="color:rgba(255,255,255,.7); max-width:44ch;">
+            The brief that changed, the road that reopened, the field note that was just written.
+            No countdowns, no “10 secret climbs”.
+          </p>
+          <div class="actions">
+            <a class="btn solid" href="/community/">Join the list</a>
+            <a class="btn on-dark" href="/contribute/">Send a correction</a>
+          </div>
+        </div>
+        <div data-reveal>
+          <blockquote
+            style="margin:0; font-size:clamp(1.4rem,2.6vw,2rem); line-height:1.2; letter-spacing:-.02em; color:rgba(255,255,255,.9);"
+          >
+            “The best trip research is a person telling you which road to skip.”
+          </blockquote>
+          <cite
+            style="display:block; margin-top:1.2rem; font-style:normal; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.45);"
+            >The editorial rule</cite
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="prose" data-reveal>
         <h2>What this site is, and isn't</h2>
         <p>
           samuraibike is an independent guide. We don't sell tours, we don't take a commission on

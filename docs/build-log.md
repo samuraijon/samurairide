@@ -349,3 +349,64 @@ Adopted from `shared/brand/tokens.json` v3.2:
   through `getStaysSafe()` returns `[]` and lets the destination page show the honest
   "being verified" notice instead.
 - Sitemap replaced with a custom endpoint so `noindex` pages are not submitted.
+
+## 2026-12-06 — Information architecture rebuild
+
+Requested: study Epic Road Rides, rebuild the hierarchy to be better than it, add the pages a real
+publisher has (about, contact, community, work with us, press, terms, privacy, cookies,
+disclosure, partner policy), make maps a first-class surface, and replace the house style with a
+premium 2027 look (Apple / Tesla / Xiaomi references).
+
+### Research
+
+- Read `epicroadrides.com` section by section. Their model: one hero statement, a spotlight
+  destination, a four-filter trip finder (content type, country, Go, map/list), nine equally
+  weighted category tiles, an “Other Useful Stuff” block, a named team, an email capture, a
+  partner logo wall, then legal. URLs are taxonomy-first
+  (`/cycling-blog/category/where-to-ride/multi-day-routes/`).
+- `cyclingdestination.com` now resolves to a GoDaddy domain-for-sale page (checked 2026-12-06).
+  The site that popularised the country + month finder is offline at that address.
+- Full findings, the new sitemap and the design rationale are in `docs/ia.md`.
+
+### What changed
+
+- **New architecture.** Place-first instead of post-first: `/explore/` is a full-screen map,
+  destinations, routes, climbs, field notes, guides and wiki hang off places. Five nav groups,
+  each with a mega-panel; the flat pill nav is gone.
+- **New pages.** `/explore/`, `/contact/`, `/community/`, `/work-with-us/`, `/press/`, `/terms/`,
+  `/cookies/`. Privacy, disclosure, partner policy and about rewritten to match; all five legal
+  pages share `components/Legal.astro` with a sticky legal nav and a visible “working draft”
+  status.
+- **Design system.** `global.css` rewritten: ink canvas `#0A0A0B`, paper `#F5F5F7`, one accent
+  (`#C8F14A`), DINish at five weights with real `@font-face` declarations restored, display type to
+  `8.4vw`, hairlines instead of 2 px frames, 18 px radii, the four-stop glow removed. Old class
+  names kept so every existing page inherits the new shell.
+- **Homepage hierarchy.** Full-bleed hero → world map with real pins → four mood chapters →
+  featured brief with the month grid → quote band → route rail → field notes (honest empty
+  state) → guides → community → what the site is.
+- **Chrome.** Dark translucent sticky header, mega panels with a featured card, full-screen mobile
+  sheet led by “Find a trip”, five-column footer sitemap including every legal page.
+- **Motion.** Reveal-on-scroll guarded by a `js` class so no-JS readers see everything, and
+  disabled under `prefers-reduced-motion`.
+
+### Known issues / next
+
+- The contact address (`hello@samuraibike.com`) is a **placeholder**; confirm the mailbox before
+  launch or replace it on `/contact/`, `/community/`, `/terms/`, `/privacy/` and `/press/`.
+- Legal pages are working drafts and need review in the operator's jurisdiction.
+- `/explore/` pins sit at destination centres; at world zoom Girona and Mallorca overlap. Cluster
+  by country once there are more places, or open at a continent-level zoom.
+- Map tiles are still `tile.openstreetmap.org`, which is development-only. Move to a paid provider
+  before launch (open question 6.2 in `docs/sources.md`).
+- Community signup is a `mailto:` join while the list is small. Replace with a real provider and
+  update `/cookies/` at the same time.
+
+### Verification
+
+- `bun run build` — 44 pages, exit 0.
+- New routes built: `/explore/`, `/contact/`, `/community/`, `/work-with-us/`, `/press/`,
+  `/terms/`, `/cookies/`; sitemap includes them.
+- Browser check on the running dev server: home at 1440 and 390, `/explore/` map with four pins,
+  `/cookies/`, `/about/`. Mega-menu markup, footer sitemap and mobile menu present.
+- Not checked: every page at every breakpoint, the mega panel against a live hover in all
+  browsers, and the legal content against a lawyer.

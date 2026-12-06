@@ -1,0 +1,204 @@
+# Information architecture and design direction
+
+Written 2026-12-06, after reading Epic Road Rides' homepage and sitemap structure, and checking
+Cycling Destination.
+
+---
+
+## 1. What the reference sites actually do
+
+### Epic Road Rides
+
+Homepage, top to bottom:
+
+1. Hero statement: “Everything you need to plan your next cycling trip”, with a one-line intro
+   and a named author.
+2. “Spotlight on” one destination.
+3. **Where do you want to ride?** — a filter: content type (destination guides, multi-day
+   routes, events, organised trips), country select, Go, and a Map/List toggle.
+4. **Get Inspired** — nine category tiles (Inspiration, Organised trips, Multi-day routes,
+   Off-road, Leisure, Road rides, Events, Family, Best bike hotels).
+5. **Other Useful Stuff** — How to plan, What to pack, Join our community, Contributors.
+6. “Hello!” — the team, the mission, a link to Meet the team.
+7. Email capture offering a free “top 5 road cycling destinations” guide.
+8. Partner logo wall (tourism boards, tour operators) — the commercial engine.
+9. Newsletter / buy-us-a-coffee / socials.
+10. Legal: terms, privacy, cookie policy, disclosure policy, company number, registered address.
+
+URL patterns: `/destinations/cycling-spain/cycling-in-catalonia-lleida/`,
+`/cycling-blog/category/where-to-ride/multi-day-routes/`, `/get-involved/about-us/`,
+`/get-involved/join-our-community/`, `/contributors/`, `/terms-of-website-use/`.
+
+**What it does well:** breadth is obvious in ten seconds; the filter makes a big library feel
+navigable; a named human and a mission build trust; the partner wall is explicit.
+
+**What it does badly:** the IA is a blog with a filter bolted on. Categories overlap
+(Where to ride → Off-road / Leisure / Road rides / Events / Family), URLs are three levels of
+taxonomy before you reach a place, the map toggle is a list in disguise, there are no
+first-hand field notes, no structured route data, and the homepage is a wall of equally-weighted
+tiles — nothing is allowed to be the most important thing.
+
+### Cycling Destination
+
+`cyclingdestination.com` now resolves to a GoDaddy “this domain is for sale” page (checked
+2026-12-06). The site that popularised the country + month finder is no longer online at that
+address. Two consequences: the interaction pattern is worth keeping, and the niche has a gap
+where a well-built site used to be.
+
+### The patterns worth stealing
+
+- A **trip finder** as the primary interaction, not a sidebar.
+- **Country-level organisation** for destinations.
+- **Explicit partnership** signals (`Work with us`, partner logos, labelled commercial content).
+- A **human** behind the site, named, with a mission.
+- **Legal furniture** that a real publisher has: terms, privacy, cookies, disclosure.
+
+### The patterns worth beating
+
+- Blog taxonomies pretending to be navigation.
+- Ten equal tiles and no hierarchy.
+- Filter results that are lists of links, not answers.
+- No maps of the actual places (airports, bases, shops, cafés).
+- No distinction between “someone wrote this” and “someone rode this”.
+
+---
+
+## 2. samuraibike: the architecture
+
+Three ideas drive it.
+
+1. **Place-first, not post-first.** The unit is a place, not an article. Everything hangs off a
+   destination: routes, climbs, bases, field notes, guides.
+2. **Map as a first-class surface.** A full-viewport map is a top-level page, not a widget.
+3. **Two kinds of truth.** The brief (what to expect, researched) and the field note (what
+   happened, ridden). They never blur.
+
+### Sitemap
+
+```
+/                          Home
+/explore/                  Full-screen map + filters (the front door for browsing)
+/destinations/             All places, A–Z
+/destinations/[path]/      Place brief: season, bases, routes, beds, access, cost, map
+/routes/                   Route library, filterable by vibe
+/routes/[slug]/            Route: stats, profile, map, notes
+/climbs/                   Climbs index
+/climbs/[slug]/            Climb profile
+/rides/[vibe]/             Four mood collections (hype, hipster, offbeat, mainstream)
+/guides/                   How to plan, logistics, costs
+/guides/[slug]/
+/reports/                  Field notes: trip reports + base reviews
+/reports/[slug]/
+/wiki/                     A–Z index + wanted articles
+/plan/                     Six-step planning tool with a worked example
+/find/                     Trip finder (month + discipline + level)
+/credits/                  Photography, terrain, type, data
+
+About
+/about/                    Who, why, how we verify
+/contact/                  How to reach us
+/community/                Join the community (newsletter, corrections, contributions)
+/work-with-us/             Partnerships, advertising, sponsored trips — policy first
+/press/                    In the news and press kit
+
+Legal
+/terms/                    Website terms
+/privacy/                  Privacy policy
+/cookies/                  Cookie policy + what we actually set
+/disclosure/               Affiliate and commercial disclosure
+/partner-policy/           Rules for partners
+```
+
+### Navigation model
+
+A slim fixed bar, Apple-style: five text items, one accent action.
+
+| Item | Panel contents |
+|---|---|
+| Explore | Map, all destinations, by vibe, trip finder |
+| Routes | Library, climbs, planning tool |
+| Field notes | Trip reports, base reviews, contribute |
+| Learn | Guides, wiki, how we verify |
+| About | About, contact, community, work with us, press |
+| **Find a trip** (accent) | — |
+
+Panels are full-width, four columns with a featured card, and open on hover *and* focus. Mobile
+is a full-height sheet, not a cramped dropdown.
+
+### Homepage hierarchy
+
+Deliberately unequal — one thing is allowed to dominate.
+
+1. **Full-bleed hero.** One place, one sentence, two actions.
+2. **The map.** “Start with where.” An embedded map with real pins, not a picture of a map.
+3. **Three ways in.** Riding moods as full-bleed chapters, not nine tiles.
+4. **The featured place.** One destination given a magazine spread.
+5. **The library.** A horizontal rail of routes with real numbers.
+6. **Field notes.** Proof that someone rides this.
+7. **Community.** Newsletter + corrections, no dark patterns.
+8. **Footer sitemap** — every page reachable in one click, including legal.
+
+### What “better than Epic” means, concretely
+
+| Epic Road Rides | Here |
+|---|---|
+| Blog categories three levels deep | `/destinations/taiwan/` — one level |
+| Filter returns links | Filter returns a recommendation with reasons |
+| No map of the place | Map with airport, bases, climbs, shops, cafés |
+| “We cycled it” in prose | Dated field notes, separate from the brief |
+| Partner logos on the homepage | Partnership policy published before the logos |
+| Newsletter popup | A signup that explains exactly what arrives |
+
+---
+
+## 3. Visual direction
+
+The brief: Apple / Tesla / Xiaomi, 2027, not a CMS.
+
+**Principles**
+
+1. **One idea per screen.** Full-viewport sections, generous negative space, no dense bands.
+2. **Type does the work.** Display sizes up to ~9vw, tracking tight (-0.04em), body 17–18px at
+   1.6. One family (DINish), five weights, no decoration.
+3. **Photography full-bleed, never boxed** inside a border on the hero.
+4. **One accent.** Electric lime `#C8F14A` on ink, forest `#0F5C45` for links on paper. The
+   four-stop glow is retired — gradients date fast.
+5. **Motion is a hint, not a performance.** 200–400ms, ease-out, reveal-on-scroll, honour
+   `prefers-reduced-motion`.
+6. **Chrome recedes.** Translucent header, hairline rules, no drop shadows on text blocks.
+
+**Palette**
+
+| Token | Value | Use |
+|---|---|---|
+| Ink | `#0A0A0B` | Dark sections, text |
+| Paper | `#F5F5F7` | Page background |
+| White | `#FFFFFF` | Cards, panels |
+| Muted | `#6E6E73` | Secondary text |
+| Line | `#D8D8DE` | Hairlines |
+| Accent | `#C8F14A` | Primary action, small highlights |
+| Forest | `#0F5C45` | Links, quiet emphasis |
+| Terrain | `#7D9D8E` at 6–10% | Background contours only |
+
+**Type scale**
+
+| Role | Size |
+|---|---|
+| Display | `clamp(3rem, 9vw, 8rem)` |
+| H1 | `clamp(2.4rem, 5.5vw, 4.5rem)` |
+| H2 | `clamp(1.7rem, 3vw, 2.75rem)` |
+| H3 | `1.15rem` |
+| Body | `1.0625rem` |
+| Caption | `0.75rem`, tracked |
+
+---
+
+## 4. Build order
+
+1. Design tokens + global CSS rewrite (same class contract, new look).
+2. Header with mega-menu, footer sitemap.
+3. Homepage.
+4. Explore map page.
+5. Company pages: about, contact, community, work-with-us, press.
+6. Legal: terms, cookies; restyle privacy, disclosure, partner policy.
+7. Verify every route, contrast, mobile widths, reduced motion.

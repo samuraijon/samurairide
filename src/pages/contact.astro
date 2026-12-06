@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+---
+
+<Base
+  title="Contact — corrections, partnerships and press | samuraibike"
+  description="How to reach samuraibike: corrections and editorial, partnerships, press, and everything else. One address, routed by subject line."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Contact', path: '/contact/' },
+    ],
+    Astro.site
+  )}
+>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Home</a> / Contact</nav>
+      <p class="kicker">Contact</p>
+      <h1 style="max-width:14ch;">One address. Four subjects.</h1>
+      <p class="lede">
+        There is no contact form, no ticket number and no chatbot. Email reaches a person; the
+        subject line decides who reads it.
+      </p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:hello@samuraibike.com">hello@samuraibike.com</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:1rem;">
+    <div class="wrap">
+      <div class="grid two">
+        <div data-reveal>
+          <span class="eyebrow">Corrections and editorial</span>
+          <h2 style="font-size:1.6rem;">Something wrong on a page?</h2>
+          <p style="color:var(--muted);">
+            A closed road, a changed gradient, a hotel that no longer takes bikes. Tell us what is
+            wrong and — if you can — where the right answer comes from. Corrections get a date on
+            the page.
+          </p>
+          <a
+            class="more"
+            href="mailto:hello@samuraibike.com?subject=Correction%3A%20page%20name"
+            >Email a correction →</a
+          >
+        </div>
+        <div data-reveal>
+          <span class="eyebrow">Contributions</span>
+          <h2 style="font-size:1.6rem;">Ridden somewhere we haven't?</h2>
+          <p style="color:var(--muted);">
+            Field notes are the part of this site that cannot be researched. If you have dates,
+            photographs and a route, we want to read it. Guidelines are on the contribution page.
+          </p>
+          <a class="more" href="/contribute/">How to contribute →</a>
+        </div>
+        <div data-reveal>
+          <span class="eyebrow">Partnerships</span>
+          <h2 style="font-size:1.6rem;">Tourism boards, operators, brands.</h2>
+          <p style="color:var(--muted);">
+            We work with a small number of partners whose places we would ride anyway. Nothing is
+            paid per ranking. Read the policy before you pitch.
+          </p>
+          <a class="more" href="/work-with-us/">Work with us →</a>
+        </div>
+        <div data-reveal>
+          <span class="eyebrow">Press</span>
+          <h2 style="font-size:1.6rem;">Writing about cycling travel?</h2>
+          <p style="color:var(--muted);">
+            Facts, boilerplate and image licensing are on the press page. For interviews, use the
+            same address with “Press” in the subject.
+          </p>
+          <a class="more" href="/press/">Press page →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="grid two" style="align-items:center;">
+        <div data-reveal>
+          <span class="eyebrow">What to expect</span>
+          <h2>Slow, but read.</h2>
+          <p style="color:var(--muted); max-width:44ch;">
+            This is a small independent site, not a support desk. Most emails get a reply within a
+            few working days. Corrections jump the queue. Pitches that ignore the partner policy
+            usually do not get one.
+          </p>
+        </div>
+        <div class="card card--plain" data-reveal>
+          <h3 style="margin-top:0;">Before you write</h3>
+          <ul class="list-clean">
+            <li><span class="dot" style="background:var(--forest);"></span> Check the page status — draft means draft.</li>
+            <li><span class="dot" style="background:var(--forest);"></span> One topic per email, in the subject line.</li>
+            <li><span class="dot" style="background:var(--forest);"></span> No attachments over 10 MB without asking.</li>
+            <li><span class="dot" style="background:var(--forest);"></span> We do not accept guest posts with paid links.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

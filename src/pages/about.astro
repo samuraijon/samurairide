@@ -14,64 +14,168 @@ import { breadcrumbs } from '../lib/seo';
     Astro.site
   )}
 >
-  <div class="wrap">
-    <nav class="crumbs"><a href="/">Home</a> / About</nav>
-    <section class="hero" style="padding-bottom:1rem;">
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Home</a> / About</nav>
       <p class="kicker">About</p>
-      <h1>Independent, and deliberately small.</h1>
-    </section>
-
-    <div class="prose">
-      <p>
-        samuraibike answers one question properly: <em>should I ride here, this month, at my
-        level, and what will it cost?</em> Not "here are 40 amazing destinations". Not a
-        booking funnel.
+      <h1 style="max-width:16ch;">Independent, and deliberately small.</h1>
+      <p class="lede" style="margin-top:1rem;">
+        samuraibike answers one question properly: should I ride here, this month, at my level, and
+        what will it cost? Not “40 amazing destinations”. Not a booking funnel.
       </p>
+      <div class="actions">
+        <a class="btn" href="/explore/">See the places</a>
+        <a class="btn ghost" href="/contact/">Contact us</a>
+      </div>
+    </div>
+  </section>
 
-      <h2>What this site is</h2>
-      <p>
-        A set of trip briefs. Each destination gets a verdict, a twelve-month riding calendar,
-        ranked base towns, a route ladder from easy to brutal, climbs with real gradients, and a
-        cost breakdown. Routes get stats, elevation profiles and notes on the things that decide
-        your day: traffic, surface, water, bailouts.
-      </p>
+  <section class="band" style="padding-top:1rem;">
+    <div class="wrap">
+      <div class="strip" data-reveal>
+        <div><span class="k">Places briefed</span><span class="v">4</span></div>
+        <div><span class="k">Tours sold</span><span class="v">0</span></div>
+        <div><span class="k">Paid rankings</span><span class="v">0</span></div>
+        <div><span class="k">Founded</span><span class="v">2026</span></div>
+      </div>
+    </div>
+  </section>
 
-      <h2>What it isn't</h2>
-      <p>
-        It isn't a tour operator. Nothing on this site is for sale, no trip is being sold, and no
-        guiding is offered. If you want a tour, there are good operators out there — this site
-        exists to help you judge them, not to sell you one.
-      </p>
-      <p>
-        It also isn't a review farm. There are four destinations because four is what can be
-        ridden and checked properly. The list grows when the riding is done, not when the keyword
-        research says so.
-      </p>
+  <section class="band soft">
+    <div class="wrap">
+      <div class="grid two">
+        <div data-reveal>
+          <span class="eyebrow">Why this exists</span>
+          <h2>Most cycling travel content is written to sell you something.</h2>
+        </div>
+        <div class="prose" data-reveal>
+          <p>
+            Search for a cycling destination and you get a listicle, a tourism board, or a tour
+            operator's itinerary. What you rarely get is the boring, decisive information: which
+            month the pass is actually open, which base saves you an hour of driving, which road
+            has traffic after 09:00, and what a week really costs.
+          </p>
+          <p>
+            So each place here gets a brief: a verdict, a twelve-month riding calendar, ranked
+            bases, a route ladder, climbs with real gradients, access with a bike box, and a cost
+            breakdown. Four places, done properly, beats four hundred plausible ones.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <h2>How verification works</h2>
-      <p>Every page carries a status:</p>
-      <ul>
-        <li><strong>Verified</strong> — ridden or driven by us, with a date. Distances, gradients and access confirmed.</li>
-        <li><strong>In progress</strong> — the month grid and bases are written; routes and stays are being checked.</li>
-        <li><strong>Draft</strong> — a working page. Figures are approximate. Do not plan a trip around it.</li>
-      </ul>
-      <p>
-        Draft pages are marked <code>noindex</code> and excluded from search until they are
-        finished. We would rather publish four real briefs than four hundred plausible ones.
-      </p>
-
-      <h2>How it pays for itself</h2>
-      <p>
-        Affiliate links (accommodation, bike hire, insurance), clearly labelled, and later display
-        advertising. Sponsorship is always labelled as such and never buys a ranking or a verdict.
-        <a href="/disclosure/">The full disclosure is here</a>.
-      </p>
-
-      <h2>Corrections</h2>
-      <p>
-        Roads close, hotels change hands, and gradients get re-measured. If something here is
-        wrong, tell us and it gets fixed with a date. That is the whole quality system.
+  <section class="band" id="verification">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Verification</span>
+          <h2>Three statuses, honestly applied.</h2>
+        </div>
+      </div>
+      <div class="grid three">
+        <div class="card card--plain" data-reveal>
+          <span class="badge live">Verified</span>
+          <h3 style="margin:.7rem 0 .3rem;">Ridden or driven</h3>
+          <p style="color:var(--muted); margin:0;">
+            Checked on the ground, with a date. Distances, gradients and access confirmed. The date
+            is printed on the page.
+          </p>
+        </div>
+        <div class="card card--plain" data-reveal>
+          <span class="badge writing">In progress</span>
+          <h3 style="margin:.7rem 0 .3rem;">Partly checked</h3>
+          <p style="color:var(--muted); margin:0;">
+            The month grid and bases are written. Routes and stays are being checked. The page says
+            which parts are still open.
+          </p>
+        </div>
+        <div class="card card--plain" data-reveal>
+          <span class="badge draft">Draft</span>
+          <h3 style="margin:.7rem 0 .3rem;">Research only</h3>
+          <p style="color:var(--muted); margin:0;">
+            A working page. Figures are approximate. Marked <code>noindex</code> and excluded from
+            search until finished. Do not plan a trip around it.
+          </p>
+        </div>
+      </div>
+      <p class="cap" style="margin-top:1.2rem;">
+        A brief is never presented as a trip report. Riding is documented separately, in
+        <a href="/reports/">field notes</a>, with dates.
       </p>
     </div>
-  </div>
+  </section>
+
+  <section class="band soft" id="standards">
+    <div class="wrap">
+      <div class="grid two">
+        <div data-reveal>
+          <span class="eyebrow">Standards</span>
+          <h2>What we will and won't do.</h2>
+        </div>
+        <div class="prose" data-reveal>
+          <h3 style="margin-top:0;">We will</h3>
+          <ul>
+            <li>say when a place is overrated, crowded or not worth the flight;</li>
+            <li>date every check and label every draft;</li>
+            <li>label affiliate links and sponsored content on the page, not in a footer;</li>
+            <li>publish a correction with a date when we get something wrong.</li>
+          </ul>
+          <h3>We won't</h3>
+          <ul>
+            <li>sell a place in a ranking or a verdict;</li>
+            <li>publish a destination we have not researched to insert links;</li>
+            <li>use “we rode this” for research we have not ridden;</li>
+            <li>use AI to invent routes, gradients, prices or reviews.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="corrections">
+    <div class="wrap">
+      <div class="grid two" style="align-items:center;">
+        <div data-reveal>
+          <span class="eyebrow">Corrections</span>
+          <h2>The quality system is an inbox.</h2>
+          <p style="color:var(--muted); max-width:44ch;">
+            Roads close, hotels change hands, gradients get re-measured. If something here is
+            wrong, tell us and it gets fixed with a date. That is the whole system — and it is why
+            pages show when they were last checked.
+          </p>
+          <a class="btn" href="mailto:hello@samuraibike.com?subject=Correction">Send a correction</a>
+        </div>
+        <div class="card card--plain" data-reveal>
+          <span class="eyebrow" style="margin-bottom:.5rem;">How it is built</span>
+          <h3 style="margin-top:0;">Open data, open credits.</h3>
+          <p style="color:var(--muted);">
+            Terrain backgrounds are generated from SRTM elevation and OpenStreetMap roads. Maps use
+            OpenStreetMap. Photography is CC0, CC BY or CC BY-SA, credited per image. Type is DINish
+            under the SIL Open Font License.
+          </p>
+          <a class="more" href="/credits/">Every credit and licence →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="prose" data-reveal>
+        <h2>How it pays for itself</h2>
+        <p>
+          Labelled affiliate links — accommodation, bike hire, insurance — and later display
+          advertising. Sponsorship is always labelled, and never buys a ranking or a verdict.
+          <a href="/disclosure/">The full disclosure is here</a>.
+        </p>
+        <h2>Who writes it</h2>
+        <p>
+          samuraibike is written and maintained by one rider, with contributions from people who
+          know a place better than we do. Contributors are credited on the note they wrote. If you
+          want to add one, <a href="/contribute/">the contribution page explains how</a>.
+        </p>
+      </div>
+    </div>
+  </section>
 </Base>

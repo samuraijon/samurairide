@@ -4,6 +4,7 @@ import { getReviewsSafe } from '../lib/content';
 
 const STATIC_PAGES = [
   '/',
+  '/explore/',
   '/destinations/',
   '/routes/',
   '/climbs/',
@@ -13,9 +14,15 @@ const STATIC_PAGES = [
   '/wiki/',
   '/contribute/',
   '/about/',
+  '/contact/',
+  '/community/',
+  '/work-with-us/',
+  '/press/',
   '/credits/',
+  '/terms/',
   '/disclosure/',
   '/privacy/',
+  '/cookies/',
   '/partner-policy/',
 ];
 

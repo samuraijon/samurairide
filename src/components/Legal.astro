@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  kicker: string;
+  updated: string;
+  current: string;
+}
+
+const { title, description, kicker, updated, current } = Astro.props;
+
+const links = [
+  { href: '/terms/', label: 'Terms of use' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/cookies/', label: 'Cookies' },
+  { href: '/disclosure/', label: 'Disclosure' },
+  { href: '/partner-policy/', label: 'Partner policy' },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: kicker, path: current },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap legal">
+    <nav class="crumbs"><a href="/">Home</a> / {kicker}</nav>
+    <header class="legal-head">
+      <h1>{title}</h1>
+      <p class="legal-meta">Last updated {updated} · Working draft, pending legal review</p>
+    </header>
+    <div class="legal-grid">
+      <aside class="legal-nav">
+        <h2>Legal</h2>
+        <ul>
+          {
+            links.map((l) => (
+              <li>
+                <a href={l.href} aria-current={current === l.href ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+      <article class="prose">
+        <slot />
+      </article>
+    </div>
+  </div>
+</Base>

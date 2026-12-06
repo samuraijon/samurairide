@@ -1,54 +1,66 @@
 ---
-import Base from '../layouts/Base.astro';
-import { breadcrumbs } from '../lib/seo';
+import Legal from '../components/Legal.astro';
 ---
 
-<Base
-  title="Partner policy — sponsored content rules | samuraibike"
+<Legal
+  title="What sponsorship can and cannot buy"
   description="How sponsorship works at samuraibike: always labelled, never buys a verdict or a ranking, and the route is always ridden."
-  jsonLd={breadcrumbs(
-    [
-      { name: 'Home', path: '/' },
-      { name: 'Partner policy', path: '/partner-policy/' },
-    ],
-    Astro.site
-  )}
+  kicker="Partner policy"
+  updated="6 December 2026"
+  current="/partner-policy/"
 >
-  <div class="wrap">
-    <nav class="crumbs"><a href="/">Home</a> / Partner policy</nav>
-    <section class="hero" style="padding-bottom:1rem;">
-      <p class="kicker">Partner policy</p>
-      <h1>What sponsorship can and cannot buy.</h1>
-    </section>
+  <p>
+    Tourism boards, bike hotels and tour operators sometimes pay for coverage. That is a normal
+    part of travel publishing, and it is fine — as long as the reader always knows. This page is
+    the contract, in public, before any money changes hands.
+  </p>
 
-    <div class="prose">
-      <p>
-        Tourism boards, bike hotels and tour operators sometimes pay for coverage. That is a
-        normal part of travel publishing, and it is fine — as long as the reader always knows.
-      </p>
+  <h2>The rules</h2>
+  <ul>
+    <li>Every paid page is labelled at the top, in plain language, before the content.</li>
+    <li>Sponsorship never changes a verdict, a ranking or a month score.</li>
+    <li>We do not publish a destination we have not researched, even if it is paid for.</li>
+    <li>If a place is bad, the brief says so. A partner who wants that removed is not a partner.</li>
+    <li>Affiliate links are separate from sponsorship and are disclosed separately.</li>
+    <li>No copy approval, no preview of the verdict, no “final sign-off”.</li>
+  </ul>
 
-      <h2>The rules</h2>
-      <ul>
-        <li>Every paid page is labelled at the top, in plain language, before the content.</li>
-        <li>Sponsorship never changes a verdict, a ranking or a month score.</li>
-        <li>We do not publish a destination we have not ridden, even if it is paid for.</li>
-        <li>If a place is bad, the brief says so. A partner who wants that removed is not a partner.</li>
-        <li>Affiliate links are separate from sponsorship and are disclosed separately.</li>
-      </ul>
+  <h2>What partners get</h2>
+  <ul>
+    <li>A verified brief for their region, with routes and stays they can point visitors to.</li>
+    <li>Accurate, dated content that keeps working after the campaign ends.</li>
+    <li>Corrections credit: when your team fixes a fact, the page says who checked it.</li>
+    <li>No fake enthusiasm, which is the only reason anyone trusts the page.</li>
+  </ul>
 
-      <h2>What partners get</h2>
-      <ul>
-        <li>A verified brief for their region, with routes and stays they can point visitors to.</li>
-        <li>Accurate, dated content that keeps working after the campaign ends.</li>
-        <li>No fake enthusiasm, which is the only reason anyone trusts the page.</li>
-      </ul>
+  <h2>What we won't do</h2>
+  <ul>
+    <li>Publish a “guide” that is really an advert with a byline.</li>
+    <li>Hide a commercial relationship in a footer.</li>
+    <li>Take payment for a route recommendation.</li>
+    <li>Run a press trip that buys a month score or a base ranking.</li>
+    <li>Remove a documented downside because it is commercially inconvenient.</li>
+  </ul>
 
-      <h2>What we won't do</h2>
-      <ul>
-        <li>Publish a "guide" that is really an advert with a byline.</li>
-        <li>Hide a commercial relationship in a footer.</li>
-        <li>Take payment for a route recommendation.</li>
-      </ul>
-    </div>
-  </div>
-</Base>
+  <h2>How a partnership runs</h2>
+  <ol>
+    <li>You describe the place, the season and what is genuinely good — and what is not.</li>
+    <li>We decide whether we would ride it ourselves. If not, we decline and say why.</li>
+    <li>We scope the brief, the research and the cost. Rates are quoted per project.</li>
+    <li>Research and riding happen independently of your marketing calendar.</li>
+    <li>Publication carries the label. Corrections are welcome; approvals are not.</li>
+  </ol>
+
+  <h2>What we need</h2>
+  <p>
+    Facts and access — to the roads, the bases, the shops and the people who know the closures.
+    Not copy. Not a shot list. Not a schedule that assumes good weather.
+  </p>
+
+  <h2>Questions</h2>
+  <p>
+    <a href="mailto:hello@samuraibike.com?subject=Partnership">hello@samuraibike.com</a> with
+    “Partnership” in the subject. Read <a href="/work-with-us/">work with us</a> first; it will save
+    us both an email.
+  </p>
+</Legal>

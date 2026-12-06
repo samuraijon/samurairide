@@ -34,18 +34,18 @@ const area = `${line} L${W},${H} L0,${H} Z`;
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Elevation profile">
         <defs>
           <linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#a8431f" stop-opacity="0.28" />
-            <stop offset="100%" stop-color="#a8431f" stop-opacity="0.02" />
+            <stop offset="0%" stop-color="#0f5c45" stop-opacity="0.26" />
+            <stop offset="100%" stop-color="#0f5c45" stop-opacity="0.02" />
           </linearGradient>
         </defs>
         <path d={area} fill="url(#elevFill)" />
-        <path d={line} fill="none" stroke="#a8431f" stroke-width="2" stroke-linejoin="round" />
+        <path d={line} fill="none" stroke="#0f5c45" stroke-width="2" stroke-linejoin="round" />
         <line
           x1="0"
           y1={H - PAD}
           x2={W}
           y2={H - PAD}
-          stroke="#dcd8c6"
+          stroke="#d8d8de"
           stroke-width="1"
         />
       </svg>

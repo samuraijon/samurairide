@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Map from '../components/Map.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../lib/seo';
+
+const destinations = await getCollection('destinations');
+
+const pins = destinations
+  .filter((d) => d.data.map)
+  .map((d) => ({
+    type: 'base',
+    name: d.data.title,
+    lat: d.data.map!.center[0],
+    lng: d.data.map!.center[1],
+    note: d.data.country,
+  }));
+
+const map = {
+  center: [24, 80] as [number, number],
+  zoom: 3,
+  places: pins,
+};
+
+const month = new Date().getMonth();
+const verdict = (score: number) =>
+  ['closed', 'poor', 'workable', 'good', 'very good', 'prime'][score] ?? 'unknown';
+---
+
+<Base
+  title="Explore the map — every cycling place we brief | samuraibike"
+  description="A map of every destination samuraibike has briefed, with the month, the bases, the climbs and the logistics behind each pin."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Explore', path: '/explore/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="explore">
+    <aside class="explore-panel">
+      <p class="kicker">Explore</p>
+      <h1>Where do you want to ride?</h1>
+      <p class="lede">
+        Every pin is a place with a full brief: season, bases, routes, beds, access and cost.
+      </p>
+
+      <div class="filters" style="margin:1rem 0 1.4rem;">
+        <a class="filter" href="/find/">Trip finder</a>
+        <a class="filter" href="/rides/hype/">By mood</a>
+      </div>
+
+      <ul class="explore-list">
+        {
+          destinations.map((d) => (
+            <li>
+              <a href={`/destinations/${d.data.path}/`}>
+                <span>
+                  <strong>{d.data.title}</strong>
+                  <br />
+                  <span style="color:var(--muted); font-size:.8rem;">
+                    {d.data.country} · {verdict(d.data.monthScores[month])} this month
+                  </span>
+                </span>
+                <span>{d.data.status === 'live' ? 'Live' : 'Draft'}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p style="font-size:.78rem; color:var(--muted); margin-top:1.4rem;">
+        {destinations.length} places briefed. The list grows when the riding is checked, not when
+        the keyword research says so.
+      </p>
+    </aside>
+
+    <div class="explore-map">
+      <Map map={map} title="Every briefed place" height={720} />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+---
+
+<Base
+  title="Press — facts, boilerplate and contact | samuraibike"
+  description="Press information for samuraibike: what the site is, key facts, how to credit photography, and how to reach us."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Press', path: '/press/' },
+    ],
+    Astro.site
+  )}
+>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Home</a> / Press</nav>
+      <p class="kicker">Press</p>
+      <h1 style="max-width:15ch;">The short version, for people on deadline.</h1>
+      <p class="lede">
+        Everything below is free to quote with attribution. Images are openly licensed — credit
+        the photographer and the licence, not us.
+      </p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:hello@samuraibike.com?subject=Press">Press enquiries</a>
+        <a class="btn ghost" href="/credits/">Image licences</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:1rem;">
+    <div class="wrap">
+      <div class="grid two">
+        <div data-reveal>
+          <span class="eyebrow">Boilerplate</span>
+          <h2 style="font-size:1.7rem;">About samuraibike</h2>
+          <p style="color:var(--muted);">
+            samuraibike is an independent cycling travel publication. It publishes destination
+            briefs — when to go, where to base, what to ride, where to sleep, what it costs — and
+            separates researched briefs from first-hand field notes. It does not sell tours, take
+            bookings, or accept payment for rankings. Founded in 2026, it covers a deliberately
+            small number of places, checked properly.
+          </p>
+        </div>
+        <div class="card card--plain" data-reveal>
+          <h3 style="margin-top:0;">Key facts</h3>
+          <table class="table-plain">
+            <tbody>
+              <tr><td>Founded</td><td>2026</td></tr>
+              <tr><td>Model</td><td>Independent editorial, labelled affiliates</td></tr>
+              <tr><td>Places briefed</td><td>4, growing on verification</td></tr>
+              <tr><td>Tours sold</td><td>None</td></tr>
+              <tr><td>Paid rankings</td><td>None, at any price</td></tr>
+              <tr><td>Maps</td><td>OpenStreetMap contributors</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="coverage">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">In the news</span>
+          <h2>Coverage.</h2>
+        </div>
+      </div>
+      <div class="card card--plain" data-reveal>
+        <p style="margin:0; color:var(--muted);">
+          No coverage yet. When there is, it will be listed here with the outlet and the date —
+          including anything critical. We are not going to pad this page with “as seen in” logos
+          for places that have not written about us.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="grid three">
+        <div data-reveal>
+          <span class="eyebrow">Using our words</span>
+          <h3>Text</h3>
+          <p style="color:var(--muted);">
+            Quote up to 150 words with a link and “samuraibike”. Longer excerpts need permission.
+            Editorial text is CC BY-SA 4.0, so reuse carries the same licence.
+          </p>
+        </div>
+        <div data-reveal>
+          <span class="eyebrow">Using our images</span>
+          <h3>Photography</h3>
+          <p style="color:var(--muted);">
+            We do not own most of the photographs. Each is CC0, CC BY or CC BY-SA and credited on
+            the page and in the <a href="/credits/">credits</a>. Follow that licence; do not credit
+            samuraibike for an image we did not take.
+          </p>
+        </div>
+        <div data-reveal>
+          <span class="eyebrow">Name and marks</span>
+          <h3>Logo</h3>
+          <p style="color:var(--muted);">
+            The samuraibike wordmark is available on request for editorial use. Do not alter it,
+            recolour it, or use it to imply endorsement of a product or trip.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="prose" data-reveal>
+        <h2>Interviews and data</h2>
+        <p>
+          For interviews, comment on cycling travel or access to the destination data behind a
+          brief, email <a href="mailto:hello@samuraibike.com?subject=Press">hello@samuraibike.com</a>
+          with “Press” in the subject and your deadline. We will tell you honestly if we cannot
+          help in time.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

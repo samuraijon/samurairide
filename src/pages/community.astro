@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+---
+
+<Base
+  title="Join the community — one email a month | samuraibike"
+  description="The samuraibike list: one email a month with the brief that changed, the road that reopened and the field note just written. Plus how to contribute and follow by RSS."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Community', path: '/community/' },
+    ],
+    Astro.site
+  )}
+>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Home</a> / Community</nav>
+      <p class="kicker">Community</p>
+      <h1 style="max-width:18ch;">The people who tell us we're wrong.</h1>
+      <p class="lede">
+        A small list, one email a month, and an open invitation to correct the record. No forum, no
+        gamification, no “community” that is really a marketing funnel.
+      </p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:1rem;">
+    <div class="wrap">
+      <div class="grid two">
+        <div data-reveal>
+          <span class="eyebrow">The list</span>
+          <h2>One email a month. One place, properly.</h2>
+          <p style="color:var(--muted);">
+            What arrives: the brief that changed, a road that reopened, a field note just written,
+            and occasionally a correction we got wrong. Nothing else. No countdowns, no “10 secret
+            climbs”, no daily drip.
+          </p>
+          <p style="color:var(--muted);">
+            The list is run by hand while the site is young. Send an email with “Join” in the
+            subject and you are on it. Unsubscribe by replying “Stop” — no link to hunt for.
+          </p>
+          <div class="actions">
+            <a class="btn solid" href="mailto:hello@samuraibike.com?subject=Join">Join the list</a>
+            <a class="btn ghost" href="/rss.xml">Follow by RSS</a>
+          </div>
+          <p class="cap" style="margin-top:1rem;">
+            Your address is used for the list and nothing else. See the
+            <a href="/privacy/">privacy policy</a>.
+          </p>
+        </div>
+        <div class="card card--plain" data-reveal>
+          <span class="eyebrow" style="margin-bottom:.5rem;">What you get</span>
+          <ul class="list-clean">
+            <li><span class="dot" style="background:var(--accent);"></span> The month's new or updated brief.</li>
+            <li><span class="dot" style="background:var(--accent);"></span> A field note, when there is one.</li>
+            <li><span class="dot" style="background:var(--accent);"></span> Corrections worth knowing about.</li>
+            <li><span class="dot" style="background:var(--accent);"></span> No sponsor slot. Ever.</li>
+          </ul>
+          <p class="cap" style="margin-top:1rem;">
+            One email a month is the promise. If it becomes two, that is a bug.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Take part</span>
+          <h2>Three ways in.</h2>
+        </div>
+      </div>
+      <div class="grid three">
+        <div class="card card--plain" data-reveal>
+          <h3 style="margin-top:0;">Correct us</h3>
+          <p style="color:var(--muted);">
+            The most useful thing you can send. A closed road, a changed gradient, a base that has
+            gone downhill. Corrections are published with a date.
+          </p>
+          <a class="more" href="mailto:hello@samuraibike.com?subject=Correction">Email a correction →</a>
+        </div>
+        <div class="card card--plain" data-reveal>
+          <h3 style="margin-top:0;">Write a field note</h3>
+          <p style="color:var(--muted);">
+            Dates, weather, the road that was closed, the base that was worth it. If you rode it
+            and can show it, we will consider it.
+          </p>
+          <a class="more" href="/contribute/">Contribution guidelines →</a>
+        </div>
+        <div class="card card--plain" data-reveal>
+          <h3 style="margin-top:0;">Point at a place</h3>
+          <p style="color:var(--muted);">
+            Somewhere we should brief next? Tell us why it is worth the flight — and what is wrong
+            with it. The second part matters more.
+          </p>
+          <a class="more" href="/wiki/#wanted">The wanted list →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ink">
+    <div class="wrap">
+      <blockquote
+        style="margin:0; max-width:22ch; font-size:clamp(1.8rem,4vw,3.2rem); line-height:1.08; letter-spacing:-.035em;"
+        data-reveal
+      >
+        “A community that only agrees with you is an audience.”
+      </blockquote>
+      <p style="color:rgba(255,255,255,.6); margin-top:1.4rem; max-width:44ch;">
+        The list exists to make the briefs more accurate, not to make us feel good.
+      </p>
+    </div>
+  </section>
+</Base>
