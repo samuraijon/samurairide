@@ -1,0 +1,210 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../lib/seo';
+
+const destinations = await getCollection('destinations');
+const data = destinations.map((d) => ({
+  title: d.data.title,
+  path: `/destinations/${d.data.path}/`,
+  country: d.data.country,
+  monthScores: d.data.monthScores,
+  disciplines: d.data.disciplines,
+  levels: d.data.levels,
+  costLow: d.data.dailyCost.low,
+  costHigh: d.data.dailyCost.high,
+  currency: d.data.dailyCost.currency,
+  status: d.data.status,
+  summary: d.data.summary,
+}));
+---
+
+<Base
+  title="Find a cycling trip — match month, level and budget | samuraibike"
+  description="Tell us when you can travel, what you ride, your level and your budget. Get the destinations that actually fit, with a reason for each."
+  noindex={true}
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Find a trip', path: '/find/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / Find a trip</nav>
+    <section class="hero" style="padding-bottom:0.5rem;">
+      <p class="kicker">Trip finder</p>
+      <h1>Tell us your constraints. We'll tell you where to go.</h1>
+      <p class="lede">
+        No "top 10" listicles. Pick a month, a bike, a level and a budget, and we'll rank the
+        destinations that fit — with the reason, or an honest "nothing fits".
+      </p>
+    </section>
+
+    <form class="find-form" id="find-form">
+      <div class="field">
+        <label for="month">When</label>
+        <select id="month" name="month">
+          <option value="1">January</option>
+          <option value="2">February</option>
+          <option value="3">March</option>
+          <option value="4">April</option>
+          <option value="5">May</option>
+          <option value="6">June</option>
+          <option value="7">July</option>
+          <option value="8">August</option>
+          <option value="9">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="discipline">What you ride</label>
+        <select id="discipline" name="discipline">
+          <option value="any">Any</option>
+          <option value="road">Road</option>
+          <option value="gravel">Gravel</option>
+          <option value="mtb">MTB</option>
+          <option value="family">Family / easy</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="level">Your level</label>
+        <select id="level" name="level">
+          <option value="any">Any</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="budget">Per day</label>
+        <select id="budget" name="budget">
+          <option value="any">Any budget</option>
+          <option value="low">Under €100</option>
+          <option value="mid">€100–150</option>
+          <option value="high">Over €150</option>
+        </select>
+      </div>
+    </form>
+
+    <section aria-live="polite">
+      <h2 style="font-size:1.3rem; margin-bottom:.2rem;">Your matches</h2>
+      <p style="font-size:.86rem; color:var(--muted); margin-bottom:1rem;" id="find-note">
+        Ranked by month, discipline, level and budget.
+      </p>
+      <div id="find-results"></div>
+    </section>
+
+    <section class="section">
+      <div class="draft-banner" style="background:var(--paper-2); border-color:var(--rule); color:var(--muted);">
+        <strong>How this works.</strong> The finder ranks only destinations that have a brief on
+        the site. As more briefs are completed, more results appear. It never invents a place to
+        fill the list.
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="find-data" is:inline set:html={JSON.stringify(data)} />
+
+  <script>
+    const raw = document.getElementById('find-data');
+    const DEST = raw ? JSON.parse(raw.textContent || '[]') : [];
+    const monthEl = document.getElementById('month');
+    const disciplineEl = document.getElementById('discipline');
+    const levelEl = document.getElementById('level');
+    const budgetEl = document.getElementById('budget');
+    const resultsEl = document.getElementById('find-results');
+    const noteEl = document.getElementById('find-note');
+
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const BUDGET_LABEL = { low: 'under €100 a day', mid: '€100–150 a day', high: 'over €150 a day' };
+
+    function scoreDestination(d, month, discipline, level, budget) {
+      let score = 0;
+      const reasons = [];
+      const monthScore = d.monthScores[month - 1] ?? 0;
+      score += monthScore * 10;
+      if (monthScore >= 4) reasons.push(`${MONTHS[month - 1]} is prime season`);
+      else if (monthScore === 3) reasons.push(`${MONTHS[month - 1]} works, with caveats`);
+      else if (monthScore === 0) reasons.push(`${MONTHS[month - 1]} is the wrong month`);
+
+      if (discipline !== 'any') {
+        if (d.disciplines.includes(discipline)) {
+          score += 20;
+          reasons.push(`${discipline} riding is covered`);
+        } else {
+          score -= 30;
+          reasons.push(`no ${discipline} routes yet`);
+        }
+      }
+      if (level !== 'any') {
+        if (d.levels.includes(level)) {
+          score += 10;
+          reasons.push(`suitable for ${level} riders`);
+        } else {
+          score -= 10;
+          reasons.push(`better for ${d.levels.join(' / ')} riders`);
+        }
+      }
+      if (budget !== 'any') {
+        if (budget === 'low' && d.costLow <= 100) {
+          score += 10;
+          reasons.push(`fits ${BUDGET_LABEL[budget]}`);
+        } else if (budget === 'mid' && d.costLow <= 150) {
+          score += 10;
+          reasons.push(`fits ${BUDGET_LABEL[budget]}`);
+        } else if (budget === 'high') {
+          score += 5;
+          reasons.push('no budget constraint');
+        } else {
+          score -= 10;
+          reasons.push(`likely over ${d.currency} ${d.costLow} a day`);
+        }
+      }
+      return { ...d, score, reasons };
+    }
+
+    function render() {
+      const month = Number(monthEl.value);
+      const discipline = disciplineEl.value;
+      const level = levelEl.value;
+      const budget = budgetEl.value;
+
+      const ranked = DEST.map((d) => scoreDestination(d, month, discipline, level, budget)).sort(
+        (a, b) => b.score - a.score
+      );
+
+      const best = ranked[0];
+      if (!best || best.score < 20) {
+        resultsEl.innerHTML = `<div class="result"><div><h3>Nothing fits those constraints yet.</h3><p>The honest answer: no destination on the site matches that combination of month, bike, level and budget. Try widening the month or the budget.</p></div></div>`;
+        noteEl.textContent = 'No match.';
+        return;
+      }
+
+      noteEl.textContent = `${ranked.length} destination${ranked.length === 1 ? '' : 's'} on the site, ranked for ${MONTHS[month - 1]}.`;
+      resultsEl.innerHTML = ranked
+        .slice(0, 4)
+        .map(
+          (d) => `
+          <div class="result">
+            <div>
+              <h3><a href="${d.path}">${d.title}</a></h3>
+              <p>${d.country} · ${d.reasons.join(' · ')}</p>
+            </div>
+            <span class="score">${d.currency} ${d.costLow}–${d.costHigh}/day</span>
+          </div>`
+        )
+        .join('');
+    }
+
+    [monthEl, disciplineEl, levelEl, budgetEl].forEach((el) => {
+      if (el) el.addEventListener('change', render);
+    });
+
+    if (monthEl) monthEl.value = String(new Date().getMonth() + 1);
+    render();
+  </script>
+</Base>

@@ -1,0 +1,252 @@
+---
+import Base from '../../layouts/Base.astro';
+import MonthGrid from '../../components/MonthGrid.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+import { getCollection, render } from 'astro:content';
+import { getStaysSafe } from '../../lib/content';
+import { breadcrumbs, articleLd } from '../../lib/seo';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const destinations = await getCollection('destinations');
+  return destinations.map((dest) => ({
+    params: { path: dest.data.path },
+    props: { dest },
+  }));
+}
+
+interface Props {
+  dest: CollectionEntry<'destinations'>;
+}
+
+const { dest } = Astro.props;
+const d = dest.data;
+const { Content } = await render(dest);
+
+const routes = (await getCollection('routes'))
+  .filter((r) => r.data.destination === dest.id)
+  .sort((a, b) => a.data.difficulty - b.data.difficulty);
+
+const climbs = (await getCollection('climbs')).filter((c) => c.data.destination === dest.id);
+const stays = (await getStaysSafe()).filter((s) => s.data.destination === dest.id);
+const guides = (await getCollection('guides')).filter((g) => g.data.destination === dest.id);
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Destinations', path: '/destinations/' },
+  { name: d.title, path: `/destinations/${d.path}/` },
+];
+
+const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
+---
+
+<Base
+  title={`Cycling in ${d.title}: when to go, routes, stays and costs | samuraibike`}
+  description={d.summary}
+  noindex={d.noindex}
+  ogType="article"
+  jsonLd={[
+    articleLd({
+      site: Astro.site,
+      path: `/destinations/${d.path}/`,
+      title: `Cycling in ${d.title}`,
+      description: d.summary,
+      type: 'Place',
+      updated: d.verifiedAt ?? undefined,
+    }),
+    breadcrumbs(crumbs, Astro.site),
+  ]}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/destinations/">Destinations</a> / {d.title}
+    </nav>
+
+    <header class="hero" style="padding-bottom:0.5rem;">
+      <p class="kicker">{d.country}{d.region ? ` · ${d.region}` : ''}</p>
+      <h1>Cycling in {d.title}</h1>
+      <p class="lede">{d.headline}</p>
+      <p style="max-width:62ch; color:var(--ink-soft);">{d.summary}</p>
+    </header>
+
+    <DraftBanner verifiedAt={d.verifiedAt} status={d.status} what={d.title} />
+
+    <section class="section" style="border-top:none; padding-top:0;">
+      <div class="verdict">
+        <div>
+          <h3>Best for</h3>
+          <ul>{d.bestFor.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Avoid if</h3>
+          <ul>{d.avoidIf.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+
+      <h2>When to go</h2>
+      <p style="max-width:60ch; color:var(--muted); font-size:.94rem;">
+        Scored for weather, crowds and road conditions. Hover or tap a month for the note.
+      </p>
+      <MonthGrid scores={d.monthScores} notes={d.monthNotes} />
+
+      <ul class="list-clean" style="margin:.9rem 0 0; font-size:.9rem; color:var(--muted);">
+        {
+          Object.entries(d.monthNotes).map(([m, note]) => (
+            <li><strong style="color:var(--ink); font-weight:600; min-width:7rem;">{[
+              'January','February','March','April','May','June','July','August','September','October','November','December'
+            ][Number(m) - 1]}</strong> <span>{note}</span></li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Where to base</h2>
+      <table class="table-plain">
+        <thead>
+          <tr><th>Base</th><th>Why</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+          {
+            d.bases.map((base) => (
+              <tr>
+                <td><strong>{base.name}</strong></td>
+                <td>
+                  {base.why}
+                  {base.bikeStorage && (
+                    <div style="font-size:.82rem; color:var(--muted); margin-top:.3rem;">
+                      Bike storage: {base.bikeStorage}
+                    </div>
+                  )}
+                </td>
+                <td style="white-space:nowrap;">{base.priceBand}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    {
+      routes.length > 0 && (
+        <section class="section">
+          <div class="section-head">
+            <h2>The route ladder</h2>
+            <a class="more" href="/routes/">All routes →</a>
+          </div>
+          <div class="grid">
+            {routes.map((route) => (
+              <a class="card" href={`/routes/${route.id}/`}>
+                <span class="meta" style="margin:0; padding:0;">
+                  {difficultyName[route.data.difficulty]} · {route.data.surface}
+                </span>
+                <h3>{route.data.title}</h3>
+                <p>{route.data.summary}</p>
+                <span class="meta">
+                  {route.data.distanceKm} km · {route.data.ascentM.toLocaleString()} m ascent
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      climbs.length > 0 && (
+        <section class="section">
+          <h2>Climbs</h2>
+          <ul class="list-clean">
+            {climbs.map((climb) => (
+              <li>
+                <a href={`/climbs/${climb.id}/`}><strong>{climb.data.title}</strong></a>
+                <span style="font-size:.86rem; color:var(--muted);">
+                  {climb.data.lengthKm} km · {climb.data.avgGrade}% avg · {climb.data.summitM} m
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="section">
+      <h2>Where to sleep</h2>
+      {
+        stays.length > 0 ? (
+          <table class="table-plain">
+            <thead><tr><th>Place</th><th>Type</th><th>Bikes</th><th>Price</th></tr></thead>
+            <tbody>
+              {stays.map((stay) => (
+                <tr>
+                  <td><strong>{stay.data.name}</strong><div style="font-size:.84rem; color:var(--muted);">{stay.data.note}</div></td>
+                  <td>{stay.data.type}</td>
+                  <td>{stay.data.bikeStorage ? 'Storage' : '—'}{stay.data.workshop ? ' + workshop' : ''}</td>
+                  <td>{stay.data.priceBand}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <div class="draft-banner">
+            <strong>Stays are being verified.</strong> We only list accommodation we have checked
+            for bike storage and access, so this section stays empty until the visits are done —
+            rather than padding it with booking-site scrapes.
+          </div>
+        )
+      }
+    </section>
+
+    <section class="section">
+      <h2>Getting there</h2>
+      <table class="table-plain">
+        <thead><tr><th>Airport</th><th>Code</th><th>Transfer</th></tr></thead>
+        <tbody>
+          {
+            d.airports.map((airport) => (
+              <tr>
+                <td>{airport.name}</td>
+                <td style="font-family:var(--mono); font-size:.82rem;">{airport.code}</td>
+                <td>{airport.transfer}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>What it costs</h2>
+      <div class="stats">
+        <div class="stat"><span class="k">Per day, per person</span><span class="v">{d.dailyCost.currency} {d.dailyCost.low}–{d.dailyCost.high}</span></div>
+        <div class="stat"><span class="k">Basis</span><span class="v" style="font-family:var(--sans); font-size:.92rem; line-height:1.4;">{d.dailyCost.basis}</span></div>
+      </div>
+      <p style="font-size:.9rem; color:var(--muted);">
+        See the full breakdown in <a href="/guides/what-a-cycling-holiday-costs/">what a cycling holiday actually costs</a>.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <Content />
+      </div>
+    </section>
+
+    {
+      guides.length > 0 && (
+        <section class="section">
+          <h2>Guides for {d.title}</h2>
+          <div class="grid">
+            {guides.map((guide) => (
+              <a class="card" href={`/guides/${guide.id}/`}>
+                <span class="meta" style="margin:0; padding:0;">{guide.data.category}</span>
+                <h3>{guide.data.title}</h3>
+                <p>{guide.data.summary}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>

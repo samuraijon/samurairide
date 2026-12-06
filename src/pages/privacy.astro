@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+---
+
+<Base
+  title="Privacy — what samuraibike collects"
+  description="What data samuraibike collects, what it does not, and how analytics and affiliate cookies work."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Privacy', path: '/privacy/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / Privacy</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Privacy</p>
+      <h1>The short version: very little.</h1>
+    </section>
+
+    <div class="prose">
+      <p>
+        This is a static site. There is no account system, no comment section, and no database of
+        users. We do not ask for your name, email or payment details.
+      </p>
+
+      <h2>Analytics</h2>
+      <p>
+        Traffic is measured with a privacy-focused, cookieless analytics service that records
+        aggregate page views and referrers. It does not build a profile of you or track you across
+        other sites.
+      </p>
+
+      <h2>Affiliate links</h2>
+      <p>
+        When you click an affiliate link, the destination provider (for example a booking site)
+        may set its own cookies so that a resulting booking is attributed. Those cookies are
+        controlled by that provider, not by us. See <a href="/disclosure/">the disclosure</a>.
+      </p>
+
+      <h2>Advertising</h2>
+      <p>
+        If display advertising is introduced, the ad network may use cookies or similar
+        technologies. Where the law requires it, you will be asked for consent first, and you can
+        change or withdraw that consent at any time.
+      </p>
+
+      <h2>Hosting</h2>
+      <p>
+        The site is served by a global CDN. Standard server logs (IP address, user agent, requested
+        URL) may be retained briefly for security and abuse prevention.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this page, or a request to correct content, can be sent through the
+        contact details on the about page.
+      </p>
+
+      <p style="font-size:.86rem; color:var(--muted);">
+        <em>This page is a working draft and should be reviewed against the law of the country
+        you operate from before launch.</em>
+      </p>
+    </div>
+  </div>
+</Base>

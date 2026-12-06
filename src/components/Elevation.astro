@@ -1,0 +1,58 @@
+---
+interface Props {
+  profile: number[];
+  ascentM?: number;
+  caption?: string;
+}
+
+const { profile, ascentM, caption } = Astro.props;
+const hasProfile = profile.length > 1;
+
+const W = 640;
+const H = 150;
+const PAD = 10;
+
+const min = hasProfile ? Math.min(...profile) : 0;
+const max = hasProfile ? Math.max(...profile) : 1;
+const range = max - min || 1;
+
+const points = hasProfile
+  ? profile.map((v, i) => {
+      const x = (i / (profile.length - 1)) * W;
+      const y = H - PAD - ((v - min) / range) * (H - PAD * 2);
+      return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+    })
+  : [];
+
+const line = points.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x},${y}`).join(' ');
+const area = `${line} L${W},${H} L0,${H} Z`;
+---
+
+{
+  hasProfile && (
+    <figure class="elevation">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Elevation profile">
+        <defs>
+          <linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b0401c" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#b0401c" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        <path d={area} fill="url(#elevFill)" />
+        <path d={line} fill="none" stroke="#b0401c" stroke-width="2" stroke-linejoin="round" />
+        <line
+          x1="0"
+          y1={H - PAD}
+          x2={W}
+          y2={H - PAD}
+          stroke="#ddd6c3"
+          stroke-width="1"
+        />
+      </svg>
+      <figcaption class="cap">
+        {caption ?? 'Elevation profile'} · {Math.round(min)} m to {Math.round(max)} m
+        {ascentM ? ` · ${ascentM.toLocaleString()} m total ascent` : ''} · illustrative
+      </figcaption>
+    </figure>
+  )
+}

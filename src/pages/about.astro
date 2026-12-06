@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+---
+
+<Base
+  title="About samuraibike — who writes this and how it is checked"
+  description="An independent cycling trip-brief site. No tours sold, no paid rankings, every route dated and checked."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / About</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">About</p>
+      <h1>Independent, and deliberately small.</h1>
+    </section>
+
+    <div class="prose">
+      <p>
+        samuraibike answers one question properly: <em>should I ride here, this month, at my
+        level, and what will it cost?</em> Not "here are 40 amazing destinations". Not a
+        booking funnel.
+      </p>
+
+      <h2>What this site is</h2>
+      <p>
+        A set of trip briefs. Each destination gets a verdict, a twelve-month riding calendar,
+        ranked base towns, a route ladder from easy to brutal, climbs with real gradients, and a
+        cost breakdown. Routes get stats, elevation profiles and notes on the things that decide
+        your day: traffic, surface, water, bailouts.
+      </p>
+
+      <h2>What it isn't</h2>
+      <p>
+        It isn't a tour operator. Nothing on this site is for sale, no trip is being sold, and no
+        guiding is offered. If you want a tour, there are good operators out there — this site
+        exists to help you judge them, not to sell you one.
+      </p>
+      <p>
+        It also isn't a review farm. There are four destinations because four is what can be
+        ridden and checked properly. The list grows when the riding is done, not when the keyword
+        research says so.
+      </p>
+
+      <h2>How verification works</h2>
+      <p>Every page carries a status:</p>
+      <ul>
+        <li><strong>Verified</strong> — ridden or driven by us, with a date. Distances, gradients and access confirmed.</li>
+        <li><strong>In progress</strong> — the month grid and bases are written; routes and stays are being checked.</li>
+        <li><strong>Draft</strong> — a working page. Figures are approximate. Do not plan a trip around it.</li>
+      </ul>
+      <p>
+        Draft pages are marked <code>noindex</code> and excluded from search until they are
+        finished. We would rather publish four real briefs than four hundred plausible ones.
+      </p>
+
+      <h2>How it pays for itself</h2>
+      <p>
+        Affiliate links (accommodation, bike hire, insurance), clearly labelled, and later display
+        advertising. Sponsorship is always labelled as such and never buys a ranking or a verdict.
+        <a href="/disclosure/">The full disclosure is here</a>.
+      </p>
+
+      <h2>Corrections</h2>
+      <p>
+        Roads close, hotels change hands, and gradients get re-measured. If something here is
+        wrong, tell us and it gets fixed with a date. That is the whole quality system.
+      </p>
+    </div>
+  </div>
+</Base>

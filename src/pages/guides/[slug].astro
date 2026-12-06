@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { breadcrumbs, articleLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const g = guide.data;
+const { Content } = await render(guide);
+
+const destinations = await getCollection('destinations');
+const dest = g.destination ? destinations.find((d) => d.id === g.destination) : undefined;
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Guides', path: '/guides/' },
+  ...(dest ? [{ name: dest.data.title, path: `/destinations/${dest.data.path}/` }] : []),
+  { name: g.title, path: `/guides/${guide.id}/` },
+];
+---
+
+<Base
+  title={`${g.title} | samuraibike`}
+  description={g.summary}
+  noindex={Boolean(dest?.data.noindex)}
+  ogType="article"
+  jsonLd={[
+    articleLd({
+      site: Astro.site,
+      path: `/guides/${guide.id}/`,
+      title: g.title,
+      description: g.summary,
+      updated: g.updatedAt,
+      type: g.category === 'planning' ? 'HowTo' : 'Article',
+    }),
+    breadcrumbs(crumbs, Astro.site),
+  ]}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/guides/">Guides</a> /
+      {dest && <a href={`/destinations/${dest.data.path}/`}>{dest.data.title}</a>} / {g.title}
+    </nav>
+
+    <header class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">{g.category} · updated {g.updatedAt}</p>
+      <h1>{g.title}</h1>
+      <p class="lede">{g.summary}</p>
+    </header>
+
+    <article class="prose">
+      <Content />
+    </article>
+
+    {
+      dest && (
+        <p style="margin-top:2rem; font-size:.92rem;">
+          <a href={`/destinations/${dest.data.path}/`}>The full {dest.data.title} trip brief →</a>
+        </p>
+      )
+    }
+  </div>
+</Base>

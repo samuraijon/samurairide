@@ -1,0 +1,24 @@
+---
+interface Props {
+  verifiedAt: string | null;
+  status?: 'draft' | 'writing' | 'live';
+  what?: string;
+}
+
+const { verifiedAt, status = 'draft', what = 'this page' } = Astro.props;
+---
+
+{
+  verifiedAt ? (
+    <p style="font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.4rem;">
+      Verified {verifiedAt}
+    </p>
+  ) : (
+    <div class="draft-banner">
+      <strong>{status === 'writing' ? 'Brief in progress.' : 'Unverified draft.'}</strong>{' '}
+      {status === 'writing'
+        ? `The month grid and base notes for ${what} are written; the route cards and stays are being ridden and checked.`
+        : `Distances, gradients and conditions on ${what} are approximate and have not been double-checked on the ground yet. Treat them as a starting point, not gospel.`}
+    </div>
+  )
+}

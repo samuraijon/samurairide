@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../../lib/seo';
+
+const climbs = (await getCollection('climbs')).sort(
+  (a, b) => b.data.summitM - a.data.summitM
+);
+---
+
+<Base
+  title="Cycling climbs — length, gradient, summit altitude | samuraibike"
+  description="Climb pages with length, average and maximum gradient, summit altitude and honest notes on surface, traffic and weather."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Climbs', path: '/climbs/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / Climbs</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Climbs</p>
+      <h1>The mountains, measured.</h1>
+      <p class="lede">Length, gradient, summit — and whether the road is worth the effort.</p>
+    </section>
+
+    <section class="section" style="border-top:none;">
+      <table class="table-plain">
+        <thead>
+          <tr><th>Climb</th><th>Length</th><th>Avg</th><th>Summit</th></tr>
+        </thead>
+        <tbody>
+          {
+            climbs.map((climb) => (
+              <tr>
+                <td>
+                  <a href={`/climbs/${climb.id}/`}><strong>{climb.data.title}</strong></a>
+                  <div style="font-size:.84rem; color:var(--muted);">{climb.data.summary}</div>
+                </td>
+                <td style="white-space:nowrap;">{climb.data.lengthKm} km</td>
+                <td>{climb.data.avgGrade}%</td>
+                <td style="white-space:nowrap;">{climb.data.summitM.toLocaleString()} m</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+  </div>
+</Base>

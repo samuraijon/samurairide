@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import MonthGrid from '../components/MonthGrid.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../lib/seo';
+
+const destinations = await getCollection('destinations');
+const featured = destinations.find((d) => d.id === 'taiwan') ?? destinations[0];
+const routes = (await getCollection('routes')).slice(0, 6);
+const guides = (await getCollection('guides')).slice(0, 3);
+const months = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+const now = months[new Date().getMonth()];
+---
+
+<Base
+  title="samuraibike — independent cycling trip briefs"
+  description="When to go, which base, which routes for your level, where to sleep and what it costs. Independent cycling destination briefs, ridden and checked."
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'samuraibike',
+      url: Astro.site?.toString(),
+    },
+    breadcrumbs([{ name: 'Home', path: '/' }], Astro.site),
+  ]}
+>
+  <section class="wrap hero">
+    <p class="kicker">Independent trip briefs · no tours sold</p>
+    <h1>Know the trip before you book the flight.</h1>
+    <p class="lede">
+      Which month, which base town, which routes for your legs, where to sleep with your bike,
+      and what the week actually costs.
+    </p>
+    <div class="actions">
+      <a class="btn" href="/find/">Find a trip</a>
+      <a class="btn ghost" href={`/destinations/${featured.data.path}/`}>Read the {featured.data.title} brief</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="feature">
+      <div>
+        <span class="eyebrow">Featured brief</span>
+        <h2>{featured.data.title}</h2>
+        <p>{featured.data.headline}</p>
+        <p style="font-size:.94rem; color: var(--muted);">{featured.data.summary}</p>
+        <p style="margin-bottom:1rem;">
+          <span class="badge draft">Draft</span>
+        </p>
+        <a class="btn ghost" href={`/destinations/${featured.data.path}/`}>Read the brief</a>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:.4rem;">When to go</p>
+        <MonthGrid scores={featured.data.monthScores} notes={featured.data.monthNotes} />
+        <p style="font-size:.84rem; color: var(--muted); margin-top:.8rem;">
+          {now} is {['a poor', 'a poor', 'a workable', 'a good', 'a very good', 'the best'][featured.data.monthScores[new Date().getMonth()]]} month to ride {featured.data.title}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">How a brief works</span>
+        <h2>Seven questions, one page</h2>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>1. Should you go?</h3><p>A verdict box: what it is best for, and who should avoid it.</p></div>
+      <div class="card"><h3>2. When?</h3><p>Twelve months scored for weather, crowds and road conditions.</p></div>
+      <div class="card"><h3>3. Where to base?</h3><p>Three towns, ranked, with price bands and bike storage.</p></div>
+      <div class="card"><h3>4. What to ride?</h3><p>A route ladder tagged by ability, distance and surface, with profiles.</p></div>
+      <div class="card"><h3>5. Where to sleep?</h3><p>Stays that actually take bikes, checked rather than scraped.</p></div>
+      <div class="card"><h3>6. How to get there?</h3><p>Airports, transfers with a bike box, trains that allow bikes.</p></div>
+      <div class="card"><h3>7. What does it cost?</h3><p>A real per-day budget, not a brochure price.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Route cards</h2>
+      <a class="more" href="/routes/">All routes →</a>
+    </div>
+    <div class="grid">
+      {
+        routes.map((route) => (
+          <a class="card" href={`/routes/${route.id}/`}>
+            <h3>{route.data.title}</h3>
+            <p>{route.data.summary}</p>
+            <span class="meta">
+              {route.data.distanceKm} km · {route.data.ascentM.toLocaleString()} m ·{' '}
+              {'●'.repeat(route.data.difficulty)}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Guides</h2>
+      <a class="more" href="/guides/">All guides →</a>
+    </div>
+    <div class="grid">
+      {
+        guides.map((guide) => (
+          <a class="card" href={`/guides/${guide.id}/`}>
+            <span class="meta" style="margin:0; padding:0;">{guide.data.category}</span>
+            <h3>{guide.data.title}</h3>
+            <p>{guide.data.summary}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="prose">
+      <h2>What this site is, and isn't</h2>
+      <p>
+        samuraibike is an independent guide. We don't sell tours, we don't take a commission on
+        your holiday, and we don't pretend every destination is amazing. If a place is
+        overrated, overcrowded or not worth the flight, the brief says so.
+      </p>
+      <p>
+        Some links are affiliate links — accommodation, bike hire, insurance. They are labelled,
+        and they cost you nothing. <a href="/disclosure/">How we make money</a>.
+      </p>
+    </div>
+  </section>
+</Base>

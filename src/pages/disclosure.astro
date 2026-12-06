@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+---
+
+<Base
+  title="Affiliate disclosure — how samuraibike makes money"
+  description="How samuraibike is funded: labelled affiliate links, display advertising and sponsorship, and what none of them are allowed to change."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Disclosure', path: '/disclosure/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / Disclosure</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Disclosure</p>
+      <h1>How this site makes money.</h1>
+    </section>
+
+    <div class="prose">
+      <p>
+        Some links on samuraibike are affiliate links. If you book accommodation, hire a bike or
+        buy insurance after clicking one, we may earn a commission. It costs you nothing extra —
+        you pay the provider's normal price.
+      </p>
+
+      <h2>What we do</h2>
+      <ul>
+        <li>Mark affiliate links with <code>rel="sponsored"</code> and open them in a new tab.</li>
+        <li>Put a visible label above any block of commercial links.</li>
+        <li>Show display advertising, once the site qualifies, in clearly marked slots.</li>
+        <li>Label sponsored or partner content at the top of the page.</li>
+      </ul>
+
+      <h2>What we don't do</h2>
+      <ul>
+        <li>Sell a place in a ranking, a verdict or a "best of" list.</li>
+        <li>Recommend a hotel, route or destination because it pays better.</li>
+        <li>Publish a page we have not ridden or checked in order to insert links.</li>
+      </ul>
+
+      <h2>Advertising</h2>
+      <p>
+        If display advertising is added, it will be served by an ad network and may use cookies.
+        Where required, you will be asked for consent before non-essential cookies are set. See
+        the <a href="/privacy/">privacy page</a>.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        If a commercial relationship is ever unclear on a page, that is a bug. Tell us and it gets
+        fixed.
+      </p>
+    </div>
+  </div>
+</Base>

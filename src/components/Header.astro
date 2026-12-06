@@ -1,0 +1,18 @@
+---
+const path = Astro.url.pathname;
+const current = (prefix: string) =>
+  path.startsWith(prefix) ? ('page' as const) : undefined;
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">samuraibike <span>trip briefs</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/destinations/" aria-current={current('/destinations')}>Destinations</a>
+      <a href="/routes/" aria-current={current('/routes')}>Routes</a>
+      <a href="/climbs/" aria-current={current('/climbs')}>Climbs</a>
+      <a href="/guides/" aria-current={current('/guides')}>Guides</a>
+      <a class="nav-cta" href="/find/">Find a trip</a>
+    </nav>
+  </div>
+</header>

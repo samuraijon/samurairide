@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../../lib/seo';
+
+const guides = await getCollection('guides');
+const categories = [...new Set(guides.map((g) => g.data.category))];
+---
+
+<Base
+  title="Cycling travel guides — planning, logistics, costs | samuraibike"
+  description="Practical guides to planning a cycling holiday: seasonality, travelling with a bike, and what it really costs."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / Guides</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Guides</p>
+      <h1>The boring bits, done properly.</h1>
+      <p class="lede">Seasonality, bike boxes, train rules and the money. The questions that decide whether the trip works.</p>
+    </section>
+
+    {
+      categories.map((category) => (
+        <section class="section">
+          <div class="section-head">
+            <h2 style="text-transform:capitalize;">{category}</h2>
+          </div>
+          <div class="grid">
+            {guides
+              .filter((g) => g.data.category === category)
+              .map((guide) => (
+                <a class="card" href={`/guides/${guide.id}/`}>
+                  <h3>{guide.data.title}</h3>
+                  <p>{guide.data.summary}</p>
+                  <span class="meta">Updated {guide.data.updatedAt}</span>
+                </a>
+              ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>

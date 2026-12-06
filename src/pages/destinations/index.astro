@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import MonthGrid from '../../components/MonthGrid.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../../lib/seo';
+
+const destinations = (await getCollection('destinations')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+---
+
+<Base
+  title="Cycling destinations — independent trip briefs | samuraibike"
+  description="Cycling destination briefs: when to go, where to base, which routes, where to sleep and what it costs. Written by riders, checked on the ground."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Destinations', path: '/destinations/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / Destinations
+    </nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Destinations</p>
+      <h1>Pick a place. Get the whole picture.</h1>
+      <p class="lede">Four destinations so far, done properly rather than 400 done badly.</p>
+    </section>
+
+    <section class="section" style="border-top:none;">
+      <div class="grid">
+        {
+          destinations.map((dest) => (
+            <a class="card" href={`/destinations/${dest.data.path}/`}>
+              <div style="display:flex; gap:.4rem; align-items:center;">
+                <span class={`badge ${dest.data.status === 'live' ? 'live' : 'draft'}`}>
+                  {dest.data.status === 'live' ? 'Verified' : dest.data.status === 'writing' ? 'In progress' : 'Draft'}
+                </span>
+                <span class="meta" style="margin:0; padding:0;">{dest.data.country}</span>
+              </div>
+              <h3>{dest.data.title}</h3>
+              <p>{dest.data.summary}</p>
+              <MonthGrid scores={dest.data.monthScores} compact />
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Base>

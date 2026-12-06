@@ -1,0 +1,32 @@
+---
+interface Props {
+  scores: number[];
+  notes?: Record<string, string>;
+  compact?: boolean;
+}
+
+const { scores, notes = {}, compact = false } = Astro.props;
+const labels = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const names = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+const word = ['Do not go', 'Poor', 'Workable', 'Good', 'Very good', 'Best'];
+---
+
+<div class="months" role="list" aria-label="Month-by-month riding conditions">
+  {
+    scores.map((score, i) => (
+      <div
+        class="month"
+        role="listitem"
+        data-score={String(score)}
+        title={`${names[i]}: ${word[score]}${notes[String(i + 1)] ? ' — ' + notes[String(i + 1)] : ''}`}
+      >
+        {!compact && <b>{labels[i]}</b>}
+        {!compact && <span class="sr-only">{names[i]}</span>}
+        {compact ? labels[i] : word[score].split(' ')[0]}
+      </div>
+    ))
+  }
+</div>

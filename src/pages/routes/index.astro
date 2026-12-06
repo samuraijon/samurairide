@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../../lib/seo';
+
+const routes = (await getCollection('routes')).sort(
+  (a, b) => b.data.distanceKm - a.data.distanceKm
+);
+const destinations = await getCollection('destinations');
+const nameFor = (id: string) => destinations.find((d) => d.id === id)?.data.title ?? id;
+const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
+---
+
+<Base
+  title="Cycling route library — stats, profiles and notes | samuraibike"
+  description="Route cards with distance, ascent, surface, difficulty, elevation profile and honest notes on traffic, gradients and when to ride them."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Routes', path: '/routes/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / Routes</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Route library</p>
+      <h1>Routes, with the numbers.</h1>
+      <p class="lede">Distance, ascent, surface and difficulty — plus the things that actually decide your day.</p>
+    </section>
+
+    <section class="section" style="border-top:none;">
+      <div class="grid">
+        {
+          routes.map((route) => (
+            <a class="card" href={`/routes/${route.id}/`}>
+              <span class="meta" style="margin:0; padding:0;">
+                {nameFor(route.data.destination)} · {route.data.surface}
+              </span>
+              <h3>{route.data.title}</h3>
+              <p>{route.data.summary}</p>
+              <span class="meta">
+                {route.data.distanceKm} km · {route.data.ascentM.toLocaleString()} m ·{' '}
+                {difficultyName[route.data.difficulty]}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Base>

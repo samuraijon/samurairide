@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+---
+
+<Base
+  title="Partner policy — sponsored content rules | samuraibike"
+  description="How sponsorship works at samuraibike: always labelled, never buys a verdict or a ranking, and the route is always ridden."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Partner policy', path: '/partner-policy/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / Partner policy</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Partner policy</p>
+      <h1>What sponsorship can and cannot buy.</h1>
+    </section>
+
+    <div class="prose">
+      <p>
+        Tourism boards, bike hotels and tour operators sometimes pay for coverage. That is a
+        normal part of travel publishing, and it is fine — as long as the reader always knows.
+      </p>
+
+      <h2>The rules</h2>
+      <ul>
+        <li>Every paid page is labelled at the top, in plain language, before the content.</li>
+        <li>Sponsorship never changes a verdict, a ranking or a month score.</li>
+        <li>We do not publish a destination we have not ridden, even if it is paid for.</li>
+        <li>If a place is bad, the brief says so. A partner who wants that removed is not a partner.</li>
+        <li>Affiliate links are separate from sponsorship and are disclosed separately.</li>
+      </ul>
+
+      <h2>What partners get</h2>
+      <ul>
+        <li>A verified brief for their region, with routes and stays they can point visitors to.</li>
+        <li>Accurate, dated content that keeps working after the campaign ends.</li>
+        <li>No fake enthusiasm, which is the only reason anyone trusts the page.</li>
+      </ul>
+
+      <h2>What we won't do</h2>
+      <ul>
+        <li>Publish a "guide" that is really an advert with a byline.</li>
+        <li>Hide a commercial relationship in a footer.</li>
+        <li>Take payment for a route recommendation.</li>
+      </ul>
+    </div>
+  </div>
+</Base>

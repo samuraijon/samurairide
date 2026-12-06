@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+import { getCollection, render } from 'astro:content';
+import { breadcrumbs, articleLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const climbs = await getCollection('climbs');
+  return climbs.map((climb) => ({ params: { slug: climb.id }, props: { climb } }));
+}
+
+const { climb } = Astro.props;
+const c = climb.data;
+const { Content } = await render(climb);
+const destinations = await getCollection('destinations');
+const dest = destinations.find((d) => d.id === c.destination);
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Climbs', path: '/climbs/' },
+  ...(dest ? [{ name: dest.data.title, path: `/destinations/${dest.data.path}/` }] : []),
+  { name: c.title, path: `/climbs/${climb.id}/` },
+];
+---
+
+<Base
+  title={`${c.title} — ${c.lengthKm} km at ${c.avgGrade}% | samuraibike`}
+  description={c.summary}
+  noindex={Boolean(dest?.data.noindex)}
+  ogType="article"
+  jsonLd={[
+    articleLd({
+      site: Astro.site,
+      path: `/climbs/${climb.id}/`,
+      title: c.title,
+      description: c.summary,
+      updated: c.verifiedAt ?? undefined,
+    }),
+    breadcrumbs(crumbs, Astro.site),
+  ]}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/climbs/">Climbs</a> /
+      {dest && <a href={`/destinations/${dest.data.path}/`}>{dest.data.title}</a>} / {c.title}
+    </nav>
+
+    <header class="hero" style="padding-bottom:0.5rem;">
+      <p class="kicker">{dest?.data.title ?? c.destination} · Summit {c.summitM.toLocaleString()} m</p>
+      <h1>{c.title}</h1>
+      <p class="lede">{c.summary}</p>
+    </header>
+
+    <DraftBanner verifiedAt={c.verifiedAt} what={`this climb (${c.title})`} />
+
+    <div class="stats">
+      <div class="stat"><span class="k">Length</span><span class="v">{c.lengthKm} km</span></div>
+      <div class="stat"><span class="k">Average</span><span class="v">{c.avgGrade}%</span></div>
+      {c.maxGrade && <div class="stat"><span class="k">Maximum</span><span class="v">{c.maxGrade}%</span></div>}
+      <div class="stat"><span class="k">Summit</span><span class="v">{c.summitM.toLocaleString()} m</span></div>
+    </div>
+
+    <section class="section" style="border-top:none; padding-top:1rem;">
+      <div class="prose">
+        <Content />
+      </div>
+      <p style="font-size:.9rem;">
+        {dest && <a href={`/destinations/${dest.data.path}/`}>Back to the {dest.data.title} brief →</a>}
+      </p>
+    </section>
+  </div>
+</Base>
