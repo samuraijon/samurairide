@@ -10,6 +10,7 @@ export async function getStaticPaths() {
 }
 
 import type { Vibe } from '../../lib/vibes';
+import { WANTED } from '../../data/wanted';
 
 const vibe = Astro.params.vibe as Vibe;
 const info = VIBES[vibe];
@@ -19,6 +20,7 @@ const destinations = (await getCollection('destinations')).filter((d) =>
   d.data.vibes.includes(vibe)
 );
 const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
+const wanted = WANTED.filter((w) => w.vibe === vibe);
 ---
 
 <Base
@@ -101,6 +103,28 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
               />
             ))}
           </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    wanted.length > 0 && (
+      <section class="band soft">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Wanted: no article yet</h2>
+            <a class="more" href="/contribute/">Write one →</a>
+          </div>
+          <ul class="wiki-wanted">
+            {wanted.map((w) => (
+              <li>
+                <a class="wikilink wikilink--wanted" href="/contribute/#wanted">{w.place}</a>
+                <span class="wiki-meta">{w.country}</span>
+                <p>{w.why}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     )

@@ -1,0 +1,48 @@
+---
+import { editUrl, discussUrl } from '../lib/wiki';
+
+interface Props {
+  collection: string;
+  id: string;
+  title: string;
+  verifiedAt?: string | null;
+}
+
+const { collection, id, title, verifiedAt } = Astro.props;
+---
+
+<footer class="wiki-footer">
+  <div class="wiki-footer-grid">
+    <div>
+      <h3>Sources and status</h3>
+      <ul>
+        <li>
+          {
+            verifiedAt
+              ? `Checked on the ground: ${verifiedAt}.`
+              : 'Not yet checked on the ground. Figures are working estimates and are labelled as such.'
+          }
+        </li>
+        <li>
+          Map data and bike-shop locations from
+          <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank"
+            >OpenStreetMap</a
+          > contributors (ODbL).
+        </li>
+        <li>Photography is openly licensed and credited on each image.</li>
+        <li>Distances and gradients are approximate unless a route has a verified GPX.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Improve this article</h3>
+      <ul>
+        <li><a href={editUrl(collection, id)} rel="noopener" target="_blank">Edit this page on GitHub</a></li>
+        <li><a href={discussUrl(title)} rel="noopener" target="_blank">Report an error or suggest a correction</a></li>
+        <li><a href="/contribute/">How to contribute</a></li>
+      </ul>
+      <p class="wiki-footer-note">
+        A correction with a source beats a correction without one.
+      </p>
+    </div>
+  </div>
+</footer>

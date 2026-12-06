@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { STATUS_LABEL } from '../lib/wiki';
+
+interface Props {
+  dest: CollectionEntry<'destinations'>;
+}
+
+const { dest } = Astro.props;
+const d = dest.data;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const bestMonths = d.monthScores
+  .map((score, i) => ({ score, month: MONTHS[i] }))
+  .filter((m) => m.score >= 4)
+  .map((m) => m.month);
+
+const level = (l: string) => l.charAt(0).toUpperCase() + l.slice(1);
+const status = STATUS_LABEL[d.status] ?? d.status;
+
+const rows = [
+  ['Country', d.region ? `${d.country} · ${d.region}` : d.country],
+  ['Best months', bestMonths.length ? bestMonths.join(', ') : 'Being assessed'],
+  ['Riding', d.disciplines.map(level).join(', ')],
+  ['Level', d.levels.map(level).join(', ')],
+  ['Fly into', d.airports.map((a) => a.code).join(', ') || '—'],
+  [
+    'Daily cost',
+    `${d.dailyCost.currency} ${d.dailyCost.low}–${d.dailyCost.high} per person`,
+  ],
+  ['Status', status],
+  ['Verified', d.verifiedAt ?? 'Not yet'],
+];
+---
+
+<aside class="infobox" aria-label={`${d.title} at a glance`}>
+  <h2 class="infobox-title">{d.title} at a glance</h2>
+  <dl class="infobox-rows">
+    {
+      rows.map(([k, v]) => (
+        <div class="infobox-row">
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="infobox-note">
+    Figures are working estimates until the brief is verified. See the
+    <a href="/about/">verification policy</a>.
+  </p>
+</aside>

@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+import { WANTED } from '../data/wanted';
+import { REPO } from '../lib/wiki';
+import { VIBES } from '../lib/vibes';
+
+const anatomy = [
+  ['Verdict', 'Who it suits, who should avoid it, and why. Two paragraphs, no brochure language.'],
+  ['Season', 'Twelve months scored for weather, crowds and road conditions, with a note per month.'],
+  ['Bases', 'Two to four towns, ranked, with a price band and what bike storage actually looks like.'],
+  ['Routes', 'A ladder by ability: distance, ascent, surface, difficulty, and where the water is.'],
+  ['Beds', 'Only places checked for bike storage. An empty section is better than a scraped one.'],
+  ['Access', 'Airports, transfers with a bike box, and the train rules that decide your plan.'],
+  ['Cost', 'A per-day range and what it includes. Not a brochure price.'],
+];
+
+const rules = [
+  ['Do not invent numbers', 'If you have not measured it, say “approximate” and mean it. A blank beats a guess.'],
+  ['Date your claims', 'Opening hours, road closures and train rules change. A checked date is part of the fact.'],
+  ['Write the downside', 'Traffic, heat, a boring approach, a climb that is not worth it. The downside is the product.'],
+  ['Credit photographs', 'Openly licensed only, with author, licence and source. No images lifted from a feed.'],
+  ['No affiliate links inside articles', 'Commercial links live on separate, labelled pages and never change a recommendation.'],
+];
+---
+
+<Base
+  title="Contribute — how to write for the cycling wiki | samuraibike"
+  description="How to contribute a cycling place to samuraibike: the seven-question article format, the sourcing rules, and the places we still need written up."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Wiki', path: '/wiki/' },
+      { name: 'Contribute', path: '/contribute/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / <a href="/wiki/">Wiki</a> / Contribute</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Contribute</p>
+      <h1>You have been somewhere. Write it down properly.</h1>
+      <p class="lede" style="max-width:60ch;">
+        The wiki is only as good as the people who have actually ridden the road. Here is the
+        format, the rules, and the places we are missing.
+      </p>
+    </section>
+  </div>
+
+  <section class="band soft" style="border-top:2px solid var(--frame);">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The shape of an article</h2>
+        <a class="more" href="/wiki/">See one →</a>
+      </div>
+      <table class="table-plain">
+        <thead><tr><th>Section</th><th>What goes in it</th></tr></thead>
+        <tbody>
+          {
+            anatomy.map(([k, v]) => (
+              <tr>
+                <td><strong>{k}</strong></td>
+                <td>{v}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Five rules</h2>
+      </div>
+      <div class="grid three">
+        {
+          rules.map(([title, body], i) => (
+            <div class="card card--plain">
+              <span class="eyebrow" style="margin:0 0 .5rem;">{String(i + 1).padStart(2, '0')}</span>
+              <h3 style="margin-top:0;">{title}</h3>
+              <p style="color:var(--muted); margin-bottom:0;">{body}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="notice" style="margin-top:2rem;">
+        <h3 style="margin-top:0;">The licence is not decided yet</h3>
+        <p style="margin-bottom:0;">
+          Articles cannot be open for contribution without a content licence, and that is a
+          decision for the site owner, not for this page. The proposed licence is
+          <strong>CC BY-SA 4.0</strong> — the same share-alike terms as Wikipedia and Wikivoyage,
+          which lets anyone reuse the articles with attribution. Until it is confirmed, treat
+          contributions as unpublished drafts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="wanted">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Start here</span>
+          <h2>Places with no article</h2>
+        </div>
+      </div>
+      <p style="max-width:60ch; color:var(--muted); margin-top:-.4rem;">
+        Pick one you know. These are the gaps, not a wishlist of everywhere on earth.
+      </p>
+
+      <ul class="wiki-wanted">
+        {
+          WANTED.map((w) => (
+            <li>
+              <span class="wikilink wikilink--wanted">{w.place}</span>
+              <span class="wiki-meta">
+                {w.country} ·{' '}
+                <span class="vibe-chip" style={`--vibe:${VIBES[w.vibe].colour}`}>
+                  {VIBES[w.vibe].short}
+                </span>
+              </span>
+              <p>{w.why}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="actions" style="margin-top:2rem;">
+        <a class="btn" href={`${REPO}/issues/new`} rel="noopener" target="_blank">
+          Open an issue
+        </a>
+        <a class="btn" href={REPO} rel="noopener" target="_blank">See the repository</a>
+      </div>
+      <p style="font-size:.85rem; color:var(--muted); margin-top:1rem; max-width:60ch;">
+        Contributions currently go through GitHub, because there are no accounts or editing
+        rights on the site yet. That is the next piece of the wiki: a proper submission flow with
+        review.
+      </p>
+    </div>
+  </section>
+</Base>

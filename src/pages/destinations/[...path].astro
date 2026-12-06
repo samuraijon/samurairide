@@ -5,6 +5,8 @@ import DraftBanner from '../../components/DraftBanner.astro';
 import Photo from '../../components/Photo.astro';
 import Card from '../../components/Card.astro';
 import Map from '../../components/Map.astro';
+import Infobox from '../../components/Infobox.astro';
+import WikiFooter from '../../components/WikiFooter.astro';
 import { VIBES } from '../../lib/vibes';
 import { getCollection, render } from 'astro:content';
 import { getStaysSafe } from '../../lib/content';
@@ -89,6 +91,8 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
     </header>
 
     {d.photo && <div style="margin:1.2rem 0 2rem;"><Photo photo={d.photo} priority /></div>}
+
+    <Infobox dest={dest} />
 
     <DraftBanner verifiedAt={d.verifiedAt} status={d.status} what={d.title} />
 
@@ -289,5 +293,12 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
         </section>
       )
     }
+
+    <WikiFooter
+      collection="destinations"
+      id={dest.id}
+      title={d.title}
+      verifiedAt={d.verifiedAt}
+    />
   </div>
 </Base>

@@ -5,6 +5,45 @@ is broken, what is next.
 
 ---
 
+## 2026-12-06 — The wiki layer
+
+**Goal:** move from four curated briefs toward a wiki-style guide to cycling places.
+
+### What was built
+
+- `/wiki/` — an A–Z index of every article, with status badges, plus a "red links" section of
+  places that deserve an article and do not have one.
+- `/contribute/` — the seven-section article format, five sourcing rules, the contribution route
+  (GitHub), and the full wanted list.
+- `src/data/wanted.ts` — 15 wanted places (Shimanami Kaido, Alto de Letras, Stelvio, Vršič,
+  Carretera Austral, Flanders, Chianti and others), each with a country, a vibe and one honest
+  line about why it is missing. These are editorial wants, not claims about the riding.
+- `Infobox.astro` — "at a glance" block generated from frontmatter: country, best months (score
+  ≥ 4), disciplines, level, airport codes, daily cost, status, verified date.
+- `WikiFooter.astro` — sources, status, "edit this page on GitHub" and "report an error" links,
+  generated per article from the content id.
+- Vibe pages now show the wanted places for that mood.
+- Nav: Climbs replaced by Wiki; Climbs stays in the footer.
+
+### Deliberate limits
+
+This is wiki *structure*, not wiki *editing*. There are no accounts, no edit-in-place and no
+moderation queue. Contributions go through GitHub, which is honest for now and avoids shipping
+a half-built editor. The content licence is **not decided** — `/contribute/` says so and proposes
+CC BY-SA 4.0 rather than assuming it.
+
+### Verification
+
+- `bun run build` — 36 pages, exit 0.
+- `/wiki/`: 4 articles across 4 letters, 15 wanted entries, red links computed as dotted
+  underlines, status badges correct.
+- Taiwan article: 8 infobox rows with real values (TPE/TSA/KHH, 55–110 EUR, Mar–Dec), both wiki
+  footer sections present, edit URL resolves to the correct content file.
+- `/contribute/`: 7 anatomy rows, 5 rules, licence notice, 15 wanted entries, repo links valid.
+- No horizontal overflow at 1523 px on any of the three.
+
+---
+
 ## 2026-12-06 — Excitement, maps and ride vibes
 
 **Goal:** make the site feel like a place you want to go, not a spec sheet. Add a real map
