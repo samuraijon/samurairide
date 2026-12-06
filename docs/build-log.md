@@ -410,3 +410,48 @@ premium 2027 look (Apple / Tesla / Xiaomi references).
   `/cookies/`, `/about/`. Mega-menu markup, footer sitemap and mobile menu present.
 - Not checked: every page at every breakpoint, the mega panel against a live hover in all
   browsers, and the legal content against a lawyer.
+
+## 2026-12-06 — Terrain reuse, wiki retirement, route sources
+
+Requested: copy the terrain SVGs from the personal portfolio, add more famous places, fold the
+wiki into destinations and routes, add standalone guides (packing, weather), and make the entry
+point feel like the first screen of an app.
+
+### What changed
+
+- **Terrain.** Copied all fifteen SVG patterns from `samuraijon.com/images/patterns/`, recoloured
+  their two stroke colours to this site's palette, and expanded the rotation from 7 to 20 climbs
+  (Alpe d'Huez, Galibier, Tourmalet, Ventoux, Stelvio, Gavia, Mortirolo, Zoncolan, Dolomites,
+  Andermatt, Teide, Oiz, Soulor plus the existing Taiwan/Australia set). Terrain is now a fixed
+  page-wide watermark at 4.5% instead of a per-band background, inverted to 9% under ink sections.
+  Destination pages pin their own terrain.
+- **Wiki retired.** `/wiki/` 301-redirects to `/destinations/`; header, footer, community and
+  contribute links updated. A–Z is the destinations index; wanted places live on
+  `/contribute/#wanted`.
+- **Route library.** Routes are grouped under their destination, and a new "Official route
+  libraries" section cites five official publishers with licence terms
+  (`src/data/officialRoutes.ts`).
+- **Guides.** New `what-to-pack` and `weather` guides; guides index rebuilt around before / during
+  / after the trip.
+- **Entry point.** Homepage opens with three explicit ways in — "I know when", "I know where",
+  "I just need the practical stuff" — above the map.
+
+### Known issues / next
+
+- The terrain generator is still not in either repository. The SVGs are attributed data, not
+  reproducible assets. Publishing the generator remains the fix.
+- Official route distances and names are quoted from the publishers and were checked on
+  2026-12-06; re-check before launch.
+- No GPX files are hosted yet. The route pages say so, and link to official libraries instead of
+  pretending.
+
+### Verification
+
+- `bun run build` — 46 pages, exit 0; `/wiki/` emits a noindex redirect page; sitemap no longer
+  lists `/wiki/`.
+- All 20 pattern files return 200; page source sets `--topo` on the body and the destination
+  prefix pinning resolves (checked `/destinations/taiwan/` → `/patterns/wuling.svg`).
+- Browser check: routes page grouped by destination, packing guide, terrain watermark visible
+  behind the Taiwan brief.
+- Not checked: every guide at mobile widths, the guide-stage layout on a fresh browser session,
+  and link rot in the official libraries.

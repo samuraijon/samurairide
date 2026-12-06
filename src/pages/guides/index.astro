@@ -5,12 +5,28 @@ import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../../lib/seo';
 
 const guides = await getCollection('guides');
-const categories = [...new Set(guides.map((g) => g.data.category))];
+const byCategory = (cats: string[]) =>
+  guides.filter((g) => cats.includes(g.data.category));
+
+const stages = [
+  {
+    key: 'before',
+    label: 'Before you go',
+    blurb: 'Choosing the month, the money, and the kit that earns its weight.',
+    guides: byCategory(['planning', 'packing', 'cost']),
+  },
+  {
+    key: 'during',
+    label: 'On the road',
+    blurb: 'Getting there with a bike, transfers, and the days themselves.',
+    guides: byCategory(['logistics', 'gear']),
+  },
+];
 ---
 
 <Base
-  title="Cycling travel guides — planning, logistics, costs | samuraibike"
-  description="Practical guides to planning a cycling holiday: seasonality, travelling with a bike, and what it really costs."
+  title="Cycling travel guides — before, during and after the trip | samuraibike"
+  description="Practical guides to planning a cycling holiday: when to go, what to pack, travelling with a bike, what it costs, and what to do with the trip afterwards."
   jsonLd={breadcrumbs(
     [
       { name: 'Home', path: '/' },
@@ -19,29 +35,33 @@ const categories = [...new Set(guides.map((g) => g.data.category))];
     Astro.site
   )}
 >
-  <div class="wrap">
-    <nav class="crumbs"><a href="/">Home</a> / Guides</nav>
-    <section class="hero" style="padding-bottom:1rem;">
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Home</a> / Guides</nav>
       <p class="kicker">Guides</p>
-      <h1>The boring bits, done properly.</h1>
+      <h1 style="max-width:18ch;">Everything around the ride.</h1>
       <p class="lede">
-        Seasonality, bike boxes, train rules and the money. The questions that decide whether the
-        trip works.
+        The briefs answer <em>where</em>. These answer the rest: what to carry, how to read the
+        weather, how to fly with a bike, what it costs — before you go, while you are there, and
+        what to do with the trip afterwards.
       </p>
-    </section>
-  </div>
+    </div>
+  </section>
 
   {
-    categories.map((category, i) => (
-      <section class={`band ${i % 2 === 0 ? 'soft' : ''}`} style="border-top:2px solid var(--frame);">
+    stages.map((stage, i) => (
+      <section class={`band ${i % 2 === 0 ? 'soft' : ''}`}>
         <div class="wrap">
           <div class="section-head">
-            <h2 style="text-transform:capitalize;">{category}</h2>
+            <div>
+              <span class="eyebrow">{`0${i + 1}`} · Stage</span>
+              <h2>{stage.label}</h2>
+            </div>
           </div>
-          <div class="grid">
-            {guides
-              .filter((g) => g.data.category === category)
-              .map((guide) => (
+          <p class="lede" style="max-width:56ch; margin-top:-.8rem;">{stage.blurb}</p>
+          {stage.guides.length > 0 ? (
+            <div class="grid">
+              {stage.guides.map((guide) => (
                 <Card
                   href={`/guides/${guide.id}/`}
                   eyebrow={guide.data.category}
@@ -52,9 +72,40 @@ const categories = [...new Set(guides.map((g) => g.data.category))];
                   imgAlt={guide.data.photo?.alt}
                 />
               ))}
-          </div>
+            </div>
+          ) : (
+            <p style="color:var(--muted);">Nothing here yet — this is a gap, not a hidden list.</p>
+          )}
         </div>
       </section>
     ))
   }
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="grid two" style="align-items:center;">
+        <div>
+          <span class="eyebrow">03 · After the trip</span>
+          <h2>The ride is not finished when you get home.</h2>
+          <p style="color:var(--muted); max-width:46ch;">
+            A field note is the most useful thing a rider can leave behind: the date, the weather,
+            the road that was closed, the base that was worth it. It is also the only part of this
+            site that cannot be researched.
+          </p>
+          <div class="actions">
+            <a class="btn" href="/reports/">Read the field notes</a>
+            <a class="btn ghost" href="/contribute/#field-notes">Leave one</a>
+          </div>
+        </div>
+        <div class="card card--plain">
+          <h3 style="margin-top:0;">What the stages are for</h3>
+          <ul class="list-clean">
+            <li><span class="dot" style="background:var(--forest);"></span> <strong>Before</strong> — decide whether the trip works at all.</li>
+            <li><span class="dot" style="background:var(--forest);"></span> <strong>During</strong> — remove the avoidable problems.</li>
+            <li><span class="dot" style="background:var(--forest);"></span> <strong>After</strong> — make the next rider’s trip better.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>

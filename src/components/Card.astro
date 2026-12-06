@@ -17,7 +17,15 @@ const { href, title, summary, meta, eyebrow, img, imgAlt = '', vibes = [], big =
 ---
 
 <a class:list={['card', { 'card--big': big }]} href={href} data-vibes={vibes.join(' ')}>
-  {img && <img class="card-img" src={img} alt={imgAlt} loading="lazy" decoding="async" />}
+  {
+    img ? (
+      <img class="card-img" src={img} alt={imgAlt} loading="lazy" decoding="async" />
+    ) : (
+      <div class="card-img card-img--empty" aria-hidden="true">
+        <span>{title}</span>
+      </div>
+    )
+  }
   <div class="card-body">
     {eyebrow && <span class="eyebrow" style="margin:0 0 .2rem">{eyebrow}</span>}
     <h3>{title}</h3>

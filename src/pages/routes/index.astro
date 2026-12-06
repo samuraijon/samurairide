@@ -4,16 +4,25 @@ import Card from '../../components/Card.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../../lib/seo';
 import { VIBES, VIBE_ORDER } from '../../lib/vibes';
+import { OFFICIAL_ROUTES } from '../../data/officialRoutes';
 
 const routes = (await getCollection('routes')).sort((a, b) => b.data.distanceKm - a.data.distanceKm);
 const destinations = await getCollection('destinations');
 const nameFor = (id: string) => destinations.find((d) => d.id === id)?.data.title ?? id;
 const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
+
+const byDestination = destinations
+  .map((d) => ({
+    destination: d,
+    routes: routes.filter((r) => r.data.destination === d.id),
+  }))
+  .filter((group) => group.routes.length > 0)
+  .sort((a, b) => a.destination.data.title.localeCompare(b.destination.data.title));
 ---
 
 <Base
   title="Cycling route library — stats, maps, profiles and honest notes | samuraibike"
-  description="Route cards with distance, ascent, surface, difficulty, a map, an elevation profile and honest notes on traffic, gradients and when to ride them. Filter by the kind of ride you want."
+  description="Route cards with distance, ascent, surface, difficulty, a map, an elevation profile and honest notes on traffic, gradients and when to ride them. Sourced from official route libraries and OpenStreetMap."
   jsonLd={breadcrumbs(
     [
       { name: 'Home', path: '/' },
@@ -26,10 +35,11 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
     <nav class="crumbs"><a href="/">Home</a> / Routes</nav>
     <section class="hero" style="padding-bottom:1rem;">
       <p class="kicker">Route library</p>
-      <h1>The rides, ranked by feeling.</h1>
+      <h1>The rides, grouped by the place they belong to.</h1>
       <p class="lede">
-        Distance, ascent and gradient are the easy part. Filter by what you actually want from the
-        day — the bucket-list sufferfest, the café stop, or the road with nobody on it.
+        A route is not a standalone thing. It belongs to a base, a season and a reason to be
+        there. Every card links back to the destination brief, so the ride never floats free of
+        the trip around it.
       </p>
     </section>
 
@@ -46,24 +56,75 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
     </div>
   </div>
 
-  <section class="band soft" style="border-top:2px solid var(--frame);">
+  {
+    byDestination.map((group, i) => (
+      <section class={`band ${i % 2 === 0 ? 'soft' : ''}`}>
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">{group.destination.data.country}</span>
+              <h2>{group.destination.data.title}</h2>
+            </div>
+            <a class="more" href={`/destinations/${group.destination.data.path}/`}>
+              The full brief →
+            </a>
+          </div>
+          <div class="grid">
+            {group.routes.map((route) => (
+              <Card
+                href={`/routes/${route.id}/`}
+                eyebrow={`${route.data.surface} · ${difficultyName[route.data.difficulty]}`}
+                title={route.data.title}
+                summary={route.data.summary}
+                meta={`${route.data.distanceKm} km · ${route.data.ascentM.toLocaleString()} m`}
+                img={route.data.photo?.src}
+                imgAlt={route.data.photo?.alt}
+                vibes={route.data.vibes}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="band">
     <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Sources</span>
+          <h2>Official route libraries</h2>
+        </div>
+      </div>
+      <p class="lede" style="max-width:62ch;">
+        Where route facts are checked. These routes belong to the publishers below — we link and
+        cite them, we do not redraw them and call them ours. Our own lines are indicative until a
+        ride is verified.
+      </p>
       <div class="grid">
         {
-          routes.map((route) => (
-            <Card
-              href={`/routes/${route.id}/`}
-              eyebrow={`${nameFor(route.data.destination)} · ${route.data.surface}`}
-              title={route.data.title}
-              summary={route.data.summary}
-              meta={`${route.data.distanceKm} km · ${route.data.ascentM.toLocaleString()} m · ${difficultyName[route.data.difficulty]}`}
-              img={route.data.photo?.src}
-              imgAlt={route.data.photo?.alt}
-              vibes={route.data.vibes}
-            />
+          OFFICIAL_ROUTES.map((source) => (
+            <a
+              class="card card--plain"
+              href={source.url}
+              target="_blank"
+              rel="noopener"
+              style="text-decoration:none;"
+            >
+              <span class="eyebrow" style="margin-bottom:.4rem;">{source.publisher}</span>
+              <h3 style="margin-top:0;">{source.name}</h3>
+              <p style="color:var(--muted);">{source.note}</p>
+              <span class="meta">{source.licence}</span>
+            </a>
           ))
         }
       </div>
+      <p class="cap" style="margin-top:1.4rem; max-width:70ch;">
+        Links checked 6 December 2026. Route geometry on this site comes from OpenStreetMap
+        (© OpenStreetMap contributors, ODbL); elevation profiles are illustrative until verified.
+        If an official file exists for a route, it is linked from that route’s page rather than
+        copied.
+      </p>
     </div>
   </section>
 </Base>

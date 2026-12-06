@@ -56,6 +56,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     }
   </head>
   <body>
+    <div class="terrain" aria-hidden="true"></div>
     <a class="sr-only" href="#main">Skip to content</a>
     <Header />
     <main id="main">
@@ -94,17 +95,43 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           'taroko',
           'sunmoonlake',
           'yangmingshan',
-          'sacalobra',
           'rocacorba',
+          'stelvio',
+          'alpedhuez',
+          'galibier',
+          'tourmalet',
+          'ventoux',
+          'gavia',
+          'mortirolo',
+          'zoncolan',
+          'dolomites',
+          'andermatt',
+          'teide',
+          'oiz',
+          'soulor',
+          'sacalobra',
           'coottha',
         ];
         const seed = [...location.pathname].reduce((a, c) => a + c.charCodeAt(0), 0);
+
+        // A brief about Taiwan should sit on Taiwan's contours, not the Alps. Where a page has a
+        // real place, pin its terrain; everything else is seeded from the path.
+        const pinned = [
+          ['/destinations/taiwan', 'wuling'],
+          ['/destinations/mallorca', 'sacalobra'],
+          ['/destinations/girona', 'rocacorba'],
+          ['/destinations/south-east-queensland', 'coottha'],
+        ].find(([prefix]) => location.pathname.startsWith(prefix));
+
         // Three climbs per page, so a page never pulls the whole set.
-        const page = [0, 3, 5].map((o) => patterns[(seed + o) % patterns.length]);
+        const page = pinned
+          ? [pinned[1]].concat([0, 3].map((o) => patterns[(seed + o) % patterns.length]))
+          : [0, 3, 5].map((o) => patterns[(seed + o) % patterns.length]);
         const url = (name) => `url(/patterns/${name}.svg)`;
         document.querySelectorAll('.band').forEach((el, i) => {
           el.style.setProperty('--topo', url(page[i % page.length]));
         });
+        document.body.style.setProperty('--topo', url(page[0]));
         document.querySelector('.site-footer')?.style.setProperty('--topo', url(page[0]));
       })();
     </script>

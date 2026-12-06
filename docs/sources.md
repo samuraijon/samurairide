@@ -111,3 +111,37 @@ none should be copied wholesale, and none substitutes for having ridden the road
 3. **Terrain generator.** The script that produced `public/patterns/*.svg` lives outside the
    repo (it used `d3-contour` and `pngjs`). It should be committed under `scripts/` so the
    provenance claim is reproducible — worth doing before anyone else works on the site.
+
+---
+
+## 7. Background terrain patterns (updated 2026-12-06)
+
+Twenty SVG contour maps now rotate as page watermarks.
+
+- **Source data:** SRTM elevation (NASA/USGS) via Mapzen terrarium tiles on AWS Open Data;
+  roads from OpenStreetMap (© OpenStreetMap contributors, ODbL).
+- **Generation:** 40 m contours, projected to a 1600 px wide viewBox, roads drawn as a second,
+  heavier stroke. The same generator produced the set for the author's portfolio at
+  `samuraijon.com`, and those files were copied here and recoloured
+  (`#7aa7d9 → #7d9d8e`, `#a98bf0 → #4e6f60`) to match this palette.
+- **In the repo:** `public/patterns/*.svg`, one file per climb, with the attribution written into
+  an SVG comment at the top of each file.
+- **Still missing:** the generator itself is not in either repository, so the exact parameters
+  cannot be reproduced from source. This remains the weakest link in the chain and is the reason
+  the files are treated as data, not as re-generatable assets.
+
+## 8. Official route libraries (checked 2026-12-06)
+
+Listed on `/routes/` and used to check route facts. All are official publishers; we link and
+cite, we do not redraw their routes as ours.
+
+| Publisher | What it is | Licence / terms |
+|---|---|---|
+| [Taiwan Bike](https://taiwanbike.tw/en/travel/country/) (Tourism Administration) | Cycling Route No. 1, 960.8 km, branch and circular routes | Official government portal — link and cite |
+| [data.gov.tw cycling routes](https://data.gov.tw/dataset/41652) | Route geometry, surface, length and facilities as open data | Open Government Data License v1.0 |
+| [Spain by Bike](https://www.spainbybike.es/en/) (Ministry of Transport) | National aggregator of administration-promoted routes | Official portal — link and cite |
+| [Vies Verdes de Girona](https://www.viesverdes.cat/en/routes) | Girona greenways, Pirinexus, Costa Brava intermodal routes | Official consortium — link and cite |
+| [Consell de Mallorca](https://fundaciomallorcaturisme.net/wp-content/uploads/2026/06/Plan-de-vias-ciclistas.pdf) | Pla de Vies Ciclistes — sixteen signed touring routes | Official plan (PDF, Catalan) — link and cite |
+
+If an official GPX exists for one of our route pages it is linked from that page, never copied
+and re-hosted.

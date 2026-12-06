@@ -101,6 +101,16 @@ img {
   display: block;
 }
 
+/* One real climb behind every page: SRTM contours + OSM roads, as a watermark. */
+.terrain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--topo, none) center / cover no-repeat;
+  opacity: 0.045;
+}
+
 a {
   color: var(--forest);
   text-decoration-thickness: 1px;
@@ -213,7 +223,14 @@ hr {
   z-index: -1;
   pointer-events: none;
   background: var(--topo, none) center / cover no-repeat;
-  opacity: 0.05;
+  opacity: 0.06;
+}
+
+/* Contour strokes are dark green, so dark sections invert them to stay visible. */
+.band.ink.topo::before,
+.site-footer::before {
+  filter: invert(1);
+  opacity: 0.09;
 }
 
 .band.flush {
@@ -809,6 +826,36 @@ body[data-menu='open'] {
 
 .card:hover .card-img {
   transform: scale(1.03);
+}
+
+.card-img--empty {
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem 1.1rem;
+  background:
+    linear-gradient(135deg, #eef0ec 0%, #e2e5e0 55%, #d8d8de 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img--empty::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -18deg,
+    transparent 0 14px,
+    rgba(10, 10, 11, 0.04) 14px 15px
+  );
+}
+
+.card-img--empty span {
+  position: relative;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #7a7f7b;
 }
 
 .card-body {

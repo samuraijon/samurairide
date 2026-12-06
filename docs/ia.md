@@ -202,3 +202,23 @@ The brief: Apple / Tesla / Xiaomi, 2027, not a CMS.
 5. Company pages: about, contact, community, work-with-us, press.
 6. Legal: terms, cookies; restyle privacy, disclosure, partner policy.
 7. Verify every route, contrast, mobile widths, reduced motion.
+
+---
+
+## 5. Revision — 2026-12-06 (after the first build)
+
+The first build produced a wiki that duplicated the destinations index. It has been retired.
+
+- `/wiki/` now 301-redirects to `/destinations/`. The A–Z lives in the destinations index; the
+  "wanted" list lives on `/contribute/#wanted`.
+- Guides are organised by trip stage — **before**, **on the road**, **after** — instead of by CMS
+  category.
+- `/routes/` groups routes under the destination they belong to, and carries the official route
+  libraries (Taiwan Bike, data.gov.tw, Spain by Bike, Vies Verdes, Consell de Mallorca) with
+  publisher and licence.
+- Terrain is now a page-wide watermark on every page, pinned to the destination's own contours
+  where one exists (Taiwan → Wuling, Mallorca → Sa Calobra, Girona → Rocacorba, Queensland →
+  Coot-tha) and seeded by path elsewhere.
+
+The three questions the site is now built around: **where** (destinations, map), **what to ride**
+(routes, climbs), **what you need** (before, during, after).

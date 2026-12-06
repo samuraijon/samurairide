@@ -11,7 +11,6 @@ const STATIC_PAGES = [
   '/guides/',
   '/plan/',
   '/reports/',
-  '/wiki/',
   '/contribute/',
   '/about/',
   '/contact/',
