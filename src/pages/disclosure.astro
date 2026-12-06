@@ -4,51 +4,130 @@ import Legal from '../components/Legal.astro';
 
 <Legal
   title="How this site makes money"
-  description="How samuraibike is funded: labelled affiliate links, display advertising and sponsorship, and what none of them are allowed to change."
+  description="samuraibike is Jonathan's hobby project. It loses money; advertising covers part of the upkeep. The honest version, and how you can help."
   kicker="Disclosure"
   updated="6 December 2026"
   current="/disclosure/"
 >
   <p>
-    Some links on samuraibike are affiliate links. If you book accommodation, hire a bike or buy
-    insurance after clicking one, we may earn a commission. It costs you nothing extra — you pay
-    the provider's normal price.
+    <strong>The short version: it doesn't.</strong> samuraibike is my hobby project. It loses
+    money. Advertising, when it is running, contributes towards hosting and the upkeep of the
+    site, and helps pay for the time that goes into keeping the information current. It does not
+    cover the hours, and it is not a job I can quit for.
   </p>
 
-  <h2>What we do</h2>
-  <ul>
-    <li>Mark affiliate links with <code>rel="sponsored"</code> and open them in a new tab.</li>
-    <li>Put a visible label above any block of commercial links.</li>
-    <li>Show display advertising, once the site qualifies, in clearly marked slots.</li>
-    <li>Label sponsored or partner content at the top of the page.</li>
-  </ul>
-
-  <h2>What we don't do</h2>
-  <ul>
-    <li>Sell a place in a ranking, a verdict or a “best of” list.</li>
-    <li>Recommend a hotel, route or destination because it pays better.</li>
-    <li>Publish a page we have not researched or ridden in order to insert links.</li>
-    <li>Use affiliate links inside field notes written by contributors.</li>
-  </ul>
-
-  <h2>Editorial independence</h2>
+  <h2>Who runs it</h2>
   <p>
-    The commercial team, such as it is, does not see a verdict before publication. A partner can
-    correct a fact; a partner cannot approve a sentence. If a place is bad, the brief says so, and
-    a partner who wants that removed is not a partner. The full rules are in the
-    <a href="/partner-policy/">partner policy</a>.
+    I'm Jonathan — Samurai Jon on the byline, samuraijon in the commit log. samuraibike is mine:
+    one rider, no company, no team. I write the briefs, the route and climb cards, the guides, the
+    legal pages and the build log. The photography is other people's work, credited image by
+    image on <a href="/credits/">the credits page</a>.
+  </p>
+  <p>
+    I built the site as well as wrote it. The repository's history starts on 6 December 2026: a
+    map-first rebuild, the current colour system, the month planner and the stays block, the
+    documentation and the link auditor, the homepage stats and a mobile-layout pass. That is the
+    honest scale of it — a young site, not an archive with years behind it.
+  </p>
+  <p>
+    The part I take seriously is the checking. Every brief carries a status and a date, and the
+    build log records what was checked, what was deliberately left out and what is still a TODO.
+    As of this update, all four destination briefs are drafts with no verified date: none has been
+    ridden for this site yet, and the first-hand field-note shelf is still empty. I would rather
+    show that than pretend a research pass is a trip.
+  </p>
+  <p>
+    I started it for the reason on the <a href="/about/">About page</a>: the decisive information
+    — which month a pass opens, which base saves an hour, which road fills up after 09:00 — is
+    scattered across tourism boards, forums and route files. One place, with the source named and
+    the date checked, is the whole idea. The name is a handle; the briefs are the point.
   </p>
 
-  <h2>Advertising</h2>
+  <h2>What it costs</h2>
   <p>
-    If display advertising is added, it will be served by an ad network and may use cookies. Where
-    required, you will be asked for consent before non-essential cookies are set. See the
-    <a href="/cookies/">cookie policy</a> and the <a href="/privacy/">privacy policy</a>.
+    Hosting, the domain, map tiles and the tools that build the pages — small bills, but not zero.
+    The map currently runs on the free OpenStreetMap tiles, which the launch checklist says are
+    for development only, so a paid tile plan is a known future cost. There is no office, no
+    salary, no staff and no investor expecting a return.
+  </p>
+  <p>
+    The time is the largest cost and it is unpaid: sourcing, checking, writing, and re-checking
+    when a link rots or a road closes. No affiliate account is connected, no ad slot is running
+    and there are no social accounts yet; the plan for all three is written down, and none of it
+    is earning. At the traffic this site has, advertising would be a floor, not a living.
+  </p>
+
+  <h2>What comes in</h2>
+  <ul>
+    <li>
+      <strong>Advertising.</strong> When ad slots are running, they contribute part of the hosting
+      and upkeep, and help pay for keeping pages up to date. There are no ad slots on the site
+      today; when there are, they will be clearly marked, kept out of the reading column, and
+      served without behavioural targeting.
+    </li>
+    <li>
+      <strong>Affiliate links.</strong> Not live yet. The booking links on destination pages are
+      plain search links: they earn nothing, and the pages say so next to them. If commission
+      links go live they will be labelled <code>rel="sponsored"</code> and disclosed in plain
+      language.
+    </li>
+    <li>
+      <strong>Partnerships.</strong> A small number of paid destination briefs or labelled field
+      sponsorships, under the <a href="/partner-policy/">partner policy</a>. Money can buy research
+      time. It cannot buy a ranking, a verdict or a softer sentence.
+    </li>
+  </ul>
+  <p>
+    None of it pays for the hours. I would love to do this full time — that is the ambition — but
+    the site is nowhere near supporting that, and I am not going to pretend otherwise.
+  </p>
+
+  <h2>What that means for the writing</h2>
+  <p>
+    There is no paywall, no members-only brief and no sponsored verdict. A place that is bad gets
+    written up as bad; a road with traffic after 09:00 says so. If a page ever carries a
+    commercial relationship, the label is at the top of that page, not buried in a footer. If
+    money ever changed an answer, the site would be worth nothing — so that is the line.
+  </p>
+
+  <h2 id="help">How you can help</h2>
+  <p>
+    There is no tip jar, no membership and no Patreon. There is nothing to sign up for and nothing
+    to pay. The things that genuinely help are free:
+  </p>
+  <ul>
+    <li>
+      <strong>Send a correction.</strong> Roads close, hotels change hands, train rules change.
+      Email <a href="mailto:hello@samuraibike.com?subject=Correction">hello@samuraibike.com</a> with
+      the page and what is wrong, and it gets fixed with a date.
+    </li>
+    <li>
+      <strong>Write down a place you know.</strong> A field note from a trip, a base review, or a
+      full brief — the <a href="/contribute/">contribution page</a> has the format and the rules.
+      You do not need to be a writer; you need to have been there.
+    </li>
+    <li>
+      <strong>Send it to one person.</strong> One cyclist planning a trip is worth more than a
+      thousand page views from people who will never book a flight.
+    </li>
+    <li>
+      <strong>If you run a place, region or brand,</strong> commission a brief or sponsor a field
+      note. That is the version of support that actually pays for research time:
+      <a href="/work-with-us/">work with us</a>.
+    </li>
+    <li>
+      <strong>Tell me where to go next.</strong> The <a href="/contribute/#wanted">places with no
+      article</a> are the gaps; a good tip is how they get filled.
+    </li>
+  </ul>
+  <p>
+    And if you would rather just read the site and never contact me, that is fine too. That is
+    what it is for.
   </p>
 
   <h2>Questions</h2>
   <p>
-    If a commercial relationship is ever unclear on a page, that is a bug. Tell us and it gets
+    If a commercial relationship is ever unclear on a page, that is a bug. Tell me and it gets
     fixed. Email <a href="mailto:hello@samuraibike.com">hello@samuraibike.com</a>.
   </p>
 </Legal>

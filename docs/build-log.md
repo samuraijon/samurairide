@@ -5,6 +5,39 @@ is broken, what is next.
 
 ---
 
+## 2026-12-06 — The funding page now tells the truth
+
+**Changed.** `/disclosure/` was written for a site with live affiliate links and ad slots. It now
+says the actual model: Jonathan's hobby project, losing money, advertising contributing part of
+the hosting and upkeep when it runs, no paywall and no full-time job. It keeps the editorial line
+(money cannot buy a verdict) and adds a “How you can help” section with the things that exist —
+corrections by email, field notes and briefs through `/contribute/`, sharing the site, and paid
+briefs or field sponsorship through `/work-with-us/`. There is deliberately no tip jar or
+membership because no payment route exists; inventing one would have been a promise the site
+cannot keep.
+
+**Who runs it, in his own scale.** The section now says what the repo can support: the history
+starting 6 December 2026 (seven commits at the time of writing), the byline “Samurai Jon” (the
+`reviews` schema default) and
+`samuraijon` in the commit author field; the work named in those commit subjects (map-first
+rebuild, colour system, month planner and stays, documentation and link auditor, homepage stats,
+mobile-layout pass); the four destination drafts with `verifiedAt: null` and the empty field-note
+shelf; the domain/hosting/tile costs from the launch checklist and `docs/sources.md`; and the
+“no affiliate account, no ad slot, no social accounts” status from `docs/monetisation.md`. No
+photo, location, career history or date beyond the commit dates was invented — the About page's
+“names a human, with a photo and a location” item is still an open checklist task.
+
+**Consistency fixes.** The footer claimed “some links are affiliate links”; the homepage said
+the same and that the site takes no commission. Both now say there are no affiliate links live
+yet. About's “How it pays for itself” says it mostly doesn't, and points at the disclosure. The
+destination pages already said their booking links earn nothing; that is now true site-wide.
+
+**Verified.** `bun run build` — 48 pages, exit 0. `bun run check:links` — 6,862 internal links,
+0 broken; 39 external URLs, 0 dead. Dev server returns 200 for `/disclosure/` with the new
+sections and `/about/` with the corrected paragraph.
+
+---
+
 ## 2026-12-06 — Sources register
 
 `docs/sources.md` now records every third-party resource: what it is used for, its licence, the
