@@ -455,3 +455,44 @@ point feel like the first screen of an app.
   behind the Taiwan brief.
 - Not checked: every guide at mobile widths, the guide-stage layout on a fresh browser session,
   and link rot in the official libraries.
+
+## 2026-12-06 — Baby-blue rebrand, alignment pass, month planner
+
+Requested: replace the green/lime scheme with PMS 279 baby blue and complementary colours, fix
+alignment, and add the page types Cycling Destination has (month/weather planner, stays).
+
+### Competitor research
+
+Full teardown in `docs/competitors.md`. Epic Road Rides: Clare Dewey, 2018, 130+ destinations,
+category sprawl. Cycling Destination: Sander Kolsloot, Utrecht, 2–10 people, Dutch-first; trip
+finder, weather planner, "Approved" stays directory, labelled partners, GPX sharing, Substack.
+The monetisation sequence and social plan are in `docs/monetisation.md`.
+
+### What changed
+
+- **Palette.** PMS 279 `#4A7EBB` as the accent, `#2E5F94` for text/CTA contrast, `#9CC8EE` on
+  ink, paper `#F4F8FC`, ink `#0A1726`, warm sand `#E8B26A` as the complement. Swept every
+  hardcoded green: CSS tokens, vibe colours, map pins, elevation chart, all 20 SVG patterns,
+  favicon and theme-color.
+- **Alignment.** Fixed the stats/strip first cell sitting 20px inside the section grid; larger
+  stat values; single-card month rows no longer stretch to full width (`grid--fill`).
+- **Month planner.** `/when/` lists every destination scoring 4+ for each month, with month notes,
+  a jump nav and the current month flagged. Linked from Explore, footer and sitemap.
+- **Stays.** Destination pages now show a "Where to sleep" block: one card per base with price
+  band, bike-storage note and a plain Booking.com search link — explicitly not an affiliate link
+  yet. Verified stays still render as a table when the collection is populated.
+
+### Known issues / next
+
+- No affiliate accounts connected. The sequence (Stay22 → Booking via CJ → Amazon) and the exact
+  disclosures needed are written down, not implemented.
+- Stays are search links, not verified recommendations. Do not present them as "best".
+- Social accounts do not exist; cadence and formats are planned only.
+- The month planner exposes thin coverage: with four destinations, most months list one place.
+
+### Verification
+
+- `bun run build` — 47 pages, exit 0.
+- `/when/` checked in the browser at 1440: stats align to the section grid, current month marked,
+  terrain watermark visible in blue.
+- Palette sweep confirmed: no `#c8f14a`, `#0f5c45`, `#7d9d8e` or `#DC5A2E` left in src or public.

@@ -7,25 +7,25 @@ export const VIBES = {
     label: 'Bucket-list hype',
     short: 'Hype',
     blurb: 'The ones you have seen a thousand times. Worth it anyway — if you go in knowing what you are joining.',
-    colour: '#DC5A2E',
+    colour: '#B5651D',
   },
   hipster: {
     label: 'Coffee & gravel',
     short: 'Hipster',
     blurb: 'Flat whites, boutique bike shops, gravel detours and a good camera. The ride is half the point.',
-    colour: '#A9713F',
+    colour: '#4A7EBB',
   },
   offbeat: {
     label: 'Off the beaten track',
     short: 'Offbeat',
     blurb: 'Quiet roads, no queue at the top, and locals who are surprised to see you. The reason to own a map.',
-    colour: '#0E6E52',
+    colour: '#2F7A72',
   },
   mainstream: {
     label: 'Mainstream & easy',
     short: 'Mainstream',
     blurb: 'Well-signposted, well-serviced, fine on a hire bike. Not a criticism — most good days start here.',
-    colour: '#2A8C8C',
+    colour: '#6B7A8C',
   },
 } as const;
 
@@ -35,4 +35,4 @@ export const VIBE_ORDER: Vibe[] = ['hype', 'hipster', 'offbeat', 'mainstream'];
 
 export const vibeLabel = (v: string) => VIBES[v as Vibe]?.label ?? v;
 export const vibeShort = (v: string) => VIBES[v as Vibe]?.short ?? v;
-export const vibeColour = (v: string) => VIBES[v as Vibe]?.colour ?? '#0e6e52';
+export const vibeColour = (v: string) => VIBES[v as Vibe]?.colour ?? '#2e5f94';

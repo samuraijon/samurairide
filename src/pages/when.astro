@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../lib/seo';
+
+const destinations = await getCollection('destinations');
+
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+const byMonth = MONTHS.map((name, index) => {
+  const scored = destinations
+    .map((d) => ({ destination: d, score: d.data.monthScores[index] ?? 0 }))
+    .filter((entry) => entry.score >= 4)
+    .sort((a, b) => b.score - a.score || a.destination.data.title.localeCompare(b.destination.data.title));
+  return { name, index, scored };
+});
+
+const scoreWord = ['do not go', 'poor', 'workable', 'good', 'very good', 'prime'];
+const month = new Date().getMonth();
+const current = byMonth[month];
+---
+
+<Base
+  title="When to go — cycling conditions month by month | samuraibike"
+  description="A month-by-month view of where the riding is actually good: every briefed destination scored for weather, crowds and road conditions, with the honest off-season."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'When to go', path: '/when/' },
+    ],
+    Astro.site
+  )}
+>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Home</a> / When to go</nav>
+      <p class="kicker">Weather planner</p>
+      <h1 style="max-width:16ch;">Pick the month first.</h1>
+      <p class="lede">
+        The destination is the easy part. The month decides whether you get the pass, the coast
+        road or three days of rain. Every place here is scored across twelve months — the same
+        scores used on each brief.
+      </p>
+      <div class="stats" style="margin-top:2rem;">
+        <div class="stat"><span class="k">Right now</span><span class="v">{MONTHS[month]}</span></div>
+        <div class="stat"><span class="k">Good or better now</span><span class="v">{current.scored.length}</span></div>
+        <div class="stat"><span class="k">Places scored</span><span class="v">{destinations.length}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:1.5rem;">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Jump to a month">
+        <span class="filter-label">Jump to</span>
+        {
+          byMonth.map((m) => (
+            <a class="filter" href={`#${m.name.toLowerCase()}`} aria-current={m.index === month ? 'true' : undefined}>
+              {m.name.slice(0, 3)}
+            </a>
+          ))
+        }
+      </div>
+
+      {
+        byMonth.map((m) => (
+          <section id={m.name.toLowerCase()} class="section" style="border-top:1px solid var(--line);">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">{m.index === month ? 'This month' : 'Month'}</span>
+                <h2>{m.name}</h2>
+              </div>
+              <span class="meta">{m.scored.length} good or better</span>
+            </div>
+            {m.scored.length > 0 ? (
+              <div class="grid grid--fill">
+                {m.scored.map(({ destination, score }) => (
+                  <a class="card card--plain" href={`/destinations/${destination.data.path}/`}>
+                    <span class="eyebrow" style="margin-bottom:.35rem;">
+                      {destination.data.country} · {scoreWord[score]}
+                    </span>
+                    <h3 style="margin-top:0;">{destination.data.title}</h3>
+                    <p style="color:var(--muted); font-size:.92rem;">{destination.data.headline}</p>
+                    <span class="meta" style="margin-top:auto;">
+                      {destination.data.monthNotes[String(m.index + 1)] ?? 'No month note yet.'}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p style="color:var(--muted); max-width:60ch;">
+                Nothing on the site scores well in {m.name} yet. That is a real answer, not a
+                missing one — the briefs say which places to avoid and why.
+              </p>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="grid two" style="align-items:center;">
+        <div>
+          <span class="eyebrow">How the scores work</span>
+          <h2>Five is prime. Zero is do not go.</h2>
+          <p style="color:var(--muted); max-width:46ch;">
+            Scores weigh temperature, rain, wind, crowds and whether the roads and passes are
+            open. They are edited after a correction or a field note, and each one is explained in
+            the month notes on the destination brief.
+          </p>
+        </div>
+        <div class="card card--plain">
+          <ul class="list-clean">
+            <li><span class="dot" style="background:#2e5f94;"></span> <strong>5</strong> — prime. Book it.</li>
+            <li><span class="dot" style="background:#7fa9d4;"></span> <strong>4</strong> — very good, with a caveat.</li>
+            <li><span class="dot" style="background:#a9c8e6;"></span> <strong>3</strong> — workable.</li>
+            <li><span class="dot" style="background:#cfe2f3;"></span> <strong>2</strong> — poor. Have a plan B.</li>
+            <li><span class="dot" style="background:#6b8095;"></span> <strong>0–1</strong> — do not go.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

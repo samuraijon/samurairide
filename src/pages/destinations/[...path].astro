@@ -244,8 +244,13 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
       )
     }
 
-    <section class="section">
-      <h2>Where to sleep</h2>
+    <section class="section" id="stay">
+      <div class="section-head">
+        <div>
+          <h2>Where to sleep</h2>
+        </div>
+        <a class="more" href="/disclosure/">How booking links work →</a>
+      </div>
       {
         stays.length > 0 ? (
           <table class="table-plain">
@@ -262,11 +267,41 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
             </tbody>
           </table>
         ) : (
-          <div class="draft-banner">
-            <strong>Stays are being verified.</strong> We only list accommodation we have checked
-            for bike storage and access, so this section stays empty until the visits are done —
-            rather than padding it with booking-site scrapes.
-          </div>
+          <>
+            <p class="lede" style="max-width:60ch; margin-bottom:1.4rem;">
+              No hotel has been verified for {d.title} yet, so there are no “three best” picks to
+              give you honestly. What each base does have is a price band and a reason to be
+              there — start with the search, then check bike storage before you book.
+            </p>
+            <div class="grid three">
+              {d.bases.map((base) => (
+                <div class="card card--plain">
+                  <span class="eyebrow" style="margin-bottom:.4rem;">{base.priceBand}</span>
+                  <h3 style="margin-top:0;">{base.name}</h3>
+                  <p style="color:var(--muted); font-size:.92rem;">{base.why}</p>
+                  {base.bikeStorage && (
+                    <p style="font-size:.82rem; color:var(--muted); margin-bottom:1rem;">
+                      <strong style="color:var(--ink);">Bikes:</strong> {base.bikeStorage}
+                    </p>
+                  )}
+                  <a
+                    class="more"
+                    style="margin-top:auto;"
+                    href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(base.name)}&group_adults=2&no_rooms=1&selected_currency=EUR`}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Search stays in {base.name} →
+                  </a>
+                </div>
+              ))}
+            </div>
+            <p class="cap" style="margin-top:1.2rem; max-width:70ch;">
+              These are plain search links, not affiliate links: we earn nothing from them today.
+              When a booking partnership is live, the link will be marked and the disclosure page
+              will say so. Nobody pays for a place on this page.
+            </p>
+          </>
         )
       }
     </section>

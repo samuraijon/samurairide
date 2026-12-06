@@ -28,13 +28,13 @@ const LABELS: Record<string, string> = {
 };
 
 const COLOURS: Record<string, string> = {
-  base: '#0E6E52',
-  airport: '#101B17',
-  cafe: '#8A5A12',
-  bikeshop: '#1F8A6B',
-  climb: '#C2521F',
-  start: '#D99A2B',
-  stay: '#2A8C8C',
+  base: '#2E5F94',
+  airport: '#0A1726',
+  cafe: '#B5651D',
+  bikeshop: '#4A7EBB',
+  climb: '#A9552C',
+  start: '#E8B26A',
+  stay: '#5C8FA8',
 };
 
 const present = [...new Set((map.places ?? []).map((p) => p.type))];
@@ -58,7 +58,7 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
       {
         present.map((type) => (
           <li>
-            <span class="dot" style={`background:${COLOURS[type] ?? '#0e6e52'}`} />
+            <span class="dot" style={`background:${COLOURS[type] ?? '#2e5f94'}`} />
             {LABELS[type] ?? type}
           </li>
         ))
@@ -77,13 +77,13 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
   import L from 'leaflet';
 
   const COLOURS: Record<string, string> = {
-    base: '#0E6E52',
-    airport: '#101B17',
-    cafe: '#8A5A12',
-    bikeshop: '#1F8A6B',
-    climb: '#C2521F',
-    start: '#D99A2B',
-    stay: '#2A8C8C',
+    base: '#2E5F94',
+    airport: '#0A1726',
+    cafe: '#B5651D',
+    bikeshop: '#4A7EBB',
+    climb: '#A9552C',
+    start: '#E8B26A',
+    stay: '#5C8FA8',
   };
 
   type Place = { type: string; name: string; lat: number; lng: number; note?: string };
@@ -120,7 +120,7 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
 
     if (cfg.line && cfg.line.length > 1) {
       const line = L.polyline(cfg.line, {
-        color: '#0e6e52',
+        color: '#2e5f94',
         weight: 4,
         opacity: 0.9,
         dashArray: '7 5',
@@ -130,7 +130,7 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
     }
 
     for (const p of cfg.places ?? []) {
-      const colour = COLOURS[p.type] ?? '#0e6e52';
+      const colour = COLOURS[p.type] ?? '#2e5f94';
       const icon = L.divIcon({
         className: 'map-pin',
         html: `<span class="pin" style="background:${colour}"></span>`,
