@@ -14,6 +14,15 @@ highlights:
   - Beitou hot springs
   - The Yangmingshan ridge road and the view over the Taipei basin
 verifiedAt: null
+vibes: [mainstream, hipster]
+map:
+  center: [25.09, 121.56]
+  zoom: 11
+  line: [[25.033, 121.565], [25.05, 121.555], [25.08, 121.545], [25.11, 121.535], [25.14, 121.548], [25.156, 121.557], [25.14, 121.58], [25.1, 121.59], [25.06, 121.58], [25.033, 121.565]]
+  places:
+    - { type: start, name: Taipei, lat: 25.033, lng: 121.565, note: "City centre. Riverside paths are 10 minutes away." }
+    - { type: bikeshop, name: nabiis cycles & coffee, lat: 25.0549, lng: 121.5133, note: "Hire, service and espresso before the climb." }
+    - { type: climb, name: Yangmingshan, lat: 25.156, lng: 121.557, note: "The city's mountain. 600 m up, often in cloud." }
 photo:
   src: "/images/taipei-track.jpg"
   alt: "A separated riverside cycle track at Shezidao in Taipei"

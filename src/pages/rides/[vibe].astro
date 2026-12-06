@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../../lib/seo';
+import { VIBES, VIBE_ORDER } from '../../lib/vibes';
+
+export async function getStaticPaths() {
+  return VIBE_ORDER.map((vibe) => ({ params: { vibe } }));
+}
+
+import type { Vibe } from '../../lib/vibes';
+
+const vibe = Astro.params.vibe as Vibe;
+const info = VIBES[vibe];
+
+const routes = (await getCollection('routes')).filter((r) => r.data.vibes.includes(vibe));
+const destinations = (await getCollection('destinations')).filter((d) =>
+  d.data.vibes.includes(vibe)
+);
+const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
+---
+
+<Base
+  title={`${info.label} cycling routes | samuraibike`}
+  description={info.blurb}
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Rides', path: '/routes/' },
+      { name: info.label, path: `/rides/${vibe}/` },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / <a href="/routes/">Routes</a> / {info.short}</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker" style={`color:${info.colour}`}>Ride mood</p>
+      <h1>{info.label}</h1>
+      <p class="lede" style="max-width:56ch;">{info.blurb}</p>
+      <div class="filters" style="margin-bottom:0;">
+        {
+          VIBE_ORDER.map((v) => (
+            <a
+              class="filter"
+              href={`/rides/${v}/`}
+              aria-pressed={v === vibe ? 'true' : 'false'}
+              style="text-decoration:none;"
+            >
+              {VIBES[v].short}
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  {
+    routes.length > 0 && (
+      <section class="band soft" style="border-top:2px solid var(--frame);">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Routes that fit</h2>
+          </div>
+          <div class="grid">
+            {routes.map((route) => (
+              <Card
+                href={`/routes/${route.id}/`}
+                eyebrow={`${route.data.distanceKm} km · ${difficultyName[route.data.difficulty]}`}
+                title={route.data.title}
+                summary={route.data.summary}
+                img={route.data.photo?.src}
+                imgAlt={route.data.photo?.alt}
+                vibes={route.data.vibes}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    destinations.length > 0 && (
+      <section class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Destinations with this in them</h2>
+          </div>
+          <div class="grid">
+            {destinations.map((dest) => (
+              <Card
+                href={`/destinations/${dest.data.path}/`}
+                eyebrow={dest.data.country}
+                title={dest.data.title}
+                summary={dest.data.summary}
+                img={dest.data.photo?.src}
+                imgAlt={dest.data.photo?.alt}
+                vibes={dest.data.vibes}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="band soft">
+    <div class="wrap">
+      <p style="font-size:.9rem; color:var(--muted); max-width:60ch;">
+        These categories are editorial, not scientific. A ride can be two things at once — the
+        bucket-list climb that happens to have a very good café at the bottom.
+        <a href="/routes/">See every route →</a>
+      </p>
+    </div>
+  </section>
+</Base>

@@ -27,7 +27,10 @@ const label = (status: string) =>
     <section class="hero" style="padding-bottom:1rem;">
       <p class="kicker">Destinations</p>
       <h1>Pick a place. Get the whole picture.</h1>
-      <p class="lede">Four destinations so far, done properly rather than 400 done badly.</p>
+      <p class="lede">
+        Four destinations so far, done properly rather than 400 done badly — each one with a map,
+        a season, a cost and a reason not to go.
+      </p>
     </section>
   </div>
 
@@ -44,6 +47,7 @@ const label = (status: string) =>
               meta={label(dest.data.status)}
               img={dest.data.photo?.src}
               imgAlt={dest.data.photo?.alt}
+              vibes={dest.data.vibes}
             />
           ))
         }

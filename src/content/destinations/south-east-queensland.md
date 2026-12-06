@@ -47,6 +47,17 @@ flightRegion: oceania
 status: writing
 noindex: true
 verifiedAt: null
+vibes: [offbeat, mainstream]
+map:
+  center: [-27.6, 153.05]
+  zoom: 8
+  places:
+    - { type: base, name: Brisbane, lat: -27.4698, lng: 153.0251, note: "Riverside paths, Mt Coot-tha, and the train to the coast." }
+    - { type: base, name: Gold Coast, lat: -28.0167, lng: 153.4, note: "Beach road south; hinterland climbs inland." }
+    - { type: base, name: Sunshine Coast, lat: -26.65, lng: 153.0667, note: "Quieter north. Glass House Mountains within reach." }
+    - { type: airport, name: Brisbane (BNE), lat: -27.3842, lng: 153.1175, note: "20 min by train to the centre. Bike boxes on the Airtrain." }
+    - { type: climb, name: Mt Coot-tha, lat: -27.475, lng: 152.955, note: "The local 2.3 km benchmark, 10 km from the CBD." }
+    - { type: climb, name: Mt Tamborine, lat: -27.97, lng: 153.19, note: "Hinterland climb, 8 km at around 6%." }
 photo:
   src: "/images/gold-coast.jpg"
   alt: "The Gold Coast seen from the Tamborine hinterland"

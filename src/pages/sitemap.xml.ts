@@ -7,6 +7,7 @@ const STATIC_PAGES = [
   '/routes/',
   '/climbs/',
   '/guides/',
+  '/plan/',
   '/about/',
   '/credits/',
   '/disclosure/',

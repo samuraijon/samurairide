@@ -4,6 +4,8 @@ import MonthGrid from '../../components/MonthGrid.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
 import Photo from '../../components/Photo.astro';
 import Card from '../../components/Card.astro';
+import Map from '../../components/Map.astro';
+import { VIBES } from '../../lib/vibes';
 import { getCollection, render } from 'astro:content';
 import { getStaysSafe } from '../../lib/content';
 import { breadcrumbs, articleLd } from '../../lib/seo';
@@ -69,6 +71,21 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
       <h1>Cycling in {d.title}</h1>
       <p class="lede">{d.headline}</p>
       <p style="max-width:62ch; color:var(--ink-soft);">{d.summary}</p>
+      {
+        d.vibes.length > 0 && (
+          <div class="vibe-row" style="margin-top:1rem;">
+            {d.vibes.map((v) => (
+              <a
+                class="vibe-chip"
+                href={`/rides/${v}/`}
+                style={`--vibe:${VIBES[v as keyof typeof VIBES]?.colour}`}
+              >
+                {VIBES[v as keyof typeof VIBES]?.label ?? v}
+              </a>
+            ))}
+          </div>
+        )
+      }
     </header>
 
     {d.photo && <div style="margin:1.2rem 0 2rem;"><Photo photo={d.photo} priority /></div>}
@@ -132,6 +149,26 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
     </section>
 
     {
+      d.map && (
+        <section class="section">
+          <h2>Where everything actually is</h2>
+          <p style="max-width:64ch; color:var(--muted); margin-top:-.4rem;">
+            Bases, airports, the climbs worth the trip, and the bike shops and cafés you will end
+            up needing. Click a pin.
+          </p>
+          <Map
+            map={d.map}
+            title={`${d.title} at a glance`}
+            caption="Approximate locations for planning. Confirm opening hours and bike-hire availability before you rely on them."
+          />
+          <p style="font-size:.86rem; color:var(--muted);">
+            Want to build your own day around these? <a href="/plan/">Plan a ride →</a>
+          </p>
+        </section>
+      )
+    }
+
+    {
       routes.length > 0 && (
         <section class="section">
           <div class="section-head">
@@ -148,6 +185,7 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
                 meta={`${route.data.distanceKm} km · ${route.data.ascentM.toLocaleString()} m ascent`}
                 img={route.data.photo?.src}
                 imgAlt={route.data.photo?.alt}
+                vibes={route.data.vibes}
               />
             ))}
           </div>

@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Elevation from '../../components/Elevation.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
 import Photo from '../../components/Photo.astro';
+import Map from '../../components/Map.astro';
+import { VIBES } from '../../lib/vibes';
 import { getCollection, render } from 'astro:content';
 import { breadcrumbs, articleLd } from '../../lib/seo';
 
@@ -55,6 +57,21 @@ const crumbs = [
       </p>
       <h1>{r.title}</h1>
       <p class="lede">{r.summary}</p>
+      {
+        r.vibes.length > 0 && (
+          <div class="vibe-row" style="margin-top:.9rem;">
+            {r.vibes.map((v) => (
+              <a
+                class="vibe-chip"
+                href={`/rides/${v}/`}
+                style={`--vibe:${VIBES[v as keyof typeof VIBES]?.colour}`}
+              >
+                {VIBES[v as keyof typeof VIBES]?.label ?? v}
+              </a>
+            ))}
+          </div>
+        )
+      }
     </header>
 
     {r.photo && <div style="margin:1.2rem 0 2rem;"><Photo photo={r.photo} priority /></div>}
@@ -70,6 +87,17 @@ const crumbs = [
     </div>
 
     <Elevation profile={r.profile} ascentM={r.ascentM} caption={`${r.title} — elevation`} />
+
+    {
+      r.map && (
+        <Map
+          map={r.map}
+          title="The line, roughly"
+          caption="An indicative line drawn from waypoints — useful for orienting yourself, not for navigation. The verified GPX goes here once the route has been ridden."
+          height={380}
+        />
+      )
+    }
 
     {
       r.highlights.length > 0 && (

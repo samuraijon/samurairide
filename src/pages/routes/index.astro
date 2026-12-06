@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../../lib/seo';
+import { VIBES, VIBE_ORDER } from '../../lib/vibes';
 
 const routes = (await getCollection('routes')).sort((a, b) => b.data.distanceKm - a.data.distanceKm);
 const destinations = await getCollection('destinations');
@@ -11,8 +12,8 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
 ---
 
 <Base
-  title="Cycling route library — stats, profiles and notes | samuraibike"
-  description="Route cards with distance, ascent, surface, difficulty, elevation profile and honest notes on traffic, gradients and when to ride them."
+  title="Cycling route library — stats, maps, profiles and honest notes | samuraibike"
+  description="Route cards with distance, ascent, surface, difficulty, a map, an elevation profile and honest notes on traffic, gradients and when to ride them. Filter by the kind of ride you want."
   jsonLd={breadcrumbs(
     [
       { name: 'Home', path: '/' },
@@ -25,11 +26,24 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
     <nav class="crumbs"><a href="/">Home</a> / Routes</nav>
     <section class="hero" style="padding-bottom:1rem;">
       <p class="kicker">Route library</p>
-      <h1>Routes, with the numbers.</h1>
+      <h1>The rides, ranked by feeling.</h1>
       <p class="lede">
-        Distance, ascent, surface and difficulty — plus the things that actually decide your day.
+        Distance, ascent and gradient are the easy part. Filter by what you actually want from the
+        day — the bucket-list sufferfest, the café stop, or the road with nobody on it.
       </p>
     </section>
+
+    <div class="filters" role="group" aria-label="Filter routes by vibe">
+      <span class="filter-label">I want</span>
+      <button class="filter" data-filter="all" aria-pressed="true">All</button>
+      {
+        VIBE_ORDER.map((v) => (
+          <button class="filter" data-filter={v} aria-pressed="false">
+            {VIBES[v].short}
+          </button>
+        ))
+      }
+    </div>
   </div>
 
   <section class="band soft" style="border-top:2px solid var(--frame);">
@@ -45,6 +59,7 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
               meta={`${route.data.distanceKm} km · ${route.data.ascentM.toLocaleString()} m · ${difficultyName[route.data.difficulty]}`}
               img={route.data.photo?.src}
               imgAlt={route.data.photo?.alt}
+              vibes={route.data.vibes}
             />
           ))
         }
@@ -52,3 +67,20 @@ const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
     </div>
   </section>
 </Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter ?? 'all';
+      for (const other of buttons) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const card of document.querySelectorAll<HTMLElement>('.card[data-vibes]')) {
+        const vibes = (card.dataset.vibes ?? '').split(' ').filter(Boolean);
+        card.hidden = filter !== 'all' && !vibes.includes(filter);
+      }
+    });
+  }
+</script>

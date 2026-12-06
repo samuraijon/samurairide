@@ -14,6 +14,14 @@ highlights:
   - The 3 km tunnel at the top (lights required)
   - Jiaoxi hot springs at the finish
 verifiedAt: null
+vibes: [offbeat]
+map:
+  center: [24.86, 121.65]
+  zoom: 10
+  line: [[24.97, 121.54], [24.94, 121.58], [24.9, 121.62], [24.86, 121.66], [24.82, 121.7], [24.78, 121.74], [24.75, 121.75]]
+  places:
+    - { type: start, name: Xindian, Taipei, lat: 24.97, lng: 121.54, note: "Start at the city edge; the climb begins almost immediately." }
+    - { type: cafe, name: Pinglin, lat: 24.93, lng: 121.66, note: "Tea town halfway — the usual stop." }
 ---
 
 The Bei-Yi (Route 9) was the only road between Taipei and the east coast before the freeway,

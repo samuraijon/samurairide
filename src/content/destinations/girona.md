@@ -41,6 +41,16 @@ flightRegion: europe
 status: writing
 noindex: true
 verifiedAt: null
+vibes: [hipster, hype]
+map:
+  center: [41.98, 2.83]
+  zoom: 10
+  places:
+    - { type: base, name: Girona, lat: 41.9794, lng: 2.8214, note: "Old town base. Everything rideable starts within 10 minutes." }
+    - { type: airport, name: Girona–Costa Brava (GRO), lat: 41.901, lng: 2.76, note: "12 km from the city. Ryanair-heavy, bike-friendly taxis." }
+    - { type: airport, name: Barcelona (BCN), lat: 41.2974, lng: 2.0833, note: "90 min by bus or train; the bigger airport." }
+    - { type: climb, name: Els Àngels, lat: 41.958, lng: 2.945, note: "The local 6 km test piece, east of town." }
+    - { type: climb, name: Rocacorba, lat: 42.055, lng: 2.7, note: "The one everyone times. 13 km, no shade." }
 photo:
   src: "/images/girona.jpg"
   alt: "The old town of Girona above the Onyar river at sunset"

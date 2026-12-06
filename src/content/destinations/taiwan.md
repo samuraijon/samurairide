@@ -65,6 +65,26 @@ flightRegion: asia
 status: draft
 noindex: true
 verifiedAt: null
+vibes: [hype, offbeat, hipster]
+map:
+  center: [23.9, 121.0]
+  zoom: 7
+  places:
+    - { type: base, name: Taipei, lat: 25.033, lng: 121.5654, note: "Riverside paths from the centre, Yangmingshan in 45 minutes, Bei-Yi to Yilan." }
+    - { type: base, name: Hualien, lat: 23.9911, lng: 121.6112, note: "Gateway to Taroko and the start of the east coast road." }
+    - { type: base, name: Puli, lat: 23.966, lng: 120.9646, note: "Wuling Pass base. Sleep low, start at 05:00." }
+    - { type: base, name: Taitung, lat: 22.7554, lng: 121.15, note: "Warm, dry end of the east coast road." }
+    - { type: airport, name: Taoyuan International (TPE), lat: 25.0772, lng: 121.2328, note: "Airport MRT to Taipei, 40–50 min. Bike boxes fit." }
+    - { type: airport, name: Songshan (TSA), lat: 25.0694, lng: 121.5525, note: "15 min from the centre. Domestic flights to Hualien and Taitung." }
+    - { type: airport, name: Kaohsiung (KHH), lat: 22.5771, lng: 120.35, note: "Best entry for the south and the east coast." }
+    - { type: climb, name: Wuling Pass, lat: 24.1375, lng: 121.2769, note: "3,275 m. The big one — 53 km from Puli." }
+    - { type: climb, name: Hehuanshan, lat: 24.12, lng: 121.27, note: "Above 3,000 m. The 7-Eleven below is the last reliable water." }
+    - { type: cafe, name: 2J CAFE, lat: 25.0309, lng: 121.5383, note: "Taipei — coffee and cake before the river path." }
+    - { type: cafe, name: Cuppa Cuppa, lat: 25.042, lng: 121.5637, note: "Taipei — central, close to the riverside." }
+    - { type: bikeshop, name: nabiis cycles & coffee, lat: 25.0549, lng: 121.5133, note: "Taipei — shop, hire and espresso in one room." }
+    - { type: bikeshop, name: 單車喜客 忠孝店, lat: 25.0382, lng: 121.572, note: "Taipei — road bikes, service, spares." }
+    - { type: bikeshop, name: Giant, lat: 23.9905, lng: 121.6021, note: "Hualien — the reliable one for spares and repairs." }
+    - { type: bikeshop, name: GIANT 嘉羽單車生活館, lat: 23.9671, lng: 120.964, note: "Puli — last proper shop before Wuling." }
 photo:
   src: "/images/taroko.jpg"
   alt: "Marble cliffs and the Liwu river in Taroko Gorge"

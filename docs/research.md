@@ -142,7 +142,68 @@ notes, and visible commercial disclosure. Volume is a liability, not an asset.
 
 ---
 
-## 6. Source list
+## 6. Why the leaders feel exciting (and where they still fall short)
+
+This is the part that matters for design, not just architecture. The two reference sites are
+not exciting because of their information architecture — they are exciting because of how they
+make you feel about a place.
+
+### Epic Road Rides
+
+- **Voice.** Written in the first person by a rider who has been there ("we cycled it", "I stayed
+  here"). The excitement is transferred, not asserted.
+- **Photography first.** Lead images are wide, warm and specific. The page opens with a place,
+  not a definition.
+- **Promise of breadth.** "Guides to 130+ cycling destinations" is a reason to bookmark the site,
+  not just read one page.
+- **A hook to come back.** The free "top 5 destinations" guide against an email address turns a
+  visit into a relationship.
+- **Human cast.** A named team, contributors, a founder story. It feels like people, not a CMS.
+
+**What it misses:** the excitement leaks away once you start planning. There is no map of the
+actual places, no way to ask "what suits me in May", no cost, and no interactive anything. It is
+a beautiful magazine that stops at the moment you need a tool.
+
+### Cycling Destination
+
+- **A tripfinder on the front page.** Country + month is the single most exciting interaction in
+  the niche, because it turns browsing into a decision.
+- **Seasonal urgency.** "Bestemming van de maand", "Route van de week", "Goed fietsweer in
+december" — the site feels alive and current.
+- **Editorial design.** Big images, tight typography, partner logos handled with confidence.
+- **Community hooks.** "Share your ride", "write with us", a newsletter.
+- **Local specificity.** Approvals ("Approved" stays), labelled partnerships, named authors.
+
+**What it misses:** the tripfinder is a filter, not an answer — it returns links, not a
+recommendation. There are no maps of bases, cafés or bike shops. Route depth is thin, there is
+no sense of "scene" (who rides here, what it feels like), and the whole thing is in one language.
+
+### The rest of the field
+
+- **Bikepacking.com** is exciting through membership and print: the journal, the events, the
+  Local Overnighters project. It feels like a club.
+- **The Ride Atlas** is exciting through product: a trip planner that produces something you can
+  share. The excitement is "I made a plan", not "I read a page".
+- **PJAMM** is exciting to a certain kind of rider through data: a difficulty index that lets you
+  rank yourself against the world.
+- **Best Cycling Trip** is not exciting at all, which is exactly why it is the cautionary tale:
+  462 destinations, no voice, no reason to care.
+
+### The pattern
+
+Excitement comes from four things, in this order: **a place you can see**, **a person who has
+been there**, **a decision you can make**, and **a reason to come back**. Every leader has two of
+the four. None has all four in one place.
+
+### How samuraibike answers it
+
+1. **A place you can see** — full-bleed photography and a real map with the bases, the airport,
+the climb, the bike shops and the cafés on it.
+2. **A person who has been there** — first-person notes, verification dates, honest "avoid if".
+3. **A decision you can make** — the trip finder, vibe categories, and a route ladder by ability.
+4. **A reason to come back** — seasonal pages and a monthly brief.
+
+## 7. Source list
 
 - ECF / EuroVelo Cycling Tourism Economic Impact Report 2026
 - Isnart-Unioncamere & Legambiente, via Cycle Tourism Show (Mar 2026)

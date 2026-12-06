@@ -4,10 +4,11 @@ import MonthGrid from '../components/MonthGrid.astro';
 import Card from '../components/Card.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../lib/seo';
+import { VIBES, VIBE_ORDER } from '../lib/vibes';
 
 const destinations = await getCollection('destinations');
 const featured = destinations.find((d) => d.id === 'taiwan') ?? destinations[0];
-const routes = (await getCollection('routes')).slice(0, 6);
+const routes = (await getCollection('routes')).slice(0, 3);
 const guides = (await getCollection('guides')).slice(0, 3);
 
 const months = [
@@ -24,8 +25,8 @@ const heroPhoto = {
 ---
 
 <Base
-  title="samuraibike — independent cycling trip briefs"
-  description="When to go, which base, which routes for your level, where to sleep and what it costs. Independent cycling destination briefs, ridden and checked."
+  title="samuraibike — cycling trips worth the flight"
+  description="Big climbs, empty coast roads and the honest logistics behind them. Independent cycling destination briefs: when to go, where to base, what to ride, where to sleep and what it costs."
   jsonLd={[
     {
       '@context': 'https://schema.org',
@@ -36,7 +37,7 @@ const heroPhoto = {
     breadcrumbs([{ name: 'Home', path: '/' }], Astro.site),
   ]}
 >
-  <section class="hero-photo">
+  <section class="hero-photo hero-photo--tall">
     <img src={heroPhoto.src} alt={heroPhoto.alt} fetchpriority="high" decoding="async" />
     <span class="locpill" style="z-index:3;">
       <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
@@ -52,10 +53,10 @@ const heroPhoto = {
     </span>
     <div class="wrap">
       <p class="kicker">Independent trip briefs · no tours sold</p>
-      <h1>Know the trip before you book the flight.</h1>
+      <h1 class="poster">Some roads are <em>worth the flight.</em></h1>
       <p class="lede">
-        Which month, which base town, which routes for your legs, where to sleep with your bike,
-        and what the week actually costs.
+        A 3,275 m pass in Taiwan. Hairpins in Mallorca. Gravel out of Girona. The whole trip —
+        season, base town, routes, beds, budget — before you book anything.
       </p>
       <div class="actions">
         <a class="btn solid" href="/find/">Find a trip</a>
@@ -69,15 +70,64 @@ const heroPhoto = {
     </div>
   </section>
 
+  <section class="band" style="padding:0;">
+    <div class="wrap" style="padding:0;">
+      <div class="strip">
+        <div><span class="k">Highest road</span><span class="v">3,275 m</span></div>
+        <div><span class="k">Longest coast day</span><span class="v">180 km</span></div>
+        <div><span class="k">Destinations</span><span class="v">{destinations.length}</span></div>
+        <div><span class="k">Tours sold</span><span class="v">None</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band topo">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Start with a feeling</span>
+          <h2>What kind of ride are you after?</h2>
+        </div>
+        <a class="more" href="/routes/">All routes →</a>
+      </div>
+      <div class="grid four">
+        {
+          VIBE_ORDER.map((v) => (
+            <a class="vibe-tile" href={`/rides/${v}/`}>
+              <span class="vibe-kicker">
+                <span class="dot" style={`background:${VIBES[v].colour}`} />
+                {VIBES[v].short}
+              </span>
+              <h3>{VIBES[v].label}</h3>
+              <p>{VIBES[v].blurb}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" style="border-top:2px solid var(--frame);">
     <div class="wrap">
       <div class="grid two" style="align-items:center;">
         <div>
           <span class="eyebrow">Featured brief</span>
           <h2>{featured.data.title}</h2>
           <p class="lede" style="max-width:36ch;">{featured.data.headline}</p>
-          <p style="color:var(--mute); max-width:46ch;">{featured.data.summary}</p>
-          <p style="margin-bottom:1rem;"><span class="badge draft">Draft</span></p>
+          <p style="color:var(--muted); max-width:46ch;">{featured.data.summary}</p>
+          <p style="margin-bottom:1rem;">
+            {
+              featured.data.vibes.map((v) => (
+                <span
+                  class="vibe-chip"
+                  style={`--vibe:${VIBES[v as keyof typeof VIBES]?.colour}`}
+                >
+                  {VIBES[v as keyof typeof VIBES]?.short}
+                </span>
+              ))
+            }
+            <span class="badge draft" style="margin-left:.35rem;">Draft</span>
+          </p>
           <a class="btn" href={`/destinations/${featured.data.path}/`}>Read the brief</a>
         </div>
         <div class="card" style="padding:18px; display:block;">
@@ -92,30 +142,19 @@ const heroPhoto = {
     </div>
   </section>
 
-  <section class="band soft">
+  <section class="quote-band">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">How a brief works</span>
-          <h2>Seven questions, one page</h2>
-        </div>
-      </div>
-      <div class="grid">
-        <div class="card card--plain"><h3>1. Should you go?</h3><p>A verdict box: what it is best for, and who should avoid it.</p></div>
-        <div class="card card--plain"><h3>2. When?</h3><p>Twelve months scored for weather, crowds and road conditions.</p></div>
-        <div class="card card--plain"><h3>3. Where to base?</h3><p>Three towns, ranked, with price bands and bike storage.</p></div>
-        <div class="card card--plain"><h3>4. What to ride?</h3><p>A route ladder tagged by ability, distance and surface, with profiles.</p></div>
-        <div class="card card--plain"><h3>5. Where to sleep?</h3><p>Stays that actually take bikes, checked rather than scraped.</p></div>
-        <div class="card card--plain"><h3>6. How to get there?</h3><p>Airports, transfers with a bike box, trains that allow bikes.</p></div>
-        <div class="card card--plain"><h3>7. What does it cost?</h3><p>A real per-day budget, not a brochure price.</p></div>
-      </div>
+      <blockquote>
+        You can ride from a beach to a <em>3,275 m pass</em> and be back for dinner.
+      </blockquote>
+      <cite>Taiwan brief — the reason it is first</cite>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
       <div class="section-head">
-        <h2>Route cards</h2>
+        <h2>Three rides to start with</h2>
         <a class="more" href="/routes/">All routes →</a>
       </div>
       <div class="grid">
@@ -128,6 +167,7 @@ const heroPhoto = {
               summary={route.data.summary}
               img={route.data.photo?.src}
               imgAlt={route.data.photo?.alt}
+              vibes={route.data.vibes}
             />
           ))
         }
@@ -136,6 +176,34 @@ const heroPhoto = {
   </section>
 
   <section class="band soft">
+    <div class="wrap">
+      <div class="grid two" style="align-items:center;">
+        <div>
+          <span class="eyebrow">Do it yourself</span>
+          <h2>Build the ride before you book the flight.</h2>
+          <p style="color:var(--muted); max-width:46ch;">
+            Six steps: pick the base, find the airport, put the climb in the middle, find the shop
+            that will rescue you, and leave a day spare for weather. The planning page has the
+            checklist and a map of the things that matter.
+          </p>
+          <a class="btn" href="/plan/">Plan your own ride</a>
+        </div>
+        <div class="card card--plain">
+          <h3 style="margin-top:0;">The short version</h3>
+          <ol style="margin:0 0 0 1.1rem; padding:0; color:var(--muted);">
+            <li>Choose the month, not the destination.</li>
+            <li>Base within 20 km of the first climb.</li>
+            <li>Know the airport-to-bed transfer with a bike box.</li>
+            <li>Find the bike shop before you need it.</li>
+            <li>Ride the big day second, not first.</li>
+            <li>Keep one spare day for weather.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
     <div class="wrap">
       <div class="section-head">
         <h2>Guides</h2>
@@ -171,6 +239,7 @@ const heroPhoto = {
           Some links are affiliate links — accommodation, bike hire, insurance. They are labelled,
           and they cost you nothing. <a href="/disclosure/">How we make money</a>. Photography is
           openly licensed and credited on every page; see <a href="/credits/">photo credits</a>.
+          Maps use OpenStreetMap data.
         </p>
       </div>
     </div>

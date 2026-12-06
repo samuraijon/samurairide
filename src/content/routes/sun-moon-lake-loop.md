@@ -14,6 +14,13 @@ highlights:
   - Wenwu Temple
   - The 3 km climb over the ridge between Shuishe and Ita Thao
 verifiedAt: null
+vibes: [mainstream]
+map:
+  center: [23.865, 120.915]
+  zoom: 12
+  line: [[23.865, 120.89], [23.88, 120.895], [23.89, 120.91], [23.885, 120.93], [23.87, 120.94], [23.855, 120.935], [23.845, 120.92], [23.848, 120.9], [23.856, 120.888], [23.865, 120.89]]
+  places:
+    - { type: start, name: Shuishe, lat: 23.865, lng: 120.91, note: "The usual start point for the clockwise loop." }
 photo:
   src: "/images/sun-moon-lake.jpg"
   alt: "Sun Moon Lake and its surrounding hills"

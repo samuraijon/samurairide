@@ -14,6 +14,15 @@ highlights:
   - Hehuanshan sunrise if you start before 05:00
   - 7-Eleven at 2,050 m — the last reliable water
 verifiedAt: null
+vibes: [hype]
+map:
+  center: [24.05, 121.12]
+  zoom: 10
+  line: [[23.966, 120.965], [24.01, 121.01], [24.045, 121.09], [24.075, 121.15], [24.1, 121.2], [24.12, 121.24], [24.1375, 121.2769]]
+  places:
+    - { type: start, name: Puli, lat: 23.966, lng: 120.965, note: "Start before first light. 53 km to the pass." }
+    - { type: bikeshop, name: GIANT 嘉羽單車生活館, lat: 23.9671, lng: 120.964, note: "Last proper shop before the climb." }
+    - { type: climb, name: Wuling Pass, lat: 24.1375, lng: 121.2769, note: "3,275 m. Exposed, cold, often in cloud by mid-morning." }
 photo:
   src: "/images/wuling.jpg"
   alt: "The pavilion at the top of Wuling Pass"

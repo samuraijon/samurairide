@@ -1,4 +1,6 @@
 ---
+import { VIBES } from '../lib/vibes';
+
 interface Props {
   href: string;
   title: string;
@@ -7,17 +9,30 @@ interface Props {
   eyebrow?: string;
   img?: string;
   imgAlt?: string;
+  vibes?: string[];
+  big?: boolean;
 }
 
-const { href, title, summary, meta, eyebrow, img, imgAlt = '' } = Astro.props;
+const { href, title, summary, meta, eyebrow, img, imgAlt = '', vibes = [], big = false } = Astro.props;
 ---
 
-<a class="card" href={href}>
+<a class:list={['card', { 'card--big': big }]} href={href} data-vibes={vibes.join(' ')}>
   {img && <img class="card-img" src={img} alt={imgAlt} loading="lazy" decoding="async" />}
   <div class="card-body">
     {eyebrow && <span class="eyebrow" style="margin:0 0 .2rem">{eyebrow}</span>}
     <h3>{title}</h3>
     {summary && <p>{summary}</p>}
+    {
+      vibes.length > 0 && (
+        <div class="vibe-row">
+          {vibes.map((v) => (
+            <span class="vibe-chip" style={`--vibe:${VIBES[v as keyof typeof VIBES]?.colour ?? '#418FDE'}`}>
+              {VIBES[v as keyof typeof VIBES]?.short ?? v}
+            </span>
+          ))}
+        </div>
+      )
+    }
     {meta && <span class="meta">{meta}</span>}
   </div>
 </a>

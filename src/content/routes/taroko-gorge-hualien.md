@@ -14,6 +14,15 @@ highlights:
   - Tianxiang village at the turn-around
   - The old Central Cross-Island Highway viewpoints
 verifiedAt: null
+vibes: [hype, mainstream]
+map:
+  center: [24.05, 121.6]
+  zoom: 10
+  line: [[23.991, 121.611], [24.02, 121.632], [24.06, 121.65], [24.1, 121.66], [24.13, 121.648], [24.158, 121.621], [24.175, 121.56], [24.183, 121.49]]
+  places:
+    - { type: start, name: Hualien, lat: 23.991, lng: 121.611, note: "Start of the gorge road, 20 min from the city by bike." }
+    - { type: bikeshop, name: Giant, lat: 23.9905, lng: 121.6021, note: "Hualien — spares and repairs before you go in." }
+    - { type: climb, name: Taroko Gorge entrance, lat: 24.158, lng: 121.621, note: "The marble section. Traffic and tour buses; go early." }
 photo:
   src: "/images/central-cross.jpg"
   alt: "The Central Cross-Island Highway cut into the mountainside"

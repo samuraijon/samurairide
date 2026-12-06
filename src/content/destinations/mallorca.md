@@ -42,6 +42,17 @@ flightRegion: europe
 status: writing
 noindex: true
 verifiedAt: null
+vibes: [hype, mainstream]
+map:
+  center: [39.72, 2.93]
+  zoom: 9
+  places:
+    - { type: base, name: Palma, lat: 39.5696, lng: 2.6502, note: "City base. Trains and buses take bikes; the airport is 8 km away." }
+    - { type: base, name: Port de Pollença, lat: 39.9075, lng: 3.081, note: "The classic northern base — flat run to the climbs, hire shops everywhere." }
+    - { type: base, name: Alcúdia, lat: 39.853, lng: 3.121, note: "Quieter than Pollença, same access to the Tramuntana." }
+    - { type: base, name: Sóller, lat: 39.766, lng: 2.715, note: "In the mountains. Everything starts with a climb." }
+    - { type: airport, name: Palma de Mallorca (PMI), lat: 39.5517, lng: 2.7388, note: "8 km from Palma. Bike boxes fit in a taxi estate." }
+    - { type: climb, name: Sa Calobra, lat: 39.851, lng: 2.796, note: "9.4 km, the hairpin, and the tunnel. Go early." }
 photo:
   src: "/images/sa-calobra.jpg"
   alt: "The road descending to Sa Calobra in the Serra de Tramuntana"

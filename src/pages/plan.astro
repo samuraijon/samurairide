@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import Map from '../components/Map.astro';
+import { breadcrumbs } from '../lib/seo';
+
+const exampleMap = {
+  center: [25.06, 121.56] as [number, number],
+  zoom: 11,
+  places: [
+    { type: 'base', name: 'Taipei base', lat: 25.033, lng: 121.5654, note: 'Sleep here. Riverside paths start 10 minutes away.' },
+    { type: 'airport', name: 'Songshan (TSA)', lat: 25.0694, lng: 121.5525, note: '15 min from the centre — the easy arrival with a bike box.' },
+    { type: 'bikeshop', name: 'nabiis cycles & coffee', lat: 25.0549, lng: 121.5133, note: 'Hire, service and espresso. Know where this is before day one.' },
+    { type: 'cafe', name: 'Cuppa Cuppa', lat: 25.042, lng: 121.5637, note: 'The mid-ride stop that makes the day.' },
+    { type: 'climb', name: 'Yangmingshan', lat: 25.156, lng: 121.557, note: '600 m of climbing from the city. Put it in the middle, not at the end.' },
+  ],
+  line: [
+    [25.033, 121.565],
+    [25.05, 121.555],
+    [25.08, 121.545],
+    [25.11, 121.535],
+    [25.14, 121.548],
+    [25.156, 121.557],
+  ] as [number, number][],
+};
+
+const steps = [
+  {
+    n: '01',
+    title: 'Pick the month first',
+    body: 'Most bad cycling holidays are a date that was chosen before the weather. Start with the twelve-month grid on the destination brief, then work backwards to flights.',
+  },
+  {
+    n: '02',
+    title: 'Base near the climb, not near the airport',
+    body: 'A cheap hotel by the terminal costs you two hours of riding. Twenty kilometres from the first climb beats seventy, every time.',
+  },
+  {
+    n: '03',
+    title: 'Solve the bike-box transfer',
+    body: 'The question is never "is there a train" but "will they take a boxed bike at 07:40 on a Sunday". Check the operator rule, not a blog post.',
+  },
+  {
+    n: '04',
+    title: 'Find the bike shop before you need it',
+    body: 'One address, saved offline, within riding distance of your bed. Tubes, a hanger, a mechanic who will look at it today.',
+  },
+  {
+    n: '05',
+    title: 'Put the big day second',
+    body: 'Day one is for shaking out the bike and the legs. The pass goes on day two or three, with a shorter day after it.',
+  },
+  {
+    n: '06',
+    title: 'Keep a spare day',
+    body: 'Weather, a closed road, a stomach that disagrees. One unplanned day turns a disaster into an anecdote.',
+  },
+];
+
+const checklist = [
+  ['Season', 'Month chosen from data, not from a friend’s photos'],
+  ['Base', 'Within 20 km of the first real climb'],
+  ['Arrival', 'Airport to bed, with a boxed bike, priced'],
+  ['Big day', 'Route, distance, ascent, last water stop'],
+  ['Bail-out', 'Train station or taxi number on the route'],
+  ['Support', 'Bike shop address saved offline'],
+  ['Money', 'Daily budget plus a buffer for the one thing that breaks'],
+  ['Escape', 'One spare day with nothing booked'],
+];
+---
+
+<Base
+  title="How to plan a cycling trip that works | samuraibike"
+  description="Six steps to plan your own cycling trip: month, base, bike-box transfer, bike shop, big day and a spare day. With a worked example on a map."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Plan a ride', path: '/plan/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs"><a href="/">Home</a> / Plan a ride</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Plan your own ride</p>
+      <h1>Six decisions between you and a very good week.</h1>
+      <p class="lede" style="max-width:58ch;">
+        You do not need a tour. You need a month, a base, a way to move a bike box, one shop
+        address, and the humility to keep a day spare.
+      </p>
+    </section>
+
+    <section class="section" style="border-top:none; padding-top:.5rem;">
+      <div class="grid three">
+        {
+          steps.map((step) => (
+            <div class="card card--plain">
+              <span class="eyebrow" style="margin:0 0 .5rem;">{step.n}</span>
+              <h3 style="margin-top:0;">{step.title}</h3>
+              <p style="color:var(--muted); margin-bottom:0;">{step.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>A worked example: one day out of Taipei</h2>
+      <p style="max-width:62ch; color:var(--muted);">
+        Base in the city, ride the river path north, climb Yangmingshan, stop for coffee on the way
+        back. Every pin is a decision you would otherwise make badly at 06:00 with no phone
+        signal.
+      </p>
+      <Map
+        map={exampleMap}
+        title="Taipei: base, airport, shop, café, climb"
+        caption="An illustrative day, not a fixed route. Pin positions are approximate."
+      />
+    </section>
+
+    <section class="section">
+      <h2>The checklist</h2>
+      <table class="table-plain">
+        <thead><tr><th>Decision</th><th>What good looks like</th></tr></thead>
+        <tbody>
+          {
+            checklist.map(([k, v]) => (
+              <tr>
+                <td><strong>{k}</strong></td>
+                <td>{v}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p style="margin-top:1.6rem; font-size:.94rem;">
+        Next: <a href="/guides/when-to-ride-taiwan/">when to ride Taiwan</a>, or
+        <a href="/guides/what-a-cycling-holiday-costs/">what it actually costs</a>.
+      </p>
+    </section>
+  </div>
+</Base>

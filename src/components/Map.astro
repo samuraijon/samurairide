@@ -1,0 +1,161 @@
+---
+import 'leaflet/dist/leaflet.css';
+
+type Place = { type: string; name: string; lat: number; lng: number; note?: string };
+
+interface Props {
+  map: {
+    center: [number, number];
+    zoom: number;
+    places?: Place[];
+    line?: [number, number][];
+  };
+  title?: string;
+  caption?: string;
+  height?: number;
+}
+
+const { map, title = 'Map', caption, height = 420 } = Astro.props;
+
+const LABELS: Record<string, string> = {
+  base: 'Base',
+  airport: 'Airport',
+  cafe: 'Café',
+  bikeshop: 'Bike shop',
+  climb: 'Climb',
+  start: 'Start',
+  stay: 'Stay',
+};
+
+const COLOURS: Record<string, string> = {
+  base: '#418FDE',
+  airport: '#0E1D33',
+  cafe: '#B4652B',
+  bikeshop: '#2E7D5B',
+  climb: '#E0611C',
+  start: '#FF6FAE',
+  stay: '#8E5CF0',
+};
+
+const present = [...new Set((map.places ?? []).map((p) => p.type))];
+---
+
+<figure class="map-figure">
+  <div class="map-head">
+    <h3>{title}</h3>
+    {caption && <p>{caption}</p>}
+  </div>
+  <div
+    class="map-canvas"
+    data-map={JSON.stringify(map)}
+    style={`height:${height}px`}
+    role="application"
+    aria-label={title}
+  >
+  </div>
+  <div class="map-foot">
+    <ul class="map-legend">
+      {
+        present.map((type) => (
+          <li>
+            <span class="dot" style={`background:${COLOURS[type] ?? '#418FDE'}`} />
+            {LABELS[type] ?? type}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="map-credit">
+      Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank"
+        >OpenStreetMap</a
+      > contributors. Bike shops and cafés come from OSM — check opening hours before you rely on
+      them.
+    </p>
+  </div>
+</figure>
+
+<script>
+  import L from 'leaflet';
+
+  const COLOURS: Record<string, string> = {
+    base: '#418FDE',
+    airport: '#0E1D33',
+    cafe: '#B4652B',
+    bikeshop: '#2E7D5B',
+    climb: '#E0611C',
+    start: '#FF6FAE',
+    stay: '#8E5CF0',
+  };
+
+  type Place = { type: string; name: string; lat: number; lng: number; note?: string };
+  type Config = {
+    center: [number, number];
+    zoom: number;
+    places?: Place[];
+    line?: [number, number][];
+  };
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-map]')) {
+    if (el.dataset.init === 'true') continue;
+    el.dataset.init = 'true';
+
+    let cfg: Config;
+    try {
+      cfg = JSON.parse(el.dataset.map ?? '{}');
+    } catch {
+      continue;
+    }
+
+    const map = L.map(el, {
+      scrollWheelZoom: false,
+      zoomControl: true,
+      attributionControl: true,
+    }).setView(cfg.center, cfg.zoom);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(map);
+
+    const bounds: [number, number][] = [];
+
+    if (cfg.line && cfg.line.length > 1) {
+      const line = L.polyline(cfg.line, {
+        color: '#418FDE',
+        weight: 4,
+        opacity: 0.9,
+        dashArray: '7 5',
+      }).addTo(map);
+      line.bindTooltip('Indicative line — not a surveyed track', { sticky: true });
+      for (const pt of cfg.line) bounds.push(pt);
+    }
+
+    for (const p of cfg.places ?? []) {
+      const colour = COLOURS[p.type] ?? '#418FDE';
+      const icon = L.divIcon({
+        className: 'map-pin',
+        html: `<span class="pin" style="background:${colour}"></span>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8],
+        popupAnchor: [0, -8],
+      });
+
+      const popup = document.createElement('div');
+      popup.className = 'map-popup';
+      const name = document.createElement('strong');
+      name.textContent = p.name;
+      popup.append(name);
+      if (p.note) {
+        const note = document.createElement('div');
+        note.textContent = p.note;
+        popup.append(note);
+      }
+
+      L.marker([p.lat, p.lng], { icon, title: p.name }).addTo(map).bindPopup(popup);
+      bounds.push([p.lat, p.lng]);
+    }
+
+    if (bounds.length > 1) {
+      map.fitBounds(L.latLngBounds(bounds), { padding: [26, 26] });
+    }
+  }
+</script>

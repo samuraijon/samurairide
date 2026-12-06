@@ -5,6 +5,65 @@ is broken, what is next.
 
 ---
 
+## 2026-12-06 — Excitement, maps and ride vibes
+
+**Goal:** make the site feel like a place you want to go, not a spec sheet. Add a real map
+layer, a way to browse by feeling, and a planning tool.
+
+### Research first
+
+Added a section to `docs/research.md` on *why* Epic Road Rides and Cycling Destination feel
+exciting (voice, photography, breadth, lead magnets, tripfinder, seasonal urgency) and what they
+still miss (no POI-level maps, no scene, no planning tool, no recommendation). The design brief
+below comes directly from that gap list: place you can see, person who has been there, decision
+you can make, reason to come back.
+
+### Maps
+
+- Leaflet 1.9.4 bundled locally; OpenStreetMap raster tiles; attribution in every map footer.
+- One `Map.astro` component, driven by frontmatter: `center`, `zoom`, `places`, `line`.
+- Pin types with a fixed colour language: base, airport, café, bike shop, climb, start, stay —
+  rendered as custom `divIcon`s, so no Leaflet image assets are needed.
+- Route pages get an indicative dashed polyline plus start/services; destination pages get the
+  full planning map (bases, airports, climbs, shops, cafés).
+- Bike shop and café POIs are real OpenStreetMap data pulled via Nominatim (Overpass was at
+  capacity), not invented. Names, coordinates and OSM attribution are kept.
+- Deliberate honesty: the line is labelled "indicative, not a surveyed track" everywhere, and
+  the verified GPX promise is unchanged.
+
+**Tile policy note:** `tile.openstreetmap.org` is fine for development and low traffic. Before
+launch, move to a paid tile provider or self-host — the OSM tile usage policy does not cover a
+commercial site at scale.
+
+### Ride vibes
+
+Four editorial categories, in `src/lib/vibes.ts`: **Bucket-list hype**, **Coffee & gravel**
+(hipster), **Off the beaten track**, **Mainstream & easy**. Each has a colour, a blurb and its
+own landing page at `/rides/[vibe]/`. Chips appear on cards, destination heroes and route
+heroes; the route library filters by them client-side.
+
+### New pages
+
+- `/plan/` — six decisions, a worked Taipei day on a map, and an eight-item checklist.
+- `/rides/hype|hipster|offbeat|mainstream/` — category pages listing matching routes and
+  destinations.
+
+### Design
+
+- Poster-scale hero (clamp to 5.6rem), gradient word in the headline, taller hero image.
+- Stats strip under the hero (3,275 m / 180 km / destinations / zero tours).
+- Vibe tiles with the house glow ring on hover.
+- Full-width dark quote band with a radial blue glow.
+- Card sizes tiered with `.grid.three` / `.grid.four`.
+
+### Verification
+
+- `bun run build` — 34 pages, exit 0.
+- `/plan/`: 15 OSM tiles loaded, 5 pins in the correct colours, legend, polyline, zoom control
+  and attribution all present; no console errors.
+
+---
+
 ## 2026-12-06 — Photography, credits and house style
 
 **Goal:** add openly licensed photography with full attribution, and bring the design in line

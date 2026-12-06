@@ -3,6 +3,24 @@ import { glob } from 'astro/loaders';
 
 const DISCIPLINES = ['road', 'gravel', 'mtb', 'family'] as const;
 const LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
+const VIBES = ['hype', 'hipster', 'offbeat', 'mainstream'] as const;
+
+/** A point on a destination or route map. */
+const mapPlace = z.object({
+  type: z.enum(['base', 'airport', 'cafe', 'bikeshop', 'climb', 'start', 'stay']),
+  name: z.string(),
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+  note: z.string().optional(),
+});
+
+const mapData = z.object({
+  center: z.tuple([z.number(), z.number()]),
+  zoom: z.number().min(2).max(18).default(9),
+  places: z.array(mapPlace).default([]),
+  /** Indicative polyline, [lat, lng] pairs. Never a substitute for a GPX. */
+  line: z.array(z.tuple([z.number(), z.number()])).default([]),
+});
 
 /** A photograph with the attribution needed to publish it legally. */
 const photo = z.object({
@@ -56,6 +74,8 @@ const destinations = defineCollection({
       basis: z.string(),
     }),
     flightRegion: z.enum(['europe', 'asia', 'oceania', 'americas']).default('europe'),
+    vibes: z.array(z.enum(VIBES)).default([]),
+    map: mapData.optional(),
     photo: photo.optional(),
     status: z.enum(['draft', 'writing', 'live']).default('draft'),
     noindex: z.boolean().default(true),
@@ -78,6 +98,8 @@ const routes = defineCollection({
     profile: z.array(z.number()).default([]),
     gpx: z.string().optional(),
     highlights: z.array(z.string()).default([]),
+    vibes: z.array(z.enum(VIBES)).default([]),
+    map: mapData.optional(),
     photo: photo.optional(),
     verifiedAt: z.string().nullable().default(null),
   }),
