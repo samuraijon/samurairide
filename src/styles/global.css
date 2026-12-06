@@ -475,9 +475,10 @@ figcaption {
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: var(--white);
   border-radius: 999px;
-  padding: 0.4rem 0.75rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   cursor: pointer;
 }
 
@@ -1426,12 +1427,12 @@ body[data-menu='open'] {
 
 .month[data-score='0'] {
   background: #e8f0f8;
-  color: #6b8095;
+  color: #4a5f73;
 }
 
 .month[data-score='1'] {
   background: #e4edf6;
-  color: #5c7186;
+  color: #46586c;
 }
 
 .month[data-score='2'] {
@@ -2199,6 +2200,45 @@ html.js [data-reveal].is-in {
     grid-template-columns: 1fr;
   }
 
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .mobile-menu {
+    padding-bottom: calc(3rem + env(safe-area-inset-bottom));
+  }
+
+  .explore {
+    height: auto;
+    min-height: 0;
+  }
+
+  .explore-map {
+    height: auto;
+  }
+
+  .explore-map .map-figure {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .explore-map .map-canvas {
+    height: 58svh !important;
+  }
+
+  .explore-map .map-foot {
+    position: static;
+    margin: 0;
+    padding: 0.7rem 1.2rem calc(0.7rem + env(safe-area-inset-bottom));
+    border-radius: 0;
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   .stat {
     border-right: 0;
     border-bottom: 1px solid var(--line);
@@ -2231,9 +2271,29 @@ html.js [data-reveal].is-in {
     gap: 2px;
   }
 
+  .months {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
   .month {
-    font-size: 0.52rem;
-    padding: 0.4rem 0.1rem;
+    font-size: 0.72rem;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .filter {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .table-plain {
+    font-size: 0.86rem;
+  }
+
+  .table-plain th,
+  .table-plain td {
+    padding-right: 0.6rem;
   }
 
   .infobox-row {

@@ -535,3 +535,47 @@ must not be scraped; use a GPX export through the existing importer.
 - No affiliate or ad accounts are connected.
 - No social accounts.
 - The terrain generator is still outside the repo.
+
+## 2026-12-06 — Mobile pass at 390px and 768px
+
+Requested: prove the core templates on a phone and fix what is actually broken.
+
+### Method
+
+Measured every core page inside 390px and 768px iframes (real layout, real media queries),
+listing elements whose right edge escaped the viewport, then captured each template in the
+browser at a 390×844 viewport: home, /explore/, /when/, destination, route, guide, /cookies/.
+
+### Fixed
+
+- **Menu button** was 36px tall; now 44px minimum, with 44px horizontal padding.
+- **Month strip** rendered twelve 30px cells with 8px verdicts. At ≤560px it is now a 6×2 grid,
+  56px cells at 11.5px, and the score-0/1 text colours were darkened (`#4a5f73` on `#e8f0f8`)
+  after the larger type exposed a contrast failure.
+- **Month jump links and filter pills** were 36px; now 44px (`min-height`, inline-flex).
+- **Explore map** sat under a floating white credit card that covered the bottom of the map at
+  390. On ≤860px the map figure is a column: 58svh canvas and the legend/credit in normal flow
+  below it. No overlay, no overlap.
+- **Section headers** (`h2` + trailing link) now stack at ≤860 instead of squeezing.
+- **Tables** step down to 0.86rem and tighter padding at ≤560; the base table measures 364px in a
+  358px column and wraps without overflow.
+- **Mobile sheet** gets safe-area bottom padding.
+
+### Verified
+
+- No horizontal overflow on any core page at 390 or 768 (`scrollWidth === innerWidth`).
+- Menu toggles open → close → open → close, `aria-expanded` follows, body scroll locks and
+  unlocks.
+- Captures at 390 of home, explore (map + credit), when, destination (infobox, months, base
+  table, stays), route, guide, cookies: no clipped or overlapping content.
+- `bun run build` 47 pages exit 0; `bun run check:links` 6,704 links, 0 broken.
+
+### Notes
+
+- A dev-only 504 "Outdated Optimize Dep" left Leaflet uninitialised until `node_modules/.vite`
+  was cleared and the dev server restarted. Production build was never affected.
+- Screenshots freeze CSS animations, and the first capture after a navigation can catch a
+  pre-paint frame; blank or faded captures were re-taken before judging them.
+- At world zoom on a 390px map, Girona and Mallorca pins sit 6px apart. They are both present and
+  clickable, but a cluster treatment is the next improvement, not a defect fixed here.
+- No physical device or touch testing; this is Chromium at 390×844.
