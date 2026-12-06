@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# environment / secrets
+.env
+.env.*
+
+# planning docs (local only)
+PLAN.md
+
+# build output
+dist/
+.astro/
+.wrangler/
+
+# os / editor
+.DS_Store
