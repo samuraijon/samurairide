@@ -55,3 +55,19 @@ its empty state removes it.
 The aggregate is deliberately thin: it cannot locate a home, a route, or a time of day.
 If you would rather not publish even the counts, keep the import local and don't commit
 `src/data/ridden.json`.
+
+## StatsHunters and Strava exports
+
+A StatsHunters share page (`statshunters.com/share/<id>`) is a JavaScript app: the HTML contains
+the rider's name and activity count, but distances, regions and the heatmap are fetched after
+load. Do not scrape it, and do not publish the share link as if it were data.
+
+The supported path is an export:
+
+1. In StatsHunters or Strava, export the rides you want to use as GPX (per activity or by bulk
+   export tool).
+2. Drop the files in `data/rides/` (gitignored).
+3. `bun run import-rides`.
+4. Check `data/rides/unmatched.json` and add matching destination ids.
+
+Only aggregates are written to `src/data/ridden.json`. Raw tracks never enter the repo.

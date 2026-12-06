@@ -496,3 +496,42 @@ The monetisation sequence and social plan are in `docs/monetisation.md`.
 - `/when/` checked in the browser at 1440: stats align to the section grid, current month marked,
   terrain watermark visible in blue.
 - Palette sweep confirmed: no `#c8f14a`, `#0f5c45`, `#7d9d8e` or `#DC5A2E` left in src or public.
+
+## 2026-12-06 — Documentation set and first full build
+
+Requested: write down everything learned, build the full site, show the first full build.
+
+### Documentation
+
+Added `README.md` and `docs/README.md` as the front door and index, plus:
+`design-system.md` (tokens, type, layout, components, chrome, terrain, motion, rules),
+`content-model.md` (all six collections, fields, status system, traps),
+`seo.md` (URLs, indexing rules, structured data, internal linking, performance),
+`operations.md` (commands, deploy, imports, terrain provenance, troubleshooting table) and
+`launch-checklist.md` (blocking items, monetisation, trust surface, technical, distribution).
+
+Also recorded the StatsHunters finding in `importing-rides.md`: the share page is JS-rendered and
+must not be scraped; use a GPX export through the existing importer.
+
+### Tooling
+
+- `scripts/check-links.mjs` + `bun run check:links`. Walks every HTML file in `dist/`, resolves
+  internal `href`/`src` against the static output (`/x/` → `x/index.html`, `/x` → `x.html` or
+  `x/index.html`), skips external/mailto/tel/fragments, and exits non-zero on a break.
+
+### First full build
+
+- `bun run build` — **47 pages, exit 0**.
+- `bun run check:links` — **6,704 internal links across 47 pages, 0 broken**.
+- Page inventory: home, explore map, month planner, destinations index + 4 briefs, routes index +
+  6 routes, climbs index + climbs, 4 vibe collections, 5 guides, reports index, find, plan,
+  about, contact, community, work-with-us, press, credits, 5 legal pages, 301 wiki redirect,
+  sitemap, RSS, robots, 404.
+
+### Still not done (deliberately)
+
+- Field notes and verified stays are empty. There is no ride behind them yet, and inventing one
+  would break the site's only real promise.
+- No affiliate or ad accounts are connected.
+- No social accounts.
+- The terrain generator is still outside the repo.
