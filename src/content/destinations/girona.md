@@ -16,10 +16,18 @@ disciplines: [road, gravel]
 levels: [beginner, intermediate, advanced]
 monthScores: [3, 4, 5, 5, 5, 3, 1, 1, 4, 5, 4, 3]
 monthNotes:
+  '1': Cold and quiet; the season is asleep.
+  '2': Cool, dry and quiet — early-season riding.
   '3': Dry, mild, and the season starts.
+  '4': Warm and busy; the season at its peak.
   '5': The best month — long days, warm, roads still quiet.
+  '6': Hot; ride early.
   '7': Hot and humid; the coast is busier than the roads.
+  '8': Hottest month; the roads empty.
+  '9': Still warm and busy with late-season riders.
   '10': Autumn colours and perfect temperatures.
+  '11': Cool and quiet; a good late window.
+  '12': Cold mornings and quiet roads.
 bases:
   - name: Girona old town
     why: Everything within walking distance, and the rides start at the bridge.
@@ -38,7 +46,7 @@ dailyCost:
   currency: EUR
   basis: Room, meals and coffee. Bike hire €35–65/day.
 flightRegion: europe
-status: writing
+status: draft
 noindex: true
 verifiedAt: null
 vibes: [hipster, hype]
@@ -66,14 +74,50 @@ guided ride groups and a road network that runs from the Pyrenees foothills to t
 
 ## Why ride here
 
-Three zones in one week — the volcanic hills to the north, the coast road east, and the
-Montseny and Guilleries climbs inland. The gravel is genuinely good and largely unsigned.
+**Three zones in one week.** The volcanic hills to the north, the coast road east, and the
+Montseny and Guilleries climbs inland. You can ride a different landscape every day without
+moving base.
+
+**The gravel.** It is genuinely good and largely unsigned — the reason people bring a second
+bike or a second set of wheels.
+
+**The base.** The old town is walkable, and the rides start at the bridge. It is the easiest
+cycling town in Europe to arrive in alone: cafés, mechanics and groups are all within a few
+minutes of the bed.
+
+**The climbs.** Rocacorba is the one everyone times — 13 km, with 15% ramps near the top — and
+Els Àngels is the gentle 10 km climb east of town. Mare de Déu del Mont is the long mountain day.
 
 ## What to expect
 
 It is no longer a secret. April and September are busy, accommodation is expensive, and the
-famous climbs have company. Go in May or October.
+famous climbs have company. Go in May or October for the same roads with fewer people.
 
-## Still to come
+Summer is hot: June scores workable and July and August are the months to avoid. Spring and
+autumn are the seasons the city is built around.
 
-The full brief, route ladder and verified stays are in progress.
+Arrive at Girona–Costa Brava (GRO), 15 minutes from the city but with limited routes, or
+Barcelona (BCN), 40 minutes away by AVE.
+
+## The honest downsides
+
+- **The scene has a price.** April and September are crowded and accommodation is expensive.
+- **No alpine climbs.** The riding is varied rather than high — if you want a 20 km pass, this
+  is not it.
+- **Research figures.** Rocacorba, Els Àngels and Mare de Déu del Mont now have climb cards, but
+  the figures are published approximations, not measurements. There is no GPX until a route has
+  been ridden.
+- **Stays.** No hotel has been verified; the base note is all there is.
+
+## How to shape a week
+
+Fly into GRO if the route works, otherwise Barcelona and the AVE. Base in the old town and take
+one zone per day: the volcanic hills north, the coast east, the Montseny and Guilleries inland,
+with a gravel day wherever the weather suits. Keep one day free — this is a town worth not
+riding through.
+
+This is a shape, not a tested itinerary: day counts, transfers and which roads link well are
+unverified.
+
+> This brief is a working draft. Distances, gradients and conditions are research figures, not
+> checked on the ground. Where a number is missing, it stays missing rather than guessed.

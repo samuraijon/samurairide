@@ -16,10 +16,18 @@ disciplines: [road, gravel]
 levels: [beginner, intermediate, advanced]
 monthScores: [4, 5, 5, 5, 4, 2, 1, 1, 3, 4, 4, 4]
 monthNotes:
+  '1': Cool and quiet; the early-season window.
   '2': Cool mornings, quiet roads, best value.
+  '3': Training camps arrive; dry and busy.
   '4': Peak season — Sa Calobra is a procession by 10:00.
+  '5': Warm, long days; the last quiet month before summer.
+  '6': Hot; early starts only.
   '7': 35°C and busy; ride at dawn or not at all.
+  '8': Peak heat; the month to avoid.
+  '9': The heat breaks; autumn riding begins.
   '10': Warm sea, quieter roads, excellent conditions.
+  '11': Cool mornings and quiet roads.
+  '12': Mild and quiet, with short days.
 bases:
   - name: Port de Pollença
     why: The classic base. Flat warm-up road to Alcúdia, mountains to the west, and a seafront strip of bike hotels.
@@ -39,7 +47,7 @@ dailyCost:
   currency: EUR
   basis: Room, meals and coffee. Bike hire €30–60/day.
 flightRegion: europe
-status: writing
+status: draft
 noindex: true
 verifiedAt: null
 vibes: [hype, mainstream]
@@ -68,14 +76,52 @@ a huge bike-hotel industry, and a season that runs from February to November.
 
 ## Why ride here
 
-The Tramuntana range gives you Sa Calobra, Puig Major, Valldemossa and Lluc within a single
-day's riding. The coastal road from Andratx to Pollença is one of the best in the Mediterranean.
+**One range does the work.** The Tramuntana gives you Sa Calobra, Puig Major, Valldemossa and
+Lluc within a single day's riding. You do not need to move base to find a big climb.
+
+**The coast road.** The road from Andratx to Pollença is one of the best in the Mediterranean,
+and it links the mountain days without a transfer.
+
+**The infrastructure.** Bike hotels that expect you to arrive with a bike, hire from €30–60 a
+day, and an airport 45–60 minutes from the northern bases. This is the easiest place in Europe
+to ride a bicycle badly planned and still have a good week.
+
+**The season.** February to November. February and November give you the same roads as
+April and October with a fraction of the people.
 
 ## What to expect
 
-Traffic. April and October are busy, and Sa Calobra in high season is a queue of cyclists and
-hire cars. Go in February or November for the same roads with a fraction of the people.
+Traffic is the price of the island's reputation. April and October are busy, and Sa Calobra in
+high season is a queue of cyclists and hire cars rather than a climb. Go early — the note on the
+map is not decoration.
 
-## Still to come
+The base decides the week. Port de Pollença has the flat warm-up road to Alcúdia, the mountains
+to the west and the bike-hotel strip. Sóller puts you in the mountains, where every loop starts
+with a climb. Palma is the city option, with trains and buses that take bikes and the airport
+8 km away. Alcúdia is quieter than Pollença with the same access to the Tramuntana.
 
-The full brief, route ladder and verified stays are in progress.
+Summer is genuinely hot. July is 35°C and busy; the month grid scores August worse still. Ride
+at dawn or not at all.
+
+## The honest downsides
+
+- **It is not a secret.** April and October are crowded, peak-season accommodation is expensive,
+  and the famous climb has company.
+- **Summer.** July and August are hot and busy. The month grid says so.
+- **Research figures.** Three climb cards now carry published lengths, gradients and summit
+  heights, rounded and marked approximate. None has been measured on the ground, and there is no
+  GPX until a route has been ridden.
+- **Stays.** No hotel has been verified, so there is no "three best" list — only the base notes.
+
+## How to shape a week
+
+Fly into Palma. Base in the north at Port de Pollença and use the flat road to Alcúdia as a
+warm-up, then work west into the Tramuntana. Give the coast road its own day. If you want the
+mountain loops at the door, move to Sóller for the second half of the week, and keep a Palma day
+for arriving or leaving.
+
+This is a shape, not a tested itinerary: day counts, transfers and which climbs link well are
+unverified.
+
+> This brief is a working draft. Distances, gradients and conditions are research figures, not
+> checked on the ground. Where a number is missing, it stays missing rather than guessed.

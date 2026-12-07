@@ -7,8 +7,8 @@ ascentM: 900
 surface: road
 difficulty: 3
 startPoint: Dadaocheng, Taipei
+finishPoint: Dadaocheng, Taipei
 approx: true
-profile: [10, 12, 15, 20, 25, 40, 80, 150, 240, 340, 430, 520, 600, 660, 720, 800, 860, 900, 700, 400]
 highlights:
   - The Tamsui riverside path
   - Beitou hot springs

@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import { SOURCES } from '../data/sources';
+
+const groups = [
+  { key: 'official', title: 'Official sources', blurb: 'The authority for the figure — tourism boards, councils, ministries, race organisers.' },
+  { key: 'open', title: 'Open data and open licences', blurb: 'Files we may use, with attribution, because the licence says so.' },
+  { key: 'reference', title: 'Reference only', blurb: 'Context and leads. Never evidence.' },
+] as const;
+
+const active = SOURCES.filter((s) => !s.retired);
+const count = (kind: string) => active.filter((s) => s.kind === kind).length;
+---
+
+<Base
+  title="Sources and licences — every number traced | samuraibike"
+  description="The register behind every figure on samuraibike: publisher, licence, and the date each source was read. Nothing publishes untraceable."
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / Sources
+    </nav>
+
+    <header class="hero" style="padding-bottom:.5rem;">
+      <p class="kicker">The register</p>
+      <h1>Where every number comes from</h1>
+      <p class="lede">
+        {active.length} sources, each with a publisher, a licence and the date it was read.
+        A figure that cannot be traced to one of these does not go on the site.
+      </p>
+      <p style="max-width:66ch; color:var(--ink-soft);">
+        This page is the public half of the quality system: the same register the release gate
+        checks before anything deploys. It is not a bibliography assembled afterwards — it is
+        the list the build reads.
+      </p>
+      <div class="stats" style="margin-top:1.6rem;">
+        <div class="stat"><span class="k">Official</span><span class="v">{count('official')}</span></div>
+        <div class="stat"><span class="k">Open licence</span><span class="v">{count('open')}</span></div>
+        <div class="stat"><span class="k">Reference only</span><span class="v">{count('reference')}</span></div>
+        <div class="stat"><span class="k">Register</span><span class="v" style="font-family:var(--mono); font-size:1rem;">REG-01</span></div>
+      </div>
+    </header>
+
+    <section class="section" style="border-top:1px solid var(--line);">
+      <div class="prose">
+        <h2>How a figure gets here</h2>
+        <p>
+          A source is registered before it is cited: publisher, title, URL, licence, access
+          date, and what it is used for. Pages cite the register by ID, not by memory, and the
+          release gate fails the build if a cited URL is missing. Three licence classes are
+          refused outright — non-commercial, no-derivatives, and “editorial use only” — because
+          this site carries advertising and a licence that forbids that is not a licence we can
+          use.
+        </p>
+        <p>
+          Where a publisher's file is all rights reserved, we cite the figure and link to their
+          page. We do not host the file and we do not redraw their map as if it were ours.
+        </p>
+      </div>
+    </section>
+
+    {
+      groups.map((group) => (
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">{group.title}</span>
+              <h2>{count(group.key)} sources</h2>
+            </div>
+          </div>
+          <p class="cap" style="max-width:66ch; margin:-1rem 0 1.4rem;">{group.blurb}</p>
+          <table class="table-plain">
+            <thead>
+              <tr><th>ID</th><th>Source</th><th>Licence</th><th>Read</th></tr>
+            </thead>
+            <tbody>
+              {active
+                .filter((source) => source.kind === group.key)
+                .map((source) => (
+                  <tr id={source.id.toLowerCase()} style="scroll-margin-top:6rem;">
+                    <td style="font-family:var(--mono); font-size:.8rem; white-space:nowrap;">
+                      {source.id}
+                    </td>
+                    <td>
+                      <strong>
+                        <a href={source.url} target="_blank" rel="noopener">
+                          {source.title}
+                        </a>
+                      </strong>
+                      <div style="font-size:.84rem; color:var(--muted);">{source.publisher}</div>
+                      <div style="font-size:.82rem; color:var(--muted);">{source.usedFor}</div>
+                      {source.restricted && (
+                        <div style="font-size:.8rem; color:var(--muted);">
+                          Publisher blocks automated checks — not confirmed from here.
+                        </div>
+                      )}
+                    </td>
+                    <td style="font-size:.86rem;">
+                      {source.licenceUrl ? (
+                        <a href={source.licenceUrl} target="_blank" rel="license noopener">
+                          {source.licence}
+                        </a>
+                      ) : (
+                        source.licence
+                      )}
+                    </td>
+                    <td style="font-family:var(--mono); font-size:.78rem; white-space:nowrap;">
+                      {source.accessed}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </section>
+      ))
+    }
+
+    <section class="section">
+      <div class="draft-banner">
+        <strong>Found something wrong?</strong> A wrong figure is a defect, not an opinion.
+        <a href="/contact/">Tell us</a> and it is logged, fixed and dated on the page.
+      </div>
+    </section>
+  </div>
+</Base>

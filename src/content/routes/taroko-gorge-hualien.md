@@ -7,8 +7,8 @@ ascentM: 1100
 surface: road
 difficulty: 3
 startPoint: Hualien city
+finishPoint: Tianxiang
 approx: true
-profile: [20, 40, 70, 110, 160, 220, 290, 360, 430, 500, 570, 640, 700, 760, 820, 880, 940, 1000, 1060, 1100]
 highlights:
   - Taroko Gorge entrance and the marble cliffs
   - Tianxiang village at the turn-around

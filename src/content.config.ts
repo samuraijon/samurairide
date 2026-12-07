@@ -99,9 +99,32 @@ const routes = defineCollection({
     surface: z.enum(['road', 'gravel', 'mixed']).default('road'),
     difficulty: z.number().min(1).max(5),
     startPoint: z.string(),
+    finishPoint: z.string().optional(),
     approx: z.boolean().default(true),
     profile: z.array(z.number()).default([]),
     gpx: z.string().optional(),
+    /** Where the distance and ascent came from. Required on any card built from a publisher's numbers. */
+    source: z
+      .object({
+        publisher: z.string(),
+        url: z.string().url(),
+        checked: z.string(),
+      })
+      .optional(),
+    /** REG-01 id (S-nnn). The release gate requires it to resolve and to match `source.url`. */
+    sourceId: z
+      .string()
+      .regex(/^S-\d{3}$/, 'sourceId must look like S-004')
+      .optional(),
+    /** hosted = we serve a licensed file; linked = the publisher hosts it; none = no file. */
+    gpxStatus: z.enum(['none', 'linked', 'hosted']).default('none'),
+    gpxUrl: z.string().url().optional(),
+    /** One line on who the ride suits, in rider language. */
+    suits: z.string().optional(),
+    /** A sourced caveat — traffic, closures, tunnel rules. Omitted when nothing is known. */
+    caveat: z.string().optional(),
+    /** What this card cannot tell you. */
+    notTold: z.string().optional(),
     highlights: z.array(z.string()).default([]),
     vibes: z.array(z.enum(VIBES)).default([]),
     map: mapData.optional(),
@@ -123,6 +146,30 @@ const climbs = defineCollection({
     approx: z.boolean().default(true),
     photo: photo.optional(),
     verifiedAt: z.string().nullable().default(null),
+  }),
+});
+
+const bases = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/bases' }),
+  schema: z.object({
+    title: z.string(),
+    /** URL segment, unique inside the destination: /bases/<destination>/<slug>/ */
+    slug: z.string(),
+    /** Destination id, e.g. "taiwan". */
+    destination: z.string(),
+    country: z.string(),
+    region: z.string().optional(),
+    summary: z.string(),
+    why: z.string(),
+    priceBand: z.string().optional(),
+    bikeStorage: z.string().optional(),
+    lat: z.number().min(-90).max(90),
+    lng: z.number().min(-180).max(180),
+    /** Rides exist in this country on the owner's StatsHunters record. */
+    ridden: z.boolean().default(false),
+    status: z.enum(['draft', 'writing', 'live']).default('draft'),
+    noindex: z.boolean().default(true),
+    updatedAt: z.string(),
   }),
 });
 
@@ -174,4 +221,4 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { destinations, routes, climbs, stays, guides, reviews };
+export const collections = { destinations, routes, climbs, stays, bases, guides, reviews };

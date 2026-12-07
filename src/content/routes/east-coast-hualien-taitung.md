@@ -7,8 +7,8 @@ ascentM: 1400
 surface: road
 difficulty: 4
 startPoint: Hualien city
+finishPoint: Taitung
 approx: true
-profile: [15, 40, 60, 80, 110, 90, 120, 160, 140, 100, 130, 170, 190, 150, 120, 90, 110, 140, 160, 120, 90, 70, 50, 30]
 highlights:
   - Qixingtan beach at the start
   - Shitiping rock formations

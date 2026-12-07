@@ -7,8 +7,8 @@ ascentM: 780
 surface: road
 difficulty: 4
 startPoint: Xindian, New Taipei
+finishPoint: Jiaoxi
 approx: true
-profile: [30, 60, 120, 200, 300, 400, 480, 530, 560, 540, 500, 420, 360, 320, 300, 260, 200, 140, 90, 50]
 highlights:
   - Pinglin tea terraces
   - The 3 km tunnel at the top (lights required)

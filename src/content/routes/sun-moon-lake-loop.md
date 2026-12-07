@@ -7,8 +7,8 @@ ascentM: 420
 surface: road
 difficulty: 1
 startPoint: Shuishe village
+finishPoint: Shuishe village
 approx: true
-profile: [750, 760, 780, 810, 850, 900, 960, 1000, 1030, 1010, 970, 930, 900, 880, 860, 840, 820, 800, 780, 760]
 highlights:
   - The lakeside road on the east shore
   - Wenwu Temple

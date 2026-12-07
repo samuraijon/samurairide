@@ -19,8 +19,14 @@ monthNotes:
   '1': Hot and humid, afternoon storms.
   '2': Still wet and sticky; early starts only.
   '3': The humidity breaks; the best riding begins.
+  '4': Warm, dry and settled — the season at its most reliable.
+  '5': Cool mornings and clear days; the pick for a big week.
   '6': Cool, dry, clear — the peak season.
+  '7': 'Midwinter — the driest, most reliable month of the year.'
+  '8': Still dry and cool; the last of the peak season.
   '9': Still dry and mild, with longer days.
+  '10': The dry season starts to break; warm and mostly settled.
+  '11': Humidity returns; ride early and keep a plan B.
   '12': Storm season returns.
 bases:
   - name: Brisbane
@@ -44,7 +50,7 @@ dailyCost:
   currency: EUR
   basis: Room, meals and coffee. Bike hire €35–60/day.
 flightRegion: oceania
-status: writing
+status: draft
 noindex: true
 verifiedAt: null
 vibes: [offbeat, mainstream]
@@ -68,22 +74,58 @@ photo:
   source: "https://commons.wikimedia.org/wiki/File:Gold_Coast_from_Mt_Tamborine_Hinterland.jpg"
 ---
 
-The home patch, and the reason to ride in July. Brisbane sits between a mountain and a bay,
-with a hinterland of rainforest roads that climb to around 1,000 m and almost no through
-traffic on the good ones.
+South East Queensland is the home patch: a city between a mountain and a bay, a rainforest
+hinterland an hour south, and a quieter coast to the north. The riding season here is the
+Australian winter — June to September — when the subtropical summer finally lets go.
 
 ## Why ride here
 
-Winter — June to September — is dry, 20–24°C and reliably sunny. The climbing is short by
-European standards but steep, and the descents through subtropical forest are the reason
-locals ride here instead of the coast.
+**The season.** June to September is dry, 20–24°C and reliably sunny. That is the whole
+argument: while Europe bakes, this is mild, quiet riding.
+
+**The climbing.** The hinterland climbs to around 1,000 m and the good roads carry almost no
+through traffic. Mt Coot-tha is the local benchmark — 2.3 km of climbing, 10 km from the CBD —
+and Mt Tamborine is the longer hinterland effort: 8 km at around 6%.
+
+**Three bases, one trip.** Brisbane for the river paths and Coot-tha; the Gold Coast
+hinterland for rainforest climbing with beaches 30 minutes from the summit; the Sunshine Coast
+for quieter roads and the Glass House Mountains within reach. Road, gravel and mountain bike
+all have somewhere to go.
 
 ## What to expect
 
-Humidity from December to March, with afternoon storms that arrive fast. Magpies in spring.
-Wildlife on the road at dawn, including kangaroos in the hinterland.
+Humidity from December to March, with afternoon storms that arrive fast — that is why the
+scores collapse in summer and peak in winter. Magpies in spring. Wildlife on the road at dawn,
+including kangaroos in the hinterland.
 
-## Still to come
+The climbs are short by European standards. The hinterland tops out around 1,000 m, so this is
+not an alpine trip; it is a week of short climbs and fast descents through subtropical forest,
+with a city and a coast on either side.
 
-The full brief — route ladder, climbs, verified stays and cost breakdown — is in progress.
-The month grid and base towns are ready; the route cards are being ridden and written.
+Arrive at Brisbane (BNE): 20 minutes by train to the city, and bikes travel free on the
+AirTrain with a box. The Gold Coast (OOL) is 30 minutes from Surfers Paradise and better placed
+for the hinterland.
+
+## The honest downsides
+
+- **Summer.** December to February is hot, humid and stormy. The month grid says so; do not plan
+  a trip around it.
+- **No big mountains.** If you want an alpine pass, this is the wrong place — the climbs top out
+  around 1,000 m.
+- **Wildlife at dawn.** Kangaroos in the hinterland are not a rumour. Early starts and a bell are
+  sensible.
+- **Thin route data.** Mt Coot-tha now has a climb card; the rest of the ladder is still being
+  measured. Where a number is missing below, it stays missing rather than guessed.
+
+## How to shape a week
+
+Fly into Brisbane. Give the city two days — river paths and Mt Coot-tha — then head south to
+the Gold Coast hinterland for the rainforest climbing and a beach finish. Add the Sunshine
+Coast for quieter roads and the Glass House Mountains if you have the days.
+
+A long weekend covers Brisbane and the hinterland. A week covers all three bases without
+rushing. This is a shape, not a tested itinerary: day counts and transfers are unverified.
+
+> This brief is a working draft. Distances, gradients and conditions are research figures, not
+> checked on the ground. The route ladder grows when the riding is measured, not when the
+> keyword research says so.

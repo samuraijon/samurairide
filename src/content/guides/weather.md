@@ -66,6 +66,10 @@ briefs](/destinations/) score every month for riding conditions. Then use foreca
 **which day** to do the hard ride once you are there. Those are two different decisions, and
 mixing them up is how people end up on a pass in a typhoon.
 
+The [riding-weather comparison](/riding-weather/) is the modelled layer: it puts NASA POWER
+riding-day, dry, hot and windy counts side by side for every month, so you can see the shape of
+the year before you look at a forecast.
+
 ## Two regional notes
 
 - **Taiwan:** the plum rain front in May–June and typhoons from July to September are the two

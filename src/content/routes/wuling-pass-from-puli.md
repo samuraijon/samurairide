@@ -7,8 +7,8 @@ ascentM: 2700
 surface: road
 difficulty: 5
 startPoint: Puli, Nantou County
+finishPoint: Wuling Pass
 approx: true
-profile: [450, 520, 610, 700, 780, 860, 940, 1030, 1120, 1240, 1380, 1520, 1680, 1850, 1980, 2100, 2240, 2380, 2510, 2640, 2760, 2880, 2990, 3100, 3190, 3275]
 highlights:
   - Wuling Pass at 3,275 m
   - Hehuanshan sunrise if you start before 05:00
