@@ -2,10 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../../lib/seo';
+import { BUCKET_LIST } from '../../data/bucketListClimbs';
 
 const climbs = (await getCollection('climbs')).sort(
   (a, b) => b.data.summitM - a.data.summitM
 );
+const destinations = await getCollection('destinations');
+const destinationName = (id: string) =>
+  destinations.find((destination) => destination.id === id)?.data.title ?? id;
 ---
 
 <Base
@@ -25,12 +29,15 @@ const climbs = (await getCollection('climbs')).sort(
       <p class="kicker">Climbs</p>
       <h1>The mountains, measured.</h1>
       <p class="lede">Length, gradient, summit — and whether the road is worth the effort.</p>
+      <p style="margin-top:1rem;">
+        <a class="btn" href="/climbs/bucket-list/">The bucket list: {BUCKET_LIST.length} must-do climbs →</a>
+      </p>
     </section>
 
     <section class="section" style="border-top:none;">
       <table class="table-plain">
         <thead>
-          <tr><th>Climb</th><th>Length</th><th>Avg</th><th>Summit</th></tr>
+          <tr><th>Climb</th><th>Where</th><th>Length</th><th>Avg</th><th>Summit</th></tr>
         </thead>
         <tbody>
           {
@@ -40,6 +47,7 @@ const climbs = (await getCollection('climbs')).sort(
                   <a href={`/climbs/${climb.id}/`}><strong>{climb.data.title}</strong></a>
                   <div style="font-size:.84rem; color:var(--muted);">{climb.data.summary}</div>
                 </td>
+                <td style="white-space:nowrap;">{destinationName(climb.data.destination)}</td>
                 <td style="white-space:nowrap;">{climb.data.lengthKm} km</td>
                 <td>{climb.data.avgGrade}%</td>
                 <td style="white-space:nowrap;">{climb.data.summitM.toLocaleString()} m</td>

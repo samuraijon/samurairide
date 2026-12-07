@@ -6,6 +6,7 @@ import Map from '../components/Map.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../lib/seo';
 import { VIBES, VIBE_ORDER } from '../lib/vibes';
+import { MONTHS } from '../lib/monthGuide';
 
 const destinations = await getCollection('destinations');
 const featured = destinations.find((d) => d.id === 'taiwan') ?? destinations[0];
@@ -166,6 +167,44 @@ const world = {
     </div>
   </section>
 
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">The decision layer</span>
+          <h2>Two places. One table.</h2>
+        </div>
+        <a class="more" href="/compare/">Compare destinations →</a>
+      </div>
+      <div class="grid three">
+        <a class="card card--plain" href="/compare/" data-reveal>
+          <span class="eyebrow" style="margin:0 0 .5rem;">Side by side</span>
+          <h3 style="margin-top:0;">Stop guessing between two places.</h3>
+          <p style="color:var(--muted); margin-bottom:0;">
+            Season, cost, airports, bases and route coverage in one table — built from the briefs,
+            not a pay-to-rank list.
+          </p>
+        </a>
+        <a class="card card--plain" href="/events/" data-reveal>
+          <span class="eyebrow" style="margin:0 0 .5rem;">2027 watchlist</span>
+          <h3 style="margin-top:0;">Build the trip around a date.</h3>
+          <p style="color:var(--muted); margin-bottom:0;">
+            Four races and festivals, each with the organiser’s URL and an honest label on whether
+            the date is confirmed.
+          </p>
+        </a>
+        <a class="card card--plain" href="/start-here/" data-reveal>
+          <span class="eyebrow" style="margin:0 0 .5rem;">New to the site</span>
+          <h3 style="margin-top:0;">Learn how a brief works.</h3>
+          <p style="color:var(--muted); margin-bottom:0;">
+            What draft and verified mean, how the month scores are built, and the words this site
+            uses.
+          </p>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="band topo ink">
     <div class="wrap">
       <div class="section-head" data-reveal>
@@ -224,6 +263,9 @@ const world = {
             {months[nowMonth]} is {verdicts[featured.data.monthScores[nowMonth]]} month to ride
             {featured.data.title}.
           </p>
+          <a class="more" style="margin-top:.8rem;" href={`/when-to-go/${MONTHS[nowMonth]!.slug}/`}>
+            Where else is good in {months[nowMonth]} →
+          </a>
         </div>
       </div>
     </div>
@@ -369,7 +411,8 @@ const world = {
         </p>
         <p>
           There are no affiliate links live yet. Advertising, when it runs, covers part of the
-          hosting and upkeep and never changes a verdict. <a href="/disclosure/">How this is funded</a>. Photography is
+          hosting and upkeep and never changes a verdict. <a href="/disclosure/">How this is funded</a>
+          and the <a href="/partner-policy/">partner policy</a>. Photography is
           openly licensed and credited on every page; see <a href="/credits/">photo credits</a>.
           Maps use OpenStreetMap data.
         </p>

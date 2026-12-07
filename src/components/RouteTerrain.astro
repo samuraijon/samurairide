@@ -1,0 +1,579 @@
+---
+interface Props {
+  map: {
+    center: [number, number];
+    zoom: number;
+    places?: { type: string; name: string; lat: number; lng: number; note?: string }[];
+    line?: [number, number][];
+  };
+  profile: number[];
+  distanceKm: number;
+  ascentM: number;
+  startPoint: string;
+  finishPoint: string;
+  routeId: string;
+  gpx?: string;
+  height?: number;
+}
+
+const {
+  map,
+  profile,
+  distanceKm,
+  ascentM,
+  startPoint,
+  finishPoint,
+  routeId,
+  gpx,
+  height = 360,
+} = Astro.props;
+
+const W = 640;
+const H = 170;
+const TOP = 18;
+const BOTTOM = 26;
+
+const min = Math.min(...profile);
+const max = Math.max(...profile);
+const range = max - min || 1;
+
+const points = profile.map((value, i) => {
+  const x = (i / (profile.length - 1)) * W;
+  const y = TOP + (1 - (value - min) / range) * (H - TOP - BOTTOM);
+  return [Number(x.toFixed(1)), Number(y.toFixed(1))] as const;
+});
+
+const line = points.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x},${y}`).join(' ');
+const area = `${line} L${W},${H - BOTTOM} L0,${H - BOTTOM} Z`;
+const fillId = `route-terrain-fill-${routeId.replace(/[^a-z0-9-]/gi, '-')}`;
+
+const samePoint = startPoint.trim().toLowerCase() === finishPoint.trim().toLowerCase();
+
+const payload = {
+  map,
+  profile,
+  distanceKm,
+  startPoint,
+  finishPoint,
+};
+---
+
+<figure class="route-terrain" data-route-terrain={JSON.stringify(payload)}>
+  <div class="route-terrain-head">
+    <div>
+      <p class="kicker">Map and profile</p>
+      <h3>{samePoint ? `${startPoint} loop` : `${startPoint} to ${finishPoint}`}</h3>
+    </div>
+    <div class="route-terrain-meta">
+      <span><b>{distanceKm} km</b><small>distance</small></span>
+      <span><b>{ascentM.toLocaleString()} m</b><small>ascent</small></span>
+      <span><b>{max.toLocaleString()} m</b><small>high point</small></span>
+      {
+        gpx ? (
+          <a class="route-terrain-gpx" href={gpx} download>
+            Download GPX ↓
+          </a>
+        ) : (
+          <span class="route-terrain-gpx is-pending">GPX pending</span>
+        )
+      }
+    </div>
+  </div>
+
+  <div
+    class="route-terrain-map"
+    data-route-terrain-map
+    style={`--route-terrain-height:${height}px`}
+    role="application"
+    aria-label={`Map of ${startPoint} to ${finishPoint}`}
+  >
+  </div>
+
+  <div class="route-terrain-chart">
+    <div class="route-terrain-chart-head">
+      <div class="route-terrain-readout" aria-live="polite">
+        <span><b data-route-terrain-distance>0.0 km</b><small>distance</small></span>
+        <span><b data-route-terrain-elevation>{min.toLocaleString()} m</b><small>elevation</small></span>
+      </div>
+      <p class="route-terrain-hint">Hover or drag the profile to trace the route.</p>
+    </div>
+
+    <svg
+      class="route-terrain-svg"
+      data-route-terrain-chart
+      viewBox={`0 0 ${W} ${H}`}
+      tabindex="0"
+      aria-label="Elevation profile. Use left and right arrows to move the route cursor."
+    >
+      <defs>
+        <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2e5f94" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#2e5f94" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+
+      <g class="route-terrain-grid" aria-hidden="true">
+        {[0.25, 0.5, 0.75].map((f) => (
+          <line
+            x1="0"
+            y1={TOP + f * (H - TOP - BOTTOM)}
+            x2={W}
+            y2={TOP + f * (H - TOP - BOTTOM)}
+          />
+        ))}
+      </g>
+
+      <path class="route-terrain-area" d={area} fill={`url(#${fillId})`} />
+      <path class="route-terrain-line" d={line} />
+      <line class="route-terrain-guide" x1="0" y1={TOP} x2="0" y2={H - BOTTOM} />
+      <circle class="route-terrain-dot" cx="0" cy={points[0][1]} r="5.5" />
+      <rect class="route-terrain-hit" x="0" y="0" width={W} height={H} fill="transparent" />
+    </svg>
+
+    <div class="route-terrain-axis" aria-hidden="true">
+      <span>0 km</span>
+      <span>{Math.round(distanceKm / 2)} km</span>
+      <span>{distanceKm} km</span>
+    </div>
+  </div>
+
+  <figcaption class="route-terrain-foot">
+    <span>
+      Indicative line and profile from the route's waypoints — not a surveyed GPX. Do not use for
+      navigation.
+    </span>
+    <span>
+      Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a>
+      contributors · <a href="https://openfreemap.org/" rel="noopener" target="_blank">OpenFreeMap</a>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .route-terrain {
+    margin: 2rem 0 2.4rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: 0 18px 50px rgba(10, 23, 38, 0.08);
+  }
+  .route-terrain-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-2);
+  }
+  .route-terrain-head h3 {
+    margin: 0.1rem 0 0;
+    font-size: 1.05rem;
+  }
+  .route-terrain-head .kicker {
+    margin: 0;
+  }
+  .route-terrain-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.9rem 1.2rem;
+  }
+  .route-terrain-meta span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .route-terrain-meta b {
+    font-size: 0.95rem;
+    line-height: 1.1;
+  }
+  .route-terrain-meta small,
+  .route-terrain-readout small {
+    color: var(--muted);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .route-terrain-gpx {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 0.8rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .route-terrain-gpx:hover {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .route-terrain-gpx.is-pending {
+    border-color: var(--line);
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .route-terrain-map {
+    height: var(--route-terrain-height, 360px);
+    background: #e8eef4;
+  }
+  .route-terrain-chart {
+    padding: 0.85rem 1.15rem 0.55rem;
+    background: linear-gradient(180deg, #f8fbfe 0%, var(--white) 100%);
+  }
+  .route-terrain-chart-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.35rem;
+  }
+  .route-terrain-readout {
+    display: flex;
+    gap: 1.4rem;
+  }
+  .route-terrain-readout span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .route-terrain-readout b {
+    font-size: 1.1rem;
+    line-height: 1.1;
+  }
+  .route-terrain-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+  .route-terrain-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .route-terrain-svg:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 4px;
+  }
+  .route-terrain-grid line {
+    stroke: var(--ink);
+    stroke-opacity: 0.08;
+    stroke-width: 1;
+  }
+  .route-terrain-line {
+    fill: none;
+    stroke: #2e5f94;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .route-terrain-guide {
+    stroke: #a9552c;
+    stroke-width: 1.4;
+    stroke-dasharray: 4 5;
+    opacity: 0.55;
+  }
+  .route-terrain-dot {
+    fill: #a9552c;
+    stroke: var(--white);
+    stroke-width: 2.5;
+  }
+  .route-terrain-hit {
+    cursor: crosshair;
+  }
+  .route-terrain-axis {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.1rem;
+    color: var(--muted);
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+  }
+  .route-terrain-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding: 0.7rem 1.15rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.7rem;
+    line-height: 1.45;
+  }
+  .route-terrain-foot a {
+    color: var(--forest);
+  }
+  @media (max-width: 700px) {
+    .route-terrain-head,
+    .route-terrain-chart-head,
+    .route-terrain-foot {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .route-terrain-meta {
+      justify-content: flex-start;
+    }
+    .route-terrain-map {
+      height: 280px;
+    }
+    .route-terrain-hint {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+  const BASEMAP_ATTRIBUTION =
+    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>';
+
+  type Config = {
+    map: {
+      center: [number, number];
+      zoom: number;
+      line?: [number, number][];
+    };
+    profile: number[];
+    distanceKm: number;
+    startPoint: string;
+    finishPoint: string;
+  };
+
+  const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+  async function initTerrain(el: HTMLElement) {
+    if (el.dataset.init === 'true') return;
+    el.dataset.init = 'true';
+
+    let cfg: Config;
+    try {
+      cfg = JSON.parse(el.dataset.routeTerrain ?? '{}');
+    } catch {
+      return;
+    }
+
+    const line = cfg.map?.line ?? [];
+    if (line.length < 2 || (cfg.profile?.length ?? 0) < 2) return;
+
+    const mapEl = el.querySelector<HTMLElement>('[data-route-terrain-map]');
+    const svg = el.querySelector<SVGSVGElement>('[data-route-terrain-chart]');
+    const guide = el.querySelector<SVGLineElement>('.route-terrain-guide');
+    const dot = el.querySelector<SVGCircleElement>('.route-terrain-dot');
+    const distanceOut = el.querySelector<HTMLElement>('[data-route-terrain-distance]');
+    const elevationOut = el.querySelector<HTMLElement>('[data-route-terrain-elevation]');
+
+    if (!mapEl || !svg || !guide || !dot || !distanceOut || !elevationOut) return;
+
+    const { default: L } = await import('leaflet');
+    await import('@maplibre/maplibre-gl-leaflet');
+
+    const map = L.map(mapEl, {
+      scrollWheelZoom: false,
+      zoomControl: true,
+      attributionControl: true,
+    }).setView(cfg.map.center, cfg.map.zoom);
+
+    L.maplibreGL({
+      style: BASEMAP_STYLE,
+      attributionControl: { customAttribution: BASEMAP_ATTRIBUTION },
+    }).addTo(map);
+
+    const latlngs = line.map(([lat, lng]) => L.latLng(lat, lng));
+    const first = latlngs[0];
+    const last = latlngs[latlngs.length - 1];
+    const isLoop = map.distance(first, last) < 180;
+
+    L.polyline(latlngs, {
+      color: '#ffffff',
+      weight: 8,
+      opacity: 0.9,
+      lineCap: 'round',
+      lineJoin: 'round',
+    }).addTo(map);
+
+    L.polyline(latlngs, {
+      color: '#2e5f94',
+      weight: 4,
+      opacity: 0.95,
+      lineCap: 'round',
+      lineJoin: 'round',
+    }).addTo(map);
+
+    L.circleMarker(first, {
+      radius: 6,
+      color: '#ffffff',
+      weight: 2,
+      fillColor: '#e8b26a',
+      fillOpacity: 1,
+    })
+      .addTo(map)
+      .bindTooltip(isLoop ? `${cfg.startPoint} · start / finish` : `${cfg.startPoint} · start`, {
+        direction: 'top',
+        offset: [0, -6],
+      });
+
+    if (!isLoop) {
+      L.circleMarker(last, {
+        radius: 6,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: '#a9552c',
+        fillOpacity: 1,
+      })
+        .addTo(map)
+        .bindTooltip(`${cfg.finishPoint} · finish`, {
+          direction: 'top',
+          offset: [0, -6],
+        });
+    }
+
+    map.fitBounds(L.latLngBounds(latlngs), { padding: [30, 30] });
+
+    const cumulative = [0];
+    for (let i = 1; i < latlngs.length; i += 1) {
+      cumulative.push(cumulative[i - 1] + map.distance(latlngs[i - 1], latlngs[i]));
+    }
+    const total = cumulative[cumulative.length - 1] || 1;
+
+    const pointAt = (t: number) => {
+      const target = clamp(t) * total;
+      let seg = 1;
+      while (seg < cumulative.length - 1 && cumulative[seg] < target) seg += 1;
+      const a = latlngs[seg - 1];
+      const b = latlngs[seg];
+      const segLength = cumulative[seg] - cumulative[seg - 1] || 1;
+      const f = (target - cumulative[seg - 1]) / segLength;
+      return L.latLng(a.lat + (b.lat - a.lat) * f, a.lng + (b.lng - a.lng) * f);
+    };
+
+    const samples = Array.from({ length: 240 }, (_, i) => pointAt(i / 239));
+
+    const cursorHalo = L.circleMarker(first, {
+      radius: 14,
+      stroke: false,
+      fillColor: '#a9552c',
+      fillOpacity: 0.18,
+    }).addTo(map);
+    const cursor = L.circleMarker(first, {
+      radius: 6,
+      color: '#ffffff',
+      weight: 2,
+      fillColor: '#a9552c',
+      fillOpacity: 1,
+    }).addTo(map);
+
+    const W = svg.viewBox.baseVal.width || 640;
+    const H = svg.viewBox.baseVal.height || 170;
+    const TOP = 18;
+    const BOTTOM = 26;
+    const min = Math.min(...cfg.profile);
+    const max = Math.max(...cfg.profile);
+    const span = max - min || 1;
+
+    const yFor = (value: number) => TOP + (1 - (value - min) / span) * (H - TOP - BOTTOM);
+    const elevationAt = (t: number) => {
+      const pos = clamp(t) * (cfg.profile.length - 1);
+      const i = Math.floor(pos);
+      const f = pos - i;
+      const next = cfg.profile[Math.min(i + 1, cfg.profile.length - 1)];
+      return cfg.profile[i] + (next - cfg.profile[i]) * f;
+    };
+
+    let cursorT = 0;
+
+    const setCursor = (t: number) => {
+      cursorT = clamp(t);
+      const x = cursorT * W;
+      const elevation = elevationAt(cursorT);
+      const y = yFor(elevation);
+
+      guide.setAttribute('x1', String(x));
+      guide.setAttribute('x2', String(x));
+      guide.setAttribute('y1', String(TOP));
+      guide.setAttribute('y2', String(H - BOTTOM));
+      dot.setAttribute('cx', String(x));
+      dot.setAttribute('cy', String(y));
+
+      distanceOut.textContent = `${(cursorT * cfg.distanceKm).toFixed(1)} km`;
+      elevationOut.textContent = `${Math.round(elevation).toLocaleString()} m`;
+      svg.dataset.cursor = String(cursorT);
+
+      const point = pointAt(cursorT);
+      cursor.setLatLng(point);
+      cursorHalo.setLatLng(point);
+    };
+
+    setCursor(0);
+
+    let frame = 0;
+    let pending: { lat: number; lng: number } | null = null;
+
+    map.on('mousemove', (event) => {
+      pending = event.latlng;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!pending) return;
+        let best = 0;
+        let bestDistance = Infinity;
+        for (let i = 0; i < samples.length; i += 1) {
+          const distance = map.distance(pending, samples[i]);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = i;
+          }
+        }
+        setCursor(best / (samples.length - 1));
+        pending = null;
+      });
+    });
+
+    const chartPointer = (event: PointerEvent) => {
+      const box = svg.getBoundingClientRect();
+      setCursor((event.clientX - box.left) / box.width);
+    };
+
+    svg.addEventListener('pointermove', chartPointer);
+    svg.addEventListener('pointerdown', (event) => {
+      svg.setPointerCapture(event.pointerId);
+      chartPointer(event);
+    });
+    svg.addEventListener('pointerup', (event) => {
+      if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
+    });
+
+    svg.addEventListener('keydown', (event) => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === 'Home') setCursor(0);
+      else if (event.key === 'End') setCursor(1);
+      else setCursor(cursorT + (event.key === 'ArrowRight' ? 0.02 : -0.02));
+    });
+  }
+
+  const terrains = [...document.querySelectorAll<HTMLElement>('[data-route-terrain]')];
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          io.unobserve(entry.target);
+          initTerrain(entry.target as HTMLElement).catch((error) => console.error(error));
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    terrains.forEach((el) => io.observe(el));
+  } else {
+    terrains.forEach((el) => initTerrain(el).catch((error) => console.error(error)));
+  }
+</script>

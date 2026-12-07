@@ -57,9 +57,16 @@ import Legal from '../components/Legal.astro';
   <h2>Third parties you may touch</h2>
   <ul>
     <li>
-      <strong>Map tiles.</strong> Maps load images from OpenStreetMap's tile servers. Those
-      requests include your IP address and user agent in the server's standard logs, which
-      OpenStreetMap controls. No cookie is needed for this.
+      <strong>Map tiles.</strong> Maps load vector tiles, styles and fonts from OpenFreeMap's
+      public tile service, which is built from OpenStreetMap data. Those requests include your IP
+      address and user agent in the server's standard logs, which OpenFreeMap controls. No cookie
+      is needed for this.
+    </li>
+    <li>
+      <strong>Forecast requests.</strong> The kit planner sends the selected base's coordinates to
+      Open-Meteo to fetch the hourly forecast. That is a direct request from your browser, so
+      Open-Meteo sees your IP address and the coordinates. It sets no cookie, and the page stores
+      nothing locally: the selected ride lives in the page URL only.
     </li>
     <li>
       <strong>Affiliate links.</strong> If you click a labelled affiliate link, the provider may

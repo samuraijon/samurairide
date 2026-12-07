@@ -1,0 +1,387 @@
+---
+import Base from '../../layouts/Base.astro';
+import MonthNav from '../../components/MonthNav.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../../lib/seo';
+import { MONTHS, monthGuide, type MonthMeta } from '../../lib/monthGuide';
+
+export function getStaticPaths() {
+  return MONTHS.map((month) => ({
+    params: { month: month.slug },
+    props: { month },
+  }));
+}
+
+interface Props {
+  month: MonthMeta;
+}
+
+const { month } = Astro.props as Props;
+const destinations = (await getCollection('destinations')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+const entries = monthGuide(destinations, month.index);
+const ranked = entries
+  .filter((entry) => entry.hasBasis)
+  .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
+const unscored = entries.filter((entry) => !entry.hasBasis);
+const top = ranked[0];
+const topScore = top?.score ?? null;
+const topNames = ranked
+  .filter((entry) => entry.score === topScore)
+  .map((entry) => entry.destination.data.title);
+const topLabel =
+  topNames.length === 0
+    ? '—'
+    : topNames.length === 1
+      ? topNames[0]!
+      : `${topNames.slice(0, -1).join(', ')} & ${topNames.at(-1)}`;
+const isCurrent = new Date().getMonth() + 1 === month.index;
+const previous = MONTHS[(month.index - 2 + 12) % 12]!;
+const next = MONTHS[month.index % 12]!;
+
+const leaderCopy =
+  topNames.length === 0
+    ? 'no destination is scored yet'
+    : topNames.length === 1
+      ? `${topNames[0]} leads the four briefs on ${topScore}/5`
+      : `${topNames.slice(0, -1).join(', ')} and ${topNames.at(-1)} share the top score of ${topScore}/5`;
+const description = `Where to ride in ${month.name}: ${leaderCopy}, with the reason, the station climate record and the brief behind every destination.`;
+---
+
+<Base
+  title={`Where to ride in ${month.name} — ranked from the briefs | samuraibike`}
+  description={description}
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Where to ride by month', path: '/when-to-go/' },
+      { name: month.name, path: `/when-to-go/${month.slug}/` },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/when-to-go/">Where to ride by month</a> / {month.name}
+    </nav>
+
+    <section class="hero" style="padding-bottom:.5rem;">
+      <p class="kicker">{isCurrent ? `This month · ${month.name}` : `Month guide · ${month.name}`}</p>
+      <h1>Where to ride in {month.name}.</h1>
+      <p class="lede" style="max-width:64ch;">
+        The four briefs, ranked on the month scores they already publish. Each entry gives the
+        score, its band, the note explaining it and the station climate record behind it.
+      </p>
+      <div class="stats" style="margin-top:2rem;">
+        <div class="stat"><span class="k">Scored</span><span class="v">{ranked.length} of {entries.length}</span></div>
+        <div class="stat"><span class="k">Top this month</span><span class="v">{topLabel}</span></div>
+        <div class="stat"><span class="k">Top score</span><span class="v">{topScore !== null ? `${topScore} / 5` : '—'}</span></div>
+      </div>
+    </section>
+
+    <div class="draft-banner" style="margin-top:1rem;">
+      <strong>Research, not a ridden report.</strong> All four briefs are drafts and no destination
+      has a verified date yet. The ranking is only as good as the published month scores; nothing
+      here is a first-hand claim about the weather in {month.name}.
+    </div>
+
+    <MonthNav current={month.slug} />
+
+    <section class="section" style="border-top:none; padding-top:0;">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The ranking</span>
+          <h2>{month.name} at a glance.</h2>
+        </div>
+        <span class="meta">Highest score first · ties share a rank</span>
+      </div>
+
+      {
+        ranked.length > 0 ? (
+          <ol class="rank-list">
+            {ranked.map((entry) => (
+              <li class="rank-card">
+                <div class="rank-top">
+                  <span class="rank-no" aria-label={`Rank ${entry.rank}`}>{entry.rankLabel}</span>
+                  <div class="rank-title">
+                    <p class="meta" style="margin:0;">
+                      {entry.destination.data.country} ·{' '}
+                      {entry.destination.data.verifiedAt
+                        ? `verified ${entry.destination.data.verifiedAt}`
+                        : 'draft, not verified'}
+                    </p>
+                    <h3 style="margin:.1rem 0 0;">
+                      <a href={`/destinations/${entry.destination.data.path}/`}>
+                        {entry.destination.data.title}
+                      </a>
+                    </h3>
+                  </div>
+                  <span class:list={['score-badge', `tone-${entry.band?.tone}`]}>
+                    <strong>{entry.score}</strong>
+                    <span>/5 · {entry.band?.label}</span>
+                  </span>
+                </div>
+
+                <p class="standing">{entry.standing}</p>
+
+                <div class="rank-cols">
+                  <div>
+                    <h4>Why it ranks here</h4>
+                    <p>{entry.note}</p>
+                  </div>
+                  <div>
+                    <h4>Basis for the score</h4>
+                    <p>
+                      The <strong>{entry.score}/5</strong> is the {month.name} entry in the{' '}
+                      <a href={`/destinations/${entry.destination.data.path}/`}>
+                        {entry.destination.data.title} brief
+                      </a>
+                      , and the note above is that brief's month note. The brief is research: status{' '}
+                      <strong>{entry.destination.data.status}</strong>, verified{' '}
+                      {entry.destination.data.verifiedAt ?? 'not yet'}.
+                    </p>
+                    {entry.climate ? (
+                      <p>
+                        Station record: {entry.climate.station}, {entry.climate.period} — high{' '}
+                        {entry.climate.high} °C · low {entry.climate.low} °C ·{' '}
+                        {entry.climate.precip} mm rain.{' '}
+                        <a href={entry.climate.source} target="_blank" rel="noopener">
+                          Source<span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                        . Checked {entry.climate.checked}.
+                      </p>
+                    ) : (
+                      <p>
+                        No station climate is recorded for this destination yet, so this page cannot
+                        show {month.name}'s temperature or rain.
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div class="rank-actions">
+                  <a class="more" href={`/destinations/${entry.destination.data.path}/`}>
+                    Read the {entry.destination.data.title} brief →
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="lede" style="max-width:62ch;">
+            No destination has an honest basis for {month.name} yet: the briefs have no month note
+            or no score for this month. That is a real gap, not a missing page.
+          </p>
+        )
+      }
+    </section>
+
+    {
+      unscored.length > 0 && (
+        <section class="section">
+          <h2>Not scored in {month.name}</h2>
+          <p style="max-width:64ch; color:var(--muted);">
+            These destinations are left out of the ranking rather than given a number without a
+            basis.
+          </p>
+          <ul class="list-clean">
+            {unscored.map((entry) => (
+              <li class="unscored-item">
+                <span>
+                  <strong>{entry.destination.data.title}</strong>{' '}
+                  <span style="color:var(--muted);">— {entry.missingReason}</span>
+                </span>
+                <a class="unscored-link" href={`/destinations/${entry.destination.data.path}/`}>
+                  Read the brief
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="section">
+      <div class="prose">
+        <h2>How this ranking is built</h2>
+        <ul>
+          <li><strong>Same data as the briefs.</strong> The score and note come from the destination
+            brief at build time; this page does not hold a second copy that can disagree.</li>
+          <li><strong>Bands are shared.</strong> 5 prime, 4 very good, 3 workable, 2 poor, 0–1 do
+            not go — the same scale as <a href="/when/">the month planner</a>.</li>
+          <li><strong>Ties are honest.</strong> Equal scores share a rank because there is no
+            tie-breaker that would not be invented.</li>
+          <li><strong>The climate is a record, not a forecast.</strong> The station and period are
+            named, and the source is linked. A monthly normal cannot tell you what next
+            {month.name} will do.</li>
+          <li><strong>No basis means no score.</strong> A blank month note or missing score leaves
+            the destination out of the ranking and says why.</li>
+        </ul>
+        <p>
+          Want the whole year in one grid? <a href="/when-to-go/">See every month</a>. Want the
+          place-first version? <a href="/when/">Open the month planner</a>.
+        </p>
+      </div>
+    </section>
+
+    <nav class="month-pager" aria-label="Previous and next month">
+      <a href={`/when-to-go/${previous.slug}/`}>← {previous.name}</a>
+      <a href="/when-to-go/">All months</a>
+      <a href={`/when-to-go/${next.slug}/`}>{next.name} →</a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .rank-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    counter-reset: rank;
+  }
+  .rank-card {
+    padding: 1.3rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+  .rank-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .rank-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.4rem;
+    height: 2.4rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .rank-title {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+  .rank-title h3 {
+    font-size: 1.25rem;
+  }
+  .rank-title h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .rank-title h3 a:hover {
+    text-decoration: underline;
+  }
+  .score-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .score-badge strong {
+    font-size: 1.05rem;
+  }
+  .standing {
+    margin: 0.7rem 0 1rem;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .rank-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 1rem;
+  }
+  .rank-cols h4 {
+    margin: 0 0 0.35rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .rank-cols p {
+    margin: 0 0 0.6rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .rank-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.9rem;
+  }
+  .tone-prime {
+    background: #2e5f94;
+    color: #fff;
+  }
+  .tone-very-good {
+    background: #7fa9d4;
+    color: var(--ink);
+  }
+  .tone-workable {
+    background: #a9c8e6;
+    color: var(--ink);
+  }
+  .tone-poor {
+    background: #cfe2f3;
+    color: var(--ink);
+  }
+  .tone-no-go {
+    background: #55697c;
+    color: #fff;
+  }
+  .month-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .month-pager a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .rank-actions .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .unscored-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .unscored-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (max-width: 760px) {
+    .rank-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

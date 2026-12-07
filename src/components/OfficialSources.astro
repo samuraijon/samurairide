@@ -1,0 +1,58 @@
+---
+import type { OfficialRoute } from '../data/officialRoutes';
+
+interface Props {
+  routes: OfficialRoute[];
+}
+const { routes } = Astro.props;
+---
+
+{
+  routes.length > 0 && (
+    <>
+      <div class="grid">
+        {routes.map((route) => (
+          <a
+            class="card card--plain"
+            href={route.url}
+            target="_blank"
+            rel="noopener"
+            style="text-decoration:none; display:flex; flex-direction:column;"
+          >
+            <span class="eyebrow" style="margin-bottom:.35rem;">{route.publisher}</span>
+            <h3 style="margin:0 0 .4rem;">{route.name}</h3>
+            <p style="color:var(--muted); font-size:.92rem; margin:0 0 .7rem;">{route.note}</p>
+            <span class="meta" style="margin-top:auto;">
+              {route.format} · {route.licence}
+            </span>
+            {
+              route.restricted && (
+                <span class="meta restricted-chip">Publisher blocks automated checks — open in a browser</span>
+              )
+            }
+          </a>
+        ))}
+      </div>
+      <p class="cap" style="margin-top:1rem; max-width:76ch;">
+        These files stay the publisher's. Some are openly licensed, some are all rights reserved —
+        either way we link and cite rather than copying, and the accuracy, availability and licence
+        terms are the publisher's responsibility, not ours. Checked {routes[0].checked}; a dead
+        link is removed rather than silently kept. Cards marked “publisher blocks automated
+        checks” answered our link audit with a bot-blocking status, so their availability is
+        unconfirmed from here.
+      </p>
+    </>
+  )
+}
+
+<style>
+  .restricted-chip {
+    display: inline-block;
+    margin-top: 0.45rem;
+    padding: 0.15rem 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
+</style>

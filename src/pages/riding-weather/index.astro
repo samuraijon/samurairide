@@ -1,0 +1,267 @@
+---
+import Base from '../../layouts/Base.astro';
+import RidingWeatherMatrix from '../../components/RidingWeatherMatrix.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../../lib/seo';
+import {
+  RIDING_LOCATIONS,
+  RIDING_WEATHER,
+  bestRidingWindow,
+  formatDays,
+  ridingLeaders,
+  ridingTotals,
+} from '../../lib/ridingWeather';
+
+const destinations = await getCollection('destinations');
+const byId = new Map(destinations.map((destination) => [destination.id, destination] as const));
+const titles = Object.fromEntries(
+  destinations.map((destination) => [destination.id, destination.data.title])
+);
+const titleFor = (id: string) => titles[id] ?? id;
+
+const ranked = RIDING_LOCATIONS.map((location) => ({
+  location,
+  destination: byId.get(location.id),
+  best: bestRidingWindow(location),
+  totals: ridingTotals(location),
+})).sort((a, b) => b.totals.riding - a.totals.riding);
+
+const leader = ranked[0]!;
+const last = ranked[ranked.length - 1]!;
+const leaders = ridingLeaders();
+---
+
+<Base
+  title="Riding weather by month — modelled riding days for four cycling destinations | samuraibike"
+  description="Compare modelled NASA POWER riding days, dry days, hot days and windy days for Taiwan, South East Queensland, Mallorca and Girona, month by month, with the method and limits."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Riding weather', path: '/riding-weather/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Riding weather</nav>
+
+    <section class="hero" style="padding-bottom:.5rem;">
+      <p class="kicker">Riding weather</p>
+      <h1>Ride the days that actually work.</h1>
+      <p class="lede" style="max-width:66ch;">
+        The same NASA POWER record already shown on each brief, put side by side. At the station
+        grid nearest each brief, {titleFor(leader.location.id)} has the highest annual modelled
+        riding-day total ({formatDays(leader.totals.riding)} days) and
+        {titleFor(last.location.id)} the lowest ({formatDays(last.totals.riding)}). This is a
+        planning layer, not a forecast.
+      </p>
+      <p><a class="more" href="/kit/">Once you have picked the base, check the hourly kit →</a></p>
+      <div class="stats" style="margin-top:2rem;">
+        <div class="stat"><span class="k">Places</span><span class="v">{ranked.length}</span></div>
+        <div class="stat"><span class="k">Months</span><span class="v">12</span></div>
+        <div class="stat"><span class="k">Record</span><span class="v">{RIDING_WEATHER.period}</span></div>
+      </div>
+    </section>
+
+    <div class="draft-banner" style="margin-top:1rem;">
+      <strong>Modelled, not measured.</strong> NASA POWER reanalysis for the grid cell nearest
+      each station, not a station thermometer and not a forecast. It cannot see a mountain base,
+      a closed pass or a heatwave. Read it next to the station climate record and the month notes
+      on the brief.
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The comparison</span>
+          <h2>Twelve months, four places.</h2>
+        </div>
+        <span class="meta">Riding days · darker is more</span>
+      </div>
+      <p style="max-width:70ch; color:var(--muted); font-size:.94rem;">
+        Each cell is the average number of modelled riding days in that month. The ring marks a
+        destination's best month or months. Ties stay tied.
+      </p>
+      <RidingWeatherMatrix locations={RIDING_LOCATIONS} titles={titles} />
+      <p class="scroll-hint">Swipe the table sideways to see all four places.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Where each place wins</span>
+          <h2>Best riding window.</h2>
+        </div>
+        <span class="meta">Sorted by annual riding days</span>
+      </div>
+      <div class="grid four">
+        {
+          ranked.map(({ location, destination, best, totals }) => (
+            <a class="card card--plain" href={`/riding-weather/${location.id}/`}>
+              <span class="eyebrow" style="margin-bottom:.35rem;">
+                {formatDays(totals.riding)} days a year
+              </span>
+              <h3 style="margin-top:0;">{titleFor(location.id)}</h3>
+              <p style="margin:0 0 .5rem; font-weight:600;">
+                Best {best.label} · {formatDays(best.max)} days
+              </p>
+              <p style="margin:0; color:var(--muted); font-size:.9rem;">
+                {location.label} grid · {destination?.data.country ?? 'Station record'}
+              </p>
+              <span class="more" style="margin-top:auto;">Open the month table →</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Pick a month</span>
+          <h2>The month leaderboard.</h2>
+        </div>
+        <a class="more" href="/when-to-go/">The editorial month hub →</a>
+      </div>
+      <p style="max-width:68ch; color:var(--muted); font-size:.94rem;">
+        For each month, the destination with the most modelled riding days at its station grid.
+        This is the weather layer only; the <a href="/when-to-go/">month hub</a> ranks the same
+        places on the published month scores, which also weigh crowds and road conditions.
+      </p>
+      <table class="table-plain month-leaderboard">
+        <caption class="sr-only">
+          The destination with the most modelled riding days in each month, with the day count.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">Most riding days</th>
+            <th scope="col">Days</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            leaders.map((leader) => (
+              <tr>
+                <th scope="row">{leader.month.name}</th>
+                <td>
+                  {leader.winners.map((location, index) => (
+                    <>
+                      {index > 0 ? ' / ' : ''}
+                      <a href={`/riding-weather/${location.id}/`}>{titleFor(location.id)}</a>
+                    </>
+                  ))}
+                </td>
+                <td>{formatDays(leader.max)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:.8rem;">
+        Ties share the month. The count is a monthly average over {RIDING_WEATHER.period}, not a
+        guarantee for a particular week.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <h2>How the counts are made</h2>
+        <p>
+          The model looks at every day in the record and asks whether it was rideable. The four
+          counts are deliberately simple and published here so you can disagree with them:
+        </p>
+        <ul>
+          <li><strong>Dry</strong> — {RIDING_WEATHER.definition.dry}.</li>
+          <li><strong>Hot</strong> — {RIDING_WEATHER.definition.hot}.</li>
+          <li><strong>Windy</strong> — {RIDING_WEATHER.definition.windy}.</li>
+          <li><strong>Riding</strong> — {RIDING_WEATHER.definition.riding}.</li>
+        </ul>
+        <p>
+          The source is NASA POWER daily reanalysis, {RIDING_WEATHER.period}, for the grid cell
+          nearest each station. Grid cells are roughly 50 km, so a coast and a mountain base can
+          differ. The data is free to use; the
+          <a href={RIDING_WEATHER.sourceUrl} target="_blank" rel="noopener">
+            NASA POWER project<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          is the source. It is not the station climate table on the brief: that one is measured
+          monthly normals, not a daily reanalysis.
+        </p>
+
+        <h3>What this is not</h3>
+        <p>
+          It is not a forecast, a road report or a substitute for local knowledge. It does not
+          know that a pass is closed, that a valley floods, or that a festival fills every bed in
+          town. It is a way to compare the shape of a year before you read the detail.
+        </p>
+
+        <h3>Read it with the editorial layer</h3>
+        <p>
+          The <a href="/when-to-go/">month hub</a> ranks the four briefs on the month scores they
+          publish. Those scores also weigh crowds, road conditions and access. The
+          <a href="/guides/weather/">weather guide</a> explains what to pack and how to read a
+          forecast. Use this page to see the modelled days, then open the brief for the place.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Next</span>
+          <h2>Go from weather to a trip.</h2>
+        </div>
+      </div>
+      <div class="grid three">
+        <a class="card card--plain" href="/when-to-go/">
+          <h3 style="margin-top:0;">Where to ride by month</h3>
+          <p style="color:var(--muted); margin:0;">
+            The editorial ranking, the reason and the station climate behind every month score.
+          </p>
+        </a>
+        <a class="card card--plain" href="/compare/">
+          <h3 style="margin-top:0;">Compare the briefs</h3>
+          <p style="color:var(--muted); margin:0;">
+            Cost, access, bases and route coverage side by side, without inventing a score.
+          </p>
+        </a>
+        <a class="card card--plain" href="/destinations/">
+          <h3 style="margin-top:0;">All destinations</h3>
+          <p style="color:var(--muted); margin:0;">
+            Read the full brief for each place, including the month notes and the climate record.
+          </p>
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .section-head .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .month-leaderboard a {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+  }
+  .scroll-hint {
+    display: none;
+    margin: 0.4rem 0 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .scroll-hint {
+      display: block;
+    }
+  }
+</style>

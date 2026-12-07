@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+
+const dev = import.meta.env.DEV;
+---
+
+<Base title="Content admin has moved — samuraibike" description="The content editor moved to /admin." noindex>
+  <div class="wrap prose">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Admin</nav>
+    <h1>The content admin moved.</h1>
+    {
+      dev ? (
+        <p>
+          The base-and-route editor is now at <a href="/admin/">/admin/</a>. This page is kept only
+          so old bookmarks land somewhere useful; it is removed from the static build.
+        </p>
+      ) : (
+        <p>This page is not part of the published site.</p>
+      )
+    }
+  </div>
+</Base>

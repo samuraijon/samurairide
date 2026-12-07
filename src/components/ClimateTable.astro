@@ -1,0 +1,89 @@
+---
+import type { Climate } from '../data/localInfo';
+
+interface Props {
+  climate: Climate;
+}
+const { climate } = Astro.props;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const rows = [
+  { label: 'High °C', values: climate.high },
+  { label: 'Low °C', values: climate.low },
+  { label: 'Rain mm', values: climate.precip },
+];
+---
+
+<figure class="climate">
+  <div class="scroll">
+    <table class="table-plain">
+      <thead>
+        <tr>
+          <th scope="col">Month</th>
+          {MONTHS.map((month) => <th scope="col">{month}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr>
+              <th scope="row" style="white-space:nowrap; font-weight:600;">{row.label}</th>
+              {row.values.map((value) => <td>{Number(value).toFixed(1)}</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <figcaption class="climate-cap">
+    <p>
+      {climate.station} · {climate.period}. Data from the
+      <a href={climate.source} target="_blank" rel="noopener">Wikipedia climate table</a> for that station.
+      Figures are monthly averages, not a forecast.
+    </p>
+    <p><strong>What that means for kit:</strong> {climate.packing}</p>
+  </figcaption>
+</figure>
+
+<style>
+  .climate {
+    margin: 1.4rem 0 0;
+  }
+  .scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--white, #fff);
+  }
+  .scroll table {
+    min-width: 680px;
+    width: 100%;
+    table-layout: fixed;
+    margin: 0;
+  }
+  .scroll th,
+  .scroll td {
+    text-align: right;
+    padding: 0.45rem 0.35rem;
+    font-size: 0.8rem;
+  }
+  .scroll th:first-child,
+  .scroll td:first-child {
+    text-align: left;
+    width: 5.6rem;
+  }
+  .climate-cap {
+    margin-top: 0.7rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .climate-cap p {
+    margin: 0 0 0.4rem;
+  }
+  .climate-cap p:last-child {
+    margin-bottom: 0;
+  }
+</style>

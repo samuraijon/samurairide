@@ -24,7 +24,7 @@ Bun only — there is no Node/npm workflow in this repo.
 |---|---|
 | Places | `/explore/`, `/destinations/`, `/destinations/<path>/` |
 | Rides | `/routes/`, `/routes/<slug>/`, `/climbs/`, `/rides/<vibe>/` |
-| Planning | `/find/`, `/when/`, `/plan/` |
+| Planning | `/find/`, `/when/`, `/when-to-go/`, `/plan/`, `/compare/`, `/events/`, `/start-here/`, `/search/` |
 | Knowledge | `/guides/`, `/guides/<slug>/`, `/reports/` |
 | Company | `/about/`, `/contact/`, `/community/`, `/work-with-us/`, `/press/` |
 | Legal | `/terms/`, `/privacy/`, `/cookies/`, `/disclosure/`, `/partner-policy/` |
@@ -80,7 +80,8 @@ Start at [`docs/README.md`](docs/README.md). The short version:
 
 ## Status
 
-Pre-launch. Four destination briefs, six routes, five guides, a month planner, full company and
-legal pages, and a link auditor that runs over the built output.
+Pre-launch. Four complete destination drafts (Taiwan, South East Queensland, Mallorca and
+Girona), seven routes, five guides, a month planner, full company and legal pages, and a link
+auditor that runs over the built output.
 Field notes and verified stays are intentionally empty until real. See the launch checklist for the
 blocking items (domain, tile provider, mailbox, legal review, affiliate accounts).

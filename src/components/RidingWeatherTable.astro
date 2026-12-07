@@ -1,0 +1,146 @@
+---
+import { MONTHS } from '../lib/monthGuide';
+import {
+  RIDING_WEATHER,
+  bestRidingWindow,
+  formatDays,
+  type RidingLocation,
+} from '../lib/ridingWeather';
+
+interface Props {
+  location: RidingLocation;
+}
+
+const { location } = Astro.props;
+const best = bestRidingWindow(location);
+---
+
+<div
+  class="detail-scroll"
+  tabindex="0"
+  role="region"
+  aria-label="Monthly riding weather table, scrollable sideways"
+>
+  <table class="detail-table">
+    <caption>
+      Modelled days per month, averaged over {RIDING_WEATHER.period}. The best riding month is
+      marked Best.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Month</th>
+        <th scope="col">Riding days</th>
+        <th scope="col">Dry days</th>
+        <th scope="col">Hot days</th>
+        <th scope="col">Windy days</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        MONTHS.map((month) => {
+          const entry = location.months[month.index - 1]!;
+          const isBest = best.max > 0 && entry.ridingDays === best.max;
+          return (
+            <tr class:list={{ 'is-best-row': isBest }}>
+              <th scope="row">
+                {month.name}
+                {isBest && (
+                  <span class="best-tag">
+                    Best<span class="sr-only"> riding month</span>
+                  </span>
+                )}
+              </th>
+              <td>{formatDays(entry.ridingDays)}</td>
+              <td>{formatDays(entry.dryDays)}</td>
+              <td>{formatDays(entry.hotDays)}</td>
+              <td>{formatDays(entry.windyDays)}</td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>
+
+<p class="table-note">
+  Riding days are dry days with a daily maximum between 5 and 28 °C. Dry is under 1 mm of
+  precipitation, hot is 30 °C or more, and windy is a mean 2 m wind of at least 8 m/s. These are
+  modelled counts to plan around, not a forecast.
+</p>
+
+<style>
+  .detail-scroll {
+    position: relative;
+    overflow-x: auto;
+    margin: 1.2rem 0 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+  }
+  .detail-scroll:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .detail-table {
+    width: 100%;
+    max-width: 760px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.86rem;
+  }
+  .detail-table caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0.7rem 0.8rem 0.2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .detail-table th,
+  .detail-table td {
+    padding: 0.5rem 0.35rem;
+    border-bottom: 1px solid var(--line-soft);
+    text-align: right;
+  }
+  .detail-table thead th {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--ink);
+    vertical-align: bottom;
+  }
+  .detail-table th:first-child,
+  .detail-table td:first-child {
+    width: 30%;
+    text-align: left;
+  }
+  .detail-table tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .best-tag {
+    display: inline-block;
+    margin-left: 0.25rem;
+    padding: 0.08rem 0.25rem;
+    border-radius: 3px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 0.55rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: 0.08em;
+  }
+  .is-best-row th,
+  .is-best-row td {
+    background: #eaf3fc;
+  }
+  .is-best-row th {
+    border-left: 3px solid var(--accent-strong);
+  }
+  .table-note {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+</style>

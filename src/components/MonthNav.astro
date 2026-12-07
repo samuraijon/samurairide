@@ -1,0 +1,69 @@
+---
+import { MONTHS } from '../lib/monthGuide';
+
+interface Props {
+  /** Slug of the month currently being read; omit on the index. */
+  current?: string;
+}
+
+const { current } = Astro.props;
+---
+
+<nav class="month-nav" aria-label="Months">
+  <a class="month-all" href="/when-to-go/">All months</a>
+  <ul>
+    {
+      MONTHS.map((month) => (
+        <li>
+          {month.slug === current ? (
+            <span class="filter" aria-current="page">
+              {month.short}
+            </span>
+          ) : (
+            <a class="filter" href={`/when-to-go/${month.slug}/`} aria-label={`${month.name}: where to ride`}>
+              {month.short}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .month-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 1.4rem 0 2rem;
+  }
+  .month-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .month-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .month-nav .filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .month-nav .filter[aria-current='page'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+</style>

@@ -1,0 +1,239 @@
+---
+import { MONTHS } from '../lib/monthGuide';
+import {
+  bestRidingWindow,
+  formatDays,
+  ridingBand,
+  type RidingLocation,
+} from '../lib/ridingWeather';
+
+interface Props {
+  locations: RidingLocation[];
+  titles?: Record<string, string>;
+}
+
+const { locations, titles = {} } = Astro.props;
+const sorted = [...locations].sort((a, b) => a.label.localeCompare(b.label));
+
+const bands = [
+  { key: 'w4', label: '25+ days' },
+  { key: 'w3', label: '20–24 days' },
+  { key: 'w2', label: '15–19 days' },
+  { key: 'w1', label: '10–14 days' },
+  { key: 'w0', label: 'Under 10 days' },
+] as const;
+---
+
+<div
+  class="weather-scroll"
+  tabindex="0"
+  role="region"
+  aria-label="Riding days table, scrollable sideways"
+>
+  <table class="weather-table">
+    <caption class="sr-only">
+      Modelled riding days per month for each destination, January to December, with each
+      destination's best riding window ringed
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Month</th>
+        {
+          sorted.map((location) => {
+            const best = bestRidingWindow(location);
+            return (
+              <th scope="col">
+                <a href={`/riding-weather/${location.id}/`}>{titles[location.id] ?? location.label}</a>
+                <span class="station">{location.label}</span>
+                <span class="best-window">
+                  Best {best.label} · {formatDays(best.max)} days
+                </span>
+              </th>
+            );
+          })
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        MONTHS.map((month) => (
+          <tr>
+            <th scope="row">{month.name}</th>
+            {sorted.map((location) => {
+              const entry = location.months[month.index - 1]!;
+              const best = bestRidingWindow(location);
+              const isBest = best.max > 0 && entry.ridingDays === best.max;
+              const band = ridingBand(entry.ridingDays);
+              return (
+                <td class:list={['weather-cell', band.key, { 'is-best-cell': isBest }]}>
+                  <span>{formatDays(entry.ridingDays)}</span>
+                  <span class="sr-only"> riding days</span>
+                  {isBest && <span class="sr-only">. Best window.</span>}
+                </td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="weather-legend" role="group" aria-label="Riding-day bands">
+  {bands.map((band) => (
+    <span><i class:list={['swatch', band.key]}></i> {band.label}</span>
+  ))}
+  <span><i class="swatch is-best"></i> best window</span>
+</div>
+
+<p class="weather-note">
+  Darker cells mean more modelled riding days. The ring marks each destination's best month(s);
+  a tie is ringed in every month it covers.
+</p>
+
+<style>
+  .weather-scroll {
+    position: relative;
+    overflow-x: auto;
+    margin: 1.2rem 0 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+  }
+  .weather-scroll:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .weather-table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 700px;
+    font-size: 0.92rem;
+  }
+  .weather-table th,
+  .weather-table td {
+    text-align: left;
+    vertical-align: middle;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .weather-table thead th {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--ink);
+    vertical-align: bottom;
+  }
+  .weather-table thead th a {
+    display: flex;
+    align-items: flex-start;
+    min-height: 44px;
+    font-size: 0.88rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .weather-table thead th a:hover {
+    text-decoration: underline;
+  }
+  .weather-table tbody th {
+    font-weight: 600;
+    font-size: 0.86rem;
+    width: 130px;
+  }
+  .station {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+  }
+  .best-window {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+  }
+  .weather-cell {
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .weather-cell span:first-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    height: 2rem;
+    padding: 0 0.25rem;
+    border-radius: 6px;
+    background: inherit;
+  }
+  .w4 {
+    background: #2e5f94;
+    color: #fff;
+  }
+  .w3 {
+    background: #7fa9d4;
+    color: var(--ink);
+  }
+  .w2 {
+    background: #a9c8e6;
+    color: var(--ink);
+  }
+  .w1 {
+    background: #cfe2f3;
+    color: var(--ink);
+  }
+  .w0 {
+    background: #e8f0f8;
+    color: var(--ink);
+  }
+  .is-best-cell {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+  .weather-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: 0 0 0.8rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .weather-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .swatch {
+    display: inline-block;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 3px;
+  }
+  .swatch.is-best {
+    border: 2px solid var(--ink);
+    background: transparent;
+  }
+  .weather-note {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .weather-table tbody th {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      width: 100px;
+      background: var(--white);
+    }
+  }
+</style>

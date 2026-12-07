@@ -7,9 +7,19 @@ import Card from '../../components/Card.astro';
 import Map from '../../components/Map.astro';
 import Infobox from '../../components/Infobox.astro';
 import WikiFooter from '../../components/WikiFooter.astro';
+import TrafficModel from '../../components/TrafficModel.astro';
+import ClimateTable from '../../components/ClimateTable.astro';
+import ClimateChart from '../../components/ClimateChart.astro';
+import RidingWeather from '../../components/RidingWeather.astro';
+import OfficialSources from '../../components/OfficialSources.astro';
+import GettingAround from '../../components/GettingAround.astro';
+import BaseDetails from '../../components/BaseDetails.astro';
 import { VIBES } from '../../lib/vibes';
+import { localInfoFor } from '../../data/localInfo';
+import { routesFor } from '../../data/officialRoutes';
 import { getCollection, render } from 'astro:content';
 import { getStaysSafe, getReviewsSafe } from '../../lib/content';
+import { basePath, getBasesSafe } from '../../lib/bases';
 import { breadcrumbs, articleLd } from '../../lib/seo';
 import ridden from '../../data/ridden.json';
 import type { CollectionEntry } from 'astro:content';
@@ -36,6 +46,9 @@ const routes = (await getCollection('routes'))
 
 const climbs = (await getCollection('climbs')).filter((c) => c.data.destination === dest.id);
 const stays = (await getStaysSafe()).filter((s) => s.data.destination === dest.id);
+const baseEntries = (await getBasesSafe())
+  .filter((base) => base.data.destination === dest.id)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
 const reviews = (await getReviewsSafe()).filter(
   (r) => r.data.destination === dest.id && !r.data.draft
 );
@@ -45,6 +58,8 @@ const baseReview = (name: string) =>
   );
 const baseReviewId = (name: string) => baseReview(name)?.id;
 const guides = (await getCollection('guides')).filter((g) => g.data.destination === dest.id);
+const info = localInfoFor(dest.id);
+const officialRoutes = routesFor(dest.id);
 
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -147,33 +162,91 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
       </ul>
     </section>
 
+    {
+      info && (
+        <section class="section">
+          <h2>Traffic and timing</h2>
+          <p style="max-width:64ch; color:var(--muted); font-size:.94rem;">
+            If riding near traffic worries you, the useful question is when the roads fill up.
+            These are the peak windows the traffic authority publishes, laid over a day: a
+            planning model for when to start, not a count of cars on these roads.
+          </p>
+          <TrafficModel traffic={info.traffic} />
+          <p style="max-width:64ch; color:var(--muted); font-size:.9rem; margin-top:.9rem;">
+            The practical version: start at first light, be off the main road by the morning
+            peak, and do not plan to finish on a busy road at 18:00.
+          </p>
+        </section>
+      )
+    }
+
+    {
+      info && (
+        <section class="section" id="climate">
+          <h2>Climate and what to pack</h2>
+          <ClimateChart climate={info.climate} />
+          <ClimateTable climate={info.climate} />
+          <RidingWeather destination={dest.id} />
+          <p class="cap" style="margin-top:1rem; max-width:72ch;">
+            This is the station record and the modelled NASA POWER table. Compare all four grids
+            in the <a href="/riding-weather/">riding-weather planner</a>, or open the
+            <a href={`/riding-weather/${dest.id}/`}>full riding-weather page for {d.title}</a>.
+          </p>
+        </section>
+      )
+    }
+
+    {
+      info?.bases && info.bases.length > 0 && (
+        <section class="section">
+          <h2>Bases in detail</h2>
+          <p class="lede" style="max-width:66ch;">
+            Station figures and no-car access for the other bases this brief uses. Each is a base
+            inside the {d.title} brief, not a separate destination page — they are too small to
+            carry a full brief on their own, so the numbers live here.
+          </p>
+          <BaseDetails bases={info.bases} />
+          <p class="cap" style="margin-top:1.2rem; max-width:74ch;">
+            Climate figures are monthly averages from the named station, not a forecast. Transport
+            notes come from Wikivoyage (CC BY-SA 4.0) and are a snapshot of a wiki: confirm fares,
+            bike carriage and timetables with the operator. The traffic model above is the
+            regional window, not a count for these towns.
+          </p>
+        </section>
+      )
+    }
+
     <section class="section">
       <h2>Where to base</h2>
+      <p style="max-width:68ch; color:var(--muted); font-size:.94rem;">
+        Each base has its own page with a map, route links and the next/previous base pager.
+        <a href="/bases/">Browse every base →</a>
+      </p>
       <table class="table-plain">
         <thead>
           <tr><th>Base</th><th>Why</th><th>Price</th></tr>
         </thead>
         <tbody>
           {
-            d.bases.map((base) => (
+            baseEntries.map((base) => (
               <tr>
                 <td>
-                  <strong>{base.name}</strong>
-                  {baseReviewId(base.name) && (
+                  <strong><a href={basePath(base)}>{base.data.title}</a></strong>
+                  {baseReviewId(base.data.title) && (
                     <div style="font-size:.82rem; margin-top:.3rem;">
-                      <a href={`/reports/${baseReviewId(base.name)}/`}>Our review →</a>
+                      <a href={`/reports/${baseReviewId(base.data.title)}/`}>Our review →</a>
                     </div>
                   )}
                 </td>
                 <td>
-                  {base.why}
-                  {base.bikeStorage && (
+                  {base.data.why}
+                  {base.data.bikeStorage && (
                     <div style="font-size:.82rem; color:var(--muted); margin-top:.3rem;">
-                      Bike storage: {base.bikeStorage}
+                      Bike storage: {base.data.bikeStorage}
                     </div>
                   )}
                 </td>
-                <td style="white-space:nowrap;">{base.priceBand}</td>
+                <td style="white-space:nowrap;">{base.data.priceBand ?? '—'}</td>
               </tr>
             ))
           }
@@ -201,14 +274,15 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
       )
     }
 
-    {
-      routes.length > 0 && (
-        <section class="section">
-          <div class="section-head">
-            <h2>The route ladder</h2>
-            <a class="more" href="/routes/">All routes →</a>
-          </div>
-          <div class="grid">
+    <section class="section">
+      <div class="section-head">
+        <h2>The route ladder</h2>
+        <a class="more" href="/routes/">All routes →</a>
+      </div>
+      {
+        routes.length > 0 ? (
+          <>
+            <div class="grid">
             {routes.map((route) => (
               <Card
                 href={`/routes/${route.id}/`}
@@ -221,15 +295,31 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
                 vibes={route.data.vibes}
               />
             ))}
+            </div>
+            <p class="cap" style="margin-top:1.2rem; max-width:72ch;">
+              Distances and ascents are the publisher’s figures, named on each card, not our
+              measurements. No GPX is hosted here until a route has been ridden and the line
+              checked.
+            </p>
+          </>
+        ) : (
+          <div class="draft-banner">
+            <strong>No route card yet.</strong> Nothing has been sourced for {d.title} that we can
+            stand behind, so there is no ladder to show. The
+            <a href="/routes/">route library</a> has everything that is sourced today.
           </div>
-        </section>
-      )
-    }
+        )
+      }
+    </section>
 
     {
       climbs.length > 0 && (
         <section class="section">
           <h2>Climbs</h2>
+          <p class="cap" style="max-width:70ch;">
+            Lengths, gradients and summit heights are published approximations, not measurements.
+            No GPX is hosted until a route has been ridden.
+          </p>
           <ul class="list-clean">
             {climbs.map((climb) => (
               <li>
@@ -240,6 +330,24 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
               </li>
             ))}
           </ul>
+        </section>
+      )
+    }
+
+    {
+      officialRoutes.length > 0 && (
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <h2>Official routes and local sources</h2>
+            </div>
+            <a class="more" href="/routes/">All sources →</a>
+          </div>
+          <p class="lede" style="max-width:64ch;">
+            Route files published by the tourism board, province or city itself — the ones worth
+            checking before you trust a line on a map. Some are freely licensed, some are not.
+          </p>
+          <OfficialSources routes={officialRoutes} />
         </section>
       )
     }
@@ -274,24 +382,25 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
               there — start with the search, then check bike storage before you book.
             </p>
             <div class="grid three">
-              {d.bases.map((base) => (
+              {baseEntries.map((base) => (
                 <div class="card card--plain">
-                  <span class="eyebrow" style="margin-bottom:.4rem;">{base.priceBand}</span>
-                  <h3 style="margin-top:0;">{base.name}</h3>
-                  <p style="color:var(--muted); font-size:.92rem;">{base.why}</p>
-                  {base.bikeStorage && (
+                  <span class="eyebrow" style="margin-bottom:.4rem;">{base.data.priceBand ?? 'Price to check'}</span>
+                  <h3 style="margin-top:0;"><a href={basePath(base)} style="text-decoration:none; color:inherit;">{base.data.title}</a></h3>
+                  <p style="color:var(--muted); font-size:.92rem;">{base.data.why}</p>
+                  {base.data.bikeStorage && (
                     <p style="font-size:.82rem; color:var(--muted); margin-bottom:1rem;">
-                      <strong style="color:var(--ink);">Bikes:</strong> {base.bikeStorage}
+                      <strong style="color:var(--ink);">Bikes:</strong> {base.data.bikeStorage}
                     </p>
                   )}
+                  <a class="more" style="margin-top:auto;" href={basePath(base)}>Open the base guide →</a>
                   <a
                     class="more"
-                    style="margin-top:auto;"
-                    href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(base.name)}&group_adults=2&no_rooms=1&selected_currency=EUR`}
+                    style="margin-top:.55rem;"
+                    href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(base.data.title)}&group_adults=2&no_rooms=1&selected_currency=EUR`}
                     target="_blank"
                     rel="noopener"
                   >
-                    Search stays in {base.name} →
+                    Search stays in {base.data.title} →
                   </a>
                 </div>
               ))}
@@ -323,6 +432,15 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
         </tbody>
       </table>
     </section>
+
+    {
+      info && (
+        <section class="section">
+          <h2>Getting around without a car</h2>
+          <GettingAround facts={info.transport} stay={info.stay} />
+        </section>
+      )
+    }
 
     <section class="section">
       <h2>What it costs</h2>

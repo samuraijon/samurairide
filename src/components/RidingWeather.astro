@@ -1,0 +1,140 @@
+---
+import ridingWeather from '../data/ridingWeather.json';
+
+interface Props {
+  destination: string;
+}
+
+type Month = {
+  month: number;
+  name: string;
+  dryDays: number;
+  hotDays: number;
+  windyDays: number;
+  ridingDays: number;
+};
+
+type Location = {
+  label: string;
+  lat: number;
+  lon: number;
+  months: Month[];
+};
+
+const { destination } = Astro.props;
+const locations = ridingWeather.locations as unknown as Record<string, Location | undefined>;
+const location = locations[destination];
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const sum = (key: keyof Pick<Month, 'dryDays' | 'hotDays' | 'windyDays' | 'ridingDays'>) =>
+  location ? location.months.reduce((total, month) => total + month[key], 0) : 0;
+
+const rows = location
+  ? [
+      { label: 'Dry days', values: location.months.map((m) => m.dryDays), total: sum('dryDays') },
+      { label: 'Hot days', values: location.months.map((m) => m.hotDays), total: sum('hotDays') },
+      { label: 'Windy days', values: location.months.map((m) => m.windyDays), total: sum('windyDays') },
+      { label: 'Riding days*', values: location.months.map((m) => m.ridingDays), total: sum('ridingDays') },
+    ]
+  : [];
+---
+
+{
+  location && (
+    <figure class="riding" id="riding-weather">
+      <div class="scroll">
+        <table class="table-plain">
+          <caption>
+            Days per month, averaged over {ridingWeather.period} — modelled, not measured at a
+            station.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Month</th>
+              {MONTHS.map((month) => <th scope="col">{month}</th>)}
+              <th scope="col">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <th scope="row" style="white-space:nowrap; font-weight:600;">{row.label}</th>
+                {row.values.map((value) => <td>{Number(value).toFixed(1)}</td>)}
+                <td class="total">{row.total.toFixed(1)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <figcaption class="riding-cap">
+        <p>
+          From NASA POWER daily reanalysis (MERRA-2 / GEOS-IT), ten years of daily data for the
+          grid cell nearest {location.label} ({location.lat}°, {location.lon}°). NASA POWER is
+          free to use; the data was obtained from the NASA Langley Research Center
+          <a href={ridingWeather.sourceUrl} target="_blank" rel="noopener">POWER Project</a>.
+          Grid cells are roughly 50 km, so a mountain base and the coast can differ from this.
+        </p>
+        <p>
+          <strong>*Riding days</strong> is our definition: precipitation under 1 mm, daily maximum
+          between 5 and 28 °C, averaged over the ten years. Windy means mean wind at 2 m of at
+          least 8 m/s. These are typical counts to plan around — not a forecast, and not a
+          substitute for the station record above.
+        </p>
+      </figcaption>
+    </figure>
+  )
+}
+
+<style>
+  .riding {
+    margin: 1.4rem 0 0;
+  }
+  .scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--white, #fff);
+  }
+  .scroll table {
+    min-width: 760px;
+    width: 100%;
+    table-layout: fixed;
+    margin: 0;
+  }
+  .scroll caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0.7rem 0.8rem 0.2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .scroll th,
+  .scroll td {
+    text-align: right;
+    padding: 0.45rem 0.35rem;
+    font-size: 0.8rem;
+  }
+  .scroll th:first-child,
+  .scroll td:first-child {
+    text-align: left;
+    width: 6.2rem;
+  }
+  .scroll .total {
+    font-weight: 600;
+    border-left: 1px solid var(--line);
+  }
+  .riding-cap {
+    margin-top: 0.7rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .riding-cap p {
+    margin: 0 0 0.4rem;
+  }
+  .riding-cap p:last-child {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Elevation from '../../components/Elevation.astro';
+import RouteTerrain from '../../components/RouteTerrain.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
 import Photo from '../../components/Photo.astro';
-import Map from '../../components/Map.astro';
+import { routeAbsenceFor, routeGeometryFor } from '../../lib/climb-geometry';
 import { VIBES } from '../../lib/vibes';
 import { getCollection, render } from 'astro:content';
 import { breadcrumbs, articleLd } from '../../lib/seo';
@@ -20,6 +20,14 @@ const { Content } = await render(route);
 const destinations = await getCollection('destinations');
 const dest = destinations.find((d) => d.id === r.destination);
 const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
+const geometry = routeGeometryFor(route.id);
+const absence = routeAbsenceFor(route.id);
+const finishPoint = r.finishPoint ?? r.title;
+const placeLabel = dest
+  ? dest.data.country && dest.data.country !== dest.data.title
+    ? `${dest.data.title} · ${dest.data.country}`
+    : dest.data.title
+  : r.destination;
 
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -52,9 +60,7 @@ const crumbs = [
     </nav>
 
     <header class="hero" style="padding-bottom:0.5rem;">
-      <p class="kicker">
-        {dest?.data.title ?? r.destination}{dest?.data.country ? ` · ${dest.data.country}` : ''} · {r.surface}
-      </p>
+      <p class="kicker">{placeLabel} · {r.surface}</p>
       <h1>{r.title}</h1>
       <p class="lede">{r.summary}</p>
       {
@@ -86,16 +92,62 @@ const crumbs = [
       <div class="stat"><span class="k">Start</span><span class="v" style="font-size:1rem; line-height:1.3;">{r.startPoint}</span></div>
     </div>
 
-    <Elevation profile={r.profile} ascentM={r.ascentM} caption={`${r.title} — elevation`} />
+    {
+      r.suits && (
+        <p class="lede" style="margin:1rem 0 0; max-width:68ch;">
+          <strong>Who it suits.</strong> {r.suits}
+        </p>
+      )
+    }
 
     {
-      r.map && (
-        <Map
-          map={r.map}
-          title="The line, roughly"
-          caption="An indicative line drawn from waypoints — useful for orienting yourself, not for navigation. The verified GPX goes here once the route has been ridden."
-          height={380}
-        />
+      geometry ? (
+        <section class="section" style="border-top:none; padding-top:0;">
+          <RouteTerrain
+            map={geometry.map}
+            profile={geometry.profile}
+            distanceKm={geometry.lengthKm}
+            ascentM={geometry.ascentM}
+            startPoint={r.startPoint}
+            finishPoint={finishPoint}
+            routeId={route.id}
+            gpx={r.gpx}
+          />
+          <p style="font-size:.85rem; color:var(--muted); margin-top:.6rem;" data-geometry-model>
+            Modelled, not published: {geometry.model.tool} over {geometry.model.base}, with{' '}
+            {geometry.model.elevation} elevation, built {geometry.model.built}. The distance and
+            ascent inside the figure describe this modelled line; the stats above are the
+            publisher's figures (REG-15).
+          </p>
+        </section>
+      ) : (
+        <section class="section" style="border-top:none;">
+          <h2>No line drawn</h2>
+          {
+            absence?.reason === 'distance-tolerance' ? (
+              <p class="prose" style="max-width:72ch;">
+                We tried to draw this route from the published start and finish, routing by road
+                over OpenStreetMap. The model came out at <b>{absence.modelledKm} km</b> against the
+                publisher's <b>{absence.publishedKm} km</b> — {absence.errorPct}% out, past the 5%
+                tolerance we hold ourselves to. That is a different route from the one the publisher
+                signs, so we do not draw a line that would contradict the distance above. The
+                publisher's own track is linked below.
+              </p>
+              <p class="prose" style="max-width:72ch;">
+                <strong>The alignment we tried:</strong> {absence.alignment ?? 'the published start and finish'}.
+                {absence.gross
+                  ? ' This is not a rounding difference — the model is on a different corridor, so the line is withheld rather than trimmed to fit.'
+                  : ''}
+              </p>
+            ) : (
+              <p class="prose" style="max-width:72ch;">
+                No trustworthy geometry exists for this route yet: we have not been able to build a
+                modelled line that agrees with the published distance, and drawing one anyway would
+                contradict the figures above. The publisher's route page is linked below.
+              </p>
+            )
+          }
+        </section>
       )
     }
 
@@ -116,10 +168,62 @@ const crumbs = [
       </div>
     </section>
 
+    {
+      (r.source || r.caveat || r.notTold) && (
+        <section class="section">
+          <h2>Where these figures come from</h2>
+          {r.source && (
+            <p style="max-width:72ch;">
+              The route, its distance and its ascent are the publisher’s:{" "}
+              <a href={r.source.url} target="_blank" rel="noopener">{r.source.publisher}</a>, read{' '}
+              {r.source.checked}.{' '}
+              {r.approx
+                ? 'They are the published figures, not our measurement — start points and measurements vary between publishers.'
+                : 'They are the publisher’s figures.'}
+            </p>
+          )}
+          {r.sourceId && (
+            <p class="cap" style="max-width:72ch;">
+              Source record{' '}
+              <a href={`/sources/#${r.sourceId.toLowerCase()}`}>
+                {r.sourceId}
+              </a>{' '}
+              in the register — publisher, licence and the date it was read.
+            </p>
+          )}
+          {r.caveat && (
+            <p style="max-width:72ch;"><strong>Check before you ride.</strong> {r.caveat}</p>
+          )}
+          {r.notTold && (
+            <p style="max-width:72ch; color:var(--muted); font-size:.94rem;">
+              <strong style="color:var(--ink);">What this card does not tell you.</strong> {r.notTold}
+            </p>
+          )}
+        </section>
+      )
+    }
+
     <section class="section">
       <div class="draft-banner" style="background:var(--paper-2); border-color:var(--rule); color:var(--muted);">
-        <strong>GPX.</strong> Route files are published only after the route has been ridden and
-        the line checked. This one is queued for verification.
+        {
+          r.gpxStatus === 'linked' && r.gpxUrl ? (
+            <>
+              <strong>Route file.</strong> The publisher hosts this one, not us.{' '}
+              <a href={r.gpxUrl} target="_blank" rel="noopener">Open it at the source →</a> Its
+              accuracy, availability and licence stay theirs.
+            </>
+          ) : r.gpxStatus === 'hosted' && r.gpxUrl ? (
+            <>
+              <strong>GPX.</strong> <a href={r.gpxUrl}>Download the file</a> — hosted here with the
+              publisher’s licence.
+            </>
+          ) : (
+            <>
+              <strong>GPX.</strong> Route files are published only after the route has been ridden
+              and the line checked. This one is queued for verification.
+            </>
+          )
+        }
       </div>
       <p style="font-size:.9rem;">
         {dest && <a href={`/destinations/${dest.data.path}/`}>Back to the {dest.data.title} brief →</a>}

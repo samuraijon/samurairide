@@ -1,0 +1,94 @@
+---
+import type { BaseInfo } from '../data/localInfo';
+import ClimateTable from './ClimateTable.astro';
+
+interface Props {
+  bases: BaseInfo[];
+}
+const { bases } = Astro.props;
+---
+
+<div class="bases">
+  {
+    bases.map((base) => (
+      <section class="base">
+        <div class="base-head">
+          <h3>{base.name}</h3>
+          <span class="eyebrow">Base</span>
+        </div>
+        <p class="role">{base.role}</p>
+        <ClimateTable climate={base.climate} />
+        {base.transport.length > 0 && (
+          <ul class="base-facts">
+            {base.transport.map((fact) => (
+              <li>
+                <strong>{fact.label}.</strong> {fact.text}{' '}
+                <a href={fact.source} target="_blank" rel="noopener">source</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .bases {
+    display: grid;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+  .base {
+    min-width: 0;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+  }
+  .base:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+  .base-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+  }
+  .base-head h3 {
+    margin: 0;
+  }
+  .role {
+    margin: 0.3rem 0 0;
+    max-width: 66ch;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .base-facts {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.55rem;
+    max-width: 74ch;
+  }
+  .base-facts li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.55;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .base-facts li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .base-facts strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

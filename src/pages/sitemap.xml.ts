@@ -1,14 +1,25 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { getReviewsSafe } from '../lib/content';
+import { MONTHS } from '../lib/monthGuide';
+import { RIDING_LOCATIONS } from '../lib/ridingWeather';
+import { basePath, getBasesSafe } from '../lib/bases';
 
 const STATIC_PAGES = [
   '/',
   '/explore/',
   '/when/',
+  '/when-to-go/',
+  '/riding-weather/',
+  '/kit/',
+  '/compare/',
+  '/events/',
+  '/start-here/',
   '/destinations/',
+  '/bases/',
   '/routes/',
   '/climbs/',
+  '/climbs/bucket-list/',
   '/guides/',
   '/plan/',
   '/reports/',
@@ -37,8 +48,21 @@ export const GET: APIRoute = async ({ site }) => {
 
   const urls: string[] = [...STATIC_PAGES];
 
+  for (const month of MONTHS) {
+    urls.push(`/when-to-go/${month.slug}/`);
+  }
+
+  for (const location of RIDING_LOCATIONS) {
+    urls.push(`/riding-weather/${location.id}/`);
+  }
+
   for (const dest of destinations) {
     if (!dest.data.noindex) urls.push(`/destinations/${dest.data.path}/`);
+  }
+  for (const base of await getBasesSafe()) {
+    if (!base.data.noindex && indexableDestination(base.data.destination)) {
+      urls.push(basePath(base));
+    }
   }
   for (const route of await getCollection('routes')) {
     if (indexableDestination(route.data.destination)) urls.push(`/routes/${route.id}/`);

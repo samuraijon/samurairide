@@ -1,0 +1,294 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { getReviewsSafe } from '../lib/content';
+import { breadcrumbs } from '../lib/seo';
+import { MONTHS } from '../lib/monthGuide';
+import { RIDING_LOCATIONS } from '../lib/ridingWeather';
+import { basePath, getBasesSafe } from '../lib/bases';
+import { BUCKET_LIST } from '../data/bucketListClimbs';
+
+const destinations = (await getCollection('destinations')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+const routes = (await getCollection('routes')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+const climbs = (await getCollection('climbs')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+const guides = (await getCollection('guides')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+const reviews = (await getReviewsSafe())
+  .filter((review) => !review.data.draft)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+const bases = (await getBasesSafe()).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+
+const destinationName = (id: string) =>
+  destinations.find((dest) => dest.id === id)?.data.title ?? id;
+
+const groups = [
+  {
+    title: 'Destinations',
+    items: destinations.map((dest) => ({
+      label: dest.data.title,
+      href: `/destinations/${dest.data.path}/`,
+      meta: dest.data.country,
+    })),
+  },
+  {
+    title: 'Months',
+    items: MONTHS.map((month) => ({
+      label: `${month.name}: where to ride`,
+      href: `/when-to-go/${month.slug}/`,
+      meta: 'Month guide',
+    })),
+  },
+  {
+    title: 'Riding weather',
+    items: RIDING_LOCATIONS.map((location) => ({
+      label: `${destinationName(location.id)}: riding weather`,
+      href: `/riding-weather/${location.id}/`,
+      meta: `${location.label} · modelled days`,
+    })),
+  },
+  {
+    title: 'Bases',
+    items: bases.map((base) => ({
+      label: base.data.title,
+      href: basePath(base),
+      meta: `${destinationName(base.data.destination)} · ${base.data.country}`,
+    })),
+  },
+  {
+    title: 'Routes',
+    items: routes.map((route) => ({
+      label: route.data.title,
+      href: `/routes/${route.id}/`,
+      meta: `${destinationName(route.data.destination)} · ${route.data.distanceKm} km`,
+    })),
+  },
+  {
+    title: 'Climbs',
+    items: climbs.map((climb) => ({
+      label: climb.data.title,
+      href: `/climbs/${climb.id}/`,
+      meta: `${destinationName(climb.data.destination)} · ${climb.data.lengthKm} km at ${climb.data.avgGrade}%`,
+    })),
+  },
+  {
+    title: 'Guides',
+    items: guides.map((guide) => ({
+      label: guide.data.title,
+      href: `/guides/${guide.id}/`,
+      meta: guide.data.category,
+    })),
+  },
+  ...(reviews.length
+    ? [
+        {
+          title: 'Field notes',
+          items: reviews.map((review) => ({
+            label: review.data.title,
+            href: `/reports/${review.id}/`,
+            meta: review.data.kind === 'base' ? 'Base review' : 'Trip report',
+          })),
+        },
+      ]
+    : []),
+  {
+    title: 'Tools and reference',
+    items: [
+      { label: 'Find a trip', href: '/find/', meta: 'Match month, bike, level and budget' },
+      { label: 'Compare destinations', href: '/compare/', meta: 'Four briefs side by side' },
+      { label: 'When to go', href: '/when/', meta: 'Twelve-month planner' },
+      { label: 'Where to ride by month', href: '/when-to-go/', meta: 'Reverse-seasonality index' },
+      { label: 'Riding weather by month', href: '/riding-weather/', meta: 'Modelled riding days by month' },
+      { label: 'Events', href: '/events/', meta: '2027 race and festival watchlist' },
+      { label: 'Plan a ride', href: '/plan/', meta: 'Six decisions and a checklist' },
+      { label: 'Start here', href: '/start-here/', meta: 'How to read a brief' },
+      { label: 'Explore the map', href: '/explore/', meta: 'Every briefed place' },
+      { label: 'All base pages', href: '/bases/', meta: 'One page per researched base' },
+      { label: 'Route library', href: '/routes/', meta: 'All route cards' },
+      { label: 'Climbs index', href: '/climbs/', meta: 'Every climb page' },
+      { label: 'Bucket-list climbs', href: '/climbs/bucket-list/', meta: `${BUCKET_LIST.length} must-do passes worldwide` },
+      { label: 'Guides index', href: '/guides/', meta: 'Packing, weather, costs' },
+      { label: 'Credits and sources', href: '/credits/', meta: 'Licences and data' },
+      { label: 'About', href: '/about/', meta: 'Who runs this and how it is checked' },
+    ],
+  },
+];
+
+const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+---
+
+<Base
+  title="Search the index — every page on samuraibike"
+  description="A complete, filterable index of the destination briefs, routes, climbs, guides and tools on samuraibike."
+  noindex={true}
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Search', path: '/search/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Index</nav>
+    <section class="hero" style="padding-bottom:.5rem;">
+      <p class="kicker">The index</p>
+      <h1>Every page, in one place.</h1>
+      <p class="lede" style="max-width:56ch;">
+        Type to filter the index by place, route, guide or tool. Without JavaScript the full list
+        below is still here.
+      </p>
+    </section>
+
+    <form class="index-search" role="search" onsubmit="return false">
+      <label for="site-search">Filter the index</label>
+      <input
+        type="search"
+        id="site-search"
+        name="q"
+        placeholder="Try “Taiwan”, “gravel” or “packing”"
+        autocomplete="off"
+      />
+    </form>
+    <p class="meta" id="search-count" aria-live="polite">{total} pages</p>
+
+    <div id="index">
+      {
+        groups.map((group) => (
+          <section class="index-group" data-index-group>
+            <h2>{group.title}</h2>
+            <ul class="index-list">
+              {group.items.map((item) => (
+                <li data-index-item>
+                  <a href={item.href}>{item.label}</a>
+                  {item.meta && <span class="meta">{item.meta}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <p id="search-empty" hidden class="index-empty">
+      Nothing in the index matches that. Try a place, a surface or a shop word — or open
+      <a href="/destinations/">the destination list</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .index-search {
+    margin: 1.5rem 0 0.6rem;
+    max-width: 560px;
+  }
+  .index-search label {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .index-search input {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink);
+  }
+  .index-search input:focus {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+  }
+  .index-group {
+    margin: 2rem 0 0;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+  .index-group h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+  }
+  .index-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.15rem 2rem;
+  }
+  .index-list li {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 0.95rem;
+  }
+  .index-list li a {
+    display: block;
+    font-weight: 600;
+  }
+  .index-list li .meta {
+    display: block;
+    font-size: 0.76rem;
+  }
+  .index-empty {
+    margin: 2rem 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+  }
+  @media (max-width: 760px) {
+    .index-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#site-search');
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-index-group]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-index-item]'));
+  const count = document.getElementById('search-count');
+  const empty = document.getElementById('search-empty');
+
+  function run() {
+    const query = (input?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+
+    for (const item of items) {
+      const match = query === '' || (item.textContent ?? '').toLowerCase().includes(query);
+      item.hidden = !match;
+      if (match) shown += 1;
+    }
+
+    for (const group of groups) {
+      const visible = Array.from(group.querySelectorAll<HTMLElement>('[data-index-item]')).some(
+        (item) => !item.hidden
+      );
+      group.hidden = !visible;
+    }
+
+    if (count) {
+      count.textContent =
+        query === ''
+          ? `${items.length} pages`
+          : `${shown} of ${items.length} pages match “${input?.value.trim() ?? ''}”`;
+    }
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  input?.addEventListener('input', run);
+</script>

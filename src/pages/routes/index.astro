@@ -114,16 +114,27 @@ const byDestination = destinations
               <span class="eyebrow" style="margin-bottom:.4rem;">{source.publisher}</span>
               <h3 style="margin-top:0;">{source.name}</h3>
               <p style="color:var(--muted);">{source.note}</p>
-              <span class="meta">{source.licence}</span>
+              <span class="meta">{source.format} · {source.licence}</span>
+              {
+                source.restricted && (
+                  <span class="meta" style="margin-top:.4rem; font-size:.7rem;">
+                    Publisher blocks automated checks — open in a browser
+                  </span>
+                )
+              }
             </a>
           ))
         }
       </div>
       <p class="cap" style="margin-top:1.4rem; max-width:70ch;">
-        Links checked 6 December 2026. Route geometry on this site comes from OpenStreetMap
-        (© OpenStreetMap contributors, ODbL); elevation profiles are illustrative until verified.
-        If an official file exists for a route, it is linked from that route’s page rather than
-        copied.
+        Links checked 6 December 2026. Some of these files are openly licensed and some are all
+        rights reserved; either way we link and cite rather than copying, and the accuracy,
+        availability and licence terms are the publisher’s responsibility, not ours. Cards marked
+        “publisher blocks automated checks” answered the audit with a bot-blocking status, so their
+        availability is unconfirmed from here. Route
+        geometry on this site comes from OpenStreetMap (© OpenStreetMap contributors, ODbL);
+        elevation profiles are illustrative until verified. If an official file exists for a
+        route, it is linked from that route’s page rather than copied.
       </p>
     </div>
   </section>

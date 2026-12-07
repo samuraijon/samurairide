@@ -1,0 +1,215 @@
+---
+import Base from '../../layouts/Base.astro';
+import { breadcrumbs } from '../../lib/seo';
+import { BUCKET_LIST } from '../../data/bucketListClimbs';
+
+const countrySlug = (country: string) =>
+  country.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+const groups = [...new Set(BUCKET_LIST.map((climb) => climb.country))].map((country) => ({
+  country,
+  slug: countrySlug(country),
+  climbs: BUCKET_LIST.filter((climb) => climb.country === country),
+}));
+
+const total = BUCKET_LIST.length;
+const checked = '7 December 2026';
+---
+
+<Base
+  title={`Bucket-list climbs — ${total} passes every cycling fan should know | samuraibike`}
+  description="Twenty must-do cycling climbs and mountain passes worldwide, with the classic start, length, average gradient, summit and a source for every figure."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Climbs', path: '/climbs/' },
+      { name: 'Bucket list', path: '/climbs/bucket-list/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/climbs/">Climbs</a> / Bucket list
+    </nav>
+
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">The bucket list</p>
+      <h1>{total} climbs worth planning a trip around.</h1>
+      <p class="lede">
+        From Alpe d'Huez to Mauna Kea: the passes that define the sport, with the start point that
+        makes each number mean something.
+      </p>
+    </section>
+
+    <section class="section" style="border-top:none; padding-top:0;">
+      <div class="bucket-intro">
+        <p>
+          This is an editorial must-do list, not a difficulty ranking. Fame, scenery and suffering
+          do not fit one scale, and a climb's reputation is often about the race rather than the
+          road. Where a pass has several ways up, the classic ascent is the one listed.
+        </p>
+        <p>
+          Every figure is a published approximation tied to a named start; a different start
+          changes all of them. We have not measured these roads ourselves. Sources are linked per
+          row, and the <a href="/climbs/">climb pages</a> carry the longer write-ups where we have
+          them.
+        </p>
+        <p>
+          <strong>On Climbfinder:</strong> it is free to browse and has a much larger database, but
+          its <a href="https://climbfinder.com/en/terms" rel="noopener">terms</a> do not allow
+          copying or republishing its data without written permission. This list is built
+          independently from public sources; use <a href="https://climbfinder.com/en" rel="noopener">Climbfinder</a>
+          directly if you want its ratings and reviews. Figures checked {checked}.
+        </p>
+      </div>
+
+      <nav class="bucket-jump" aria-label="Jump to a country">
+        {groups.map((group) => (
+          <a href={`#${group.slug}`}>{group.country}</a>
+        ))}
+      </nav>
+    </section>
+
+    {
+      groups.map((group) => (
+        <section class="section bucket-country" id={group.slug}>
+          <div class="section-head">
+            <div>
+              <h2>{group.country}</h2>
+            </div>
+            <p class="bucket-count">
+              {group.climbs.length} {group.climbs.length === 1 ? 'climb' : 'climbs'}
+            </p>
+          </div>
+
+          <div class="bucket-table-wrap">
+            <table class="table-plain bucket-table">
+              <thead>
+                <tr>
+                  <th>Climb</th>
+                  <th>Start</th>
+                  <th>Length</th>
+                  <th>Avg</th>
+                  <th>Summit</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                {group.climbs.map((climb) => (
+                  <tr>
+                    <td class="bucket-climb">
+                      {climb.href ? (
+                        <a href={climb.href}><strong>{climb.name}</strong></a>
+                      ) : (
+                        <strong>{climb.name}</strong>
+                      )}
+                      <span class="bucket-where">
+                        {climb.range}
+                        {climb.maxGrade ? ` · max ${climb.maxGrade}%` : ''}
+                      </span>
+                      <p class="bucket-why">{climb.why}</p>
+                      {climb.note && <p class="bucket-note">{climb.note}</p>}
+                    </td>
+                    <td>{climb.start}</td>
+                    <td style="white-space:nowrap;">{climb.lengthKm} km</td>
+                    <td>{climb.avgGrade}%</td>
+                    <td style="white-space:nowrap;">{climb.summitM.toLocaleString()} m</td>
+                    <td class="bucket-source">
+                      <a href={climb.source.url} rel="noopener">{climb.source.label} ↗</a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))
+    }
+
+    <p class="bucket-foot">
+      The four destination briefs go deeper on Taiwan, Mallorca, Girona and South East Queensland;
+      the <a href="/destinations/">destination index</a> is the place to start if one of these
+      climbs is going to become a trip. For the climbs already written up in full, see the
+      <a href="/climbs/">climb index</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .bucket-intro {
+    max-width: 72ch;
+  }
+  .bucket-intro p {
+    margin: 0 0 1rem;
+  }
+  .bucket-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.4rem;
+  }
+  .bucket-jump a {
+    display: inline-flex;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .bucket-jump a:hover {
+    border-color: var(--ink);
+  }
+  .bucket-country {
+    margin-top: 2.8rem;
+  }
+  .bucket-count {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .bucket-table-wrap {
+    overflow-x: auto;
+  }
+  .bucket-table {
+    min-width: 780px;
+  }
+  .bucket-climb {
+    min-width: 260px;
+  }
+  .bucket-where {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  .bucket-why {
+    max-width: 54ch;
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .bucket-note {
+    max-width: 54ch;
+    margin: 0.4rem 0 0;
+    padding-left: 0.6rem;
+    border-left: 2px solid var(--accent);
+    color: var(--ink);
+    font-size: 0.8rem;
+  }
+  .bucket-source {
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+  .bucket-source a {
+    color: var(--forest);
+  }
+  .bucket-foot {
+    max-width: 66ch;
+    margin-top: 2.6rem;
+  }
+</style>

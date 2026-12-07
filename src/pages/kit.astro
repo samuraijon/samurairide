@@ -1,0 +1,1383 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { getBasesSafe } from '../lib/bases';
+import { localInfoFor } from '../data/localInfo';
+import { bearingBetween, polylineBearing } from '../lib/kit';
+
+const destinations = await getCollection('destinations');
+const destinationTitle = (id: string) =>
+  destinations.find((destination) => destination.id === id)?.data.title ?? id;
+
+const bases = (await getBasesSafe())
+  .map((base) => ({
+    id: base.id,
+    title: base.data.title,
+    destination: base.data.destination,
+    destinationTitle: destinationTitle(base.data.destination),
+    country: base.data.country,
+    region: base.data.region ?? '',
+    lat: base.data.lat,
+    lng: base.data.lng,
+    href: `/bases/${base.data.destination}/${base.data.slug}/`,
+  }))
+  .sort(
+    (a, b) =>
+      a.destinationTitle.localeCompare(b.destinationTitle) || a.title.localeCompare(b.title)
+  );
+
+const haversine = (aLat: number, aLng: number, bLat: number, bLng: number) => {
+  const R = 6371;
+  const dLat = ((bLat - aLat) * Math.PI) / 180;
+  const dLng = ((bLng - aLng) * Math.PI) / 180;
+  const s =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((aLat * Math.PI) / 180) * Math.cos((bLat * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(s));
+};
+
+const nearestBase = (lat: number, lng: number) =>
+  bases.reduce<{ id: string; km: number } | null>((best, base) => {
+    const km = haversine(lat, lng, base.lat, base.lng);
+    if (!best || km < best.km) return { id: base.id, km };
+    return best;
+  }, null);
+
+const routeEntries = await getCollection('routes');
+const routes = routeEntries
+  .map((route) => {
+    const map = route.data.map;
+    const line = (map?.line ?? []) as [number, number][];
+    const places = map?.places ?? [];
+    const start: [number, number] | null = line[0] ?? (places[0] ? [places[0].lat, places[0].lng] : null);
+    const nearest = start ? nearestBase(start[0], start[1]) : null;
+    return {
+      id: route.id,
+      title: route.data.title,
+      destination: route.data.destination,
+      destinationTitle: destinationTitle(route.data.destination),
+      distanceKm: route.data.distanceKm,
+      ascentM: route.data.ascentM,
+      bearing: line.length > 1 ? polylineBearing(line) : null,
+      baseId: nearest && nearest.km <= 120 ? nearest.id : null,
+      href: `/routes/${route.id}/`,
+    };
+  })
+  .filter((route) => route.baseId)
+  .sort((a, b) => a.destinationTitle.localeCompare(b.destinationTitle) || a.title.localeCompare(b.title));
+
+const climateForBase = (base: (typeof bases)[number]) => {
+  const info = localInfoFor(base.destination);
+  if (!info) return null;
+  const name = base.title.toLowerCase();
+  const specific = info.bases?.find((entry) => {
+    const entryName = entry.name.toLowerCase();
+    return (
+      entryName === name ||
+      entryName.startsWith(name) ||
+      name.startsWith(entryName.split(' ')[0])
+    );
+  });
+  const source = specific?.climate ?? info.climate;
+  return {
+    station: source.station,
+    period: source.period,
+    high: source.high,
+    low: source.low,
+  };
+};
+
+const climate = Object.fromEntries(
+  bases.flatMap((base) => {
+    const entry = climateForBase(base);
+    return entry ? [[base.id, entry]] : [];
+  })
+);
+
+const payload = JSON.stringify({ bases, routes, climate }).replace(/</g, '\\u003c');
+
+const methodNotes = [
+  {
+    title: 'It starts with the direction you are riding',
+    body: 'Wind is only meaningful relative to the bike. A 25 km/h wind from the west is a headwind up the coast and a tailwind back, so the applet resolves the forecast wind into head, tail and cross components for the heading you pick — and flips it at the turnaround on an out-and-back.',
+  },
+  {
+    title: 'It uses the airspeed, not the wind speed',
+    body: 'At 24 km/h into a 15 km/h headwind your skin sees about 39 km/h of air. Below 10 °C the JAG/TI wind-chill formula runs on that airspeed, which is why the same forecast feels very different on the way out and the way home.',
+  },
+  {
+    title: 'It accounts for the clock and the climb',
+    body: 'Temperature, rain probability, UV, cloud and daylight are sampled hour by hour across the ride, so the kit changes when the forecast does. The route’s height is modelled checkpoint by checkpoint — up on the outbound leg, down on the return — at the standard 6.5 °C per 1000 m, which is why a summit kit is not the kit you started in.',
+  },
+  {
+    title: 'It says why, and it admits what it cannot know',
+    body: 'Every item carries the condition that produced it. Forecasts are modelled, not measured: rain 40% means a shell in the bag, not a guarantee. If the forecast cannot be reached, the page falls back to the station climate for the month and says so instead of dressing you from a guess.',
+  },
+];
+---
+
+<Base
+  title="What to wear cycling — hourly kit with wind and time of day | samuraibike"
+  description="A what-to-wear applet for cycling that changes as the ride progresses: hourly temperature, wind direction relative to your heading, rain, UV, daylight and climb-adjusted kit choices for twelve real bases."
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / What to wear</nav>
+
+    <section class="hero" style="padding-bottom:.75rem;">
+      <p class="kicker">Kit planner</p>
+      <h1 style="max-width:19ch;">Dress for the ride, not the forecast.</h1>
+      <p class="lede">
+        Pick a base and a route. This reads the hourly forecast, works out what the wind is doing
+        relative to your heading, and changes the kit as the ride warms up, cools down, gets wet or
+        runs into sunset.
+      </p>
+      <p class="cap" style="margin-top:.8rem;">
+        Forecast data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+        (CC BY 4.0), no key and no account. Times are local to the base.
+      </p>
+    </section>
+
+    <form class="kit-controls" id="kit-form" novalidate>
+      <div class="kit-field kit-field--wide">
+        <label for="kit-base">Base</label>
+        <select id="kit-base" name="base">
+          {
+            [...new Set(bases.map((base) => base.destination))].map((destination) => (
+              <optgroup label={destinationTitle(destination)}>
+                {bases
+                  .filter((base) => base.destination === destination)
+                  .map((base) => (
+                    <option value={base.id}>{base.title}</option>
+                  ))}
+              </optgroup>
+            ))
+          }
+        </select>
+        <p class="kit-help" id="base-hint">Twelve researched bases, each with coordinates.</p>
+      </div>
+
+      <div class="kit-field kit-field--wide">
+        <label for="kit-route">Route <span class="kit-help">(optional — sets distance, climb and heading)</span></label>
+        <select id="kit-route" name="route">
+          <option value="">Free ride — choose your own heading</option>
+          {routes.map((route) => (
+            <option value={route.id}>
+              {route.title} · {route.distanceKm} km · {route.ascentM} m
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div class="kit-field">
+        <label for="kit-date">Day</label>
+        <input id="kit-date" name="date" type="date" required />
+      </div>
+
+      <div class="kit-field">
+        <label for="kit-start">Start time</label>
+        <input id="kit-start" name="start" type="time" value="08:00" step="900" required />
+      </div>
+
+      <div class="kit-field">
+        <label for="kit-duration">Ride length</label>
+        <select id="kit-duration" name="duration">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((hours) => (
+            <option value={hours} selected={hours === 3}>{hours} h</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="kit-field">
+        <label for="kit-effort">Effort</label>
+        <select id="kit-effort" name="effort">
+          <option value="easy">Easy — coffee pace</option>
+          <option value="steady" selected>Steady — talking pace</option>
+          <option value="hard">Hard — threshold work</option>
+        </select>
+      </div>
+
+      <div class="kit-field">
+        <label for="kit-comfort">I run…</label>
+        <select id="kit-comfort" name="comfort">
+          <option value="cold">Cold — add a layer</option>
+          <option value="neutral" selected>Neutral</option>
+          <option value="hot">Hot — drop a layer</option>
+        </select>
+      </div>
+
+      <div class="kit-field">
+        <label for="kit-heading">Ride heading</label>
+        <select id="kit-heading" name="heading">
+          <option value="">Loop — no net heading</option>
+          <option value="0">North</option>
+          <option value="45">North-east</option>
+          <option value="90">East</option>
+          <option value="135">South-east</option>
+          <option value="180">South</option>
+          <option value="225">South-west</option>
+          <option value="270">West</option>
+          <option value="315">North-west</option>
+        </select>
+      </div>
+
+      <div class="kit-field kit-field--check">
+        <label class="kit-check">
+          <input id="kit-back" name="back" type="checkbox" />
+          <span>Out and back <span class="kit-help">(flip the wind at the turnaround)</span></span>
+        </label>
+      </div>
+    </form>
+
+    <div class="kit-quick" aria-label="Quick start times">
+      <span class="kit-help">Quick start:</span>
+      <button type="button" data-start="05:30">Dawn</button>
+      <button type="button" data-start="08:00">Morning</button>
+      <button type="button" data-start="12:00">Midday</button>
+      <button type="button" data-start="17:00">Evening</button>
+    </div>
+
+    <p class="kit-status" id="kit-status" role="status" aria-live="polite">
+      Reading the forecast…
+    </p>
+
+    <div id="kit-fallback" class="draft-banner" hidden></div>
+
+    <div id="kit-output" hidden>
+      <div class="kit-summary" id="kit-summary"></div>
+      <ul class="kit-warnings" id="kit-warnings"></ul>
+
+      <section class="kit-block" aria-labelledby="kit-timeline-heading">
+        <div class="kit-block-head">
+          <h2 id="kit-timeline-heading">Hour by hour</h2>
+          <p class="kit-help" id="kit-timeline-note"></p>
+        </div>
+        <ol class="kit-timeline" id="kit-timeline"></ol>
+      </section>
+
+      <section class="kit-block" aria-labelledby="kit-panels-heading">
+        <div class="kit-block-head">
+          <h2 id="kit-panels-heading">What to wear</h2>
+          <p class="kit-help">Start, middle and finish — with the reason for each item.</p>
+        </div>
+        <div class="kit-panels" id="kit-panels"></div>
+      </section>
+
+      <section class="kit-block" aria-labelledby="kit-change-heading">
+        <h2 id="kit-change-heading">What changes during the ride</h2>
+        <ul class="kit-changes" id="kit-changes"></ul>
+      </section>
+
+      <section class="kit-block kit-two" aria-label="Wind and terrain">
+        <div class="kit-card">
+          <h2>Wind on your heading</h2>
+          <div class="kit-wind" id="kit-wind"></div>
+        </div>
+        <div class="kit-card">
+          <h2>Climb and daylight</h2>
+          <div id="kit-terrain"></div>
+        </div>
+      </section>
+    </div>
+
+    <noscript>
+      <p class="draft-banner">
+        The kit planner needs JavaScript to read the hourly forecast. The method it uses is
+        described below.
+      </p>
+    </noscript>
+
+    <section class="section kit-method">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">How it decides</span>
+          <h2>A kit that explains itself.</h2>
+        </div>
+      </div>
+      <div class="kit-method-grid">
+        {
+          methodNotes.map((note) => (
+            <article>
+              <h3>{note.title}</h3>
+              <p>{note.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="cap">
+        Built for the twelve bases in the briefs. Climb height is a straight-line estimate from the
+        route's stated ascent, not a surveyed profile. It is a planning aid, not a substitute for
+        looking out of the window: forecasts are modelled, valley and summit conditions differ,
+        and a wet descent is colder than any number on this page.
+      </p>
+    </section>
+  </div>
+
+  <script type="application/json" id="kit-data" set:html={payload}></script>
+</Base>
+
+<style is:global>
+  .kit-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem 1rem;
+    margin: 1.6rem 0 0.6rem;
+    padding: 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+  }
+  .kit-field {
+    min-width: 0;
+  }
+  .kit-field--wide {
+    grid-column: span 2;
+  }
+  .kit-field label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .kit-controls input,
+  .kit-controls select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+  }
+  .kit-help {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 400;
+  }
+  .kit-field--check {
+    display: flex;
+    grid-column: span 2;
+    align-items: center;
+  }
+  .kit-check {
+    display: flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin: 0;
+    font-size: 0.85rem !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    font-weight: 400 !important;
+  }
+  .kit-check input {
+    width: 1.3rem;
+    min-height: auto;
+    height: 1.3rem;
+    flex: none;
+  }
+  .kit-check {
+    min-height: 48px;
+  }
+  .kit-quick {
+    display: grid;
+    grid-template-columns: auto repeat(4, minmax(0, auto));
+    justify-content: start;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.4rem 0 1rem;
+  }
+  .kit-quick button {
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .kit-quick button:hover {
+    border-color: var(--forest);
+  }
+  .kit-status {
+    min-height: 1.4rem;
+    margin: 0.6rem 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .kit-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0.6rem 0 1rem;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .kit-stat {
+    padding: 0.9rem 1rem;
+    min-width: 0;
+    background: var(--paper);
+  }
+  .kit-stat span {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kit-stat strong {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 1.25rem;
+  }
+  .kit-stat small {
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+  .kit-warnings {
+    list-style: none;
+    margin: 0 0 1.6rem;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .kit-warnings li {
+    padding: 0.6rem 0.8rem;
+    border-left: 3px solid var(--gold, #b68b3f);
+    background: var(--paper-2, #f4f1ea);
+    font-size: 0.86rem;
+  }
+  .kit-block {
+    margin: 2rem 0;
+  }
+  .kit-block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.7rem;
+  }
+  .kit-block h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .kit-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(150px, 1fr);
+    gap: 0.6rem;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .kit-timeline::-webkit-scrollbar {
+    height: 6px;
+  }
+  .kit-timeline::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 3px;
+  }
+  .kit-timeline::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .kit-hour {
+    scroll-snap-align: start;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.8rem;
+    background: var(--paper);
+  }
+  .kit-hour.is-dark {
+    background: #eef1f6;
+  }
+  .kit-hour time {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .kit-hour .kit-temp {
+    display: block;
+    margin: 0.25rem 0 0;
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+  .kit-hour .kit-feels {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+  .kit-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.6rem;
+    margin: 0.45rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .kit-meta li {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+  .kit-arrow {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    text-align: center;
+    line-height: 0.8rem;
+  }
+  .kit-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: 0.55rem;
+  }
+  .kit-chip {
+    font-size: 0.74rem;
+    line-height: 1.3;
+    padding: 0.22rem 0.45rem;
+    border-radius: 5px;
+    background: var(--accent-soft, #e6eef7);
+    color: var(--ink);
+  }
+  .kit-panels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.8rem;
+  }
+  .kit-panel {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem;
+    background: var(--paper);
+  }
+  .kit-panel h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1.05rem;
+  }
+  .kit-panel .kit-panel-sub {
+    margin: 0 0 0.8rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  .kit-panel dl {
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .kit-panel dt {
+    font-weight: 600;
+    font-size: 0.86rem;
+  }
+  .kit-panel dd {
+    margin: 0.1rem 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .kit-panel .kit-group {
+    margin: 0.9rem 0 0.3rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kit-panel .kit-group:first-of-type {
+    margin-top: 0;
+  }
+  .kit-changes {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .kit-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 0.8rem;
+  }
+  .kit-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem;
+    background: var(--paper);
+  }
+  .kit-card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+  }
+  .kit-wind p,
+  .kit-card p {
+    margin: 0 0 0.6rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .kit-compass {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.2rem 0 0.6rem;
+  }
+  .kit-compass svg {
+    width: 54px;
+    height: 54px;
+    flex: none;
+  }
+  .kit-compass strong {
+    font-size: 1.05rem;
+  }
+  .kit-method {
+    border-top: 1px solid var(--line);
+  }
+  .kit-method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 2rem;
+    margin-bottom: 1.2rem;
+  }
+  .kit-method-grid h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.02rem;
+  }
+  .kit-method-grid p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  @media (max-width: 900px) {
+    .kit-controls {
+      grid-template-columns: 1fr 1fr;
+    }
+    .kit-field--wide {
+      grid-column: 1 / -1;
+    }
+    .kit-field--check {
+      grid-column: 1 / -1;
+    }
+    .kit-summary {
+      grid-template-columns: 1fr 1fr;
+    }
+    .kit-panels {
+      grid-template-columns: 1fr;
+    }
+    .kit-two {
+      grid-template-columns: 1fr;
+    }
+    .kit-method-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .kit-controls {
+      grid-template-columns: 1fr;
+      padding: 0.9rem;
+    }
+    .kit-field--check {
+      grid-column: auto;
+    }
+    .kit-quick {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .kit-timeline {
+      grid-auto-columns: minmax(160px, 1fr);
+    }
+    .kit-quick > .kit-help {
+      grid-column: 1 / -1;
+    }
+    .kit-quick button {
+      padding: 0.4rem 0.35rem;
+      white-space: nowrap;
+    }
+  }
+  @media (min-width: 901px) {
+    .kit-timeline {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      overflow: visible;
+      padding-bottom: 0;
+      scroll-snap-type: none;
+    }
+    .kit-changes {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem 3rem;
+    }
+  }
+  @media (min-width: 901px) and (max-width: 1199px) {
+    .kit-timeline {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 370px) {
+    .kit-quick {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+<script>
+  import {
+    EFFORT_SPEED,
+    KIT_GROUP_LABEL,
+    compass,
+    describeWind,
+    feelsFor,
+    kitChanges,
+    kitFor,
+    kitSummary,
+    seasonalTemp,
+    weatherLabel,
+    windComponents,
+    type Comfort,
+    type Effort,
+    type KitItem,
+    type RideContext,
+  } from '../lib/kit';
+
+  type Base = {
+    id: string;
+    title: string;
+    destination: string;
+    destinationTitle: string;
+    country: string;
+    region: string;
+    lat: number;
+    lng: number;
+    href: string;
+  };
+  type Route = {
+    id: string;
+    title: string;
+    destination: string;
+    destinationTitle: string;
+    distanceKm: number;
+    ascentM: number;
+    bearing: number | null;
+    baseId: string;
+    href: string;
+  };
+  type Climate = { station: string; period: string; high: number[]; low: number[] };
+  type Data = { bases: Base[]; routes: Route[]; climate: Record<string, Climate> };
+
+  type HourPoint = {
+    time: string;
+    temp: number;
+    apparent: number;
+    humidity: number;
+    rainProb: number;
+    precip: number;
+    code: number;
+    cloud: number;
+    wind: number;
+    gust: number;
+    windFrom: number;
+    uv: number;
+    isDay: number;
+  };
+
+  type Forecast = {
+    hours: HourPoint[];
+    sunrise: Record<string, string>;
+    sunset: Record<string, string>;
+    timezone: string;
+    utcOffset: number;
+  };
+
+  type Sample = {
+    time: string;
+    date: string;
+    hour: number;
+    ctx: RideContext;
+    feels: ReturnType<typeof feelsFor>;
+    kit: KitItem[];
+    dark: boolean;
+    point: HourPoint | null;
+  };
+
+  const dataElement = document.getElementById('kit-data');
+  if (dataElement) start(JSON.parse(dataElement.textContent ?? '{}') as Data);
+
+  function start(data: Data) {
+    const byId = new Map(data.bases.map((base) => [base.id, base]));
+    const routesById = new Map(data.routes.map((route) => [route.id, route]));
+
+    const form = document.getElementById('kit-form') as HTMLFormElement;
+    const baseSelect = document.getElementById('kit-base') as HTMLSelectElement;
+    const routeSelect = document.getElementById('kit-route') as HTMLSelectElement;
+    const dateInput = document.getElementById('kit-date') as HTMLInputElement;
+    const startInput = document.getElementById('kit-start') as HTMLInputElement;
+    const durationSelect = document.getElementById('kit-duration') as HTMLSelectElement;
+    const effortSelect = document.getElementById('kit-effort') as HTMLSelectElement;
+    const comfortSelect = document.getElementById('kit-comfort') as HTMLSelectElement;
+    const headingSelect = document.getElementById('kit-heading') as HTMLSelectElement;
+    const backInput = document.getElementById('kit-back') as HTMLInputElement;
+    const status = document.getElementById('kit-status') as HTMLParagraphElement;
+    const output = document.getElementById('kit-output') as HTMLDivElement;
+    const fallbackBanner = document.getElementById('kit-fallback') as HTMLDivElement;
+
+    const cache = new Map<string, Forecast>();
+    let seasonMode = false;
+
+    const todayLocal = () => {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    };
+    dateInput.value = todayLocal();
+
+    const escape = (value: string) =>
+      value.replace(/[&<>"']/g, (character) => {
+        const map: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return map[character];
+      });
+
+    /** Wall-clock strings from Open-Meteo are location-local. Do the maths in UTC so DST never bites. */
+    const parseLocal = (value: string) => {
+      const [date, time = '00:00'] = value.split('T');
+      const [year, month, day] = date.split('-').map(Number);
+      const [hour, minute] = time.split(':').map(Number);
+      return Date.UTC(year, month - 1, day, hour, minute || 0);
+    };
+    const formatLocal = (ms: number) => new Date(ms).toISOString().slice(0, 16);
+    const formatClock = (ms: number) => new Date(ms).toISOString().slice(11, 16);
+    const formatDate = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+    const signed = (value: number) => String(Math.round(value)).replace('-', '−');
+
+    async function loadForecast(base: Base, minDate: string): Promise<Forecast> {
+      const key = `${base.lat},${base.lng},${minDate}`;
+      const cached = cache.get(key);
+      if (cached) return cached;
+      const params = new URLSearchParams({
+        latitude: String(base.lat),
+        longitude: String(base.lng),
+        hourly:
+          'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,wind_direction_10m,uv_index,is_day',
+        daily: 'sunrise,sunset',
+        timezone: 'auto',
+        forecast_days: '5',
+        wind_speed_unit: 'kmh',
+      });
+      const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
+      if (!response.ok) throw new Error(`Forecast request failed (${response.status}).`);
+      const json = await response.json();
+      const hourly = json.hourly as Record<string, unknown[]>;
+      const times = hourly.time as string[];
+      const hours: HourPoint[] = times.map((time, index) => ({
+        time,
+        temp: Number(hourly.temperature_2m[index]),
+        apparent: Number(hourly.apparent_temperature[index]),
+        humidity: Number(hourly.relative_humidity_2m[index]),
+        rainProb: Number(hourly.precipitation_probability[index] ?? 0),
+        precip: Number(hourly.precipitation[index] ?? 0),
+        code: Number(hourly.weather_code[index] ?? 0),
+        cloud: Number(hourly.cloud_cover[index] ?? 0),
+        wind: Number(hourly.wind_speed_10m[index] ?? 0),
+        gust: Number(hourly.wind_gusts_10m[index] ?? 0),
+        windFrom: Number(hourly.wind_direction_10m[index] ?? 0),
+        uv: Number(hourly.uv_index[index] ?? 0),
+        isDay: Number(hourly.is_day[index] ?? 1),
+      }));
+      const daily = json.daily as Record<string, unknown[]>;
+      const sunrise: Record<string, string> = {};
+      const sunset: Record<string, string> = {};
+      (daily.time as string[]).forEach((date, index) => {
+        sunrise[date] = String(daily.sunrise[index] ?? '').slice(11, 16);
+        sunset[date] = String(daily.sunset[index] ?? '').slice(11, 16);
+      });
+      const forecast: Forecast = {
+        hours,
+        sunrise,
+        sunset,
+        timezone: String(json.timezone ?? ''),
+        utcOffset: Number(json.utc_offset_seconds ?? 0),
+      };
+      cache.set(key, forecast);
+      return forecast;
+    }
+
+    /** Linear interpolation between hourly points; wind direction is interpolated on the circle. */
+    function sampleAt(forecast: Forecast, ms: number): HourPoint | null {
+      const first = parseLocal(forecast.hours[0].time);
+      const indexFloat = (ms - first) / 3_600_000;
+      if (indexFloat < 0 || indexFloat > forecast.hours.length - 1) return null;
+      const lower = Math.floor(indexFloat);
+      const upper = Math.min(forecast.hours.length - 1, lower + 1);
+      const mix = indexFloat - lower;
+      const a = forecast.hours[lower];
+      const b = forecast.hours[upper];
+      const lerp = (x: number, y: number) => x + (y - x) * mix;
+      let delta = ((b.windFrom - a.windFrom + 540) % 360) - 180;
+      return {
+        time: formatLocal(ms),
+        temp: lerp(a.temp, b.temp),
+        apparent: lerp(a.apparent, b.apparent),
+        humidity: lerp(a.humidity, b.humidity),
+        rainProb: lerp(a.rainProb, b.rainProb),
+        precip: lerp(a.precip, b.precip),
+        code: mix < 0.5 ? a.code : b.code,
+        cloud: lerp(a.cloud, b.cloud),
+        wind: lerp(a.wind, b.wind),
+        gust: lerp(a.gust, b.gust),
+        windFrom: (a.windFrom + delta * mix + 360) % 360,
+        uv: lerp(a.uv, b.uv),
+        isDay: mix < 0.5 ? a.isDay : b.isDay,
+      };
+    }
+
+    function isDark(forecast: Forecast, date: string, clock: string, point: HourPoint | null) {
+      if (point && point.isDay === 0) return true;
+      const rise = forecast.sunrise[date];
+      const set = forecast.sunset[date];
+      if (!rise || !set) return point ? point.isDay === 0 : false;
+      return clock < rise || clock >= set;
+    }
+
+    function currentPlan() {
+      const base = byId.get(baseSelect.value);
+      if (!base) throw new Error('Choose a base.');
+      const route = routeSelect.value ? routesById.get(routeSelect.value) : undefined;
+      const date = dateInput.value || todayLocal();
+      const start = startInput.value || '08:00';
+      const duration = Number(durationSelect.value);
+      const effort = effortSelect.value as Effort;
+      const comfort = comfortSelect.value as Comfort;
+      const heading = headingSelect.value === '' ? null : Number(headingSelect.value);
+      const outAndBack = backInput.checked && heading !== null;
+      const ascentM = route?.ascentM ?? 0;
+      return { base, route, date, start, duration, effort, comfort, heading, outAndBack, ascentM };
+    }
+
+    function makeSamples(forecast: Forecast, plan: ReturnType<typeof currentPlan>): Sample[] {
+      const startMs = parseLocal(`${plan.date}T${plan.start}`);
+      const steps = plan.duration + 1;
+      const samples: Sample[] = [];
+      for (let index = 0; index < steps; index += 1) {
+        const ms = startMs + index * 3_600_000;
+        const date = formatDate(ms);
+        const clock = formatClock(ms);
+        const point = sampleAt(forecast, ms);
+        const fraction = plan.duration > 0 ? index / plan.duration : 0;
+        const halfway = fraction > 0.5;
+        const heading = plan.outAndBack && plan.heading !== null ? (plan.heading + (halfway ? 180 : 0)) % 360 : plan.heading;
+        const elevationM =
+          plan.ascentM === 0
+            ? 0
+            : plan.outAndBack
+              ? plan.ascentM * (fraction <= 0.5 ? fraction * 2 : (1 - fraction) * 2)
+              : plan.ascentM * fraction;
+        const dark = point ? isDark(forecast, date, clock, point) : false;
+        const ctx: RideContext = {
+          temp: point?.temp ?? 0,
+          apparent: point?.apparent ?? point?.temp ?? 0,
+          wind: point?.wind ?? 0,
+          gust: point?.gust ?? 0,
+          windFrom: point?.windFrom ?? 0,
+          heading,
+          elevationM,
+          riderSpeed: EFFORT_SPEED[plan.effort],
+          rainProb: point?.rainProb ?? 0,
+          precipMm: point?.precip ?? 0,
+          uv: point?.uv ?? 0,
+          dark,
+          ascentM: plan.ascentM,
+          effort: plan.effort,
+          comfort: plan.comfort,
+          outAndBack: plan.outAndBack,
+        };
+        const feels = feelsFor(ctx);
+        samples.push({ time: `${date}T${clock}`, date, hour: Number(clock.slice(0, 2)), ctx, feels, kit: kitFor(ctx), dark, point });
+      }
+      return samples;
+    }
+
+    function seasonalSamples(plan: ReturnType<typeof currentPlan>): Sample[] {
+      const climate = data.climate[plan.base.id];
+      const month = Number(plan.date.slice(5, 7)) - 1;
+      const high = climate?.high[month];
+      const low = climate?.low[month];
+      const startMs = parseLocal(`${plan.date}T${plan.start}`);
+      const samples: Sample[] = [];
+      if (high === undefined || low === undefined) return samples;
+      for (let index = 0; index <= plan.duration; index += 1) {
+        const ms = startMs + index * 3_600_000;
+        const date = formatDate(ms);
+        const clock = formatClock(ms);
+        const hour = Number(clock.slice(0, 2));
+        const temp = seasonalTemp(high, low, hour + Number(clock.slice(3, 5)) / 60);
+        const fraction = plan.duration > 0 ? index / plan.duration : 0;
+        const elevationM =
+          plan.ascentM === 0
+            ? 0
+            : plan.outAndBack
+              ? plan.ascentM * (fraction <= 0.5 ? fraction * 2 : (1 - fraction) * 2)
+              : plan.ascentM * fraction;
+        const ctx: RideContext = {
+          temp,
+          apparent: temp,
+          wind: 0,
+          gust: 0,
+          windFrom: 0,
+          heading: plan.heading,
+          elevationM,
+          riderSpeed: EFFORT_SPEED[plan.effort],
+          rainProb: 0,
+          precipMm: 0,
+          uv: 0,
+          dark: false,
+          ascentM: plan.ascentM,
+          effort: plan.effort,
+          comfort: plan.comfort,
+          outAndBack: plan.outAndBack,
+        };
+        samples.push({ time: `${date}T${clock}`, date, hour, ctx, feels: feelsFor(ctx), kit: kitFor(ctx), dark: false, point: null });
+      }
+      return samples;
+    }
+
+    function statCard(label: string, value: string, note = '') {
+      return `<div class="kit-stat"><span>${escape(label)}</span><strong>${escape(value)}</strong>${note ? `<small>${escape(note)}</small>` : ''}</div>`;
+    }
+
+    function renderSummary(samples: Sample[], plan: ReturnType<typeof currentPlan>) {
+      const first = samples[0];
+      const last = samples[samples.length - 1];
+      const mid = samples[Math.floor(samples.length / 2)];
+      const peakRain = Math.max(...samples.map((sample) => sample.ctx.rainProb));
+      const summary = document.getElementById('kit-summary') as HTMLDivElement;
+      summary.innerHTML = [
+        statCard('Start', formatClock(parseLocal(first.time)), `${signed(first.ctx.temp)} °C · feels ${signed(first.feels.feels)} °C`),
+        statCard('Finish', formatClock(parseLocal(last.time)), `${signed(last.ctx.temp)} °C · feels ${signed(last.feels.feels)} °C`),
+        seasonMode
+          ? statCard('Wind', '—', 'not modelled in the fallback')
+          : statCard(
+              'Wind',
+              `${compass(mid.ctx.windFrom)} ${Math.round(mid.ctx.wind)} km/h`,
+              mid.ctx.heading === null
+                ? `gusting ${Math.round(mid.ctx.gust)} · loop`
+                : `gusting ${Math.round(mid.ctx.gust)} · ${mid.feels.headwind >= 0 ? 'headwind' : 'tailwind'} ${Math.abs(mid.feels.headwind)} km/h`
+            ),
+        seasonMode
+          ? statCard('Rain chance', '—', 'not modelled in the fallback')
+          : statCard('Rain chance', `${Math.round(peakRain)}%`, peakRain >= 40 ? 'pack a shell' : 'unlikely'),
+      ].join('');
+
+      const warnings: string[] = [];
+      if (peakRain >= 50) {
+        const peak = samples.reduce((best, sample) => (sample.ctx.rainProb > best.ctx.rainProb ? sample : best), samples[0]);
+        warnings.push(`Rain probability peaks at ${Math.round(peak.ctx.rainProb)}% around ${formatClock(parseLocal(peak.time))}. Take the shell from the start rather than hoping.`);
+      }
+      if (Math.min(...samples.map((sample) => sample.ctx.temp)) <= 2) {
+        warnings.push('The ride starts or finishes near freezing. Wind chill at riding speed makes the descents the coldest part — gloves and overshoes are not optional.');
+      }
+      if (Math.max(...samples.map((sample) => sample.ctx.gust)) >= 40) {
+        warnings.push('Gusts reach 40 km/h or more. Expect the bike to move in the open and on exposed descents; a shallow front wheel will feel it most.');
+      }
+      if (Math.max(...samples.map((sample) => sample.ctx.uv)) >= 6) {
+        warnings.push('UV index reaches 6 or higher. Sunscreen and lenses matter even when it does not feel hot.');
+      }
+      if (samples.some((sample) => (sample.point?.code ?? 0) >= 95)) {
+        warnings.push('Thunderstorms are in the forecast. A summit or an exposed coast road is the wrong place to be when they arrive — plan a bail-out.');
+      }
+      if (samples.some((sample) => sample.dark)) {
+        warnings.push('This ride runs into dark or starts before sunrise. Lights and clear lenses are in the kit for a reason.');
+      }
+      if (Math.max(...samples.map((sample) => sample.ctx.temp)) >= 30) {
+        warnings.push('It is properly hot. Start earlier, carry electrolytes, and treat the last hour as a survival exercise rather than a training one.');
+      }
+      if (plan.ascentM >= 500) {
+        warnings.push(`The route climbs ${plan.ascentM} m — roughly ${Math.round((plan.ascentM / 1000) * 6.5)} °C colder at the top. Pack the layer you will want on the descent.`);
+      }
+      const list = document.getElementById('kit-warnings') as HTMLUListElement;
+      list.innerHTML = warnings.map((warning) => `<li>${escape(warning)}</li>`).join('');
+      list.hidden = warnings.length === 0;
+    }
+
+    function renderTimeline(samples: Sample[], forecast: Forecast | null) {
+      const timeline = document.getElementById('kit-timeline') as HTMLOListElement;
+      timeline.innerHTML = samples
+        .map((sample) => {
+          const clock = formatClock(parseLocal(sample.time));
+          const arrow = `<span class="kit-arrow" style="transform:rotate(${Math.round(sample.ctx.windFrom + 180)}deg)" aria-hidden="true">↑</span>`;
+          const chips = kitSummary(sample.kit)
+            .map((label) => `<span class="kit-chip">${escape(label)}</span>`)
+            .join('');
+          const condition = sample.point ? ` · ${weatherLabel(sample.point.code)}` : '';
+          const meta = sample.point
+            ? `<ul class="kit-meta">
+                <li>${arrow} ${Math.round(sample.ctx.wind)} km/h</li>
+                <li>☂ ${Math.round(sample.ctx.rainProb)}%</li>
+                ${sample.ctx.uv >= 3 ? `<li>UV ${Math.round(sample.ctx.uv)}</li>` : ''}
+              </ul>`
+            : '';
+          return `<li class="kit-hour${sample.dark ? ' is-dark' : ''}">
+            <time datetime="${escape(sample.time)}">${clock}</time>
+            <span class="kit-temp">${signed(sample.ctx.temp)}°</span>
+            <span class="kit-feels">feels ${signed(sample.feels.feels)}° · ${escape(sample.ctx.heading === null ? 'loop' : compass(sample.ctx.heading))}${condition}</span>
+            ${meta}
+            <div class="kit-chips">${chips}</div>
+          </li>`;
+        })
+        .join('');
+      const note = document.getElementById('kit-timeline-note') as HTMLParagraphElement;
+      if (note) {
+        note.textContent = forecast
+          ? `${samples.length} hourly checkpoints · ${forecast.timezone.replace('_', ' ')} time · arrows show where the wind blows`
+          : 'Seasonal temperature only — the live forecast was not available.';
+      }
+    }
+
+    function panel(title: string, subtitle: string, sample: Sample) {
+      const groups = [...new Set(sample.kit.map((item) => item.group))];
+      const body = groups
+        .map((group) => {
+          const items = sample.kit.filter((item) => item.group === group);
+          return `<p class="kit-group">${KIT_GROUP_LABEL[group]}</p><dl>${items
+            .map((item) => `<div><dt>${escape(item.label)}</dt><dd>${escape(item.why)}</dd></div>`)
+            .join('')}</dl>`;
+        })
+        .join('');
+      return `<article class="kit-panel"><h3>${escape(title)}</h3><p class="kit-panel-sub">${escape(subtitle)}</p>${body || '<p class="kit-help">No specific kit needed beyond normal riding clothes.</p>'}</article>`;
+    }
+
+    function renderPanels(samples: Sample[]) {
+      const first = samples[0];
+      const mid = samples[Math.floor(samples.length / 2)];
+      const last = samples[samples.length - 1];
+      const fmt = (sample: Sample) => `${formatClock(parseLocal(sample.time))} · feels ${signed(sample.feels.feels)} °C`;
+      document.getElementById('kit-panels')!.innerHTML = [
+        panel('At the start', fmt(first), first),
+        panel('Halfway', fmt(mid), mid),
+        panel('At the finish', fmt(last), last),
+      ].join('');
+    }
+
+    function renderChanges(samples: Sample[]) {
+      const first = samples[0];
+      const mid = samples[Math.floor(samples.length / 2)];
+      const last = samples[samples.length - 1];
+      const steps: string[] = [];
+      const describe = (from: Sample, to: Sample) => {
+        const { added, removed } = kitChanges(from.kit, to.kit);
+        const at = formatClock(parseLocal(to.time));
+        const groups = new Set([...from.kit, ...to.kit].map((item) => item.group));
+        groups.forEach((group) => {
+          const add = added.filter((label) => to.kit.find((item) => item.label === label)?.group === group);
+          const drop = removed.filter((label) => from.kit.find((item) => item.label === label)?.group === group);
+          if (!add.length && !drop.length) return;
+          const name = KIT_GROUP_LABEL[group].toLowerCase();
+          if (add.length && drop.length) {
+            steps.push(`${at} — ${name}: ${drop.join(', ').toLowerCase()} → ${add.join(', ').toLowerCase()}.`);
+          } else if (add.length) {
+            steps.push(`${at} — add ${add.join(', ').toLowerCase()}.`);
+          } else {
+            steps.push(`${at} — drop ${drop.join(', ').toLowerCase()}.`);
+          }
+        });
+      };
+      describe(first, mid);
+      describe(mid, last);
+      if (!steps.length) {
+        steps.push('The kit does not change across this ride. Pick a longer ride or a different start time to see the transitions.');
+      }
+      if (first.ctx.rainProb < 40 && samples.some((sample) => sample.ctx.rainProb >= 50)) {
+        steps.push('Rain arrives mid-ride — the shell belongs in a pocket from the start, not in the car.');
+      }
+      const list = document.getElementById('kit-changes') as HTMLUListElement;
+      list.innerHTML = steps.map((step) => `<li>${escape(step)}</li>`).join('');
+    }
+
+    function renderWind(samples: Sample[], plan: ReturnType<typeof currentPlan>) {
+      const mid = samples[Math.floor(samples.length / 2)];
+      const box = document.getElementById('kit-wind') as HTMLDivElement;
+      if (seasonMode) {
+        box.innerHTML = '<p><strong>Wind is not modelled.</strong> The seasonal fallback uses station temperature only. Pick a day inside the forecast window for speed, gusts and the head, tail and crosswind calculation.</p>';
+        return;
+      }
+      const arrowRotation = Math.round(mid.ctx.windFrom + 180);
+      const returnNote =
+        plan.outAndBack && plan.heading !== null
+          ? `<p><strong>Out and back:</strong> the wind is a ${mid.feels.headwind >= 0 ? 'headwind' : 'tailwind'} on the way out and a ${mid.feels.headwind >= 0 ? 'tailwind' : 'headwind'} on the way home. Dress for the outbound leg; the return is the reward.</p>`
+          : '';
+      box.innerHTML = `
+        <div class="kit-compass">
+          <svg viewBox="0 0 64 64" role="img" aria-label="Wind direction">
+            <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="2"></circle>
+            <g transform="rotate(${arrowRotation} 32 32)">
+              <path d="M32 8 L44 40 L32 33 L20 40 Z" fill="currentColor"></path>
+            </g>
+          </svg>
+          <div><strong>From ${compass(mid.ctx.windFrom)} · ${Math.round(mid.ctx.wind)} km/h</strong><br><span class="kit-help">gusting ${Math.round(mid.ctx.gust)} km/h</span></div>
+        </div>
+        <p>${escape(describeWind(mid.ctx))}</p>
+        <p class="kit-help">At ${EFFORT_SPEED[plan.effort]} km/h your skin sees about ${mid.feels.airspeed} km/h of air${mid.feels.crosswind > 4 ? `, with ${mid.feels.crosswind} km/h pushing across the road` : ''}.</p>
+        ${mid.point ? `<p class="kit-help">Conditions: ${escape(weatherLabel(mid.point.code))} · humidity ${Math.round(mid.point.humidity)}% · cloud cover ${Math.round(mid.point.cloud)}%.</p>` : ''}
+        ${returnNote}`;
+    }
+
+    function renderTerrain(samples: Sample[], plan: ReturnType<typeof currentPlan>, forecast: Forecast | null) {
+      const box = document.getElementById('kit-terrain') as HTMLDivElement;
+      const parts: string[] = [];
+      if (plan.ascentM > 0) {
+        parts.push(
+          `<p><strong>${plan.ascentM} m of climbing.</strong> The summit is about ${Math.round((plan.ascentM / 1000) * 6.5)} °C colder than the base. That is the number that decides whether the descent needs gloves and a shell.</p>`
+        );
+      } else {
+        parts.push('<p><strong>Flat or rolling.</strong> No summit adjustment is applied; the forecast temperature is the temperature.</p>');
+      }
+      const first = samples[0];
+      const last = samples[samples.length - 1];
+      if (forecast) {
+        const rise = forecast.sunrise[first.date];
+        const set = forecast.sunset[last.date];
+        if (rise && set) {
+          parts.push(`<p><strong>Daylight.</strong> Sunrise ${rise}, sunset ${set}. ${samples.some((s) => s.dark) ? 'Part of this ride is outside daylight — lights are in the kit.' : 'The whole ride is in daylight.'}</p>`);
+        }
+      } else {
+        parts.push('<p class="kit-help">Daylight is not modelled in the seasonal fallback.</p>');
+      }
+      const maxTemp = Math.max(...samples.map((sample) => sample.ctx.temp));
+      const minTemp = Math.min(...samples.map((sample) => sample.ctx.temp));
+      parts.push(`<p class="kit-help">Ride temperature range: ${signed(minTemp)}–${signed(maxTemp)} °C across ${samples.length} checkpoints.</p>`);
+      box.innerHTML = parts.join('');
+    }
+
+    async function render() {
+      const plan = currentPlan();
+      status.textContent = 'Reading the forecast…';
+      output.hidden = true;
+      fallbackBanner.hidden = true;
+      seasonMode = false;
+      let forecast: Forecast | null = null;
+      try {
+        forecast = await loadForecast(plan.base, plan.date);
+        const firstDate = forecast.hours[0].time.slice(0, 10);
+        const lastDate = forecast.hours[forecast.hours.length - 1].time.slice(0, 10);
+        dateInput.min = firstDate;
+        dateInput.max = lastDate;
+        if (plan.date < firstDate || plan.date > lastDate) {
+          dateInput.value = firstDate;
+          return render();
+        }
+      } catch {
+        seasonMode = true;
+        const climate = data.climate[plan.base.id];
+        fallbackBanner.hidden = false;
+        fallbackBanner.innerHTML = `<strong>Forecast unavailable.</strong> Showing the ${climate ? `${climate.station} climate average` : 'seasonal average'} for ${plan.base.title} instead — temperature only, with no wind, rain or UV. The forecast request failed.`;
+      }
+      const samples = forecast ? makeSamples(forecast, plan) : seasonalSamples(plan);
+      if (!samples.length) {
+        status.textContent = 'No forecast data for that time. Try another day or start time.';
+        return;
+      }
+      renderSummary(samples, plan);
+      renderTimeline(samples, forecast);
+      renderPanels(samples);
+      renderChanges(samples);
+      renderWind(samples, plan);
+      renderTerrain(samples, plan, forecast);
+      output.hidden = false;
+      const first = samples[0];
+      status.textContent = seasonMode
+        ? `Seasonal guidance for ${plan.base.title} — live forecast unavailable.`
+        : `${plan.base.title} · ${formatClock(parseLocal(first.time))} start · ${forecast?.timezone.replace('_', ' ')} time`;
+      updateUrl(plan);
+    }
+
+    function updateUrl(plan: ReturnType<typeof currentPlan>) {
+      const params = new URLSearchParams();
+      params.set('base', plan.base.id);
+      if (plan.route) params.set('route', plan.route.id);
+      params.set('date', plan.date);
+      params.set('start', plan.start);
+      params.set('duration', String(plan.duration));
+      params.set('effort', plan.effort);
+      params.set('comfort', plan.comfort);
+      if (plan.heading !== null) params.set('heading', String(plan.heading));
+      if (plan.outAndBack) params.set('back', '1');
+      const next = `${location.pathname}?${params.toString()}`;
+      if (`${location.pathname}${location.search}` !== next) history.replaceState(null, '', next);
+    }
+
+    function applyRoute() {
+      const route = routeSelect.value ? routesById.get(routeSelect.value) : undefined;
+      if (!route) return;
+      if (route.baseId && byId.has(route.baseId)) baseSelect.value = route.baseId;
+      if (route.bearing !== null) {
+        const nearest = [0, 45, 90, 135, 180, 225, 270, 315].reduce((best, value) =>
+          Math.abs(((value - route.bearing! + 540) % 360) - 180) < Math.abs(((best - route.bearing! + 540) % 360) - 180) ? value : best
+        );
+        headingSelect.value = String(nearest);
+      } else {
+        headingSelect.value = '';
+        backInput.checked = false;
+      }
+      // Distance at a touring pace, plus the time climbing takes at roughly 500 m/h.
+      const hours = Math.max(1, Math.min(8, Math.round(route.distanceKm / 20 + route.ascentM / 500) || 2));
+      durationSelect.value = String(hours);
+    }
+
+    form.addEventListener('change', (event) => {
+      const target = event.target as HTMLElement;
+      if (target === routeSelect) applyRoute();
+      if (target === baseSelect) {
+        routeSelect.value = '';
+        headingSelect.value = '';
+        backInput.checked = false;
+        durationSelect.value = '3';
+      }
+      if (target === headingSelect && headingSelect.value === '') backInput.checked = false;
+      void render();
+    });
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+
+    document.querySelectorAll<HTMLButtonElement>('.kit-quick button').forEach((button) => {
+      button.addEventListener('click', () => {
+        startInput.value = button.dataset.start ?? '08:00';
+        void render();
+      });
+    });
+
+    // Restore a shared link before the first render.
+    const params = new URLSearchParams(location.search);
+    if (params.get('base') && byId.has(params.get('base')!)) baseSelect.value = params.get('base')!;
+    if (params.get('route') && routesById.has(params.get('route')!)) routeSelect.value = params.get('route')!;
+    if (params.get('date')) dateInput.value = params.get('date')!;
+    if (params.get('start')) startInput.value = params.get('start')!;
+    if (params.get('duration')) durationSelect.value = params.get('duration')!;
+    if (params.get('effort')) effortSelect.value = params.get('effort')!;
+    if (params.get('comfort')) comfortSelect.value = params.get('comfort')!;
+    if (params.get('heading')) headingSelect.value = params.get('heading')!;
+    backInput.checked = params.get('back') === '1';
+
+    void render();
+  }
+</script>

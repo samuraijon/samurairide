@@ -21,6 +21,7 @@ const menus = [
         links: [
           { label: 'The map', href: '/explore/' },
           { label: 'All destinations', href: '/destinations/' },
+          { label: 'Base pages', href: '/bases/' },
           ...placeLinks,
         ],
       },
@@ -29,11 +30,16 @@ const menus = [
         links: VIBE_ORDER.map((v) => ({ label: VIBES[v].label, href: `/rides/${v}/` })),
       },
       {
-        title: 'Start here',
+        title: 'Decide',
         links: [
           { label: 'Find a trip', href: '/find/' },
+          { label: 'Compare destinations', href: '/compare/' },
           { label: 'When to go', href: '/when/' },
-          { label: 'All destinations', href: '/destinations/' },
+          { label: 'Where to ride by month', href: '/when-to-go/' },
+          { label: 'Riding weather', href: '/riding-weather/' },
+          { label: 'What to wear', href: '/kit/' },
+          { label: 'Events to plan around', href: '/events/' },
+          { label: 'Start here', href: '/start-here/' },
         ],
       },
     ],
@@ -54,6 +60,7 @@ const menus = [
         links: [
           { label: 'All routes', href: '/routes/' },
           { label: 'Climbs', href: '/climbs/' },
+          { label: 'Bucket-list climbs', href: '/climbs/bucket-list/' },
           { label: 'Big days', href: '/rides/hype/' },
           { label: 'Quiet roads', href: '/rides/offbeat/' },
         ],
@@ -129,7 +136,13 @@ const menus = [
         title: 'Tools',
         links: [
           { label: 'Trip finder', href: '/find/' },
+          { label: 'Compare destinations', href: '/compare/' },
+          { label: 'Base pages', href: '/bases/' },
+          { label: 'Riding weather', href: '/riding-weather/' },
+          { label: 'Events', href: '/events/' },
           { label: 'Planning tool', href: '/plan/' },
+          { label: 'Search the index', href: '/search/' },
+          { label: 'Start here', href: '/start-here/' },
         ],
       },
     ],
@@ -221,7 +234,7 @@ const menus = [
           ))}
           {m.feature ? (
             <a class="feature" href={m.feature.href}>
-              <img src={m.feature.img} alt="" loading="lazy" />
+              <img src={m.feature.img.replace(/\.jpg$/, '-480.webp')} alt="" loading="lazy" width="480" height="320" />
               <span>{m.feature.label}</span>
             </a>
           ) : (

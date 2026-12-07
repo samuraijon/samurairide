@@ -1,0 +1,227 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../../lib/seo';
+import {
+  RIDE_COVERAGE,
+  basePath,
+  getBasesSafe,
+  statusLabel,
+} from '../../lib/bases';
+
+const destinations = (await getCollection('destinations')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+const bases = (await getBasesSafe()).sort((a, b) => {
+  if (a.data.destination !== b.data.destination) {
+    return a.data.destination.localeCompare(b.data.destination);
+  }
+  return a.data.title.localeCompare(b.data.title);
+});
+
+const groups = destinations
+  .map((destination) => ({
+    destination,
+    bases: bases.filter((base) => base.data.destination === destination.id),
+  }))
+  .filter((group) => group.bases.length > 0);
+
+const countries = Object.entries(RIDE_COVERAGE.briefedCountries) as [string, number][];
+const written = bases.filter((base) => base.data.status !== 'draft').length;
+const basesForCountry = (country: string) =>
+  bases.filter((base) => base.data.country === country);
+---
+
+<Base
+  title="Cycling bases — a page for every base in the briefs | samuraibike"
+  description="Every researched base now has its own page: why it works, where it sits, the routes it opens, sleep and bike storage, and a pager to the next base."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Bases', path: '/bases/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Bases</nav>
+
+    <section class="hero" style="padding-bottom:.5rem;">
+      <p class="kicker">The base layer</p>
+      <h1>A page for every base.</h1>
+      <p class="lede" style="max-width:68ch;">
+        The briefs used to mention their bases in a table. Each one now has its own page: why it
+        works, where it sits, the roads it opens, what to check before booking, and a pager to the
+        next base.
+      </p>
+      <div class="stats" style="margin-top:2rem;">
+        <div class="stat"><span class="k">Base pages</span><span class="v">{bases.length}</span></div>
+        <div class="stat"><span class="k">Briefs</span><span class="v">{groups.length}</span></div>
+        <div class="stat"><span class="k">Countries ridden</span><span class="v">{RIDE_COVERAGE.countriesRidden}</span></div>
+        <div class="stat"><span class="k">Recorded activities</span><span class="v">{RIDE_COVERAGE.activities.toLocaleString('en-GB')}</span></div>
+      </div>
+    </section>
+
+    <div class="draft-banner" style="margin-top:1rem;">
+      <strong>Why only these bases?</strong> The StatsHunters record has rides in
+      {RIDE_COVERAGE.countriesRidden} countries. These pages cover the bases that already have a
+      researched brief and a sourced place to sleep; the other countries are not given invented
+      base pages.
+      {
+        import.meta.env.DEV && (
+          <>
+            {' '}Add one in the <a href="/admin/">content admin</a> when you have the notes.
+          </>
+        )
+      }
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Browse by brief</span>
+          <h2>Pick a base, not just a country.</h2>
+        </div>
+        <span class="meta">{written} written · {bases.length - written} draft</span>
+      </div>
+
+      {
+        groups.map(({ destination, bases: groupBases }) => (
+          <div class="base-group">
+            <div class="base-group-head">
+              <h2>
+                <a href={`/destinations/${destination.data.path}/`}>{destination.data.title}</a>
+              </h2>
+              <span class="meta">
+                {destination.data.country} · {groupBases.length} base{groupBases.length === 1 ? '' : 's'}
+              </span>
+            </div>
+            <div class="grid three">
+              {groupBases.map((base) => (
+                <a class="card card--plain base-card" href={basePath(base)}>
+                  <span class="eyebrow" style="margin-bottom:.35rem;">
+                    {base.data.region ?? base.data.country} · {statusLabel(base.data.status)}
+                  </span>
+                  <h3 style="margin-top:0;">{base.data.title}</h3>
+                  <p style="color:var(--muted); margin:0 0 .8rem; font-size:.94rem;">
+                    {base.data.summary}
+                  </p>
+                  <p class="meta" style="margin-top:auto;">
+                    {base.data.priceBand ?? 'Price to check'} · {base.data.ridden ? 'Ridden country' : 'Not in the ridden record'}
+                  </p>
+                  <span class="more">Open the base →</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="section" id="ridden">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Ridden record</span>
+          <h2>What the heatmap actually says.</h2>
+        </div>
+        <span class="meta">Viewed {RIDE_COVERAGE.viewed}</span>
+      </div>
+      <p style="max-width:68ch; color:var(--muted); font-size:.94rem;">
+        Aggregates only, from the owner's public StatsHunters share: {RIDE_COVERAGE.activities.toLocaleString('en-GB')}
+        activities and {RIDE_COVERAGE.km.toLocaleString('en-GB')} km recorded between {RIDE_COVERAGE.firstYear}
+        and {RIDE_COVERAGE.lastYear}. No raw tracks, activity names or home coordinates are
+        published. These are country totals, not a claim that every road from a base was ridden.
+      </p>
+      <table class="table-plain">
+        <caption class="sr-only">
+          Recorded activities in the countries covered by the four researched briefs.
+        </caption>
+        <thead>
+          <tr><th scope="col">Briefed country</th><th scope="col">Recorded activities</th><th scope="col">Bases here</th></tr>
+        </thead>
+        <tbody>
+          {
+            countries.map(([country, count]) => (
+              <tr>
+                <th scope="row">{country}</th>
+                <td>{count.toLocaleString('en-GB')}</td>
+                <td>
+                  {basesForCountry(country).map((base, index) => (
+                    <>
+                      {index > 0 ? ' / ' : ''}
+                      <a href={basePath(base)}>{base.data.title}</a>
+                    </>
+                  ))}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:.8rem; max-width:70ch;">
+        Source: <a href={RIDE_COVERAGE.source} target="_blank" rel="noopener">
+          {RIDE_COVERAGE.sourceLabel}<span class="sr-only"> (opens in a new tab)</span>
+        </a>.
+        The other {RIDE_COVERAGE.countriesRidden - countries.length} countries with recorded rides do not have a researched
+        base page here yet; they are noted as a to-do, not as a claim.
+      </p>
+    </section>
+
+    {
+      import.meta.env.DEV && (
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Edit a base</span>
+              <h2>The content admin.</h2>
+            </div>
+            <a class="more" href="/admin/">Open the content admin →</a>
+          </div>
+          <p style="max-width:68ch; color:var(--muted);">
+            The admin edits these base pages — and the route pages — with a visual body editor and
+            the real frontmatter fields. It saves straight to <code>src/content/</code> while the
+            site is running in development.
+          </p>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .base-group {
+    margin: 0 0 3rem;
+  }
+  .base-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+  .base-group-head h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+  .base-group-head h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .base-group-head h2 a:hover {
+    color: var(--forest);
+  }
+  .base-card {
+    min-height: 100%;
+  }
+  @media (max-width: 600px) {
+    .base-group-head {
+      display: block;
+    }
+    .base-group-head .meta {
+      display: block;
+      margin-top: .35rem;
+    }
+  }
+</style>

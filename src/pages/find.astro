@@ -17,6 +17,7 @@ const data = destinations.map((d) => ({
   status: d.data.status,
   summary: d.data.summary,
 }));
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 ---
 
 <Base
@@ -96,6 +97,25 @@ const data = destinations.map((d) => ({
         Ranked by month, discipline, level and budget.
       </p>
       <div id="find-results"></div>
+      <noscript>
+        <div class="draft-banner" style="background:var(--paper-2); border-color:var(--rule); color:var(--muted);">
+          <strong style="color:var(--ink);">The ranked finder needs JavaScript.</strong>
+          The briefs are listed below with their best months and daily cost.
+        </div>
+        <ul class="list-clean">
+          {destinations.map((d) => (
+            <li>
+              <a href={`/destinations/${d.data.path}/`}><strong>{d.data.title}</strong></a>
+              <span style="font-size:.86rem; color:var(--muted);">
+                {d.data.monthScores
+                  .map((score, index) => (score >= 4 ? SHORT_MONTHS[index] : null))
+                  .filter(Boolean)
+                  .join(', ')} · {d.data.dailyCost.currency} {d.data.dailyCost.low}–{d.data.dailyCost.high}/day
+              </span>
+            </li>
+          ))}
+        </ul>
+      </noscript>
     </section>
 
     <section class="section">

@@ -1,0 +1,1088 @@
+---
+import Base from '../layouts/Base.astro';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { load as loadYaml } from 'js-yaml';
+import { getCollection } from 'astro:content';
+
+const dev = import.meta.env.DEV;
+
+const destinations = (await getCollection('destinations'))
+  .map((entry) => ({
+    id: entry.id,
+    title: entry.data.title,
+    country: entry.data.country,
+  }))
+  .sort((a, b) => a.title.localeCompare(b.title));
+
+const destinationTitle = (id: string) =>
+  destinations.find((destination) => destination.id === id)?.title ?? id;
+
+type Field = {
+  key: string;
+  label: string;
+  type: 'text' | 'textarea' | 'number' | 'date' | 'select' | 'checkbox' | 'lines' | 'multi';
+  wide?: boolean;
+  required?: boolean;
+  help?: string;
+  placeholder?: string;
+  min?: number;
+  max?: number;
+  step?: number | 'any';
+  options?: string[];
+  optionsFrom?: 'destinations';
+};
+
+const FIELDS: Record<'bases' | 'routes', Field[]> = {
+  bases: [
+    { key: 'title', label: 'Title', type: 'text', wide: true, required: true },
+    { key: 'slug', label: 'URL slug', type: 'text', required: true, help: '/bases/<brief>/<slug>/' },
+    { key: 'destination', label: 'Parent brief', type: 'select', required: true, optionsFrom: 'destinations' },
+    { key: 'country', label: 'Country', type: 'text', required: true },
+    { key: 'region', label: 'Region', type: 'text' },
+    {
+      key: 'summary',
+      label: 'Summary',
+      type: 'textarea',
+      wide: true,
+      required: true,
+      help: 'One sentence; used on cards and the meta description.',
+    },
+    { key: 'why', label: 'Why this base', type: 'textarea', wide: true, required: true },
+    { key: 'priceBand', label: 'Price band', type: 'text', placeholder: 'e.g. €90–180 / night' },
+    { key: 'bikeStorage', label: 'Bike storage', type: 'text', placeholder: 'What to confirm before booking' },
+    { key: 'lat', label: 'Latitude', type: 'number', required: true, min: -90, max: 90, step: 'any' },
+    { key: 'lng', label: 'Longitude', type: 'number', required: true, min: -180, max: 180, step: 'any' },
+    {
+      key: 'status',
+      label: 'Status',
+      type: 'select',
+      options: ['draft', 'writing', 'live'],
+    },
+    { key: 'updatedAt', label: 'Last updated', type: 'date', help: 'Set to today on every save.' },
+    { key: 'ridden', label: 'Ridden country', type: 'checkbox' },
+    { key: 'noindex', label: 'Noindex page', type: 'checkbox' },
+  ],
+  routes: [
+    { key: 'title', label: 'Title', type: 'text', wide: true, required: true },
+    { key: 'destination', label: 'Parent brief', type: 'select', required: true, optionsFrom: 'destinations' },
+    { key: 'summary', label: 'Summary', type: 'textarea', wide: true, required: true, help: 'Meta description and route-card text.' },
+    { key: 'distanceKm', label: 'Distance (km)', type: 'number', required: true, min: 0, step: 0.1 },
+    { key: 'ascentM', label: 'Ascent (m)', type: 'number', required: true, min: 0, step: 1 },
+    { key: 'surface', label: 'Surface', type: 'select', options: ['road', 'gravel', 'mixed'] },
+    { key: 'difficulty', label: 'Difficulty (1–5)', type: 'number', required: true, min: 1, max: 5, step: 1 },
+    { key: 'startPoint', label: 'Start point', type: 'text', required: true },
+    { key: 'approx', label: 'Line is approximate', type: 'checkbox' },
+    {
+      key: 'highlights',
+      label: 'Highlights',
+      type: 'lines',
+      wide: true,
+      help: 'One per line. Rendered as “What\u2019s on it”.',
+    },
+    {
+      key: 'vibes',
+      label: 'Vibes',
+      type: 'multi',
+      wide: true,
+      options: ['hype', 'hipster', 'offbeat', 'mainstream'],
+    },
+    { key: 'gpx', label: 'GPX path', type: 'text', placeholder: 'Leave empty until the route is verified' },
+    { key: 'verifiedAt', label: 'Verified on', type: 'date', help: 'Empty = not verified yet.' },
+  ],
+};
+
+/** js-yaml turns unquoted ISO dates into Date objects; the browser needs plain strings. */
+function plainDates(value: unknown): unknown {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  if (Array.isArray(value)) return value.map(plainDates);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([key, item]) => [key, plainDates(item)])
+    );
+  }
+  return value;
+}
+
+type AdminPage = {
+  collection: 'bases' | 'routes';
+  id: string;
+  label: string;
+  sub: string;
+  href: string;
+  file: string;
+  data: Record<string, unknown>;
+  body: string;
+};
+
+async function readPages(collection: 'bases' | 'routes'): Promise<AdminPage[]> {
+  const dir = path.join(process.cwd(), 'src/content', collection);
+  const names = (await fs.readdir(dir)).filter((name) => name.endsWith('.md')).sort();
+  const pages: AdminPage[] = [];
+  for (const name of names) {
+    const id = name.replace(/\.md$/, '');
+    const text = await fs.readFile(path.join(dir, name), 'utf8');
+    const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+    if (!match) continue;
+    const data = (plainDates(loadYaml(match[1]) ?? {}) ?? {}) as Record<string, unknown>;
+    const title = String(data.title ?? id);
+    const page: AdminPage = {
+      collection,
+      id,
+      label: title,
+      sub:
+        collection === 'bases'
+          ? [destinationTitle(String(data.destination ?? '')), String(data.region ?? data.country ?? '')]
+              .filter(Boolean)
+              .join(' · ')
+          : [destinationTitle(String(data.destination ?? '')), `${data.distanceKm ?? '?'} km`].join(' · '),
+      href:
+        collection === 'bases'
+          ? `/bases/${data.destination}/${data.slug}/`
+          : `/routes/${id}/`,
+      file: `src/content/${collection}/${id}.md`,
+      data,
+      body: text.slice(match[0].length),
+    };
+    pages.push(page);
+  }
+  return pages;
+}
+
+const pages: AdminPage[] = dev
+  ? [...(await readPages('bases')), ...(await readPages('routes'))]
+  : [];
+
+const payload = JSON.stringify({ fields: FIELDS, destinations, pages }).replace(/</g, '\\u003c');
+---
+
+<Base
+  title="Content admin — samuraibike"
+  description="Edit base and route pages, frontmatter and body, with a visual editor."
+  noindex
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Admin</nav>
+
+    <section class="hero studio-hero">
+      <p class="kicker">Owner tools</p>
+      <h1>Content admin.</h1>
+      <p class="lede" style="max-width:68ch;">
+        Every base page and every route page, with its real frontmatter fields and a visual body
+        editor. Saving writes the page's Markdown file in <code>src/content/</code>.
+      </p>
+      <p class="cap" style="margin-top:1rem;">
+        Development only. The page is <strong>noindex</strong>, has no login, and is removed from the
+        static build; run it locally or behind your host's access control.
+      </p>
+    </section>
+
+    {
+      dev ? (
+        <div class="studio-shell">
+          <aside class="studio-sidebar" aria-label="Page list">
+            <div class="studio-sidebar-head">
+              <h2>Pages</h2>
+              <span class="studio-count" id="page-count">
+                {pages.length} pages
+              </span>
+            </div>
+            <label class="sr-only" for="page-search">
+              Search pages
+            </label>
+            <input id="page-search" type="search" placeholder="Search bases and routes…" autocomplete="off" />
+            <div id="page-list" class="page-list"></div>
+            <p id="list-empty" class="cap" hidden>
+              Nothing matches that search.
+            </p>
+          </aside>
+
+          <section class="studio-main" aria-label="Page editor">
+            <div class="studio-top">
+              <p id="admin-status" class="studio-status" role="status" aria-live="polite">
+                Choose a page from the list.
+              </p>
+              <div class="studio-actions">
+                <a id="preview-link" class="studio-button" href="/bases/" target="_blank" rel="noopener">
+                  Preview<span class="sr-only"> (opens in a new tab)</span>
+                </a>
+                <button id="reload-file" class="studio-button" type="button">
+                  Reload from disk
+                </button>
+                <button id="save-file" class="studio-button studio-button--primary" type="button">
+                  Save
+                </button>
+              </div>
+            </div>
+
+            <p class="studio-note" id="file-note">
+              Pick a page. Saving writes its source file and the public page re-renders from it.
+            </p>
+
+            <form id="page-form" novalidate>
+              <div id="fields" class="field-grid"></div>
+            </form>
+
+            <div class="editor-head">
+              <div>
+                <h2 id="body-label">Body</h2>
+                <p class="field-help">Rendered from Markdown on save; the public page uses the same Markdown.</p>
+              </div>
+              <div class="editor-toolbar" role="toolbar" aria-label="Formatting">
+                <button type="button" data-cmd="bold" aria-label="Bold" title="Bold"><b>B</b></button>
+                <button type="button" data-cmd="italic" aria-label="Italic" title="Italic"><i>I</i></button>
+                <button type="button" data-cmd="formatBlock" data-value="H2" aria-label="Heading 2" title="Heading 2">H2</button>
+                <button type="button" data-cmd="formatBlock" data-value="H3" aria-label="Heading 3" title="Heading 3">H3</button>
+                <button type="button" data-cmd="formatBlock" data-value="P" aria-label="Paragraph" title="Paragraph">P</button>
+                <button type="button" data-cmd="newParagraph" aria-label="New paragraph" title="New paragraph outside the current quote or list">¶+</button>
+                <button type="button" data-cmd="insertUnorderedList" aria-label="Bulleted list" title="Bulleted list">•</button>
+                <button type="button" data-cmd="insertOrderedList" aria-label="Numbered list" title="Numbered list">1.</button>
+                <button type="button" data-cmd="createLink" aria-label="Link" title="Link">Link</button>
+                <button type="button" data-cmd="unlink" aria-label="Remove link" title="Remove link">Unlink</button>
+                <button type="button" data-cmd="removeFormat" aria-label="Clear formatting" title="Clear formatting">Clear</button>
+              </div>
+            </div>
+            <div
+              id="editor"
+              class="studio-editor"
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="true"
+              aria-labelledby="body-label"
+              data-placeholder="Write the page body. Enter makes a paragraph; the toolbar adds headings, lists, links, bold and italic."
+              spellcheck="true"
+            >
+            </div>
+
+            <details class="raw-body" id="raw-details">
+              <summary>Markdown body</summary>
+              <label class="sr-only" for="raw">Markdown body source</label>
+              <textarea id="raw" rows="12" spellcheck="false"></textarea>
+              <p class="field-help">
+                The raw view is the body only; the fields above become the YAML frontmatter. Edits
+                here win when the panel is open.
+              </p>
+            </details>
+
+            <div class="studio-actions studio-actions--bottom">
+              <button id="save-file-2" class="studio-button studio-button--primary" type="button">
+                Save
+              </button>
+              <button id="reload-file-2" class="studio-button" type="button">
+                Reload from disk
+              </button>
+            </div>
+            <p class="studio-note" id="save-note">
+              Saving rewrites only the fields you changed plus the body; untouched YAML blocks such as
+              <code>map</code>, <code>photo</code> and <code>profile</code> keep their original text.
+            </p>
+          </section>
+        </div>
+      ) : (
+        <p class="prose">This editor is only available on the local development server.</p>
+      )
+    }
+  </div>
+
+  {dev && <script type="application/json" id="admin-data" set:html={payload} />}
+</Base>
+
+<style>
+  .studio-hero {
+    padding-bottom: 1rem;
+  }
+  .studio-count {
+    color: var(--muted);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .studio-shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    margin: 1rem 0 3rem;
+  }
+  .studio-sidebar {
+    position: sticky;
+    top: 92px;
+    max-height: calc(100vh - 120px);
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem;
+    background: var(--paper);
+  }
+  .studio-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.8rem;
+  }
+  .studio-sidebar h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  #page-search {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+  }
+  .page-list {
+    margin-top: 0.8rem;
+  }
+  :global(.page-group) {
+    margin: 0 0 0.9rem;
+  }
+  :global(.page-group h3) {
+    margin: 0 0 0.35rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  :global(.page-group ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.2rem;
+  }
+  :global(.page-item) {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+    padding: 0.4rem 0.55rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  :global(.page-item:hover) {
+    background: var(--accent-soft);
+  }
+  :global(.page-item.is-active) {
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--forest);
+  }
+  :global(.page-item small) {
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+  .studio-main {
+    min-width: 0;
+  }
+  .studio-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .studio-status {
+    margin: 0;
+    min-height: 1.5rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .studio-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .studio-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .studio-button:hover {
+    border-color: var(--forest);
+  }
+  .studio-button--primary {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fff;
+  }
+  .studio-button--primary:hover {
+    background: var(--forest-dark, #1f3d2b);
+  }
+  .studio-note {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+  :global(.field--wide) {
+    grid-column: 1 / -1;
+  }
+  :global(.field label) {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  :global(.field-help) {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 400;
+  }
+  .studio-main input,
+  .studio-main select,
+  .studio-main textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+  }
+  .studio-main textarea {
+    min-height: 4.5rem;
+    resize: vertical;
+  }
+  :global(.field--checks) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.4rem;
+  }
+  :global(.check) {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 400;
+  }
+  :global(.check input) {
+    width: 1.1rem;
+    min-height: auto;
+    height: 1.1rem;
+  }
+  :global(.check-group) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+  }
+  .editor-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .editor-head h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .editor-toolbar button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .editor-toolbar button:hover {
+    border-color: var(--forest);
+  }
+  .studio-editor {
+    min-height: 380px;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+  .studio-editor:focus {
+    outline: 2px solid var(--gold, #b68b3f);
+    outline-offset: 2px;
+  }
+  .studio-editor:empty::before {
+    content: attr(data-placeholder);
+    color: var(--muted);
+  }
+  .studio-editor h2 {
+    font-size: 1.35rem;
+    margin: 1.2rem 0 0.4rem;
+  }
+  .studio-editor h3 {
+    font-size: 1.1rem;
+    margin: 1rem 0 0.3rem;
+  }
+  .studio-editor blockquote {
+    margin: 0.8rem 0;
+    padding-left: 0.8rem;
+    border-left: 3px solid var(--line);
+    color: var(--muted);
+  }
+  .raw-body {
+    margin-top: 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.5rem 0.8rem;
+    background: var(--paper);
+  }
+  .raw-body summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .raw-body textarea {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  .studio-actions--bottom {
+    margin-top: 0.8rem;
+    justify-content: flex-start;
+  }
+  @media (max-width: 860px) {
+    .studio-shell {
+      grid-template-columns: 1fr;
+    }
+    .studio-sidebar {
+      position: static;
+      max-height: none;
+    }
+    .page-list {
+      max-height: 260px;
+      overflow: auto;
+    }
+  }
+  @media (max-width: 620px) {
+    .field-grid {
+      grid-template-columns: 1fr;
+    }
+    :global(.field--wide) {
+      grid-column: auto;
+    }
+    .studio-top {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .studio-actions {
+      width: 100%;
+    }
+    .studio-actions .studio-button {
+      flex: 1 1 auto;
+    }
+  }
+</style>
+
+<script>
+  import { marked } from 'marked';
+  import TurndownService from 'turndown';
+
+  type Field = {
+    key: string;
+    label: string;
+    type: 'text' | 'textarea' | 'number' | 'date' | 'select' | 'checkbox' | 'lines' | 'multi';
+    wide?: boolean;
+    required?: boolean;
+    help?: string;
+    placeholder?: string;
+    min?: number;
+    max?: number;
+    step?: number | 'any';
+    options?: string[];
+    optionsFrom?: 'destinations';
+  };
+  type Page = {
+    collection: 'bases' | 'routes';
+    id: string;
+    label: string;
+    sub: string;
+    href: string;
+    file: string;
+    data: Record<string, unknown>;
+    body: string;
+  };
+  type Payload = {
+    fields: Record<'bases' | 'routes', Field[]>;
+    destinations: { id: string; title: string; country: string }[];
+    pages: Page[];
+  };
+
+  const dataElement = document.getElementById('admin-data');
+  if (dataElement) start(JSON.parse(dataElement.textContent ?? '{}') as Payload);
+
+  function start(payload: Payload) {
+    const fieldsFor = payload.fields;
+    const destinations = payload.destinations;
+    const state: Page[] = payload.pages.map((page) => ({
+      ...page,
+      data: structuredClone(page.data),
+    }));
+
+    let current: Page | null = null;
+    let dirty = false;
+
+    const form = document.getElementById('page-form') as HTMLFormElement;
+    const fieldBox = document.getElementById('fields') as HTMLDivElement;
+    const editor = document.getElementById('editor') as HTMLDivElement;
+    const raw = document.getElementById('raw') as HTMLTextAreaElement;
+    const rawDetails = document.getElementById('raw-details') as HTMLDetailsElement;
+    const list = document.getElementById('page-list') as HTMLDivElement;
+    const search = document.getElementById('page-search') as HTMLInputElement;
+    const status = document.getElementById('admin-status') as HTMLParagraphElement;
+    const preview = document.getElementById('preview-link') as HTMLAnchorElement;
+    const fileNote = document.getElementById('file-note') as HTMLParagraphElement;
+    const saveNote = document.getElementById('save-note') as HTMLParagraphElement;
+
+    const turndown = new TurndownService({
+      headingStyle: 'atx',
+      bulletListMarker: '-',
+      codeBlockStyle: 'fenced',
+    });
+    // Contenteditable Enter produces <div> blocks in Chromium; keep them as paragraphs.
+    turndown.addRule('divBlocks', {
+      filter: ['div'],
+      replacement: (content) => (content.trim() ? `\n\n${content.trim()}\n\n` : ''),
+    });
+
+    const toHtml = (markdown: string) => marked.parse(markdown, { async: false }) as string;
+    const today = () => new Date().toISOString().slice(0, 10);
+
+    function escapeHtml(value: string) {
+      return value.replace(/[&<>"']/g, (character) => {
+        const map: Record<string, string> = {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        };
+        return map[character];
+      });
+    }
+
+    function setDirty(next: boolean) {
+      dirty = next;
+      if (next) status.textContent = 'Unsaved changes';
+    }
+
+    function renderList() {
+      const term = search.value.trim().toLowerCase();
+      const matches = state.filter((page) =>
+        `${page.label} ${page.sub} ${page.collection}`.toLowerCase().includes(term)
+      );
+      list.replaceChildren();
+
+      for (const collection of ['bases', 'routes'] as const) {
+        const group = matches.filter((page) => page.collection === collection);
+        if (!group.length) continue;
+        const wrap = document.createElement('section');
+        wrap.className = 'page-group';
+        const heading = document.createElement('h3');
+        heading.textContent = `${collection === 'bases' ? 'Bases' : 'Routes'} (${group.length})`;
+        const ul = document.createElement('ul');
+        for (const page of group) {
+          const item = document.createElement('li');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'page-item';
+          if (current && page.collection === current.collection && page.id === current.id) {
+            button.classList.add('is-active');
+          }
+          button.innerHTML = `<span>${escapeHtml(page.label)}</span><small>${escapeHtml(page.sub)}</small>`;
+          button.addEventListener('click', () => loadPage(page.collection, page.id));
+          item.append(button);
+          ul.append(item);
+        }
+        wrap.append(heading, ul);
+        list.append(wrap);
+      }
+
+      const empty = document.getElementById('list-empty');
+      if (empty) empty.hidden = matches.length > 0;
+      const count = document.getElementById('page-count');
+      if (count) count.textContent = `${matches.length} of ${state.length} pages`;
+    }
+
+    function optionsFor(field: Field): string[] {
+      if (field.optionsFrom === 'destinations') return destinations.map((destination) => destination.id);
+      return field.options ?? [];
+    }
+
+    function renderFields(page: Page) {
+      form.reset();
+      fieldBox.replaceChildren();
+      for (const field of fieldsFor[page.collection]) {
+        const wrap = document.createElement('div');
+        wrap.className = `field${field.wide ? ' field--wide' : ''}`;
+        if (field.type === 'checkbox' || field.type === 'multi') wrap.classList.add('field--checks');
+
+        const label = document.createElement('label');
+        label.htmlFor = `field-${field.key}`;
+        label.textContent = field.label;
+        if (field.required) label.textContent += ' *';
+        if (field.help) {
+          const help = document.createElement('span');
+          help.className = 'field-help';
+          help.textContent = ` ${field.help}`;
+          label.append(help);
+        }
+
+        let control: HTMLElement;
+        if (field.type === 'textarea' || field.type === 'lines') {
+          control = document.createElement('textarea');
+          (control as HTMLTextAreaElement).rows = field.type === 'textarea' ? 2 : 4;
+        } else if (field.type === 'select') {
+          control = document.createElement('select');
+          for (const option of optionsFor(field)) {
+            const element = document.createElement('option');
+            element.value = option;
+            element.textContent =
+              field.optionsFrom === 'destinations'
+                ? destinations.find((destination) => destination.id === option)?.title ?? option
+                : option;
+            (control as HTMLSelectElement).append(element);
+          }
+        } else if (field.type === 'multi') {
+          control = document.createElement('div');
+          control.className = 'check-group';
+          for (const option of optionsFor(field)) {
+            const check = document.createElement('label');
+            check.className = 'check';
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            input.value = option;
+            input.dataset.multi = field.key;
+            const text = document.createElement('span');
+            text.textContent = option;
+            check.append(input, text);
+            control.append(check);
+          }
+        } else {
+          control = document.createElement('input');
+          const input = control as HTMLInputElement;
+          input.type = field.type;
+          if (field.placeholder) input.placeholder = field.placeholder;
+          if (field.min !== undefined) input.min = String(field.min);
+          if (field.max !== undefined) input.max = String(field.max);
+          if (field.step !== undefined) input.step = String(field.step);
+        }
+
+        if (field.type !== 'multi') control.id = `field-${field.key}`;
+        if (field.type === 'checkbox') {
+          wrap.classList.add('check');
+          (control as HTMLInputElement).type = 'checkbox';
+          wrap.append(control as HTMLInputElement, label);
+        } else {
+          wrap.append(label, control);
+        }
+        fieldBox.append(wrap);
+      }
+      fillFields(page);
+    }
+
+    function fillFields(page: Page) {
+      for (const field of fieldsFor[page.collection]) {
+        const value = page.data[field.key];
+        if (field.type === 'checkbox') {
+          const input = document.getElementById(`field-${field.key}`) as HTMLInputElement | null;
+          if (input) input.checked = value === true;
+        } else if (field.type === 'multi') {
+          const selected = new Set(Array.isArray(value) ? value.map(String) : []);
+          document
+            .querySelectorAll<HTMLInputElement>(`input[data-multi="${field.key}"]`)
+            .forEach((input) => {
+              input.checked = selected.has(input.value);
+            });
+        } else if (field.type === 'lines') {
+          const textarea = document.getElementById(`field-${field.key}`) as HTMLTextAreaElement | null;
+          if (textarea) textarea.value = Array.isArray(value) ? value.join('\n') : '';
+        } else {
+          const input = document.getElementById(`field-${field.key}`) as
+            | HTMLInputElement
+            | HTMLSelectElement
+            | null;
+          if (input) input.value = value === null || value === undefined ? '' : String(value);
+        }
+      }
+    }
+
+    function loadPage(collection: 'bases' | 'routes', id: string) {
+      const page = state.find((candidate) => candidate.collection === collection && candidate.id === id);
+      if (!page) return;
+      current = page;
+      dirty = false;
+      renderFields(page);
+      editor.innerHTML = toHtml(page.body || '');
+      raw.value = page.body || '';
+      rawDetails.open = false;
+      preview.href = page.href;
+      fileNote.innerHTML = `Editing <code>${escapeHtml(page.file)}</code>`;
+      status.textContent = `Loaded ${page.label}`;
+      renderList();
+      const query = `${collection}/${id}`;
+      if (new URLSearchParams(location.search).get('page') !== query) {
+        history.replaceState(null, '', `/admin/?page=${encodeURIComponent(query)}`);
+      }
+    }
+
+    function fieldValue(field: Field): unknown {
+      if (field.type === 'checkbox') {
+        const input = document.getElementById(`field-${field.key}`) as HTMLInputElement | null;
+        return input?.checked ?? false;
+      }
+      if (field.type === 'multi') {
+        return [...document.querySelectorAll<HTMLInputElement>(`input[data-multi="${field.key}"]`)]
+          .filter((input) => input.checked)
+          .map((input) => input.value);
+      }
+      const element = document.getElementById(`field-${field.key}`) as
+        | HTMLInputElement
+        | HTMLSelectElement
+        | HTMLTextAreaElement
+        | null;
+      const value = element?.value ?? '';
+      if (field.type === 'lines') {
+        return value
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+      }
+      if (field.type === 'number') {
+        const number = Number(value);
+        if (!value.trim() || !Number.isFinite(number)) {
+          throw new Error(`${field.label} must be a number.`);
+        }
+        return number;
+      }
+      if (field.type === 'date') return value.trim() || (field.key === 'verifiedAt' ? null : '');
+      return value.trim();
+    }
+
+    function collect() {
+      if (!current) throw new Error('Choose a page first.');
+      const page = current;
+      const data = structuredClone(page.data);
+      const removed: string[] = [];
+
+      for (const field of fieldsFor[page.collection]) {
+        const value = fieldValue(field);
+        if (field.required && (value === '' || value === null || value === undefined)) {
+          throw new Error(`${field.label} is required.`);
+        }
+        if (field.type === 'number' && typeof value === 'number') {
+          if (field.min !== undefined && value < field.min) throw new Error(`${field.label} is below ${field.min}.`);
+          if (field.max !== undefined && value > field.max) throw new Error(`${field.label} is above ${field.max}.`);
+        }
+        if (value === '' ) {
+          delete data[field.key];
+          removed.push(field.key);
+        } else {
+          data[field.key] = value;
+        }
+      }
+
+      if (page.collection === 'bases') data.updatedAt = today();
+      const body = rawDetails.open ? raw.value : turndown.turndown(editor.innerHTML).trim();
+      return { page, frontmatter: data, body, removed };
+    }
+
+    function applySave(page: Page, frontmatter: Record<string, unknown>, body: string) {
+      page.data = frontmatter;
+      page.body = body;
+      dirty = false;
+      renderList();
+    }
+
+    async function save() {
+      try {
+        const { page, frontmatter, body, removed } = collect();
+        status.textContent = 'Saving…';
+        const response = await fetch('/api/admin/save', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            collection: page.collection,
+            id: page.id,
+            frontmatter,
+            body,
+            removed,
+          }),
+        });
+        const result = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+          file?: string;
+        };
+        if (!response.ok || !result.ok) {
+          throw new Error(result.error || 'The save endpoint is not available in this build.');
+        }
+        applySave(page, frontmatter, body);
+        status.textContent = `Saved ${result.file ?? page.file}`;
+        saveNote.textContent = 'Saved. Preview the public page, then reload to confirm the values stick.';
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : 'Could not save.';
+      }
+    }
+
+    async function reloadFromDisk() {
+      if (!current) return;
+      const page = current;
+      try {
+        status.textContent = 'Reading the file…';
+        const response = await fetch(
+          `/api/admin/page?collection=${encodeURIComponent(page.collection)}&id=${encodeURIComponent(page.id)}`
+        );
+        const result = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+          data?: Record<string, unknown>;
+          body?: string;
+        };
+        if (!response.ok || !result.ok || !result.data) {
+          throw new Error(result.error || 'Could not read the file.');
+        }
+        page.data = result.data;
+        page.body = result.body ?? '';
+        renderFields(page);
+        editor.innerHTML = toHtml(page.body);
+        raw.value = page.body;
+        rawDetails.open = false;
+        dirty = false;
+        status.textContent = `Reloaded ${page.file}`;
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : 'Could not reload.';
+      }
+    }
+
+    form.addEventListener('input', () => setDirty(true));
+    form.addEventListener('change', () => setDirty(true));
+    editor.addEventListener('input', () => setDirty(true));
+    search.addEventListener('input', renderList);
+
+    document.querySelectorAll<HTMLButtonElement>('.editor-toolbar button').forEach((button) => {
+      // Keep the caret and selection inside the editor when a toolbar button is pressed.
+      button.addEventListener('mousedown', (event) => event.preventDefault());
+      button.addEventListener('click', () => {
+        const command = button.dataset.cmd;
+        if (!command) return;
+        editor.focus();
+        if (command === 'newParagraph') {
+          // Escape a blockquote or list: append a fresh top-level paragraph, then put the caret in it.
+          const selection = window.getSelection();
+          let block: Node | null = selection?.anchorNode ?? null;
+          while (block && block !== editor && block.parentNode !== editor) block = block.parentNode;
+          const paragraph = document.createElement('p');
+          paragraph.append(document.createElement('br'));
+          if (block && block !== editor && block.parentNode === editor) block.after(paragraph);
+          else editor.append(paragraph);
+          const range = document.createRange();
+          range.setStart(paragraph, 0);
+          range.collapse(true);
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          editor.focus();
+          setDirty(true);
+          return;
+        }
+        if (command === 'createLink') {
+          const url = window.prompt('Link URL');
+          if (!url) return;
+          document.execCommand('createLink', false, url);
+        } else if (command === 'formatBlock') {
+          document.execCommand(command, false, button.dataset.value ?? 'P');
+        } else {
+          document.execCommand(command, false);
+        }
+        setDirty(true);
+      });
+    });
+
+    editor.addEventListener('focus', () => {
+      try {
+        document.execCommand('defaultParagraphSeparator', false, 'p');
+      } catch {
+        /* Older browsers ignore this; turndown still handles div blocks. */
+      }
+    });
+
+    rawDetails.addEventListener('toggle', () => {
+      if (rawDetails.open) {
+        raw.value = turndown.turndown(editor.innerHTML).trim();
+      } else {
+        editor.innerHTML = toHtml(raw.value);
+        setDirty(true);
+      }
+    });
+
+    document.getElementById('save-file')?.addEventListener('click', save);
+    document.getElementById('save-file-2')?.addEventListener('click', save);
+    document.getElementById('reload-file')?.addEventListener('click', reloadFromDisk);
+    document.getElementById('reload-file-2')?.addEventListener('click', reloadFromDisk);
+
+    window.addEventListener('keydown', (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        void save();
+      }
+    });
+    window.addEventListener('beforeunload', (event) => {
+      if (dirty) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    });
+
+    renderList();
+    const query = new URLSearchParams(location.search).get('page');
+    const fromQuery = query
+      ? state.find((page) => `${page.collection}/${page.id}` === query)
+      : undefined;
+    const first = fromQuery ?? state[0];
+    if (first) loadPage(first.collection, first.id);
+    else status.textContent = 'No editable pages found.';
+  }
+</script>

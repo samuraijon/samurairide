@@ -1,0 +1,276 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/seo';
+
+const paths = [
+  {
+    n: '01',
+    title: 'I know where I want to go',
+    body: 'Open the destination brief. It starts with an at-a-glance box, then the season, the bases, the routes, the beds and the cost.',
+    href: '/destinations/',
+    cta: 'All destinations',
+  },
+  {
+    n: '02',
+    title: 'I know when I can travel',
+    body: 'Start with the month. Every briefed place is scored across twelve months, so you can see what is actually rideable in your window.',
+    href: '/when/',
+    cta: 'When to go',
+  },
+  {
+    n: '03',
+    title: 'I am choosing between two places',
+    body: 'Put the briefs side by side: month scores, cost, airports, bases and the climbing you get for the flight.',
+    href: '/compare/',
+    cta: 'Compare destinations',
+  },
+];
+
+const statuses = [
+  ['Draft', 'Researched and written, but not checked on the ground. Every destination currently carries this status.'],
+  ['In progress', 'The brief is still being filled in. Some sections are deliberately empty.'],
+  ['Verified', 'Checked against the ground truth named on the page, with the date it was checked. No destination has reached this state yet.'],
+];
+
+const scores = [
+  ['5', 'Prime. Book it.'],
+  ['4', 'Very good, with a caveat.'],
+  ['3', 'Workable. You will make compromises.'],
+  ['2', 'Poor. Have a plan B.'],
+  ['0–1', 'Do not go.'],
+];
+
+const glossary = [
+  ['Base', 'The town or city you sleep in. A good base puts the first climb within riding distance, not a taxi ride.'],
+  ['Transfer', 'Getting you, your bike and its box from the airport to the base. The hard part is usually the box, not the distance.'],
+  ['Climb / col', 'A road that goes up. A col is a pass between two valleys; the word is used loosely for any named ascent.'],
+  ['Average gradient', 'Total ascent divided by distance. It hides the steep bits: a 5% average can contain 12% ramps.'],
+  ['Max gradient', 'The steepest sustained section, not the steepest metre. Publishers measure it differently, so compare cautiously.'],
+  ['HC / hors catégorie', 'A climb judged too hard for the normal race categories. A label from race organisers, not a measurement.'],
+  ['Unpaved', 'Any surface that is not sealed road: gravel, dirt, forest track. The surface mix matters more than the average speed.'],
+  ['Bike box', 'The case or bag a bike flies in. Airport trains, taxis and small guesthouses each have their own opinion about it.'],
+  ['Bail-out', 'The train station, ferry or taxi number that lets you end the day early. Every big route should have one.'],
+  ['Audax / brevet', 'A long ride with a time limit, ridden at your own pace rather than as a race. Not the same thing as a gran fondo.'],
+  ['Gran fondo', 'A mass-participation road ride, usually timed and ranked. The distance is the headline; the closed roads are the real luxury.'],
+  ['Draft', 'Researched and written, but not checked on the ground. The page says so at the top.'],
+];
+---
+
+<Base
+  title="Start here — how to use the trip briefs | samuraibike"
+  description="What a samuraibike brief is, how the month scores work, what draft and verified mean, and the words this site uses — before you read a destination."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Start here', path: '/start-here/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Start here</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Start here</p>
+      <h1>Read one brief properly, not forty badly.</h1>
+      <p class="lede" style="max-width:62ch;">
+        This site is a small set of cycling trip briefs, not a content farm. Here is what a brief
+        contains, what its labels mean, and how to get a decision out of it.
+      </p>
+    </section>
+
+    <section class="section" style="border-top:none; padding-top:.5rem;">
+      <div class="grid three">
+        {
+          paths.map((path) => (
+            <a class="card card--plain" href={path.href}>
+              <span class="eyebrow" style="margin:0 0 .5rem;">{path.n}</span>
+              <h2 style="font-size:1.2rem; margin-top:0;">{path.title}</h2>
+              <p style="color:var(--muted);">{path.body}</p>
+              <span class="more" style="margin-top:auto;">{path.cta} →</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <h2>What a brief is — and what a field note is</h2>
+        <p>
+          A <strong>brief</strong> is research: season, base towns, routes, access, beds and cost,
+          written from sources and labelled with what has been checked. A <strong>field note</strong>
+          is first-hand: the date someone rode it, the weather, the road that was closed, the base
+          that was worth it. They are never mixed. A brief does not pretend someone rode it, and a
+          field note does not pretend to be comprehensive.
+        </p>
+        <p>
+          Empty sections are deliberate. If no hotel has been verified in a place, the page says so
+          instead of inventing three picks. If a route has no GPX, the page links the official
+          publisher rather than drawing a line and calling it a track.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid two" style="align-items:start;">
+        <div>
+          <span class="eyebrow">Status labels</span>
+          <h2>What the badge means.</h2>
+          <div class="prose">
+            <p>
+              Every destination carries a status and, once checked, a verification date. The date
+              is the promise: it says when a person last checked the page against the place.
+            </p>
+          </div>
+        </div>
+        <div class="card card--plain">
+          <dl class="status-list">
+            {
+              statuses.map(([label, body]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{body}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+      <p class="cap" style="margin-top:1rem; max-width:74ch;">
+        Read the <a href="/about/#verification">verification policy</a> for how a page moves between
+        states, and the <a href="/about/#corrections">corrections policy</a> for what happens when
+        something here is wrong.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="grid two" style="align-items:start;">
+        <div>
+          <span class="eyebrow">Month scores</span>
+          <h2>Five is prime. Zero is do not go.</h2>
+          <p style="color:var(--muted); max-width:46ch;">
+            Scores weigh temperature, rain, wind, crowds and whether the roads and passes are open.
+            They are edited after a correction or a field note, and every score has a note on the
+            destination brief.
+          </p>
+          <p><a class="more" href="/when/">See all twelve months →</a></p>
+          <p><a class="more" href="/riding-weather/">Compare modelled riding days →</a></p>
+        </div>
+        <div class="card card--plain">
+          <ul class="list-clean">
+            {
+              scores.map(([score, body], index) => (
+                <li>
+                  <span class="dot" style={`background:${['#2e5f94', '#7fa9d4', '#a9c8e6', '#cfe2f3', '#6b8095'][index]};`} />
+                  <span><strong>{score}</strong> — {body}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <h2>How the site is paid for</h2>
+        <p>
+          There are no affiliate links live yet. There are no paid rankings and no tours for sale.
+          Advertising, when it runs, covers part of the hosting and upkeep and never changes a
+          verdict. The <a href="/disclosure/">disclosure</a> says what is true today; the
+          <a href="/partner-policy/">partner policy</a> says what would have to be true before a
+          commercial relationship appeared on a page.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The words</span>
+          <h2>A short glossary.</h2>
+        </div>
+      </div>
+      <dl class="glossary">
+        {
+          glossary.map(([term, body]) => (
+            <div>
+              <dt>{term}</dt>
+              <dd>{body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Next</span>
+          <h2>Where to go from here.</h2>
+        </div>
+      </div>
+      <div class="grid three">
+        <a class="card card--plain" href="/destinations/">
+          <h3 style="margin-top:0;">Destinations</h3>
+          <p style="color:var(--muted); margin:0;">Four briefs, each with the whole trip around the riding.</p>
+        </a>
+        <a class="card card--plain" href="/events/">
+          <h3 style="margin-top:0;">Events</h3>
+          <p style="color:var(--muted); margin:0;">Races and festivals with an organiser-checked date.</p>
+        </a>
+        <a class="card card--plain" href="/search/">
+          <h3 style="margin-top:0;">Search the index</h3>
+          <p style="color:var(--muted); margin:0;">Every page on the site, filterable in one place.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .status-list {
+    margin: 0;
+  }
+  .status-list > div {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .status-list > div:last-child {
+    border-bottom: 0;
+  }
+  .status-list dt {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .status-list dd {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .glossary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 2rem;
+    margin: 1.4rem 0 0;
+  }
+  .glossary > div {
+    border-top: 1px solid var(--line);
+    padding-top: 0.7rem;
+  }
+  .glossary dt {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .glossary dd {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  @media (max-width: 760px) {
+    .glossary {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+  }
+</style>

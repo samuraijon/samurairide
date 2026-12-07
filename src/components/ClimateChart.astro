@@ -1,0 +1,381 @@
+---
+import type { Climate } from '../data/localInfo';
+
+interface Props {
+  climate: Climate;
+  compact?: boolean;
+}
+
+const { climate, compact = false } = Astro.props;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTH_NAMES = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+const highs = climate.high.map(Number);
+const lows = climate.low.map(Number);
+const rain = climate.precip.map(Number);
+
+const slug = climate.station
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+const id = `climate-${slug}`;
+
+const tempFloor = Math.floor((Math.min(...lows) - 2) / 5) * 5;
+const tempCeil = Math.ceil((Math.max(...highs) + 2) / 5) * 5;
+const rainCeil = Math.max(50, Math.ceil(Math.max(...rain) / 50) * 50);
+
+const W = 640;
+const H = compact ? 216 : 238;
+const x0 = 42;
+const x1 = 596;
+const top = 18;
+const tempH = 108;
+const rainTop = 158;
+const rainBottom = 204;
+const tempSpan = Math.max(tempCeil - tempFloor, 10);
+
+const x = (index: number) => x0 + (index * (x1 - x0)) / 11;
+const yTemp = (value: number) => top + ((tempCeil - value) / tempSpan) * tempH;
+const yRain = (value: number) => rainBottom - (value / rainCeil) * (rainBottom - rainTop);
+const barWidth = ((x1 - x0) / 12) * 0.48;
+
+const tempTicks: number[] = [];
+for (let value = tempFloor; value <= tempCeil; value += 10) tempTicks.push(value);
+const rainTicks = [Math.round(rainCeil / 2), rainCeil];
+
+const highPoints = highs.map((value, index) => `${x(index)},${yTemp(value)}`).join(' ');
+const lowPoints = lows.map((value, index) => `${x(index)},${yTemp(value)}`).join(' ');
+
+const hottest = Math.max(...highs);
+const hottestMonth = MONTHS[highs.indexOf(hottest)];
+const coolest = Math.min(...lows);
+const coolestMonth = MONTHS[lows.indexOf(coolest)];
+const wettest = Math.max(...rain);
+const wettestMonth = MONTHS[rain.indexOf(wettest)];
+const driest = Math.min(...rain);
+const driestMonth = MONTHS[rain.indexOf(driest)];
+const annualRain = rain.reduce((total, value) => total + value, 0);
+
+const titleId = `${id}-title`;
+const descId = `${id}-desc`;
+const label = `Monthly climate for ${climate.station}: high and low temperatures and precipitation`;
+---
+
+<div class="climate-chart">
+  <figure class="climate-figure" aria-labelledby={`${id}-caption`}>
+  <div class="legend" aria-hidden="true">
+    <span><i class="line high"></i>High °C</span>
+    <span><i class="line low"></i>Low °C</span>
+    <span><i class="bar"></i>Rain mm</span>
+  </div>
+
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-labelledby={titleId}
+    aria-describedby={descId}
+  >
+    <title id={titleId}>{label}</title>
+    <desc id={descId}>
+      Highs peak at {hottest.toFixed(1)} °C in {hottestMonth}; lows fall to {coolest.toFixed(1)} °C
+      in {coolestMonth}. Wettest month is {wettestMonth} at {wettest.toFixed(1)} mm.
+    </desc>
+
+    {tempTicks.map((tick) => (
+      <g>
+        <line class="grid" x1={x0} x2={x1} y1={yTemp(tick)} y2={yTemp(tick)} />
+        <text class="axis" x={x0 - 7} y={yTemp(tick) + 3} text-anchor="end">{tick}</text>
+      </g>
+    ))}
+
+    {rainTicks.map((tick) => (
+      <text class="axis" x={x1 + 7} y={yRain(tick) + 3} text-anchor="start">{tick}</text>
+    ))}
+
+    {rain.map((value, index) => (
+      <rect
+        class="rain"
+        x={x(index) - barWidth / 2}
+        y={yRain(value)}
+        width={barWidth}
+        height={Math.max(1, rainBottom - yRain(value))}
+        rx="2"
+      >
+        <title>{MONTHS[index]}: {value.toFixed(1)} mm</title>
+      </rect>
+    ))}
+
+    <line class="axis-line" x1={x0} x2={x1} y1={rainBottom} y2={rainBottom} />
+
+    {MONTHS.map((month, index) => (
+      <text class="month" x={x(index)} y={H - 6} text-anchor="middle">{month}</text>
+    ))}
+
+    <polyline class="temp high" points={highPoints} />
+    <polyline class="temp low" points={lowPoints} />
+
+    {highs.map((value, index) => (
+      <circle class="point high" cx={x(index)} cy={yTemp(value)} r="3.5">
+        <title>{MONTHS[index]} high: {value.toFixed(1)} °C</title>
+      </circle>
+    ))}
+    {lows.map((value, index) => (
+      <circle class="point low" cx={x(index)} cy={yTemp(value)} r="3.5">
+        <title>{MONTHS[index]} low: {value.toFixed(1)} °C</title>
+      </circle>
+    ))}
+  </svg>
+
+  <figcaption id={`${id}-caption`} class="chart-cap">
+    <ul class="facts">
+      <li><strong>{hottest.toFixed(1)} °C</strong> hottest high, {hottestMonth}</li>
+      <li><strong>{coolest.toFixed(1)} °C</strong> coolest low, {coolestMonth}</li>
+      <li><strong>{wettest.toFixed(1)} mm</strong> wettest, {wettestMonth}</li>
+      <li><strong>{Math.round(annualRain)} mm</strong> a year; driest {driest.toFixed(1)} mm in {driestMonth}</li>
+    </ul>
+    <p>
+      {climate.station} · {climate.period}. Monthly normals from the
+      <a href={climate.source} target="_blank" rel="noopener">Wikipedia climate table</a> for that
+      station — not a forecast.
+    </p>
+  </figcaption>
+  </figure>
+
+  <details class="chart-data">
+    <summary>Monthly data</summary>
+    <div class="chart-table-wrap">
+      <table>
+        <caption>{climate.station} monthly normals · {climate.period}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">High °C</th>
+            <th scope="col">Low °C</th>
+            <th scope="col">Rain mm</th>
+          </tr>
+        </thead>
+        <tbody>
+          {MONTH_NAMES.map((month, index) => (
+            <tr>
+              <th scope="row">{month}</th>
+              <td>{highs[index].toFixed(1)}</td>
+              <td>{lows[index].toFixed(1)}</td>
+              <td>{rain[index].toFixed(1)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</div>
+
+<style>
+  .climate-chart {
+    --chart-high: #dc5a2e;
+    --chart-low: #2a8c8c;
+    --chart-rain: #2e5f94;
+    margin: 1.4rem 0 0;
+    padding: 0.9rem 1rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--white, #fff);
+  }
+  .climate-figure {
+    margin: 0;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: 0 0 0.2rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .legend i {
+    display: inline-block;
+  }
+  .legend .line {
+    width: 16px;
+    height: 3px;
+    border-radius: 2px;
+  }
+  .legend .line.high,
+  .legend .line.low {
+    background: var(--chart-high);
+  }
+  .legend .line.low {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--chart-low) 0 6px,
+      transparent 6px 10px
+    );
+  }
+  .legend .bar {
+    width: 12px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--chart-rain);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .grid {
+    stroke: var(--line-soft);
+    stroke-width: 1;
+  }
+  .axis-line {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .axis,
+  .month {
+    fill: var(--muted);
+    font-family: var(--mono, monospace);
+    font-size: 10px;
+  }
+  .month {
+    font-size: 9px;
+  }
+
+  .temp {
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .temp.high {
+    stroke: var(--chart-high);
+  }
+  .temp.low {
+    stroke: var(--chart-low);
+    stroke-dasharray: 6 4;
+  }
+  .point {
+    stroke: var(--white, #fff);
+    stroke-width: 1.5;
+  }
+  .point.high {
+    fill: var(--chart-high);
+  }
+  .point.low {
+    fill: var(--chart-low);
+  }
+  .point:hover {
+    r: 5;
+  }
+  .rain {
+    fill: var(--chart-rain);
+    opacity: 0.72;
+  }
+  .rain:hover {
+    opacity: 0.9;
+  }
+
+  .chart-cap {
+    margin-top: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .chart-cap p {
+    margin: 0.35rem 0 0;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+  }
+  .facts strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .chart-data {
+    margin-top: 0.45rem;
+    font-size: 0.8rem;
+  }
+  .chart-data summary {
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .chart-data summary:hover {
+    color: var(--ink);
+  }
+  .chart-table-wrap {
+    overflow-x: auto;
+  }
+  .chart-data table {
+    width: 100%;
+    margin-top: 0.4rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-data caption {
+    padding: 0.15rem 0 0.35rem;
+    color: var(--muted);
+    font-size: 0.74rem;
+    text-align: left;
+  }
+  .chart-data th,
+  .chart-data td {
+    padding: 0.2rem 0.3rem;
+    border-bottom: 1px solid var(--line-soft);
+    font-weight: 400;
+    text-align: right;
+  }
+  .chart-data th:first-child {
+    text-align: left;
+  }
+  .chart-data thead th {
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .chart-data tbody th {
+    color: var(--ink-soft);
+  }
+  .chart-data tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  /* The SVG scales down with the card; enlarge its labels on narrow screens
+     so they stay readable instead of shrinking to ~5px. */
+  @media (max-width: 560px) {
+    .axis {
+      font-size: 18px;
+    }
+    .month {
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 420px) {
+    .axis {
+      font-size: 20px;
+    }
+    .month {
+      font-size: 19px;
+    }
+  }
+</style>

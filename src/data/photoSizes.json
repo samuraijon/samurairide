@@ -1,0 +1,257 @@
+{
+  "generated": "2026-12-06",
+  "images": {
+    "/images/alishan.jpg": {
+      "width": 1400,
+      "height": 932,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/alishan-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/alishan-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/alishan-1400.webp"
+        }
+      ]
+    },
+    "/images/brisbane.jpg": {
+      "width": 1400,
+      "height": 1050,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/brisbane-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/brisbane-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/brisbane-1400.webp"
+        }
+      ]
+    },
+    "/images/central-cross.jpg": {
+      "width": 1400,
+      "height": 930,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/central-cross-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/central-cross-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/central-cross-1400.webp"
+        }
+      ]
+    },
+    "/images/girona.jpg": {
+      "width": 1400,
+      "height": 680,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/girona-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/girona-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/girona-1400.webp"
+        }
+      ]
+    },
+    "/images/gold-coast.jpg": {
+      "width": 1400,
+      "height": 785,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/gold-coast-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/gold-coast-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/gold-coast-1400.webp"
+        }
+      ]
+    },
+    "/images/hehuanshan.jpg": {
+      "width": 1400,
+      "height": 930,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/hehuanshan-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/hehuanshan-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/hehuanshan-1400.webp"
+        }
+      ]
+    },
+    "/images/hualien-coast.jpg": {
+      "width": 1400,
+      "height": 787,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/hualien-coast-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/hualien-coast-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/hualien-coast-1400.webp"
+        }
+      ]
+    },
+    "/images/hualien-cycling.jpg": {
+      "width": 1400,
+      "height": 936,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/hualien-cycling-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/hualien-cycling-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/hualien-cycling-1400.webp"
+        }
+      ]
+    },
+    "/images/sa-calobra.jpg": {
+      "width": 1400,
+      "height": 932,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/sa-calobra-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/sa-calobra-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/sa-calobra-1400.webp"
+        }
+      ]
+    },
+    "/images/sun-moon-lake.jpg": {
+      "width": 1400,
+      "height": 1050,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/sun-moon-lake-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/sun-moon-lake-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/sun-moon-lake-1400.webp"
+        }
+      ]
+    },
+    "/images/taipei-track.jpg": {
+      "width": 1400,
+      "height": 787,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/taipei-track-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/taipei-track-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/taipei-track-1400.webp"
+        }
+      ]
+    },
+    "/images/taroko.jpg": {
+      "width": 1400,
+      "height": 932,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/taroko-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/taroko-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/taroko-1400.webp"
+        }
+      ]
+    },
+    "/images/wuling.jpg": {
+      "width": 1400,
+      "height": 932,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/wuling-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/wuling-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/wuling-1400.webp"
+        }
+      ]
+    },
+    "/images/yangmingshan.jpg": {
+      "width": 1400,
+      "height": 1050,
+      "variants": [
+        {
+          "width": 480,
+          "src": "/images/yangmingshan-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/images/yangmingshan-800.webp"
+        },
+        {
+          "width": 1400,
+          "src": "/images/yangmingshan-1400.webp"
+        }
+      ]
+    }
+  }
+}

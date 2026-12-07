@@ -1,5 +1,8 @@
 ---
 import 'leaflet/dist/leaflet.css';
+// maplibre-gl is pinned to 5.x on purpose: 6.x loaded the Positron style but never requested a
+// single vector tile under Vite's dev server, leaving a blank basemap. 5.24.1 renders it.
+import 'maplibre-gl/dist/maplibre-gl.css';
 
 type Place = { type: string; name: string; lat: number; lng: number; note?: string };
 
@@ -67,14 +70,23 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
     <p class="map-credit">
       Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank"
         >OpenStreetMap</a
-      > contributors. Bike shops and cafés come from OSM — check opening hours before you rely on
+      > contributors, under the Open Database License. Basemap tiles from
+      <a href="https://openfreemap.org/" rel="noopener" target="_blank">OpenFreeMap</a>'s free
+      Positron style. Bike shops and cafés come from OSM — check opening hours before you rely on
       them.
     </p>
   </div>
 </figure>
 
 <script>
-  import L from 'leaflet';
+  /**
+   * OpenFreeMap's public instance: free, keyless and account-free. Vector tiles and styles are
+   * MIT-licensed software; the map data underneath is OpenStreetMap under the ODbL. If traffic
+   * ever outgrows the donations-funded instance, the same stack can be self-hosted.
+   */
+  const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+  const BASEMAP_ATTRIBUTION =
+    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>';
 
   const COLOURS: Record<string, string> = {
     base: '#2E5F94',
@@ -94,16 +106,21 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
     line?: [number, number][];
   };
 
-  for (const el of document.querySelectorAll<HTMLElement>('[data-map]')) {
-    if (el.dataset.init === 'true') continue;
+  async function initMap(el: HTMLElement) {
+    if (el.dataset.init === 'true') return;
     el.dataset.init = 'true';
 
     let cfg: Config;
     try {
       cfg = JSON.parse(el.dataset.map ?? '{}');
     } catch {
-      continue;
+      return;
     }
+
+    const { default: L } = await import('leaflet');
+    // Registers L.maplibreGL, which draws the vector basemap into Leaflet's tile pane so the
+    // existing markers, popups, polylines and lazy-init behaviour keep working unchanged.
+    await import('@maplibre/maplibre-gl-leaflet');
 
     const map = L.map(el, {
       scrollWheelZoom: false,
@@ -111,9 +128,9 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
       attributionControl: true,
     }).setView(cfg.center, cfg.zoom);
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors',
+    L.maplibreGL({
+      style: BASEMAP_STYLE,
+      attributionControl: { customAttribution: BASEMAP_ATTRIBUTION },
     }).addTo(map);
 
     const bounds: [number, number][] = [];
@@ -134,9 +151,9 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
       const icon = L.divIcon({
         className: 'map-pin',
         html: `<span class="pin" style="background:${colour}"></span>`,
-        iconSize: [16, 16],
-        iconAnchor: [8, 8],
-        popupAnchor: [0, -8],
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14],
       });
 
       const popup = document.createElement('div');
@@ -157,5 +174,22 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
     if (bounds.length > 1) {
       map.fitBounds(L.latLngBounds(bounds), { padding: [26, 26] });
     }
+  }
+
+  const maps = [...document.querySelectorAll<HTMLElement>('[data-map]')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          io.unobserve(entry.target);
+          initMap(entry.target as HTMLElement).catch((error) => console.error(error));
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    maps.forEach((el) => io.observe(el));
+  } else {
+    maps.forEach((el) => initMap(el).catch((error) => console.error(error)));
   }
 </script>

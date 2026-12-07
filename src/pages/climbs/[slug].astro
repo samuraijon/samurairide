@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
 import Photo from '../../components/Photo.astro';
+import RouteTerrain from '../../components/RouteTerrain.astro';
+import { geometryFor } from '../../lib/climb-geometry';
 import { getCollection, render } from 'astro:content';
 import { breadcrumbs, articleLd } from '../../lib/seo';
 
@@ -15,6 +17,7 @@ const c = climb.data;
 const { Content } = await render(climb);
 const destinations = await getCollection('destinations');
 const dest = destinations.find((d) => d.id === c.destination);
+const geometry = geometryFor(climb.id);
 
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -62,6 +65,29 @@ const crumbs = [
       {c.maxGrade && <div class="stat"><span class="k">Maximum</span><span class="v">{c.maxGrade}%</span></div>}
       <div class="stat"><span class="k">Summit</span><span class="v">{c.summitM.toLocaleString()} m</span></div>
     </div>
+
+    {
+      geometry && (
+        <section class="section" style="border-top:none; padding-top:0;">
+          <RouteTerrain
+            map={geometry.map}
+            profile={geometry.profile}
+            distanceKm={geometry.lengthKm}
+            ascentM={geometry.ascentM}
+            startPoint={geometry.startPoint}
+            finishPoint={geometry.finishPoint}
+            routeId={climb.id}
+            height={300}
+          />
+          <p style="font-size:.85rem; color:var(--muted); margin-top:.6rem;">
+            Modelled, not published: {geometry.model.tool} over {geometry.model.base}, with{' '}
+            {geometry.model.elevation} elevation, built {geometry.model.built}. The distance and
+            ascent inside the figure describe this modelled line; the stats above are the
+            publisher's figures (REG-15).
+          </p>
+        </section>
+      )
+    }
 
     <section class="section" style="border-top:none; padding-top:1rem;">
       <div class="prose">

@@ -1,0 +1,488 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../lib/seo';
+import { VIBES } from '../lib/vibes';
+import { routesFor } from '../data/officialRoutes';
+
+const destinations = (await getCollection('destinations')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+const routes = await getCollection('routes');
+
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+const SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const SCORE_WORD = ['do not go', 'poor', 'workable', 'good', 'very good', 'prime'];
+const cap = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+
+const facts = destinations.map((dest) => {
+  const d = dest.data;
+  const ownRoutes = routes.filter((route) => route.data.destination === dest.id);
+  const bestMonths = d.monthScores.flatMap((score, i) => (score >= 4 ? [SHORT[i]] : []));
+  const primeMonths = d.monthScores.flatMap((score, i) => (score === 5 ? [SHORT[i]] : []));
+  const average = d.monthScores.reduce((a, b) => a + b, 0) / 12;
+  const climbPins = d.map?.places.filter((place) => place.type === 'climb').length ?? 0;
+  const pins = d.map?.places.length ?? 0;
+  const transfer = d.airports[0]?.transfer ?? '—';
+  const transferMinutes = Number(transfer.match(/(\d+)/)?.[1] ?? 999);
+
+  return {
+    dest,
+    d,
+    bestMonths,
+    primeMonths,
+    average,
+    goodCount: bestMonths.length,
+    climbPins,
+    pins,
+    routeCount: ownRoutes.length,
+    officialCount: routesFor(dest.id).length,
+    transfer,
+    transferMinutes,
+  };
+});
+
+const rows = [
+  {
+    label: 'Country',
+    values: facts.map((f) => (f.d.region ? `${f.d.country} · ${f.d.region}` : f.d.country)),
+  },
+  {
+    label: 'Best months (4–5 / 5)',
+    values: facts.map((f) => (f.bestMonths.length ? f.bestMonths.join(', ') : '—')),
+  },
+  {
+    label: 'Prime months (5 / 5)',
+    values: facts.map((f) =>
+      f.primeMonths.length ? `${f.primeMonths.join(', ')} (${f.primeMonths.length})` : '—'
+    ),
+  },
+  {
+    label: 'Average month score',
+    values: facts.map((f) => `${f.average.toFixed(1)} / 5`),
+  },
+  {
+    label: 'Riding',
+    values: facts.map((f) => f.d.disciplines.map(cap).join(', ')),
+  },
+  {
+    label: 'Level',
+    values: facts.map((f) => f.d.levels.map(cap).join(', ')),
+  },
+  {
+    label: 'Daily cost',
+    values: facts.map(
+      (f) => `${f.d.dailyCost.currency} ${f.d.dailyCost.low}–${f.d.dailyCost.high}`
+    ),
+  },
+  {
+    label: 'Fly into',
+    values: facts.map((f) => f.d.airports.map((airport) => airport.code).join(', ') || '—'),
+  },
+  {
+    label: 'Airport to base',
+    values: facts.map((f) => f.transfer),
+  },
+  {
+    label: 'Bases in the brief',
+    values: facts.map((f) => f.d.bases.map((base) => base.name).join(', ') || '—'),
+  },
+  {
+    label: 'Route cards on the site',
+    values: facts.map((f) => String(f.routeCount)),
+  },
+  {
+    label: 'Official route sources',
+    values: facts.map((f) => String(f.officialCount)),
+  },
+  {
+    label: 'Climbs pinned on the map',
+    values: facts.map((f) => String(f.climbPins)),
+  },
+  {
+    label: 'Map pins in total',
+    values: facts.map((f) => String(f.pins)),
+  },
+  {
+    label: 'Character',
+    values: facts.map(
+      (f) => f.d.vibes.map((vibe) => VIBES[vibe as keyof typeof VIBES]?.label ?? vibe).join(', ') || '—'
+    ),
+  },
+];
+
+const bestByMonth = MONTHS.map((_, month) =>
+  Math.max(...destinations.map((dest) => dest.data.monthScores[month] ?? 0))
+);
+
+const cheapest = facts.reduce((a, b) => (b.d.dailyCost.low < a.d.dailyCost.low ? b : a));
+const quickest = facts.reduce((a, b) => (b.transferMinutes < a.transferMinutes ? b : a));
+const maxGood = Math.max(...facts.map((f) => f.goodCount));
+const goodNames = facts.filter((f) => f.goodCount === maxGood).map((f) => f.d.title);
+const maxDisciplines = Math.max(...facts.map((f) => f.d.disciplines.length));
+const disciplineNames = facts
+  .filter((f) => f.d.disciplines.length === maxDisciplines)
+  .map((f) => f.d.title)
+  .join(' and ');
+const officialTotal = facts.reduce((total, f) => total + f.officialCount, 0);
+const pinTotal = facts.reduce((total, f) => total + f.pins, 0);
+
+const picks = [
+  {
+    label: 'Cheapest day',
+    title: cheapest.d.title,
+    body: `${cheapest.d.dailyCost.currency} ${cheapest.d.dailyCost.low}–${cheapest.d.dailyCost.high} a day for room, food and coffee, on the brief’s own basis.`,
+  },
+  {
+    label: 'Most good months',
+    title: goodNames.join(' and '),
+    body: `${maxGood} months scored 4 or 5 for riding conditions. Ties are left tied rather than broken by a tie-breaker we do not have.`,
+  },
+  {
+    label: 'Widest riding menu',
+    title: disciplineNames,
+    body: `${maxDisciplines} disciplines covered: ${facts
+      .find((f) => f.d.disciplines.length === maxDisciplines)!
+      .d.disciplines.map(cap)
+      .join(', ')}.`,
+  },
+  {
+    label: 'Quickest airport transfer',
+    title: quickest.d.title,
+    body: quickest.transfer,
+  },
+];
+
+const budgetBasis = destinations[0].data.dailyCost.currency;
+---
+
+<Base
+  title="Compare cycling destinations — season, cost and access side by side | samuraibike"
+  description="Taiwan, South East Queensland, Mallorca and Girona compared on month scores, daily cost, airports, bases, route coverage and character — one table, no paid ranking."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Compare destinations', path: '/compare/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Compare</nav>
+    <section class="hero" style="padding-bottom:1rem;">
+      <p class="kicker">Decision layer</p>
+      <h1>Four places, side by side.</h1>
+      <p class="lede" style="max-width:64ch;">
+        The question is rarely “where is good?”. It is “Mallorca or Girona in April, and which one
+        fits the week I have?”. This page puts the briefs next to each other: season, cost, access,
+        bases and the riding you actually get.
+      </p>
+      <div class="stats" style="margin-top:2rem;">
+        <div class="stat"><span class="k">Places compared</span><span class="v">{destinations.length}</span></div>
+        <div class="stat"><span class="k">Month scores</span><span class="v">{destinations.length * 12}</span></div>
+        <div class="stat"><span class="k">Official route sources</span><span class="v">{officialTotal}</span></div>
+        <div class="stat"><span class="k">Map pins</span><span class="v">{pinTotal}</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The short version</span>
+          <h2>What each place is for.</h2>
+        </div>
+      </div>
+      <div class="grid four">
+        {
+          facts.map((f) => (
+            <a class="card card--plain" href={`/destinations/${f.d.path}/`}>
+              <span class="meta">{f.d.country}</span>
+              <h3 style="margin:.25rem 0 .3rem;">{f.d.title}</h3>
+              <p style="margin:0 0 .6rem; color:var(--muted); font-size:.9rem;">{f.d.headline}</p>
+              <span class="meta" style="margin-top:auto;">
+                {f.d.dailyCost.currency} {f.d.dailyCost.low}–{f.d.dailyCost.high} / day
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The data</span>
+          <h2>The comparison table.</h2>
+        </div>
+        <span class="meta">Swipe sideways on a phone</span>
+      </div>
+      <p style="max-width:66ch; color:var(--muted); font-size:.94rem;">
+        Every row comes from the destination brief or the sourced blocks on it. Nothing is scored
+        for this page; where the briefs are unsure, the table is unsure too.
+      </p>
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <caption class="sr-only">
+            Comparison of the four briefed destinations by season, riding, cost and access
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Attribute</th>
+              {destinations.map((dest) => (
+                <th scope="col">
+                  <a href={`/destinations/${dest.data.path}/`}>{dest.data.title}</a>
+                  <span class="compare-sub">{dest.data.country}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  {row.values.map((value) => (
+                    <td>{value}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The year</span>
+          <h2>Month by month.</h2>
+        </div>
+        <a class="more" href="/when/">The full month planner →</a>
+      </div>
+      <p style="max-width:66ch; color:var(--muted); font-size:.94rem;">
+        The same scores used on each brief and on <a href="/when/">/when/</a>. Five is prime,
+        zero is do not go. The best score in each row is outlined; ties stay tied.
+      </p>
+      <div class="compare-scroll">
+        <table class="month-table">
+          <caption class="sr-only">
+            Monthly riding scores for each destination, January to December, out of five
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Month</th>
+              {destinations.map((dest) => (
+                <th scope="col">{dest.data.title}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              MONTHS.map((month, index) => (
+                <tr>
+                  <th scope="row">{month}</th>
+                  {destinations.map((dest) => {
+                    const score = dest.data.monthScores[index] ?? 0;
+                    const isBest = score === bestByMonth[index] && score >= 4;
+                    return (
+                      <td>
+                        <span class:list={['mcell', `m${score}`, { 'is-best': isBest }]}>
+                          <span aria-hidden="true">{score}</span>
+                          <span class="sr-only">Score {score} of 5. {isBest ? 'Best score. ' : ''}{SCORE_WORD[score]}</span>
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band soft" style="margin-top:2rem;">
+      <div class="wrap" style="padding-left:0; padding-right:0;">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Start with a constraint</span>
+            <h2>If the only thing you know is one thing.</h2>
+          </div>
+        </div>
+        <div class="grid four">
+          {
+            picks.map((pick) => (
+              <div class="card card--plain">
+                <span class="eyebrow" style="margin:0 0 .4rem;">{pick.label}</span>
+                <h3 style="margin-top:0;">{pick.title}</h3>
+                <p style="color:var(--muted); margin:0;">{pick.body}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="cap" style="margin-top:1.2rem; max-width:72ch;">
+          Daily costs are the briefs’ working bands in {budgetBasis}, before flights and usually
+          before bike hire; the “basis” line on each brief says what is included. Route-card and
+          map-pin counts measure what is published here, not what exists in the place.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <h2>What this table cannot tell you</h2>
+        <p>
+          All four briefs are drafts. The month scores, costs and transfers are research, not
+          ground truth, and no destination has a verified date yet. The comparison is therefore a
+          comparison of our current research — useful for shortlisting, not a substitute for the
+          brief, the organiser or a local.
+        </p>
+        <p>
+          Daily riding weather is also outside this table. The
+          <a href="/riding-weather/">riding-weather planner</a> compares modelled riding days, dry
+          days, hot days and windy days for the same four places, month by month.
+        </p>
+        <p>
+          It also cannot tell you which place you will love. Character is a vibe label, not a
+          measurement. Read the <a href="/destinations/">brief</a>, check the
+          <a href="/when/">month</a>, then check the thing that decides it for you: the flight, the
+          base, the climb or the coffee.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .compare-scroll {
+    position: relative;
+    overflow-x: auto;
+    margin: 1.4rem 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+  }
+  .compare-table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 880px;
+    font-size: 0.92rem;
+  }
+  .compare-table th,
+  .compare-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.8rem 0.95rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .compare-table thead th {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--ink);
+    vertical-align: bottom;
+  }
+  .compare-table thead th a {
+    display: block;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .compare-table thead th a:hover {
+    text-decoration: underline;
+  }
+  .compare-sub {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+  }
+  .compare-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 190px;
+    background: var(--white);
+    font-weight: 600;
+    font-size: 0.86rem;
+  }
+  .compare-table tbody tr:last-child th,
+  .compare-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .month-table {
+    border-collapse: collapse;
+    min-width: 520px;
+    width: 100%;
+    font-size: 0.9rem;
+  }
+  .month-table th,
+  .month-table td {
+    padding: 0.4rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .month-table thead th {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--ink);
+  }
+  .month-table tbody th {
+    font-weight: 600;
+    font-size: 0.86rem;
+    width: 120px;
+  }
+  .mcell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .m5 {
+    background: #2e5f94;
+    color: #fff;
+  }
+  .m4 {
+    background: #7fa9d4;
+    color: var(--ink);
+  }
+  .m3 {
+    background: #a9c8e6;
+    color: var(--ink);
+  }
+  .m2 {
+    background: #cfe2f3;
+    color: var(--ink);
+  }
+  .m1,
+  .m0 {
+    background: #55697c;
+    color: #fff;
+  }
+  .is-best {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    font-weight: 700;
+  }
+  @media (max-width: 860px) {
+    .compare-table tbody th {
+      position: static;
+      width: auto;
+    }
+  }
+</style>

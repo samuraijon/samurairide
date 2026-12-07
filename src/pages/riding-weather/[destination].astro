@@ -1,0 +1,241 @@
+---
+import Base from '../../layouts/Base.astro';
+import RidingWeatherTable from '../../components/RidingWeatherTable.astro';
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { MONTHS } from '../../lib/monthGuide';
+import { breadcrumbs } from '../../lib/seo';
+import {
+  RIDING_LOCATIONS,
+  RIDING_WEATHER,
+  bestRidingWindow,
+  formatDays,
+  ridingFor,
+  ridingTotals,
+  type RidingLocation,
+} from '../../lib/ridingWeather';
+
+export async function getStaticPaths() {
+  const destinations = await getCollection('destinations');
+  return destinations.flatMap((destination) => {
+    const location = ridingFor(destination.id);
+    return location
+      ? [{ params: { destination: destination.id }, props: { destination, location } }]
+      : [];
+  });
+}
+
+interface Props {
+  destination: CollectionEntry<'destinations'>;
+  location: RidingLocation;
+}
+
+const { destination, location } = Astro.props;
+const d = destination.data;
+const best = bestRidingWindow(location);
+const totals = ridingTotals(location);
+
+const leanest = Math.min(...location.months.map((month) => month.ridingDays));
+const leanestMonths = MONTHS.filter(
+  (month) => location.months[month.index - 1]?.ridingDays === leanest
+);
+const leanestLabel = leanestMonths.map((month) => month.name).join(', ');
+
+const allDestinations = await getCollection('destinations');
+const byId = new Map(
+  allDestinations.map((entry) => [entry.id, entry] as const)
+);
+const titleFor = (id: string) => byId.get(id)?.data.title ?? id;
+const others = RIDING_LOCATIONS.filter((entry) => entry.id !== location.id).map((entry) => ({
+  location: entry,
+  destination: byId.get(entry.id),
+  best: bestRidingWindow(entry),
+  totals: ridingTotals(entry),
+}));
+
+const briefHref = `/destinations/${d.path}/`;
+const lede = `At the ${location.label} grid, the model counts ${formatDays(best.max)} riding days in ${best.label} and ${formatDays(totals.riding)} across the year.`;
+---
+
+<Base
+  title={`Riding weather in ${d.title} — modelled days by month | samuraibike`}
+  description={`Modelled NASA POWER riding days for ${d.title}: best window ${best.label} at ${formatDays(best.max)} days, with dry, hot and windy days for every month.`}
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Riding weather', path: '/riding-weather/' },
+      { name: d.title, path: `/riding-weather/${location.id}/` },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/riding-weather/">Riding weather</a> / {d.title}
+    </nav>
+
+    <section class="hero" style="padding-bottom:.5rem;">
+      <p class="kicker">Riding weather · {d.country}</p>
+      <h1>Riding weather in {d.title}.</h1>
+      <p class="lede" style="max-width:66ch;">{lede}</p>
+      <div class="stats" style="margin-top:2rem;">
+        <div class="stat">
+          <span class="k">Best window</span>
+          <span class="v">{best.label}</span>
+        </div>
+        <div class="stat">
+          <span class="k">Best month</span>
+          <span class="v">{formatDays(best.max)} days</span>
+        </div>
+        <div class="stat">
+          <span class="k">Riding year</span>
+          <span class="v">{formatDays(totals.riding)} days</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="draft-banner" style="margin-top:1rem;">
+      <strong>Modelled, not measured.</strong> NASA POWER reanalysis at the grid cell nearest
+      {location.label} ({location.lat}°, {location.lon}°), {RIDING_WEATHER.period}. It is not a
+      forecast and not the station climate record in the brief. The grid is roughly 50 km, so a
+      mountain base and the coast can differ.
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The year</span>
+          <h2>Month by month.</h2>
+        </div>
+        <span class="meta">{RIDING_WEATHER.period} · modelled</span>
+      </div>
+      <p style="max-width:68ch; color:var(--muted); font-size:.94rem;">
+        Riding days are the count to plan around. Dry, hot and windy days show why a month scores
+        the way it does; the best riding month is marked below.
+      </p>
+      <RidingWeatherTable location={location} />
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <h2>What the counts say.</h2>
+        <p>
+          <strong>{best.label}</strong> is the strongest modelled window at this grid, with
+          {formatDays(best.max)} riding days. Over the year the model counts
+          {formatDays(totals.riding)} riding days,
+          {formatDays(totals.dry)} dry days, {formatDays(totals.windy)} windy days and
+          {formatDays(totals.hot)} hot days.
+        </p>
+        <p>
+          The leanest month{leanestMonths.length > 1 ? 's are' : ' is'} {leanestLabel} at
+          {formatDays(leanest)} riding days. A low count is a planning warning, not a ban: it means
+          the odds are worse, not that every day will be wet or too hot.
+        </p>
+        <p>
+          This is the weather layer, not the editorial month score. The brief's score also weighs
+          crowds, road conditions and access. Read the two together rather than treating either
+          as a verdict.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The same place</span>
+          <h2>Read it with the brief.</h2>
+        </div>
+        <a class="more" href={briefHref}>The {d.title} brief →</a>
+      </div>
+      <p style="max-width:68ch; color:var(--muted); font-size:.94rem;">
+        The <a href={briefHref}>full brief</a> carries the editorial month scores, the measured
+        station climate, the bases, the routes and the cost. The same modelled weather table sits
+        in its <a href={`${briefHref}#climate`}>climate section</a>, next to the station record it
+        should be read with.
+      </p>
+      <p style="max-width:68ch; color:var(--muted); font-size:.94rem;">
+        Want the cross-place view? The <a href="/when-to-go/">month hub</a> ranks every brief on
+        its published month scores, and the <a href="/riding-weather/">riding-weather comparison</a>
+        puts all four grids side by side.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Other grids</span>
+          <h2>Other places.</h2>
+        </div>
+        <a class="more" href="/riding-weather/">All riding weather →</a>
+      </div>
+      <div class="grid three">
+        {
+          others.map(({ location: other, best: otherBest, totals: otherTotals }) => (
+            <a class="card card--plain" href={`/riding-weather/${other.id}/`}>
+              <span class="eyebrow" style="margin-bottom:.35rem;">
+                {formatDays(otherTotals.riding)} days a year
+              </span>
+              <h3 style="margin-top:0;">{titleFor(other.id)}</h3>
+              <p style="margin:0 0 .5rem; font-weight:600;">
+                Best {otherBest.label} · {formatDays(otherBest.max)} days
+              </p>
+              <p style="margin:0; color:var(--muted); font-size:.9rem;">
+                {other.label} grid
+              </p>
+              <span class="more" style="margin-top:auto;">Open the month table →</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <h2>What this is not.</h2>
+        <p>
+          It is not a forecast, a road report or a substitute for local knowledge. It does not
+          know that a pass is closed, that a valley floods, or that an event fills every bed in
+          town. It is a way to compare the shape of a year before you read the detail. The
+          <a href={RIDING_WEATHER.sourceUrl} target="_blank" rel="noopener">
+            NASA POWER project<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          is the source; the definitions are on the <a href="/riding-weather/">comparison page</a>.
+        </p>
+      </div>
+    </section>
+
+    <nav class="weather-pager" aria-label="Riding weather pages">
+      <a href="/riding-weather/">← All riding weather</a>
+      <a href={briefHref}>Read the {d.title} brief</a>
+      <a href="/when-to-go/">The month hub →</a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .weather-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .weather-pager a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .section-head .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

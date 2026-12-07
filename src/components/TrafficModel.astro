@@ -1,0 +1,122 @@
+---
+import type { Traffic } from '../data/localInfo';
+
+interface Props {
+  traffic: Traffic;
+}
+const { traffic } = Astro.props;
+
+const hours = Array.from({ length: 24 }, (_, i) => i);
+const inPeak = (hour: number) => traffic.windows.some((w) => hour >= w.from && hour < w.to);
+const clock = (hour: number) => `${String(hour).padStart(2, '0')}:00`;
+const summary = traffic.windows.map((w) => `${w.label} ${clock(w.from)}–${clock(w.to)}`).join('; ');
+---
+
+<figure class="traffic">
+  <div class="traffic-bar" role="img" aria-label={`Weekday peak model: ${summary}`}>
+    {hours.map((hour) => <span class={inPeak(hour) ? 'on' : ''} title={`${clock(hour)}–${clock(hour + 1)}`} />)}
+  </div>
+  <div class="traffic-axis" aria-hidden="true">
+    {[0, 6, 12, 18, 24].map((hour) => <span>{String(hour).padStart(2, '0')}</span>)}
+  </div>
+
+  <ul class="traffic-windows">
+    {
+      traffic.windows.map((w) => (
+        <li>
+          <span class="dot" />
+          <strong>{w.label}</strong>
+          {clock(w.from)}–{clock(w.to)}
+        </li>
+      ))
+    }
+  </ul>
+
+  <figcaption class="traffic-cap">
+    <p>
+      <strong>Planning model, not a traffic count.</strong> {traffic.basis}
+      Source: <a href={traffic.basisSource.url} target="_blank" rel="noopener">{traffic.basisSource.label}</a>.
+    </p>
+    <p>
+      Check current conditions or counts: <a href={traffic.counts.url} target="_blank" rel="noopener">{traffic.counts.label}</a>{traffic.counts.note ? ` — ${traffic.counts.note}` : ''}
+    </p>
+    {
+      (traffic.basisSource.restricted || traffic.counts.restricted) && (
+        <p class="restricted">
+          The publisher of {traffic.basisSource.restricted ? 'the peak-window source' : 'the count series'} blocks automated
+          requests. The link is kept because it is the official source, but we could not confirm it
+          from here — open it in a browser.
+        </p>
+      )
+    }
+    <p>{traffic.note}</p>
+  </figcaption>
+</figure>
+
+<style>
+  .traffic {
+    margin: 1.4rem 0 0;
+    padding: 1.1rem 1.2rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--white, #fff);
+  }
+  .traffic-bar {
+    display: flex;
+    gap: 2px;
+    height: 16px;
+  }
+  .traffic-bar span {
+    flex: 1;
+    background: var(--line-soft);
+    border-radius: 2px;
+  }
+  .traffic-bar span.on {
+    background: var(--accent-strong);
+  }
+  .traffic-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--muted);
+  }
+  .traffic-windows {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.9rem 0 0.2rem;
+    font-size: 0.9rem;
+  }
+  .traffic-windows li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .traffic-windows .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent-strong);
+  }
+  .traffic-cap {
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .traffic-cap p {
+    margin: 0 0 0.4rem;
+  }
+  .traffic-cap p:last-child {
+    margin-bottom: 0;
+  }
+  .traffic-cap .restricted {
+    color: var(--ink);
+    border-left: 2px solid var(--accent);
+    padding-left: 0.6rem;
+  }
+</style>

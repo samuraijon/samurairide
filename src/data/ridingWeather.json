@@ -1,0 +1,438 @@
+{
+  "source": "NASA POWER daily point API",
+  "project": "NASA Langley Research Center Prediction Of Worldwide Energy Resources (POWER)",
+  "sourceUrl": "https://power.larc.nasa.gov/docs/referencing/",
+  "api": "https://power.larc.nasa.gov/api/temporal/daily/point",
+  "serviceVersion": "v2.10.5",
+  "accessed": "2026-12-06",
+  "period": "2015–2024",
+  "grid": "native NASA POWER meteorology grid (MERRA-2 / GEOS-IT), roughly 0.5° × 0.625°",
+  "definition": {
+    "dry": "daily precipitation < 1 mm",
+    "hot": "daily maximum temperature ≥ 30 °C",
+    "windy": "mean wind at 2 m ≥ 8 m/s",
+    "riding": "dry, daily maximum 5–28 °C (our definition, not a forecast)"
+  },
+  "locations": {
+    "taiwan": {
+      "label": "Taipei",
+      "lat": 25.033,
+      "lon": 121.5654,
+      "months": [
+        {
+          "month": 1,
+          "name": "January",
+          "dryDays": 15.4,
+          "hotDays": 0,
+          "windyDays": 1.2,
+          "ridingDays": 15.4
+        },
+        {
+          "month": 2,
+          "name": "February",
+          "dryDays": 13.2,
+          "hotDays": 0,
+          "windyDays": 1.1,
+          "ridingDays": 13.2
+        },
+        {
+          "month": 3,
+          "name": "March",
+          "dryDays": 13,
+          "hotDays": 0,
+          "windyDays": 0.3,
+          "ridingDays": 12.4
+        },
+        {
+          "month": 4,
+          "name": "April",
+          "dryDays": 12.3,
+          "hotDays": 0.4,
+          "windyDays": 0.1,
+          "ridingDays": 11.2
+        },
+        {
+          "month": 5,
+          "name": "May",
+          "dryDays": 8,
+          "hotDays": 3.7,
+          "windyDays": 0,
+          "ridingDays": 4.2
+        },
+        {
+          "month": 6,
+          "name": "June",
+          "dryDays": 6,
+          "hotDays": 10.8,
+          "windyDays": 0.1,
+          "ridingDays": 0.4
+        },
+        {
+          "month": 7,
+          "name": "July",
+          "dryDays": 12.8,
+          "hotDays": 17.9,
+          "windyDays": 1.6,
+          "ridingDays": 0.2
+        },
+        {
+          "month": 8,
+          "name": "August",
+          "dryDays": 8.4,
+          "hotDays": 15.5,
+          "windyDays": 1.1,
+          "ridingDays": 0
+        },
+        {
+          "month": 9,
+          "name": "September",
+          "dryDays": 9.5,
+          "hotDays": 4.3,
+          "windyDays": 2.4,
+          "ridingDays": 2.7
+        },
+        {
+          "month": 10,
+          "name": "October",
+          "dryDays": 13.8,
+          "hotDays": 0.1,
+          "windyDays": 1.8,
+          "ridingDays": 11.9
+        },
+        {
+          "month": 11,
+          "name": "November",
+          "dryDays": 12.2,
+          "hotDays": 0,
+          "windyDays": 0.5,
+          "ridingDays": 11.8
+        },
+        {
+          "month": 12,
+          "name": "December",
+          "dryDays": 14.4,
+          "hotDays": 0,
+          "windyDays": 2.8,
+          "ridingDays": 14.4
+        }
+      ],
+      "apiUrl": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,T2M_MAX,WS2M&community=RE&longitude=121.5654&latitude=25.033&start=20150101&end=20241231&format=JSON",
+      "sourceResolution": "MERRA2"
+    },
+    "south-east-queensland": {
+      "label": "Brisbane",
+      "lat": -27.4698,
+      "lon": 153.0251,
+      "months": [
+        {
+          "month": 1,
+          "name": "January",
+          "dryDays": 17.4,
+          "hotDays": 10.3,
+          "windyDays": 0,
+          "ridingDays": 2
+        },
+        {
+          "month": 2,
+          "name": "February",
+          "dryDays": 13.9,
+          "hotDays": 8.2,
+          "windyDays": 0.1,
+          "ridingDays": 2.9
+        },
+        {
+          "month": 3,
+          "name": "March",
+          "dryDays": 13.4,
+          "hotDays": 4.3,
+          "windyDays": 0,
+          "ridingDays": 5.9
+        },
+        {
+          "month": 4,
+          "name": "April",
+          "dryDays": 19.9,
+          "hotDays": 0.3,
+          "windyDays": 0,
+          "ridingDays": 18.1
+        },
+        {
+          "month": 5,
+          "name": "May",
+          "dryDays": 21.2,
+          "hotDays": 0,
+          "windyDays": 0,
+          "ridingDays": 21.1
+        },
+        {
+          "month": 6,
+          "name": "June",
+          "dryDays": 22.2,
+          "hotDays": 0,
+          "windyDays": 0,
+          "ridingDays": 22.2
+        },
+        {
+          "month": 7,
+          "name": "July",
+          "dryDays": 24.5,
+          "hotDays": 0,
+          "windyDays": 0,
+          "ridingDays": 24.5
+        },
+        {
+          "month": 8,
+          "name": "August",
+          "dryDays": 26.5,
+          "hotDays": 0.3,
+          "windyDays": 0,
+          "ridingDays": 25.9
+        },
+        {
+          "month": 9,
+          "name": "September",
+          "dryDays": 23.6,
+          "hotDays": 0.9,
+          "windyDays": 0,
+          "ridingDays": 21.7
+        },
+        {
+          "month": 10,
+          "name": "October",
+          "dryDays": 20.5,
+          "hotDays": 2.2,
+          "windyDays": 0,
+          "ridingDays": 16.1
+        },
+        {
+          "month": 11,
+          "name": "November",
+          "dryDays": 20,
+          "hotDays": 6.6,
+          "windyDays": 0,
+          "ridingDays": 10.7
+        },
+        {
+          "month": 12,
+          "name": "December",
+          "dryDays": 18,
+          "hotDays": 8.1,
+          "windyDays": 0.2,
+          "ridingDays": 6.6
+        }
+      ],
+      "apiUrl": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,T2M_MAX,WS2M&community=RE&longitude=153.0251&latitude=-27.4698&start=20150101&end=20241231&format=JSON",
+      "sourceResolution": "MERRA2"
+    },
+    "mallorca": {
+      "label": "Palma de Mallorca",
+      "lat": 39.5696,
+      "lon": 2.6502,
+      "months": [
+        {
+          "month": 1,
+          "name": "January",
+          "dryDays": 23.6,
+          "hotDays": 0,
+          "windyDays": 3.6,
+          "ridingDays": 23.6
+        },
+        {
+          "month": 2,
+          "name": "February",
+          "dryDays": 22.6,
+          "hotDays": 0,
+          "windyDays": 2.4,
+          "ridingDays": 22.6
+        },
+        {
+          "month": 3,
+          "name": "March",
+          "dryDays": 22.9,
+          "hotDays": 0,
+          "windyDays": 3.1,
+          "ridingDays": 22.9
+        },
+        {
+          "month": 4,
+          "name": "April",
+          "dryDays": 23,
+          "hotDays": 0,
+          "windyDays": 1.1,
+          "ridingDays": 23
+        },
+        {
+          "month": 5,
+          "name": "May",
+          "dryDays": 24.4,
+          "hotDays": 0,
+          "windyDays": 0.1,
+          "ridingDays": 24.4
+        },
+        {
+          "month": 6,
+          "name": "June",
+          "dryDays": 24.8,
+          "hotDays": 0.9,
+          "windyDays": 0,
+          "ridingDays": 21
+        },
+        {
+          "month": 7,
+          "name": "July",
+          "dryDays": 28.8,
+          "hotDays": 7.8,
+          "windyDays": 0,
+          "ridingDays": 8.6
+        },
+        {
+          "month": 8,
+          "name": "August",
+          "dryDays": 25.9,
+          "hotDays": 8.5,
+          "windyDays": 0,
+          "ridingDays": 4.7
+        },
+        {
+          "month": 9,
+          "name": "September",
+          "dryDays": 18.3,
+          "hotDays": 0.7,
+          "windyDays": 0.5,
+          "ridingDays": 14.6
+        },
+        {
+          "month": 10,
+          "name": "October",
+          "dryDays": 20.6,
+          "hotDays": 0,
+          "windyDays": 0.8,
+          "ridingDays": 20.6
+        },
+        {
+          "month": 11,
+          "name": "November",
+          "dryDays": 19.2,
+          "hotDays": 0,
+          "windyDays": 3,
+          "ridingDays": 19.2
+        },
+        {
+          "month": 12,
+          "name": "December",
+          "dryDays": 23.5,
+          "hotDays": 0,
+          "windyDays": 2.7,
+          "ridingDays": 23.5
+        }
+      ],
+      "apiUrl": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,T2M_MAX,WS2M&community=RE&longitude=2.6502&latitude=39.5696&start=20150101&end=20241231&format=JSON",
+      "sourceResolution": "MERRA2"
+    },
+    "girona": {
+      "label": "Girona Airport",
+      "lat": 41.901,
+      "lon": 2.7605,
+      "months": [
+        {
+          "month": 1,
+          "name": "January",
+          "dryDays": 25.9,
+          "hotDays": 0,
+          "windyDays": 0,
+          "ridingDays": 25
+        },
+        {
+          "month": 2,
+          "name": "February",
+          "dryDays": 22,
+          "hotDays": 0,
+          "windyDays": 0,
+          "ridingDays": 21.6
+        },
+        {
+          "month": 3,
+          "name": "March",
+          "dryDays": 22.7,
+          "hotDays": 0,
+          "windyDays": 0,
+          "ridingDays": 22.7
+        },
+        {
+          "month": 4,
+          "name": "April",
+          "dryDays": 21.8,
+          "hotDays": 0,
+          "windyDays": 0,
+          "ridingDays": 21.7
+        },
+        {
+          "month": 5,
+          "name": "May",
+          "dryDays": 21.8,
+          "hotDays": 0.8,
+          "windyDays": 0,
+          "ridingDays": 19.8
+        },
+        {
+          "month": 6,
+          "name": "June",
+          "dryDays": 21.2,
+          "hotDays": 6.7,
+          "windyDays": 0,
+          "ridingDays": 9.7
+        },
+        {
+          "month": 7,
+          "name": "July",
+          "dryDays": 25.2,
+          "hotDays": 19.1,
+          "windyDays": 0,
+          "ridingDays": 3.2
+        },
+        {
+          "month": 8,
+          "name": "August",
+          "dryDays": 23.8,
+          "hotDays": 17.8,
+          "windyDays": 0,
+          "ridingDays": 2.9
+        },
+        {
+          "month": 9,
+          "name": "September",
+          "dryDays": 21,
+          "hotDays": 2.2,
+          "windyDays": 0,
+          "ridingDays": 15.5
+        },
+        {
+          "month": 10,
+          "name": "October",
+          "dryDays": 22.5,
+          "hotDays": 0.1,
+          "windyDays": 0,
+          "ridingDays": 21.2
+        },
+        {
+          "month": 11,
+          "name": "November",
+          "dryDays": 22.4,
+          "hotDays": 0,
+          "windyDays": 0,
+          "ridingDays": 22.4
+        },
+        {
+          "month": 12,
+          "name": "December",
+          "dryDays": 26.7,
+          "hotDays": 0,
+          "windyDays": 0,
+          "ridingDays": 26.6
+        }
+      ],
+      "apiUrl": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,T2M_MAX,WS2M&community=RE&longitude=2.7605&latitude=41.901&start=20150101&end=20241231&format=JSON",
+      "sourceResolution": "MERRA2"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+---
+import type { Fact } from '../data/localInfo';
+
+interface Props {
+  facts: Fact[];
+  stay?: { text: string; source: string };
+}
+const { facts, stay } = Astro.props;
+---
+
+<ul class="around">
+  {
+    facts.map((fact) => (
+      <li>
+        <strong>{fact.label}.</strong> {fact.text}{' '}
+        <a href={fact.source} target="_blank" rel="noopener" class="src">source</a>
+      </li>
+    ))
+  }
+  {
+    stay && (
+      <li>
+        <strong>Where the beds are.</strong> {stay.text}{' '}
+        <a href={stay.source} target="_blank" rel="noopener" class="src">source</a>
+      </li>
+    )
+  }
+</ul>
+<p class="cap" style="margin-top:.8rem; max-width:74ch;">
+  Transport and accommodation notes come from Wikivoyage (CC BY-SA 4.0). They are a snapshot of
+  a wiki, not a timetable: confirm fares, bike carriage and opening times with the operator.
+</p>
+
+<style>
+  .around {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+    max-width: 74ch;
+  }
+  .around li {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.55;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .around li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .around strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .src {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+</style>

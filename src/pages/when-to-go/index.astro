@@ -1,0 +1,396 @@
+---
+import Base from '../../layouts/Base.astro';
+import MonthNav from '../../components/MonthNav.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbs } from '../../lib/seo';
+import { MONTHS, monthGuide, monthCell, bestWindowFor, type MonthEntry } from '../../lib/monthGuide';
+
+const destinations = (await getCollection('destinations')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+
+const guides = MONTHS.map((month) => ({
+  month,
+  entries: monthGuide(destinations, month.index),
+}));
+
+const topOf = (entries: MonthEntry[]) =>
+  entries.filter((entry) => entry.hasBasis).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
+
+const currentIndex = new Date().getMonth() + 1;
+const current = guides.find((guide) => guide.month.index === currentIndex)!;
+const currentTop = topOf(current.entries);
+const currentScore = currentTop[0]?.score ?? null;
+const currentNames = currentTop
+  .filter((entry) => entry.score === currentScore)
+  .map((entry) => entry.destination.data.title);
+const currentLine =
+  currentNames.length === 0
+    ? `No destination has a scored month for ${current.month.name} yet.`
+    : currentNames.length === 1
+      ? `${currentNames[0]} scores highest for ${current.month.name} at ${currentScore}/5.`
+      : `${currentNames.slice(0, -1).join(', ')} and ${currentNames.at(-1)} share the top score for ${current.month.name} at ${currentScore}/5.`;
+
+const windows = destinations.map((destination) => ({
+  destination,
+  window: bestWindowFor(destination),
+}));
+
+const windowCopy = (window: ReturnType<typeof bestWindowFor>) => {
+  if (window.max === null) return 'No month scores in the brief yet.';
+  if (!window.hasWorkableWindow)
+    return `The best available score is ${window.max}/5 (${window.label}); no workable window is scored yet.`;
+  return `Best window: ${window.label} at ${window.max}/5.`;
+};
+
+const totalScores = destinations.length * MONTHS.length;
+---
+
+<Base
+  title="Where to ride by month — reverse seasonality across the briefs | samuraibike"
+  description="Pick the month first: all four cycling briefs ranked for every month of the year, from the scores they already publish, with the reason and the station climate record behind each score."
+  jsonLd={breadcrumbs(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Where to ride by month', path: '/when-to-go/' },
+    ],
+    Astro.site
+  )}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Where to ride by month</nav>
+    <section class="hero" style="padding-bottom:.5rem;">
+      <p class="kicker">Reverse seasonality</p>
+      <h1>Pick the month. See where to ride.</h1>
+      <p class="lede" style="max-width:66ch;">
+        Most guides start with a place. This one starts with the thing that is actually fixed: when
+        you can travel. Every month is ranked from the scores already published in the four briefs
+        — no separate copy, no second scoring system.
+      </p>
+      <div class="stats" style="margin-top:2rem;">
+        <div class="stat"><span class="k">Months</span><span class="v">{MONTHS.length}</span></div>
+        <div class="stat"><span class="k">Briefs</span><span class="v">{destinations.length}</span></div>
+        <div class="stat"><span class="k">Month scores compared</span><span class="v">{totalScores}</span></div>
+      </div>
+    </section>
+
+    <MonthNav />
+
+    <section class="now-card" aria-labelledby="now-heading">
+      <span class="eyebrow">This month · {current.month.name}</span>
+      <h2 id="now-heading">{currentLine}</h2>
+      <p style="color:var(--muted); margin-bottom:1rem;">
+        The full ranking, the reason and the climate record are on the month page.
+      </p>
+      <a class="btn" href={`/when-to-go/${current.month.slug}/`}>Open {current.month.name} →</a>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Start with a month</span>
+          <h2>Twelve doors.</h2>
+        </div>
+        <a class="more" href="/when/">The month planner →</a>
+      </div>
+      <div class="grid four month-grid">
+        {
+          guides.map(({ month, entries }) => {
+            const leaders = topOf(entries);
+            const topScore = leaders[0]?.score ?? null;
+            const names = leaders
+              .filter((entry) => entry.score === topScore)
+              .map((entry) => entry.destination.data.title);
+            return (
+              <a class:list={['card', 'card--plain', 'month-card', { 'is-now': month.index === currentIndex }]} href={`/when-to-go/${month.slug}/`}>
+                <span class="meta">{month.index === currentIndex ? 'This month' : month.name}</span>
+                <h3 style="margin:.25rem 0 .4rem;">{month.name}</h3>
+                <p style="margin:0; color:var(--muted); font-size:.9rem;">
+                  {names.length > 0 ? `${names.join(' / ')} · ${topScore}/5` : 'Not scored yet'}
+                </p>
+              </a>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The whole year</span>
+          <h2>The season shift, in one grid.</h2>
+        </div>
+        <span class="meta">Swipe the table on a phone</span>
+      </div>
+      <p style="max-width:68ch; color:var(--muted); font-size:.94rem;">
+        Every cell is the score published in that destination's brief for that month. A ringed cell
+        is the destination's own best-scoring window. The grid is generated from the same arrays the
+        briefs render — it cannot drift from them.
+      </p>
+      <div class="season-scroll">
+        <table class="season-table">
+          <caption class="sr-only">
+            Month scores for each briefed destination, January to December, with each destination's
+            best window ringed
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Month</th>
+              {
+                destinations.map((destination) => {
+                  const window = bestWindowFor(destination);
+                  return (
+                    <th scope="col">
+                      <a href={`/destinations/${destination.data.path}/`}>{destination.data.title}</a>
+                      <span class="best-window">
+                        Best {window.label} · {window.max ?? '—'}/5
+                      </span>
+                    </th>
+                  );
+                })
+              }
+            </tr>
+          </thead>
+          <tbody>
+            {
+              MONTHS.map((month) => (
+                <tr>
+                  <th scope="row"><a href={`/when-to-go/${month.slug}/`}>{month.name}</a></th>
+                  {destinations.map((destination) => {
+                    const cell = monthCell(destination, month.index);
+                    return (
+                      <td
+                        class:list={[
+                          'season-cell',
+                          cell.band ? `tone-${cell.band.tone}` : 'is-missing',
+                          { 'is-best': cell.isBest },
+                        ]}
+                      >
+                        {cell.score !== null ? (
+                          <>
+                            <span aria-hidden="true">{cell.score}</span>
+                            <span class="sr-only">Score {cell.score} of 5. {cell.isBest ? 'Best window. ' : ''}{cell.band?.label ?? 'Scored'}</span>
+                          </>
+                        ) : (
+                          <>
+                            <span aria-hidden="true">—</span>
+                            <span class="sr-only">Not scored</span>
+                          </>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="season-legend" role="group" aria-label="Score legend">
+        <span><i class="swatch tone-prime"></i> 5 Prime</span>
+        <span><i class="swatch tone-very-good"></i> 4 Very good</span>
+        <span><i class="swatch tone-workable"></i> 3 Workable</span>
+        <span><i class="swatch tone-poor"></i> 2 Poor</span>
+        <span><i class="swatch tone-no-go"></i> 0–1 Do not go</span>
+        <span><i class="swatch is-best-swatch"></i> best window</span>
+      </div>
+      <p class="cap" style="margin:1rem 0 0; max-width:70ch;">
+        This grid is the editorial score. For the measured NASA POWER riding-day counts behind
+        each climate section, open the <a href="/riding-weather/">riding-weather planner</a>.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Each place's window</span>
+          <h2>When each brief says to go.</h2>
+        </div>
+      </div>
+      <div class="grid four">
+        {
+          windows.map(({ destination, window }) => (
+            <a class="card card--plain" href={`/destinations/${destination.data.path}/`}>
+              <span class="meta">{destination.data.country}</span>
+              <h3 style="margin:.25rem 0 .4rem;">{destination.data.title}</h3>
+              <p style="margin:0 0 .5rem; font-weight:600;">{window.label} · {window.max ?? '—'}/5</p>
+              <p style="margin:0; color:var(--muted); font-size:.9rem;">{windowCopy(window)}</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <h2>How these pages are generated</h2>
+        <ul>
+          <li><strong>One source of truth.</strong> The score and the month note are read from each
+            destination brief at build time. These pages hold no separate month copy, so a corrected
+            score changes the ranking, the matrix and the month page together.</li>
+          <li><strong>A score is never shown alone.</strong> Every entry carries its band, the note
+            explaining it, the month's station climate record and a link to the brief it came from.</li>
+          <li><strong>No basis, no ranking.</strong> If a brief has no note for a month, or no score,
+            that destination is not ranked for the month. The page says so explicitly.</li>
+          <li><strong>Ties stay tied.</strong> Destinations with the same score share a rank; there
+            is no invented tie-breaker.</li>
+          <li><strong>Research, not a ridden report.</strong> All four briefs are drafts and no
+            destination has a verified date yet. Climate figures are station normals, not a
+            forecast.</li>
+        </ul>
+        <p>
+          Read <a href="/when/">the full month planner</a> for every destination's note in one view,
+          or <a href="/compare/">compare the briefs side by side</a> on cost, access and route
+          coverage.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .now-card {
+    margin: 0 0 2rem;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+  .now-card h2 {
+    max-width: 30ch;
+    margin-bottom: 0.5rem;
+  }
+  .month-card.is-now {
+    border-color: var(--accent-strong);
+  }
+  .season-scroll {
+    position: relative;
+    overflow-x: auto;
+    margin: 1.4rem 0 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+  }
+  .season-table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 700px;
+    font-size: 0.92rem;
+  }
+  .season-table th,
+  .season-table td {
+    text-align: left;
+    vertical-align: middle;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .season-table thead th {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--ink);
+    vertical-align: bottom;
+  }
+  .season-table thead th a {
+    display: block;
+    font-size: 0.88rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .season-table thead th a:hover {
+    text-decoration: underline;
+  }
+  .season-table tbody th {
+    font-weight: 600;
+    font-size: 0.86rem;
+    width: 130px;
+  }
+  .best-window {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+  }
+  .season-cell {
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .season-cell span:first-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 6px;
+    background: inherit;
+  }
+  .tone-prime {
+    background: #2e5f94;
+    color: #fff;
+  }
+  .tone-very-good {
+    background: #7fa9d4;
+    color: var(--ink);
+  }
+  .tone-workable {
+    background: #a9c8e6;
+    color: var(--ink);
+  }
+  .tone-poor {
+    background: #cfe2f3;
+    color: var(--ink);
+  }
+  .tone-no-go {
+    background: #55697c;
+    color: #fff;
+  }
+  .is-missing {
+    background: transparent;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+  }
+  .is-best {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+  .season-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .season-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .swatch {
+    display: inline-block;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 3px;
+  }
+  .is-best-swatch {
+    border: 2px solid var(--ink);
+    background: transparent;
+  }
+  @media (max-width: 860px) {
+    .season-table tbody th {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      width: 100px;
+      background: var(--white);
+    }
+  }
+</style>

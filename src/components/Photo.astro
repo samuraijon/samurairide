@@ -1,4 +1,6 @@
 ---
+import photoSizes from '../data/photoSizes.json';
+
 interface Props {
   photo: {
     src: string;
@@ -15,17 +17,37 @@ interface Props {
 }
 
 const { photo, priority = false, ratio = '16-10', caption = true } = Astro.props;
+
+type Size = {
+  width: number;
+  height: number;
+  variants: { width: number; src: string }[];
+};
+
+const sizes = photoSizes.images as Record<string, Size | undefined>;
+const meta = sizes[photo.src];
+const srcset = meta?.variants.map((variant) => `${variant.src} ${variant.width}w`).join(', ');
+const IMAGE_SIZES = '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 640px';
 ---
 
 <figure class={`photo photo--${ratio}`}>
   <div class="photo-frame">
-    <img
-      src={photo.src}
-      alt={photo.alt}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
-      fetchpriority={priority ? 'high' : undefined}
-    />
+    <picture>
+      {
+        srcset && (
+          <source type="image/webp" srcset={srcset} sizes={IMAGE_SIZES} />
+        )
+      }
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        width={meta?.width}
+        height={meta?.height}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={priority ? 'high' : undefined}
+      />
+    </picture>
     {
       photo.location && (
         <span class="locpill">

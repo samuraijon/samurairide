@@ -1,0 +1,301 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Map from '../../../components/Map.astro';
+import WikiFooter from '../../../components/WikiFooter.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { breadcrumbs } from '../../../lib/seo';
+import {
+  activitiesInCountry,
+  basePath,
+  getBasesSafe,
+  type BaseEntry,
+} from '../../../lib/bases';
+import { localInfoFor } from '../../../data/localInfo';
+
+export async function getStaticPaths() {
+  const destinations = await getCollection('destinations');
+  const valid = new Set(destinations.map((destination) => destination.id));
+  const bases = await getBasesSafe();
+  return bases
+    .filter((entry) => valid.has(entry.data.destination))
+    .map((entry) => ({
+      params: { destination: entry.data.destination, base: entry.data.slug },
+      props: { entry },
+    }));
+}
+
+interface Props {
+  entry: BaseEntry;
+}
+
+const { entry } = Astro.props;
+const b = entry.data;
+const { Content } = await render(entry);
+
+const destinations = await getCollection('destinations');
+const dest = destinations.find((destination) => destination.id === b.destination)!;
+
+const allBases = (await getBasesSafe())
+  .filter((base) => base.data.destination === b.destination)
+  .sort((a, c) => a.data.title.localeCompare(c.data.title));
+const index = allBases.findIndex((base) => base.id === entry.id);
+const previous = index > 0 ? allBases[index - 1] : null;
+const next = index >= 0 && index < allBases.length - 1 ? allBases[index + 1] : null;
+
+const routes = (await getCollection('routes'))
+  .filter((route) => route.data.destination === b.destination)
+  .sort((a, c) => a.data.difficulty - c.data.difficulty);
+const climbs = (await getCollection('climbs')).filter(
+  (climb) => climb.data.destination === b.destination
+);
+const info = localInfoFor(b.destination);
+const detail = info?.bases?.find(
+  (candidate) =>
+    candidate.name.toLowerCase().includes(b.title.toLowerCase()) ||
+    b.title.toLowerCase().includes(candidate.name.toLowerCase())
+);
+const activities = activitiesInCountry(b.country);
+
+const baseMap = {
+  center: [b.lat, b.lng] as [number, number],
+  zoom: 11,
+  places: [{ type: 'base', name: b.title, lat: b.lat, lng: b.lng, note: b.summary }],
+  line: [] as [number, number][],
+};
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Bases', path: '/bases/' },
+  { name: dest.data.title, path: `/destinations/${dest.data.path}/` },
+  { name: b.title, path: basePath(entry) },
+];
+---
+
+<Base
+  title={`${b.title} — cycling base in ${b.country} | samuraibike`}
+  description={b.summary}
+  noindex={b.noindex || dest.data.noindex}
+  ogType="article"
+  jsonLd={breadcrumbs(crumbs, Astro.site)}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/bases/">Bases</a> /
+      <a href={`/destinations/${dest.data.path}/`}>{dest.data.title}</a> / {b.title}
+    </nav>
+
+    <section class="hero" style="padding-bottom:.5rem;">
+      <p class="kicker">Base · {b.region ? `${b.region} · ` : ''}{b.country}</p>
+      <h1>{b.title}</h1>
+      <p class="lede" style="max-width:64ch;">{b.summary}</p>
+      <p>
+        <a class="more" href={`/destinations/${dest.data.path}/`}>The {dest.data.title} brief →</a>
+      </p>
+      <div class="stats" style="margin-top:2rem;">
+        <div class="stat"><span class="k">Country</span><span class="v">{b.country}</span></div>
+        <div class="stat">
+          <span class="k">Recorded activities</span>
+          <span class="v">{activities ? activities.toLocaleString('en-GB') : '—'}</span>
+        </div>
+        <div class="stat">
+          <span class="k">Price band</span>
+          <span class="v" style="font-size:1.2rem; line-height:1.3;">{b.priceBand ?? 'Not recorded yet'}</span>
+        </div>
+      </div>
+    </section>
+
+    {
+      b.noindex && (
+        <div class="draft-banner">
+          <strong>Working base page.</strong> This place is in the ridden record but the practical
+          details are still being checked. It is not in the sitemap yet.
+          {
+            import.meta.env.DEV && (
+              <>
+                {' '}
+                <a href={`/admin/?page=bases/${entry.id}`}>Add notes in the content admin</a>.
+              </>
+            )
+          }
+        </div>
+      )
+    }
+
+    {
+      activities > 0 && (
+        <div class="ridden-strip">
+          <span class="k">Ridden record</span>
+          <span class="v">{activities.toLocaleString('en-GB')} activities in {b.country}</span>
+          <span class="meta">Country total, not a base-only count</span>
+        </div>
+      )
+    }
+
+    <section class="section">
+      <div class="prose">
+        <h2>Why base here.</h2>
+        <p>{b.why}</p>
+        <Content />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Where it is</span>
+          <h2>{b.title} at a glance.</h2>
+        </div>
+        <span class="meta">{b.lat.toFixed(4)}°, {b.lng.toFixed(4)}°</span>
+      </div>
+      <Map
+        map={baseMap}
+        title={`${b.title} base map`}
+        caption="Approximate base location for planning. Confirm the exact address, bike storage and opening hours before you book."
+        height={360}
+      />
+    </section>
+
+    {
+      routes.length > 0 || climbs.length > 0 ? (
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">From this brief</span>
+              <h2>Routes and climbs in {dest.data.title}.</h2>
+            </div>
+            <a class="more" href="/routes/">All routes →</a>
+          </div>
+          {routes.length > 0 && (
+            <div class="grid">
+              {routes.map((route) => (
+                <a class="card card--plain" href={`/routes/${route.id}/`}>
+                  <span class="eyebrow" style="margin-bottom:.35rem;">
+                    {route.data.surface} · {route.data.distanceKm} km
+                  </span>
+                  <h3 style="margin-top:0;">{route.data.title}</h3>
+                  <p style="color:var(--muted); margin:0; font-size:.92rem;">{route.data.summary}</p>
+                  <span class="more" style="margin-top:auto;">Route card →</span>
+                </a>
+              ))}
+            </div>
+          )}
+          {climbs.length > 0 && (
+            <ul class="list-clean" style="margin-top:1.2rem;">
+              {climbs.map((climb) => (
+                <li>
+                  <a href={`/climbs/${climb.id}/`}><strong>{climb.data.title}</strong></a>
+                  <span style="font-size:.86rem; color:var(--muted);">
+                    {climb.data.lengthKm} km · {climb.data.avgGrade}% avg · {climb.data.summitM} m
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : (
+        <section class="section">
+          <div class="prose">
+            <h2>Routes and climbs.</h2>
+            <p>
+              No route or climb card is published for this base yet. The {dest.data.title} brief
+              keeps the route ladder rather than inventing one here.
+            </p>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Practical</span>
+          <h2>Sleep and bikes.</h2>
+        </div>
+        <a class="more" href={`/destinations/${dest.data.path}/#stay`}>Where to sleep →</a>
+      </div>
+      <div class="grid two">
+        <div class="card card--plain">
+          <h3 style="margin-top:0;">Sleep</h3>
+          <p style="color:var(--muted);">
+            {b.priceBand ?? 'No price band is recorded for this base yet.'}
+          </p>
+          <p style="font-size:.9rem; color:var(--muted); margin-bottom:0;">
+            {detail?.stay?.text ?? 'No first-hand stay note yet. The parent brief explains why there are no invented hotel picks.'}
+          </p>
+        </div>
+        <div class="card card--plain">
+          <h3 style="margin-top:0;">Bikes</h3>
+          <p style="color:var(--muted); margin-bottom:0;">
+            {b.bikeStorage ?? 'Bike storage has not been checked for this base yet. Ask before booking.'}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <h2>Read it with the brief.</h2>
+        <p>
+          The <a href={`/destinations/${dest.data.path}/`}>{dest.data.title} brief</a> carries the
+          month scores, the airport and transfer, the route ladder, the other bases and the cost.
+          This page is the base detail; the brief is the trip.
+        </p>
+        <p>
+          <a class="more" href={`/destinations/${dest.data.path}/`}>Open the {dest.data.title} brief →</a>
+        </p>
+      </div>
+    </section>
+
+    <WikiFooter collection="bases" id={entry.id} title={b.title} />
+
+    {
+      import.meta.env.DEV && (
+        <p class="cap" style="margin-top:1rem;">
+          <a href={`/admin/?page=bases/${entry.id}`}>Edit this base in the content admin →</a>
+        </p>
+      )
+    }
+
+    <nav class="base-pager" aria-label="Base pages">
+      <a href="/bases/">← All bases</a>
+      {previous ? (
+        <a href={basePath(previous)}>← {previous.data.title}</a>
+      ) : (
+        <span aria-hidden="true"></span>
+      )}
+      {next ? (
+        <a href={basePath(next)}>{next.data.title} →</a>
+      ) : (
+        <span aria-hidden="true"></span>
+      )}
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .base-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .base-pager a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .base-pager .more,
+  .crumbs a {
+    min-height: 44px;
+  }
+  .ridden-strip .meta {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+</style>
