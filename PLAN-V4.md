@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 8 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
+> **QMS-DOC-001** · rev 9 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -19,6 +19,7 @@
 | 6 | 2026-12-07 | QMS §20, release gate §15, design inputs §9, Q phases §14 | AUD-001 | CR-002 |
 | 7 | 2026-12-07 | Restoration programme §21, durability §22, analysis catalogue §23, PR-007, route-geometry gate | Prior build lost uncommitted | CR-003, AUD-002 |
 | 8 | 2026-12-07 | Kit Index branch §24, results and physiology datasets §25 | Owner supplied the kit encyclopedia | CR-004, AUD-003 |
+| 9 | 2026-12-07 | §26 kit image archive: store the file, not just the hex | Primary colour alone cannot answer a secondary-colour question | CR-005 |
 
 ---
 
@@ -596,3 +597,33 @@ The request was for stage winners, placements, and ride-level data (heart rate, 
 **Garmin and in-race FIT files: no public source exists.** Garmin does not publish race files, teams do not release them, and Strava Metro is aggregated counts with redistribution restrictions. Saying so is the honest end state; it is recorded here so it is not chased a fourth time.
 
 **Placements before 2010** are the one gap a licence can close: the Mendeley set covers 2010–2020 across disciplines, and ProCyclingStats remains the only complete route for 1903–2009 — Class D, licence enquiry, not a scrape.
+
+---
+
+## 26. Kit image archive — store the artefact, not the summary
+
+`DT-002` measured a dominant hex per jersey. That answers "what colour is this team" and nothing else. A jersey has a primary, a secondary, often trim and a sponsor block; a skinsuit has a different distribution from a road jersey; and the palette depends on the quantiser. Any of those questions needs the pixels, and the pixels were thrown away.
+
+**Rule (CR-005): an image is stored before it is measured.** `data/raw/kit-images/` holds every file; `data/derived/kit-palettes.csv` holds 8 ranked colours per file with area share, saturation and lightness. So the measurement can be redone — different palette size, different colour space, a crop to the torso, a filter for saturated pixels only — without re-crawling and without depending on a source that may have changed.
+
+| | |
+|---|---|
+| Script | `scripts/kit_archive.py` |
+| Images | `data/raw/kit-images/<sha1-16>.<ext>` — original when ≤ 2.5 MB, else a 1400 px render |
+| Per-image record | `data/derived/kit-images.csv`: sha1, dimensions, MIME, bytes, whether original or render, licence, artist, description, retrieval date |
+| Per-colour record | `data/derived/kit-palettes.csv`: path, rank 1–8, hex, share, saturation, lightness |
+
+**Licence gate.** A file is downloaded only if its Commons licence is CC0, public domain, CC BY or CC BY-SA. Fair-use and non-free files are refused at the metadata step, before any bytes are fetched — the same rule as `PR-004`, applied at the download rather than at the citation.
+
+**Breadth.** Commons holds far more than the categories suggest: `Category:Cycling team jerseys` 54 files, `Category:Cycling jerseys` 61, `Category:Cycling clothing` 55, and a file-namespace search for "cycling jersey" returns **4,773** hits, "maillot jaune jersey" 320, "cycling kit" 603. The crawl takes categories first, then search, deduplicated by title, and stops at `--limit`.
+
+**What the archive makes possible that `DT-002` could not:**
+
+1. **Secondary colour** per jersey, by area share — rank 2 and 3 of the palette.
+2. **Colour count** and balance: two-colour kits against busy sponsor-covered kits.
+3. **Saturation and lightness** as separate axes, so "navy" and "black" stop collapsing.
+4. **Second pass without the internet**: re-quantise, crop, or mask the background from the stored file.
+
+**Known gaps.** Non-bitmap and document-format files (DJVU, PDF) are skipped by the image filter; a first 10-file trial kept 6 and skipped 4 without recording why. The skip reason must be logged before the full run, or the archive silently under-reports its own coverage — recorded as a to-do, not claimed as done.
+
+**Team logos are a separate problem.** Most professional team marks on Wikipedia are hosted as non-free fair-use files and will be refused by the gate. Free-licensed logos (simple geometric marks on Commons) are admissible; the rest can only be described in words, never stored. That asymmetry is a finding about the record, not a failure of the crawl.
