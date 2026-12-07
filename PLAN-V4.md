@@ -1,6 +1,8 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 6 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
+> **QMS-DOC-001** · rev 7 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
+>
+> Rev 7 adds the restoration programme (§21), durability (§22) and the analysis catalogue (§23) after the loss of the prior build (`NC-004`).
 
 *Master plan. Supersedes `PLAN-GRAPHS.md` (v2, kept for the audit trail). v3 existed only in chat and was never committed; its branch merge and topic map are folded in below.*
 
@@ -13,6 +15,7 @@
 | 4 | 2026-12-07 | Sourcing doctrine, cyclotourism placement, Study template | Source research | — |
 | 5 | 2026-12-07 | The Soup, race-data audit, sportives, as-ran distance rule | Distance discrepancy | NC-001 |
 | 6 | 2026-12-07 | QMS §20, release gate §15, design inputs §9, Q phases §14 | AUD-001 | CR-002 |
+| 7 | 2026-12-07 | Restoration programme §21, durability §22, analysis catalogue §23, PR-007, route-geometry gate | Prior build lost uncommitted | CR-003, AUD-002 |
 
 ---
 
@@ -379,6 +382,9 @@ Passing this list produces a `PG` record with the site version, data version and
 - Old running routes are gone; cycling tools compute correct values in the browser.
 - Every race distance records its basis (`as_ran` vs `as_reported`) and its source; no speed ships on a planned denominator.
 - The Soup's variable dictionary is committed before the run, and the results page publishes the nulls alongside the hits.
+- Every build pass ends with a commit and a push (`PR-007`); a pass that ends with a dirty tree or no remote fails the gate rather than being reported as done.
+- Every plotted route carries `geometry_source` (`official` | `community` | `reconstructed`) and its drawn line stays within **0.40 km median / 0.71 km max** of its own source trace.
+- Distance and ascent are identical for a given route wherever it appears; the pages are tested against each other, not reviewed by eye.
 
 **Gate record.** Release: `PG-___` · site version: `___` · data version: `DT-___` · `qms-check`: pass · audit: `AUD-___` · signed: role / date.
 
@@ -444,7 +450,13 @@ The full system is in [`qms/`](qms/README.md); this section is the plan's summar
 | Stage elevation | have | Copernicus DEM |
 | Women's grand tours | thin | count UGent coverage on ingest; otherwise per-race facts |
 
-**The unlock.** *Cycling Analytics Data Sets* (Figshare `10.6084/m9.figshare.24566542`, **CC BY 4.0**, 457 MB) contains thousands of 2017–2023 professional results joined to GPX course geometry. It is the only licensed bulk result-plus-course source that exists, and a 2025 study has already built on it. Ingest once, derive, never commit the raw 457 MB.
+**The unlock, verified 2026-12-07.** *Cycling Analytics Data Sets*, Figshare `10.6084/m9.figshare.24566542`, **CC BY 4.0**, 457.56 MB, author Bram Janssens (UGent/imec), posted 2023-11-15. It links professional results 2017–2023 to course geometry and is the only licensed bulk result-plus-course source that exists. Ingest once, derive, never commit the raw 457 MB.
+
+**The provenance chain, and the trap in it.** The deposit's GPX are **scraped from La Flamme Rouge**, 2017–2023, **8,092 races** (arXiv 2410.09055, §2). Our atlas used **945** traces, 854 carrying `vertical_gain_m`. So 945 was our subset, and **the rule that produced 945 from 8,092 is not recorded anywhere** — it died with the uncommitted build (`NC-004`). Consequences:
+
+1. We may use the deposit (CC BY 4.0). We may **not** scrape La Flamme Rouge directly — it publishes no licence. The licensed copy of the same traces is the deposit.
+2. The inclusion rule must be written down **before** derivation, and the resulting n published. No figure from the lost build (134,346 km, 1,515,866 m, 945 traces) is restated until it is reproduced under that rule.
+3. The deposit's own scope is 2017–2023. Anything before 2017 is organiser- or press-sourced per race, and is labelled as such.
 
 **The distance rule.** Every row records `distance_basis` (`as_ran` | `as_reported`) and `distance_source`. Speed is computed only from an as-ran distance. Mid-race route modifications are annotated because they are large: the 2026 Tour lost 74.7 km to a heatwave and a wildfire redeployment.
 
@@ -469,3 +481,51 @@ The full system is in [`qms/`](qms/README.md); this section is the plan's summar
 4. **PBP as the mass-participation anchor.** Official, 130 years deep, DNF codes. Gran fondos may never match it — confirm that's acceptable before branch 4 leans on it.
 5. **ProCyclingStats licence.** A paid licence is the only clean route to complete stage results. One enquiry decides whether branch 4 is 2017–23 or 1903–2026.
 6. **As-ran distance before 2000.** Older editions have no mid-race-modification record. Decide whether `as_reported` rows are excluded from the speed trend or flagged and kept.
+
+---
+
+## 21. Restoration programme
+
+The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/intelligence/`, `pipeline/` — is unrecoverable (`NC-004`). This is a **rebuild to a specification**, not a rollback: there is no commit to return to.
+
+| Phase | Work | Owner | Done when |
+|---|---|---|---|
+| **R0** | Remote, PR-007, first commit | Publisher | `origin` exists and is up to date; tree clean at end of pass |
+| **R1** | Re-acquire the deposit; **write the inclusion rule first** | Data Steward | Manifest row with sha256; `n` stated and published |
+| **R2** | Pipeline: distance resampling (1 vertex ≈ 1.2 km, 40–252), distance and ascent from the full trace, compact path encoding | Data Steward | Deviation ≤ 0.40 km median; TdF 2023 stage 17 = 5,362 m on every page; `/map/` gzip ≤ 1.08 MB |
+| **R3** | Pages in dependency order: `/atlas/` → `/map/` → race pages → `/sportives/` → `/gran-fondo/` | Publisher | Each passes the R2 tests; no page recomputes a number its sibling already holds |
+| **R4** | Re-curate the human layer: 24 events, first-party dates, measured profiles | Editorial Reviewer | Every row carries `figures_status` and `figures_source`; unreachable rows say so |
+| **R5** | Gates | Quality Owner | §15 passes; `PG-002` signed |
+
+**Capture-on-sight.** Organiser GPX files rotate annually and the deposit is a 2023 snapshot. Every route file is stored as bytes with its retrieval date; a URL alone is not evidence. Where a file has already been replaced, the profile says which year it describes — or does not exist.
+
+---
+
+## 22. Durability (`NC-004`, `PR-007`)
+
+- **Raw** data lives in `data/raw/` (gitignored), is registered with a sha256, and is mirrored off the worktree. A gitignored directory in an ephemeral worktree is a deletion waiting for a restart.
+- **Derived** data and code are always committed.
+- **Licence separation.** EuroVelo GPX is **ODbL** (open data since October 2024) and carries share-alike. It lives in its own artefact with the attribution string naming the download date, and is never merged into CC BY race geometry.
+- **Closure.** `NC-004` closes only when a fresh worktree restores from the remote and rebuilds a chart unaided. Until then it stays open, and the plan says so.
+
+---
+
+## 23. Analysis catalogue — 43 studies
+
+✅ supportable from a licensed source · 🔁 needs acquisition · ⛔ blocked, published as blocked
+
+| Branch | Studies | Status |
+|---|---|---|
+| **A. Performance and era** | speed vs year · change-point · distance × elevation · decade distribution · Tour/Giro/Vuelta · monuments over a century | ✅ deposit |
+| **B. Careers** | winner age · pro career survival (KM) · reverse survival · DNF hazard · amateur→elite→pro | ✅ except the last, which has no linked career panel |
+| **C. Parcours** | elevation profiles · FPCA taxonomy · race embedding · gradient vs speed · steepest kilometre | ✅ deposit |
+| **D. Crossovers** | The Soup (FDR, permutation null, partial for year, era split-half) · entry fee × field age · quantile speed law · bike price × rider age | ✅ except price × age ⛔ |
+| **E. Money** | prize by race and year · **men vs women prize gap** · prize €/km · team budgets · salaries | ✅ official rulebooks; budgets 🔁 Class D; salaries ⛔ |
+| **F. Equipment and kit** | price vs mass · stack–reach · kit colours over time · kit sponsors | 🔁 geometry; ✅ colour hex values as facts; aero per euro ⛔ |
+| **G. Safety** | crashes per race-year · severity and DNF cause · casualties per billion km | ✅ press + government, with a stated denominator |
+| **H. Physiology** | power–duration · durability · 20 km TT pacing · respiratory rate | ✅ GoldenCheetah CC0 (no GPS) |
+| **I. Infrastructure and touring** | EuroVelo development status · cycleway km · destination month-suitability | ✅ ODbL + your 24 route brochures |
+
+**Blocked for reasons no crawl fixes:** bike price × rider age (no dataset carries both), rider salaries (none open), aero per euro (no common protocol). Each ships as a named gap, not as a caveat on a weak chart.
+
+**Why the catalogue is in the plan and not in a backlog file.** Three of these (FPCA, embedding, quantile law) each took a full build pass before, and one of them failed outright. A catalogue that hides the cost is how a rebuild gets promised in a week and delivered in a month.
