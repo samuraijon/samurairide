@@ -520,7 +520,7 @@ The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/in
 | **B. Careers** | winner age · pro career survival (KM) · reverse survival · DNF hazard · amateur→elite→pro | ✅ except the last, which has no linked career panel |
 | **C. Parcours** | elevation profiles · FPCA taxonomy · race embedding · gradient vs speed · steepest kilometre | ✅ deposit |
 | **D. Crossovers** | The Soup (FDR, permutation null, partial for year, era split-half) · entry fee × field age · quantile speed law · bike price × rider age | ✅ except price × age ⛔ |
-| **E. Money** | prize by race and year · **men vs women prize gap** · prize €/km · team budgets · salaries | ✅ official rulebooks; budgets 🔁 Class D; salaries ⛔ |
+| **E. Money** | prize by race and year · **men vs women prize gap** · prize €/km · **team budgets from filed accounts** · press estimate vs filed accounts · wage bill vs UCI points · salaries | ✅ official rulebooks and statutory filings (§23.1); individual salaries ⛔, aggregate wage bill ✅ via the staff-cost line |
 | **F. Equipment and kit** | price vs mass · stack–reach · kit colours over time · kit sponsors | 🔁 geometry; ✅ colour hex values as facts; aero per euro ⛔ |
 | **G. Safety** | crashes per race-year · severity and DNF cause · casualties per billion km | ✅ press + government, with a stated denominator |
 | **H. Physiology** | power–duration · durability · 20 km TT pacing · respiratory rate | ✅ GoldenCheetah CC0 (no GPS) |
@@ -529,3 +529,24 @@ The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/in
 **Blocked for reasons no crawl fixes:** bike price × rider age (no dataset carries both), rider salaries (none open), aero per euro (no common protocol). Each ships as a named gap, not as a caveat on a weak chart.
 
 **Why the catalogue is in the plan and not in a backlog file.** Three of these (FPCA, embedding, quantile law) each took a full build pass before, and one of them failed outright. A catalogue that hides the cost is how a rebuild gets promised in a week and delivered in a month.
+
+### 23.1 Team finances — budgets are filed, not leaked
+
+A professional team is a company. Where it is registered, it files accounts, and the accounts carry the number every "team budget" article is guessing at.
+
+| Register | Teams reachable | Holds | Class |
+|---|---|---|---|
+| **UK Companies House** | Ineos Grenadiers (`Tour Racing Ltd`, 04078205) | full accounts: turnover, operating expenses, employees. FY2025: **£47.47 M**, 35 staff, unqualified audit | A/B (public register; OGL to verify) |
+| **Belgium NBB — Central Balance Sheet Office** | Lotto (`Captains of Cycling CV`), Intermarché-Wanty (0823091916), Alpecin-Deceuninck, Soudal-linked entities | annual accounts 1999→, **XBRL since 2007, CSV since 2022** — machine-readable | B (free public consultation; redistribution terms to verify) |
+| **UCI Road Regulations Part 2** | every WorldTeam / Women's WorldTeam / ProTeam | art. 2.15.092 bank guarantee, 2.15.094 currency, 2.13.081 women's budget + guarantee, 2.16.012 ProTeam minimums | B |
+| French / German / Dutch registers | AG2R, Groupama-FDJ, Cofidis, Bora, DSM, Visma | filings exist; small-company exemptions often hide the P&L | B / C |
+
+**What this makes possible, and what it does not.**
+
+- ✅ **Revenue and staff costs by team-year** — the honest measure of "money paid", aggregated, from the filing itself.
+- ✅ **Press estimate vs filed accounts** for the same team-year: Tour Magazin put Ineos at €50 M; the filing says £47.47 M. One is a number, the other is a source, and the gap is itself a chart.
+- ✅ **Wage bill vs UCI points, wins, and relegation** — the budget-performance question, answered with filed money rather than rumour.
+- ⛔ **Individual salaries** — never in a filing, never aggregated. The staff-cost line gives the total; splitting it per rider would be invention.
+- ⛔ **Bank guarantee amounts** — art. 2.15.092 requires the instrument but the amount is not published. The regulation proves the mechanism; it does not give the figure.
+
+**Caveats that must ship with the charts.** The legal entity is not always the team (Captains of Cycling CV covered the men's, U23 and women's squads in 2020); the fiscal year is not the season; small companies may file without a P&L (Tour Racing's 2024 filing delivered none, its 2025 filing did); currency differs and needs a dated FX rate; and UAE-, Bahrain- and China-registered teams are simply invisible, which biases any cross-team comparison toward European structures. Coverage is stated per team, never averaged over.
