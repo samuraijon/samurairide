@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import { summary } from '../../lib/tour';
+---
+
+<Base
+  title="Charts"
+  description="Release 1: three charts on Tour de France history, each with source, licence, sample size and method."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Release 01 · Tour history</p>
+      <h1>Three charts, and the ones we cannot draw yet.</h1>
+      <p class="lede">
+        Release 1 is deliberately small. These are the charts the held data supports end to end:
+        a licensed source, a documented inclusion rule, a reproducible derivation and a stated
+        limitation.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card-grid">
+        <a class="card" href="/charts/speed/">
+          <span class="num">CH-001</span>
+          <h3>Winning speed, and route length</h3>
+          <p>Speed is distance over time. The race has been getting shorter.</p>
+          <div class="card-foot">
+            <span class="big">{summary.fastest.speed_kmh.toFixed(2)}<small> km/h · {summary.fastest.year}</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+        <a class="card" href="/charts/age/">
+          <span class="num">CH-002</span>
+          <h3>Age of the winner</h3>
+          <p>Nineteen to thirty-six, with a median that has barely moved.</p>
+          <div class="card-foot">
+            <span class="big">{summary.meanAge.toFixed(1)}<small> years mean</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+        <a class="card" href="/charts/winners/">
+          <span class="num">CH-003</span>
+          <h3>Winning span</h3>
+          <p>First title to last, for the riders who won more than once.</p>
+          <div class="card-foot">
+            <span class="big">{summary.repeatShare.toFixed(0)}<small>% of editions</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Blocked, and named</h2>
+        <p>A blocked chart is a result. It is shown, not hidden.</p>
+      </div>
+      <div class="card-grid">
+        <div class="card is-blocked">
+          <span class="num">Blocked</span>
+          <h3>Career survival</h3>
+          <p>
+            Needs every rider-season, including riders who never won, so that censoring is
+            defined. The winners table has none of them. Unblocks with UGent 2017–23 (CC BY 4.0).
+          </p>
+        </div>
+        <div class="card is-blocked">
+          <span class="num">Blocked</span>
+          <h3>Stage-level results, all eras</h3>
+          <p>
+            No open bulk source across 1903–2026. Open for 2017–23 via the UGent dataset; the rest
+            needs organiser facts or a ProCyclingStats licence.
+          </p>
+        </div>
+        <div class="card is-blocked">
+          <span class="num">Blocked</span>
+          <h3>Doping: caught vs not</h3>
+          <p>
+            No clean denominator of tests and positives by era. Descriptive sanction counts only,
+            and only when the source is verified.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Method"
+  description="The rules behind every number: as-ran distance, computed speed, declared exclusions, no causal claims, corrections in public."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Method · release 01</p>
+      <h1>The rules are written before the chart.</h1>
+      <p class="lede">
+        Choices that change the answer are fixed in advance and stated here. If a rule changes, the
+        change is recorded and the affected charts are re-checked — not quietly redrawn.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Distance is as-ran</h2>
+        <p>
+          Speed is distance divided by finishing time, so the two must describe the same ride.
+          Route announcements give the distance <em>planned</em>; the finishing time is
+          <em>as raced</em>. Where stages are shortened mid-race, the planned figure inflates the
+          speed.
+        </p>
+        <p>
+          Two editions needed correcting. The 2025 route lost stage 19 to a late change
+          (3,301.9 km as-ran, 43.44 km/h, not 43.68). The 2026 route lost 74.7 km to a heatwave and
+          a wildfire redeployment (3,245 km as-ran, 43.89 km/h). Every row records which basis it
+          uses and why.
+        </p>
+
+        <h2>Speed is computed, never copied</h2>
+        <p>
+          <code>speed_kmh = distance_km ÷ (time_s ÷ 3600)</code>, rounded to two decimals. The build
+          recomputes every row and fails if a stored value disagrees.
+        </p>
+
+        <h2>Age is taken at 1 July</h2>
+        <p>
+          Birth dates come from Wikidata. Age is calculated at 1 July of the race year, because the
+          race finishes in July and a birthday in August should not make a rider a year older.
+        </p>
+
+        <h2>Exclusions are declared, not silent</h2>
+        <p>
+          1905–1912 are excluded because those Tours were decided on points and have no finishing
+          time. 1915, 1940 and 1946 were not held. 1999–2005 have no recorded winner. That leaves
+          98 editions — the number printed on every chart.
+        </p>
+
+        <h2>No confidence intervals on descriptive charts</h2>
+        <p>
+          The three release charts describe a complete population: every edition of one race. There
+          is no sampling, so a 95% interval would be theatre. Where a trend is fitted, the fit is
+          labelled descriptive and its R² is given. When a chart does involve sampling or a model,
+          the uncertainty measure will be named in the caption and not left implicit.
+        </p>
+
+        <h2>No causal language</h2>
+        <p>
+          These charts are observational and describe one race. "Speed rose as route length fell"
+          is a description of two series; it is not a claim that shortening a route causes a faster
+          winning time, though part of the relationship is arithmetic.
+        </p>
+
+        <h2>Corrections happen in public</h2>
+        <p>
+          Errors are logged with a root cause and a corrective action, then fixed at the process
+          level. Three are on record already: the 2025 distance basis, the absence of change
+          control, and an arithmetic claim about the slowest Tour that was asserted rather than
+          computed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next</span>
+      <a href="/about/">The quality system, and what it does not claim →</a>
+    </div>
+  </div>
+</Base>

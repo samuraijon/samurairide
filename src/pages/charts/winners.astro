@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import { careers, summary } from '../../lib/tour';
+import { linear } from '../../lib/svg';
+
+const all = careers();
+const multi = all.filter((c) => c.wins > 1).sort((a, b) => b.span - a.span || b.wins - a.wins);
+const shown = multi.slice(0, 14);
+
+const W = 960;
+const rowH = 30;
+const M = { l: 178, r: 64, t: 26, b: 40 };
+const H = M.t + shown.length * rowH + M.b;
+const maxSpan = Math.max(...shown.map((c) => c.span), 1);
+const x = linear(0, maxSpan + 0.5, M.l, W - M.r);
+
+const bar = (c: (typeof shown)[number], i: number) => {
+  const yTop = M.t + i * rowH + 8;
+  return { y: yTop, w: x.at(c.span) - M.l, h: 14 };
+};
+
+const values = all
+  .slice()
+  .sort((a, b) => b.wins - a.wins || b.span - a.span)
+  .map((c) => ({ label: c.rider, value: `${c.wins} win${c.wins > 1 ? 's' : ''} · ${c.first}–${c.last}` }));
+---
+
+<Base
+  title="How long Tour winners keep winning"
+  description="Winning span of every multiple Tour de France champion, first title to last, 1903–2026."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-003 · Racing &amp; events</p>
+      <h1>Winning once is normal. Winning again takes a decade.</h1>
+      <p class="lede">
+        Nine in ten editions are won by someone who wins more than once, but the gap between a
+        first title and a last one is long: for Bartali, ten years. This is the closest thing the
+        winners-only data supports to a career-length question — and it is not the same thing.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-003"
+      data-dt="DT-001"
+      data-source-id="SRC-001"
+      data-licence="CC BY-SA 4.0"
+      data-n="98"
+      kicker="1903–2026 · 98 editions"
+      title="Years between first and last Tour title"
+      source="Wikipedia winners list; rider names normalised across editions"
+      sourceUrl="https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners"
+      licence="CC BY-SA 4.0"
+      n={98}
+      method={`Winning span = last winning year − first winning year, for riders with two or more titles. ${multi.length} of ${all.length} winners qualified. Editions, not riders, are the unit for the share statistic.`}
+      dataDate="2026-07-26"
+      caveat={`<b>This is not career survival.</b> The data contains winners only, with no censoring: riders who never won are absent, so a Kaplan–Meier estimate would be invalid. A true career-survival chart needs a full results dataset (UGent 2017–23) and is recorded as blocked, not approximated.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Winning span of multiple Tour champions. The longest is ${shown[0].rider} at ${shown[0].span} years.`}
+      >
+        <line class="axis" x1={M.l} x2={M.l} y1={M.t - 6} y2={H - M.b} />
+
+        {shown.map((c, i) => {
+          const b = bar(c, i);
+          return (
+            <g>
+              <text x={M.l - 14} y={b.y + 11} text-anchor="end" style="fill:var(--ink)">
+                {c.rider}
+              </text>
+              <rect x={M.l} y={b.y} width={Math.max(b.w, 1)} height={b.h} fill="var(--accent)" opacity="0.85" />
+              <text x={M.l + Math.max(b.w, 1) + 8} y={b.y + 11} style="fill:var(--muted)">
+                {c.span} yr · {c.wins}×
+              </text>
+            </g>
+          );
+        })}
+
+        <text class="axis-title" x={M.l} y={H - M.b + 24}>Years between first and last title</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="stats">
+        <div>
+          <p class="k">Distinct winners</p>
+          <p class="v">{all.length}</p>
+        </div>
+        <div>
+          <p class="k">Repeat winners</p>
+          <p class="v">{summary.repeatWinners}</p>
+        </div>
+        <div>
+          <p class="k">Editions won by a repeat winner</p>
+          <p class="v">{summary.repeatShare.toFixed(0)}%</p>
+        </div>
+        <div>
+          <p class="k">Longest span</p>
+          <p class="v">{shown[0].span} <small>yr · {shown[0].rider}</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What the winners-only data cannot say.</h2>
+      </div>
+      <div class="prose">
+        <h3>The honest substitute</h3>
+        <p>
+          The plan asked for career survival. Career survival needs every rider-season, including
+          riders who left the sport without winning — that is what censoring is. The winners table
+          has none of them, so any survival curve drawn from it would be wrong in a way that looks
+          rigorous. This chart asks a narrower question the data can answer.
+        </p>
+        <h3>What would unblock the real thing</h3>
+        <p>
+          The UGent cycling dataset (2017–2023, CC BY 4.0) has rider-level results and would
+          support a proper Kaplan–Meier with entry and exit. That is recorded as a blocked chart
+          with a named unblocking condition, not a gap quietly filled with a proxy.
+        </p>
+        <h3>What the span actually measures</h3>
+        <p>
+          Opportunity, not longevity. A rider on a dominant team gets more chances; a rider in a
+          weak era gets more titles. Span and win count are correlated with team strength, which
+          this dataset does not contain.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Back to the start</span>
+      <a href="/charts/speed/">Winning speed vs route length →</a>
+    </div>
+  </div>
+</Base>

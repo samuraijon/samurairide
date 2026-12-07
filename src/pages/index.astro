@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import { editions, summary } from '../lib/tour';
+import { linear, linePath } from '../lib/svg';
+
+const rows = editions;
+const W = 980;
+const M = { l: 46, r: 18, t: 18 };
+const x = linear(1900, 2032, M.l, W - M.r);
+const y = linear(20, 46, 300, M.t);
+
+const pts: Array<[number, number]> = rows.map((r) => [x.at(r.year), y.at(r.speed_kmh)]);
+const spark = linePath(pts);
+
+const fastest = summary.fastest;
+---
+
+<Base
+  title="Tour history, in numbers"
+  description="Chart-first analysis of the Tour de France: winning speed, winner age and how long winners keep winning. Every number traceable to a licensed source."
+>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Release 01 · Tour history · 98 editions</p>
+      <h1>Cycling,<br /><em>plotted.</em></h1>
+      <p class="lede">
+        A reference handbook of cycling, analysed. It starts with the only domain where the
+        held data is strong enough to prove the promise end to end: the Tour de France,
+        1903 to 2026.
+      </p>
+      <div class="hero-meta">
+        <span><b>{summary.editions}</b> editions</span>
+        <span><b>{summary.fastest.speed_kmh.toFixed(2)}</b> km/h fastest</span>
+        <span><b>{summary.meanAge.toFixed(2)}</b> mean winner age</span>
+        <span><b>{summary.repeatWinners}</b> repeat winners</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three charts, one pipeline</h2>
+        <p>Same source family, same cleaning rules, same chart grammar.</p>
+      </div>
+
+      <svg class="sparkline" viewBox="0 0 980 60" role="img" aria-label="Winning speed over time, 1903 to 2026, rising from about 25 to about 44 kilometres per hour">
+        <path d={spark} fill="none" stroke="var(--accent)" stroke-width="1.6" opacity="0.75"></path>
+        <line x1={M.l} y1="58" x2={W - M.r} y2="58" stroke="var(--line-soft)"></line>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card-grid">
+        <a class="card" href="/charts/speed/">
+          <span class="num">CH-001</span>
+          <h3>Has the Tour stopped getting faster?</h3>
+          <p>
+            Winning speed against route length. The 1990–2026 trend, and why a shorter route
+            makes a faster race without anyone riding harder.
+          </p>
+          <div class="card-foot">
+            <span class="big">{fastest.speed_kmh.toFixed(1)}<small> km/h · {fastest.year}</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/age/">
+          <span class="num">CH-002</span>
+          <h3>How old is a Tour winner?</h3>
+          <p>
+            98 winners, 19 to 36 years old. The median has barely moved in a century, which is
+            not what the "younger than ever" story predicts.
+          </p>
+          <div class="card-foot">
+            <span class="big">{summary.meanAge.toFixed(1)}<small> years mean</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/winners/">
+          <span class="num">CH-003</span>
+          <h3>How long do winners keep winning?</h3>
+          <p>
+            Winning span, first title to last. Bartali waited ten years between his first and
+            last Tour; most winners never get a second.
+          </p>
+          <div class="card-foot">
+            <span class="big">{summary.repeatShare.toFixed(0)}<small>% of editions won by a repeat winner</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="stats">
+        <div>
+          <p class="k">Slowest winning speed</p>
+          <p class="v">{summary.slowest.speed_kmh.toFixed(2)} <small>km/h · {summary.slowest.year}</small></p>
+        </div>
+        <div>
+          <p class="k">Youngest winner</p>
+          <p class="v">{summary.youngest.age} <small>· {summary.youngest.year}</small></p>
+        </div>
+        <div>
+          <p class="k">Oldest winner</p>
+          <p class="v">{summary.oldest.age} <small>· {summary.oldest.year}</small></p>
+        </div>
+        <div>
+          <p class="k">Distances checked as-ran</p>
+          <p class="v">{summary.asRan} <small>of {summary.editions}</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why this, why now</p>
+        <h2>Every number has a paper trail.</h2>
+      </div>
+      <div class="prose">
+        <p>
+          This site is built to a quality management system aligned to ISO 9001:2015. That
+          sounds like a joke about a cycling blog until you try to check someone's chart: the
+          source has changed, the licence is unclear, the denominator is the route they
+          <em>planned</em> rather than the one they rode.
+        </p>
+        <p>
+          So every chart here carries its source, licence, sample size, method and data date.
+          Every derived table is reproducible from a committed script and a recorded hash. When
+          something is wrong, it is corrected in public and the correction is logged.
+        </p>
+        <p><a href="/method/">How the numbers are made →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="next">
+        <span class="label">Start here</span>
+        <a href="/charts/speed/">Winning speed vs route length, 1903–2026 →</a>
+      </div>
+    </div>
+  </section>
+</Base>

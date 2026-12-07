@@ -1,0 +1,471 @@
+# PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
+
+> **QMS-DOC-001** · rev 6 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
+
+*Master plan. Supersedes `PLAN-GRAPHS.md` (v2, kept for the audit trail). v3 existed only in chat and was never committed; its branch merge and topic map are folded in below.*
+
+## Revision history
+
+| Rev | Date | Change | Reason | Record |
+|---|---|---|---|---|
+| 2 | — | Chart-first plan with audit fixes | Initial drafting | — |
+| 3 | — | Branch merge 13 → 8, topic map | Chat only, never committed | — |
+| 4 | 2026-12-07 | Sourcing doctrine, cyclotourism placement, Study template | Source research | — |
+| 5 | 2026-12-07 | The Soup, race-data audit, sportives, as-ran distance rule | Distance discrepancy | NC-001 |
+| 6 | 2026-12-07 | QMS §20, release gate §15, design inputs §9, Q phases §14 | AUD-001 | CR-002 |
+
+---
+
+## 0. What this is
+
+A cycling site modelled on hashiri.ai, but for bikes: every major topic of cycling, treated as a question with data behind it. Not a Wikipedia mirror, not a geometry catalogue, not a race-results site. A **reference handbook of everything about cycling, analysed** — and, later, analysed *across* topics.
+
+Three commitments define it:
+
+1. **Charts are the default.** Every public answer is a chart with axes, units, n, source, licence and a method line.
+2. **Sources are official, open, or origin.** Government, regulator, governing body, open licence, or the manufacturer/organiser's own release. Never a competitor's scraped database.
+3. **Every claim is reproducible.** A committed derived table, a script, a hash, and a stated falsifier.
+
+**The quality policy (QMS-POL-001)**, which governs everything below and is published at `/about/`:
+
+> Every number we publish is traceable to a licensed source and a reproducible method. Where the evidence is weak, we say so in the same place we say the number. When we are wrong, we correct it in public, record why it happened, and change the process so that it cannot recur silently. We publish the results we did not want as readily as the ones we did.
+
+---
+
+## 1. The rule (carried from v2, unchanged)
+
+**Charts are the default.** Raw data grids and spreadsheet dumps are out.
+
+This is chart-first, not table-blind. Three exceptions, all narrow:
+
+1. **Accessible values** — every chart has a text alternative naming key values and trends, plus keyboard-inspectable points. `aria-label` alone is not enough.
+2. **Calculator outputs** — the number in and the number out are results, always visible.
+3. **Compact disclosure** — a collapsed "values" list where exact comparison matters. Not a raw export, not the default.
+
+CSV downloads stay available but are not the accessibility story.
+
+---
+
+## 2. Audience and release 1
+
+**Primary reader:** the data-curious road cyclist — amateur racer or fan who wants to understand performance. Coaches, journalists and students are served by the same pages; they don't set the depth.
+
+**Release 1: one domain, three charts.** Race history is the only domain where held data supports the whole promise end to end:
+
+1. Winning speed vs year — has it plateaued?
+2. Age–performance curves — when do riders peak?
+3. Career survival — how long does a pro career last?
+
+All three share a source family (results + rider register), one cleaning pipeline and one chart idiom. Everything else waits until these are correct, cited, accessible and explained.
+
+**Go/no-go gate:** if the three charts cannot be supported by consistent fields, a republishable licence and a documented inclusion rule, the release changes domain rather than shipping a weak chart.
+
+---
+
+## 3. The handbook: 8 branches
+
+Thirteen thin branches were merged into eight that each carry a real dataset and a real question.
+
+| # | Branch | Covers | Anchor datasets |
+|---|---|---|---|
+| 1 | **Machine** | The bicycle: types, frames and materials, components, wheels/tyres, gearing, brakes, geometry, fit, maintenance, e-bikes | Bike Book, Bike Archive, BIKED, Monash parked bikes, manufacturer press specs |
+| 2 | **Kit** | Apparel, helmets, shoes, eyewear, visibility, protective standards | Monash measurements, CPSC/EU Safety Gate recalls, press-centre specs, aero-clothing tests |
+| 3 | **Rider** | Physiology, training, nutrition, psychology, aging, women's physiology, para-athletes | GoldenCheetah, TT/lab test sets, MMASH, NHANES, Active Lives |
+| 4 | **Racing & events** | Disciplines; UCI racing; **mass participation** — gran fondos, cyclosportives, audax/randonnée, charity rides | Wikidata, UCI results, Tour tables, PBP/RUSA palmarès |
+| 5 | **Places, routes & touring** | Infrastructure, transport, terrain, weather, climate, air quality, **cyclotourism**, bike-share | EuroVelo GPX, OSM, DEM, Open-Meteo, OpenAQ, Census, GBFS, Eco-Counter |
+| 6 | **Safety, law & harm** | Crashes, injuries, helmet law, access, liability, race safety, sanctions and governance | STATS19, FARS, CARE, IRTAD, NEISS, WADA counts |
+| 7 | **Culture & history** | History of the bicycle and racing, icons, media, fandom, language, art | Ngrams, Wikimedia pageviews, Smithsonian CC0, Library of Congress |
+| 8 | **Economy & industry** | Market size, trade, manufacturing, team budgets, sponsorship, tourism value | UN Comtrade, Eurostat, OEC, company reports, EuroVelo Data Hub |
+
+**Four cross-cutting layers** run through all eight instead of being branches:
+
+- **Evidence** — the 100 study pages, ~10–12 per branch, rendered on the branch page.
+- **Data** — dataset cards and the register.
+- **Tools** — calculators, living on the branch they belong to.
+- **Fun** — "absurd but true", the humour lane (§12).
+
+**Leaf template**, identical on every branch page:
+
+1. Overview (Wikipedia-level, ≤10 cited claims)
+2. Key numbers (≥1 chart)
+3. Datasets (cards: coverage, licence, class, limits)
+4. Evidence (studies)
+5. Where the data fails
+6. Absurd but true
+
+Each leaf carries one status: `chart` · `tool` · `study` · `explainer` · `blocked`. ~16 leaves per branch ≈ **125 leaves**.
+
+---
+
+## 4. Appendix A — the 13 → 8 merge (lossless check)
+
+| New | Absorbs | Why |
+|---|---|---|
+| Machine | bicycle · geometry/fit · parts/equipment | One object, one data family. Splitting it produced three thin pages and three copies of the same dataset card. |
+| Kit | apparel/kit | Different sources (helmet standards, aero clothing, colour/sponsor) and different questions (protection, visibility). Kept. |
+| Rider | rider | Unchanged — densest data branch. |
+| Racing & events | disciplines · racing | Formats *are* the disciplines; same results datasets, same survival/age methods. |
+| Places, routes & touring | infrastructure/transport · geography/environment · cyclotourism | All geospatial, one projection/basemap pipeline, one weather join. |
+| Safety, law & harm | safety/crashes · law/policy · doping governance | One harm dataset family and one regulatory framing. Population *health benefit* moves to Places. |
+| Culture & history | culture/history | Unchanged. Where the free, delightful data lives. |
+| Economy & industry | economy/industry | Unchanged. Trade data gives it real numbers. |
+
+Every one of the 13 appears in exactly one row. The 8 must also cover every top-level section of Wikipedia's *Outline of cycling*; a leaf with no home is a merge bug.
+
+---
+
+## 5. Wikipedia depth rule
+
+Wikipedia is the **index and coverage check**, not the content.
+
+- One overview per branch, 800–1,200 words, seeded from the Outline and its linked articles.
+- **At most 10 cited claims**, never more than two clicks from the outline.
+- No prose import (CC BY-SA, and encyclopedic register is the thing we're not building).
+- The add-value is the chart, the dataset card and "where the data fails" — Wikipedia has none of those.
+- Coverage assertion: a topic in the Outline with no leaf is a hole to fix before the branch ships.
+
+---
+
+## 6. Where cyclotourism and mass participation live
+
+The seam: **routes you can ride** vs **events you enter**.
+
+- **Places, routes & touring (branch 5)** — EuroVelo, national networks (Sustrans NCN, Fietsersbond), bikepacking routes, tourism economics, bike-share, mode share. Route *geometry* and *destination* data.
+- **Racing & events (branch 4)** — UCI racing plus a **mass-participation event class**: gran fondos, cyclosportives, audax/randonnée, charity rides, bikepacking races. Finisher distributions, DNF rates, entry fees, age structure.
+
+Both lanes have official sources, which is why they earn their place.
+
+**Cyclotourism is a gift.** EuroVelo GPX tracks went **ODbL in December 2024** — free to share, adapt and build on, with attribution and share-alike. Tracks are split into ~50 km sections, each carrying its **development status** (certified / signed / national standard / under development / planned). The EuroVelo Data Hub publishes 92,500 km of network, 60% (55,300 km) developed, €44 bn/year cycling-tourism impact, a usage barometer from 546 Eco-Counters (+0.5% traffic, 2024), and an annual digital statistics report. Route geometry, development status and tourism value, all from the governing body, all openly licensed.
+
+**Mass participation:** the Audax Club Parisien publishes the full **Paris–Brest–Paris palmarès, 1891–2023, 54,500+ entries**, with finish times and explicit `AB` / `HD` / `NH` statuses (abandon, over time limit, non-homologated), plus bike type (standard, tandem, tricycle, MTB). ACP states the rankings are public. RUSA republishes national subsets with rates: 2023 US — 457 registrants, 285 finishers, 131 DNF, 2 DQ, 12 OTL, 27 DNS → 66.3% finish rate. A 130-year ultra-endurance event with DNF codes and bike types is the best survival dataset in cycling.
+
+Gran fondo results are patchier: organisers publish via timing services (ChronoRace, RaceTime, MyLaps) under varying terms, so per-event permission, Class C/D.
+
+---
+
+## 7. Sourcing doctrine
+
+### 7.1 The origin rule
+
+Go to the **origin** (manufacturer spec page or press centre, organiser media kit, statistical agency) or a **properly licensed open set**. Never re-scrape a competitor's database. 99spokes is legally clean because it scrapes brands directly; scraping Geometry Geeks is not.
+
+### 7.2 Source classes
+
+| Class | What it is | Examples | Publishable |
+|---|---|---|---|
+| **A — Open licence** | CC0 / PD / CC BY / CC BY-SA / ODbL | Bike Book, EuroVelo GPX, OSM, Natural Earth, Open-Meteo, Wikidata, Monash | Derived data + charts, attributed (share-alike where required) |
+| **B — Official / statutory** | Government, regulator, governing body, statistical agency | STATS19, FARS, Census/ACS, Eurostat, UN Comtrade, UCI, WADA, Eco-Counter | Charts and quoted figures, cited; FOI/EIR escalation when a table is missing |
+| **C — Press / editorial** | Manufacturer press centres, organiser media kits, team kits | Brand press centres, team press kits | Numeric facts + credited images in editorial context; no bulk image mirroring; no advertising use |
+| **D — Restricted / derive-only** | Terms allow use, not redistribution | Strava Metro, ProCyclingStats, 99spokes API, Geometry Geeks | Charts only, no raw rows, no CSV of their data; enrich only with written permission |
+| **E — Blocked** | No licence, ToS forbids, personal-data risk | Scraped aggregator DBs, rider health inference, salary estimates | Nothing |
+
+Every register row gets exactly one class, and the class decides the output.
+
+### 7.3 What the aggregators did (evidence for the doctrine)
+
+| Site | Method | Position | Usable |
+|---|---|---|---|
+| 99spokes | Own automated scrapers on brand sites, daily; ~143,600 bikes across ~510 brands; sells API/subscription | Proprietary | No — but confirms origin is manufacturer sites |
+| Geometry Geeks | Crowd-contributed ("anyone can add a bike"); paid advanced search | Terms forbid scraping | No |
+| Bike Book (Bike Index) | Nonprofit, open JSON schema, ~67,360 bikes, open API | **CC BY-SA 4.0**, commercial OK, share-alike | **Yes — primary open source** |
+| Bike Archive | Independent reference, free read-only API incl. commercial with credit; links out to manufacturer docs | Free with credit; no doc mirroring | Yes, as spec/standards join |
+| BIKED | 4,500 parametric BikeCAD designs | MIT | Yes — design space, not market |
+| dorianprill/dataset-bicycle-geometry | MIT code scraping geometrics.mtb-news.de, 30 columns, MTB-heavy | Code MIT; data belongs to source | Code yes; data derive-only |
+| bike-stats.de | 47,535 geometries, MTB/road/gravel | Terms, no bulk | No bulk |
+
+### 7.4 Geometry as feedstock, never a catalogue
+
+Hard constraints:
+
+- **Never build:** per-bike pages, size-chart browser, comparison tool, or a mirrored brand catalogue.
+- **Only build:** aggregate charts — stack–reach by category, geometry drift 2010→2025, trail/wheelbase distributions, "does the market fit the population?" (ANSUR II anthropometry join).
+- **Bounded harvest:** ~8–10 brands × road/gravel/MTB × 5 model years, cap **2,000 models**; numeric facts only; one source URL per row; robots.txt respected; rate-limited; derived table committed; raw HTML never committed.
+- **Selection bias named in every caption:** geometry dumps over-represent brands that publish geometry and categories that obsess over it (MTB). Any "the industry moved toward X" claim carries that limit.
+
+**Open question to measure first:** Bike Book's schema must be checked for non-null stack/reach on ingest. If geometry coverage is thin, the stack–reach work falls back to BIKED plus the bounded harvest — it does not get quietly dropped.
+
+### 7.5 Press centres: what they actually grant
+
+Brand press terms (KTM, Stromer and similar) grant free, non-exclusive use of **their material** for reporting and editorial, with credit, no alteration, and no advertising use. That covers their images and copy, not their catalogue. So: harvest **numbers** as facts, cite the page, never mirror the photo library, never use it in promotional framing.
+
+---
+
+## 8. Register by branch
+
+| Branch | Class A/B anchors | Class C/D | First charts |
+|---|---|---|---|
+| Machine | Bike Book (CC BY-SA), Bike Archive, BIKED, Monash (CC BY-SA) | press specs (C), bike-stats (D) | stack–reach by category; geometry drift; price–mass |
+| Kit | Monash measurements, CPSC/EU Safety Gate recalls | press specs (C), aero tests (C) | weight by category; recall patterns |
+| Rider | GoldenCheetah, TT/tests (Zenodo, Mendeley), MMASH, NHANES, Active Lives | — | power–duration; durability; age curves |
+| Racing & events | Wikidata, UCI results, PBP/RUSA palmarès, Tour tables | PCS (D), gran fondo timing (D) | speed trend; career survival; PBP finish survival |
+| Places, routes & touring | EuroVelo GPX (ODbL), OSM, DEM, Open-Meteo, OpenAQ, Census, GBFS, Eco-Counter | Strava Metro (D) | network km vs development status; tourism value; infra vs mode share |
+| Safety, law & harm | STATS19 (OGL), FARS (PD), CARE, IRTAD, NEISS, WADA counts | — | casualties per billion km; crash typology; sanction counts |
+| Culture & history | Ngrams, Wikimedia pageviews, Smithsonian CC0, LoC | — | word adoption curve; attention spikes |
+| Economy & industry | UN Comtrade 8712/8714, Eurostat Comext, OEC, company reports, EuroVelo tourism | — | trade flows; price index; concentration |
+
+### 8.1 Sources added in v5
+
+| Source | Class | Licence | Use |
+|---|---|---|---|
+| Cycling Analytics Data Sets (Figshare `10.6084/m9.figshare.24566542`) | A | CC BY 4.0 | 2017–23 pro results joined to GPX course geometry — the modern-era backbone |
+| ASO / RCS / Unipublic route pages | B/C | Facts, editorial | Stage dates, start/finish, planned distance, profiles |
+| UCI Gran Fondo World Series communiqués | B | Official results | Gran fondo age-category results, DNF counts, fees |
+| Gran Fondo National Series (US) | C | Organiser | Sportive longitudinal series, 2013– |
+| La Flamme Rouge | D | Permission | Course geometry outside 2017–23 |
+| cyclingstage.com GPX | D | Personal use only | Private verification; never redistributed |
+| Open-Meteo · Copernicus DEM | A | CC BY 4.0 / open | Weather and elevation joins by date and start town |
+
+Full register with per-source URL, licence, retrieval date and hash lives in `docs/data-register.md`.
+
+---
+
+## 9. The Study page template
+
+One study per page. Astro content collection `studies`, rendered by a `<Study>` layout so nothing ships half-formed.
+
+### 9.0 Design inputs (8.3)
+
+Before a study or chart is produced, five inputs are recorded. No inputs, no output — this is the clause most web projects skip.
+
+1. **Question** — one sentence, in the reader's words.
+2. **Audience** — who must be able to repeat the finding.
+3. **Source class and licence** — from `data/register.csv`, with the redistribution right stated.
+4. **n and unit** — what one row is, and how many there are.
+5. **Acceptance criteria and falsifier** — what result would make the study fail, written *before* the result is seen.
+
+Design review is the release gate (§15); design verification is the feasibility gate (§13); design validation is the comprehension test (QO-8).
+
+### 9.1 Front matter (machine-checked)
+
+```yaml
+title:        # the finding, not the topic
+standfirst:   # one sentence a reader could repeat
+date:         # publication
+updated:
+branch:       # one of the 8
+tags: []
+status:       # draft | reviewed | blocked
+n:            # sample size
+unit:         # what one row is (rider-race, edition, trip, model)
+data:         # [{name, url, licence, class: A|B|C|D, retrieved, hash}]
+method_type:  # descriptive | regression | survival | crossover | meta
+falsifier:    # what result would have changed the conclusion
+reproduce:    # script path + derived table
+```
+
+### 9.2 Sections, in order, all required
+
+1. **Introduction** — the topic in ~150 words, cited.
+2. **Why this matters** — why a reader should care.
+3. **Aim** — the single question.
+4. **Hypothesis** — stated before the result, with direction.
+5. **Data sources** — dataset cards inline: class, licence, coverage, missingness, what it cannot answer.
+6. **Method** — cleaning, inclusion rule, model, uncertainty measure, pre-registered choices (how speed/age computed, exclusions, multiplicity).
+7. **Results** — **must contain a chart**; caption carries n, source, licence, method. A values disclosure is the only table allowed.
+8. **Discussion** — mechanism, competing explanations, comparison with published work.
+9. **Limitations** — named, not hedged: selection bias, denominators, measurement error.
+10. **Conclusion** — one paragraph, no new claims.
+11. **References** — DOI or stable URL for every claim; publisher copyright respected.
+12. **Reproduce** — script, input hash, derived table.
+
+### 9.3 The rule that makes it scientific
+
+**Hypothesis and falsifier are written before Results, and a study that fails its falsifier still ships — with the failure in the title.** A handbook that only publishes confirmations is a brochure.
+
+---
+
+## 10. Crossover programme
+
+Run in phase 4. Each crossover gets a card: question, datasets, **join key**, n, the confounder that could fake it, and one falsifier.
+
+| # | Crossover | Join key | Caveat |
+|---|---|---|---|
+| 1 | Weather × stage results | race + date + start hour | course microclimate ≠ grid cell |
+| 2 | Geometry × anthropometry (ANSUR II) | stack/reach percentiles vs stature/inseam | market sample ≠ population |
+| 3 | Bike-share trips × cycleway density × rain | station coords → OSM buffer; hour → weather | trip purpose unobserved |
+| 4 | Mode share × cycleway km × deaths per billion km | country/city-year | exposure denominators estimated |
+| 5 | Bike price/mass × race results | team bike model → results | team budget confounds |
+| 6 | PBP finisher survival × bike type × age | rider-edition | self-selection into events |
+| 7 | EuroVelo development status × tourism value | route/country-year | tourism attribution |
+| 8 | Pageviews × race calendar | article × date | attention ≠ importance (fun tier) |
+| 9 | Ngrams × adoption dates | term × year | corpus bias |
+| 10 | Trade flows × winner nationality | country-year | spurious-correlation exploration only |
+
+Order: 1 → 3 → 4 → 6 (real answers, shared pipeline), then 2, 5, then 7–10. Crossover cards ship even when the answer is "confounded, here's why" — that *is* the analysis.
+
+---
+
+## 11. Chart grammar (from v2)
+
+- One question per chart. Title is the finding; subtitle the question.
+- Both axes labelled with units. No exceptions.
+- n, source, licence, method and data date in the caption.
+- Uncertainty stated **and named** — 95% CI, posterior interval, Kaplan–Meier band and IQR are not interchangeable.
+- One unit per y-axis; related variables in aligned small multiples, never dual axis.
+- Colour semantic, colour-blind safe, consistent site-wide.
+- Annotation layer for structural breaks, rule changes, missing years, outliers.
+- A "why" panel: mechanism, competing explanations, what would falsify the reading.
+- Every trend/model claim names its baseline; descriptive charts name their reference group or era.
+- Responsive; never stretch a map or distort an axis; hover is never the only way to read a value.
+
+Components: `ChartFrame`, `Scatter`, `Line`, `Bar`, `Ridgeline`, `ECDF`, `Survival`, `Forest`, `Heatmap`, `SmallMultiples`, `Map`, `Profile`.
+
+**Statistics rendered as charts:** Spearman → scatter with monotonic fit (ρ, CI, n, BH correction in caption); correlation matrix → clustered heatmap; groups → dot/box/violin with points; regression → fitted curve with CI or marginal effects; logistic → ROC with calibration inset; survival → KM with number-at-risk; Cox → forest; distributions → ECDF/ridgeline; agreement → Bland–Altman; dose–response → 4PL.
+
+---
+
+## 12. Absurd but true
+
+Small cards per branch, held to the same standard as charts: **true, sourced, and the joke is in the framing, never in the number.** A made-up funny statistic would sink the handbook's credibility.
+
+From held data alone: slowest Tour (1924, 23.97 km/h) is 55% of the fastest (2026, 43.89) — the fastest edition is 83% quicker; youngest winner 19 (Cornet, 1904), oldest 36 (Lambot, 1922); mean winner age 27.66 across 98 editions. To add: price-per-gram (bike vs car vs gold), "velocipede" vs "bicycle" in Ngrams, bikes-per-person by country.
+
+---
+
+## 13. Feasibility gate
+
+Before a chart is approved, its record states: exact source and stable ID; permission to republish data and derived results; unit of observation; inclusion/exclusion rules; coverage, missingness and selection bias; that the required fields exist; one example derived table and its lineage; refresh/correction route. **A missing field or unverified licence blocks the chart.**
+
+---
+
+## 14. Phases
+
+### Phase 0 findings — Tour QC (done)
+
+- 98 rows, 1903–2026. Speed recomputed as distance ÷ time matches the stored value on **every row**; no missing ages. Gaps are the documented ones: 1905–12 (points era), 1915 / 1940 / 1946 (wars), 1999–2005 (no winner).
+- **Rule established: distance is as-ran.** The summary table mixes planned route distance with as-ran finishing time. A speed built from a planned denominator and a raced clock is incoherent, and the error is big enough to reorder the record.
+- **2025 was wrong and is corrected.** The summary table gave 3,320 km, the planned route. The as-ran total is **3,301.9 km** — stage 19 was modified the day before it ran. Speed falls from 43.68 to **43.44 km/h**.
+- **2026 was right, and the reason matters.** The as-ran total really is **3,245 km**, because the planned 3,320.7 km route was cut twice mid-race: stage 9 by 30.9 km (heatwave) and stage 21 by 43.8 km (wildfire security redeployment) — 74.7 km in total. Against 73h 56′ 26″ that gives **43.89 km/h**, so the fastest-ever reading survives, but only because the denominator is as-ran.
+- Steps that size are normal in the record: 1980→81 +3.82 km/h, 1926→27 +3.16, 1957→58 +2.52, 1997→98 +2.44.
+- **Consequence for the chart:** 2026 is 253 km shorter than 2024, so distance is a covariate and every mid-race route modification is annotated. Speed is never plotted alone, and every row now carries `distance_basis`, `distance_source` and `distance_note`.
+
+| Phase | Work | Done when |
+|---|---|---|
+| **0. QC + gate** | ~~Tour QC~~ (done, distance basis fixed); measure Bike Book geometry coverage; classify every register row A–E | Coverage measured; classes assigned |
+| **1. Tour, three charts** | Speed vs year, age–performance, career survival end to end | Reader can state finding + limitation; licence verified; keyboard-inspectable |
+| **2. Handbook spine** | 8 branch pages on the Study template; cyclotourism and mass-participation lanes live | Every leaf has a status; no empty branch page |
+| **3. Data scour** | Per branch, per class: open first, official second, press third, permissions fourth. Geometry harvest capped at 2,000 models | Register complete; 3–5 gated charts per branch |
+| **4. Crossovers** | Cards 1–10 in the stated order | Each card has join key, n, caveat, falsifier |
+| **4a. The Soup** | Pre-registered all-pairs rank screen (§16) | Dictionary frozen before the run; FDR and permutation null reported; nulls published |
+| **5. Maps & tools** | Stage explorer (all stages filterable), calculators | Aspect preserved N–S and E–W; known-number checks pass |
+| **6. Evidence** | 100 study pages distributed across branches | Citations resolve; no raw tables |
+| **7. Models** | CP/W′, GAM/Cox, GBM — only where n is sufficient | Baseline beaten or not shipped |
+| **Q0. QMS foundation** | Manual, policy, scope, process map, document control, ID scheme, register schema | `qms-check` runs and passes rules 1–4, 6 |
+| **Q1. Controls** | Risk register, objectives, NC/CR logs, release gate | First audit recorded |
+| **Q2. First audit** | AUD-002 against the release gate and traceability chain | No major finding open |
+| **Q3. Review** | Metrics, comprehension test, MR-001 | Objectives vs targets recorded, decisions minuted |
+
+Sensitive charts stay deferred as in v2: doping "caught vs not", VO₂ max validation, readiness/health estimates, price-per-performance, aero-per-euro, heat premium — each blocked until sourcing and editorial review exist.
+
+---
+
+## 15. Acceptance — the release gate (8.6)
+
+Passing this list produces a `PG` record with the site version, data version and signing role. **A bullet is not evidence; the record is.** The machine-checkable subset is enforced by `scripts/qms-check.mjs` and blocks the build.
+
+- No public page renders a raw data table as its primary output.
+- Every chart has labelled axes, units, n, source, licence and a method line.
+- Every map preserves aspect ratio, checked north–south and east–west.
+- Every trend/model chart names a baseline and an uncertainty measure.
+- Key values are keyboard-inspectable and screen-reader readable; someone has tested it.
+- Mobile charts are readable without hover.
+- A first-time reader can explain each release chart's finding and one limitation.
+- Licences and source links are verified, not merely present.
+- Every published study passes the template check: no empty section, hypothesis before results, falsifier present.
+- No page exposes per-model geometry; the harvest stays under cap and commits derived rows only.
+- Every Class C image carries credit and sits in editorial context; every Class D chart names the restriction.
+- Each chart has a documented refresh or correction route.
+- No chart ships without a "why" paragraph.
+- Old running routes are gone; cycling tools compute correct values in the browser.
+- Every race distance records its basis (`as_ran` vs `as_reported`) and its source; no speed ships on a planned denominator.
+- The Soup's variable dictionary is committed before the run, and the results page publishes the nulls alongside the hits.
+
+**Gate record.** Release: `PG-___` · site version: `___` · data version: `DT-___` · `qms-check`: pass · audit: `AUD-___` · signed: role / date.
+
+---
+
+## 20. Quality management system
+
+The full system is in [`qms/`](qms/README.md); this section is the plan's summary of it and the only place a reader needs to start.
+
+**Status.** Aligned to ISO 9001:2015, clause for clause, and **not certified**. Certification requires an accredited body, an external stage-1/stage-2 audit and a period of records.
+
+**Documents.** `QMS-POL-001` policy · `QMS-MAN-001` manual (scope, context, process map, roles, clause map, records) · `QMS-PR-001…006` procedures · `QMS-DOC-001` this plan · `QMS-REG-001` risk register · `QMS-OBJ-001` objectives.
+
+**Processes.** P1 source qualification · P2 retrieval · P3 derivation · P4 production · P5 release · P6 correction. Support: S1 documents, S2 competence, S3 audit, S4 management review.
+
+**Roles.** Quality Owner, Data Steward, Methods Reviewer, Editorial Reviewer, Publisher, Auditor. Sign-off levels: L1 Data, L2 Methods, L3 Editorial.
+
+**Traceability.** `SRC → DS → DT → CH → ST → PG`, every link carrying a hash, with a reverse index so a licence change or source revision produces a list of everything to re-check.
+
+**Enforcement.** `scripts/qms-check.mjs` enforces traceability, caption completeness, retrieval hashes, the as-ran distance rule, document ownership and open-NC accountability. Rules 1–4 and 6 block release.
+
+**Known limitations, stated rather than hidden.** Internal audit is not independent (one human holds most roles; the auditor cannot close its own findings); ISO 9001 regulates process, not truth; and the QMS is capped at six documents because bureaucracy is itself a registered risk (`RISK-Q01`).
+
+---
+
+## 16. The Soup — a pre-registered rank screen
+
+**Why it needs governance.** With V variables there are V(V−1)/2 pairs. At 100 variables that is 4,950 tests; at α = 0.05 you expect ~247 false positives from noise alone. An unregistered "test everything" page is a p-hacking machine. The Soup ships on the pre-registration or it does not ship.
+
+| Element | Rule |
+|---|---|
+| Dictionary | Frozen and committed before the run; every variable carries a mechanism note or an `exploratory` label; no additions after seeing results |
+| Unit | Race-edition or event-edition. Rider-race rows are banned for cross-topic pairs — that is pseudo-replication |
+| Test | Spearman ρ for every pair; BH-FDR at q = 0.05; 10,000-shuffle permutation null |
+| Control | Partial Spearman controlling for year. Without it the Soup rediscovers "the 1970s were different" |
+| Tautology filter | No pair sharing a definition (distance × speed, elevation × climbing rate) |
+| Replication | Split-half by era (pre-2000 / post-2000); one-half-only pairs get an "unstable" badge |
+| Output | Clustered heatmap; top-20 and bottom-20 pairs as charts; a **nulls panel**; "spurious" badge for year-explained pairs |
+| Language | Descriptive only. No causal verbs, no individual inference |
+
+### 16.1 Tiers
+
+- **Tier 1, supportable now:** distance, elevation gain, field size, winning speed, DNF rate, winner age, nationality spread, weather, entry fee, finisher rate, age-category shares, EuroVelo development status, cycleway km, mode share, casualties per billion km.
+- **Tier 2, needs acquisition:** MSRP, mass, geometry, participation by age.
+- **Tier 3, blocked:** purchase microdata, health, doping.
+
+### 16.2 Verdicts on the two proposed pairs
+
+- **Bike price × rider age — no.** It needs purchase microdata carrying both price paid and buyer age. No open dataset has it and there is no honest proxy. Tier 3.
+- **Price × weather — no**, and no mechanism to test.
+- **Entry fee × age structure of the field — yes.** Fees are published per event and UCI gran fondo results are published by age category, so "do expensive events attract older riders?" is answerable with real data. This is the honest version of the price question, and it is a Tier 1 pair.
+
+---
+
+## 17. Race data status
+
+| Quantity | Status | Legal route |
+|---|---|---|
+| GC winners 1903–2026 | have | Wikipedia / Wikidata — index only, cross-check the facts |
+| Stage results, all grand tours, all years | **no open bulk source** | UGent 2017–23; per-stage facts cited from organiser pages; or a ProCyclingStats licence (Class D) |
+| GPX course geometry | partial | UGent (CC BY 4.0) 2017–23; La Flamme Rouge by permission (D); cyclingstage.com (D, never redistributed); OSM reconstruction (A, approximate) |
+| Stage weather | have | Open-Meteo by date + start town (CC BY 4.0) |
+| Stage elevation | have | Copernicus DEM |
+| Women's grand tours | thin | count UGent coverage on ingest; otherwise per-race facts |
+
+**The unlock.** *Cycling Analytics Data Sets* (Figshare `10.6084/m9.figshare.24566542`, **CC BY 4.0**, 457 MB) contains thousands of 2017–2023 professional results joined to GPX course geometry. It is the only licensed bulk result-plus-course source that exists, and a 2025 study has already built on it. Ingest once, derive, never commit the raw 457 MB.
+
+**The distance rule.** Every row records `distance_basis` (`as_ran` | `as_reported`) and `distance_source`. Speed is computed only from an as-ran distance. Mid-race route modifications are annotated because they are large: the 2026 Tour lost 74.7 km to a heatwave and a wildfire redeployment.
+
+---
+
+## 18. Sportives and gran fondos
+
+- **UCI Gran Fondo World Series** — official communiqués, one PDF per event and age category, carrying place, bib, rider, nationality, time, gap, average speed and **explicit starter / finisher / DNF counts**. ~35 qualifiers a year plus the Worlds. Class B.
+- **Gran Fondo National Series (US)** — results back to 2013. Class C.
+- **Timing providers** — Timing Ready, ChronoRace, MyLaps publish full result PDFs; per-event permission. Class C/D.
+- **Randonneuring** — PBP palmarès 1891–2023 and RUSA subsets. Class B.
+
+**Cap:** 3 seasons × ~20 events ≈ **60 event-editions**, enough for age structure, finish rate and fee-versus-field-age. PDF extraction is manual, and the cap is what stops it eating the phase.
+
+---
+
+## 19. Open questions
+
+1. **Geometry cap.** 2,000 models supports a credible "geometry drift" chart. A representative one needs ~10,000+, which means more brands, more manual normalisation, and a licence conversation with Bike Archive. Decide before phase 3.
+2. **99spokes.** Their API is the richest spec set in existence. A paid data licence would be Class D and would replace the harvest entirely. Worth one enquiry if budget exists.
+3. **Branch count.** Eight is where the merges stop being reasonable. Seven (Kit into Machine) or nine (health split out of Safety) are the alternatives.
+4. **PBP as the mass-participation anchor.** Official, 130 years deep, DNF codes. Gran fondos may never match it — confirm that's acceptable before branch 4 leans on it.
+5. **ProCyclingStats licence.** A paid licence is the only clean route to complete stage results. One enquiry decides whether branch 4 is 2017–23 or 1903–2026.
+6. **As-ran distance before 2000.** Older editions have no mid-race-modification record. Decide whether `as_reported` rows are excluded from the speed trend or flagged and kept.

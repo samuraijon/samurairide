@@ -1,0 +1,6 @@
+role,level,held_by,evidence,date
+Data Steward,L1 Data,Owner + agent,"Read method note; built and verified the Tour pipeline (98 rows, recomputation check)",2026-12-07
+Methods Reviewer,L2 Methods,Owner,"Defined as-ran distance rule; reviewed survival/blocked-chart decisions",2026-12-07
+Editorial Reviewer,L3 Editorial,Owner,"Reviewed plan claims; found and corrected the 45% arithmetic error (NC-003)",2026-12-07
+Publisher,—,Agent,"Executes release gate; cannot approve own content",2026-12-07
+Auditor,—,Agent,"Audits against fixed checklist; cannot close findings",2026-12-07

@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+/**
+ * qms-check.mjs - machine-enforced subset of the quality management system.
+ *
+ * Implements rules 1-4, 6, 8 and 9 of qms/manual.md section 7.
+ * Rules 1-4 and 6 block release.
+ *
+ * Run: node scripts/qms-check.mjs
+ */
+
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const ROOT = process.cwd();
+const failures = [];
+const notes = [];
+
+const fail = (rule, message) => failures.push(`${rule}  ${message}`);
+const note = (message) => notes.push(message);
+const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+const exists = (p) => existsSync(join(ROOT, p));
+
+function csvRows(path) {
+  const text = read(path).trim();
+  const lines = text.split(/\r?\n/).filter(Boolean);
+  const header = splitCsv(lines[0]);
+  return lines.slice(1).map((line) => {
+    const cells = splitCsv(line);
+    return Object.fromEntries(header.map((key, i) => [key, cells[i] ?? '']));
+  });
+}
+
+function splitCsv(line) {
+  const out = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { out.push(cell); cell = ''; }
+    else cell += ch;
+  }
+  out.push(cell);
+  return out;
+}
+
+const sha256 = (p) => createHash('sha256').update(readFileSync(join(ROOT, p))).digest('hex');
+
+// ---------------------------------------------------------------------------
+// Rule 1 + 4: chart registry, traceability chain, caption completeness
+// ---------------------------------------------------------------------------
+if (!exists('data/charts.csv')) {
+  fail('R1', 'data/charts.csv missing');
+} else {
+  const charts = csvRows('data/charts.csv');
+  const register = csvRows('data/register.csv');
+  const srcIds = new Set(register.filter((r) => r.kind === 'source').map((r) => r.id));
+  const dtIds = new Set(register.filter((r) => r.kind === 'derived').map((r) => r.id));
+
+  if (charts.length === 0) fail('R1', 'no chart records');
+
+  for (const chart of charts) {
+    const id = chart.id || '(no id)';
+    if (!dtIds.has(chart.dt_id)) fail('R1', `${id}: dt_id ${chart.dt_id} not in register`);
+    if (!srcIds.has(chart.source_id)) fail('R1', `${id}: source_id ${chart.source_id} not in register`);
+    const rel = (chart.page || '').replace(/^\//, '').replace(/\/$/, '');
+    const candidates = [`src/pages/${rel}.astro`, `src/pages/${rel}/index.astro`];
+    const pagePath = candidates.find((p) => exists(p));
+    if (!pagePath) {
+      fail('R1', `${id}: page ${chart.page} not found`);
+    } else {
+      const page = read(pagePath);
+      if (!page.includes(`data-chart="${id}"`)) fail('R1', `${id}: page does not declare data-chart`);
+      for (const field of ['data-dt', 'data-source-id', 'data-licence', 'data-n']) {
+        if (!page.includes(field)) fail('R4', `${id}: page missing ${field}`);
+      }
+    }
+    for (const field of ['title', 'n', 'method', 'licence', 'source_id']) {
+      if (!chart[field]) fail('R4', `${id}: registry missing ${field}`);
+    }
+  }
+  note(`R1/R4 checked ${charts.length} chart records`);
+}
+
+// ---------------------------------------------------------------------------
+// Rule 2: source register completeness and freshness
+// ---------------------------------------------------------------------------
+if (!exists('data/register.csv')) {
+  fail('R2', 'data/register.csv missing');
+} else {
+  const register = csvRows('data/register.csv');
+  const now = Date.now();
+  const year = 365 * 24 * 60 * 60 * 1000;
+  for (const row of register) {
+    const id = row.id || '(no id)';
+    if (row.kind === 'source' || row.kind === 'retrieval') {
+      if (!row.url || !/^https?:\/\//.test(row.url)) fail('R2', `${id}: external supply needs an http(s) url`);
+    } else if (row.kind === 'derived') {
+      if (!row.url || !exists(row.url)) fail('R2', `${id}: derived artefact path missing`);
+    }
+    if (!row.licence) fail('R2', `${id}: licence missing`);
+    if (!['A', 'B', 'C', 'D', 'E'].includes(row.class)) fail('R2', `${id}: class must be A-E`);
+    const t = Date.parse(row.retrieved);
+    if (Number.isNaN(t)) fail('R2', `${id}: retrieved date invalid`);
+    else if (now - t > year) fail('R2', `${id}: verification older than 12 months`);
+    if (row.kind === 'retrieval' && row.class !== 'A' && row.class !== 'B') {
+      note(`${id}: class ${row.class} - confirm derived-only handling`);
+    }
+  }
+  note(`R2 checked ${register.length} register rows`);
+}
+
+// ---------------------------------------------------------------------------
+// Rule 3: derived-table manifest, hash and row count
+// ---------------------------------------------------------------------------
+const derivedDir = join(ROOT, 'data/derived');
+if (existsSync(derivedDir)) {
+  const metas = readdirSync(derivedDir).filter((f) => f.endsWith('.meta.json'));
+  if (metas.length === 0) fail('R3', 'no derived-table manifests');
+  for (const file of metas) {
+    const meta = JSON.parse(readFileSync(join(derivedDir, file), 'utf8'));
+    const id = meta.id || file;
+    if (!exists(meta.path)) { fail('R3', `${id}: path ${meta.path} missing`); continue; }
+    if (!exists(meta.recipe)) fail('R3', `${id}: recipe ${meta.recipe} missing`);
+    const actual = sha256(meta.path);
+    if (actual !== meta.output_sha256) fail('R3', `${id}: output hash mismatch`);
+    const csv = read(meta.path).trim().split(/\r?\n/).length - 1;
+    if (csv !== meta.rows) fail('R3', `${id}: row count ${csv} != manifest ${meta.rows}`);
+    if (!Array.isArray(meta.inputs) || meta.inputs.length === 0) fail('R3', `${id}: no inputs`);
+    note(`R3 ${id}: hash and ${meta.rows} rows verified`);
+  }
+} else {
+  fail('R3', 'data/derived missing');
+}
+
+// ---------------------------------------------------------------------------
+// Rule 6: no speed on a non-as-ran distance
+// ---------------------------------------------------------------------------
+const tour = JSON.parse(read('data/derived/tour-winners.json'));
+for (const row of tour) {
+  if (!row.distance_basis) fail('R6', `${row.year}: distance_basis missing`);
+  const speed = row.distance_km / (row.time_s / 3600);
+  if (Math.abs(Math.round(speed * 100) / 100 - row.speed_kmh) > 0.005) {
+    fail('R6', `${row.year}: speed does not recompute`);
+  }
+}
+note(`R6 checked ${tour.length} speed rows`);
+
+// ---------------------------------------------------------------------------
+// Rule 8: controlled documents carry a revision and an owner
+// ---------------------------------------------------------------------------
+const qmsDocs = existsSync(join(ROOT, 'qms'))
+  ? readdirSync(join(ROOT, 'qms')).filter((f) => f.endsWith('.md'))
+  : [];
+for (const file of [...qmsDocs.map((f) => `qms/${f}`), 'PLAN-V4.md']) {
+  if (!exists(file)) { fail('R8', `${file} missing`); continue; }
+  const head = read(file).split(/\r?\n/).slice(0, 8).join('\n');
+  if (!/rev\s+\d+/i.test(head)) fail('R8', `${file}: no revision in header`);
+  if (!/owner:/i.test(head)) fail('R8', `${file}: no owner in header`);
+}
+note(`R8 checked ${qmsDocs.length + 1} controlled documents`);
+
+// ---------------------------------------------------------------------------
+// Rule 9: every open nonconformity has an owner and a due date
+// ---------------------------------------------------------------------------
+const ncPath = 'qms/records/nonconformities.csv';
+if (!exists(ncPath)) {
+  fail('R9', `${ncPath} missing`);
+} else {
+  for (const row of csvRows(ncPath)) {
+    if (row.status !== 'closed') {
+      if (!row.owner) fail('R9', `${row.id}: open NC has no owner`);
+      if (!row.due) fail('R9', `${row.id}: open NC has no due date`);
+    }
+    if (!['minor', 'major'].includes(row.severity)) fail('R9', `${row.id}: severity must be minor|major`);
+  }
+  note(`R9 checked ${csvRows(ncPath).length} nonconformities`);
+}
+
+// ---------------------------------------------------------------------------
+// Report
+// ---------------------------------------------------------------------------
+console.log('QMS check — ISO 9001:2015 aligned\n');
+for (const n of notes) console.log(`  ok   ${n}`);
+
+if (failures.length === 0) {
+  console.log('\nPASS: release rules 1-4 and 6 satisfied.\n');
+  process.exit(0);
+}
+
+console.log('');
+for (const f of failures) console.log(`  FAIL ${f}`);
+console.log(`\n${failures.length} failure(s). Release blocked.\n`);
+process.exit(1);

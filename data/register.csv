@@ -1,0 +1,8 @@
+id,kind,name,url,licence,class,retrieved,sha256,coverage,notes
+SRC-001,source,Wikipedia - List of Tour de France general classification winners,https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners,CC BY-SA 4.0,B,2026-12-07,,98 usable editions 1903-2026,Index source; every derived value checked against the edition article where the two disagree
+SRC-002,source,Wikidata - rider birth dates (P569),https://www.wikidata.org/wiki/Property:P569,CC0,A,2026-12-07,,98 riders,Birth dates for age computation
+SRC-003,source,Wikipedia - 2025 Tour de France,https://en.wikipedia.org/wiki/2025_Tour_de_France,CC BY-SA 4.0,B,2026-12-07,,as-ran 3301.9 km,Records the stage 19 route modification; as-ran distance used
+SRC-004,source,Wikipedia - 2026 Tour de France,https://en.wikipedia.org/wiki/2026_Tour_de_France,CC BY-SA 4.0,B,2026-12-07,,as-ran 3245 km,Records stage 9 and stage 21 shortenings; as-ran distance used
+DS-001,retrieval,tour-winners.html,https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners,CC BY-SA 4.0,B,2026-12-07,bd1946424bd0956821d77b3d51bde20858573e9c9a82892f75fa951fe564e1ec,830201 bytes,Raw copy retained in data/raw (gitignored)
+DS-002,retrieval,Wikidata P569 batch query,https://www.wikidata.org/w/api.php,CC0,A,2026-12-07,,98 entities,"API responses not archived as raw files - recorded gap, see NC-004 candidate"
+DT-001,derived,tour-winners.csv,data/derived/tour-winners.csv,CC BY-SA 4.0 (inherited),B,2026-12-07,86e14d4f45a8840628663fc1f700cf89e324af9cafd915650840228ab921aa04,98 rows,"Derived from DS-001 and DS-002 by scripts/build_tour_data.py; distance rule as-ran"

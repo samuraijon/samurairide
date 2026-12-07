@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+
+const register = [
+  { id: 'SRC-001', kind: 'Source', name: 'Wikipedia — list of Tour de France general classification winners', licence: 'CC BY-SA 4.0', cls: 'B' },
+  { id: 'SRC-002', kind: 'Source', name: 'Wikidata — rider birth dates (P569)', licence: 'CC0', cls: 'A' },
+  { id: 'SRC-003', kind: 'Source', name: 'Wikipedia — 2025 Tour de France (as-ran distance)', licence: 'CC BY-SA 4.0', cls: 'B' },
+  { id: 'SRC-004', kind: 'Source', name: 'Wikipedia — 2026 Tour de France (as-ran distance)', licence: 'CC BY-SA 4.0', cls: 'B' },
+  { id: 'DS-001', kind: 'Retrieval', name: 'tour-winners.html — 830,201 bytes, SHA-256 bd194642…', licence: 'CC BY-SA 4.0', cls: 'B' },
+  { id: 'DT-001', kind: 'Derived', name: 'tour-winners.csv — 98 rows, distance rule: as-ran', licence: 'CC BY-SA 4.0', cls: 'B' },
+];
+---
+
+<Base
+  title="Data"
+  description="Every dataset behind this site: source, licence, class, coverage, sample size, missingness and what it cannot answer."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">QMS-DOC-001 · data register</p>
+      <h1>What the numbers are made of.</h1>
+      <p class="lede">
+        One dataset so far, three sources, one derived table. Everything is classed by what we are
+        allowed to publish from it — not by how interesting it is.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>DT-001 · Tour de France winners</h2>
+        <p>98 usable editions, 1903–2026.</p>
+      </div>
+      <div class="prose">
+        <p>
+          <b>Source:</b> Wikipedia's list of general classification winners, cross-checked against
+          each edition article where the two disagree; birth dates from Wikidata.
+          <b> Licence:</b> CC BY-SA 4.0, inherited by the derived table.
+          <b> Coverage:</b> 98 editions with both a distance and a finishing time.
+        </p>
+        <p><b>Missing by rule, not by accident:</b></p>
+        <ul>
+          <li>1905–1912 — decided on points, no finishing time.</li>
+          <li>1915, 1940, 1946 — not held (wars).</li>
+          <li>1999–2005 — no winner recorded.</li>
+        </ul>
+        <p>
+          <b>What it cannot answer:</b> stage results, rider-level performance, team strength,
+          power, or anything about riders who did not win. Any claim about careers in general is
+          outside this dataset, which is why the career-survival chart is blocked rather than
+          approximated.
+        </p>
+        <p>
+          <a href="/data/tour-winners.csv">Download the derived table (CSV)</a> ·
+          <a href="/data/tour-winners.json">JSON</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Register</h2>
+        <p>Class A open · B official · C press · D derive-only · E blocked.</p>
+      </div>
+      <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px">
+        <thead>
+          <tr style="text-align:left;color:var(--dim)">
+            <th style="padding:8px 10px;border-bottom:1px solid var(--line)">ID</th>
+            <th style="padding:8px 10px;border-bottom:1px solid var(--line)">Kind</th>
+            <th style="padding:8px 10px;border-bottom:1px solid var(--line)">Record</th>
+            <th style="padding:8px 10px;border-bottom:1px solid var(--line)">Licence</th>
+            <th style="padding:8px 10px;border-bottom:1px solid var(--line)">Class</th>
+          </tr>
+        </thead>
+        <tbody>
+          {register.map((r) => (
+            <tr>
+              <td style="padding:10px;border-bottom:1px solid var(--line-soft);color:var(--accent)">{r.id}</td>
+              <td style="padding:10px;border-bottom:1px solid var(--line-soft);color:var(--muted)">{r.kind}</td>
+              <td style="padding:10px;border-bottom:1px solid var(--line-soft);color:var(--muted)">{r.name}</td>
+              <td style="padding:10px;border-bottom:1px solid var(--line-soft);color:var(--muted)">{r.licence}</td>
+              <td style="padding:10px;border-bottom:1px solid var(--line-soft);color:var(--ink)">{r.cls}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      </div>
+      <p class="small" style="margin-top:18px">
+        Full register with retrieval dates and hashes: <code>data/register.csv</code>. A record
+        without a licence is quarantined, not published.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next</span>
+      <a href="/method/">How the numbers are computed →</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/charts/', label: 'Charts' },
+  { href: '/data/', label: 'Data' },
+  { href: '/method/', label: 'Method' },
+  { href: '/about/', label: 'About' },
+];
+const canonical = new URL(path, Astro.site ?? 'https://samurairide.com');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Samurai Ride</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080a0d" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={`${title} · Samurai Ride`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-head">
+      <div class="wrap nav">
+        <a class="brand" href="/">Samurai<span>·</span>Ride</a>
+        <nav class="nav-links" aria-label="Sections">
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={path === item.href || path.startsWith(item.href) ? 'page' : undefined}
+            >{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p><b>Samurai Ride</b> — cycling, in numbers. Chart-first, source-first, no accounts.</p>
+        <p>
+          Release 01 · Tour history. Data: Wikipedia (CC BY-SA 4.0) and Wikidata (CC0).
+          Speeds are computed from distance and finishing time, not copied.
+        </p>
+        <p>Independent project. Not affiliated with the Tour de France, ASO or any governing body.</p>
+      </div>
+    </footer>
+  </body>
+</html>

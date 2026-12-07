@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="About and quality"
+  description="The quality policy, the management system behind this site, its roles and records, and the things it explicitly does not claim."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">QMS-POL-001 · quality policy</p>
+      <h1>We publish the results we did not want.</h1>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose" style="max-width:70ch">
+        <p style="font-size:clamp(1.15rem,2.2vw,1.45rem);color:var(--ink);line-height:1.5">
+          Every number we publish is traceable to a licensed source and a reproducible method.
+          Where the evidence is weak, we say so in the same place we say the number. When we are
+          wrong, we correct it in public, record why it happened, and change the process so that it
+          cannot recur silently. We publish the results we did not want as readily as the ones we
+          did.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The system behind it</h2>
+        <p>Aligned to ISO 9001:2015. Not certified.</p>
+      </div>
+      <div class="prose">
+        <p>
+          This project runs a quality management system mapped clause by clause onto ISO 9001:2015:
+          scope and context, policy, risk register, objectives with measures, competence levels,
+          document control, design inputs, supplier control, traceability, a release gate,
+          nonconformities and corrective actions, internal audit and management review.
+        </p>
+        <p>
+          It is <b>not certified</b>. Certification requires an accredited certification body and an
+          external audit, and saying otherwise would be the first nonconformity.
+        </p>
+
+        <h3>Traceability</h3>
+        <p>
+          Every chart resolves back through a published chain:
+          <code>source → retrieval (with hash) → derived table (with recipe) → chart → page</code>.
+          The reverse index answers the question that matters when a licence changes: what has to be
+          re-checked?
+        </p>
+
+        <h3>What is enforced by machine</h3>
+        <p>
+          <code>scripts/qms-check.mjs</code> blocks a release if a chart loses its source, if a
+          caption loses its sample size or method, if a retrieval hash no longer matches, or if any
+          speed is computed on a planned rather than as-ran distance.
+        </p>
+
+        <h3>Records</h3>
+        <p>
+          Nonconformities, change requests, corrective actions, audits and management reviews are
+          kept as records with IDs — <code>NC-001</code>, <code>CR-001</code>, <code>AUD-001</code>
+          — in the repository, not in someone's memory.
+        </p>
+
+        <h3>What it does not claim</h3>
+        <ul>
+          <li>That ISO 9001 makes analysis correct. Only falsifiers and review do that.</li>
+          <li>That internal audit is independent. One person holds most roles; the auditor cannot close its own findings, and that limitation is recorded rather than hidden.</li>
+          <li>That a blocked chart is a failure. It is a result, displayed on the charts page.</li>
+        </ul>
+
+        <h3>Corrections and feedback</h3>
+        <p>
+          Found something wrong? Email <a href="mailto:hello@samurairide.com">hello@samurairide.com</a>
+          with the chart ID. Confirmed errors are corrected within a week on target, and every
+          correction gets a record.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Back</span>
+      <a href="/charts/">The charts →</a>
+    </div>
+  </div>
+</Base>

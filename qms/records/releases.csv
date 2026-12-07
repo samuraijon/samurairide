@@ -1,0 +1,2 @@
+id,date,site_version,data_version,charts,qms_check,audit,signed_role,signed,status
+PG-001,2026-12-07,release-01,DT-001,"CH-001, CH-002, CH-003",pass,AUD-001,Publisher,2026-12-07,released

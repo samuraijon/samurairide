@@ -1,0 +1,68 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  lede?: string;
+  source: string;
+  sourceUrl: string;
+  licence: string;
+  n: number;
+  method: string;
+  dataDate: string;
+  values?: Array<{ label: string; value: string }>;
+  caveat?: string;
+  [key: string]: unknown;
+}
+
+const {
+  kicker,
+  title,
+  lede,
+  source,
+  sourceUrl,
+  licence,
+  n,
+  method,
+  dataDate,
+  values = [],
+  caveat,
+  ...rest
+} = Astro.props;
+---
+
+<figure class="chart-frame" {...rest}>
+  <div class="chart-head">
+    <p class="chart-kicker">{kicker}</p>
+    <h2>{title}</h2>
+    {lede && <p class="lede" style="margin-top:14px;font-size:16px">{lede}</p>}
+  </div>
+
+  <div class="chart-body">
+    <slot />
+  </div>
+
+  <figcaption class="chart-caption">
+    {caveat && <p class="caveat" set:html={caveat} />}
+    <p>
+      <b>Source:</b> <a href={sourceUrl}>{source}</a> · <b>n</b> = {n} ·
+      <b> Licence</b> = {licence} · <b>Data</b> = {dataDate}
+    </p>
+    <p class="meta"><b>Method:</b> {method}</p>
+  </figcaption>
+
+  {values.length > 0 && (
+    <div style="padding:0 26px 20px">
+      <details class="values">
+        <summary>Values ({values.length})</summary>
+        <ul class="value-list">
+          {values.map((v) => (
+            <li>
+              <span>{v.label}</span>
+              <b>{v.value}</b>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  )}
+</figure>

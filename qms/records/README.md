@@ -1,0 +1,19 @@
+# Records
+
+> QMS-REC-000 · rev 1 · owner: Quality Owner · effective 2026-12-07
+
+Records are evidence, not narrative. Each is a CSV with a fixed header; one row per event; never edited after closure except to append a closure note.
+
+| File | Prefix | What it holds |
+|---|---|---|
+| `nonconformities.csv` | `NC` | Every failure, its containment, root cause and severity |
+| `change-requests.csv` | `CR` | Every change to published data, method or process, with impact analysis |
+| `corrective-actions.csv` | `CA` | The action taken for an NC and its effectiveness check |
+| `audits.csv` | `AUD` | Internal audit index; full reports as `AUD-*.md` |
+| `management-reviews.csv` | `MR` | Quarterly review index; minutes as `MR-*.md` |
+| `competence.csv` | — | Who may sign off at L1/L2/L3 and on what evidence |
+
+## Severity
+
+- **major** — a published claim is wrong, unsourced, unlicensed, or a personal-data rule was broken. Blocks release; requires CAPA.
+- **minor** — a process step was skipped without a wrong publication. Fix, record, check at next audit.

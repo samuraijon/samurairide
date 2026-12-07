@@ -1,0 +1,5 @@
+id,nc_id,action,owner,due,effectiveness_check,status
+CA-001,NC-001,"Add distance_basis/source/note to the schema; enforce as-ran in qms-check rule 6; add QO-3",Data Steward,2026-12-07,"Rebuild passes; a row with planned distance is rejected by the check",closed
+CA-002,NC-002,"Create change-request log; require CR before any change to published data or method; record retrospective CRs",Quality Owner,2026-12-07,"CR-001 and CR-002 exist and are referenced by their NCs",closed
+CA-003,NC-003,"Compute derived comparisons in scripts, not prose; add editorial rule that any ratio or percentage in copy is computed",Editorial Reviewer,2026-12-07,"Plan section 12 now states 55% and 83%, both computed",closed
+CA-004,NC-004,"Add PR-007: every build pass ends with a commit and a push; commit before long verification; create the remote at the start of the pass",Quality Owner,2026-12-07,"git log shows one commit per pass and origin is up to date after restoring a fresh worktree",open

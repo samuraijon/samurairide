@@ -1,0 +1,24 @@
+{
+  "id": "DT-001",
+  "path": "data/derived/tour-winners.csv",
+  "recipe": "scripts/build_tour_data.py",
+  "inputs": [
+    {
+      "id": "DS-001",
+      "sha256": "bd1946424bd0956821d77b3d51bde20858573e9c9a82892f75fa951fe564e1ec"
+    },
+    {
+      "id": "DS-002",
+      "note": "Wikidata API query; responses not archived"
+    }
+  ],
+  "output_sha256": "86e14d4f45a8840628663fc1f700cf89e324af9cafd915650840228ab921aa04",
+  "rows": 98,
+  "generated": "2026-12-07",
+  "licence": "CC BY-SA 4.0",
+  "rules": [
+    "distance is as-ran where an as-ran total exists; otherwise as reported",
+    "speed = distance_km / (time_s / 3600), rounded to 2dp",
+    "age is taken at 1 July of the race year"
+  ]
+}

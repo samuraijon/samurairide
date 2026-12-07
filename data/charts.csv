@@ -1,0 +1,4 @@
+id,title,page,dt_id,source_id,licence,n,method
+CH-001,Winning speed and route length 1903-2026,/charts/speed/,DT-001,SRC-001,CC BY-SA 4.0,98,"Descriptive scatter plus OLS on 1990-2026; distance small multiple"
+CH-002,How old Tour winners are,/charts/age/,DT-001,SRC-001,CC BY-SA 4.0,98,"Descriptive scatter with rolling median; era bands"
+CH-003,How long Tour winners keep winning,/charts/winners/,DT-001,SRC-001,CC BY-SA 4.0,98,"Winning span = last win year - first win year; descriptive"

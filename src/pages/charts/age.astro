@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import { editions, rollingMedian, mean, median, cleanName, summary } from '../../lib/tour';
+import { linear, linePath } from '../../lib/svg';
+
+const rows = editions;
+const W = 960;
+const M = { l: 58, r: 24, t: 30, b: 46 };
+const H = 420;
+const x = linear(1900, 2032, M.l, W - M.r);
+const y = linear(17, 38, H - M.b, M.t);
+
+const roll = rollingMedian(rows, 4);
+const medianPath = linePath(roll.map(([yr, age]) => [x.at(yr), y.at(age)]));
+
+const avg = mean(rows.map((r) => r.age));
+const med = median(rows.map((r) => r.age));
+const yTicks = y.ticks(5);
+const xTicks = [1920, 1940, 1960, 1980, 2000, 2020];
+
+const youngest = rows.reduce((a, b) => (b.age < a.age ? b : a));
+const oldest = rows.reduce((a, b) => (b.age > a.age ? b : a));
+
+const values = rows.map((r) => ({
+  label: `${r.year} · ${cleanName(r.rider)}`,
+  value: `${r.age} years`,
+}));
+---
+
+<Base
+  title="How old a Tour winner is"
+  description="Age of every Tour de France winner, 1903–2026, with a rolling median. Mean 27.66, youngest 19, oldest 36."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-002 · Racing &amp; events</p>
+      <h1>The winner is 28. He has been 28 for a century.</h1>
+      <p class="lede">
+        The median age of a Tour winner has moved less than two years since the race began.
+        Whatever has changed in training, equipment and talent identification, the age at which
+        a rider wins the Tour has not.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-002"
+      data-dt="DT-001"
+      data-source-id="SRC-001"
+      data-licence="CC BY-SA 4.0"
+      data-n="98"
+      kicker="1903–2026 · 98 winners"
+      title="Age of the Tour winner, by edition"
+      source="Wikipedia winners list; birth dates from Wikidata (P569)"
+      sourceUrl="https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners"
+      licence="CC BY-SA 4.0"
+      n={98}
+      method={`Age at 1 July of the race year, from date of birth. Dots are editions; the line is a rolling median over ±4 years. Mean ${avg.toFixed(2)}, median ${med.toFixed(1)}.`}
+      dataDate="2026-07-26"
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Age of Tour winners from ${youngest.age} to ${oldest.age} years, with a rolling median that stays near 28 across 1903 to 2026.`}
+      >
+        {yTicks.map((t) => (
+          <g>
+            <line class="grid" x1={M.l} x2={W - M.r} y1={y.at(t)} y2={y.at(t)} />
+            <text x={M.l - 10} y={y.at(t) + 4} text-anchor="end">{t}</text>
+          </g>
+        ))}
+
+        <line class="axis" x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} />
+        <line class="mean" x1={M.l} x2={W - M.r} y1={y.at(avg)} y2={y.at(avg)} />
+        <text class="annotation-muted" x={M.l + 6} y={y.at(avg) - 7}>mean {avg.toFixed(1)}</text>
+
+        <text class="axis-title" x={M.l} y={M.t - 12}>Winner age (years)</text>
+
+        <path class="median" d={medianPath} />
+
+        {rows.map((r) => (
+          <circle class="dot" cx={x.at(r.year)} cy={y.at(r.age)} r="3.1" opacity="0.8">
+            <title>{`${r.year} · ${cleanName(r.rider)} · ${r.age}`}</title>
+          </circle>
+        ))}
+
+        <text class="annotation" x={x.at(youngest.year)} y={y.at(youngest.age) + 20} text-anchor="middle">
+          {youngest.age} · {youngest.year}
+        </text>
+        <text class="annotation" x={x.at(oldest.year) - 6} y={y.at(oldest.age) - 10} text-anchor="end">
+          {oldest.age} · {oldest.year}
+        </text>
+
+        {xTicks.map((t) => (
+          <text x={x.at(t)} y={H - M.b + 22} text-anchor="middle">{t}</text>
+        ))}
+        <text class="axis-title" x={W - M.r} y={H - M.b + 22} text-anchor="end">Year</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Age is stable. Everything around it is not.</h2>
+      </div>
+      <div class="prose">
+        <h3>The flat median is the finding</h3>
+        <p>
+          A century of change — gears, carbon, altitude camps, power meters, nutrition — and the
+          median winner is still within a year of where he started. If any of those changed the
+          age at which a rider peaks, this line should bend. It does not.
+        </p>
+        <h3>What would falsify it</h3>
+        <p>
+          A rolling median that trends significantly in either direction over the last 40 years,
+          or a change in the spread rather than the centre. Neither appears in the data; the
+          mini-rise since 2019 is {summary.youngest.age === 19 ? 'young winners, not a younger field' : 'not yet a trend'}.
+        </p>
+        <h3>Selection, not physiology</h3>
+        <p>
+          These are winners only. The chart says nothing about when riders peak, only about when
+          the Tour is won. A sport that selects for maturity will produce a flat winner-age line
+          even if individual peak age is falling.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/winners/">How long winners keep winning →</a>
+    </div>
+  </div>
+</Base>

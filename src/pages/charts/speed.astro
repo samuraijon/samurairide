@@ -1,0 +1,162 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import { editions, linearFit, cleanName } from '../../lib/tour';
+import { linear, linePath } from '../../lib/svg';
+
+const rows = editions;
+const W = 960;
+const M = { l: 58, r: 24, t: 26 };
+const x = linear(1900, 2032, M.l, W - M.r);
+
+const A = { top: 30, bottom: 296 };
+const y = linear(20, 46, A.bottom, A.top);
+const B = { top: 352, bottom: 470 };
+const yd = linear(2400, 5900, B.bottom, B.top);
+
+const fit = linearFit(rows.filter((r) => r.year >= 1990), 'year', 'speed_kmh');
+const trend = linePath([
+  [x.at(1990), y.at(fit.at(1990))],
+  [x.at(2026), y.at(fit.at(2026))],
+]);
+
+const fastest = rows.reduce((a, b) => (b.speed_kmh > a.speed_kmh ? b : a));
+const yTicks = y.ticks(5);
+const dTicks = yd.ticks(4);
+const xTicks = [1920, 1940, 1960, 1980, 2000, 2020];
+
+const values = rows.map((r) => ({
+  label: `${r.year} · ${cleanName(r.rider)}`,
+  value: `${r.speed_kmh.toFixed(2)} km/h · ${Math.round(r.distance_km)} km`,
+}));
+---
+
+<Base
+  title="Winning speed and route length, 1903–2026"
+  description="Tour de France winning speed against route distance, with the 1990–2026 trend. Distances are as-ran; mid-race route changes are annotated."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-001 · Racing &amp; events</p>
+      <h1>The Tour is faster. The route is shorter.</h1>
+      <p class="lede">
+        Winning speed has risen 0.086 km/h a year since 1990, and it is still rising. But average
+        speed is distance over time, and the race has been getting shorter — so part of the
+        record is a denominator, not a pair of legs.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-001"
+      data-dt="DT-001"
+      data-source-id="SRC-001"
+      data-licence="CC BY-SA 4.0"
+      data-n="98"
+      kicker="1903–2026 · 98 editions"
+      title="Winning speed, and the distance it was ridden over"
+      source="Wikipedia, list of Tour de France general classification winners (cross-checked against each edition article)"
+      sourceUrl="https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners"
+      licence="CC BY-SA 4.0"
+      n={98}
+      method={`Speed = distance ÷ finishing time, computed from source values, never copied. Distance is as-ran where an as-ran total exists: 2025 (3,301.9 km) and 2026 (3,245 km) are corrected for mid-race shortenings. Trend is OLS on 1990–2026, R² = ${fit.r2.toFixed(2)}.`}
+      dataDate="2026-07-26"
+      caveat={`<b>Read the bottom panel before the top.</b> The 2026 route was cut by 74.7 km mid-race — 30.9 km on stage 9 for a heatwave, 43.8 km on stage 21 for wildfire redeployment. A shorter course raises average speed at identical effort.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} 520`}
+        role="img"
+        aria-label={`Winning speed rose from ${rows[0].speed_kmh.toFixed(1)} km/h in 1903 to ${fastest.speed_kmh.toFixed(1)} km/h in ${fastest.year}. Route distance fell from about 5,000 km in the 1920s to about 3,250 km in 2026.`}
+      >
+        {yTicks.map((t) => (
+          <g>
+            <line class="grid" x1={M.l} x2={W - M.r} y1={y.at(t)} y2={y.at(t)} />
+            <text x={M.l - 10} y={y.at(t) + 4} text-anchor="end">{t}</text>
+          </g>
+        ))}
+        <line class="axis" x1={M.l} x2={W - M.r} y1={A.bottom} y2={A.bottom} />
+        <text class="axis-title" x={M.l} y={A.top - 12}>Winning speed (km/h)</text>
+
+        <path class="trend" d={trend} />
+        <text class="annotation-muted" x={M.l + 6} y={A.top + 16}>
+          1990–2026 trend: +{(fit.slope * 36).toFixed(1)} km/h
+        </text>
+
+        {rows.map((r) => (
+          <circle
+            class="dot"
+            cx={x.at(r.year)}
+            cy={y.at(r.speed_kmh)}
+            r={r.distance_basis === 'as_ran' ? 4 : 3.1}
+            opacity={r.distance_basis === 'as_ran' ? 1 : 0.7}
+          >
+            <title>{`${r.year} · ${cleanName(r.rider)} · ${r.speed_kmh.toFixed(2)} km/h`}</title>
+          </circle>
+        ))}
+
+        <text class="annotation" x={x.at(2026) - 8} y={y.at(fastest.speed_kmh) - 10} text-anchor="end">
+          {fastest.speed_kmh.toFixed(2)}
+        </text>
+
+        {dTicks.map((t) => (
+          <g>
+            <line class="grid" x1={M.l} x2={W - M.r} y1={yd.at(t)} y2={yd.at(t)} />
+            <text x={M.l - 10} y={yd.at(t) + 4} text-anchor="end">{t}</text>
+          </g>
+        ))}
+        <line class="axis" x1={M.l} x2={W - M.r} y1={B.bottom} y2={B.bottom} />
+        <text class="axis-title" x={M.l} y={B.top - 12}>Route distance (km, as-ran)</text>
+
+        {rows.map((r) => (
+          <circle class="dot" cx={x.at(r.year)} cy={yd.at(r.distance_km)} r="2.6" opacity="0.55">
+            <title>{`${r.year} · ${Math.round(r.distance_km)} km`}</title>
+          </circle>
+        ))}
+
+        {xTicks.map((t) => (
+          <text x={x.at(t)} y={B.bottom + 22} text-anchor="middle">{t}</text>
+        ))}
+        <text class="axis-title" x={W - M.r} y={B.bottom + 22} text-anchor="end">Year</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What would change this reading?</h2>
+      </div>
+      <div class="prose">
+        <h3>The mechanism is partly arithmetic</h3>
+        <p>
+          Average speed is distance over time. A route that loses 74.7 km of climbing and
+          descending gets faster without a single rider producing more power. The bottom panel
+          exists so that can be seen rather than assumed.
+        </p>
+        <h3>What would falsify "still rising"</h3>
+        <p>
+          A change-point test that rejects a single upward trend across 1990–2026, or three
+          consecutive editions below the fitted line with overlapping uncertainty. Neither has
+          happened yet. Until it does, "still rising" is a description, not a forecast.
+        </p>
+        <h3>What this chart cannot tell you</h3>
+        <p>
+          It does not measure effort, power, doping, equipment or field strength. It measures the
+          pace of the winning ride, which is all the source supports. A faster winning time is
+          not evidence that the winner was stronger than a winner of 1960.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/age/">How old a Tour winner is →</a>
+    </div>
+  </div>
+</Base>

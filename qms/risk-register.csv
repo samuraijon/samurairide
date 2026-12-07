@@ -1,0 +1,11 @@
+id,risk,clause,likelihood,impact,mitigation,owner,reviewed,status
+RISK-D01,Upstream source silently revised (Wikipedia organiser page),6.1,high,high,Hash every retrieval and require a CR to accept a changed value; scheduled re-checks,Data Steward,2026-12-07,open
+RISK-D02,Licence revoked or terms tightened,8.4,medium,high,Quarterly re-verification; quarantine path; derived-only fallback,Data Steward,2026-12-07,open
+RISK-D03,Source disappears or blocks access,8.4,medium,medium,Archived raw copy plus manifest; Class A alternates identified in advance,Data Steward,2026-12-07,open
+RISK-D04,Parse error published as a finding,8.5,medium,high,Recomputation checks in build; schema tests; second-reader rule on new pipelines,Data Steward,2026-12-07,open
+RISK-M01,Causal language applied to observational data,8.3,high,high,Language rule plus L2 sign-off; descriptive-only enforced in template,Methods Reviewer,2026-12-07,open
+RISK-P01,Personal data exposure in event results,8.5,low,high,Aggregate only; no individual pages; minimum cell count k>=10,Quality Owner,2026-12-07,open
+RISK-A01,Accessibility failure,8.6,medium,medium,Keyboard and text-alternative check in the release gate,Publisher,2026-12-07,open
+RISK-O01,Scope creep stalls release 1,6.2,high,medium,Objectives capped; phase 4a gated on release 1 shipping,Quality Owner,2026-12-07,open
+RISK-Q01,QMS bureaucracy outgrows the project,10.3,medium,high,Six-document cap; machine enforcement; review at MR-001,Quality Owner,2026-12-07,open
+RISK-S01,Single-maintainer bus factor,7.1,medium,high,Everything reproducible from manifest; no undocumented manual steps,Quality Owner,2026-12-07,open
