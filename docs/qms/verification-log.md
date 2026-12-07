@@ -1,0 +1,107 @@
+# REG-12 — Verification log
+
+| | |
+|---|---|
+| Document | REG-12 |
+| Version | 1.3 |
+| Owner | Jon |
+| Last reviewed | 2026-12-07 |
+| Next review | 2027-06-07 |
+
+What was checked, against which page, and what could not be checked. This is the record that
+turns `verifiedAt` from a hopeful date into an auditable one.
+
+## 2026-12-07 — six Mallorca route cards
+
+Source read: Fundació Mallorca Turisme route pages (S-004), one per route, plus the parent
+cycle-touring page for the C3 ascent. All distances and grades below were read on the
+publisher's own English page on this date.
+
+| Card | Published distance | Published grade | Card distance | Card grade | Match | Ascent re-read? |
+|---|---|---|---|---|---|---|
+| A1 Llogarets del Raiguer | 84.2 km | Low | 84.2 km | Low | yes | no — 679 m from the Consell plan |
+| A2 Far de Formentor | 96 km | Medium | 96 km | Medium | yes | no — 990 m from the Consell plan |
+| A4 Serra de Tramuntana nord | 109.4 km | Very high | 109.4 km | Very high | yes | no — 1,977 m from the Consell plan |
+| C2 Fars de Ponent | 74.5 km | Medium | 74.5 km | Medium | yes | no — 1,377 m from the Consell plan |
+| C3 Ermites de Ponent | 66.5 km | High | 66.5 km | High | yes | **yes — 1,196 m on the parent page** |
+| C4 Serra de Tramuntana Sud | 126.5 km | Very high | 126.5 km | Very high | yes | no — 2,360 m from the Consell plan |
+
+**Residual, stated plainly:** the route pages publish distance and grade, not ascent. The ascent
+figures come from the Consell's Pla de Vies Ciclistes PDFs and were not re-read today. The cards
+say “the publisher's figures” and name the publisher; they do not claim we measured anything.
+
+**Why `verifiedAt` is set anyway:** the page is verified against the publisher for the two
+figures the publisher publishes per route, and the third is attributed to the same publisher's
+plan. That is a true statement about the page. If the plan PDFs are re-read and an ascent
+differs, that is an NC-A and the card is corrected with a dated note.
+
+**Checks run:** distances and grades compared by eye against six fetched pages; sources
+registered as S-003/S-004; gate re-run — six warnings cleared, zero errors.
+
+## 2026-12-07 — P2 climb geometry, first increment
+
+Nine climbs were routed from fixed start and summit points with the BRouter public service
+(trekking profile over OpenStreetMap, SRTM elevation). The modelled distance was compared with
+the distance the climb page publishes, because the plan's done-when is “distance within 5%”.
+
+| Climb | Modelled | Published | Error | Decision |
+|---|---|---|---|---|
+| coll-de-soller | 7.4 km | 7.4 km | 0.0% | plotted |
+| els-angels | 10.1 km | 10.1 km | 0.0% | plotted |
+| mare-de-deu-del-mont | 18.9 km | 18.5 km | 2.2% | plotted |
+| mt-coot-tha | 2.3 km | 2.3 km | 0.0% | plotted |
+| puig-major | 14.5 km | 14.5 km | 0.0% | plotted |
+| rocacorba | 13.8 km | 13.8 km | 0.0% | plotted |
+| wuling-pass | 53.8 km | 53 km | 1.5% | plotted |
+| alishan | 70.5 km | 75 km | 6.0% | **not plotted** — the published 75 km starts further down the valley than Chiayi Station; the endpoints must be reconciled before the line is shown |
+| sa-calobra | 10.0 km | 9.5 km | 5.3% | **not plotted** — the coast start point sits below the published climb start; outside tolerance |
+
+**Checks run:** `bun scripts/build-climb-geometry.mjs` (9 written, 2 skipped with reasons),
+`bun run qms:check` (7 payloads: distance ≤5%, model provenance present, ≤12 KB),
+`bun run build` (101 pages), links and a11y gates clean. The two rejects stay as a stated
+absence on their pages rather than a line that disagrees with the stats above it.
+
+## 2026-12-07 — P2 route geometry
+
+Thirteen routes were attempted with the same method, and every waypoint set was rebuilt from
+the route page's **own description** — the villages, passes, headlands, chapels and split
+distances the page names, in the order it names them. Coordinates for those places were geocoded
+with Nominatim (cached in `.research/geocode.json`) or taken from the climb research. Eleven now
+plot inside 5%; two do not, and their pages say which alignment was tried.
+
+**Accepted position:** a publisher's signed distance and an OSM road measurement may legitimately
+disagree, because a signed route follows specific roads and a router follows the shortest legal
+path between the same places. Where they agree within 5% we plot; where they do not, the absence
+is the correct output, and it is recorded with the alignment and both numbers. Changing the
+tolerance to make a route pass would convert a true statement into a false one.
+
+| Route | Waypoints taken from the page | Modelled | Published | Error | Decision |
+|---|---|---|---|---|---|
+| bei-yi-highway | Xindian → Pinglin → Jiaoxi | 58.89 km | 58 km | 1.5% | plotted |
+| east-coast-hualien-taitung | Hualien → Shitiping → Chenggong → Taitung | 186.18 km | 180 km | 3.4% | plotted |
+| esglesietes-de-ponent | Peguera → Capdellà → Calvià → Puigpunyent → Galilea → Estellencs → Andratx | 63.2 km | 66.5 km | 5.0% | plotted |
+| far-de-formentor | Can Picafort → Alcúdia → Port de Pollença → Formentor → Pollença → Alcúdia | 92.47 km | 96 km | 3.7% | plotted |
+| fars-de-ponent | Peguera → Andratx → Port d'Andratx → Cala Figuera → Puigpunyent | 73.16 km | 74.5 km | 1.8% | plotted |
+| llogarets-del-raiguer | Can Picafort → Muro → Inca → Selva → Campanet → Pollença → Alcúdia | 85.28 km | 84.2 km | 1.3% | plotted |
+| serra-de-tramuntana-nord | Alcúdia → Pollença → Lluc → Caimari → Inca → Sineu → Muro → Can Picafort | 108.17 km | 109.4 km | 1.1% | plotted |
+| serra-de-tramuntana-sud | Peguera → Andratx → Sóller → Valldemossa | 130.29 km | 126.5 km | 3.0% | plotted |
+| sun-moon-lake-loop | Shuishe → north shore → Ita Thao → east shore | 31.15 km | 30 km | 3.8% | plotted |
+| taipei-riverside-yangmingshan | Dadaocheng → Tamsui → Beitou → Yangmingshan → Shilin | 55.5 km | 55 km | 0.9% | plotted |
+| wuling-pass-from-puli | Puli → Wuling | 53.76 km | 53 km | 1.4% | plotted |
+| taroko-gorge-hualien | Hualien → Tianxiang on Route 8, one way | 39.61 km | 62 km | 36.1% | withheld — different corridor |
+| mount-tamborine-climb | Canungra → North Tamborine | 19.12 km | 8 km | 139.0% | withheld — different corridor |
+
+**The two withheld routes are not near misses.** Taroko's page describes a one-way gorge ride and
+the OSM road measures 39.6 km against a published 62; Tamborine's page says its start point is
+still unverified, and the nearest named foot measures 19.1 km against 8. In both cases the model
+is on a different corridor, so the page states that rather than presenting a line trimmed to fit.
+
+Six hand-entered profiles (bei-yi, east-coast, sun-moon, taipei-riverside, taroko, wuling) were
+removed from the route frontmatter; all eleven plotted routes now use the modelled line, and the
+two withheld ones state the absence with their numbers. A hand-drawn profile is a claim without
+a record, which is what this system exists to stop.
+
+**Checks run:** `bun scripts/build-geometry.mjs` (13 attempted, 11 plotted, 2 recorded in
+`_rejections.json` with alignment and gross flag), `bun run qms:check` (provenance, point
+floors, 12 KB cap, 5% tolerance, and every route plotted-or-explained), `bun run build`
+(101 pages), links and a11y clean.

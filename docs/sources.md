@@ -16,11 +16,13 @@ Licences were checked on 2026-12-06. If you add a source, add a row and a date.
 |---|---|---|---|---|
 | **SRTM** (NASA/USGS) | Elevation grid behind the contour backgrounds | Public domain (US Government work) | “Terrain: SRTM (NASA/USGS), via Mapzen terrain tiles on AWS Open Data” | `public/patterns/*.svg`, `/credits/` |
 | **Mapzen terrain tiles** (AWS Open Data, `elevation-tiles-prod`) | Terrarium-encoded PNG tiles of SRTM | Open data, hosted by AWS; Mapzen is defunct but the tiles remain | As above | `scripts`-adjacent generator (see note 6.3) |
-| **OpenStreetMap data** | Roads in the contour backgrounds; bike shops and cafés on maps; map tiles in embeds | ODbL 1.0 | “© OpenStreetMap contributors” + link to `openstreetmap.org/copyright` | `public/patterns/*.svg`, `Map.astro`, `/credits/` |
+| **OpenStreetMap data** | Roads in the contour backgrounds; bike shops and cafés on maps; basemap in embeds (served by OpenFreeMap) | ODbL 1.0 | “© OpenStreetMap contributors” + link to `openstreetmap.org/copyright` | `public/patterns/*.svg`, `Map.astro`, `/credits/` |
 | **OSM map API** (`api.openstreetmap.org/api/0.6/map`) | Road geometry for the contour generator | ODbL 1.0 (data) | As above | one-off generation only |
 | **Nominatim** | Finding bike shops and cafés near a base | ODbL 1.0 (data); service usage policy | As above | POI coordinates in destination frontmatter |
-| **OpenStreetMap tiles** (`tile.openstreetmap.org`) | Basemap in Leaflet maps | ODbL 1.0 (data), tile usage policy | In-map attribution control + map footer | `Map.astro` |
+| **OpenFreeMap** public instance (`tiles.openfreemap.org`) | Vector basemap tiles, Positron style, sprites and fonts | Service: free, keyless, no quota, donation-funded, best-effort. Software MIT. Map data ODbL 1.0 | In-map attribution control (“© OpenStreetMap contributors · OpenFreeMap”) + map footer | `Map.astro`, `Base.astro` preconnect |
 | **Leaflet** 1.9.4 | Interactive maps | BSD-2-Clause | Not required in UI; keep the package licence | `src/components/Map.astro` |
+| **MapLibre GL JS** 6.x | Renders the vector basemap | BSD-3-Clause | Not required in UI; keep the package licence | `src/components/Map.astro` |
+| **maplibre-gl-leaflet** 0.1.4 | Draws the MapLibre basemap inside Leaflet's tile pane | ISC | Not required in UI; keep the package licence | `src/components/Map.astro` |
 | **DINish** | All type | SIL Open Font License 1.1 | OFL text shipped with the font | `public/fonts/`, `public/fonts/OFL.txt` |
 | **Astro** | Framework / static build | MIT | Not required in UI | `package.json` |
 | **Wikimedia Commons photographs** | All photography | Per file: CC0 1.0, CC BY 2.0/3.0/4.0, CC BY-SA 2.0/3.0/4.0 | Author + licence + file page, per image | `CREDITS.md`, `/credits/`, each `Photo` caption |
@@ -60,7 +62,9 @@ none should be copied wholesale, and none substitutes for having ridden the road
 | [OpenTopoMap](https://opentopomap.org) | Contour basemap alternative | OSM data (ODbL) + own style (CC BY-SA) | Check style licence before use | Candidate if we ever want raster contours instead of generated SVG. |
 | [CyclOSM](https://cyclosm.org) | Cycling-specific basemap style | OSM data (ODbL); style licence to confirm | Check before use | Better than the default for a cycling map, if a provider supports it. |
 | [OpenBeta](https://openbeta.io) | Climbing routes (not cycling) | To verify | Check first | Listed only because it is the model for an open, structured activity database. |
-| [Bikepacking.com](https://bikepacking.com), [Epic Road Rides](https://epicroadrides.com), [Cycling Destination](https://www.cyclingdestination.com) | Competitive research, voice, structure | All rights reserved | **No** | Read for ideas; never copy text, images or data. |
+| [Bikepacking.com](https://bikepacking.com), [Epic Road Rides](https://epicroadrides.com), [Cycling Destination](https://cyclingdestination.cc/) | Competitive research, voice, structure | All rights reserved | **No** | Read for ideas; never copy text, images or data. The live site is `.cc`; the old `.com` is a parked lander. |
+| [Climbfinder](https://climbfinder.com) | Climb database, ratings and reviews | All rights reserved; free personal browsing | **No** — terms forbid copying or republishing without written permission | Linked for readers; no figures or ratings reused. |
+| [PJAMM Cycling](https://pjammcycling.com) | Climb statistics and difficulty ratings | No open reuse licence found; link-only | Only numeric facts, linked; no text, photos, routes or ratings | Used on the bucket-list page. |
 
 ---
 
@@ -103,8 +107,10 @@ none should be copied wholesale, and none substitutes for having ridden the road
 
 ## 6. Open questions
 
-1. **Tile provider.** `tile.openstreetmap.org` is fine for development and low traffic. A
-   commercial site at scale must use a paid provider (or self-host). Decide before launch.
+1. **Tile provider — settled (2026-12-07).** The basemap is OpenFreeMap's free, keyless public
+   vector-tile instance, so there is no account, key or paid plan. The trade-off is that the
+   public instance is donations-funded and best-effort; if traffic ever outgrows it, self-host
+   the OpenFreeMap stack (or its PMTiles downloads) rather than switching to a paid vendor.
 2. **Content licence.** Contributions need a licence before the wiki accepts them; CC BY-SA 4.0
    is proposed on `/contribute/` but not decided. That decision also settles whether Wikivoyage
    text could ever be mixed in.
@@ -132,16 +138,318 @@ Twenty SVG contour maps now rotate as page watermarks.
 
 ## 8. Official route libraries (checked 2026-12-06)
 
-Listed on `/routes/` and used to check route facts. All are official publishers; we link and
-cite, we do not redraw their routes as ours.
+Listed on `/routes/` and on each destination brief as “Official routes and local sources”. Every
+entry is an official publisher — a tourism administration, ministry, council or consortium. We
+link and cite; we do not redraw their routes as ours, and we do not re-host their files.
 
-| Publisher | What it is | Licence / terms |
+### Taiwan
+
+| Publisher | What it is | Format | Licence / terms |
+|---|---|---|---|
+| [Taiwan Bike](https://taiwanbike.tw/en/travel/country/) (Tourism Administration) | Cycling Route No. 1 travel-map booklet, 960.8 km | PDF | Open government data, attribution required |
+| [Cycling Route No. 1 record](https://taiwanbike.tw/en/bikeRoute/search/110000001001) | Interactive map and supply stations | Interactive | Open government data, attribution |
+| [data.gov.tw 41652](https://data.gov.tw/dataset/41652) | Route geometry, class, length, branches | XML/JSON | Open Government Data License v1.0 |
+| [data.gov.tw 90135](https://data.gov.tw/dataset/90135) | National bikeway inventory with coordinates | CSV/JSON/ZIP | Open Government Data License v1.0 |
+
+No working official GPX for Route No. 1 was found; the portal’s FAQ points at a retired 2021 site.
+
+### Spain
+
+| Publisher | What it is | Format | Licence / terms |
+|---|---|---|---|
+| [Spain by Bike](https://www.spainbybike.es/en/) (Ministry of Transport) | National aggregator with per-route GPX; the ministry disclaims maintenance and condition | GPX | No reuse licence published — linked only |
+| [Turespaña · spain.info](https://www.spain.info/export/sites/segtur/.content/Folletos/folletos/Cicloturismo_ES.pdf) | National cycle-tourism brochure | PDF | © Turespaña, all rights reserved |
+| [Consell de Mallorca](https://pterritorial.conselldemallorca.es/es/plan-vias-ciclistas) | Pla de Vies Ciclistes — 16 signed routes, 1:150,000 sheets | PDF | © Consell de Mallorca, all rights reserved |
+| [Ajuntament de Palma](https://www.mobipalma.mobi/wp-content/uploads/2023/06/2023-06-05-Carriles-Bici-Plano-para-WEB.pdf) | City cycle lanes and bike parking | PDF | No reuse licence published — linked only |
+| [Vies Verdes de Girona](https://www.viesverdes.cat/es/descarregues) | Greenway maps and direct GPX downloads | GPX + PDF | CC BY-NC-SA 4.0 |
+| [Ajuntament de Girona](https://web.girona.cat/mobilitat/bicicletes/rutes) | City day-route table | PDF | Reuse within the site’s CC terms; version unstated |
+
+### South East Queensland
+
+| Publisher | What it is | Format | Licence / terms |
+|---|---|---|---|
+| [TMR](https://www.tmr.qld.gov.au/travel-and-transport/cycling/principal-cycle-network/view-the-network) | Principal Cycle Network maps per council | PDF | Queensland government; open-data record says CC BY 3.0, live service says CC BY 4.0 — unresolved |
+| [Queensland Open Data](https://www.data.qld.gov.au/dataset/principal-cycle-network-queensland) | Principal cycle network spatial layer | SHP/KML/GPKG | CC BY 3.0 (record) / CC BY 4.0 (service) |
+| [Brisbane bikeway sections](https://www.data.qld.gov.au/dataset/bikeway-sections) | Bikeway network, ~8,000 records | Spatial | CC BY 4.0 (record); custom licence on council portal |
+| [City of Gold Coast](https://www.goldcoast.qld.gov.au/files/sharedassets/public/v/4/pdfs/brochures-amp-factsheets/gc-cycle-guide-full-version.pdf) | Gold Coast Cycling Guide | PDF | © City of Gold Coast; no reuse licence stated |
+| [Sunshine Coast Council](https://www.sunshinecoast.qld.gov.au/routes) | Active travel maps, section by section | PDF | © Sunshine Coast Regional Council; no reuse licence stated |
+
+The code side of this lives in `src/data/officialRoutes.ts`; adding a source means adding an entry
+there with a format, a licence and a checked date. TMR and the two Queensland Open Data records
+answer automated requests with 403/202, so they carry `restricted: true` and their cards say
+“publisher blocks automated checks” rather than implying we confirmed them. Queensland’s
+principal cycle network is CC BY 3.0 on the dataset record and CC BY 4.0 on the live ArcGIS
+service; that discrepancy is left visible instead of being resolved by guesswork.
+
+---
+
+## 9. Climate tables (checked 2026-12-06)
+
+Each destination brief shows one station’s monthly averages: high, low and precipitation. The
+figures are transcribed from the Wikipedia climate table for that station — station and period
+are printed under the table, and the Wikipedia page is linked. Wikipedia text is CC BY-SA 4.0;
+the numbers are facts, but they are attributed anyway, and nothing is copied beyond the figures.
+
+| Destination | Station | Period | Page |
+|---|---|---|---|
+| Taiwan | Taipei | 1991–2020 | [Wikipedia: Taipei](https://en.wikipedia.org/wiki/Taipei) |
+| South East Queensland | Brisbane | 1999–2024 | [Wikipedia: Brisbane](https://en.wikipedia.org/wiki/Brisbane) |
+| Mallorca | Palma de Mallorca, Puerto de Palma (3 m) | 1991–2020, provisional | [Wikipedia: Palma](https://en.wikipedia.org/wiki/Palma_de_Mallorca) |
+| Girona | Girona Airport | 1991–2020 | [Wikipedia: Girona](https://en.wikipedia.org/wiki/Girona) |
+
+Additional bases inside the Taiwan and South East Queensland briefs get their own table on the
+parent page (the “Bases in detail” section). They are bases, not separate destination pages:
+
+| Brief / base | Station | Period | Page |
+|---|---|---|---|
+| Taiwan / Hualien City | Hualien (Central Weather Bureau) | 1991–2020 | [Wikipedia: Hualien City](https://en.wikipedia.org/wiki/Hualien_City) |
+| Taiwan / Puli | Puli, 440 m | 2016–2023 | [Wikipedia: Puli](https://en.wikipedia.org/wiki/Puli,_Nantou) |
+| Taiwan / Taitung City | Taitung City (Central Weather Bureau) | 1991–2020 | [Wikipedia: Taitung City](https://en.wikipedia.org/wiki/Taitung_City) |
+| South East Queensland / Gold Coast | Gold Coast Seaway | 1992–2020 | [Wikipedia: Gold Coast](https://en.wikipedia.org/wiki/Gold_Coast,_Queensland) |
+
+The “what that means for kit” line under each table is ours, derived from that table — it is
+labelled as a packing inference, not local advice. Values are printed to one decimal place.
+
+---
+
+## 10. Traffic timing model (checked 2026-12-06)
+
+**What it is.** A 24-hour strip shading the weekday peak windows that a traffic authority or
+mobility plan states. It is a planning model for when to start a ride. It is **not** a traffic
+count for the roads in the brief, and the component says so above the source line.
+
+| Destination | Stated windows | Stated by | Count data |
+|---|---|---|---|
+| Taiwan | 07–09, 17–19 | [Freeway Bureau](https://www.freeway.gov.tw/Print.aspx?cnid=193&p=16555) | [Freeway Bureau portal](https://www.freeway.gov.tw/); provincial counts and bicycle volumes annual |
+| South East Queensland | 07–09, 16–19 | [Brisbane key corridors report](https://forms.brisbane.qld.gov.au/sites/default/files/20160226_key_corridors_performance_report-july_to_december_2015.pdf) (403 to bots) | [TMR hour-averaged counts](https://www.data.qld.gov.au/dataset/queensland-traffic-data-averaged-by-hour-of-day-and-day-of-week) (202 to bots) |
+| Mallorca | 08–09, 17–20 | [Balearic mobility plan](https://www.caib.es/conselleries/opubliques/dgmobil/PDSMIB/06_Estudi_Ambiental_PDSMIB.pdf) (PDF, Catalan) | [Consell average daily traffic](https://www.conselldemallorca.es/el-transit) |
+| Girona | 07–09, 18–19 (indicative) | [CCTESC mobility report](https://ctesc.gencat.cat/doc/doc_18441572_1.pdf) (PDF, Catalan) | [City IMD reports](https://web.girona.cat/mobilitat/imd) |
+
+Every destination states that no hourly open dataset exists for its own roads; the counts link is
+the nearest official series, and the limitation is written on the page rather than hidden.
+
+Taiwan’s 5-minute freeway host (`tisvcloud.freeway.gov.tw`) did not resolve from the audit
+location at all, so it is not linked; the Bureau’s public portal is, with that limitation stated
+on the page. The SEQ peak-window PDF and count dataset return 403/202 to automated requests, so
+the page carries the restricted note rather than claiming they were confirmed. Base sections
+reuse the regional window and say explicitly that it is not a count for that town.
+
+---
+
+## 11. Local transport and accommodation notes (checked 2026-12-06)
+
+Short factual notes on bike carriage, fares, bike share and where beds concentrate, paraphrased
+from Wikivoyage and linked to the exact page beside each note.
+
+- Wikivoyage text is CC BY-SA 4.0. We paraphrase a handful of facts rather than paste sections;
+  pasting would put this site’s page under share-alike.
+- The pages are a wiki, not a timetable. Each block tells the reader to confirm fares, bike
+  carriage and hours with the operator.
+- Pages used: [Taipei](https://en.wikivoyage.org/wiki/Taipei),
+  [Hualien](https://en.wikivoyage.org/wiki/Hualien),
+  [Puli](https://en.wikivoyage.org/wiki/Puli),
+  [Taitung](https://en.wikivoyage.org/wiki/Taitung),
+  [Brisbane](https://en.wikivoyage.org/wiki/Brisbane),
+  [Gold Coast](https://en.wikivoyage.org/wiki/Gold_Coast),
+  [Palma](https://en.wikivoyage.org/wiki/Palma_de_Mallorca),
+  [Girona](https://en.wikivoyage.org/wiki/Girona).
+- The Hualien, Puli, Taitung and Gold Coast material sits in the “Bases in detail” section of
+their parent brief. Those places are deliberately not separate destination pages; the page says
+so instead of leaving a gap.
+
+Accommodation density is deliberately qualitative: Wikivoyage describes where hotels and hostels
+cluster, and this site does not publish a computed beds-per-km² figure it cannot source.
+
+---
+
+## 12. External sources, including copyrighted ones
+
+A source being closed is not a reason to pretend it does not exist. Where an official file is
+all rights reserved — the Consell de Mallorca plan, the Turespaña brochure, the Gold Coast guide
+— it is still listed and linked, because it is the publisher’s own description of the route.
+
+The rule for every external source:
+
+- We link to the publisher’s copy; we never re-host, crop, embed or redraw it as ours.
+- The card shows the publisher, the format and the licence, so a reader can see the terms before
+  clicking.
+- Accuracy, currency, availability and licence terms are the publisher’s responsibility. That
+  sentence appears on `/routes/` and beside every destination’s source block.
+- A link that stops resolving is removed rather than left to rot silently.
+- If a reader wants to reuse a closed file, the publisher is the place to ask — not this site.
+
+### The automated audit
+
+`bun run check:links` does two passes. The internal pass resolves every `href`/`src` against
+`dist/`. The external pass imports `src/data/officialRoutes.ts` and `src/data/localInfo.ts` and
+fetches every discovery URL they declare — official routes, climate pages, traffic peak and
+count sources, Wikivoyage transport and stay links, including the base entries. On the last run
+that was 39 URLs: 34 ok, 5 restricted, 0 dead.
+
+- **ok** — 2xx (other than 202).
+- **restricted** — 202/401/403/405/406/503/999. The URL may stay, but the data entry must carry
+  `restricted: true`, otherwise the audit fails so the page cannot imply it was confirmed.
+- **dead** — 404/410, other 4xx, 5xx or a network failure after retries. The audit fails.
+- **unverified (rate-limited)** — a 429 that survives backoff. Reported but not a failure: the
+  host throttled us, the URL is not known to be dead. Wikimedia is fetched one request at a time
+  per host for this reason.
+
+`bun run check:links --internal-only` skips the network pass for offline work.
+
+---
+
+## 13. Modelled riding weather (checked 2026-12-06)
+
+The climate table in section 9 is a station record. The riding-weather table under it is
+separate, and modelled: NASA POWER daily reanalysis for the grid cell nearest each destination,
+2015–2024, averaged over ten years.
+
+**Source.** NASA Prediction Of Worldwide Energy Resources (POWER), NASA Langley Research Center,
+<https://power.larc.nasa.gov/>. Daily point API, parameters `PRECTOTCORR` (precipitation),
+`T2M_MAX` (daily maximum temperature) and `WS2M` (mean wind at 2 m), community `RE`. NASA states
+there are no restrictions on use and asks to be cited with the service name, version and access
+date; the table caption credits the project and links the
+[referencing guide](https://power.larc.nasa.gov/docs/referencing/). Retrieved 2026-12-06.
+
+**Definitions used on the page.**
+
+- Dry — daily precipitation under 1 mm.
+- Hot — daily maximum at or above 30 °C.
+- Windy — mean wind at 2 m at or above 8 m/s (about 29 km/h).
+- Riding day — dry and daily maximum between 5 and 28 °C. This is our planning definition, not
+  a publisher’s or a scientist’s index.
+
+**Limitations.**
+
+- It is reanalysis, not a station observation. The meteorology grid is roughly 0.5°, so a
+  mountain pass, a valley town and the coast can share one value.
+- Counts are averages over ten calendar years and are rounded to one decimal; a single bad
+  season is not visible.
+- Wind is the daily mean at 2 m, not gusts, so “windy” undercounts the days that feel windy on
+  a bike.
+- The table is not a forecast and is not an input to the traffic model.
+
+**Reproduce.** `bun scripts/fetch-riding-weather.mjs` rewrites `src/data/ridingWeather.json`.
+The exact API URL for each location is stored in that file.
+
+**Alternatives checked and not used.**
+
+- **Open-Meteo historical API** (ERA5 / ERA5-Land, 1940 onwards, 9–25 km): good product, but the
+  free API is licensed for non-commercial use and this site may carry advertising; the paid plan
+  would be required.
+- **Copernicus ERA5 via CDS**: open licence (CC BY 4.0), same class of reanalysis, but needs an
+  account, API key and larger downloads. NASA POWER is keyless.
+- **NOAA GHCN-Daily**: station observations, public domain, but station gaps and coverage make a
+  like-for-like monthly table harder than a gridded product.
+- **National services** (CWA Taiwan, BOM, AEMET): authoritative and already used where Wikipedia
+  cites them for the station table, but terms vary and several restrict bulk reuse.
+- **Static climatologies** (WorldClim, CHELSA): monthly normals only, so no count of dry or hot
+  days.
+
+## Kit planner forecast (Open-Meteo)
+
+The `/kit/` applet sends the selected base's coordinates to the
+[Open-Meteo forecast API](https://open-meteo.com/en/docs) and reads hourly `temperature_2m`,
+`apparent_temperature`, `relative_humidity_2m`, `precipitation_probability`, `precipitation`,
+`weather_code`, `cloud_cover`, `wind_speed_10m`, `wind_gusts_10m`, `wind_direction_10m`,
+`uv_index` and `is_day`, plus daily `sunrise` and `sunset`, in the location's own time zone.
+No key or account is used. Retrieved 2026-12-07.
+
+**Licence and attribution.** Open-Meteo publishes its API data under CC BY 4.0 and asks for
+attribution plus a link to <https://open-meteo.com/>; both appear on `/credits/` and under the
+applet. The free endpoint is for non-commercial use. This site may carry advertising, so the
+commercial plan or a different provider is required before launch if ads run — recorded in
+`docs/launch-checklist.md`.
+
+**What the applet adds.** The forecast is not reproduced as-is. Wind is resolved into head, tail
+and cross components for the chosen heading, wind chill is calculated at the rider's airspeed,
+temperature is adjusted for the average height of the climb, and the result is mapped to coarse
+five-degree clothing bands. Those interpretations are ours, not Open-Meteo's, and the page says
+so.
+
+**Limitations.**
+
+- Model output for a grid cell, not a measurement at the base; a valley town and a summit in the
+  same cell can differ by several degrees.
+- Hourly values are interpolated linearly between forecast hours; wind direction is interpolated
+  on the circle. Rain probability is a probability, not an amount.
+- The climb adjustment uses the route's stated ascent and a standard 6.5 °C/km lapse rate, applied
+  as an average over the ride. It is a planning estimate, not a temperature profile.
+- If the request fails, the page falls back to the station climate in `src/data/localInfo.ts` for
+  the month and labels it as seasonal guidance, not a forecast.
+
+## 14. Destination benchmark and official-source atlas (checked 2026-12-07)
+
+The competitor and official-source research is kept as data, not as copied page text:
+
+- [`destination-benchmark.md`](destination-benchmark.md) — the 288-page competitor inventory,
+  the match/beat/trail verdict, the official-source atlas and the expansion shortlist.
+- [`data/competitor-locations.csv`](data/competitor-locations.csv) — 137 Epic Road Rides pages
+  and 151 English Cycling Destination pages, with level, country, region and URL.
+- [`data/official-cycling-sources.csv`](data/official-cycling-sources.csv) — 52 official and
+  tourism cycling sources with HTTP status, coverage note, editorial value and source type.
+
+Rules for this material:
+
+- Competitor pages are read-only. Link and summarise; never copy their text, images, route data
+  or page structure into this site.
+- A source is listed with the status it returned on the checked date. A 403 is marked
+  “bot-blocked” and is not presented as verified content.
+- The “editorial value” column in the atlas is our judgement, not the publisher’s, and it does
+  not replace reading the page before using it in a brief.
+- Any source used in a destination brief still follows the rules in sections 4 and 12: publisher,
+  format, licence, checked date, and no re-hosting.
+
+## 15. Climb figures (checked 2026-12-07)
+
+Seven climb pages were added for Mallorca, Girona and South East Queensland. Their lengths,
+average gradients, maximum gradients and summit heights are facts, not copied prose, and each
+page links the source it used in a “Sources” line. Where sources disagree, the page says so and
+marks the figures approximate (`approx: true`).
+
+| Climb | Main sources | What they supplied |
 |---|---|---|
-| [Taiwan Bike](https://taiwanbike.tw/en/travel/country/) (Tourism Administration) | Cycling Route No. 1, 960.8 km, branch and circular routes | Official government portal — link and cite |
-| [data.gov.tw cycling routes](https://data.gov.tw/dataset/41652) | Route geometry, surface, length and facilities as open data | Open Government Data License v1.0 |
-| [Spain by Bike](https://www.spainbybike.es/en/) (Ministry of Transport) | National aggregator of administration-promoted routes | Official portal — link and cite |
-| [Vies Verdes de Girona](https://www.viesverdes.cat/en/routes) | Girona greenways, Pirinexus, Costa Brava intermodal routes | Official consortium — link and cite |
-| [Consell de Mallorca](https://fundaciomallorcaturisme.net/wp-content/uploads/2026/06/Plan-de-vias-ciclistas.pdf) | Pla de Vies Ciclistes — sixteen signed touring routes | Official plan (PDF, Catalan) — link and cite |
+| Sa Calobra | Rouleur; Epic Road Rides | 9.44–9.5 km, 7%, 721–722 m, 26 hairpins |
+| Puig Major | Rouleur; PJAMM | 14–14.59 km to the Monnàber tunnel, 5.9–6%, 864 m |
+| Coll de Sóller | Rouleur; MMTC | 7.35–7.4 km, 5.7%, 496–506 m |
+| Rocacorba | Costa Brava Girona tourism; The Col Collective | 13.8–14 km, 6.5%, 970 m, 15% max |
+| Els Àngels | Eat Sleep Cycle; Costa Brava Girona tourism | 10.1 km, 3%, 414 m, 8% max |
+| Mare de Déu del Mont | Eat Sleep Cycle; Epic Road Rides | 18.5 km, 5%, 1,093 m, 14% max |
+| Mt Coot-tha | Queensland.com; Pedal Brisbane; Bicycling Australia | 2.3 km, 8.7–9%, 287 m, 13% max |
 
-If an official GPX exists for one of our route pages it is linked from that page, never copied
-and re-hosted.
+Competitor pages (Epic Road Rides, and the earlier Cycling Destination research) remain
+read-only under section 2. Only numeric facts were taken, with a link; no text, image or route
+file was copied. A summit or gradient that could not be sourced was left out rather than guessed.
+
+A source being listed here does not mean the road, pass or tunnel is open. The climb pages are
+drafts with `verifiedAt: null`; closures, surface and traffic still need checking before a page
+is published as verified.
+
+## 16. Bucket-list climbs (checked 2026-12-07)
+
+The `/climbs/bucket-list/` page is an editorial shortlist of 20 climbs, not a copied database.
+Figures are facts tied to a named start, and the page links one source per row. We did not use
+Climbfinder's data: its terms say information may not be copied, distributed or made public
+without prior written permission, except for personal use. The page links Climbfinder for readers
+who want its larger database, but takes no figures or ratings from it.
+
+| Group | Sources | What they supplied |
+|---|---|---|
+| Alpe d'Huez, Mont Ventoux | Alpe d'Huez tourism; Ventoux Provence | Classic start, length, average, summit, maximum |
+| Tourmalet, Galibier, Mortirolo, Zoncolan, Angliru, Covadonga | Wikipedia | Start, length, average, summit, maximum |
+| Stelvio | Stelvio.net | Length, average, summit, hairpin count |
+| Gavia, Gotthard, Transfăgărășan, Alto de Letras, Mauna Kea, Mount Washington | PJAMM Cycling | Start, length, average, summit, maximum or note |
+| Grossglockner | Grossglockner High Alpine Road | Road length, summit, bends, toll status |
+| Vršič | Kranjska Gora tourism | Summit, hairpins, surface |
+| Mount Hotham | The Climbing Cyclist | Start, length, average, elevation gain |
+| Sa Calobra, Wuling Pass | This site's climb pages | Existing sourced figures, reused rather than re-researched |
+
+No explicit open reuse licence was found for PJAMM Cycling. It is used as a reference for numeric
+facts only, with a link; no text, photographs, route files or PDI ratings were copied. The same
+rule applies to every source in section 12: link the publisher, cite the fact, do not re-host the
+work.
+
+Grossglockner's length and average are the commonly published Fusch–Hochtor figures; the official
+road page linked from the row covers the road, the summit and the toll. Mount Hotham's height
+follows the road's high point in the linked climb guide. Every row on the page is labelled an
+approximation in the introduction, because start points and measurements differ between sources.

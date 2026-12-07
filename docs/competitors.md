@@ -74,3 +74,13 @@ than maps; no structured, comparable scoring beyond prose.
 4. **Language.** Dutch-first is their advantage; English-first is ours. A second language is a
    later decision, not a launch one.
 5. **Distribution.** They have a newsletter and social accounts. We have neither live.
+
+## Live audit, 6 December 2026
+
+The current page-by-page audit of the live competitors — and the comparison with this site — is in
+[`audit-2026-12-06.md`](audit-2026-12-06.md). It records what was built from the findings:
+`/compare/`, `/events/`, `/start-here/`, `/search/` and the navigation changes.
+
+The complete location inventory and the match/beat/trail verdict are in
+[`destination-benchmark.md`](destination-benchmark.md): 137 Epic Road Rides pages, 151 English
+Cycling Destination pages, and the official-source atlas behind the expansion shortlist.

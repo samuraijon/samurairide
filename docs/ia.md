@@ -222,3 +222,47 @@ The first build produced a wiki that duplicated the destinations index. It has b
 
 The three questions the site is now built around: **where** (destinations, map), **what to ride**
 (routes, climbs), **what you need** (before, during, after).
+
+---
+
+## 6. Destination brief contract (7 December 2026)
+
+One page per place, built to answer one sentence: *“Should I go to this place, in this month,
+from this base, at my level and budget — and what will I actually ride?”* Nine blocks, in this
+order. Anything that does not help answer that sentence does not go on the page.
+
+| # | Block | The answer it gives |
+|---|---|---|
+| 1 | Verdict strip | Month score, the three-month window, level, daily cost band, airport, one line of character |
+| 2 | Year ribbon | Twelve months on one shared scale, with the basis line (station record, modelled riding days, editorial note) |
+| 3 | Bases (2–4) | Why this town, price band, bike storage, link to the base page |
+| 4 | What you would ride | Three or more route cards and two or more climbs, each sourced. If none exist, a named empty state — never a blank grid |
+| 5 | Access | Airport, then the transfer block: operator, line, duration, bike rule, link, checked date |
+| 6 | Cost | Range plus the seven assumptions (see below) |
+| 7 | Events | Only events in or near the chosen window, with date status and organiser link |
+| 8 | Proof | Field notes if they exist; if not, an explicit “no field note yet” and what *is* verified |
+| 9 | Sources | Publisher list, checked date, correction link |
+
+**Acceptance.** A reader can name the base and the first ride without leaving the page. Every
+number is either sourced or labelled a model — no third category. No block renders empty; absence
+is stated in words. Verdict strip and year ribbon are above the fold at 390 px. The page still
+answers with JavaScript off. No trip planner, reviews, stays table, GPX download or event fees.
+
+**Route card standard.** Title as the publisher names it; named start plus coordinates; distance
+and ascent with attribution; surface (unknown stated, not guessed); who it suits in rider
+language; character only if ridden or publisher-described; traffic or safety caveat only if
+sourced; climbs linked so the numbers reconcile; source (publisher, URL, official or not); checked
+date; GPX status (hosted with licence / linked / none — never “coming soon”); and one line on what
+the card cannot tell you. A card built only from a publisher PDF may claim distance, ascent, start
+and the publisher's grade — nothing about surface quality, traffic, scenery or whether the road is
+open.
+
+**Cost assumptions.** Checked date; currency and FX date; season; nights and trip length;
+occupancy; inclusions; exclusions. All seven, or the block becomes a checklist rather than bars.
+`/compare/` may only compare two places whose seven fields match.
+
+**Climb geometry gate.** Before a profile ships: endpoints within 500 m of the named place;
+computed length within ±5% of the sourced length; computed summit within ±20 m; ascent ÷ length
+consistent with the stated average to 0.5 points; no `footway`/`steps`/`path`/`cycleway` segments.
+Profiles are labelled “modelled from OpenStreetMap and SRTM — indicative”; the page's stated stats
+stay the publisher's. A climb that fails keeps its text and gets no profile.

@@ -5,6 +5,198 @@ is broken, what is next.
 
 ---
 
+## 2026-12-07 — Keyless vector basemap
+
+**The gap.** Every map pulled raster tiles from `tile.openstreetmap.org`, which the OSM Foundation
+publishes as a best-effort, donation-funded service and which the launch checklist and
+`/disclosure/` both flagged as development-only. That was the last known paid dependency.
+
+**Shipped.** `Map.astro` now draws OpenFreeMap's Positron vector style
+(`https://tiles.openfreemap.org/styles/positron`) through MapLibre GL JS, registered into
+Leaflet's tile pane by `@maplibre/maplibre-gl-leaflet`. Leaflet still owns the map: markers,
+popups, the indicative polyline, `fitBounds`, scroll-wheel suppression and the
+IntersectionObserver lazy init are unchanged, as is the `.map-*` styling. The MapLibre layer adds
+its own attribution control text (“© OpenStreetMap contributors · OpenFreeMap”) on top of the
+visible footer credit.
+
+**Terms.** No account, API key or quota. OpenFreeMap's software is MIT, its data is OpenStreetMap
+under the ODbL, and the public instance is donations-funded and best-effort; the stack is
+self-hostable if traffic outgrows it. `/disclosure/`, `/cookies/`, `/privacy/`,
+`docs/sources.md` and `docs/launch-checklist.md` were updated to say that, and the
+`Base.astro` preconnect now points at `tiles.openfreemap.org`.
+
+## 2026-12-06 — Reverse-seasonality month hub
+
+**The gap.** The audit's missing content type was the reverse view: not “where is good?” but
+“where should I ride in February?”. The month scores already existed in the four briefs; the site
+had no page that answered the question across all of them.
+
+**One source of truth.** `src/lib/monthGuide.ts` reads `monthScores` and `monthNotes` from the
+destination collection, ranks the four briefs for a month, attaches the shared 5–0 band, the
+station climate record from `localInfo` and the destination's best-scoring window. The index and
+the twelve month pages render from that module only. There is no separate month copy, so a score
+change in a brief changes the ranking, the matrix and every month page at the next build.
+
+**Shipped.** `/when-to-go/` with the full 12 × 4 matrix, each destination's best window ringed and
+summarised; twelve pages at `/when-to-go/<month>/`, each ranked across all four briefs with the
+score, band, month note, climate basis and brief link. Each month page links the other eleven
+months and the index. No JavaScript is required for any of it.
+
+**Honesty rules encoded.** A destination with a blank month note or missing score is not ranked;
+the page lists it under “Not scored” with the reason. Ties share a rank. All four briefs are
+drafts, and every page says so rather than implying the months were ridden.
+
+**Wiring.** Entry in the Explore menu, the footer, `/when/`, and a contextual link from the
+homepage featured-brief month grid. The sitemap gains the index and twelve months. The link
+auditor now asserts that all twelve month pages exist, that the index links every month and that
+each month links the other eleven plus the index — so the hub cannot become orphaned silently.
+
+**Verified.** `bun run build` — 65 pages, exit 0. `bun run check:links` — 10,900 internal links
+across 65 pages, 0 broken; month hub 12/12 present and linked both ways; 43 external discovery
+URLs, 36 ok, 6 restricted and all marked, 1 rate-limited, 0 dead. July ranks SEQ 5, Girona and
+Mallorca 1, Taiwan 0; January ranks Mallorca 4, Girona and Taiwan 3, SEQ 2 — both read directly
+from the briefs. A module test with a blank note and with a missing score returns “not ranked”
+and the reason. Content is in the HTML; the pages add no client-side script.
+
+**Not done.** No browser visual pass at multiple widths and no Lighthouse rerun. Uncommitted.
+
+---
+
+## 2026-12-06 — Competitor audit: comparison, events, onboarding and an index
+
+**Audited, live.** Twelve competitor pages were read on 6 December 2026. The useful findings:
+Epic Road Rides has the best content-type × country library but turns events into undated article
+archives and has no month tool; Cycling Destination has the best region template, a five-filter
+tripfinder, a 150-col climb atlas and a 225-event calendar, but its tripfinder and Approved
+directory return almost nothing without JavaScript; The Ride Atlas charges for the base-town and
+month-strip pattern; PJAMM, CyclingCols and Bikepacking.com show how deep a single climb or route
+entry can go. Full notes, sources and the self-audit are in
+[`audit-2026-12-06.md`](audit-2026-12-06.md).
+
+**Built from the gaps.** Four new pages:
+
+- `/compare/` — all four briefs in one server-rendered table (season, cost, access, bases, route
+  coverage, map pins, character), a 12-month score matrix with the best cell outlined, and four
+  constraint-based picks. No new data was invented; every row comes from a brief or its sourced
+  blocks.
+- `/events/` — a 2027 watchlist with organiser links and a visible date status. Mallorca 312
+  (24 April), The Traka (30 April – 2 May) and Sea Otter Europe (17–19 September) are confirmed by
+their organisers; Taiwan KOM carries “typical month” because the 2027 date is not published. South
+East Queensland is deliberately empty and says why.
+- `/start-here/` — brief vs field note, what draft and verified mean, the month-score legend, the
+  funding truth and a 12-term glossary.
+- `/search/` — a full index of destinations, routes, climbs, guides and tools with an accessible
+  filter and a no-JS fallback. It is `noindex` and not in the sitemap; it is a utility, not a
+  landing page.
+
+**Fixed while auditing.** The trip finder rendered nothing without JavaScript — the same flaw
+found on Cycling Destination. It now has a `<noscript>` list of every brief with best months and
+daily cost. Compare, Events, Start here and Search were added to the Explore and Learn menus, the
+footer and a new homepage section; the sitemap lists the three indexable pages. The link auditor
+now fetches the event organiser URLs too; the Taiwan KOM site blocks automated checks, so its data
+entry is marked `restricted` and the card says so.
+
+**Verified.** `bun run build` — 52 pages, exit 0. `bun run check:links` — 8,283 internal links
+across 52 pages, 0 broken; 43 external discovery URLs: 36 ok, 6 restricted and all marked, 1
+rate-limited (Wikipedia, Girona climate), 0 dead. Built output checked for the new routes, their
+key content, the homepage links, the sitemap entries and the finder fallback.
+
+**Not done.** No browser or visual pass on the new pages, no filter interaction test, no Lighthouse
+rerun. Everything is uncommitted.
+
+---
+
+## 2026-12-06 — Map skip, two browser engines, and a real Lighthouse pass
+
+**Map skip.** `/explore/` puts the destination list before the embedded map, so keyboard readers
+had no way to leave the map's controls. A “Skip the map” link now follows the list and targets
+the footer (`#site-footer`, made focusable); the generic `.sr-only:focus` style also needed fixing
+— it was still 1 px and invisible on focus. Tabbing to the link, pressing Enter and tabbing again
+lands in the footer, never in Leaflet.
+
+**Two engines, not one.** Playwright 1.55 installed Chromium 1187 and Firefox 1490, but this
+container has no root (`sudo` is blocked by the no-new-privileges flag) and no browser libraries.
+A conda-forge environment under `/tmp/browserlibs` supplied glib, NSS, GTK, X11, GBM, cairo and
+alsa, with `LD_LIBRARY_PATH` pointing at it. Both engines passed the same script: skip link and
+menu panels, mobile sheet, route filters, no console errors on home/explore/Taiwan/when/guides,
+and the map's 15 pins initialise at 28 px. No behavioural differences were found.
+
+**Lighthouse.** 12.8.2 against the built preview, mobile emulation, Chromium 1187:
+**performance 97, accessibility 100** on `/destinations/taiwan/` (first run: 60 / 94). Fixes that
+moved it:
+
+- Responsive WebP for all 14 photos (`scripts/build-photos.mjs`, 480/800/1400 w, quality 65) with
+  `srcset`, `sizes`, intrinsic width/height and a JPEG fallback. The hidden mega-menu thumbnail
+  was pulling the full 548 KB Taroko JPEG; it now uses the 480 px WebP.
+- Inline stylesheets (`inlineStylesheets: 'always'`) removed the render-blocking CSS requests.
+- Leaflet is now imported dynamically when the map approaches the viewport, so destination pages
+  no longer parse it at load; preconnect to the tile host.
+- Map pins are 28×28 px targets (were 16×16, Lighthouse `target-size`).
+- Footer inline links are underlined; the wordmark's “trip briefs” colour was raised from
+  3.51:1 to pass `color-contrast`.
+
+**Verified.** `bun run build` — 48 pages, exit 0. Both engines: no console errors, skip link
+lands on the footer, map pins 28×28, no horizontal overflow at 390. Lighthouse scores above are
+from the built preview, not the dev server.
+
+---
+
+## 2026-12-06 — Closing the launch checklist where it can actually close
+
+**Fixed a real accessibility bug.** The reduced-motion media query set `[data-reveal]` to
+opacity 1, but `html.js [data-reveal]` had higher specificity and the reveal script returns early
+for reduced motion — so below-fold sections stayed invisible at opacity 0 until scrolled. The
+media query now targets `html.js [data-reveal]`; with reduced motion emulated, reveal sections
+compute to opacity 1 and no transform.
+
+**Removed three false or premature claims.** `/press/` called the model “independent editorial,
+labelled affiliates” although no affiliate is live, and said editorial text is already CC BY-SA
+4.0 although the licence is still proposed on `/contribute/`; it now says no paid placements and
+“proposed … not final yet”. `/terms/` said “Some links are affiliate links: we may earn a
+commission”; it now says none are live and describes what happens if one is added. The homepage
+funding paragraph now links the partner policy as well as the disclosure.
+
+**Checklist closures, with evidence.** Press surface, credits (14 photos for 14 files, generated
+from frontmatter), disclosure and partner-policy links, a real checked date, no affiliate links
+in field notes, local sitemap (24 URLs) / RSS (12 items) / robots, console errors on five pages,
+reduced motion, the honest stays empty state, and the official route links re-checked.
+`check:links`: 6,864 internal links, 0 broken; 39 external discovery URLs, 34 ok, 5 restricted and
+marked, 0 dead. A keyboard check passed for the desktop mega panel, mobile sheet and route
+filters; the full keyboard pass, Lighthouse, production-host checks and the operator blockers
+(domain, mailbox, legal review, tile provider, content licence, analytics, affiliate
+applications, real ride content) remain open and are not claimed as done.
+
+**Verified.** `bun run build` — 48 pages, exit 0. Browser at 1440 and 390: menu panels open with
+Enter and close with Escape, the mobile sheet opens and closes, filters toggle, and no console or
+page errors on home, explore, Taiwan, when or guides at 1440.
+
+---
+
+## 2026-12-06 — Modelled riding weather from NASA POWER
+
+**Added.** A second table under each destination's station climate table: modelled dry, hot,
+windy and “riding” days per month, averaged over 2015–2024, with a per-year total. It covers the
+four destinations — Taipei, Brisbane, Palma, Girona Airport. `scripts/fetch-riding-weather.mjs`
+fetches NASA POWER daily data and writes `src/data/ridingWeather.json`; `RidingWeather.astro`
+renders it. Definitions and caveats are in the caption, and `docs/sources.md` §13 records the
+source, licence, limitations, alternatives checked and the reproduce command.
+
+**Why NASA POWER.** Keyless, no restrictions on use, citation requested, and daily reanalysis
+rather than monthly normals. Open-Meteo's free historical API is non-commercial only, and ERA5
+needs Copernicus account credentials, so neither is a clean fit for a site that may carry ads.
+Both are recorded as considered, along with NOAA GHCN-Daily and the national services.
+
+**What it is not.** Reanalysis, not station observations; the grid is roughly 0.5°, so one cell
+can cover a mountain base and the coast. Wind is the daily mean at 2 m, not gusts. It is not a
+forecast and not an input to the traffic model. The station table above it stays the measured
+record.
+
+**Verified.** `bun run build` — 48 pages, exit 0; all four destination routes contain the table.
+The POWER referencing URL returns 200 with its trailing slash, and the source JSON records the
+API version (v2.10.5) and access date.
+
+---
+
 ## 2026-12-06 — The funding page now tells the truth
 
 **Changed.** `/disclosure/` was written for a site with live affiliate links and ad slots. It now
@@ -37,6 +229,237 @@ destination pages already said their booking links earn nothing; that is now tru
 sections and `/about/` with the corrected paragraph.
 
 ---
+
+## 2026-12-06 — Sourced-data layer finished; outbound citations fetched
+
+**Scope closed.** All four destination pages render the four blocks: weekday traffic model,
+climate + packing, official route publishers with format/licence, and no-car transport. The
+Hualien, Puli, Taitung and Gold Coast material now has its own “Bases in detail” section on the
+Taiwan and SEQ pages — station, period, 12-month figures, packing inference and transport notes
+— with a line saying these are bases inside the brief, not separate destination pages. Mallorca
+and Girona correctly have no base section.
+
+**Outbound links are now audited, not assumed.** `scripts/check-links.mjs` gained a second pass
+that imports the two data modules and fetches every discovery URL they declare (39 URLs on this
+run): 34 ok, 5 restricted, 0 dead. Restricted means 202/401/403/405/406/503/999; the data entry
+must set `restricted: true` or the audit fails, which is how the page stays honest. TMR, the two
+Queensland Open Data records, the Brisbane peak-window PDF and the TMR hour-averaged dataset are
+marked, and their cards/notes say “publisher blocks automated checks” rather than implying we
+confirmed them. Wikimedia is fetched one request per host with backoff, because 429s there are
+throttling, not a publisher block; a surviving 429 is reported as unverified, not dead.
+
+**Fixed while auditing.** Taiwan’s `tisvcloud.freeway.gov.tw` did not resolve at all from here,
+so the count link is now the Freeway Bureau portal and the page states that the 5-minute host
+was unreachable and that provincial counts are annual. Wikipedia/Wikivoyage, the Spanish
+ministries and councils, Taiwan Bike and data.gov.tw all answered 200.
+
+**Layout.** The climate table was wider than its column on desktop, clipping December; it is now
+`table-layout: fixed` so all 12 months fit at 1440 and still scroll horizontally at 390. The
+base grid needed `min-width: 0` or its 680 px table pushed the whole page sideways on mobile.
+Measured at 1440 and 390 in a real browser: 24 strip segments, peak bands at 07–09 and 17–19
+(Taiwan) and 07–09/16–19 (SEQ), no horizontal page overflow at either width, climate table
+1198 px in a 1200 px container on desktop and scrollable at 390.
+
+**Verified.** `bun run build` — 48 pages, exit 0. `bun run check:links` — 6,859 internal links,
+0 broken; 39 external discovery URLs, 0 dead, 5 restricted and all 5 marked. Built-output check:
+all four destination pages contain the four block headings, the packing line and the official
+sources section; Taiwan and SEQ contain their base names. Browser check: strip and table measured
+and screenshotted at both widths (`artifacts/*.png`).
+
+**Still open.** The five restricted publishers remain unconfirmed by design; a person with a
+browser should open them before launch. No visual check was done at widths between 390 and 1440.
+
+---
+
+## 2026-12-06 — Traffic timing, official routes, climate and local logistics
+
+**Why.** Two reader questions the briefs did not answer: “is the road busy when I would ride it?”
+and “where is the official route file?”. Both are now answered from publisher data, with the
+limits of that data stated on the page.
+
+**Traffic.** `src/data/localInfo.ts` holds, per destination, the weekday peak windows a traffic
+authority or mobility plan states (Freeway Bureau 07–09/17–19; Brisbane corridors 07–09/16–19;
+Balearic plan 08–09/17–20; Catalan reports 07–09/18–19, marked indicative).
+`TrafficModel.astro` draws them over a 24-hour strip and labels the result **a planning model,
+not a traffic count** — the windows are the publisher’s, not measurements of these roads. Each
+block links the publisher and the nearest official count series, and says where no hourly open
+data exists (Mallorca, Girona, provincial Taiwan).
+
+**Official routes.** `src/data/officialRoutes.ts` now carries 15 official publishers across
+Taiwan, Spain, Mallorca, Girona and Queensland, each with format (PDF/GPX/interactive/open data),
+licence and checked date. `routesFor()` feeds a new “Official routes and local sources” section on
+each destination brief, and `/routes/` shows the same cards. Copyrighted and all-rights-reserved
+files (Consell de Mallorca, Turespaña, Gold Coast, Sunshine Coast) are included as external links
+with a statement that accuracy and licence terms are the publisher’s responsibility — linking,
+never copying or re-hosting. The Queensland CC BY 3.0/4.0 discrepancy is recorded rather than
+smoothed over.
+
+**Climate and packing.** `ClimateTable.astro` shows 12-month high/low/precipitation from the
+Wikipedia table for one named station per destination (Taipei, Brisbane, Palma, Girona Airport),
+with station, period and page linked. The packing line is derived from that table and labelled as
+an inference, not local advice. Brisbane’s rainy-day count is incomplete on Wikipedia, so only
+precipitation is shown.
+
+**Local logistics.** `GettingAround.astro` adds paraphrased Wikivoyage notes on bike carriage,
+fares, bike share and where beds cluster, each linked to its page and attributed CC BY-SA 4.0,
+with a “confirm with the operator” caveat. Accommodation density stays qualitative — no invented
+beds-per-km² figure.
+
+**Docs.** `docs/sources.md` gained sections 8–12: the full route-library table with licences,
+climate stations, the traffic model and its count sources, Wikivoyage attribution, and the
+external-source policy for copyrighted files.
+
+**Verified.** `bun run build` — 48 pages, exit 0. `bun run check:links` — 6,855 links, 0 broken.
+Dev server: `/destinations/taiwan/`, `/destinations/spain/mallorca/`,
+`/destinations/spain/girona/`, `/destinations/australia/south-east-queensland/` and `/routes/`
+all return 200, and each destination page serves the traffic model, climate table, official-sources
+block and “getting around” list. `/routes/` serves the format + licence chips on every card.
+Not checked: the live external links (the auditor only checks internal links) and the pages in a
+real browser — no visual review was done.
+
+---
+
+## 2026-12-06 — Launch-surface audit and doc truth pass
+
+**Audited, not changed.** A fragment-aware pass over the built output (the link auditor skips
+`#fragment` targets) found no broken in-page anchors across 48 pages. Every `<img>` has an
+alt attribute, every content page has exactly one `h1` (the `/wiki/` redirect stub has none by
+design), `/definitely-not-a-page/` returns HTTP 404 with a real page and links back into the
+site, `/robots.txt` points at the sitemap, `/sitemap.xml` lists 24 canonical URLs, and `/rss.xml`
+carries 12 items. `/disclosure/` and `/partner-policy/` are both linked from the footer and the
+homepage.
+
+**Corrected.** Three documents disagreed with the site. `README.md` still reported "six routes"
+and pre-SEQ counts; it now says four complete destination drafts and seven routes.
+`src/pages/credits.astro` attributed the Oiz terrain pattern to Mallorca; Oiz is a Basque climb
+and Sóller is a Mallorca base, so the paragraph now reads "Sa Calobra in Mallorca, Rocacorba in
+Girona and Oiz in the Basque Country". `src/pages/about.astro` claimed "climbs with real
+gradients" for every brief and "every route dated and checked" in its description; both now say
+what is actually true (gradients where known; every page labelled with what has been checked).
+No travel figures were added.
+
+**Checklist.** `docs/launch-checklist.md` now ticks the items actually proven on 2026-12-06:
+build (48 pages, 0 errors), link audit (6,851 links, 0 broken), the 404 page, and the OG asset
+with absolute URLs. The old OG line was split: the live Facebook/Twitter card render stays
+unchecked because it needs the confirmed production origin.
+
+**Verified.** `bun run build` — 48 pages, exit 0. `bun run check:links` — 0 broken. Dev server
+returns 200 for `/about/`, `/credits/` and the 404 route, with the corrected copy present.
+
+---
+
+## 2026-12-06 — Open Graph image and social metadata
+
+**What changed.** The launch checklist's OG item is implemented. `public/og.png` is a real
+1200×630 card: ink background, the repo's own Wuling terrain watermark (SRTM contours + OSM
+roads, faded into the right side), DINish wordmark, and the existing tagline
+"Cycling trips worth the flight." No new copy or claims were invented.
+
+The card is generated, not hand-painted: `scripts/og/card.svg` is the hand-authored layout,
+`scripts/og/fonts/DINish-*.ttf` are the self-hosted OFL font decompressed from the committed
+WOFF2 (resvg cannot read WOFF2, and this image has no system fonts), and
+`scripts/build-og.mjs` renders the PNG with `@resvg/resvg-js` (the one added devDependency).
+`bun run og` regenerates `public/og.png`; nothing fetches from the network and no ImageMagick
+or system binary is involved.
+
+`src/layouts/Base.astro` now emits, on every page: canonical, `og:image` (absolute, built from
+`Astro.site`), `og:image:type/width/height/alt`, `og:title`, `og:description`, `og:url`,
+`og:site_name`, `twitter:card=summary_large_image`, `twitter:title/description/image/alt`.
+A single shared card is used deliberately; pages that need their own image would set it in
+the layout, not in each page's head.
+
+**Verified.** `bun run build` — 48 pages, exit 0. `bun run check:links` — 6,851 links, 0 broken.
+Dev server: `GET /og.png` returns 200, `Content-Type: image/png`, 703,546 bytes, 1200×630; the
+home, South East Queensland destination and `what-to-pack` guide pages all serve the full tag
+set with absolute `https://samuraibike.com/...` URLs.
+
+**One exception, checked.** All 47 content pages carry the tags. The 48th HTML file is the
+generated `/wiki/` 301 stub, which Astro emits without a layout; it is `noindex`, canonicalised
+to `/destinations/` and never meant to be shared, so it stays as-is.
+
+**TODO / unmeasurable.** `Astro.site` is still the placeholder `https://samuraibike.com`, so the
+absolute OG/canonical URLs will point there until the domain is confirmed (operator blocker).
+The card's appearance in Facebook's and Twitter's live preview debuggers cannot be checked from
+this environment. The PNG is ~687 KB — acceptable for crawlers (limits are multi-MB) but a
+future palette-quantisation pass would shrink it; that would need another toolchain decision.
+
+---
+
+## 2026-12-06 — Girona: fourth full brief
+
+**What changed.** Girona, the last profile-only destination, is now a complete draft brief: all
+twelve month notes filled in, the four standard sections, `status: draft`, and an explicit
+"Routes and climbs" TODO list. All four destinations now share the same page structure.
+
+Everything asserted restates the existing brief: the three riding zones (volcanic hills, the
+coast road, Montseny and Guilleries), the gravel note, the old-town base, the April/September
+crowding and May/October advice, the GRO and BCN transfers, and the 13 km Rocacorba / 6 km Els
+Àngels figures from the map notes.
+
+**Deliberately not added.** No Rocacorba or Els Àngels card: both lengths are recorded but the
+gradients and summits are not, and the schema requires them. Coast and Montseny routes, GPX
+files and verified stays remain open TODOs.
+
+**Verified.** `bun run build` — 48 pages, exit 0. `bun run check:links` — 0 broken internal
+links. Dev server returns 200 for the Girona brief and the listings that link it.
+
+**Still unverified.** All figures remain research; `verifiedAt` stays null, the page stays
+`noindex`, and the operator blockers are untouched.
+
+---
+
+## 2026-12-06 — Mallorca: third full brief
+
+**What changed.** Mallorca moved from a profile-only stub to a complete draft brief: all twelve
+month notes (eight were missing), the four standard sections, `status: draft` to match the other
+complete briefs, and a "Routes and climbs" section that lists what is still missing.
+
+Everything asserted comes from the existing frontmatter and body: the Tramuntana climbs named in
+the brief, the Andratx–Pollença coast road, the base descriptions, the PMI transfer, the hire and
+room bands, Sa Calobra at 9.4 km from the map note, and the existing traffic notes for April,
+October and high season. The February/November advice restates the existing "what to expect".
+
+**Deliberately not added.** A Sa Calobra route or climb card: its length (9.4 km) is recorded
+but its gradient and summit are not, and the schema needs both. Puig Major, Valldemossa and Lluc
+routes, GPX files and verified stays are also open TODOs in the brief, not invented figures.
+
+**Verified.** `bun run build` — 48 pages, exit 0. `bun run check:links` — 0 broken internal
+links. Dev server returns 200 for the Mallorca brief and the listing pages that link it.
+
+**Still unverified.** Every figure on the page is research, not ground truth; `verifiedAt` stays
+null and the page stays `noindex`. Operator blockers untouched.
+
+---
+
+## 2026-12-06 — South East Queensland: second full brief
+
+**What changed.** South East Queensland is no longer a stub. The destination now carries the
+same structure as the Taiwan brief: full `bestFor`/`avoidIf`, all twelve month notes (six were
+missing), the four standard H2 sections (Why ride here / What to expect / The honest downsides /
+How to shape a week), and `status: draft` to match the only other complete brief.
+
+One route card was added: `mount-tamborine-climb`. Its distance and average gradient are the
+figures already recorded in the destination frontmatter (8 km, ~6%); `ascentM: 480` is derived
+from those two numbers, not measured. No elevation profile is shown because the summit
+elevation is unknown, and no GPX exists.
+
+**Deliberately not added.** A Mt Coot-tha climb card (length 2.3 km is known; gradient and
+summit are not), a Brisbane river-path route, a full hinterland loop, verified stays and
+field notes. They are listed as open TODOs in the brief rather than filled with invented
+figures.
+
+**Reachability.** The destination appears in `/destinations/`, the homepage grid, `/explore/`
+(list and map pin), `/when/` (April–October score 4+), `/find/`, the rides mood pages and the
+header mega-menu, all of which read the collection. Like Taiwan it is `noindex: true`, so it is
+intentionally absent from `/sitemap.xml`.
+
+**Verified.** `bun run build` — 48 pages, exit 0. `bun run check:links` — 0 broken internal
+links. Dev server returns 200 for the destination, the new route, `/destinations/`, `/routes/`,
+`/explore/`, `/when/` and `/`.
+
+**Still unverified.** Every figure on the page (transfer times, price bands, climb stats, month
+scores) is research, not ground truth; `verifiedAt` stays null. The launch-checklist operator
+blockers (domain, mailbox, tile provider, legal review, content licence) are untouched.
 
 ## 2026-12-06 — Sources register
 
@@ -612,3 +1035,72 @@ browser at a 390×844 viewport: home, /explore/, /when/, destination, route, gui
 - At world zoom on a 390px map, Girona and Mallorca pins sit 6px apart. They are both present and
   clickable, but a cluster treatment is the next improvement, not a defect fixed here.
 - No physical device or touch testing; this is Chromium at 390×844.
+
+## 2026-12-06 — Climate charts and font repair
+
+### Added
+
+- `ClimateChart.astro`: one no-JS SVG per station with monthly high/low lines and precipitation
+  bars, plus hottest/coolest/wettest facts and the Wikipedia station source. High is solid orange,
+  low is dashed teal so the two are distinguishable without colour alone, and bars are blue.
+- Full chart in the climate section of each of the four destination briefs, and a compact grid of
+  all four at `/when/#climate` under “Temperature and rain, month by month.”
+- Station normals stay separate from the modelled riding-weather window on the destination pages;
+  the chart footer states the period and that it is not a forecast.
+
+### Fixed
+
+- Chromium rejected the committed Medium and SemiBold WOFF2 files at the font sanitizer, so any
+  text at weight 500 or 600 lost its webfont. This image has no system fallback fonts, so every
+  `h1` and `h2` collapsed to 0×0 there; Firefox loaded the files, which is why Firefox captures
+  looked normal. Regenerated both files from the upstream DINish OFL OTF sources with fontTools;
+  all five faces now load in Chromium.
+- Compact chart labels scaled to roughly 5px on a 390px screen; axis and month type is enlarged
+  below 560px so labels stay readable without changing the desktop chart.
+
+### Verified
+
+- Chromium at 1440 and 390: `h1` height 77px/42px on `/when/`, all 400–700 font faces `loaded`,
+  no horizontal overflow, four compact charts and the Taiwan full chart render with visible axis
+  and month labels.
+- Chromium spot-check of `/`, `/destinations/taiwan/`, `/guides/` and `/about/`: every sampled
+  `h1`/`h2` has a non-zero box, no console or page errors, all font weights load.
+- Build and link gates are recorded under Final gates below.
+
+### Accessibility and Lighthouse
+
+- Each chart is a `figure` named by its caption, with an `svg role="img"` whose accessible name comes
+  from its `<title>` and whose description comes from its `<desc>`. A keyboard-openable
+  `<details>` under every chart holds a captioned table of all twelve months of high, low and
+  rainfall values, with column and row headers; the compact `/when/` charts and the full
+  destination chart use the same markup. Playwright's `ariaSnapshot` shows the figure and image
+  name, and after Enter opens the details it exposes the table with its caption, headers and rows.
+- Chart axis units were moved entirely into the legend and the redundant zero rain tick was
+  removed. This cleared three label collisions found at 320px, and the low line remains dashed
+  while high stays solid, so the series do not depend on colour.
+- Lighthouse before the accessibility pass: `/when/` mobile 99/98, desktop 100/98; Taiwan mobile
+  97/97, desktop 100/97. The 98s were a footer `h4` after an `h2`; the Taiwan 97 was low-contrast
+  vibe chips (3.77–3.95:1). Footer group headings are now `h3`, and chip text uses a 75% vibe /
+  25% ink mix. SemiBold is preloaded, removing the 0.114 CLS from the webfont swap on Taiwan.
+- After the final structure pass: `/when/` mobile 100/100, desktop 100/100; Taiwan mobile 97/100,
+  desktop 100/100. Taiwan repeated at 95–97 performance earlier while hero-image LCP moved between
+  2.6 and 2.9s; accessibility was 100 in every run, and the final run restored the previous 97.
+  `/when/` mobile meets and exceeds the previous 97/100 target.
+- The outer card is a `div`; the figure's `figcaption` is its last child and the data `<details>` is
+  a sibling inside the card, keeping the HTML content model valid while leaving the table outside
+  the figure's accessible name.
+- Lighthouse runs with the `#climate` fragment return `NO_LCP` in both mobile and desktop modes,
+  before and after these changes. The fragment does not alter the document, so scores above are
+  from `/when/`; the fragment runner is the limitation, not a page failure.
+- 320 and 390px checks on `/when/` and Taiwan: page overflow 0, zero pairwise SVG text overlaps,
+  open data tables fit their cards, and no chart wrapper needs horizontal scrolling.
+- Non-chart pages carry no chart markup: `/`, `/guides/`, `/about/` and `/explore/` have zero
+  `.climate-chart` nodes, no console/page errors, no overflow at 390 or 1440, and the footer has
+  four `h3` groups. Home mobile Lighthouse is 89 performance / 100 accessibility; there is no
+  earlier home score to compare, and none of the chart code ships there.
+
+### Final gates
+
+- `bun run build`: 48 pages, exit 0.
+- `bun run check:links`: 6,849 internal links, 0 broken; 39 external URLs: 34 ok, 5 restricted
+  (marked), 0 dead.

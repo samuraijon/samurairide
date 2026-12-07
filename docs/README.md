@@ -9,6 +9,8 @@ Everything learned while building samuraibike, in the order you would need it.
 | [`content-model.md`](content-model.md) | Every collection, every field, the status system, and how to add a destination, route, climb, guide, field note or stay. |
 | [`seo.md`](seo.md) | URL structure, sitemap rules, noindex policy, JSON-LD, canonicals and internal linking. |
 | [`competitors.md`](competitors.md) | Teardown of Epic Road Rides and Cycling Destination: who runs them, their structure, strengths, weaknesses, and where this site beats them. |
+| [`audit-2026-12-06.md`](audit-2026-12-06.md) | Live audit of twelve competitor sites and of this site, with the gaps that were closed in code and the ones that stay open. |
+| [`destination-benchmark.md`](destination-benchmark.md) | Full 288-page inventory of Epic Road Rides and Cycling Destination, the match/beat/trail verdict, 52 verified official cycling sources, and the expansion shortlist. |
 | [`monetisation.md`](monetisation.md) | Affiliate programmes and rates, display ads, sponsorship rules, the social plan, and what not to do. |
 | [`sources.md`](sources.md) | Every licence, attribution string, official route library, free-wiki rule and vetting checklist. |
 | [`operations.md`](operations.md) | Install, dev, build, deploy, the GPX import, the link auditor, and the traps (Astro content cache, YAML dates, Overpass). |
