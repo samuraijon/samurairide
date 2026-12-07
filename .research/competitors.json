@@ -1,0 +1,2339 @@
+{
+  "epr": [
+    {
+      "country_slug": "cycling-switzerland",
+      "country": "Switzerland",
+      "name": "St Moritz Engadin Valley",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-switzerland/st-moritz-engadin-valley/"
+    },
+    {
+      "country_slug": "cycling-germany",
+      "country": "Germany",
+      "name": "Germany",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-germany/"
+    },
+    {
+      "country_slug": "cycling-in-norway",
+      "country": "In Norway",
+      "name": "In Norway",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-in-norway/"
+    },
+    {
+      "country_slug": "cycling-luxembourg",
+      "country": "Luxembourg",
+      "name": "Luxembourg",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-luxembourg/"
+    },
+    {
+      "country_slug": "cycling-tropical-islands",
+      "country": "Tropical Islands",
+      "name": "Tropical Islands",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-tropical-islands/"
+    },
+    {
+      "country_slug": "cycling-greece",
+      "country": "Greece",
+      "name": "Greece",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-greece/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Edinburgh Scotland",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/edinburgh-scotland/"
+    },
+    {
+      "country_slug": "cycling-namibia",
+      "country": "Namibia",
+      "name": "Namibia",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-namibia/"
+    },
+    {
+      "country_slug": "cycling-india",
+      "country": "India",
+      "name": "India",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-india/"
+    },
+    {
+      "country_slug": "cycling-new-zealand",
+      "country": "New Zealand",
+      "name": "New Zealand",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-new-zealand/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Peak District",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/peak-district/"
+    },
+    {
+      "country_slug": "cycling-cuba",
+      "country": "Cuba",
+      "name": "Cuba",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-cuba/"
+    },
+    {
+      "country_slug": "cycling-sri-lanka",
+      "country": "Sri Lanka",
+      "name": "Sri Lanka",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-sri-lanka/"
+    },
+    {
+      "country_slug": "cycling-uruguay",
+      "country": "Uruguay",
+      "name": "Maldonado",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uruguay/maldonado/"
+    },
+    {
+      "country_slug": "cycling-uruguay",
+      "country": "Uruguay",
+      "name": "Rocha",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uruguay/rocha/"
+    },
+    {
+      "country_slug": "cycling-slovenia",
+      "country": "Slovenia",
+      "name": "Ljubljana",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-slovenia/ljubljana/"
+    },
+    {
+      "country_slug": "south-africa",
+      "country": "South Africa",
+      "name": "South Africa",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/south-africa/"
+    },
+    {
+      "country_slug": "cycling-belgium",
+      "country": "Belgium",
+      "name": "Brussels",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-belgium/brussels/"
+    },
+    {
+      "country_slug": "cycling-vietnam",
+      "country": "Vietnam",
+      "name": "Vietnam",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-vietnam/"
+    },
+    {
+      "country_slug": "cycling-france",
+      "country": "France",
+      "name": "Ile De Re",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-france/ile-de-re/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Lanzarote",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/lanzarote/"
+    },
+    {
+      "country_slug": "cycling-australia",
+      "country": "Australia",
+      "name": "Australia",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-australia/"
+    },
+    {
+      "country_slug": "cycling-iceland",
+      "country": "Iceland",
+      "name": "Iceland",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-iceland/"
+    },
+    {
+      "country_slug": "cycling-malaysia",
+      "country": "Malaysia",
+      "name": "Malaysia",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-malaysia/"
+    },
+    {
+      "country_slug": "cycling-mexico",
+      "country": "Mexico",
+      "name": "Mexico",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-mexico/"
+    },
+    {
+      "country_slug": "cycling-the-netherlands",
+      "country": "The Netherlands",
+      "name": "The Netherlands",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-the-netherlands/"
+    },
+    {
+      "country_slug": "cycling-poland",
+      "country": "Poland",
+      "name": "Poland",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-poland/"
+    },
+    {
+      "country_slug": "cycling-portugal",
+      "country": "Portugal",
+      "name": "Portugal",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-portugal/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Spain",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/"
+    },
+    {
+      "country_slug": "cycling-slovenia",
+      "country": "Slovenia",
+      "name": "Slovenia",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-slovenia/"
+    },
+    {
+      "country_slug": "cycling-sweden",
+      "country": "Sweden",
+      "name": "Sweden",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-sweden/"
+    },
+    {
+      "country_slug": "cycling-turkey",
+      "country": "Turkey",
+      "name": "Turkey",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-turkey/"
+    },
+    {
+      "country_slug": "cycling-uae",
+      "country": "Uae",
+      "name": "Uae",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-uae/"
+    },
+    {
+      "country_slug": "cycling-france",
+      "country": "France",
+      "name": "Col De Peyresourde Region French Pyrenees",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-france/col-de-peyresourde-region-french-pyrenees/"
+    },
+    {
+      "country_slug": "cycling-slovenia",
+      "country": "Slovenia",
+      "name": "Vipava Valley",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-slovenia/vipava-valley/"
+    },
+    {
+      "country_slug": "cycling-tropical-islands",
+      "country": "Tropical Islands",
+      "name": "Barbados",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-tropical-islands/barbados/"
+    },
+    {
+      "country_slug": "cycling-france",
+      "country": "France",
+      "name": "Col De l'Iseran Region",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-france/col-de-l-iseran-region/"
+    },
+    {
+      "country_slug": "cycling-france",
+      "country": "France",
+      "name": "Morzine",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-france/morzine/"
+    },
+    {
+      "country_slug": "cycling-uae",
+      "country": "Uae",
+      "name": "Dubai Uae",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uae/cycling-dubai-uae/"
+    },
+    {
+      "country_slug": "cycling-in-norway",
+      "country": "In Norway",
+      "name": "Kristiansand Agder",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-in-norway/kristiansand-agder/"
+    },
+    {
+      "country_slug": "cycling-andorra",
+      "country": "Andorra",
+      "name": "Andorra",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-andorra/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Gran Canaria",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/gran-canaria/"
+    },
+    {
+      "country_slug": "cycling-finland",
+      "country": "Finland",
+      "name": "Finland",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-finland/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Lake District",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/lake-district/"
+    },
+    {
+      "country_slug": "cycling-south-korea",
+      "country": "South Korea",
+      "name": "South Korea",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-south-korea/"
+    },
+    {
+      "country_slug": "cycling-canada",
+      "country": "Canada",
+      "name": "Canada",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-canada/"
+    },
+    {
+      "country_slug": "cycling-croatia",
+      "country": "Croatia",
+      "name": "Croatia",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-croatia/"
+    },
+    {
+      "country_slug": "cycling-ethiopia",
+      "country": "Ethiopia",
+      "name": "Ethiopia",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-ethiopia/"
+    },
+    {
+      "country_slug": "cycling-armenia",
+      "country": "Armenia",
+      "name": "Armenia",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-armenia/"
+    },
+    {
+      "country_slug": "cycling-georgia",
+      "country": "Georgia",
+      "name": "Georgia",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-georgia/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Calpe Costa Blanca",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/calpe-costa-blanca/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Sierra Nevada",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/sierra-nevada/"
+    },
+    {
+      "country_slug": "cycling-uruguay",
+      "country": "Uruguay",
+      "name": "Uruguay",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-uruguay/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Andalucia",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/andalucia/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Catalonia",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/catalonia/"
+    },
+    {
+      "country_slug": "cycling-ireland",
+      "country": "Ireland",
+      "name": "Ireland",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-ireland/"
+    },
+    {
+      "country_slug": "cycling-france",
+      "country": "France",
+      "name": "Nice Cote d'Azur",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-france/nice-cote-dazur/"
+    },
+    {
+      "country_slug": "cycling-romania",
+      "country": "Romania",
+      "name": "Romania",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-romania/"
+    },
+    {
+      "country_slug": "cycling-in-norway",
+      "country": "In Norway",
+      "name": "Hamar",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-in-norway/hamar/"
+    },
+    {
+      "country_slug": "cycling-australia",
+      "country": "Australia",
+      "name": "Sydney",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-australia/sydney/"
+    },
+    {
+      "country_slug": "cycling-australia",
+      "country": "Australia",
+      "name": "Melbourne",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-australia/melbourne/"
+    },
+    {
+      "country_slug": "cycling-australia",
+      "country": "Australia",
+      "name": "Geelong Surf Coast",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-australia/geelong-surf-coast/"
+    },
+    {
+      "country_slug": "cycling-france",
+      "country": "France",
+      "name": "Alpe d'Huez Region",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-france/alpe-d-huez-region/"
+    },
+    {
+      "country_slug": "cycling-iceland",
+      "country": "Iceland",
+      "name": "Westfjords",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-iceland/westfjords/"
+    },
+    {
+      "country_slug": "cycling-denmark",
+      "country": "Denmark",
+      "name": "Denmark",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-denmark/"
+    },
+    {
+      "country_slug": "cycling-austria",
+      "country": "Austria",
+      "name": "Austria",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-austria/"
+    },
+    {
+      "country_slug": "cycling-cyprus",
+      "country": "Cyprus",
+      "name": "Cyprus",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-cyprus/"
+    },
+    {
+      "country_slug": "cycling-cyprus",
+      "country": "Cyprus",
+      "name": "Paphos",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-cyprus/paphos/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Surrey Hills",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/surrey-hills/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Devon Dartmoor",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/devon-dartmoor/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Dorset",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/dorset/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Isle Of Wight",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/isle-of-wight/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Uk",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/"
+    },
+    {
+      "country_slug": "cycling-croatia",
+      "country": "Croatia",
+      "name": "Zadar Region",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-croatia/zadar-region/"
+    },
+    {
+      "country_slug": "cycling-denmark",
+      "country": "Denmark",
+      "name": "Faroe Islands",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-denmark/faroe-islands/"
+    },
+    {
+      "country_slug": "cycling-france",
+      "country": "France",
+      "name": "France",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-france/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Yorkshire Dales",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/yorkshire-dales/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Andalucia Costa Almeria",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/cycling-andalucia-costa-almeria/"
+    },
+    {
+      "country_slug": "cycling-romania",
+      "country": "Romania",
+      "name": "Bucharest",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-romania/bucharest/"
+    },
+    {
+      "country_slug": "cycling-thailand",
+      "country": "Thailand",
+      "name": "Thailand",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-thailand/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Granada",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/granada/"
+    },
+    {
+      "country_slug": "cycling-colombia",
+      "country": "Colombia",
+      "name": "Alto De Letras Region",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-colombia/alto-de-letras-region/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Costa Daurada Spain",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/cycling-costa-daurada-spain/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Catalonia Terres De Lebre",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/cycling-catalonia-terres-de-lebre/"
+    },
+    {
+      "country_slug": "chile",
+      "country": "Chile",
+      "name": "Chile",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/chile/"
+    },
+    {
+      "country_slug": "cycling-egypt",
+      "country": "Egypt",
+      "name": "Egypt",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-egypt/"
+    },
+    {
+      "country_slug": "cycling-taiwan",
+      "country": "Taiwan",
+      "name": "Taiwan",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-taiwan/"
+    },
+    {
+      "country_slug": "cycling-mauritius",
+      "country": "Mauritius",
+      "name": "Mauritius",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-mauritius/"
+    },
+    {
+      "country_slug": "cycling-switzerland",
+      "country": "Switzerland",
+      "name": "Switzerland",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-switzerland/"
+    },
+    {
+      "country_slug": "cycling-italy",
+      "country": "Italy",
+      "name": "Stelvio Pass Region",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-italy/stelvio-pass-region/"
+    },
+    {
+      "country_slug": "cycling-in-cambodia",
+      "country": "In Cambodia",
+      "name": "In Cambodia",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-in-cambodia/"
+    },
+    {
+      "country_slug": "cycling-singapore",
+      "country": "Singapore",
+      "name": "Singapore",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-singapore/"
+    },
+    {
+      "country_slug": "cycling-malaysia",
+      "country": "Malaysia",
+      "name": "Sarawak Borneo",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-malaysia/sarawak-borneo/"
+    },
+    {
+      "country_slug": "cycling-usa",
+      "country": "Usa",
+      "name": "Usa",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-usa/"
+    },
+    {
+      "country_slug": "cycling-canada",
+      "country": "Canada",
+      "name": "Quebec City",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-canada/quebec-city/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Barcelona Region",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/barcelona-region/"
+    },
+    {
+      "country_slug": "cycling-tropical-islands",
+      "country": "Tropical Islands",
+      "name": "Seychelles",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-tropical-islands/seychelles/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Brecon Beacons Wales",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/brecon-beacons-wales/"
+    },
+    {
+      "country_slug": "cycling-portugal",
+      "country": "Portugal",
+      "name": "Douro Valley",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-portugal/douro-valley/"
+    },
+    {
+      "country_slug": "cycling-switzerland",
+      "country": "Switzerland",
+      "name": "Bern",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-switzerland/bern/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Cornwall Uk",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/cornwall-uk/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Falkirk",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/falkirk/"
+    },
+    {
+      "country_slug": "cycling-italy",
+      "country": "Italy",
+      "name": "Tuscany",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-italy/tuscany/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "In Catalonia Lleida",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/cycling-in-catalonia-lleida/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Seville",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/seville/"
+    },
+    {
+      "country_slug": "cycling-hungary",
+      "country": "Hungary",
+      "name": "Budapest",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-hungary/budapest/"
+    },
+    {
+      "country_slug": "cycling-vietnam",
+      "country": "Vietnam",
+      "name": "Northern Vietnam",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-vietnam/northern-vietnam/"
+    },
+    {
+      "country_slug": "cycling-italy",
+      "country": "Italy",
+      "name": "Dolomites",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-italy/dolomites/"
+    },
+    {
+      "country_slug": "cycling-portugal",
+      "country": "Portugal",
+      "name": "Viana Do Castelo Northern Portugal",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-portugal/viana-do-castelo-northern-portugal/"
+    },
+    {
+      "country_slug": "cycling-italy",
+      "country": "Italy",
+      "name": "Italy",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-italy/"
+    },
+    {
+      "country_slug": "cycling-switzerland",
+      "country": "Switzerland",
+      "name": "Verbier",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-switzerland/verbier/"
+    },
+    {
+      "country_slug": "cycling-italy",
+      "country": "Italy",
+      "name": "Friuli Venezia Giulia",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-italy/friuli-venezia-giulia/"
+    },
+    {
+      "country_slug": "cycling-france",
+      "country": "France",
+      "name": "Mont Ventoux Provence",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-france/mont-ventoux-provence/"
+    },
+    {
+      "country_slug": "cycling-uk",
+      "country": "Uk",
+      "name": "Isle Of Man",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-uk/isle-of-man/"
+    },
+    {
+      "country_slug": "cycling-cyprus",
+      "country": "Cyprus",
+      "name": "Limassol",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-cyprus/limassol/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Girona Costa Brava",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/girona-costa-brava/"
+    },
+    {
+      "country_slug": "cycling-france",
+      "country": "France",
+      "name": "Corsica",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-france/corsica/"
+    },
+    {
+      "country_slug": "cycling-belgium",
+      "country": "Belgium",
+      "name": "Flanders",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-belgium/flanders/"
+    },
+    {
+      "country_slug": "cycling-belgium",
+      "country": "Belgium",
+      "name": "Belgium",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-belgium/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Mallorca",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/mallorca/"
+    },
+    {
+      "country_slug": "cycling-usa",
+      "country": "Usa",
+      "name": "Boulder Colorado",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-usa/boulder-colorado/"
+    },
+    {
+      "country_slug": "cycling-usa",
+      "country": "Usa",
+      "name": "San Francisco",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-usa/san-francisco/"
+    },
+    {
+      "country_slug": "cycling-usa",
+      "country": "Usa",
+      "name": "Santa Barbara County",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-usa/santa-barbara-county/"
+    },
+    {
+      "country_slug": "cycling-usa",
+      "country": "Usa",
+      "name": "Santa Monica Mountains National Park",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-usa/santa-monica-mountains-national-park/"
+    },
+    {
+      "country_slug": "cycling-france",
+      "country": "France",
+      "name": "Col Du Tourmalet Region French Pyrenees",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-france/col-du-tourmalet-region-french-pyrenees/"
+    },
+    {
+      "country_slug": "cycling-colombia",
+      "country": "Colombia",
+      "name": "Colombia",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-colombia/"
+    },
+    {
+      "country_slug": "cycling-hungary",
+      "country": "Hungary",
+      "name": "Hungary",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-hungary/"
+    },
+    {
+      "country_slug": "cycling-usa",
+      "country": "Usa",
+      "name": "Tennessee",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-usa/tennessee/"
+    },
+    {
+      "country_slug": "cycling-spain",
+      "country": "Spain",
+      "name": "Tenerife",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-spain/tenerife/"
+    },
+    {
+      "country_slug": "cycling-japan",
+      "country": "Japan",
+      "name": "Japan",
+      "kind": "country",
+      "url": "https://epicroadrides.com/destinations/cycling-japan/"
+    },
+    {
+      "country_slug": "cycling-mexico",
+      "country": "Mexico",
+      "name": "Puerto Vallarta Bucerias",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-mexico/puerto-vallarta-bucerias/"
+    },
+    {
+      "country_slug": "cycling-portugal",
+      "country": "Portugal",
+      "name": "Algarve",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-portugal/algarve/"
+    },
+    {
+      "country_slug": "cycling-slovenia",
+      "country": "Slovenia",
+      "name": "Julian Alps",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-slovenia/julian-alps/"
+    },
+    {
+      "country_slug": "cycling-italy",
+      "country": "Italy",
+      "name": "Turin And Cuneo Piedmont",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-italy/turin-and-cuneo-piedmont/"
+    },
+    {
+      "country_slug": "cycling-italy",
+      "country": "Italy",
+      "name": "Verona",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-italy/verona/"
+    },
+    {
+      "country_slug": "cycling-italy",
+      "country": "Italy",
+      "name": "Prosecco Hills",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-italy/prosecco-hills/"
+    },
+    {
+      "country_slug": "cycling-italy",
+      "country": "Italy",
+      "name": "Sardinia",
+      "kind": "place",
+      "url": "https://epicroadrides.com/destinations/cycling-italy/sardinia/"
+    }
+  ],
+  "cd": [
+    {
+      "path": [
+        "netherlands"
+      ],
+      "name": "Netherlands",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands"
+    },
+    {
+      "path": [
+        "belgium"
+      ],
+      "name": "Belgium",
+      "country": "Belgium",
+      "url": "https://cyclingdestination.cc/en/destinations/belgium"
+    },
+    {
+      "path": [
+        "germany"
+      ],
+      "name": "Germany",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany"
+    },
+    {
+      "path": [
+        "denmark"
+      ],
+      "name": "Denmark",
+      "country": "Denmark",
+      "url": "https://cyclingdestination.cc/en/destinations/denmark"
+    },
+    {
+      "path": [
+        "turkey"
+      ],
+      "name": "Turkey",
+      "country": "Turkey",
+      "url": "https://cyclingdestination.cc/en/destinations/turkey"
+    },
+    {
+      "path": [
+        "greece"
+      ],
+      "name": "Greece",
+      "country": "Greece",
+      "url": "https://cyclingdestination.cc/en/destinations/greece"
+    },
+    {
+      "path": [
+        "finland"
+      ],
+      "name": "Finland",
+      "country": "Finland",
+      "url": "https://cyclingdestination.cc/en/destinations/finland"
+    },
+    {
+      "path": [
+        "france",
+        "provence"
+      ],
+      "name": "Provence",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/provence"
+    },
+    {
+      "path": [
+        "france",
+        "corsica"
+      ],
+      "name": "Corsica",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/corsica"
+    },
+    {
+      "path": [
+        "germany",
+        "rhineland-palatinate"
+      ],
+      "name": "Rhineland Palatinate",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/rhineland-palatinate"
+    },
+    {
+      "path": [
+        "switzerland",
+        "andermatt"
+      ],
+      "name": "Andermatt",
+      "country": "Switzerland",
+      "url": "https://cyclingdestination.cc/en/destinations/switzerland/andermatt"
+    },
+    {
+      "path": [
+        "united-kingdom",
+        "scotland",
+        "scottish-borders"
+      ],
+      "name": "Scottish Borders",
+      "country": "United Kingdom",
+      "url": "https://cyclingdestination.cc/en/destinations/united-kingdom/scotland/scottish-borders"
+    },
+    {
+      "path": [
+        "united-kingdom",
+        "scotland",
+        "scottish-highlands"
+      ],
+      "name": "Scottish Highlands",
+      "country": "United Kingdom",
+      "url": "https://cyclingdestination.cc/en/destinations/united-kingdom/scotland/scottish-highlands"
+    },
+    {
+      "path": [
+        "spain",
+        "catalonia"
+      ],
+      "name": "Catalonia",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/catalonia"
+    },
+    {
+      "path": [
+        "spain",
+        "catalonia",
+        "girona"
+      ],
+      "name": "Girona",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/catalonia/girona"
+    },
+    {
+      "path": [
+        "spain",
+        "balearic-islands"
+      ],
+      "name": "Balearic Islands",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/balearic-islands"
+    },
+    {
+      "path": [
+        "spain",
+        "balearic-islands",
+        "mallorca"
+      ],
+      "name": "Mallorca",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/balearic-islands/mallorca"
+    },
+    {
+      "path": [
+        "spain",
+        "tenerife"
+      ],
+      "name": "Tenerife",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/tenerife"
+    },
+    {
+      "path": [
+        "france",
+        "french-alps"
+      ],
+      "name": "French Alps",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/french-alps"
+    },
+    {
+      "path": [
+        "italy",
+        "tuscany"
+      ],
+      "name": "Tuscany",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy/tuscany"
+    },
+    {
+      "path": [
+        "italy",
+        "piedmont"
+      ],
+      "name": "Piedmont",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy/piedmont"
+    },
+    {
+      "path": [
+        "italy",
+        "friuli-venezia-giulia"
+      ],
+      "name": "Friuli Venezia Giulia",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy/friuli-venezia-giulia"
+    },
+    {
+      "path": [
+        "italy",
+        "tuscany",
+        "land-of-pisa"
+      ],
+      "name": "Land Of Pisa",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy/tuscany/land-of-pisa"
+    },
+    {
+      "path": [
+        "austria",
+        "salzburgerland"
+      ],
+      "name": "Salzburgerland",
+      "country": "Austria",
+      "url": "https://cyclingdestination.cc/en/destinations/austria/salzburgerland"
+    },
+    {
+      "path": [
+        "netherlands",
+        "gelderland"
+      ],
+      "name": "Gelderland",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/gelderland"
+    },
+    {
+      "path": [
+        "netherlands",
+        "north-holland"
+      ],
+      "name": "North Holland",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/north-holland"
+    },
+    {
+      "path": [
+        "netherlands",
+        "north-brabant"
+      ],
+      "name": "North Brabant",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/north-brabant"
+    },
+    {
+      "path": [
+        "netherlands",
+        "limburg",
+        "south-limburg"
+      ],
+      "name": "South Limburg",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/limburg/south-limburg"
+    },
+    {
+      "path": [
+        "belgium",
+        "ostbelgien"
+      ],
+      "name": "Ostbelgien",
+      "country": "Belgium",
+      "url": "https://cyclingdestination.cc/en/destinations/belgium/ostbelgien"
+    },
+    {
+      "path": [
+        "germany",
+        "saxony-anhalt"
+      ],
+      "name": "Saxony Anhalt",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/saxony-anhalt"
+    },
+    {
+      "path": [
+        "austria",
+        "tirol",
+        "innsbruck"
+      ],
+      "name": "Innsbruck",
+      "country": "Austria",
+      "url": "https://cyclingdestination.cc/en/destinations/austria/tirol/innsbruck"
+    },
+    {
+      "path": [
+        "germany",
+        "bavaria"
+      ],
+      "name": "Bavaria",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/bavaria"
+    },
+    {
+      "path": [
+        "germany",
+        "baden-wurttemberg"
+      ],
+      "name": "Baden Wurttemberg",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/baden-wurttemberg"
+    },
+    {
+      "path": [
+        "germany",
+        "saxony"
+      ],
+      "name": "Saxony",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/saxony"
+    },
+    {
+      "path": [
+        "germany",
+        "saxony-anhalt",
+        "harz"
+      ],
+      "name": "Harz",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/saxony-anhalt/harz"
+    },
+    {
+      "path": [
+        "netherlands",
+        "gelderland",
+        "achterhoek"
+      ],
+      "name": "Achterhoek",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/gelderland/achterhoek"
+    },
+    {
+      "path": [
+        "france",
+        "vendee"
+      ],
+      "name": "Vendee",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/vendee"
+    },
+    {
+      "path": [
+        "denmark",
+        "funen"
+      ],
+      "name": "Funen",
+      "country": "Denmark",
+      "url": "https://cyclingdestination.cc/en/destinations/denmark/funen"
+    },
+    {
+      "path": [
+        "netherlands",
+        "drenthe"
+      ],
+      "name": "Drenthe",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/drenthe"
+    },
+    {
+      "path": [
+        "belgium",
+        "flanders"
+      ],
+      "name": "Flanders",
+      "country": "Belgium",
+      "url": "https://cyclingdestination.cc/en/destinations/belgium/flanders"
+    },
+    {
+      "path": [
+        "belgium",
+        "flanders",
+        "flemish-ardennes"
+      ],
+      "name": "Flemish Ardennes",
+      "country": "Belgium",
+      "url": "https://cyclingdestination.cc/en/destinations/belgium/flanders/flemish-ardennes"
+    },
+    {
+      "path": [
+        "spain",
+        "the-basque-country"
+      ],
+      "name": "The Basque Country",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/the-basque-country"
+    },
+    {
+      "path": [
+        "greece",
+        "crete"
+      ],
+      "name": "Crete",
+      "country": "Greece",
+      "url": "https://cyclingdestination.cc/en/destinations/greece/crete"
+    },
+    {
+      "path": [
+        "andorra"
+      ],
+      "name": "Andorra",
+      "country": "Andorra",
+      "url": "https://cyclingdestination.cc/en/destinations/andorra"
+    },
+    {
+      "path": [
+        "germany",
+        "north-rhine-westphalia",
+        "dusseldorf-and-the-lower-rhine"
+      ],
+      "name": "Dusseldorf And The Lower Rhine",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/north-rhine-westphalia/dusseldorf-and-the-lower-rhine"
+    },
+    {
+      "path": [
+        "germany",
+        "bavaria",
+        "upper-bavaria"
+      ],
+      "name": "Upper Bavaria",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/bavaria/upper-bavaria"
+    },
+    {
+      "path": [
+        "germany",
+        "rhineland-palatinate",
+        "moezel"
+      ],
+      "name": "Moezel",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/rhineland-palatinate/moezel"
+    },
+    {
+      "path": [
+        "germany",
+        "baden-wurttemberg",
+        "black-forest"
+      ],
+      "name": "Black Forest",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/baden-wurttemberg/black-forest"
+    },
+    {
+      "path": [
+        "france",
+        "french-alps",
+        "annecy-haute-savoie"
+      ],
+      "name": "Annecy Haute Savoie",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/french-alps/annecy-haute-savoie"
+    },
+    {
+      "path": [
+        "france",
+        "french-alps",
+        "savoie"
+      ],
+      "name": "Savoie",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/french-alps/savoie"
+    },
+    {
+      "path": [
+        "france",
+        "jury"
+      ],
+      "name": "Jury",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/jury"
+    },
+    {
+      "path": [
+        "netherlands",
+        "gelderland",
+        "veluwe"
+      ],
+      "name": "Veluwe",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/gelderland/veluwe"
+    },
+    {
+      "path": [
+        "germany",
+        "rhineland-palatinate",
+        "eifel"
+      ],
+      "name": "Eifel",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/rhineland-palatinate/eifel"
+    },
+    {
+      "path": [
+        "france",
+        "french-flanders"
+      ],
+      "name": "French Flanders",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/french-flanders"
+    },
+    {
+      "path": [
+        "germany",
+        "allgau"
+      ],
+      "name": "Allgau",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/allgau"
+    },
+    {
+      "path": [
+        "united-kingdom",
+        "england"
+      ],
+      "name": "England",
+      "country": "United Kingdom",
+      "url": "https://cyclingdestination.cc/en/destinations/united-kingdom/england"
+    },
+    {
+      "path": [
+        "croatia"
+      ],
+      "name": "Croatia",
+      "country": "Croatia",
+      "url": "https://cyclingdestination.cc/en/destinations/croatia"
+    },
+    {
+      "path": [
+        "poland"
+      ],
+      "name": "Poland",
+      "country": "Poland",
+      "url": "https://cyclingdestination.cc/en/destinations/poland"
+    },
+    {
+      "path": [
+        "sweden"
+      ],
+      "name": "Sweden",
+      "country": "Sweden",
+      "url": "https://cyclingdestination.cc/en/destinations/sweden"
+    },
+    {
+      "path": [
+        "united-kingdom"
+      ],
+      "name": "United Kingdom",
+      "country": "United Kingdom",
+      "url": "https://cyclingdestination.cc/en/destinations/united-kingdom"
+    },
+    {
+      "path": [
+        "spain",
+        "asturias"
+      ],
+      "name": "Asturias",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/asturias"
+    },
+    {
+      "path": [
+        "spain",
+        "gran-canaria"
+      ],
+      "name": "Gran Canaria",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/gran-canaria"
+    },
+    {
+      "path": [
+        "switzerland",
+        "vaud"
+      ],
+      "name": "Vaud",
+      "country": "Switzerland",
+      "url": "https://cyclingdestination.cc/en/destinations/switzerland/vaud"
+    },
+    {
+      "path": [
+        "switzerland",
+        "valais",
+        "crans-montana"
+      ],
+      "name": "Crans Montana",
+      "country": "Switzerland",
+      "url": "https://cyclingdestination.cc/en/destinations/switzerland/valais/crans-montana"
+    },
+    {
+      "path": [
+        "switzerland",
+        "valais"
+      ],
+      "name": "Valais",
+      "country": "Switzerland",
+      "url": "https://cyclingdestination.cc/en/destinations/switzerland/valais"
+    },
+    {
+      "path": [
+        "belgium",
+        "wallonia"
+      ],
+      "name": "Wallonia",
+      "country": "Belgium",
+      "url": "https://cyclingdestination.cc/en/destinations/belgium/wallonia"
+    },
+    {
+      "path": [
+        "germany",
+        "north-rhine-westphalia",
+        "sauerland"
+      ],
+      "name": "Sauerland",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/north-rhine-westphalia/sauerland"
+    },
+    {
+      "path": [
+        "italy",
+        "bormio"
+      ],
+      "name": "Bormio",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy/bormio"
+    },
+    {
+      "path": [
+        "france",
+        "french-alps",
+        "alpe-dhuez-bourg-deuxans"
+      ],
+      "name": "Alpe Dhuez Bourg Deuxans",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/french-alps/alpe-dhuez-bourg-deuxans"
+    },
+    {
+      "path": [
+        "netherlands",
+        "zeeland"
+      ],
+      "name": "Zeeland",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/zeeland"
+    },
+    {
+      "path": [
+        "netherlands",
+        "south-holland"
+      ],
+      "name": "South Holland",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/south-holland"
+    },
+    {
+      "path": [
+        "netherlands",
+        "utrecht",
+        "utrechtse-heuvelrug"
+      ],
+      "name": "Utrechtse Heuvelrug",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/utrecht/utrechtse-heuvelrug"
+    },
+    {
+      "path": [
+        "netherlands",
+        "utrecht"
+      ],
+      "name": "Utrecht",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/utrecht"
+    },
+    {
+      "path": [
+        "netherlands",
+        "flevoland"
+      ],
+      "name": "Flevoland",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/flevoland"
+    },
+    {
+      "path": [
+        "netherlands",
+        "overijssel"
+      ],
+      "name": "Overijssel",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/overijssel"
+    },
+    {
+      "path": [
+        "netherlands",
+        "frisia"
+      ],
+      "name": "Frisia",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/frisia"
+    },
+    {
+      "path": [
+        "netherlands",
+        "groningen"
+      ],
+      "name": "Groningen",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/groningen"
+    },
+    {
+      "path": [
+        "luxembourg"
+      ],
+      "name": "Luxembourg",
+      "country": "Luxembourg",
+      "url": "https://cyclingdestination.cc/en/destinations/luxembourg"
+    },
+    {
+      "path": [
+        "germany",
+        "baden-wurttemberg",
+        "kraichgau-stromberg"
+      ],
+      "name": "Kraichgau Stromberg",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/baden-wurttemberg/kraichgau-stromberg"
+    },
+    {
+      "path": [
+        "france"
+      ],
+      "name": "France",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france"
+    },
+    {
+      "path": [
+        "switzerland"
+      ],
+      "name": "Switzerland",
+      "country": "Switzerland",
+      "url": "https://cyclingdestination.cc/en/destinations/switzerland"
+    },
+    {
+      "path": [
+        "austria"
+      ],
+      "name": "Austria",
+      "country": "Austria",
+      "url": "https://cyclingdestination.cc/en/destinations/austria"
+    },
+    {
+      "path": [
+        "portugal"
+      ],
+      "name": "Portugal",
+      "country": "Portugal",
+      "url": "https://cyclingdestination.cc/en/destinations/portugal"
+    },
+    {
+      "path": [
+        "spain",
+        "andalusia"
+      ],
+      "name": "Andalusia",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/andalusia"
+    },
+    {
+      "path": [
+        "spain",
+        "andalusia",
+        "granada-sierra-nevada"
+      ],
+      "name": "Granada Sierra Nevada",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/andalusia/granada-sierra-nevada"
+    },
+    {
+      "path": [
+        "spain",
+        "galicia"
+      ],
+      "name": "Galicia",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/galicia"
+    },
+    {
+      "path": [
+        "spain",
+        "valencia"
+      ],
+      "name": "Valencia",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/valencia"
+    },
+    {
+      "path": [
+        "spain",
+        "costa-blanca"
+      ],
+      "name": "Costa Blanca",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/costa-blanca"
+    },
+    {
+      "path": [
+        "italy",
+        "abruzzo-2"
+      ],
+      "name": "Abruzzo 2",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy/abruzzo-2"
+    },
+    {
+      "path": [
+        "austria",
+        "vorarlberg"
+      ],
+      "name": "Vorarlberg",
+      "country": "Austria",
+      "url": "https://cyclingdestination.cc/en/destinations/austria/vorarlberg"
+    },
+    {
+      "path": [
+        "austria",
+        "tirol"
+      ],
+      "name": "Tirol",
+      "country": "Austria",
+      "url": "https://cyclingdestination.cc/en/destinations/austria/tirol"
+    },
+    {
+      "path": [
+        "denmark",
+        "sjaelland"
+      ],
+      "name": "Sjaelland",
+      "country": "Denmark",
+      "url": "https://cyclingdestination.cc/en/destinations/denmark/sjaelland"
+    },
+    {
+      "path": [
+        "portugal",
+        "northern-portugal"
+      ],
+      "name": "Northern Portugal",
+      "country": "Portugal",
+      "url": "https://cyclingdestination.cc/en/destinations/portugal/northern-portugal"
+    },
+    {
+      "path": [
+        "portugal",
+        "alentejo"
+      ],
+      "name": "Alentejo",
+      "country": "Portugal",
+      "url": "https://cyclingdestination.cc/en/destinations/portugal/alentejo"
+    },
+    {
+      "path": [
+        "portugal",
+        "lisbon"
+      ],
+      "name": "Lisbon",
+      "country": "Portugal",
+      "url": "https://cyclingdestination.cc/en/destinations/portugal/lisbon"
+    },
+    {
+      "path": [
+        "spain"
+      ],
+      "name": "Spain",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain"
+    },
+    {
+      "path": [
+        "france",
+        "vosges"
+      ],
+      "name": "Vosges",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/vosges"
+    },
+    {
+      "path": [
+        "italy"
+      ],
+      "name": "Italy",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy"
+    },
+    {
+      "path": [
+        "italy",
+        "dolomites"
+      ],
+      "name": "Dolomites",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy/dolomites"
+    },
+    {
+      "path": [
+        "france",
+        "pyrenees"
+      ],
+      "name": "Pyrenees",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/pyrenees"
+    },
+    {
+      "path": [
+        "switzerland",
+        "graubunden"
+      ],
+      "name": "Graubunden",
+      "country": "Switzerland",
+      "url": "https://cyclingdestination.cc/en/destinations/switzerland/graubunden"
+    },
+    {
+      "path": [
+        "italy",
+        "sicily"
+      ],
+      "name": "Sicily",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy/sicily"
+    },
+    {
+      "path": [
+        "italy",
+        "liguria"
+      ],
+      "name": "Liguria",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy/liguria"
+    },
+    {
+      "path": [
+        "spain",
+        "picos-de-europa"
+      ],
+      "name": "Picos De Europa",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/picos-de-europa"
+    },
+    {
+      "path": [
+        "portugal",
+        "madeira"
+      ],
+      "name": "Madeira",
+      "country": "Portugal",
+      "url": "https://cyclingdestination.cc/en/destinations/portugal/madeira"
+    },
+    {
+      "path": [
+        "austria",
+        "tirol",
+        "otztal"
+      ],
+      "name": "Otztal",
+      "country": "Austria",
+      "url": "https://cyclingdestination.cc/en/destinations/austria/tirol/otztal"
+    },
+    {
+      "path": [
+        "austria",
+        "karinthie"
+      ],
+      "name": "Karinthie",
+      "country": "Austria",
+      "url": "https://cyclingdestination.cc/en/destinations/austria/karinthie"
+    },
+    {
+      "path": [
+        "spain",
+        "aragon"
+      ],
+      "name": "Aragon",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/aragon"
+    },
+    {
+      "path": [
+        "spain",
+        "murcia"
+      ],
+      "name": "Murcia",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/murcia"
+    },
+    {
+      "path": [
+        "portugal",
+        "algarve"
+      ],
+      "name": "Algarve",
+      "country": "Portugal",
+      "url": "https://cyclingdestination.cc/en/destinations/portugal/algarve"
+    },
+    {
+      "path": [
+        "norway"
+      ],
+      "name": "Norway",
+      "country": "Norway",
+      "url": "https://cyclingdestination.cc/en/destinations/norway"
+    },
+    {
+      "path": [
+        "czechia"
+      ],
+      "name": "Czechia",
+      "country": "Czechia",
+      "url": "https://cyclingdestination.cc/en/destinations/czechia"
+    },
+    {
+      "path": [
+        "turkey",
+        "antalya"
+      ],
+      "name": "Antalya",
+      "country": "Turkey",
+      "url": "https://cyclingdestination.cc/en/destinations/turkey/antalya"
+    },
+    {
+      "path": [
+        "spain",
+        "catalonia",
+        "lands-of-lleida"
+      ],
+      "name": "Lands Of Lleida",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/catalonia/lands-of-lleida"
+    },
+    {
+      "path": [
+        "germany",
+        "thuringen"
+      ],
+      "name": "Thuringen",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/thuringen"
+    },
+    {
+      "path": [
+        "netherlands",
+        "gelderland",
+        "nijmegen"
+      ],
+      "name": "Nijmegen",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/gelderland/nijmegen"
+    },
+    {
+      "path": [
+        "netherlands",
+        "limburg"
+      ],
+      "name": "Limburg",
+      "country": "Netherlands",
+      "url": "https://cyclingdestination.cc/en/destinations/netherlands/limburg"
+    },
+    {
+      "path": [
+        "greece",
+        "northern-greece"
+      ],
+      "name": "Northern Greece",
+      "country": "Greece",
+      "url": "https://cyclingdestination.cc/en/destinations/greece/northern-greece"
+    },
+    {
+      "path": [
+        "spain",
+        "balearic-islands",
+        "ibiza"
+      ],
+      "name": "Ibiza",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/balearic-islands/ibiza"
+    },
+    {
+      "path": [
+        "colombia"
+      ],
+      "name": "Colombia",
+      "country": "Colombia",
+      "url": "https://cyclingdestination.cc/en/destinations/colombia"
+    },
+    {
+      "path": [
+        "germany",
+        "bavaria",
+        "bavarian-forest"
+      ],
+      "name": "Bavarian Forest",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/bavaria/bavarian-forest"
+    },
+    {
+      "path": [
+        "germany",
+        "bavaria",
+        "berchtesgaden-land"
+      ],
+      "name": "Berchtesgaden Land",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/bavaria/berchtesgaden-land"
+    },
+    {
+      "path": [
+        "germany",
+        "saxony",
+        "saxon-switzerland"
+      ],
+      "name": "Saxon Switzerland",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/saxony/saxon-switzerland"
+    },
+    {
+      "path": [
+        "belgium",
+        "flanders",
+        "heuvelland-west-wing"
+      ],
+      "name": "Heuvelland West Wing",
+      "country": "Belgium",
+      "url": "https://cyclingdestination.cc/en/destinations/belgium/flanders/heuvelland-west-wing"
+    },
+    {
+      "path": [
+        "austria",
+        "salzburgerland",
+        "grossglockner"
+      ],
+      "name": "Grossglockner",
+      "country": "Austria",
+      "url": "https://cyclingdestination.cc/en/destinations/austria/salzburgerland/grossglockner"
+    },
+    {
+      "path": [
+        "germany",
+        "north-rhine-westphalia",
+        "teutoburger-wald"
+      ],
+      "name": "Teutoburger Wald",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/north-rhine-westphalia/teutoburger-wald"
+    },
+    {
+      "path": [
+        "france",
+        "ardeche"
+      ],
+      "name": "Ardeche",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/ardeche"
+    },
+    {
+      "path": [
+        "united-kingdom",
+        "wales"
+      ],
+      "name": "Wales",
+      "country": "United Kingdom",
+      "url": "https://cyclingdestination.cc/en/destinations/united-kingdom/wales"
+    },
+    {
+      "path": [
+        "united-kingdom",
+        "scotland"
+      ],
+      "name": "Scotland",
+      "country": "United Kingdom",
+      "url": "https://cyclingdestination.cc/en/destinations/united-kingdom/scotland"
+    },
+    {
+      "path": [
+        "albania"
+      ],
+      "name": "Albania",
+      "country": "Albania",
+      "url": "https://cyclingdestination.cc/en/destinations/albania"
+    },
+    {
+      "path": [
+        "turkey",
+        "izmir"
+      ],
+      "name": "Izmir",
+      "country": "Turkey",
+      "url": "https://cyclingdestination.cc/en/destinations/turkey/izmir"
+    },
+    {
+      "path": [
+        "france",
+        "mont-ventoux"
+      ],
+      "name": "Mont Ventoux",
+      "country": "France",
+      "url": "https://cyclingdestination.cc/en/destinations/france/mont-ventoux"
+    },
+    {
+      "path": [
+        "spain",
+        "lanzarote"
+      ],
+      "name": "Lanzarote",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/lanzarote"
+    },
+    {
+      "path": [
+        "slovenia"
+      ],
+      "name": "Slovenia",
+      "country": "Slovenia",
+      "url": "https://cyclingdestination.cc/en/destinations/slovenia"
+    },
+    {
+      "path": [
+        "spain",
+        "catalonia",
+        "costa-daurada"
+      ],
+      "name": "Costa Daurada",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/catalonia/costa-daurada"
+    },
+    {
+      "path": [
+        "spain",
+        "catalonia",
+        "costa-brava"
+      ],
+      "name": "Costa Brava",
+      "country": "Spain",
+      "url": "https://cyclingdestination.cc/en/destinations/spain/catalonia/costa-brava"
+    },
+    {
+      "path": [
+        "italy",
+        "sardinia"
+      ],
+      "name": "Sardinia",
+      "country": "Italy",
+      "url": "https://cyclingdestination.cc/en/destinations/italy/sardinia"
+    },
+    {
+      "path": [
+        "germany",
+        "north-rhine-westphalia"
+      ],
+      "name": "North Rhine Westphalia",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/north-rhine-westphalia"
+    },
+    {
+      "path": [
+        "portugal",
+        "central-portugal"
+      ],
+      "name": "Central Portugal",
+      "country": "Portugal",
+      "url": "https://cyclingdestination.cc/en/destinations/portugal/central-portugal"
+    },
+    {
+      "path": [
+        "germany",
+        "bavaria",
+        "fichtel-mountains"
+      ],
+      "name": "Fichtel Mountains",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/bavaria/fichtel-mountains"
+    },
+    {
+      "path": [
+        "germany",
+        "hesse"
+      ],
+      "name": "Hesse",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/hesse"
+    },
+    {
+      "path": [
+        "germany",
+        "saarland"
+      ],
+      "name": "Saarland",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/saarland"
+    },
+    {
+      "path": [
+        "germany",
+        "north-rhine-westphalia",
+        "mountainous-land"
+      ],
+      "name": "Mountainous Land",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/north-rhine-westphalia/mountainous-land"
+    },
+    {
+      "path": [
+        "germany",
+        "north-rhine-westphalia",
+        "munsterland"
+      ],
+      "name": "Munsterland",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/north-rhine-westphalia/munsterland"
+    },
+    {
+      "path": [
+        "germany",
+        "lower-saxony"
+      ],
+      "name": "Lower Saxony",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/lower-saxony"
+    },
+    {
+      "path": [
+        "germany",
+        "bremen"
+      ],
+      "name": "Bremen",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/bremen"
+    },
+    {
+      "path": [
+        "germany",
+        "hamburg"
+      ],
+      "name": "Hamburg",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/hamburg"
+    },
+    {
+      "path": [
+        "germany",
+        "schleswig-holstein"
+      ],
+      "name": "Schleswig Holstein",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/schleswig-holstein"
+    },
+    {
+      "path": [
+        "germany",
+        "mecklenburg-western-pomerania"
+      ],
+      "name": "Mecklenburg Western Pomerania",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/mecklenburg-western-pomerania"
+    },
+    {
+      "path": [
+        "germany",
+        "brandenburg"
+      ],
+      "name": "Brandenburg",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/brandenburg"
+    },
+    {
+      "path": [
+        "germany",
+        "berlin"
+      ],
+      "name": "Berlin",
+      "country": "Germany",
+      "url": "https://cyclingdestination.cc/en/destinations/germany/berlin"
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+[
+  {
+    "name": "SwitzerlandMobility",
+    "url": "https://www.schweizmobil.ch/en/cycling-in-switzerland.html",
+    "final": "https://www.schweizmobil.ch/en/cycling-in-switzerland.html",
+    "status": 200,
+    "title": "",
+    "gpX": false
+  },
+  {
+    "name": "Switzerland Tourism cycling",
+    "url": "https://www.myswitzerland.com/en/experiences/cycling/",
+    "final": "https://www.myswitzerland.com/en/experiences/cycling/",
+    "status": 406,
+    "title": "",
+    "error": "HTTP Error 406: Not Acceptable"
+  },
+  {
+    "name": "Austria Tourism cycling",
+    "url": "https://www.austria.info/en/activities/cycling",
+    "final": "https://www.austria.info/en-us/activities/cycling/",
+    "status": 200,
+    "title": "Cycling in Austria: Inspiration, routes and tips",
+    "gpX": false
+  },
+  {
+    "name": "Tirol cycling",
+    "url": "https://www.tirol.at/en/cycling",
+    "final": "https://www.tirol.at/en/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Radurlaub Austria",
+    "url": "https://www.radurlaub-austria.at/",
+    "final": "https://www.radurlaub-austria.at/",
+    "status": 0,
+    "title": "",
+    "error": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "name": "Germany.travel cycling",
+    "url": "https://www.germany.travel/en/active-holidays/cycling.html",
+    "final": "https://www.germany.travel/en/active-holidays/cycling.html",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Deutschland per Rad",
+    "url": "https://www.deutschland-per-rad.de/",
+    "final": "https://www.deutschland-per-rad.de/",
+    "status": 200,
+    "title": "Deutschland per Rad entdecken | ADFC Radtourismus",
+    "gpX": false
+  },
+  {
+    "name": "France V\u00e9lo Tourisme",
+    "url": "https://www.francevelotourisme.com/",
+    "final": "https://www.francevelotourisme.com/",
+    "status": 200,
+    "title": "France V\u00e9lo Tourisme : les plus beaux itin\u00e9raires v\u00e9lo en France",
+    "gpX": true
+  },
+  {
+    "name": "V\u00e9lo & Territoires",
+    "url": "https://www.velo-territoires.org/",
+    "final": "https://reseau-velo-marche.org/",
+    "status": 200,
+    "title": "R\u00e9seau v\u00e9lo et marche",
+    "gpX": false
+  },
+  {
+    "name": "Spain by Bike",
+    "url": "https://www.spainbybike.es/en/",
+    "final": "https://www.spainbybike.es/en/",
+    "status": 200,
+    "title": "SPAINBYBIKE",
+    "gpX": true
+  },
+  {
+    "name": "Spain.info cycling",
+    "url": "https://www.spain.info/en/activities/cycling/",
+    "final": "https://www.spain.info/en/activities/cycling/",
+    "status": 200,
+    "title": "| spain.info in english",
+    "gpX": true
+  },
+  {
+    "name": "Visit Portugal cycling",
+    "url": "https://www.visitportugal.com/en/experiencias/cycling",
+    "final": "https://www.visitportugal.com/en/experiencias/cycling",
+    "status": 200,
+    "title": "Making sure you&#39;re not a bot!",
+    "gpX": false
+  },
+  {
+    "name": "Rota Vicentina",
+    "url": "https://www.rotavicentina.com/en/",
+    "final": "https://rotavicentina.com/en/",
+    "status": 200,
+    "title": "Rota Vicentina",
+    "gpX": false
+  },
+  {
+    "name": "Italia.it cycling",
+    "url": "https://www.italia.it/en/italy/things-to-do/cycling",
+    "final": "https://www.italia.it/en/italy/things-to-do/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Slovenia.info cycling",
+    "url": "https://www.slovenia.info/en/things-to-do/active-holidays/cycling",
+    "final": "https://www.slovenia.info/en/things-to-do/active-holidays/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Cycling in Slovenia",
+    "url": "https://cyclinginslovenia.com/en/destinations",
+    "final": "https://www.cyclinginslovenia.com/en/destinations",
+    "status": 200,
+    "title": "Cycling Destinations in Slovenia | Cycling in Slovenia",
+    "gpX": true
+  },
+  {
+    "name": "Croatia.hr cycling",
+    "url": "https://croatia.hr/en-GB/experiences/active/cycling",
+    "final": "https://croatia.hr/en-gb/outdoors-and-active-holidays/cycling",
+    "status": 200,
+    "title": "Cycling in Croatia - the best cycling tours in Croatia",
+    "gpX": false
+  },
+  {
+    "name": "Visit Flanders cycling",
+    "url": "https://www.visitflanders.com/en/things-to-do/cycling",
+    "final": "https://www.visitflanders.com/en/things-to-do/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Visit Wallonia cycling",
+    "url": "https://www.visitwallonia.be/en/cycling",
+    "final": "https://www.visitwallonia.be/en/cycling",
+    "status": 0,
+    "title": "",
+    "error": "The read operation timed out"
+  },
+  {
+    "name": "Visit Luxembourg cycling",
+    "url": "https://www.visitluxembourg.com/en/activities/cycling",
+    "final": "https://www.visitluxembourg.com/en/activities/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Holland.com cycling",
+    "url": "https://www.holland.com/global/tourism/activities/cycling.htm",
+    "final": "https://www.holland.com/global/tourism/experience/food-and-lifestyle/the-netherlands-bicycle-country",
+    "status": 200,
+    "title": "Cycling Lifestyle &ndash; How the Dutch spend their lives on bikes - Holland.com",
+    "gpX": false
+  },
+  {
+    "name": "Holland Cycling Routes",
+    "url": "https://www.hollandcyclingroutes.com/",
+    "final": "https://www.nederlandfietsland.nl/english/",
+    "status": 200,
+    "title": "English - Nederland Fietsland",
+    "gpX": true
+  },
+  {
+    "name": "Fietsplatform",
+    "url": "https://www.fietsplatform.nl/",
+    "final": "https://www.fietsplatform.nl/",
+    "status": 200,
+    "title": "Landelijk Fietsplatform | kennis en co\u00f6rdinatie recreatief fietsen",
+    "gpX": false
+  },
+  {
+    "name": "VisitDenmark cycling",
+    "url": "https://www.visitdenmark.com/denmark/things-do/active-holidays/cycling",
+    "final": "https://www.visitdenmark.com/denmark/things-do/active-holidays/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Visit Sweden cycling",
+    "url": "https://visitsweden.com/what-to-do/activities/cycling/",
+    "final": "https://visitsweden.com/what-to-do/activities/cycling/",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Sverigeleden",
+    "url": "https://sverigeleden.se/",
+    "final": "https://sverigeleden.se/",
+    "status": 454,
+    "title": "",
+    "error": "HTTP Error 454: "
+  },
+  {
+    "name": "Visit Norway cycling",
+    "url": "https://www.visitnorway.com/things-to-do/active-holidays/cycling/",
+    "final": "https://www.visitnorway.com/things-to-do/active-holidays/cycling/",
+    "status": 403,
+    "title": "",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "Nasjonal sykkelrute",
+    "url": "https://www.nasjonalsykkelruten.no/",
+    "final": "https://www.nasjonalsykkelruten.no/",
+    "status": 0,
+    "title": "",
+    "error": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "name": "Visit Finland cycling",
+    "url": "https://www.visitfinland.com/en/things-to-do/cycling/",
+    "final": "https://www.visitfinland.com/en/things-to-do/cycling/",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Bikeland",
+    "url": "https://www.bikeland.fi/",
+    "final": "https://www.bikeland.fi/",
+    "status": 200,
+    "title": "Etusivu - Bikeland",
+    "gpX": false
+  },
+  {
+    "name": "Visit Iceland cycling",
+    "url": "https://www.visiticeland.com/things-to-do/cycling/",
+    "final": "https://www.visiticeland.com/things-to-do/cycling/",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Discover Ireland cycling",
+    "url": "https://www.discoverireland.ie/cycling",
+    "final": "https://www.discoverireland.ie/things-to-do/cycling",
+    "status": 200,
+    "title": "Explore Ireland on an Epic Cycling Trip",
+    "gpX": false
+  },
+  {
+    "name": "National Cycleway Ireland",
+    "url": "https://www.nationalcycleway.ie/",
+    "final": "https://www.nationalcycleway.ie/",
+    "status": 0,
+    "title": "",
+    "error": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "name": "Discover NI cycling",
+    "url": "https://discovernorthernireland.com/things-to-do/cycling/",
+    "final": "https://discovernorthernireland.com/things-to-do/cycling/",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "VisitScotland cycling",
+    "url": "https://www.visitscotland.com/things-to-do/cycling",
+    "final": "https://www.visitscotland.com/things-to-do/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Visit Wales cycling",
+    "url": "https://www.visitwales.com/things-to-do/active/cycling",
+    "final": "https://www.visitwales.com/things-to-do/active/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "VisitEngland cycling",
+    "url": "https://www.visitengland.com/things-to-do/cycling",
+    "final": "https://www.visitengland.com/things-to-do/cycling",
+    "status": 403,
+    "title": "",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "Visit Czechia cycling",
+    "url": "https://www.visitczechia.com/en/things-to-do/active/cycling",
+    "final": "https://www.visitczechia.com/en-us",
+    "status": 200,
+    "title": "Homepage | VisitCzechia",
+    "gpX": false
+  },
+  {
+    "name": "Poland.travel cycling",
+    "url": "https://www.poland.travel/en/cycling",
+    "final": "https://www.poland.travel/en/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Green Velo",
+    "url": "https://greenvelo.pl/",
+    "final": "https://greenvelo.pl/",
+    "status": 0,
+    "title": "",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "name": "Slovakia.travel cycling",
+    "url": "https://www.slovakia.travel/en/cycling",
+    "final": "https://www.slovakia.travel/en/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Visit Hungary cycling",
+    "url": "https://www.visithungary.com/cycling",
+    "final": "https://www.visithungary.com/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Visit Estonia cycling",
+    "url": "https://www.visitestonia.com/en/cycling",
+    "final": "https://www.visitestonia.com/en/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Latvia.travel cycling",
+    "url": "https://www.latvia.travel/en/cycling",
+    "final": "https://www.latvia.travel/en/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Lithuania.travel cycling",
+    "url": "https://www.lithuania.travel/en/cycling",
+    "final": "https://lithuania.travel/en",
+    "status": 200,
+    "title": "Tourism Lithuania | Lithuania Travel",
+    "gpX": false
+  },
+  {
+    "name": "Visit Greece cycling",
+    "url": "https://www.visitgreece.gr/activities/cycling/",
+    "final": "https://www.visitgreece.gr/activities/cycling/",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "GoT\u00fcrkiye cycling",
+    "url": "https://www.goturkiye.com/cycling",
+    "final": "https://goturkiye.com/cycling",
+    "status": 200,
+    "title": "Cycling Routes in Turkiye Guide | Go T\u00fcrkiye",
+    "gpX": false
+  },
+  {
+    "name": "Japan.travel cycling",
+    "url": "https://www.japan.travel/en/cycling/",
+    "final": "https://www.japan.travel/en/cycling/",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Korea By Bike",
+    "url": "https://koreabybike.com/",
+    "final": "https://koreabybike.com/",
+    "status": 403,
+    "title": "",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "Taiwan Bike",
+    "url": "https://taiwanbike.tw/en/",
+    "final": "https://taiwanbike.tw/en/",
+    "status": 200,
+    "title": "Home - Taiwan Bike - Web Portal",
+    "gpX": false
+  },
+  {
+    "name": "Australia.com cycling",
+    "url": "https://www.australia.com/en/things-to-do/cycling.html",
+    "final": "https://www.australia.com/en/things-to-do.html",
+    "status": 200,
+    "title": "Things to do - Tourism Australia",
+    "gpX": false
+  },
+  {
+    "name": "Queensland cycling",
+    "url": "https://www.queensland.com/au/en/things-to-do/cycling",
+    "final": "https://www.queensland.com/au/en/things-to-do/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Visit Victoria cycling",
+    "url": "https://www.visitvictoria.com/things-to-do/cycling",
+    "final": "https://www.visitvictoria.com/things-to-do/cycling",
+    "status": 403,
+    "title": "",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "NewZealand.com cycling",
+    "url": "https://www.newzealand.com/int/cycling/",
+    "final": "https://www.newzealand.com/int/cycling/",
+    "status": 403,
+    "title": "",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "NZ Cycle Trail",
+    "url": "https://www.nzcycletrail.com/",
+    "final": "https://www.nzcycletrail.com/",
+    "status": 200,
+    "title": "Home",
+    "gpX": false
+  },
+  {
+    "name": "Canada.travel cycling",
+    "url": "https://www.canada.travel/en/cycling",
+    "final": "https://info.destinationcanada.com/",
+    "status": 200,
+    "title": "Canada.travel - Destination Canada",
+    "gpX": false
+  },
+  {
+    "name": "Route Verte",
+    "url": "https://www.routeverte.com/",
+    "final": "https://www.routeverte.com/",
+    "status": 200,
+    "title": "La Route verte du Qu\u00e9bec",
+    "gpX": false
+  },
+  {
+    "name": "Adventure Cycling",
+    "url": "https://www.adventurecycling.org/routes-and-maps/",
+    "final": "https://www.adventurecycling.org/routes-and-maps/",
+    "status": 403,
+    "title": "",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "South Africa cycling",
+    "url": "https://www.southafrica.net/cycling",
+    "final": "https://www.southafrica.net/cycling",
+    "status": 200,
+    "title": "Everything you need to know to travel to South Africa (GL)",
+    "gpX": false
+  },
+  {
+    "name": "Chile.travel cycling",
+    "url": "https://www.chile.travel/en/cycling/",
+    "final": "https://www.chile.travel/en/cycling/",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Colombia.travel cycling",
+    "url": "https://www.colombia.travel/en/cycling",
+    "final": "https://www.colombia.travel/en/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Visit Mexico cycling",
+    "url": "https://www.visitmexico.com/en/cycling",
+    "final": "https://www.visitmexico.com/en/cycling",
+    "status": 0,
+    "title": "",
+    "error": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "name": "Visit Andorra cycling",
+    "url": "https://www.visitandorra.com/en/cycling",
+    "final": "https://www.visitandorra.com/en/cycling",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Visit Cyprus cycling",
+    "url": "https://www.visitcyprus.com/index.php/en/things-to-do/cycling",
+    "final": "https://www.visitcyprus.com/uncategorised/cycling/",
+    "status": 200,
+    "title": "Cycling - Visit Cyprus",
+    "gpX": false
+  },
+  {
+    "name": "Visit Malta cycling",
+    "url": "https://www.visitmalta.com/en/cycling",
+    "final": "https://www.visitmalta.com/en/cycling",
+    "status": 403,
+    "title": "",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "Liechtenstein tourism cycling",
+    "url": "https://www.tourismus.li/en/cycling",
+    "final": "https://www.tourismus.li/en/cycling",
+    "status": 200,
+    "title": "Security check required",
+    "gpX": false
+  },
+  {
+    "name": "EuroVelo",
+    "url": "https://en.eurovelo.com/",
+    "final": "https://en.eurovelo.com/",
+    "status": 200,
+    "title": "EuroVelo",
+    "gpX": true
+  },
+  {
+    "name": "Alpe Adria Radweg",
+    "url": "https://www.alpe-adria-radweg.com/",
+    "final": "https://www.alpe-adria-radweg.com/",
+    "status": 200,
+    "title": "Ciclovia Alpe Adria Radweg",
+    "gpX": false
+  },
+  {
+    "name": "Via Claudia Augusta",
+    "url": "https://www.viaclaudia.org/",
+    "final": "https://www.viaclaudia.org/en/via-claudia-augusta-welcome",
+    "status": 200,
+    "title": "Via Claudia Augusta Welcome",
+    "gpX": false
+  },
+  {
+    "name": "Danube Cycle Path",
+    "url": "https://www.donauradweg.at/",
+    "final": "https://www.donauregion.at/radfahren-am-donauradweg.html?utm_source=donauradweg.at&utm_medium=Website-Link&utm_campaign=donauradweg_at",
+    "status": 200,
+    "title": "Donauradweg: Passau-Wien",
+    "gpX": true
+  },
+  {
+    "name": "Elbe Cycle Route",
+    "url": "https://www.elberadweg.de/",
+    "final": "https://www.elberadweg.de/",
+    "status": 200,
+    "title": "Radurlaub in Deutschland und Tschechien - Vielseitiger Elberadweg",
+    "gpX": true
+  },
+  {
+    "name": "Loire \u00e0 V\u00e9lo",
+    "url": "https://www.loireavelo.fr/",
+    "final": "https://www.loireavelo.fr/",
+    "status": 200,
+    "title": "La Loire \u00e0 V\u00e9lo : itin\u00e9raire cyclo touristique au bord de la Loire",
+    "gpX": false
+  },
+  {
+    "name": "V\u00e9losc\u00e9nie",
+    "url": "https://www.veloscenic.com/",
+    "final": "https://www.veloscenic.com/",
+    "status": 200,
+    "title": "Home | La V\u00e9losc\u00e9nie",
+    "gpX": true
+  },
+  {
+    "name": "Inn Cycle Path",
+    "url": "https://www.innradweg.com/",
+    "final": "https://www.innradweg.com/php/portal.php",
+    "status": 200,
+    "title": "Innradweg",
+    "gpX": true
+  },
+  {
+    "name": "Mosel Cycle Route",
+    "url": "https://www.moselradweg.de/",
+    "final": "https://www.moselradweg.de/",
+    "status": 0,
+    "title": "",
+    "error": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1000)>"
+  },
+  {
+    "name": "Lake Constance cycle route",
+    "url": "https://www.bodensee-radweg.com/",
+    "final": "https://www.bodensee-radweg.com/",
+    "status": 200,
+    "title": "Wissenswertes rund um den Bodensee-Radweg | Der Bodensee-Radweg",
+    "gpX": false
+  },
+  {
+    "name": "Rhine Cycle Route",
+    "url": "https://www.rheinradweg.de/",
+    "final": "https://www.rheinradweg.de/",
+    "status": 0,
+    "title": "",
+    "error": "<urlopen error [SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1000)>"
+  },
+  {
+    "name": "Weser Cycle Route",
+    "url": "https://www.weserradweg.de/",
+    "final": "https://www.weserradweg.de/",
+    "status": 403,
+    "title": "",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "Otago Central Rail Trail",
+    "url": "https://www.otagocentralrailtrail.co.nz/",
+    "final": "https://www.otagocentralrailtrail.co.nz/",
+    "status": 200,
+    "title": "Otago Central Rail Trail - Official Website of NZ\u2019s Original Great Ride!",
+    "gpX": false
+  },
+  {
+    "name": "Erie Canalway Trail",
+    "url": "https://www.eriecanalway.org/",
+    "final": "https://eriecanalway.org/",
+    "status": 200,
+    "title": "Erie Canalway National Heritage Corridor :: Home",
+    "gpX": false
+  },
+  {
+    "name": "Great Allegheny Passage",
+    "url": "https://gaptrail.org/",
+    "final": "https://gaptrail.org/",
+    "status": 403,
+    "title": "",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "Katy Trail",
+    "url": "https://mostateparks.com/katytrail",
+    "final": "https://mostateparks.com/katytrail",
+    "status": 404,
+    "title": "",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

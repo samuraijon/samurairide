@@ -1,0 +1,18 @@
+{
+  "taroko-gorge-hualien": {
+    "reason": "distance-tolerance",
+    "publishedKm": 62,
+    "modelledKm": 39.61,
+    "errorPct": 36.1,
+    "alignment": "Hualien to Tianxiang on Route 8, the one-way ride the page describes",
+    "gross": true
+  },
+  "mount-tamborine-climb": {
+    "reason": "distance-tolerance",
+    "publishedKm": 8,
+    "modelledKm": 19.12,
+    "errorPct": 139,
+    "alignment": "Canungra to North Tamborine, the nearest named foot of the climb the page admits it has not fixed",
+    "gross": true
+  }
+}

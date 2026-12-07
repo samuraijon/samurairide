@@ -1,0 +1,152 @@
+{
+  "shitiping": {
+    "lon": 121.50956,
+    "lat": 23.48266,
+    "label": "石梯坪, 港口村, 豐濱鄉, 花蓮縣, 977, 臺灣"
+  },
+  "chenggong": {
+    "lon": 121.38044,
+    "lat": 23.10531,
+    "label": "成功鎮, 臺東縣, 961, 臺灣"
+  },
+  "pinglin": {
+    "lon": 121.71119,
+    "lat": 24.93739,
+    "label": "坪林區, 新北市, 臺灣"
+  },
+  "beitou": {
+    "lon": 121.50138,
+    "lat": 25.13242,
+    "label": "北投區, 奇岩, 臺北市, 臺灣"
+  },
+  "yangmingshan": {
+    "lon": 121.5491,
+    "lat": 25.15273,
+    "label": "陽明山, 臺北市, 11291, 臺灣"
+  },
+  "shilin": {
+    "lon": 121.52421,
+    "lat": 25.09184,
+    "label": "士林區, 社子, 臺北市, 臺灣"
+  },
+  "canungra": {
+    "lon": 153.14191,
+    "lat": -28.03859,
+    "label": "Canungra, Queensland, Australia"
+  },
+  "north_tamborine": {
+    "lon": 153.20586,
+    "lat": -27.92263,
+    "label": "North Tamborine, Tamborine Mountain, Queensland, 4272, Australia"
+  },
+  "can_picafort": {
+    "lon": 3.15211,
+    "lat": 39.76778,
+    "label": "Can Picafort, Via Alemanya, Centre, Ca'n Picafort, Santa Margalida, Pla de Mallorca, Illes Balears, 07458, España"
+  },
+  "muro": {
+    "lon": 3.05671,
+    "lat": 39.73706,
+    "label": "Muro, Pla de Mallorca, Illes Balears, 07440, España"
+  },
+  "inca": {
+    "lon": 2.99379,
+    "lat": 39.72092,
+    "label": "torrent d'Inca, Llubí, Pla de Mallorca, Illes Balears, 07430, España"
+  },
+  "selva": {
+    "lon": 2.67998,
+    "lat": 39.58263,
+    "label": "Carrer de Selva, El Rafal Nou, Districte de Llevant, Palma, Illes Balears, 07008, España"
+  },
+  "caimari": {
+    "lon": 3.0551,
+    "lat": 39.7274,
+    "label": "contenidors Caimari, Muro, Pla de Mallorca, Illes Balears, España"
+  },
+  "galilea": {
+    "lon": 2.62139,
+    "lat": 39.59394,
+    "label": "Carrer de Galilea, CESAG, Son Serra, Districte de Ponent, Palma, Illes Balears, 07011, España"
+  },
+  "estellencs": {
+    "lon": 2.59778,
+    "lat": 39.60548,
+    "label": "Camí d'Estellencs (Camí de Palma a Puigpunyent), Son Xigala, Districte de Ponent, Palma, Illes Balears, 07011, España"
+  },
+  "puigpunyent": {
+    "lon": 2.59285,
+    "lat": 39.60576,
+    "label": "Camí de Palma a Puigpunyent, Son Vida, Districte de Ponent, Palma, Illes Balears, 07011, España"
+  },
+  "valldemossa": {
+    "lon": 2.65503,
+    "lat": 39.64806,
+    "label": "torrent de Valldemossa, Districte Nord, Palma, Illes Balears, 07122, España"
+  },
+  "soller": {
+    "lon": 2.66707,
+    "lat": 39.64261,
+    "label": "Carretera de Sóller, Sa Garriga, Districte Nord, Palma, Illes Balears, 07122, España"
+  },
+  "alcudia": {
+    "lon": 3.21827,
+    "lat": 39.80995,
+    "label": "Badia d'Alcúdia, Raiguer, Illes Balears, España"
+  },
+  "pollenca": {
+    "lon": 2.61283,
+    "lat": 39.55648,
+    "label": "Carrer del Puig de Pollença, la Bonanova, Districte de Ponent, Palma, Illes Balears, 07015, España"
+  },
+  "hualien": {
+    "lon": 121.61973,
+    "lat": 23.99134,
+    "label": "花蓮縣, 臺灣"
+  },
+  "taitung": {
+    "lon": 121.1506,
+    "lat": 22.75537,
+    "label": "臺東縣, 臺灣"
+  },
+  "tianxiang": {
+    "lon": 121.49396,
+    "lat": 24.18251,
+    "label": "天祥 Tpdu, 秀林鄉, 花蓮縣, 972, 臺灣"
+  },
+  "xindian": {
+    "lon": 121.54194,
+    "lat": 24.96739,
+    "label": "新店區, 大坪林, 新北市, 臺灣"
+  },
+  "jiaoxi": {
+    "lon": 121.77135,
+    "lat": 24.82365,
+    "label": "礁溪鄉, 宜蘭縣, 臺灣"
+  },
+  "shuishe": {
+    "lon": 120.91186,
+    "lat": 23.86604,
+    "label": "水社, 魚池鄉, 南投縣, 55548, 臺灣"
+  },
+  "ita_thao": {
+    "lon": 120.93368,
+    "lat": 23.8471,
+    "label": "伊達邵 Ita Thao, 魚池鄉, 南投縣, 55546, 臺灣"
+  },
+  "puli": {
+    "lon": 120.96915,
+    "lat": 23.96667,
+    "label": "埔里鎮, 南投縣, 臺灣"
+  },
+  "wuling": {
+    "lon": 121.27614,
+    "lat": 24.13711,
+    "label": "武嶺, 德鹿谷村, 仁愛鄉, 南投縣, 臺灣"
+  },
+  "dadaocheng": {
+    "lon": 121.5119,
+    "lat": 25.05845,
+    "label": "大稻埕, 臺北市, 10346, 臺灣"
+  }
+}
