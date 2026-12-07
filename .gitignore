@@ -18,5 +18,13 @@ dist/
 .astro/
 .wrangler/
 
+# local logs and generated screenshots
+.logs/
+artifacts/
+
+# research caches (the extracts we cite are committed; these are not)
+__pycache__/
+.research/climb-geometry/fastbike/
+
 # os / editor
 .DS_Store
