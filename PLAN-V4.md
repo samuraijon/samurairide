@@ -1,6 +1,8 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 7 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
+> **QMS-DOC-001** · rev 8 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
+>
+> Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
 > Rev 7 adds the restoration programme (§21), durability (§22) and the analysis catalogue (§23) after the loss of the prior build (`NC-004`).
 
@@ -16,6 +18,7 @@
 | 5 | 2026-12-07 | The Soup, race-data audit, sportives, as-ran distance rule | Distance discrepancy | NC-001 |
 | 6 | 2026-12-07 | QMS §20, release gate §15, design inputs §9, Q phases §14 | AUD-001 | CR-002 |
 | 7 | 2026-12-07 | Restoration programme §21, durability §22, analysis catalogue §23, PR-007, route-geometry gate | Prior build lost uncommitted | CR-003, AUD-002 |
+| 8 | 2026-12-07 | Kit Index branch §24, results and physiology datasets §25 | Owner supplied the kit encyclopedia | CR-004, AUD-003 |
 
 ---
 
@@ -550,3 +553,46 @@ A professional team is a company. Where it is registered, it files accounts, and
 - ⛔ **Bank guarantee amounts** — art. 2.15.092 requires the instrument but the amount is not published. The regulation proves the mechanism; it does not give the figure.
 
 **Caveats that must ship with the charts.** The legal entity is not always the team (Captains of Cycling CV covered the men's, U23 and women's squads in 2020); the fiscal year is not the season; small companies may file without a P&L (Tour Racing's 2024 filing delivered none, its 2025 filing did); currency differs and needs a dated FX rate; and UAE-, Bahrain- and China-registered teams are simply invisible, which biases any cross-team comparison toward European structures. Coverage is stated per team, never averaged over.
+
+---
+
+## 24. The Kit Index branch — clothing, suppliers, colours
+
+The owner built and supplied **Kit Index**, a sourced encyclopedia of cycling clothing (supplied 2026-12-07; `SRC-009`). It is the missing spine for the equipment/kit branch, and it already contains analyses this project had only planned.
+
+| ID | Section | Content | Our join |
+|---|---|---|---|
+| **K1** | Brands A–Z | every brand: country, discipline, market, price band, owner, pro team | brand ↔ supplier |
+| **K2** | Peloton 2026 | clothing supplier per men's and women's WorldTeam; **254 team–supplier pairs, 57 suppliers** (CyclingFlash) | team-season |
+| **K3** | History 2003→ | kit-maker timeline per team lineage, hatched where the start/end year is uncertain | team-season |
+| **K4** | Colour of the peloton | dominant jersey colour per team-season, solid = cited kit launch, dotted = editorial | `DT-002` hex palettes |
+| **K5** | Money | company revenue, UK RRP + ECB 1 Jul 2026 conversion, shop census 15 Nov 2026 | §23.1 filings |
+| **K6** | Concentration | **Kaplan–Meier deal survival**, HHI, Lorenz curve, deal churn | new charts |
+| **K7** | Ownership | parent groups, listed companies and tickers | company filings |
+| **K8** | Fakes | counterfeit guidance, official brand statements | editorial page |
+
+**Method it already uses, which we adopt:** every figure carries a source and a read date; Wikipedia pageviews as an attention proxy with the traffic decline adjusted for; Google Trends rebased to a reference brand and read in groups of five; shop prices converted at a stated ECB rate. That is the same discipline as `PR-004`, arrived at independently.
+
+**What the export does not contain, and why it matters.** The markdown carries prose, captions and method, but every data table exported empty (`| Team | Clothing |` with no rows; "Every switch, in order" with no rows). The rows live in the artifact application, not in the file. Consequence: K1–K7 cannot be charted from what we hold. `AUD-003` F1, corrective action `CA-006` — a JSON/CSV export is required.
+
+**Why this branch matters beyond kit.** K6 is a survival curve of *sponsorship deals*, not riders — the one survival analysis in this project that has real censoring, because a deal that is still running in 2026 has not yet ended. It can be built the moment the timeline rows exist.
+
+---
+
+## 25. Results and physiology — what is open, what is not
+
+The request was for stage winners, placements, and ride-level data (heart rate, power, respiratory rate, GPX) for professional *and* amateur racing. Status, honestly:
+
+| Source | What it gives | Licence | Status |
+|---|---|---|---|
+| `DS-003` (UGent deposit) | 769,311 rider-race results, 2017–2023, joined to courses | CC BY 4.0 | ✅ held |
+| UCI race results 2010–2020 (Mendeley `mkzht8948x`) | all disciplines, placements, athlete age/country; 727 MB | CC BY 4.0 | 🔁 fetch |
+| `tw-cycling-data` | ~146,000 amateur finishes, 2009–2026, age band, gender, race type | CC BY 4.0 (verify) | 🔁 fetch |
+| GoldenCheetah OpenData | 6,613 athletes, 2.6 M activities, power/HR/cadence — **no GPS** | CC0 | ✅ identified |
+| MMASH | daily HRV, sleep, mood for a small cohort | open access | 🔁 small n |
+| SPort DB 2.0 | respiratory rate and physiology | CC BY 4.0 (verify schema) | 🔁 |
+| Wikipedia / Wikidata | winners and GC back to 1903; editions, dates, countries | CC0 / CC BY-SA | ✅ in use |
+
+**Garmin and in-race FIT files: no public source exists.** Garmin does not publish race files, teams do not release them, and Strava Metro is aggregated counts with redistribution restrictions. Saying so is the honest end state; it is recorded here so it is not chased a fourth time.
+
+**Placements before 2010** are the one gap a licence can close: the Mendeley set covers 2010–2020 across disciplines, and ProCyclingStats remains the only complete route for 1903–2009 — Class D, licence enquiry, not a scrape.
