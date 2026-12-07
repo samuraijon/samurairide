@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <filter id="soften" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="1" />
+    </filter>
+    <linearGradient id="toInk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A1726" stop-opacity="1" />
+      <stop offset="0.46" stop-color="#0A1726" stop-opacity="0.96" />
+      <stop offset="0.66" stop-color="#0A1726" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#0A1726" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0A1726" />
+
+  <!-- Real terrain (SRTM contours + OSM roads) from the repo's own pattern set. -->
+  <g opacity="0.55" filter="url(#soften)">
+    <!--TERRAIN-->
+  </g>
+  <rect width="1200" height="630" fill="url(#toInk)" />
+
+  <g font-family="DINish, sans-serif" fill="#F4F8FC">
+    <circle cx="86" cy="153" r="5" fill="#E8B26A" />
+    <text x="102" y="160" font-size="19" font-weight="700" letter-spacing="3.4" fill="#9CC8EE">
+      INDEPENDENT TRIP BRIEFS · NO TOURS SOLD
+    </text>
+
+    <text x="78" y="312" font-size="108" letter-spacing="-1">
+      <tspan font-weight="700">samurai</tspan><tspan font-weight="400">bike</tspan>
+    </text>
+
+    <rect x="80" y="348" width="96" height="5" fill="#4A7EBB" />
+
+    <text x="78" y="430" font-size="48" font-weight="400">Cycling trips</text>
+    <text x="78" y="484" font-size="48" font-weight="400">worth the flight.</text>
+
+    <text x="80" y="552" font-size="21" font-weight="400" opacity="0.68">
+      When to go · which base · where to sleep · what it costs
+    </text>
+  </g>
+</svg>

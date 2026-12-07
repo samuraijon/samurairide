@@ -8,10 +8,27 @@
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1",
     "import-rides": "bun scripts/import-rides.ts",
-    "check:links": "bun scripts/check-links.mjs"
+    "check:links": "bun scripts/check-links.mjs",
+    "qms:check": "bun scripts/qms-check.mjs",
+    "qms:a11y": "bun scripts/a11y-check.mjs",
+    "qms:status": "bun scripts/qms-status.mjs",
+    "qms:release": "bun scripts/qms-check.mjs && bun run build && bun scripts/check-links.mjs --internal-only && bun scripts/a11y-check.mjs && bun scripts/qms-status.mjs",
+    "og": "bun scripts/build-og.mjs",
+    "photos": "bun scripts/build-photos.mjs"
   },
   "dependencies": {
+    "@maplibre/maplibre-gl-leaflet": "^0.1.4",
     "astro": "^5.13.0",
-    "leaflet": "^1.9.4"
+    "js-yaml": "^5.5.1",
+    "leaflet": "^1.9.4",
+    "maplibre-gl": "5.24.1",
+    "marked": "^18.4.0",
+    "turndown": "^7.2.5"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/js-yaml": "^4.0.9",
+    "@types/turndown": "^5.0.6",
+    "sharp": "^0.34.5"
   }
 }
