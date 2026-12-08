@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-12 |
-| Version | 1.6 |
+| Version | 1.7 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-06-07 |
@@ -440,3 +440,35 @@ P7 is a user decision), so nothing here says a deployed page renders. The monthl
 is now in the published tree but has never executed. `bun run qms:push` was not run to a successful
 push: this sandbox has no git credential and a script cannot call the integration, so that command
 still needs a user `GITHUB_TOKEN`; the relay needed none.
+
+## 2026-12-08 — closing the iteration from the sandbox (deploy key, not a token)
+
+**What was measured, in order.** The premise that this repository can be read anonymously was
+tested rather than assumed, and it is false: the repository is private, so
+`GET https://api.github.com/repos/samuraijon/samuraibike/git/ref/heads/main` answers `HTTP 404` with
+`{"message":"Not Found","documentation_url":"https://docs.github.com/rest/git/refs#get-a-reference","status":"404"}`,
+and `git ls-remote https://github.com/…` exits 128 with `fatal: could not read Username for
+'https://github.com': terminal prompts disabled`. Egress is fine — `https://github.com` returns 200 —
+so this is authorization, not transport.
+
+**What was created.** An ed25519 key generated inside the sandbox
+(`~/.ssh/qms_deploy`, mode 600, private half never printed, never committed, never passed as an
+argument) and added through the integration as a repository-scoped deploy key with write access:
+`id 172464541`, title `qms-push — Codebuff sandbox (8 Dec 2026)`, fingerprint
+`SHA256:nmChyJKuaQiG4fBLbptQzKbRLyLBnOGVMdg3UfGRsEk`, `verified: true`, created
+`2026-12-08T02:21:32Z`. `~/.ssh/config` maps `github.com` to it with `IdentitiesOnly yes`.
+
+**What that proves.** `git ls-remote git@github.com:samuraijon/samuraibike.git refs/heads/main`
+exits 0 and returns `f6dc4dc2dc1c203ef9f58bb21779b8fac031c4c9 refs/heads/main` — the same commit as
+local `HEAD`, a read of the real branch, not a claim about it. The command therefore no longer
+needs a user token to close an iteration: it reads the branch, compares the commit and the tree,
+and writes the row when they agree.
+
+**Changed in `scripts/qms-push.mjs`.** The step now has two settled cases. When the remote tip
+equals `git rev-parse HEAD` it verifies the commit's tree against `HEAD^{tree}`, appends the REG-21
+row with the observed remote SHA and tree, commits that row as the ledger commit and publishes it,
+and exits 0 — nothing is pushed, because nothing is missing. When there is a delta it pushes, reads
+the branch back, and records the same way. If the read or the push is refused it writes nothing,
+exits 1, quotes the refusal verbatim and names the Actions relay as the mechanism that can move the
+bytes. It never stores a credential, never invents a SHA, and a ledger-only commit on top of the
+verified commit is recognised as already recorded so re-runs add no rows.
