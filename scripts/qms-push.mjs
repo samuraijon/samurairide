@@ -39,7 +39,7 @@
  *   QMS_REMOTE     remote name (default: origin)
  *   QMS_BRANCH     remote branch (default: main)
  */
-import { appendFileSync, readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const REMOTE = process.env.QMS_REMOTE || 'origin';
@@ -192,7 +192,8 @@ if (remote.sha === head) {
 
 // --- case (b): a real delta ------------------------------------------------------------------
 const ahead = git(['rev-list', '--count', `${remote.sha}..${head}`], { allowFailure: true }) ?? 'some';
-console.log(`Remote ${REMOTE}/${BRANCH} is at ${remote.sha.slice(0, 7)}; local HEAD is ${short} (${ahead} ahead).`);
+const beforeSha = remote.sha;
+console.log(`Remote ${REMOTE}/${BRANCH} is at ${beforeSha.slice(0, 7)}; local HEAD is ${short} (${ahead} ahead).`);
 
 const push = gitCapture(withCredential(['push', REMOTE, `HEAD:${REMOTE_REF}`]));
 if (!push.ok) {
@@ -218,8 +219,26 @@ if (remote.sha !== head) {
   fail(`remote ${BRANCH} is at ${remote.sha}, local HEAD is ${head} — not recording the push`);
 }
 
-record({ before: null, tree: remote.tree || localTree, how: remote.how, alreadyPublished: false });
+record({ before: beforeSha, tree: remote.tree || localTree, how: remote.how, alreadyPublished: false });
 console.log(`\nClosed: ${REMOTE}/${BRANCH} = ${git(['rev-parse', 'HEAD'])}.`);
+
+/**
+ * Append a row to the §3 ledger table, not to the end of the file: the register's history is a
+ * table, and a row written after §5 would be evidence filed in the wrong drawer.
+ */
+function insertRow(row) {
+  const lines = readFileSync(LEDGER, 'utf8').split('\n');
+  const start = lines.findIndex((line) => /^## 3\./.test(line));
+  if (start === -1) throw new Error(`§3 not found in ${LEDGER}`);
+  let last = -1;
+  for (let i = start + 1; i < lines.length; i += 1) {
+    if (/^## /.test(lines[i])) break;
+    if (lines[i].startsWith('|')) last = i;
+  }
+  if (last === -1) throw new Error(`§3 table not found in ${LEDGER}`);
+  lines.splice(last + 1, 0, row);
+  writeFileSync(LEDGER, lines.join('\n'));
+}
 
 /**
  * Write the row, commit it as the ledger commit, publish that commit too, and verify it.
@@ -232,8 +251,8 @@ function record({ before, tree, how, alreadyPublished }) {
     ? `**verified — \`qms:push\`.** \`${REMOTE}/${BRANCH}\` was read with ${how} and already carried this commit; commit tree \`${tree}\` = local \`HEAD^{tree}\`. Recorded without pushing.`
     : `**verified — \`qms:push\`.** Pushed to \`${REMOTE}/${BRANCH}\` and read back with ${how}: remote tip \`${git(['rev-parse', 'HEAD'])}\` = local \`git rev-parse HEAD\`; commit tree \`${tree}\` = local \`HEAD^{tree}\`.`;
   const beforeCell = before ? `\`${before.slice(0, 7)}\`` : '—';
-  appendFileSync(LEDGER, `| ${at} | \`${short}\` | \`${url}\` | \`${BRANCH}\` | ${beforeCell} | ${result} |\n`);
-  console.log(`  row written to ${LEDGER}`);
+  insertRow(`| ${at} | \`${short}\` | \`${url}\` | \`${BRANCH}\` | ${beforeCell} | ${result} |`);
+  console.log(`  row written to ${LEDGER} §3`);
 
   git(['add', LEDGER]);
   git(['commit', '-m', `Record the verified push of ${short} to ${REMOTE}/${BRANCH}\n\n${result}\n\n${FOOTER}`]);

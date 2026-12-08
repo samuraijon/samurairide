@@ -52,6 +52,11 @@ non-zero. This file is therefore evidence, not intent.
 |---|---|---|---|
 | `origin` | `https://github.com/samuraijon/samuraibike.git` | `main` | Canonical public record of the source and the host for the monthly Actions workflow |
 
+`origin` keeps that canonical URL, and this machine maps it to SSH with
+`url.git@github.com:.insteadOf https://github.com/`, so the transport uses the deploy key while
+`git remote get-url` and the §3 rows record the resolved `git@github.com:…` form. Nothing about
+the remote's identity changes: the same repository, reached by a key instead of a password.
+
 The current tip is `f6dc4dc` — the ledger commit of the relay publish — read from this sandbox on
 8 December at 02:21 UTC with the deploy key. The repository is private, so an unauthenticated read
 is refused rather than empty: the API answers `HTTP 404` with
@@ -72,6 +77,7 @@ The repository is private and was created on 6 December 2026. Its `main` tip at 
 | Pushed at (UTC) | Commit | Remote | Branch | Remote tip before | Result |
 |---|---|---|---|---|---|
 | 2026-12-08T02:07Z | `250d767` | `samuraijon/samuraibike` | `main` | `9aa4e857` (sibling build, archived as `archive/main-9aa4e8579f84`) | **verified — Actions relay.** Run **47968107214** (run 9, conclusion `success`, branch `qms-publish`, workflow `qms-relay.yml`) fetched an 11,960,224-byte bundle (sha256 `9855bc2c46212da64bd668def8ffdaadfeb3d439e5e7922308e18f9235335f78`), checked the tip, and pushed. Read back through the API: `refs/heads/main` = `250d767e8a0b93a00c249f5130746af665fe1c0c` = local `git rev-parse HEAD`; commit tree = `2cf8f459e426305032c7ecaca67ddae3964801d6` = local `HEAD^{tree}`, so all 390 paths, blobs and modes are identical and the file-level diff is empty. Binaries matched by blob SHA and size, not by presence: `public/og.png` 703,546 → `4666530ddb9e19085a918aa565da8f1c6f225e44`; `public/images/sa-calobra-1400.webp` 300,010 → `04d0c7a00670ee904596e055afdc2c369f21613d`; `.research/epr-posts.xml` 1,063,240 → `60a06c89cf42a0a583c54195788eff91dd9b365c` |
+| 2026-12-08T02:24:43Z | `fd0cc7a` | `git@github.com:samuraijon/samuraibike.git` | `main` | `f6dc4dc` | **verified — `qms:push`.** Pushed to `origin/main` and read back with git ls-remote: remote tip `fd0cc7a27a5b53106cd15e4b7fb17735a104fdea` = local `git rev-parse HEAD`; commit tree `9d51bba5522d2a8b5f2d7682a682c592b2ec4c27` = local `HEAD^{tree}`. |
 
 ## 4. Blocked attempts
 
@@ -108,4 +114,3 @@ alternative credential for a machine without the key, and the Actions relay is s
 that can force a branch `main` does not descend from, because it archives the incumbent first
 (§1 rule 7). If the key is revoked or a fresh sandbox has not created one, the read fails and the
 command exits 1 quoting the refusal and naming the relay — it never records a push it did not see.
-| 2026-12-08T02:24:43Z | `fd0cc7a` | `git@github.com:samuraijon/samuraibike.git` | `main` | — | **verified — `qms:push`.** Pushed to `origin/main` and read back with git ls-remote: remote tip `fd0cc7a27a5b53106cd15e4b7fb17735a104fdea` = local `git rev-parse HEAD`; commit tree `9d51bba5522d2a8b5f2d7682a682c592b2ec4c27` = local `HEAD^{tree}`. |
