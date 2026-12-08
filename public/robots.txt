@@ -1,0 +1,12 @@
+# samuraibike — robots.txt
+# The site is built by Astro; the sitemap is generated at build time by src/pages/sitemap.xml.ts.
+
+User-agent: *
+Allow: /
+
+# Paper pages, not content: nothing here should appear in a search result.
+Disallow: /admin
+Disallow: /studio
+Disallow: /search
+
+Sitemap: https://samuraibike.com/sitemap.xml

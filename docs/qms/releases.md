@@ -17,6 +17,25 @@ Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links 
 | R-003 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Source grades A/B/C, overdue enforcement, REG-20 discovery sweep and question queue; 39 controlled documents |
 | R-004 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | 14-source fetch probe with state fingerprints, monthly GitHub Actions workflow (dormant: no remote), dead/blocked/moved handling |
 | R-005 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Saved Markdown plan and first-full-pass audit; S-011 re-sourced to Ecovies de Girona; commit-only iteration rule (no remote) |
+| R-006 | 2026-12-08 | record follows (first full pass) | 108 link-checked | pass — 0 errors, 7 baselined card warnings, 1 known Wuling conflict | pass | 20,336 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Longest single pass since R-002: the data gate is now enforced inside the release gate. Climbs and routes: three profiles withdrawn (mt-coot-tha, rocacorba, els-angels) against the §11.4 tolerance, seven absences recorded with numbers, route↔climb reconciliation added to the schema and the checker (3 pairs compared, 1 known conflict recorded), destination cost blocks checked for all 5 places, events on place pages verified, `robots.txt` added, and the eleven built climb pages read from the generated HTML (REG-12 1.9) |
+
+## R-006 detail
+
+**Gate.** 14 active sources, 40 controlled documents in 34 files, 12 of 19 route cards complete
+(the other 7 are listed in `src/data/data-baseline.json` with their exact missing fields), 4 climb
+profiles live and 7 withdrawn with a reason, 5 places costed, 3 route↔climb pairs reconciled.
+
+**Build and links.** `bun run build` exit 0; 20,336 internal links across 108 linked pages, none
+broken; month hub 12/12 and riding-weather pages present and linked both ways; structural a11y
+clean (alt, labels, one h1, non-empty links and buttons).
+
+**Read from the generated HTML, not the source.** All eleven climb pages were inspected in
+`dist/`: the four with live profiles carry a `data-route-terrain-chart` figure with 2–3 filled
+`<path>` elements and the "Modelled, not published" caption; the seven withdrawn pages carry no
+chart element, no caption and no empty `<figure>`. No page pairs a caption with a missing profile.
+
+**Not in this record.** No deploy: P7 has no host, so nothing here is a live release. The manual
+accessibility pass (R-14) is still open — the a11y result above is structural only.
 
 ## R-001 detail
 

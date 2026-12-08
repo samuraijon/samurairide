@@ -114,6 +114,8 @@ const routes = defineCollection({
     summary: z.string(),
     distanceKm: z.number(),
     ascentM: z.number(),
+    /** Climb-page slugs this ride includes. The data gate reconciles each one against the climb's own figures. */
+    climbs: z.array(z.string()).default([]),
     /** Base slug the ride starts from; when absent the page derives the nearest base. */
     startBase: z.string().optional(),
     surface: z.enum(['road', 'gravel', 'mixed']).default('road'),

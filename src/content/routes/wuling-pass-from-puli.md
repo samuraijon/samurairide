@@ -1,6 +1,7 @@
 ---
 title: Wuling Pass from Puli
 destination: taiwan
+climbs: [wuling-pass]
 summary: The classic ascent to Taiwan's highest paved road — 53 km from the lowlands to 3,275 m, with the hardest gradients in the final 10 km.
 distanceKm: 53
 ascentM: 2700

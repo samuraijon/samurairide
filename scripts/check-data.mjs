@@ -72,7 +72,15 @@ function pick(object, dotted) {
 export function checkData({ strict = false } = {}) {
   const errors = [];
   const warnings = [];
-  const stats = { routes: 0, cardsComplete: 0, climbsPlotted: 0, climbsPublished: 0, absences: 0 };
+  const stats = {
+    routes: 0,
+    cardsComplete: 0,
+    climbsPlotted: 0,
+    climbsPublished: 0,
+    absences: 0,
+    routeClimbComparisons: 0,
+    destinationsCosted: 0,
+  };
 
   const baseline = existsSync(BASELINE) ? JSON.parse(read(BASELINE)) : { routes: {} };
 
@@ -143,6 +151,84 @@ export function checkData({ strict = false } = {}) {
     }
   }
 
+  // --- route ↔ climb reconciliation (audited plan §11.3, "two numbers for the same hill") -----
+  // A card that names a climb is claiming that the climb is on the ride. The climb page states its
+  // own length and average gradient, so its ascent is computable; if that exceeds the route's total
+  // ascent, or the climb is longer than the whole ride, one of the two numbers is wrong.
+  const climbPages = new Map();
+  for (const file of climbFiles) {
+    const climb = frontmatter(`${CLIMBS_DIR}/${file}`);
+    climbPages.set(file.replace(/\.md$/, ''), climb);
+  }
+
+  let comparisons = 0;
+  for (const file of readdirSync(ROUTES_DIR).filter((name) => name.endsWith('.md')).sort()) {
+    const slug = file.replace(/\.md$/, '');
+    const route = frontmatter(`${ROUTES_DIR}/${file}`);
+    const linked = Array.isArray(route.climbs) ? route.climbs : [];
+    for (const climbSlug of linked) {
+      const climb = climbPages.get(climbSlug);
+      if (!climb) {
+        errors.push(`route ${slug}: names climb "${climbSlug}", which has no page`);
+        continue;
+      }
+      if (climb.destination !== route.destination) {
+        errors.push(
+          `route ${slug}: names climb "${climbSlug}" from ${climb.destination}, not ${route.destination}`
+        );
+        continue;
+      }
+      comparisons += 1;
+      const routeAscent = Number(route.ascentM);
+      const routeDistance = Number(route.distanceKm);
+      const climbLength = Number(climb.lengthKm);
+      const climbAscent = climbLength * Number(climb.avgGrade) * 10;
+
+      if (!Number.isFinite(climbAscent) || !Number.isFinite(routeAscent)) {
+        errors.push(`route ${slug}: cannot reconcile "${climbSlug}" — a distance, ascent or grade is missing`);
+      } else if (climbAscent > routeAscent * 1.05) {
+        const known = (baseline.reconciliation?.[slug] ?? []).includes(climbSlug);
+        const detail = `${climbAscent.toFixed(0)} m of climbing from the climb page vs the route's stated ${routeAscent} m`;
+        if (known) {
+          warnings.push(`route ${slug}: known conflict with "${climbSlug}" — ${detail} (baseline, needs a source re-read)`);
+        } else {
+          errors.push(`route ${slug}: names "${climbSlug}", whose ${detail} — two numbers for the same hill`);
+        }
+      }
+      if (Number.isFinite(climbLength) && Number.isFinite(routeDistance) && climbLength > routeDistance * 1.05) {
+        errors.push(
+          `route ${slug}: names "${climbSlug}" (${climbLength} km), which is longer than the ${routeDistance} km ride`
+        );
+      }
+    }
+  }
+  stats.routeClimbComparisons = comparisons;
+
+  // --- destination cost block (audited plan §11.5) -------------------------------------------
+  // The component already renders the seven assumptions; what it cannot do is notice a place that
+  // was never costed, or a band whose low is above its high.
+  let costed = 0;
+  for (const file of readdirSync('src/content/destinations').filter((name) => name.endsWith('.md'))) {
+    const destination = frontmatter(`src/content/destinations/${file}`);
+    const cost = destination.dailyCost;
+    const slug = file.replace(/\.md$/, '');
+    if (!cost) {
+      errors.push(`destination ${slug}: no dailyCost, so the cost block has nothing to state (§11.5)`);
+      continue;
+    }
+    for (const field of ['low', 'high', 'currency', 'basis']) {
+      if (!has(cost[field])) errors.push(`destination ${slug}: dailyCost.${field} is missing — the range has no basis`);
+    }
+    if (Number(cost.low) > Number(cost.high)) {
+      errors.push(`destination ${slug}: dailyCost low ${cost.low} is above high ${cost.high}`);
+    }
+    if (!has(destination.checkedAt)) {
+      errors.push(`destination ${slug}: no checkedAt, so the price band has no reading date (§11.5 field 1)`);
+    }
+    costed += 1;
+  }
+  stats.destinationsCosted = costed;
+
   for (const file of climbFiles) {
     const slug = file.replace(/\.md$/, '');
     stats.climbsPublished += 1;
@@ -179,6 +265,7 @@ if (import.meta.main) {
     console.log(
       `  Climbs        ${stats.climbsPlotted} plotted, ${stats.absences} withdrawn with a reason, of ${stats.climbsPublished}.`
     );
+    console.log(`  Reconciliation ${stats.routeClimbComparisons} route↔climb pairs compared, ${stats.destinationsCosted} places costed.`);
     if (errors.length) {
       console.log(`\nFAILURES (${errors.length}):`);
       for (const message of errors) console.log(`  ✗ ${message}`);

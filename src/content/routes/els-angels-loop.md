@@ -1,6 +1,7 @@
 ---
 title: "Els Àngels loop from Girona"
 destination: "girona"
+climbs: [els-angels]
 summary: "The Catalan Tourist Board's 91 km Girona loop with 1,519 m of climbing, built around the Els Àngels pass."
 distanceKm: 91
 ascentM: 1519

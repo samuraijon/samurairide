@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-12 |
-| Version | 1.8 |
+| Version | 1.9 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-06-07 |
@@ -495,3 +495,45 @@ bytes. It never stores a credential, never invents a SHA, and a ledger-only comm
 **Result.** 4 climb profiles live (coll-de-soller, mare-de-deu-del-mont, puig-major, wuling-pass), 7 withdrawn with a reason, 11 climbs published; 12 of 19 route cards carry every field, 7 recorded in the baseline. `bun run build` still renders 110 pages with the three profiles gone, and the gate prints the counts on every run.
 
 **What this does not prove.** The climbs that lost a profile now show text without terrain; that is the intended trade, and it was not checked in a browser. The card standard catches missing fields, not a figure misread from a PDF layout — the Calpe and Mallorca layout re-read is still owed. And the 7 baselined cards are debt this gate makes visible, not debt it paid.
+
+## 2026-12-08 — the first full pass: reconciliation, cost, robots, and the built climb pages
+
+**The reconciliation now computes something.** `climbs[]` was added to the routes schema and four
+cards were linked to the climb pages they name. `check-data.mjs` compares each pair against the
+climb page's own figures (implied ascent = length × average grade × 10; climbing cannot exceed the
+route's total, and a climb cannot be longer than the ride). Three pairs are compared today.
+
+It found two contradictions on the first run, both real:
+
+| Route | Climb | Route states | Climb implies | Outcome |
+|---|---|---|---|---|
+| bei-yi-highway | northern-cross-island | 780 m | 1,575 m | **link removed** — the route cannot contain that climb in full, so the name match was wrong |
+| wuling-pass-from-puli | wuling-pass | 2,700 m | 2,915 m (53 km at 5.5%) | **known conflict recorded** in `data-baseline.json`; needs both figures re-read from the same publisher source |
+| els-angels-loop | els-angels | 1,519 m | 303 m | passes |
+| taipei-riverside-yangmingshan | yangmingshan | route total | within the route | passes |
+
+The Wuling conflict is deliberately not "resolved" by picking a number: the route and the climb page
+disagree by 8%, and picking the friendlier figure would create exactly the two-numbers-for-one-hill
+problem the rule exists to prevent.
+
+**Cost, events and robots.** All five destinations carry a `dailyCost` with a low below its high, a
+currency, a basis and a `checkedAt`; the component renders the seven §11.5 assumptions with
+recorded/missing/modelled states, and the season comes from the brief's own best months. Events were
+already rendered per place from the single `EVENTS` array with an explicit absence line — verified in
+the built page, not re-built. `public/robots.txt` now names the sitemap and disallows the three
+paper pages (`/admin`, `/studio`, `/search`); it is present in `dist/`.
+
+**The built climb pages, read from `dist/`.** Eleven pages inspected as HTML: the four with live
+profiles (coll-de-soller, mare-de-deu-del-mont, puig-major, wuling-pass) each contain one
+`data-route-terrain-chart` figure with 2–3 filled `<path>` elements and the "Modelled, not
+published" caption. The seven withdrawn pages (mt-coot-tha, rocacorba, els-angels, alishan,
+sa-calobra, northern-cross-island, yangmingshan) contain no chart element, no caption and no empty
+`<figure>`. So no withdrawn page keeps a caption for a profile it no longer has.
+
+**Release.** R-006 in `docs/qms/releases.md`: gate pass, 20,336 links across 108 pages with 0
+broken, structural a11y clean.
+
+**Still open, and why:** the manual accessibility pass needs a browser and assistive technology
+(R-14); the two redirects need the month leaderboard re-homed in `/when-to-go/` first and a host
+that can answer 301s (P7); the transfer block needs verified operator timetables, which the repo
+does not hold; and the 7 baselined cards remain the largest content debt.

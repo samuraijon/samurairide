@@ -1,6 +1,10 @@
 {
   "updated": "2026-12-08",
   "why": "Cards that predate the §11.3 standard. The gate fails on a new gap, not on these. Remove an entry when the card is completed; `bun scripts/check-data.mjs --strict` prints the true count.",
+  "reconciliation": {
+    "wuling-pass-from-puli": ["wuling-pass"]
+  },
+  "reconciliationWhy": "The Wuling route states 2,700 m; the climb page's 53 km at 5.5% implies 2,915 m. Both come from publisher figures that have not been re-read against the same source, so the conflict is recorded rather than resolved by picking one. It becomes an error again the moment the entry is removed.",
   "routes": {
     "bei-yi-highway": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
     "east-coast-hualien-taitung": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],

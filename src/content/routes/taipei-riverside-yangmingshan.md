@@ -1,6 +1,7 @@
 ---
 title: Taipei riverside to Yangmingshan
 destination: taiwan
+climbs: [yangmingshan]
 summary: City bike paths to the foot of the mountain, then 900 m of climbing to a volcanic ridge above the city.
 distanceKm: 55
 ascentM: 900
