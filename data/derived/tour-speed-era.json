@@ -1,0 +1,786 @@
+[
+{
+"year": 1903,
+"rider": "Maurice Garin",
+"speed_kmh": "25.68",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1904,
+"rider": "Henri Cornet",
+"speed_kmh": "25.27",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1913,
+"rider": "Philippe Thys (cyclist)",
+"speed_kmh": "26.72",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1914,
+"rider": "Philippe Thys (cyclist)",
+"speed_kmh": "26.84",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1919,
+"rider": "Firmin Lambot",
+"speed_kmh": "24.06",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1920,
+"rider": "Philippe Thys (cyclist)",
+"speed_kmh": "24.07",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1921,
+"rider": "Léon Scieur",
+"speed_kmh": "24.72",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1922,
+"rider": "Firmin Lambot",
+"speed_kmh": "24.2",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1923,
+"rider": "Henri Pélissier",
+"speed_kmh": "24.23",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1924,
+"rider": "Ottavio Bottecchia",
+"speed_kmh": "23.97",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1925,
+"rider": "Ottavio Bottecchia",
+"speed_kmh": "24.82",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1926,
+"rider": "Lucien Buysse",
+"speed_kmh": "24.06",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1927,
+"rider": "Nicolas Frantz",
+"speed_kmh": "27.22",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1928,
+"rider": "Nicolas Frantz",
+"speed_kmh": "28.4",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1929,
+"rider": "Maurice De Waele",
+"speed_kmh": "28.32",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1930,
+"rider": "André Leducq",
+"speed_kmh": "28.0",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1931,
+"rider": "Antonin Magne",
+"speed_kmh": "28.74",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1932,
+"rider": "André Leducq",
+"speed_kmh": "29.05",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1933,
+"rider": "Georges Speicher",
+"speed_kmh": "29.72",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1934,
+"rider": "Antonin Magne",
+"speed_kmh": "30.36",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1935,
+"rider": "Romain Maes",
+"speed_kmh": "30.68",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1936,
+"rider": "Sylvère Maes",
+"speed_kmh": "31.11",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1937,
+"rider": "Roger Lapébie",
+"speed_kmh": "31.77",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1938,
+"rider": "Gino Bartali",
+"speed_kmh": "31.61",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1939,
+"rider": "Sylvère Maes",
+"speed_kmh": "31.99",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1947,
+"rider": "Jean Robic",
+"speed_kmh": "31.32",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1948,
+"rider": "Gino Bartali",
+"speed_kmh": "33.44",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1949,
+"rider": "Fausto Coppi",
+"speed_kmh": "32.12",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1950,
+"rider": "Ferdinand Kübler",
+"speed_kmh": "32.78",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1951,
+"rider": "Hugo Koblet",
+"speed_kmh": "32.95",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1952,
+"rider": "Fausto Coppi",
+"speed_kmh": "32.23",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1953,
+"rider": "Louison Bobet",
+"speed_kmh": "34.59",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1954,
+"rider": "Louison Bobet",
+"speed_kmh": "33.23",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1955,
+"rider": "Louison Bobet",
+"speed_kmh": "34.45",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1956,
+"rider": "Roger Walkowiak",
+"speed_kmh": "36.27",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1957,
+"rider": "Jacques Anquetil",
+"speed_kmh": "34.4",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1958,
+"rider": "Charly Gaul",
+"speed_kmh": "36.92",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1959,
+"rider": "Federico Bahamontes",
+"speed_kmh": "35.21",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 1960,
+"rider": "Gastone Nencini",
+"speed_kmh": "37.21",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1961,
+"rider": "Jacques Anquetil",
+"speed_kmh": "36.03",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1962,
+"rider": "Jacques Anquetil",
+"speed_kmh": "37.32",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1963,
+"rider": "Jacques Anquetil",
+"speed_kmh": "36.46",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1964,
+"rider": "Jacques Anquetil",
+"speed_kmh": "35.42",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1965,
+"rider": "Felice Gimondi",
+"speed_kmh": "35.89",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1966,
+"rider": "Lucien Aimar",
+"speed_kmh": "36.82",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1967,
+"rider": "Roger Pingeon",
+"speed_kmh": "34.91",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1968,
+"rider": "Jan Janssen",
+"speed_kmh": "33.57",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1969,
+"rider": "Eddy Merckx",
+"speed_kmh": "35.41",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1970,
+"rider": "Eddy Merckx",
+"speed_kmh": "35.59",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1971,
+"rider": "Eddy Merckx",
+"speed_kmh": "37.29",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1972,
+"rider": "Eddy Merckx",
+"speed_kmh": "35.52",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1973,
+"rider": "Luis Ocaña",
+"speed_kmh": "33.41",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1974,
+"rider": "Eddy Merckx",
+"speed_kmh": "35.24",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1975,
+"rider": "Bernard Thévenet",
+"speed_kmh": "34.91",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1976,
+"rider": "Lucien Van Impe",
+"speed_kmh": "34.52",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1977,
+"rider": "Bernard Thévenet",
+"speed_kmh": "35.42",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1978,
+"rider": "Bernard Hinault",
+"speed_kmh": "36.08",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1979,
+"rider": "Bernard Hinault",
+"speed_kmh": "36.51",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1980,
+"rider": "Joop Zoetemelk",
+"speed_kmh": "35.14",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1981,
+"rider": "Bernard Hinault",
+"speed_kmh": "38.96",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1982,
+"rider": "Bernard Hinault",
+"speed_kmh": "38.06",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1983,
+"rider": "Laurent Fignon",
+"speed_kmh": "36.23",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1984,
+"rider": "Laurent Fignon",
+"speed_kmh": "35.88",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1985,
+"rider": "Bernard Hinault",
+"speed_kmh": "36.23",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1986,
+"rider": "Greg LeMond",
+"speed_kmh": "37.02",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1987,
+"rider": "Stephen Roche",
+"speed_kmh": "36.64",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1988,
+"rider": "Pedro Delgado",
+"speed_kmh": "38.9",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1989,
+"rider": "Greg LeMond",
+"speed_kmh": "37.48",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1990,
+"rider": "Greg LeMond",
+"speed_kmh": "38.62",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1991,
+"rider": "Miguel Induráin",
+"speed_kmh": "38.74",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1992,
+"rider": "Miguel Induráin",
+"speed_kmh": "39.5",
+"published_period": "P3",
+"published_asymptote_kmh": 37.85,
+"in_published_window": "yes"
+},
+{
+"year": 1993,
+"rider": "Miguel Induráin",
+"speed_kmh": "38.71",
+"published_period": "P4",
+"published_asymptote_kmh": 40.26,
+"in_published_window": "yes"
+},
+{
+"year": 1994,
+"rider": "Miguel Induráin",
+"speed_kmh": "38.38",
+"published_period": "P4",
+"published_asymptote_kmh": 40.26,
+"in_published_window": "yes"
+},
+{
+"year": 1995,
+"rider": "Miguel Induráin",
+"speed_kmh": "39.19",
+"published_period": "P4",
+"published_asymptote_kmh": 40.26,
+"in_published_window": "yes"
+},
+{
+"year": 1996,
+"rider": "Bjarne Riis",
+"speed_kmh": "39.24",
+"published_period": "P4",
+"published_asymptote_kmh": 40.26,
+"in_published_window": "yes"
+},
+{
+"year": 1997,
+"rider": "Jan Ullrich",
+"speed_kmh": "39.3",
+"published_period": "P4",
+"published_asymptote_kmh": 40.26,
+"in_published_window": "yes"
+},
+{
+"year": 1998,
+"rider": "Marco Pantani",
+"speed_kmh": "41.74",
+"published_period": "P4",
+"published_asymptote_kmh": 40.26,
+"in_published_window": "yes"
+},
+{
+"year": 2006,
+"rider": "Óscar Pereiro",
+"speed_kmh": "40.78",
+"published_period": "P4",
+"published_asymptote_kmh": 40.26,
+"in_published_window": "yes"
+},
+{
+"year": 2007,
+"rider": "Alberto Contador",
+"speed_kmh": "39.23",
+"published_period": "P4",
+"published_asymptote_kmh": 40.26,
+"in_published_window": "yes"
+},
+{
+"year": 2008,
+"rider": "Carlos Sastre",
+"speed_kmh": "40.5",
+"published_period": "P4",
+"published_asymptote_kmh": 40.26,
+"in_published_window": "yes"
+},
+{
+"year": 2009,
+"rider": "Alberto Contador",
+"speed_kmh": "40.31",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2010,
+"rider": "Andy Schleck",
+"speed_kmh": "39.59",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2011,
+"rider": "Cadel Evans",
+"speed_kmh": "39.79",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2012,
+"rider": "Bradley Wiggins",
+"speed_kmh": "39.92",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2013,
+"rider": "Chris Froome",
+"speed_kmh": "40.55",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2014,
+"rider": "Vincenzo Nibali",
+"speed_kmh": "40.68",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2015,
+"rider": "Chris Froome",
+"speed_kmh": "39.64",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2016,
+"rider": "Chris Froome",
+"speed_kmh": "39.62",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2017,
+"rider": "Chris Froome",
+"speed_kmh": "41.0",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2018,
+"rider": "Geraint Thomas",
+"speed_kmh": "40.21",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2019,
+"rider": "Egan Bernal",
+"speed_kmh": "40.58",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2020,
+"rider": "Tadej Pogačar",
+"speed_kmh": "39.89",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2021,
+"rider": "Tadej Pogačar",
+"speed_kmh": "41.17",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2022,
+"rider": "Jonas Vingegaard",
+"speed_kmh": "41.84",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2023,
+"rider": "Jonas Vingegaard",
+"speed_kmh": "41.49",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2024,
+"rider": "Tadej Pogačar",
+"speed_kmh": "41.82",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2025,
+"rider": "Tadej Pogačar",
+"speed_kmh": "43.44",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+},
+{
+"year": 2026,
+"rider": "Tadej Pogačar",
+"speed_kmh": "43.89",
+"published_period": "",
+"published_asymptote_kmh": "",
+"in_published_window": "no"
+}
+]

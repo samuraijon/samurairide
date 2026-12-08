@@ -1,0 +1,29 @@
+classification,label,race_years,home_wins,home_share,ci_low,ci_high
+2.2 - Stages - Class 2,2.2 stage race,1352,458,0.3388,0.314,0.3644
+1.2 - 1 day - Class 2,1.2 one-day,1204,580,0.4817,0.4536,0.51
+1.1 - 1 day - Class 1,1.1 one-day,1108,561,0.5063,0.4769,0.5357
+2.1 - Stages - Class 1,2.1 stage race,1067,297,0.2784,0.2523,0.306
+CC - Continental Championships,Continental championships,427,119,0.2787,0.2383,0.323
+2.HC - Stages - Hors Class,2.HC stage race,286,68,0.2378,0.1921,0.2904
+2.UWT - Stages - UCI WorldTour,2.UWT stage race,270,51,0.1889,0.1467,0.2398
+1.HC - 1 day - Hors Class,1.HC one-day,188,52,0.2766,0.2176,0.3445
+1.UWT - 1 day - UCI WorldTour,1.UWT one-day,155,26,0.1677,0.1171,0.2344
+2.Ncup - Stages - Class Nations' Cup,2.Ncup stage race,154,21,0.1364,0.0909,0.1995
+1.2U - 1 day - Class 2 - U23,1.2U one-day,127,55,0.4331,0.3501,0.52
+CM - UCI World Championships,World championships,120,7,0.0583,0.0285,0.1155
+2.2U - Stages - Class 2 - U23,2.2U stage race,98,23,0.2347,0.1618,0.3276
+1.WWT - 1 day - UCI Women’s WorldTour,1.WWT one-day,69,9,0.1304,0.0702,0.2297
+JR - Regional Games,JR,67,16,0.2388,0.1527,0.3533
+1.Ncup - 1 day - Class Nations' Cup,1.Ncup one-day,53,6,0.1132,0.0529,0.2258
+CDM - World Cup,World Cup,52,6,0.1154,0.054,0.2297
+2.WWT - Stages - UCI Women’s WorldTour,2.WWT stage race,33,11,0.3333,0.1975,0.5039
+JC - Continental Games,JC,17,1,0.0588,0.0105,0.2698
+1.Pro - 1 day - ProSeries,1.Pro one-day,16,4,0.25,0.1018,0.495
+CPE - Autres épreuves par étapes Protour,CPE,14,2,0.1429,0.0401,0.3994
+2.Pro - Stages - ProSeries,2.Pro stage race,12,3,0.25,0.0889,0.5323
+2.CH - Historic Class,2.CH,11,0,0.0,0.0,0.2588
+JO - Olympic Games,JO,8,1,0.125,0.0224,0.4709
+AU1 - Autres épreuves d'une journée Protour,AU1,7,1,0.1429,0.0257,0.5131
+1.CH - Historic Class,1.CH,5,0,0.0,0.0,0.4345
+JOJ - Youth Olympic Games,JOJ,4,0,0.0,0.0,0.4899
+MNM - MNM,MNM,1,0,0.0,0.0,0.7935

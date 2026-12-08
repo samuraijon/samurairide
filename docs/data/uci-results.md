@@ -2,7 +2,7 @@
 
 > Retrieved 2026-12-08. Source: Korf, Jesse (2023), *UCI race results 2010-2020*, Mendeley Data **V2**, DOI `10.17632/mkzht8948x.2`, **CC BY 4.0**.
 > Retrieval `DS-006` in `data/register.csv`, sha256 `9c2e62ffc03ab1879cc6ad0bcc29391bd5de8773821b04d32e434074528ebcdb`.
-> Derived: `DT-007` (`data/derived/uci-road-race-years.csv`), `DT-008` (`data/derived/uci-road-coverage.csv`), both by `scripts/uci_placements.py`.
+> Derived: `DT-007` (`data/derived/uci-road-race-years.csv`), `DT-008` (`data/derived/uci-road-coverage.csv`), both by `scripts/uci_placements.py`; `DT-010` (`data/derived/home-wins-by-class.csv`) by `scripts/home_wins.py`, which also fits the `GR-008` home-win model (`docs/analysis/home-wins.md`).
 
 ## What was asked for, and what arrived
 

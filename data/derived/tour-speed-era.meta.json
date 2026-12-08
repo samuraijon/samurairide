@@ -1,0 +1,25 @@
+{
+  "id": "DT-009",
+  "path": "data/derived/tour-speed-era.csv",
+  "recipe": "scripts/tour_speed_era.py",
+  "inputs": [
+    {
+      "id": "DT-001",
+      "path": "data/derived/tour-winners.csv"
+    },
+    {
+      "id": "SRC-011",
+      "doi": "10.1080/02640411003739654",
+      "note": "two published asymptotes only; no table or figure reproduced"
+    }
+  ],
+  "output_sha256": "7bbd6ac2d30e704ebb82070bd8b764b26ab473541bd07df748fa45034af46083",
+  "rows": 98,
+  "generated": "2026-12-08",
+  "licence": "CC BY-SA 4.0 (series) + cited figures (SRC-011)",
+  "rules": [
+    "one row per Tour edition, 1903-2026, speed as recomputed in DT-001",
+    "published_asymptote_kmh is populated only inside the article's period 3 and 4 windows",
+    "the asymptotes are model estimates for eleven races' top ten, not Tour forecasts"
+  ]
+}

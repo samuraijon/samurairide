@@ -1,0 +1,24 @@
+{
+  "id": "DT-010",
+  "path": "data/derived/home-wins-by-class.csv",
+  "recipe": "scripts/home_wins.py",
+  "inputs": [
+    {
+      "id": "DT-007",
+      "path": "data/derived/uci-road-race-years.csv"
+    },
+    {
+      "id": "DS-006",
+      "doi": "10.17632/mkzht8948x.2"
+    }
+  ],
+  "output_sha256": "c34b25af8d586133c87673e394e1564c2d81e0ec01a9a3b73d8b15dafc587446",
+  "rows": 28,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-006)",
+  "rules": [
+    "one row per UCI class; national championships excluded",
+    "home win = winner_country equals the race's location country",
+    "95% interval is Wilson, not normal-approximation"
+  ]
+}

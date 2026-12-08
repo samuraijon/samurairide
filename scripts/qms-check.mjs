@@ -118,8 +118,18 @@ if (!exists('data/register.csv')) {
       if (['official-facts', 'academic-citation'].includes(row.usage_basis) && !/Cite:/i.test(row.notes || '')) {
         fail('R2', `${id}: ${row.usage_basis} needs a 'Cite:' string recording how it is attributed`);
       }
-      if (row.usage_basis === 'academic-citation' && !/^https?:\/\//.test(row.url || '')) {
-        fail('R2', `${id}: academic-citation needs a stable URL or DOI to cite`);
+      // A source or retrieval must carry the citable locator in `url`; a derived
+      // table's `url` is a local path by definition, so its DOI lives in `notes`.
+      // §30 says "a stable URL or DOI", and both are accepted here.
+      if (row.usage_basis === 'academic-citation') {
+        const external = row.kind === 'source' || row.kind === 'retrieval';
+        const hasDoi = /10\.\d{4,9}\/\S+/.test(row.notes || '');
+        if (external && !/^https?:\/\//.test(row.url || '')) {
+          fail('R2', `${id}: academic-citation needs a stable URL or DOI to cite`);
+        }
+        if (!external && !hasDoi) {
+          fail('R2', `${id}: academic-citation derived row needs a DOI in its notes`);
+        }
       }
     }
     const t = Date.parse(row.retrieved);

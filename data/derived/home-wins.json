@@ -1,0 +1,410 @@
+{
+ "rows": [
+  {
+   "classification": "CM - UCI World Championships",
+   "label": "World championships",
+   "race_years": 120,
+   "home_wins": 7,
+   "home_share": 0.0583,
+   "ci_low": 0.0285,
+   "ci_high": 0.1155
+  },
+  {
+   "classification": "2.Ncup - Stages - Class Nations' Cup",
+   "label": "2.Ncup stage race",
+   "race_years": 154,
+   "home_wins": 21,
+   "home_share": 0.1364,
+   "ci_low": 0.0909,
+   "ci_high": 0.1995
+  },
+  {
+   "classification": "1.UWT - 1 day - UCI WorldTour",
+   "label": "1.UWT one-day",
+   "race_years": 155,
+   "home_wins": 26,
+   "home_share": 0.1677,
+   "ci_low": 0.1171,
+   "ci_high": 0.2344
+  },
+  {
+   "classification": "2.UWT - Stages - UCI WorldTour",
+   "label": "2.UWT stage race",
+   "race_years": 270,
+   "home_wins": 51,
+   "home_share": 0.1889,
+   "ci_low": 0.1467,
+   "ci_high": 0.2398
+  },
+  {
+   "classification": "2.HC - Stages - Hors Class",
+   "label": "2.HC stage race",
+   "race_years": 286,
+   "home_wins": 68,
+   "home_share": 0.2378,
+   "ci_low": 0.1921,
+   "ci_high": 0.2904
+  },
+  {
+   "classification": "1.HC - 1 day - Hors Class",
+   "label": "1.HC one-day",
+   "race_years": 188,
+   "home_wins": 52,
+   "home_share": 0.2766,
+   "ci_low": 0.2176,
+   "ci_high": 0.3445
+  },
+  {
+   "classification": "2.1 - Stages - Class 1",
+   "label": "2.1 stage race",
+   "race_years": 1067,
+   "home_wins": 297,
+   "home_share": 0.2784,
+   "ci_low": 0.2523,
+   "ci_high": 0.306
+  },
+  {
+   "classification": "CC - Continental Championships",
+   "label": "Continental championships",
+   "race_years": 427,
+   "home_wins": 119,
+   "home_share": 0.2787,
+   "ci_low": 0.2383,
+   "ci_high": 0.323
+  },
+  {
+   "classification": "2.2 - Stages - Class 2",
+   "label": "2.2 stage race",
+   "race_years": 1352,
+   "home_wins": 458,
+   "home_share": 0.3388,
+   "ci_low": 0.314,
+   "ci_high": 0.3644
+  },
+  {
+   "classification": "1.2U - 1 day - Class 2 - U23",
+   "label": "1.2U one-day",
+   "race_years": 127,
+   "home_wins": 55,
+   "home_share": 0.4331,
+   "ci_low": 0.3501,
+   "ci_high": 0.52
+  },
+  {
+   "classification": "1.2 - 1 day - Class 2",
+   "label": "1.2 one-day",
+   "race_years": 1204,
+   "home_wins": 580,
+   "home_share": 0.4817,
+   "ci_low": 0.4536,
+   "ci_high": 0.51
+  },
+  {
+   "classification": "1.1 - 1 day - Class 1",
+   "label": "1.1 one-day",
+   "race_years": 1108,
+   "home_wins": 561,
+   "home_share": 0.5063,
+   "ci_low": 0.4769,
+   "ci_high": 0.5357
+  }
+ ],
+ "all_rows": [
+  {
+   "classification": "2.2 - Stages - Class 2",
+   "label": "2.2 stage race",
+   "race_years": 1352,
+   "home_wins": 458,
+   "home_share": 0.3388,
+   "ci_low": 0.314,
+   "ci_high": 0.3644
+  },
+  {
+   "classification": "1.2 - 1 day - Class 2",
+   "label": "1.2 one-day",
+   "race_years": 1204,
+   "home_wins": 580,
+   "home_share": 0.4817,
+   "ci_low": 0.4536,
+   "ci_high": 0.51
+  },
+  {
+   "classification": "1.1 - 1 day - Class 1",
+   "label": "1.1 one-day",
+   "race_years": 1108,
+   "home_wins": 561,
+   "home_share": 0.5063,
+   "ci_low": 0.4769,
+   "ci_high": 0.5357
+  },
+  {
+   "classification": "2.1 - Stages - Class 1",
+   "label": "2.1 stage race",
+   "race_years": 1067,
+   "home_wins": 297,
+   "home_share": 0.2784,
+   "ci_low": 0.2523,
+   "ci_high": 0.306
+  },
+  {
+   "classification": "CC - Continental Championships",
+   "label": "Continental championships",
+   "race_years": 427,
+   "home_wins": 119,
+   "home_share": 0.2787,
+   "ci_low": 0.2383,
+   "ci_high": 0.323
+  },
+  {
+   "classification": "2.HC - Stages - Hors Class",
+   "label": "2.HC stage race",
+   "race_years": 286,
+   "home_wins": 68,
+   "home_share": 0.2378,
+   "ci_low": 0.1921,
+   "ci_high": 0.2904
+  },
+  {
+   "classification": "2.UWT - Stages - UCI WorldTour",
+   "label": "2.UWT stage race",
+   "race_years": 270,
+   "home_wins": 51,
+   "home_share": 0.1889,
+   "ci_low": 0.1467,
+   "ci_high": 0.2398
+  },
+  {
+   "classification": "1.HC - 1 day - Hors Class",
+   "label": "1.HC one-day",
+   "race_years": 188,
+   "home_wins": 52,
+   "home_share": 0.2766,
+   "ci_low": 0.2176,
+   "ci_high": 0.3445
+  },
+  {
+   "classification": "1.UWT - 1 day - UCI WorldTour",
+   "label": "1.UWT one-day",
+   "race_years": 155,
+   "home_wins": 26,
+   "home_share": 0.1677,
+   "ci_low": 0.1171,
+   "ci_high": 0.2344
+  },
+  {
+   "classification": "2.Ncup - Stages - Class Nations' Cup",
+   "label": "2.Ncup stage race",
+   "race_years": 154,
+   "home_wins": 21,
+   "home_share": 0.1364,
+   "ci_low": 0.0909,
+   "ci_high": 0.1995
+  },
+  {
+   "classification": "1.2U - 1 day - Class 2 - U23",
+   "label": "1.2U one-day",
+   "race_years": 127,
+   "home_wins": 55,
+   "home_share": 0.4331,
+   "ci_low": 0.3501,
+   "ci_high": 0.52
+  },
+  {
+   "classification": "CM - UCI World Championships",
+   "label": "World championships",
+   "race_years": 120,
+   "home_wins": 7,
+   "home_share": 0.0583,
+   "ci_low": 0.0285,
+   "ci_high": 0.1155
+  },
+  {
+   "classification": "2.2U - Stages - Class 2 - U23",
+   "label": "2.2U stage race",
+   "race_years": 98,
+   "home_wins": 23,
+   "home_share": 0.2347,
+   "ci_low": 0.1618,
+   "ci_high": 0.3276
+  },
+  {
+   "classification": "1.WWT - 1 day - UCI Women’s WorldTour",
+   "label": "1.WWT one-day",
+   "race_years": 69,
+   "home_wins": 9,
+   "home_share": 0.1304,
+   "ci_low": 0.0702,
+   "ci_high": 0.2297
+  },
+  {
+   "classification": "JR - Regional Games",
+   "label": "JR",
+   "race_years": 67,
+   "home_wins": 16,
+   "home_share": 0.2388,
+   "ci_low": 0.1527,
+   "ci_high": 0.3533
+  },
+  {
+   "classification": "1.Ncup - 1 day - Class Nations' Cup",
+   "label": "1.Ncup one-day",
+   "race_years": 53,
+   "home_wins": 6,
+   "home_share": 0.1132,
+   "ci_low": 0.0529,
+   "ci_high": 0.2258
+  },
+  {
+   "classification": "CDM - World Cup",
+   "label": "World Cup",
+   "race_years": 52,
+   "home_wins": 6,
+   "home_share": 0.1154,
+   "ci_low": 0.054,
+   "ci_high": 0.2297
+  },
+  {
+   "classification": "2.WWT - Stages - UCI Women’s WorldTour",
+   "label": "2.WWT stage race",
+   "race_years": 33,
+   "home_wins": 11,
+   "home_share": 0.3333,
+   "ci_low": 0.1975,
+   "ci_high": 0.5039
+  },
+  {
+   "classification": "JC - Continental Games",
+   "label": "JC",
+   "race_years": 17,
+   "home_wins": 1,
+   "home_share": 0.0588,
+   "ci_low": 0.0105,
+   "ci_high": 0.2698
+  },
+  {
+   "classification": "1.Pro - 1 day - ProSeries",
+   "label": "1.Pro one-day",
+   "race_years": 16,
+   "home_wins": 4,
+   "home_share": 0.25,
+   "ci_low": 0.1018,
+   "ci_high": 0.495
+  },
+  {
+   "classification": "CPE - Autres épreuves par étapes Protour",
+   "label": "CPE",
+   "race_years": 14,
+   "home_wins": 2,
+   "home_share": 0.1429,
+   "ci_low": 0.0401,
+   "ci_high": 0.3994
+  },
+  {
+   "classification": "2.Pro - Stages - ProSeries",
+   "label": "2.Pro stage race",
+   "race_years": 12,
+   "home_wins": 3,
+   "home_share": 0.25,
+   "ci_low": 0.0889,
+   "ci_high": 0.5323
+  },
+  {
+   "classification": "2.CH - Historic Class",
+   "label": "2.CH",
+   "race_years": 11,
+   "home_wins": 0,
+   "home_share": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.2588
+  },
+  {
+   "classification": "JO - Olympic Games",
+   "label": "JO",
+   "race_years": 8,
+   "home_wins": 1,
+   "home_share": 0.125,
+   "ci_low": 0.0224,
+   "ci_high": 0.4709
+  },
+  {
+   "classification": "AU1 - Autres épreuves d'une journée Protour",
+   "label": "AU1",
+   "race_years": 7,
+   "home_wins": 1,
+   "home_share": 0.1429,
+   "ci_low": 0.0257,
+   "ci_high": 0.5131
+  },
+  {
+   "classification": "1.CH - Historic Class",
+   "label": "1.CH",
+   "race_years": 5,
+   "home_wins": 0,
+   "home_share": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.4345
+  },
+  {
+   "classification": "JOJ - Youth Olympic Games",
+   "label": "JOJ",
+   "race_years": 4,
+   "home_wins": 0,
+   "home_share": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.4899
+  },
+  {
+   "classification": "MNM - MNM",
+   "label": "MNM",
+   "race_years": 1,
+   "home_wins": 0,
+   "home_share": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.7935
+  }
+ ],
+ "overall": {
+  "race_years": 6925,
+  "home_wins": 2378,
+  "home_share": 0.3434
+ },
+ "model": {
+  "target": "home win = winner_country == race location country",
+  "excluded": [
+   "CN - National Championships"
+  ],
+  "n_rows": 6925,
+  "n_train": 5278,
+  "n_test": 1647,
+  "train_years": "2010-2017",
+  "test_years": "2018-2020",
+  "base_rate_train": 0.359,
+  "base_rate_test": 0.2933,
+  "brier_model_test": 0.20039,
+  "brier_null_test": 0.21159,
+  "logloss_model_test": 0.58863,
+  "logloss_null_test": 0.61474,
+  "auc_test": 0.6248,
+  "brier_model_train": 0.21415,
+  "brier_null_train": 0.23013,
+  "reference_class": "2.2 - Stages - Class 2",
+  "coefficients": {
+   "intercept": -0.7113,
+   "year (per 5y)": -0.0333,
+   "women's race": -0.5356,
+   "Junior": 0.1981,
+   "Under 23": -0.2375,
+   "class: 1.2 - 1 day - Class 2": 0.8508,
+   "class: 1.1 - 1 day - Class 1": 0.8319,
+   "class: 2.1 - Stages - Class 1": -0.1926,
+   "class: CC - Continental Championships": 0.0045,
+   "class: 2.HC - Stages - Hors Class": -0.4501,
+   "class: 2.UWT - Stages - UCI WorldTour": -0.7536,
+   "class: 1.HC - 1 day - Hors Class": -0.1437,
+   "class: 1.UWT - 1 day - UCI WorldTour": -0.7805,
+   "class: 2.Ncup - Stages - Class Nations' Cup": -1.1002
+  },
+  "ridge": 1e-06,
+  "brier_improvement_pct": 5.3
+ }
+}

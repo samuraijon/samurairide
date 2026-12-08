@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import { median, cleanName } from '../../lib/tour';
+import { linear } from '../../lib/svg';
+import raw from '../../../data/derived/tour-speed-era.json';
+
+interface Row {
+  year: number;
+  rider: string;
+  speed_kmh: string;
+  published_period: string;
+  published_asymptote_kmh: string;
+  in_published_window: string;
+}
+
+const rows = (raw as Row[]).map((r) => ({
+  year: r.year,
+  rider: r.rider,
+  speed: Number(r.speed_kmh),
+  period: r.published_period,
+  asymptote: r.published_asymptote_kmh ? Number(r.published_asymptote_kmh) : null,
+  inWindow: r.in_published_window === 'yes',
+}));
+
+const W = 960;
+const M = { l: 58, r: 24 };
+const x = linear(1900, 2032, M.l, W - M.r);
+const y = linear(22, 46, 404, 34);
+
+const medP3 = median(rows.filter((r) => r.year >= 1960 && r.year <= 1992).map((r) => r.speed));
+const medP4 = median(rows.filter((r) => r.year >= 1993 && r.year <= 2008).map((r) => r.speed));
+const after = rows.filter((r) => r.year > 2008);
+const medAfter = median(after.map((r) => r.speed));
+const nAfter = after.length;
+
+const yTicks = [24, 28, 32, 36, 40, 44];
+const xTicks = [1920, 1940, 1960, 1980, 2000, 2020];
+
+const values = rows.map((r) => ({
+  label: `${r.year} · ${cleanName(r.rider)}`,
+  value:
+    r.asymptote === null
+      ? `${r.speed.toFixed(2)} km/h`
+      : `${r.speed.toFixed(2)} km/h · published ${r.period} asymptote ${r.asymptote.toFixed(2)}`,
+}));
+---
+
+<Base
+  title="The published speed plateau, and the Tour since 2008"
+  description="Tour de France winning speed 1903–2026 against the period plateaus published by El Helou et al. (2010): 37.85 km/h for 1960–1992 and 40.26 km/h for 1993–2008."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-006 · Racing &amp; events</p>
+      <h1>The step was real. The Tour has climbed past it.</h1>
+      <p class="lede">
+        A 2010 peer-reviewed study fitted two plateaus to 116 years of European racing: 37.85 km/h
+        for 1960–1992, then 40.26 km/h after the 1993 break. The Tour's own winners follow the
+        same step — and since 2008 they have run above the second plateau, not inside it.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-006"
+      data-dt="DT-009"
+      data-source-id="SRC-011"
+      data-licence="cited figures (SRC-011) + CC BY-SA 4.0 (DT-001)"
+      data-n="98"
+      kicker="1903–2026 · 98 editions · two published asymptotes"
+      title="Tour winner speed, against the published era plateaus"
+      source="El Helou, Berthelot, Thibault, Tafflet, Nassif, Campion, Hermine & Toussaint (2010), Journal of Sports Sciences 28(7):789–796, DOI 10.1080/02640411003739654"
+      sourceUrl="https://doi.org/10.1080/02640411003739654"
+      licence="Cited figures only, no table or figure reproduced; our series CC BY-SA 4.0"
+      n={98}
+      method={`Tour winner speed is recomputed as distance ÷ time from the as-ran series in DT-001, never copied. The two horizontal segments are the published period-3 (1960–1992) and period-4 (1993–2008) asymptotic mean speeds: 37.85 and 40.26 km/h. Medians of the Tour series in the same windows: ${medP3.toFixed(2)} (1960–92, n=33) and ${medP4.toFixed(2)} (1993–2008, n=9).`}
+      dataDate="2026-07-26"
+      caveat={`<b>The asymptotes are not Tour forecasts.</b> They are model estimates for the mean of eleven European races' top ten riders, so they describe a level, not this race. The comparison tests the shape of the step, not the study's fit. The 1999–2005 editions have no winner in the source, which is why the 1993–2008 window holds only nine points here.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} 440`}
+        role="img"
+        aria-label={`Tour de France winning speed from 1903 to 2026. The published 1960–1992 plateau is 37.85 kilometres per hour and the 1993–2008 plateau is 40.26. The Tour winners' median was ${medP3.toFixed(1)} in the first window and ${medP4.toFixed(1)} in the second; after 2008 the median is ${medAfter.toFixed(1)} across ${nAfter} editions.`}
+      >
+        {yTicks.map((t) => (
+          <g>
+            <line class="grid" x1={M.l} x2={W - M.r} y1={y.at(t)} y2={y.at(t)} />
+            <text x={M.l - 10} y={y.at(t) + 4} text-anchor="end">{t}</text>
+          </g>
+        ))}
+        <line class="axis" x1={M.l} x2={W - M.r} y1={y.at(22)} y2={y.at(22)} />
+        <text class="axis-title" x={M.l} y={y.at(46) - 14}>Winning speed (km/h)</text>
+
+        <line class="grid" x1={x.at(2008)} x2={x.at(2008)} y1={y.at(22)} y2={y.at(46)} stroke-dasharray="2 5" />
+        <text class="annotation-muted" x={x.at(2008) + 8} y={y.at(45.2)}>study ends 2008</text>
+
+        <line class="trend" x1={x.at(1960)} x2={x.at(1992)} y1={y.at(37.85)} y2={y.at(37.85)} stroke-dasharray="7 5" />
+        <text class="annotation-muted" x={x.at(1960) + 4} y={y.at(37.85) - 8}>37.85 · published plateau, 1960–1992</text>
+
+        <line class="trend" x1={x.at(1993)} x2={x.at(2008)} y1={y.at(40.26)} y2={y.at(40.26)} stroke-dasharray="7 5" />
+        <text class="annotation-muted" x={x.at(1993) + 4} y={y.at(40.26) - 8}>40.26 · published plateau, 1993–2008</text>
+
+        <line class="axis" x1={x.at(2009)} x2={x.at(2026)} y1={y.at(medAfter)} y2={y.at(medAfter)} stroke-dasharray="1 4" />
+        <text class="annotation" x={x.at(2026)} y={y.at(medAfter) + 18} text-anchor="end">
+          2009–2026 median {medAfter.toFixed(2)}
+        </text>
+
+        {rows.map((r) => (
+          <circle
+            class="dot"
+            cx={x.at(r.year)}
+            cy={y.at(r.speed)}
+            r={r.inWindow ? 3.2 : 2.8}
+            opacity={r.inWindow ? 0.95 : 0.7}
+          >
+            <title>{`${r.year} · ${cleanName(r.rider)} · ${r.speed.toFixed(2)} km/h`}</title>
+          </circle>
+        ))}
+
+        {xTicks.map((t) => (
+          <text x={x.at(t)} y={y.at(22) + 22} text-anchor="middle">{t}</text>
+        ))}
+        <text class="axis-title" x={W - M.r} y={y.at(22) + 22} text-anchor="end">Year</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What this chart can and cannot settle</h2>
+      </div>
+      <div class="prose">
+        <h3>What it supports</h3>
+        <p>
+          The 1993 break is not an artefact of eleven races chosen by one research group. The Tour's
+          own winners show the same crossing: a median of {medP3.toFixed(2)} km/h in 1960–1992,
+          {medP4.toFixed(2)} in 1993–2008, and {medAfter.toFixed(2)} across the {nAfter} editions
+          since. A finding reproduced on a different series is a finding; one that lives only in its
+          own dataset is a fit.
+        </p>
+        <h3>The competing explanation</h3>
+        <p>
+          Speed is distance over time, and the Tour has shortened. The 2026 route lost 74.7 km
+          mid-race, and the average course since 2009 is thousands of kilometres shorter than the
+          1920s. Some of the post-2008 rise is a denominator. The article's own figures make the
+          same point: its authors note a 11.3% speed reduction expected from the longer 1990s
+          courses — and record an improvement instead.
+        </p>
+        <h3>What would falsify the reading</h3>
+        <p>
+          A change-point test on the 2009–2026 window that finds no level shift, or a return of the
+          median below 40.26 for several consecutive editions once the as-ran distance is held
+          roughly constant. Neither has happened yet. What this chart does not measure is effort,
+          power, equipment or doping: a faster winning ride is not a stronger rider.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/home-wins/">Do locals win local races? →</a>
+    </div>
+  </div>
+</Base>
