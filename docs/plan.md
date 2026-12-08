@@ -33,6 +33,7 @@ status and its blocker is here. The QMS is in `docs/qms/`; releases are in
 | 2026-12-08 | `627d0ad` | Recorded the saved-plan commit | blocked — origin added later, no credential |
 | 2026-12-08 | `5b30f73` | GitHub remote, `qms:push`, REG-21 ledger, D-021 | **blocked — no credential**; attempt recorded in REG-21 §4 |
 | 2026-12-08 | `9d31ff2` | Recorded the push setup in the plan and QMS | **blocked — no credential** |
+| 2026-12-08 | `f2977ff` | API publish path measured; credential path proved against GitHub; docs corrected | **blocked — no credential**; 13.66 MB transport limit recorded |
 
 Rows are added here as each iteration closes; the authoritative per-push record is REG-21, which
 is written by the push step itself rather than by hand.
