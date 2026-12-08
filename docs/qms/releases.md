@@ -14,6 +14,7 @@ Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links 
 |---|---|---|---|---|---|---|---|---|---|
 | R-001 | 2026-12-07 | working tree (pre-deploy) | 101 | pass — 0 errors, 0 warnings | pass | 18,432 checked, 0 broken | pass, 1 redirect stub skipped | Jon | QMS v1.0 + audit closure: 11 active sources, all cited; six cards verified (REG-12) |
 | R-002 | 2026-12-08 | 68d1ebd (record follows) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | P4/P5: Calpe + Girona cards, cost receipt, reach rings, photo gate; render pass repaired six layout defects (REG-12) |
+| R-003 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Source grades A/B/C, overdue enforcement, REG-20 discovery sweep and question queue; 39 controlled documents |
 
 ## R-001 detail
 
@@ -64,3 +65,20 @@ overflow and no broken images. Details and the dated remainder are in REG-12, 8 
 Girona routes lack an extract; `/when/` and `/riding-weather/` still resolve as pages until the
 host provides 301s; P5's schematic/scatter/OG/then-now modules, P6's OCR and Échappée import,
 P7/P8's hosting and accounts, R-16's licence, and all first-hand data remain open and dated.
+
+## R-003 detail
+
+**Gate.** 14 active sources, 3 pending, all graded A/B/C; 14/14 cited. 7 A-grade catalogues
+due within 30 days (next 2027-01-07), 0 overdue. 39 controlled documents in 33 files; 17 risks.
+`qms:check` exit 0, no errors and no warnings.
+
+**Refresh control.** The gate computes every active source's next review from `accessed` plus
+its grade cadence and fails when overdue. `bun run qms:refresh` is the monthly worklist and
+exits non-zero on overdue. The negative test aged S-001 to 2025-12-01: the gate failed with an
+overdue error at 2026-03-01 and the report exited 1; the date was restored and the gate
+reopened. REG-20 records the monthly sweep, candidate log and Q-001–Q-007.
+
+**Known limitation at release.** The schedule is automatic; the fetch and the discovery sweep
+are still a human monthly run because the repo has no cron or crawler. The first sweep is
+scheduled 2027-01-08 and has not run. Pending sources are not enforced until a page relies on
+them.

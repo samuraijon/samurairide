@@ -182,3 +182,37 @@ schematic, climb scatter, OG route cards and then/now pairs are not built (the s
 hold until 20 verified profiles, then/now needs ridden photographs); P6's OCR and Échappée
 import need the scans and the URL/licence decision; P7/P8 need hosting and ad/affiliate
 accounts; R-16's font licence is unconfirmed; no stay, field note or ridden line exists.
+
+## 2026-12-08 — source grades, refresh enforcement and the discovery queue
+
+**What changed.** Every REG-01 entry now carries a data grade: **A** monthly (publisher route
+catalogues and figures a reader acts on), **B** quarterly (OSM/SRTM geometry, climate, transfer
+notes), **C** annual (photo licences, archival leads). `GRADE_MONTHS` in
+`src/data/sources.ts` is the machine-readable cadence; REG-20 explains the ranking and records
+what a refresh means for each data family.
+
+The release gate now computes `accessed + cadence` for every active source and **fails when one
+is overdue**. `bun run qms:refresh` prints the worklist — ID, grade, last read, next due, days
+left — and exits non-zero on an overdue entry, so it can become the monthly job without a
+scheduler. Sources due within 30 days are listed, not blocking; pending sources are reported but
+not enforced until a page relies on them.
+
+**Discovery, not just freshness.** REG-20 adds a monthly sweep (official catalogues, open-data
+portals, OSM route changes, federations, one place outside the current five), a dated candidate
+log ranked with PR-01 §2, and a questions queue Q-001–Q-007 for the gaps a sweep or audit
+raises. A candidate enters REG-01 as `pending`; a lead never becomes evidence.
+
+**Negative test.** S-001 was temporarily dated 2025-12-01. The gate failed with
+`REG-01 S-001: review overdue since 2026-03-01 (grade B, every 3 month(s))`, and
+`qms:refresh` exited 1 with 282 days overdue. The date was then restored to 2026-12-07 and the
+gate reopened. Enforcement is not a claim in prose.
+
+**Gate result.** `bun run qms:check` exit 0 with 39 controlled documents in 33 files, 14 active
+sources all cited, 17 risks, 7 sources due within 30 days (the A-grade catalogues, next
+2027-01-07), 0 overdue.
+
+**What is not done, dated 2026-12-08.** The schedule is automatic; the fetch is not. There is no
+cron, queue or crawler in the repo, so the monthly run stays a human task started by
+`qms:refresh`. The first discovery sweep is scheduled 2027-01-08 and has not run; the Q-queue is
+seeded from known gaps, not from a sweep. A future scheduler must run the recorded script and
+checklist, not an unlogged crawler.

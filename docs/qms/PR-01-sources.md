@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | Document | PR-01 |
-| Version | 1.0 |
+| Version | 1.1 |
 | Owner | Jon |
-| Last reviewed | 2026-12-07 |
+| Last reviewed | 2026-12-08 |
 | Next review | 2027-12-07 |
-| Records | REG-01 (`src/data/sources.ts`), REG-08 for imports |
+| Records | REG-01 (`src/data/sources.ts`), REG-08 for imports, REG-20 for refresh and discovery |
 
 ## 1. Purpose
 
@@ -62,7 +62,29 @@ the page must say it was not confirmed from here.
 Sources are never deleted. Set `retired: true` and add one line in `usedFor` explaining why.
 A page citing a retired source fails the gate until it is re-sourced.
 
-## 7. Records
+## 7. Refresh cadence
 
-- REG-01 — every entry, with licence and access date.
-- Gate output — the check that every cited URL is registered.
+Every source carries a data grade, and the grade sets its review interval: **A** monthly,
+**B** quarterly, **C** annually (REG-20 §1). The next date is computed from `accessed` plus the
+cadence; it is not typed into a second table.
+
+- `bun run qms:refresh` prints the worklist: ID, grade, last read, next due, days left.
+- `bun run qms:check` **fails** when an active source is past its due date. The only valid fixes
+  are to re-read it and update `accessed`, or to retire it with a reason.
+- A source due within 30 days is reported, not blocking. Pending sources are reported but not
+  enforced until a page relies on them.
+- Moving `accessed` without reading the source is a false record and is treated as an NC-A.
+
+## 8. Discovery
+
+Once a month, after the refresh worklist, run the sweep in REG-20 §4: official catalogues,
+open-data portals, OSM route changes, federations and one place outside the current five. Log
+every candidate with its PR-01 rank and decision before it touches the register. Accepted
+candidates enter REG-01 as `pending`; a question they raise goes in REG-20 §5, not into a page.
+No lead becomes evidence without a publisher re-source.
+
+## 9. Records
+
+- REG-01 — every entry, with licence, grade and access date.
+- REG-20 — the schedule, each discovery sweep, candidates and the questions queue.
+- Gate output — the check that every cited URL is registered and every source is current.

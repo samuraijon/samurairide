@@ -2,9 +2,9 @@
 
 | Document | QM-01 |
 |---|---|
-| Version | 1.1 |
+| Version | 1.2 |
 | Owner | Jon |
-| Last reviewed | 2026-12-07 |
+| Last reviewed | 2026-12-08 |
 | Next review | 2027-12-07 |
 | Based on | ISO 9001:2015, used as a design pattern, not a certificate |
 
@@ -36,7 +36,7 @@ Published in plain language on `/about/`. It is a promise to the reader, not a s
 
 | # | Process | Procedure | Record |
 |---|---|---|---|
-| P1 | Source acquisition and control | PR-01 | REG-01 |
+| P1 | Source acquisition, control and refresh | PR-01 | REG-01, REG-20 |
 | P2 | Production | WI-01 | draft + claims |
 | P3 | Verification | PR-02 | FRM-01 |
 | P4 | Design and build | PR-09, PR-07 | build log |
@@ -78,7 +78,7 @@ Interfaces between processes: REG-14 §4.
 | 8.5.5 | Post-delivery activities | PR-04 (corrections) |
 | 8.6 | Release of products | PR-03, REG-07 |
 | 8.7 | Nonconforming outputs | PR-04, REG-06 |
-| 9.1.1 | Monitoring, measurement, analysis | REG-09, the gates |
+| 9.1.1 | Monitoring, measurement, analysis | REG-09, REG-20, the gates |
 | 9.1.2 | Customer satisfaction | PR-10 §5, REG-17 |
 | 9.1.3 | Analysis and evaluation | REG-09 review log |
 | 9.2 | Internal audit | PR-05, REG-19 |
@@ -90,7 +90,8 @@ Interfaces between processes: REG-14 §4.
 ## 5. The gates
 
 ```bash
-bun run qms:check     # sources, licences, citations both ways, claim lint, staleness
+bun run qms:check     # sources, licences, citations both ways, claim lint, refresh due dates
+bun run qms:refresh   # the monthly source worklist by grade (REG-20)
 bun run build         # schema, rendering
 bun run check:links --internal-only
 bun run qms:a11y      # structural accessibility
@@ -137,6 +138,8 @@ Numbering, versioning and withdrawal: PR-12.
 |---|---|---|
 | Gate | every release | REG-07 |
 | KPI row | monthly | REG-09 |
+| Source refresh | monthly / quarterly / annual by grade | REG-20 |
+| Discovery sweep | monthly | REG-20 §4 |
 | Document reviews | per REG-04 | PR-12 |
 | Internal audit | quarterly | REG-19 |
 | Management review | twice a year | FRM-05 |
