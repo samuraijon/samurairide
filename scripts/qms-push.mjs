@@ -24,6 +24,8 @@
  *
  * Environment:
  *   GITHUB_TOKEN   optional fine-grained token with Contents: read and write
+ *                  (GH_TOKEN and GITHUB_PAT are accepted as aliases, so whichever name the
+ *                  environment offers is used; nothing is ever written to disk)
  *   QMS_REMOTE     remote name (default: origin)
  *   QMS_BRANCH     remote branch (default: main)
  */
@@ -34,7 +36,7 @@ const REMOTE = process.env.QMS_REMOTE || 'origin';
 const BRANCH = process.env.QMS_BRANCH || 'main';
 const LEDGER = 'docs/qms/registers/pushes.md';
 const checkOnly = process.argv.includes('--check') || process.argv.includes('--dry-run');
-const token = (process.env.GITHUB_TOKEN || '').trim();
+const token = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || process.env.GITHUB_PAT || '').trim();
 const REMOTE_REF = `refs/heads/${BRANCH}`;
 
 const fail = (message) => {
@@ -85,7 +87,7 @@ if (checkOnly) {
   console.log(`  local HEAD   ${short}`);
   console.log(`  remote tip   ${before ? before.slice(0, 7) : 'unreadable (no credential for this remote)'}`);
   console.log(`  ahead        ${ahead ?? 'unknown'} commit(s)`);
-  console.log(`  credential   ${token ? 'GITHUB_TOKEN from the environment' : 'none in the environment — git falls back to helpers/SSH'}`);
+  console.log(`  credential   ${token ? 'token from the environment' : 'none in the environment — git falls back to helpers/SSH'}`);
   console.log(`  ledger       ${LEDGER}`);
   const ready = Boolean(before) && ahead === '0';
   console.log(`\n  status       ${ready ? 'nothing to push' : 'ready to push when a credential is available'}`);
