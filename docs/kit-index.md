@@ -103,6 +103,6 @@ The **tag and discipline legends** turn 298 opaque letter codes into a classific
 
 **Men and women look almost identical on colour churn** — 2.00 distinct dominant colours per team across 21 men's teams against 2.07 across 14 women's teams. Women's jersey colours: Navy 12, Orange 8, Purple 7, Pink 7, White 4.
 
-**Verification is honest about itself**: 54 records, of which 5 are marked *caution* or *provisional* — including one brand flagged as a print-on-demand shop rather than a kit maker, and two closures dated (Kitsbow, Apr 2023; Machines for Freedom, Feb 2023).
+**Verification is honest about itself**: 54 records — 40 fully verified, **12 provisional, 2 caution**. The caution flags include one brand that looks like a print-on-demand shop rather than a kit maker; closures are dated where known (Kitsbow, Apr 2023; Machines for Freedom, Feb 2023).
 
-**Price pairs are the cleanest comparison in the set**: the premium item costs between 1.6× and 3.9× the value alternative in every category (gilet 3.9×, jersey 2.0×, socks 2.5×).
+**Price pairs are the cleanest comparison in the set**: the premium item costs between **1.91× and 3.88×** the value alternative in every one of the eight categories — widest on the gilet (3.88×), narrowest on bib shorts (1.91×), with the jersey at 2.00×.
