@@ -35,3 +35,35 @@ So this file is a **branch specification and a method citation**, not a dataset.
 5. `deal_survival.csv` — K6; start and end year per deal, with censoring for deals still running.
 
 Only (5) has genuine censoring in this project. Riders never did — winner-only data cannot support a survival curve — but deals can, so the Kaplan–Meier in this branch is real.
+
+---
+
+## Recovered data (2026-12-07)
+
+The markdown export carried no rows, so the artefact was opened in a signed-in browser and its data literals extracted from the frame. What now exists:
+
+| Table | Rows | Contents |
+|---|---|---|
+| `kit-brands.csv` | **298** | brand, country, tag code, disciplines, founding year |
+| `kit-team-suppliers.csv` | 40 | 2026 supplier per team: 18 men's WT, 14 women's WT, 8 other |
+| `kit-deals.csv` | **70** | deal per team lineage: brand, start year, end year, source key, uncertainty flag |
+| `kit-team-colours.csv` | 72 | dominant colour per team-season span, 21 teams, 2010–2027 |
+| `kit-owners.csv` | 19 | parent group → brands |
+| `kit-listed.csv` | 7 | listed owner, ticker, exchange, quote symbol |
+| `kit-prices.csv` | 8 | flagship jersey RRP by year |
+| `kit-shops.csv` | 14 | shop census: catalogue size and jersey/bib price quantiles, read 15 Nov 2026 |
+| `kit-milestones.csv` | 15 | skinsuit and fabric/rule milestones, 2006–2027 |
+
+Raw evidence: `data/raw/kit-index/core.json` and `brands.txt`. Parser: `scripts/kit_index_parse.py`.
+
+### What the numbers already say
+
+- **18 suppliers dress 32 WorldTeams** — and the most-dressed brand is **Gobik with 4** (Ineos, Movistar, FDJ United, plus Picnic). No brand is close to dominant: **HHI 645** on this sample, well under the 1,500 "unconcentrated" line. Read it as a statement about 32 teams, not about the market.
+- **70 deals, 23 still running in 2026.** Those 23 are right-censored: they have not ended, so they contribute exposure but no event. That is what makes a Kaplan–Meier here honest rather than decorative.
+- **10 of 70 deals carry an uncertainty flag** — start or end year not firmly sourced. They stay visible and flagged rather than being rounded to a tidy year.
+
+### Caveats carried forward
+
+1. Colour spans marked without a source key are **editorial** in the original index and must be drawn dotted, never as measured.
+2. Tag and discipline letters (`PCM`, `rgm`, `XBCD`…) are the index's own codes with no published key; they are stored verbatim, not interpreted.
+3. The shop censuses are **five quantiles per brand**, not raw products. Distribution tests on them are approximations and must say so.
