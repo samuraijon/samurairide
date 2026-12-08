@@ -8,6 +8,7 @@
  * Run: node scripts/qms-check.mjs
  */
 
+import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -180,6 +181,18 @@ if (!exists(ncPath)) {
     if (!['minor', 'major'].includes(row.severity)) fail('R9', `${row.id}: severity must be minor|major`);
   }
   note(`R9 checked ${csvRows(ncPath).length} nonconformities`);
+}
+
+// ---------------------------------------------------------------------------
+// Rule 10: the plan's status figures match the files
+// ---------------------------------------------------------------------------
+// §27 exists to stop the plan overstating what it holds. It was hand-typed and
+// got three counts wrong, so the block is generated and compared here instead.
+try {
+  const out = execSync('python3 scripts/project_figures.py --check', { encoding: 'utf8' }).trim();
+  note(`R10 ${out}`);
+} catch (e) {
+  fail('R10', (e.stdout || e.message || '').toString().trim().split('\n').pop() || 'plan figures do not match the files');
 }
 
 // ---------------------------------------------------------------------------

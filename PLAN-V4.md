@@ -21,6 +21,7 @@
 | 8 | 2026-12-07 | Kit Index branch §24, results and physiology datasets §25 | Owner supplied the kit encyclopedia | CR-004, AUD-003 |
 | 9 | 2026-12-07 | §26 kit image archive: store the file, not just the hex | Primary colour alone cannot answer a secondary-colour question | CR-005 |
 | 10 | 2026-12-07 | §27 status by branch, §28 gap register | The plan described intent; nothing stated what is actually held | CR-006, AUD-004 |
+| 10.1 | 2026-12-07 | §27 figures generated; GR-013–015 added after AUD-004 | AUD-004 found three wrong counts and three missing gaps | AUD-004 |
 
 ---
 
@@ -633,19 +634,40 @@ The request was for stage winners, placements, and ride-level data (heart rate, 
 
 ## 27. Where the project actually is
 
-The plan above describes what the site should be. This section states what exists, because the two had drifted: 43 studies were catalogued against 3 charts built, and 22 Kit Index tables were held against 0 charts drawn from them.
+> **The §15 gate cannot pass while `NC-004` is open.** §15 requires a commit *and a push* every pass. There is no remote, and `scripts/qms-check.mjs` implements rules 1–4, 6, 8 and 9 only — it has no remote check, so "gate PASS" in any log so far means *qms-check passed*, never *the release gate passed*. This is stated here, above the numbers, because a green tick that means less than it appears to is worse than a red one.
 
-| Branch | Held | Not held | Charts |
+Every figure below is computed by `scripts/project_figures.py` and compared against this block by `qms-check` rule 10. A hand-typed version of this table claimed 2,355 kit rows when the manifests said 860; the point of generating it is that the same drift cannot recur silently.
+
+<!-- FIGURES:BEGIN -->
+| Measure | Value | Read from |
+|---|---|---|
+| Tour de France editions held | **98** | `data/derived/tour-winners.csv` |
+| Pro race editions 2017–2023 | **8,094** | `data/derived/corpus.csv` |
+| …of which have results | **6,378** | `data/derived/corpus.csv` |
+| Kit Index tables held | **22** | the two manifests |
+| Kit Index rows held | **860** | the two manifests |
+| Measured jersey palettes (one hex each) | **103** | `data/derived/kit-colours.csv` |
+| Kit images archived and measured | **6** | `data/derived/kit-images.csv` |
+| Palette measurements (8 per image) | **48** | `data/derived/kit-palettes.csv` |
+| Charts published | **3** | `data/charts.csv` |
+| Sources registered | **10** | `data/register.csv` |
+| Statutory filings registered | **2** | `data/register.csv` |
+| Files inside the GPX deposit zip | **8,093** | `data/raw/ugent/gpx_files.zip` |
+| …of which are GPX | **8,092** | `data/raw/ugent/gpx_files.zip` |
+<!-- FIGURES:JSON {"charts": 3, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "sources": 10, "tour_editions": 98} -->
+<!-- FIGURES:END -->
+
+Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is three charts against a catalogue of forty-three**. The plan has been describing intent; this table describes assets.
+
+| Branch | Held | Missing | Charts |
 |---|---|---|---|
-| Tour history (1903–2026) | `DT-001`, 98 editions, winners, age, speed | team-level depth, prize money per rider | **3** (CH-001–003) |
-| Pro race corpus 2017–2023 | `DT-003`, 8,094 editions, 6,378 with results | anything before 2017 | 0 |
-| Kit Index | `DT-004`/`DT-006`, 22 tables, 2,355 rows | 6 of 298 brand images; 8 of 44 team suppliers unknown | 0 |
-| Kit colours | `DT-002` (103 hex), `DT-005` (6 images × 8 colours) | full Commons crawl | 0 |
-| Team finances | 3 filings identified, 1 turnover figure | parsed accounts for all WorldTeams | 0 |
-| Routes / geography | 8,093 GPX in the deposit (unopened) | bbox, point counts, gradients | 0 |
-| Results 1903–2016 | Wikipedia winners only | placements | 0 |
-
-**Execution is 3 charts against a catalogue of 43.** Any "the site is built" claim is false at that ratio, and §15's gate cannot pass on intent.
+| Tour history | winners, age, speed for every edition | team depth, prize money per rider | 3 |
+| Pro race corpus | editions and courses, 2017–2023 | everything before 2017 | 0 |
+| Kit Index | brands, deals, colours, prices, ownership | most brand images; some team suppliers | 0 |
+| Kit colours | one measured hex per jersey, plus a handful of full palettes | the full Commons crawl | 0 |
+| Team finances | filings identified and registered | parsed accounts for all WorldTeams | 0 |
+| Routes | the deposit's GPX files, unopened | bounding boxes, point counts, gradients | 0 |
+| Results before 2017 | winners only | placements | 0 |
 
 ---
 
@@ -663,9 +685,13 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-006** | Course geometry starts 2017; nothing before. | Not closable by licence — documented in `docs/data/ugent-corpus.md`. | accepted limit |
 | **GR-007** | Placements before 2010 not held. | UCI 2010–2020 set fetched, hashed, registered. | open |
 | **GR-008** | No predictive model. | Model trained on held data with a stated error and a null baseline. | blocked on GR-007 |
-| **GR-009** | 3 of 43 catalogued studies executed. | Each published study has a chart record and a page. | open |
+| **GR-009** | 3 of 43 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | open |
 | **GR-010** | Colour spans without a source key are editorial, and nothing enforces how they are drawn. | Chart grammar forbids solid fill without a source key; check enforces it. | open |
 | **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | open |
-| **GR-012** | No automation for the kit crawl; each pass is manual and partial. | A paced runner completes the category list unattended. | open |
+| **GR-012** | No automation for the kit crawl; each pass is manual and partial. | One unattended run of the three Commons categories completes with zero unrecorded skips and writes a manifest row per file. | open |
+
+| **GR-013** | **§21 R0–R5 is absent from this register.** The 840-page restoration — remote, deposit re-acquisition, route pipeline with its 0.40 km median tolerance, page rebuild, curation, gates — has no entry, so "all gaps closed" could read as true with the rebuild untouched. | R0–R5 each have a completion artefact: R0 a push, R2 a route table passing the tolerance, R3 pages that build. | open |
+| **GR-014** | Raw data has no mirror off this worktree (`§22`, `CA-005`). The original loss was uncommitted work; the mirror is still unbuilt. | A raw file deleted from the worktree is restored from the mirror and its sha256 matches the register. | open |
+| **GR-015** | The PCS licence question (`§19.5`) is untracked, and GR-007 depends on it: the 2010–2020 set covers 2010–2020, while pre-2010 placements need either that route or a licence decision. | A recorded decision — licensed, or explicitly out of scope — with a date and a reason. | open |
 
 **Ordering rule.** GR-004 and GR-005 come first: they convert 22 held tables into visible output and are the only gaps whose closure is purely local. GR-011 comes second because every subsequent join depends on it. GR-007 and GR-002 need the network and can wait behind them.
