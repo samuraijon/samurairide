@@ -161,7 +161,7 @@ No working official GPX for Route No. 1 was found; the portal’s FAQ points at 
 | [Turespaña · spain.info](https://www.spain.info/export/sites/segtur/.content/Folletos/folletos/Cicloturismo_ES.pdf) | National cycle-tourism brochure | PDF | © Turespaña, all rights reserved |
 | [Consell de Mallorca](https://pterritorial.conselldemallorca.es/es/plan-vias-ciclistas) | Pla de Vies Ciclistes — 16 signed routes, 1:150,000 sheets | PDF | © Consell de Mallorca, all rights reserved |
 | [Ajuntament de Palma](https://www.mobipalma.mobi/wp-content/uploads/2023/06/2023-06-05-Carriles-Bici-Plano-para-WEB.pdf) | City cycle lanes and bike parking | PDF | No reuse licence published — linked only |
-| [Vies Verdes de Girona](https://www.viesverdes.cat/es/descarregues) | Greenway maps and direct GPX downloads | GPX + PDF | CC BY-NC-SA 4.0 |
+| [Ecovies de Girona · Consorci de les Vies Verdes](https://www.ecoviesdegirona.cat/en/downloads) | Greenway maps and guides, per-route GPX | GPX + PDF | CC BY-NC-SA 4.0 |
 | [Ajuntament de Girona](https://web.girona.cat/mobilitat/bicicletes/rutes) | City day-route table | PDF | Reuse within the site’s CC terms; version unstated |
 
 ### South East Queensland

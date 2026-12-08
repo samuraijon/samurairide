@@ -116,7 +116,7 @@ owner and a place in the plan; this table is the holding area, not a second back
 | Q-005 | Which bases have a verified transfer leg suitable for the access schematic? | 2026-12-08 | open | P5, REG-01 |
 | Q-006 | Can the owner export ridden activities from StatsHunters or Strava? | 2026-12-08 | blocked — needs the owner's file | P10 |
 | Q-007 | Which new place meets the minimum-data rule first (3 routes, 2 bases, station, transfer)? | 2026-12-08 | open — first sweep | P10 |
-| Q-008 | S-011 now redirects to `ecoviesdegirona.cat`; should the register and Girona citations move to the new operator URL? | 2026-12-08 | open — probe found the move | P4, S-011 |
+| Q-008 | S-011 now redirects to `ecoviesdegirona.cat`; should the register and Girona citations move to the new operator URL? | 2026-12-08 | resolved — same consortium; register moved to its official `/en/downloads` page | P4, S-011 |
 | Q-009 | S-009 returns a 200 anti-bot page to the probe. Is there an accessible official endpoint for the Taiwan route data, or is manual re-reading the only route? | 2026-12-08 | blocked — probe is refused | P6 |
 
 ## 6. Records

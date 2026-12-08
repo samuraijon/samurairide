@@ -122,15 +122,15 @@ export const OFFICIAL_ROUTES: OfficialRoute[] = [
 
   // Girona
   {
-    publisher: 'Vies Verdes de Girona',
-    name: 'Greenways maps and GPX',
-    url: 'https://www.viesverdes.cat/es/descarregues',
-    note: 'Direct GPX downloads and PDF maps for the Girona greenways (Carrilet I and II, Ferro i Carbó, Pirinexus) with no form or login.',
+    publisher: 'Ecovies de Girona · Consorci de les Vies Verdes',
+    name: 'Greenways maps and GPX downloads',
+    url: 'https://www.ecoviesdegirona.cat/en/downloads',
+    note: 'The consortium’s official downloads: PDF maps and guides for the Girona greenways (Carrilet I and II, Ferro i Carbó, Pirinexus), plus a GPX download on each route sheet. No form or login.',
     licence: 'CC BY-NC-SA 4.0 — attribution, non-commercial, share-alike. The consortium’s terms note that commercial use and derivative works need permission.',
     region: 'Spain',
     destinations: ['girona'],
     format: 'GPX',
-    checked: '2026-12-06',
+    checked: '2026-12-08',
   },
   {
     publisher: 'Ajuntament de Girona',
