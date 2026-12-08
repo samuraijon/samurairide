@@ -15,6 +15,7 @@ highlights:
   - The cross at the Tropic of Cancer
   - Jinzun and Dulan on the final stretch
 verifiedAt: null
+startBase: hualien
 vibes: [offbeat]
 map:
   center: [23.35, 121.4]

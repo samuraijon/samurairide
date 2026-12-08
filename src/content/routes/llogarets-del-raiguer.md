@@ -25,6 +25,7 @@ highlights:
   - Circular, starting from the bay's emitting centres
 vibes: [mainstream]
 verifiedAt: '2026-12-07'
+startBase: port-de-pollenca
 ---
 
 The **A1** is the northern route for a day that is long rather than steep: 84.2 km and 679 m,

@@ -14,6 +14,7 @@ highlights:
   - Tianxiang village at the turn-around
   - The old Central Cross-Island Highway viewpoints
 verifiedAt: null
+startBase: hualien
 vibes: [hype, mainstream]
 map:
   center: [24.05, 121.6]

@@ -14,6 +14,7 @@ highlights:
   - Wenwu Temple
   - The 3 km climb over the ridge between Shuishe and Ita Thao
 verifiedAt: null
+startBase: puli
 vibes: [mainstream]
 map:
   center: [23.865, 120.915]

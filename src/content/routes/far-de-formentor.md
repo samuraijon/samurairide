@@ -25,6 +25,7 @@ highlights:
   - The Formentor lighthouse at the far end of the peninsula
 vibes: [hype, mainstream]
 verifiedAt: '2026-12-07'
+startBase: port-de-pollenca
 ---
 
 This is the Consell de Mallorca's **A2**, one of sixteen routes in the island's Pla de Vies

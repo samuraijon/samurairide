@@ -14,6 +14,7 @@ highlights:
   - The Gold Coast from the top — the brief's photograph is taken on this ridge
   - A beach finish 30 minutes from the summit
 verifiedAt: null
+startBase: gold-coast-hinterland
 vibes: [offbeat]
 map:
   center: [-27.97, 153.19]

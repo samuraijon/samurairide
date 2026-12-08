@@ -1,17 +1,18 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Map from '../../../components/Map.astro';
+import MonthGrid from '../../../components/MonthGrid.astro';
+import RouteGlyph from '../../../components/RouteGlyph.astro';
+import References from '../../../components/References.astro';
 import WikiFooter from '../../../components/WikiFooter.astro';
 import { getCollection, render } from 'astro:content';
-import type { CollectionEntry } from 'astro:content';
 import { breadcrumbs } from '../../../lib/seo';
-import {
-  activitiesInCountry,
-  basePath,
-  getBasesSafe,
-  type BaseEntry,
-} from '../../../lib/bases';
+import { activitiesInCountry, basePath, getBasesSafe, type BaseEntry } from '../../../lib/bases';
+import { getReviewsSafe } from '../../../lib/content';
 import { localInfoFor } from '../../../data/localInfo';
+import { EVENTS } from '../../../data/events';
+import { climbSummit, haversineKm, nearest, reachLabel, routeStartPoint } from '../../../lib/geo';
+import { CLIMB_GEOMETRY, routeGeometryFor } from '../../../lib/climb-geometry';
 
 export async function getStaticPaths() {
   const destinations = await getCollection('destinations');
@@ -35,20 +36,69 @@ const { Content } = await render(entry);
 
 const destinations = await getCollection('destinations');
 const dest = destinations.find((destination) => destination.id === b.destination)!;
+const d = dest.data;
 
 const allBases = (await getBasesSafe())
   .filter((base) => base.data.destination === b.destination)
   .sort((a, c) => a.data.title.localeCompare(c.data.title));
+const siblings = allBases.filter((base) => base.id !== entry.id);
 const index = allBases.findIndex((base) => base.id === entry.id);
 const previous = index > 0 ? allBases[index - 1] : null;
 const next = index >= 0 && index < allBases.length - 1 ? allBases[index + 1] : null;
 
-const routes = (await getCollection('routes'))
-  .filter((route) => route.data.destination === b.destination)
-  .sort((a, c) => a.data.difficulty - c.data.difficulty);
+const allRoutes = (await getCollection('routes')).filter(
+  (route) => route.data.destination === b.destination
+);
+
+/** The base a route starts from: explicit `startBase`, else the nearest base to its start point. */
+const routesWithBase = allRoutes.map((route) => {
+  const geometry = routeGeometryFor(route.id);
+  const point = routeStartPoint({
+    map: route.data.map,
+    ...(geometry ? { geometry } : {}),
+  });
+  const explicit = route.data.startBase;
+  const derived = point ? nearest(point, allBases) : undefined;
+  const startBase = explicit ?? derived?.item.data.slug;
+  return {
+    route,
+    point,
+    geometry,
+    startBase,
+    derived: !explicit && Boolean(derived),
+    kmFromThisBase: point ? haversineKm([b.lat, b.lng], point) : undefined,
+  };
+});
+
+const baseRoutes = routesWithBase
+  .filter((item) => item.startBase === b.slug)
+  .sort((a, c) => a.route.data.difficulty - c.route.data.difficulty);
+
+const nearestWithRides = routesWithBase
+  .filter((item) => item.startBase && item.startBase !== b.slug && item.point)
+  .sort(
+    (a, c) =>
+      (a.kmFromThisBase ?? Infinity) - (c.kmFromThisBase ?? Infinity)
+  )[0];
+
 const climbs = (await getCollection('climbs')).filter(
   (climb) => climb.data.destination === b.destination
 );
+const climbsWithReach = climbs
+  .map((climb) => {
+    const summit = climbSummit(CLIMB_GEOMETRY[climb.id]);
+    return {
+      climb,
+      summit,
+      km: summit ? haversineKm([b.lat, b.lng], summit) : undefined,
+    };
+  })
+  .sort((a, c) => (a.km ?? Infinity) - (c.km ?? Infinity));
+const reachKm = 25;
+const climbsNear = climbsWithReach.filter((item) => item.km !== undefined && item.km <= reachKm);
+const climbsFar = climbsWithReach.filter((item) => item.km !== undefined && item.km > reachKm);
+const climbsUnplotted = climbsWithReach.filter((item) => item.km === undefined);
+
 const info = localInfoFor(b.destination);
 const detail = info?.bases?.find(
   (candidate) =>
@@ -57,12 +107,79 @@ const detail = info?.bases?.find(
 );
 const activities = activitiesInCountry(b.country);
 
+const reviews = (await getReviewsSafe()).filter(
+  (review) =>
+    review.data.destination === b.destination &&
+    !review.data.draft &&
+    (review.data.kind !== 'base' ||
+      review.data.base?.toLowerCase().includes(b.title.toLowerCase()))
+);
+
+const events = EVENTS.filter((event) => event.destination === b.destination);
+
+const airportPlaces = (d.map?.places ?? []).filter((place) => place.type === 'airport');
+const airportBase = airportPlaces[0];
+const airportKm = airportBase
+  ? haversineKm([b.lat, b.lng], [airportBase.lat, airportBase.lng])
+  : undefined;
+
+const monthNames = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+const bestMonths = d.monthScores
+  .map((score, i) => ({ score, name: monthNames[i] }))
+  .filter((month) => month.score >= 4)
+  .slice(0, 3)
+  .map((month) => month.name);
+
+const mapPlaces = [
+  { type: 'base', name: b.title, lat: b.lat, lng: b.lng, note: b.summary },
+  ...airportPlaces.map((place) => ({
+    type: 'airport',
+    name: place.name,
+    lat: place.lat,
+    lng: place.lng,
+    note: place.note,
+  })),
+  ...baseRoutes
+    .filter((item) => item.point)
+    .map((item) => ({
+      type: 'start',
+      name: item.route.data.title,
+      lat: item.point![0],
+      lng: item.point![1],
+      note: `${item.route.data.distanceKm} km · ${item.route.data.ascentM} m ascent`,
+    })),
+  ...climbsNear
+    .filter((item) => item.summit)
+    .map((item) => ({
+      type: 'climb',
+      name: item.climb.data.title,
+      lat: item.summit![0],
+      lng: item.summit![1],
+      note: `${item.climb.data.lengthKm} km · ${item.climb.data.avgGrade}% avg`,
+    })),
+];
+
+const mapLines = baseRoutes
+  .filter((item) => item.geometry)
+  .map((item) => ({
+    name: item.route.data.title,
+    line: item.geometry!.map.line as [number, number][],
+    modelled: true,
+  }));
+
 const baseMap = {
   center: [b.lat, b.lng] as [number, number],
-  zoom: 11,
-  places: [{ type: 'base', name: b.title, lat: b.lat, lng: b.lng, note: b.summary }],
+  zoom: baseRoutes.length > 1 ? 9 : 11,
+  places: mapPlaces,
+  lines: mapLines,
   line: [] as [number, number][],
 };
+
+const referenceIds =
+  b.references.length > 0 ? b.references : d.references;
 
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -70,150 +187,198 @@ const crumbs = [
   { name: dest.data.title, path: `/destinations/${dest.data.path}/` },
   { name: b.title, path: basePath(entry) },
 ];
+
 ---
 
 <Base
   title={`${b.title} — cycling base in ${b.country} | samuraibike`}
   description={b.summary}
-  noindex={b.noindex || dest.data.noindex}
+  noindex={b.noindex || d.noindex}
   ogType="article"
   jsonLd={breadcrumbs(crumbs, Astro.site)}
 >
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> / <a href="/bases/">Bases</a> /
-      <a href={`/destinations/${dest.data.path}/`}>{dest.data.title}</a> / {b.title}
+      <a href={`/destinations/${d.path}/`}>{d.title}</a> / {b.title}
     </nav>
 
-    <section class="hero" style="padding-bottom:.5rem;">
+    <header class="hero" style="padding-bottom:.5rem;">
       <p class="kicker">Base · {b.region ? `${b.region} · ` : ''}{b.country}</p>
       <h1>{b.title}</h1>
-      <p class="lede" style="max-width:64ch;">{b.summary}</p>
-      <p>
-        <a class="more" href={`/destinations/${dest.data.path}/`}>The {dest.data.title} brief →</a>
-      </p>
-      <div class="stats" style="margin-top:2rem;">
-        <div class="stat"><span class="k">Country</span><span class="v">{b.country}</span></div>
-        <div class="stat">
-          <span class="k">Recorded activities</span>
-          <span class="v">{activities ? activities.toLocaleString('en-GB') : '—'}</span>
-        </div>
-        <div class="stat">
-          <span class="k">Price band</span>
-          <span class="v" style="font-size:1.2rem; line-height:1.3;">{b.priceBand ?? 'Not recorded yet'}</span>
-        </div>
-      </div>
-    </section>
+      <p class="lede" style="max-width:64ch;">{b.standfirst ?? b.summary}</p>
+    </header>
 
     {
       b.noindex && (
         <div class="draft-banner">
-          <strong>Working base page.</strong> This place is in the ridden record but the practical
-          details are still being checked. It is not in the sitemap yet.
-          {
-            import.meta.env.DEV && (
-              <>
-                {' '}
-                <a href={`/admin/?page=bases/${entry.id}`}>Add notes in the content admin</a>.
-              </>
-            )
-          }
+          <strong>Working base page.</strong> The practical details are still being checked. This
+          page is not in the sitemap yet.
         </div>
       )
     }
 
-    {
-      activities > 0 && (
-        <div class="ridden-strip">
-          <span class="k">Ridden record</span>
-          <span class="v">{activities.toLocaleString('en-GB')} activities in {b.country}</span>
-          <span class="meta">Country total, not a base-only count</span>
-        </div>
-      )
-    }
-
-    <section class="section">
-      <div class="prose">
-        <h2>Why base here.</h2>
-        <p>{b.why}</p>
-        <Content />
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="section" aria-labelledby="block-verdict">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Where it is</span>
-          <h2>{b.title} at a glance.</h2>
+          <span class="eyebrow">01 · Verdict</span>
+          <h2 id="block-verdict">What this base is for.</h2>
         </div>
         <span class="meta">{b.lat.toFixed(4)}°, {b.lng.toFixed(4)}°</span>
       </div>
-      <Map
-        map={baseMap}
-        title={`${b.title} base map`}
-        caption="Approximate base location for planning. Confirm the exact address, bike storage and opening hours before you book."
-        height={360}
-      />
+      <p class="lede" style="max-width:66ch;">{b.why}</p>
+      <div class="prose" style="margin:1.2rem 0 0;">
+        <Content />
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="k">Best months</span>
+          <span class="v" style="font-size:1.1rem; line-height:1.35;">
+            {bestMonths.length > 0 ? bestMonths.join(' · ') : 'No month scores four or better'}
+          </span>
+        </div>
+        <div class="stat">
+          <span class="k">Rides from here</span>
+          <span class="v">{baseRoutes.length}</span>
+        </div>
+        <div class="stat">
+          <span class="k">Nearest airport</span>
+          <span class="v" style="font-size:1.1rem; line-height:1.35;">
+            {airportBase ? `${airportBase.name} · ${airportKm!.toFixed(0)} km` : d.airports[0]?.code ?? 'Not recorded'}
+          </span>
+        </div>
+        <div class="stat">
+          <span class="k">Price band</span>
+          <span class="v" style="font-size:1.1rem; line-height:1.35;">
+            {b.priceBand ?? d.bases.find((candidate) => candidate.name.toLowerCase() === b.title.toLowerCase())?.priceBand ?? 'Not recorded yet'}
+          </span>
+        </div>
+      </div>
     </section>
 
-    {
-      routes.length > 0 || climbs.length > 0 ? (
-        <section class="section">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">From this brief</span>
-              <h2>Routes and climbs in {dest.data.title}.</h2>
-            </div>
-            <a class="more" href="/routes/">All routes →</a>
-          </div>
-          {routes.length > 0 && (
-            <div class="grid">
-              {routes.map((route) => (
-                <a class="card card--plain" href={`/routes/${route.id}/`}>
-                  <span class="eyebrow" style="margin-bottom:.35rem;">
-                    {route.data.surface} · {route.data.distanceKm} km
-                  </span>
-                  <h3 style="margin-top:0;">{route.data.title}</h3>
-                  <p style="color:var(--muted); margin:0; font-size:.92rem;">{route.data.summary}</p>
-                  <span class="more" style="margin-top:auto;">Route card →</span>
+    <section class="section" aria-labelledby="block-months">
+      <span class="eyebrow">02 · Months</span>
+      <h2 id="block-months">When to ride here.</h2>
+      <p style="max-width:64ch; color:var(--muted); font-size:.94rem;">
+        {d.title}'s month scores, not a separate base series — no station record exists for
+        {' '}{b.title} alone. Hover or tap a month for the brief's note.
+      </p>
+      <MonthGrid scores={d.monthScores} notes={d.monthNotes} />
+      <p class="cap" style="margin-top:.9rem; max-width:72ch;">
+        Scored for weather, crowds and road conditions from the {d.title} brief, checked
+        {' '}{d.checkedAt ?? d.verifiedAt ?? 'at the last brief update'}. The base note is the
+        brief's, not a local measurement.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="block-rides">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · Rides from this base</span>
+          <h2 id="block-rides">
+            {baseRoutes.length > 0 ? `${baseRoutes.length} ride${baseRoutes.length === 1 ? '' : 's'} start here.` : 'No ride starts here yet.'}
+          </h2>
+        </div>
+        <a class="more" href="/routes/">All routes →</a>
+      </div>
+
+      {
+        baseRoutes.length > 0 ? (
+          <>
+            <div class="grid two">
+              {baseRoutes.map((item) => (
+                <a class="card card--plain base-ride" href={`/routes/${item.route.id}/`}>
+                  {item.geometry ? (
+                    <RouteGlyph
+                      line={item.geometry.map.line}
+                      profile={item.geometry.profile}
+                      label={item.route.data.title}
+                    />
+                  ) : (
+                    <div class="base-ride-absent">
+                      No line modelled — the page states why.
+                    </div>
+                  )}
+                  <div class="base-ride-body">
+                    <span class="eyebrow" style="margin-bottom:.3rem;">
+                      {item.route.data.surface} · {item.route.data.distanceKm} km ·{' '}
+                      {item.route.data.ascentM.toLocaleString()} m
+                    </span>
+                    <h3 style="margin:0 0 .4rem;">{item.route.data.title}</h3>
+                    <p style="color:var(--muted); font-size:.9rem; margin:0;">{item.route.data.summary}</p>
+                    {item.derived && (
+                      <span class="meta" style="margin-top:.6rem;">
+                        Start base derived from the modelled first point
+                      </span>
+                    )}
+                  </div>
                 </a>
               ))}
             </div>
-          )}
-          {climbs.length > 0 && (
-            <ul class="list-clean" style="margin-top:1.2rem;">
-              {climbs.map((climb) => (
-                <li>
-                  <a href={`/climbs/${climb.id}/`}><strong>{climb.data.title}</strong></a>
-                  <span style="font-size:.86rem; color:var(--muted);">
-                    {climb.data.lengthKm} km · {climb.data.avgGrade}% avg · {climb.data.summitM} m
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ) : (
-        <section class="section">
-          <div class="prose">
-            <h2>Routes and climbs.</h2>
-            <p>
-              No route or climb card is published for this base yet. The {dest.data.title} brief
-              keeps the route ladder rather than inventing one here.
+            <p class="cap" style="margin-top:1rem; max-width:74ch;">
+              Lines and profiles are modelled from OpenStreetMap and SRTM, not surveyed tracks.
+              Distances and ascents on the cards are the publisher's figures where a source is
+              registered, our model's where the line is ours; each route page says which.
             </p>
+          </>
+        ) : (
+          <div class="draft-banner">
+            <strong>Nothing starts here in our data.</strong> No published route begins in
+            {' '}{b.title}.{' '}
+            {nearestWithRides
+              ? `The closest ride we hold starts ${reachLabel(nearestWithRides.kmFromThisBase ?? 0)} away — ${nearestWithRides.route.data.title}.`
+              : `The ${d.title} brief holds the routes that do exist.`}{' '}
+            <a href="/routes/">Browse the library →</a>
           </div>
-        </section>
-      )
-    }
+        )
+      }
+    </section>
 
-    <section class="section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Practical</span>
-          <h2>Sleep and bikes.</h2>
-        </div>
-        <a class="more" href={`/destinations/${dest.data.path}/#stay`}>Where to sleep →</a>
-      </div>
+    <section class="section" aria-labelledby="block-climbs">
+      <span class="eyebrow">04 · Climbs within reach</span>
+      <h2 id="block-climbs">What goes uphill from here.</h2>
+      {
+        climbsNear.length > 0 || climbsFar.length > 0 ? (
+          <ul class="list-clean">
+            {climbsNear.map((item) => (
+              <li>
+                <a href={`/climbs/${item.climb.id}/`}><strong>{item.climb.data.title}</strong></a>
+                <span style="font-size:.86rem; color:var(--muted);">
+                  {reachLabel(item.km!)} from {b.title} · {item.climb.data.lengthKm} km at{' '}
+                  {item.climb.data.avgGrade}% · summit {item.climb.data.summitM} m
+                </span>
+              </li>
+            ))}
+            {climbsFar.map((item) => (
+              <li>
+                <a href={`/climbs/${item.climb.id}/`}><strong>{item.climb.data.title}</strong></a>
+                <span style="font-size:.86rem; color:var(--muted);">
+                  {reachLabel(item.km!)} from {b.title} — beyond the 25 km reach band ·
+                  summit {item.climb.data.summitM} m
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="cap">
+            No climb in {d.title} has a modelled summit point, so no distance from this base can
+            be given. The climbs page lists the published figures.
+          </p>
+        )
+      }
+      {
+        climbsUnplotted.length > 0 && (
+          <p class="cap" style="margin-top:.9rem; max-width:74ch;">
+            {climbsUnplotted.map((item) => item.climb.data.title).join(', ')} has no modelled
+            summit point, so its distance from this base is unknown rather than estimated.
+          </p>
+        )
+      }
+    </section>
+
+    <section class="section" aria-labelledby="block-sleep">
+      <span class="eyebrow">05 · Where to sleep</span>
+      <h2 id="block-sleep">Beds and bikes.</h2>
       <div class="grid two">
         <div class="card card--plain">
           <h3 style="margin-top:0;">Sleep</h3>
@@ -221,7 +386,7 @@ const crumbs = [
             {b.priceBand ?? 'No price band is recorded for this base yet.'}
           </p>
           <p style="font-size:.9rem; color:var(--muted); margin-bottom:0;">
-            {detail?.stay?.text ?? 'No first-hand stay note yet. The parent brief explains why there are no invented hotel picks.'}
+            {detail?.stay?.text ?? 'No first-hand stay note yet. No hotel is recommended here without a verified visit.'}
           </p>
         </div>
         <div class="card card--plain">
@@ -231,49 +396,197 @@ const crumbs = [
           </p>
         </div>
       </div>
+      <p class="cap" style="margin-top:1rem; max-width:74ch;">
+        No stay is listed as a recommendation: the stays register is empty, and an honest empty
+        state beats an invented pick. <a href="/disclosure/">How booking links work →</a>
+      </p>
     </section>
 
-    <section class="section">
-      <div class="prose">
-        <h2>Read it with the brief.</h2>
-        <p>
-          The <a href={`/destinations/${dest.data.path}/`}>{dest.data.title} brief</a> carries the
-          month scores, the airport and transfer, the route ladder, the other bases and the cost.
-          This page is the base detail; the brief is the trip.
-        </p>
-        <p>
-          <a class="more" href={`/destinations/${dest.data.path}/`}>Open the {dest.data.title} brief →</a>
-        </p>
-      </div>
+    <section class="section" aria-labelledby="block-access">
+      <span class="eyebrow">06 · Access</span>
+      <h2 id="block-access">Getting here with a bike.</h2>
+      <table class="table-plain">
+        <thead><tr><th>Airport</th><th>Code</th><th>Transfer</th></tr></thead>
+        <tbody>
+          {d.airports.map((airport) => (
+            <tr>
+              <td>{airport.name}</td>
+              <td style="font-family:var(--mono); font-size:.82rem;">{airport.code}</td>
+              <td>{airport.transfer}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {info && info.transport.length > 0 && (
+        <ul class="list-clean" style="margin-top:1.2rem;">
+          {info.transport.map((fact) => (
+            <li>
+              <strong>{fact.label}.</strong>{' '}
+              <span style="color:var(--muted);">{fact.text}</span>{' '}
+              <a href={fact.source} target="_blank" rel="noopener">Source</a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="cap" style="margin-top:1rem; max-width:74ch;">
+        Transfer notes are the destination's, not a timetable for this town. Wikivoyage is a wiki
+        snapshot (CC BY-SA 4.0): confirm fares, bike carriage and timetables with the operator.
+      </p>
     </section>
+
+    <section class="section" aria-labelledby="block-costs">
+      <span class="eyebrow">07 · Costs here</span>
+      <h2 id="block-costs">What a day costs.</h2>
+      <div class="stats">
+        <div class="stat">
+          <span class="k">Per day, per person</span>
+          <span class="v">{d.dailyCost.currency} {d.dailyCost.low}–{d.dailyCost.high}</span>
+        </div>
+        <div class="stat">
+          <span class="k">Basis</span>
+          <span class="v" style="font-family:var(--sans); font-size:.92rem; line-height:1.4;">
+            {d.dailyCost.basis}
+          </span>
+        </div>
+      </div>
+      <p style="font-size:.9rem; color:var(--muted); max-width:72ch;">
+        A range, not a quote. It excludes flights, insurance, entries and any single hotel rate;
+        the base's own band is {b.priceBand ?? 'not recorded'}. The full assumptions are in
+        <a href="/guides/what-a-cycling-holiday-costs/">what a cycling holiday actually costs</a>.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="block-events">
+      <span class="eyebrow">08 · Events nearby</span>
+      <h2 id="block-events">What else is on.</h2>
+      {events.length > 0 ? (
+        <>
+          <ul class="list-clean">
+            {events.map((event) => (
+              <li>
+                <a href={event.url} target="_blank" rel="noopener"><strong>{event.name}</strong></a>
+                <span style="font-size:.86rem; color:var(--muted);">
+                  {event.dateLabel} · {event.discipline} · {event.distances}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p class="cap" style="margin-top:.9rem; max-width:74ch;">
+            Place-level events: no event publishes a coordinate we can measure from this base, so
+            “nearby” cannot be given in kilometres. Dates are {events[0].dateStatus === 'confirmed' ? "the organiser's" : 'typical windows'} —
+            check the organiser before booking.
+          </p>
+        </>
+      ) : (
+        <p class="cap">No event is registered for {d.title}. That is an absence, not a quiet calendar.</p>
+      )}
+    </section>
+
+    <section class="section" aria-labelledby="block-map">
+      <span class="eyebrow">09 · The map</span>
+      <h2 id="block-map">Everything at once.</h2>
+      <p style="max-width:64ch; color:var(--muted); font-size:.94rem;">
+        The base, the airport, every ride that starts here with its modelled line, and the climbs
+        within {reachKm} km. Solid lines are modelled; a ride with no line is not drawn.
+      </p>
+      <Map
+        map={baseMap}
+        title={`${b.title}: rides, climbs and access`}
+        caption="Approximate locations for planning. Confirm the exact address, bike storage and opening hours before you book."
+        height={420}
+      />
+    </section>
+
+    <section class="section" aria-labelledby="block-notes">
+      <span class="eyebrow">10 · Field notes</span>
+      <h2 id="block-notes">First-hand.</h2>
+      {reviews.length > 0 ? (
+        <ul class="list-clean">
+          {reviews.map((review) => (
+            <li>
+              <a href={`/reports/${review.id}/`}><strong>{review.data.title}</strong></a>
+              <span style="font-size:.86rem; color:var(--muted);">
+                {review.data.riddenAt ?? ''} · {review.data.summary}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="draft-banner">
+          <strong>Not ridden from this base in writing.</strong> No field note is published for
+          {' '}{b.title}, so nothing here claims first-hand knowledge of the roads. The ridden
+          record shows {activities ? activities.toLocaleString('en-GB') : 'no'} activities in
+          {' '}{b.country}, a country total rather than a base count.
+        </div>
+      )}
+    </section>
+
+    <section class="section" aria-labelledby="block-sources">
+      <span class="eyebrow">11 · Sources</span>
+      <h2 id="block-sources">Where this page comes from.</h2>
+      {referenceIds.length > 0 ? (
+        <References ids={referenceIds} />
+      ) : (
+        <p class="cap">
+          No source is registered for this base yet. The destination brief's sources apply, but
+          this page does not cite them as its own.
+        </p>
+      )}
+      <p class="cap" style="margin-top:1rem;">
+        Checked {b.checkedAt ?? d.checkedAt ?? d.verifiedAt ?? 'not yet'} ·
+        <a href="/contact/">corrections</a> are welcome and logged.
+      </p>
+    </section>
+
+    <nav class="base-pager" aria-label="Base pages">
+      <a href="/bases/">← All bases</a>
+      {previous ? <a href={basePath(previous)}>← {previous.data.title}</a> : <span aria-hidden="true"></span>}
+      {next ? <a href={basePath(next)}>{next.data.title} →</a> : <span aria-hidden="true"></span>}
+    </nav>
 
     <WikiFooter collection="bases" id={entry.id} title={b.title} />
 
     {
-      import.meta.env.DEV && (
-        <p class="cap" style="margin-top:1rem;">
-          <a href={`/admin/?page=bases/${entry.id}`}>Edit this base in the content admin →</a>
-        </p>
+      siblings.length > 0 && (
+        <section class="section" aria-labelledby="other-bases">
+          <h2 id="other-bases">Other bases in {d.title}</h2>
+          <ul class="list-clean">
+            {siblings.map((sibling) => (
+              <li>
+                <a href={basePath(sibling)}><strong>{sibling.data.title}</strong></a>
+                <span style="font-size:.86rem; color:var(--muted);">{sibling.data.summary}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )
     }
-
-    <nav class="base-pager" aria-label="Base pages">
-      <a href="/bases/">← All bases</a>
-      {previous ? (
-        <a href={basePath(previous)}>← {previous.data.title}</a>
-      ) : (
-        <span aria-hidden="true"></span>
-      )}
-      {next ? (
-        <a href={basePath(next)}>{next.data.title} →</a>
-      ) : (
-        <span aria-hidden="true"></span>
-      )}
-    </nav>
   </div>
 </Base>
 
 <style>
+  .base-ride {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    text-decoration: none;
+    color: inherit;
+  }
+  .base-ride-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .base-ride-absent {
+    display: grid;
+    place-items: center;
+    min-height: 96px;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 1rem;
+  }
   .base-pager {
     display: flex;
     flex-wrap: wrap;
@@ -289,13 +602,7 @@ const crumbs = [
     align-items: center;
     min-height: 44px;
   }
-  .base-pager .more,
   .crumbs a {
     min-height: 44px;
-  }
-  .ridden-strip .meta {
-    text-transform: none;
-    letter-spacing: 0;
-    font-weight: 400;
   }
 </style>

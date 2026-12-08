@@ -14,6 +14,7 @@ highlights:
   - Hehuanshan sunrise if you start before 05:00
   - 7-Eleven at 2,050 m — the last reliable water
 verifiedAt: null
+startBase: puli
 vibes: [hype]
 map:
   center: [24.05, 121.12]

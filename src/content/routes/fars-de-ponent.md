@@ -25,6 +25,7 @@ highlights:
   - 1,377 m of ascent in 74.5 km
 vibes: [mainstream]
 verifiedAt: '2026-12-07'
+startBase: palma
 ---
 
 The **C2** is one of the four routes that start on the Calvià coast. The Consell publishes it as

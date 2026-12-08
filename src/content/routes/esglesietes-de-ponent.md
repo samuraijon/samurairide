@@ -25,6 +25,7 @@ highlights:
   - Graded high by the Consell
 vibes: [offbeat]
 verifiedAt: '2026-12-07'
+startBase: palma
 ---
 
 The **C3** links the chapels — *esglesietes* — above the Calvià coast: 66.5 km, 1,196 m, graded

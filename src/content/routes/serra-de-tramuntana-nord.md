@@ -25,6 +25,7 @@ highlights:
   - The map marks the Monnàber tunnel and the Coll de Femenia, sa Batalla, Honor and Orient
 vibes: [hype]
 verifiedAt: '2026-12-07'
+startBase: port-de-pollenca
 ---
 
 The **A4** is the northern Tramuntana loop from the Alcúdia and Pollença bays: 109.4 km and

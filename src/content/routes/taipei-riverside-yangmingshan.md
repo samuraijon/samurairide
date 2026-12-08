@@ -14,6 +14,7 @@ highlights:
   - Beitou hot springs
   - The Yangmingshan ridge road and the view over the Taipei basin
 verifiedAt: null
+startBase: taipei
 vibes: [mainstream, hipster]
 map:
   center: [25.09, 121.56]

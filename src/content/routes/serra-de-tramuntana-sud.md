@@ -25,6 +25,7 @@ highlights:
   - Circular, from Peguera, Santa Ponça or Palma Nova
 vibes: [hype]
 verifiedAt: '2026-12-07'
+startBase: palma
 ---
 
 The **C4** is the southern Tramuntana loop from the Calvià coast: 126.5 km and 2,360 m of ascent,

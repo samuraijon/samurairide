@@ -14,6 +14,7 @@ highlights:
   - The 3 km tunnel at the top (lights required)
   - Jiaoxi hot springs at the finish
 verifiedAt: null
+startBase: taipei
 vibes: [offbeat]
 map:
   center: [24.86, 121.65]

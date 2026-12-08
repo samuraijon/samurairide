@@ -12,4 +12,5 @@ ridden: true
 status: draft
 noindex: true
 updatedAt: '2026-12-07'
+checkedAt: '2026-12-07'
 ---
