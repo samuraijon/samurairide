@@ -196,6 +196,19 @@ try {
 }
 
 // ---------------------------------------------------------------------------
+// Rule 11: charts with editorial data must label it on the page
+// ---------------------------------------------------------------------------
+for (const chart of (exists('data/charts.csv') ? csvRows('data/charts.csv') : [])) {
+  if ((chart.editorial_data || '') !== 'yes') continue;
+  const rel = (chart.page || '').replace(/^\//, '').replace(/\/$/, '');
+  const pagePath = [`src/pages/${rel}.astro`, `src/pages/${rel}/index.astro`].find((p) => exists(p));
+  if (pagePath && !/editorial/i.test(read(pagePath))) {
+    fail('R11', `${chart.id}: registry says editorial data but the page never says so`);
+  }
+}
+note('R11 checked editorial labelling');
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 aligned\n');

@@ -1,6 +1,6 @@
-id,title,page,dt_id,source_id,licence,n,method
-CH-001,Winning speed and route length 1903-2026,/charts/speed/,DT-001,SRC-001,CC BY-SA 4.0,98,"Descriptive scatter plus OLS on 1990-2026; distance small multiple"
-CH-002,How old Tour winners are,/charts/age/,DT-001,SRC-001,CC BY-SA 4.0,98,"Descriptive scatter with rolling median; era bands"
-CH-003,How long Tour winners keep winning,/charts/winners/,DT-001,SRC-001,CC BY-SA 4.0,98,"Winning span = last win year - first win year; descriptive"
-CH-004,How long does a kit deal last?,/charts/kit-deals/,DT-004,SRC-010,owner-authored (SRC-010),102,Kaplan-Meier with right censoring at 2026; Greenwood 95% band; median and number-at-risk reported
-CH-005,Colour of the peloton 2010-2026,/charts/kit-colours/,DT-004,SRC-010,owner-authored (SRC-010),121,Dominant colour spans expanded to seasons; share of teams with a recorded colour; men and women drawn separately
+id,title,page,dt_id,source_id,licence,n,method,editorial_data
+CH-001,Winning speed and route length 1903-2026,/charts/speed/,DT-001,SRC-001,CC BY-SA 4.0,98,Descriptive scatter plus OLS on 1990-2026; distance small multiple,no
+CH-002,How old Tour winners are,/charts/age/,DT-001,SRC-001,CC BY-SA 4.0,98,Descriptive scatter with rolling median; era bands,no
+CH-003,How long Tour winners keep winning,/charts/winners/,DT-001,SRC-001,CC BY-SA 4.0,98,Winning span = last win year - first win year; descriptive,no
+CH-004,How long does a kit deal last?,/charts/kit-deals/,DT-004,SRC-010,owner-authored (SRC-010),102,Kaplan-Meier with right censoring at 2026; Greenwood 95% band; median and number-at-risk reported,no
+CH-005,Colour of the peloton 2010-2026,/charts/kit-colours/,DT-004,SRC-010,owner-authored (SRC-010),121,Dominant colour spans expanded to seasons; share of teams with a recorded colour; men and women drawn separately,yes

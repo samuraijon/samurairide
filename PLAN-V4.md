@@ -315,6 +315,7 @@ Order: 1 → 3 → 4 → 6 (real answers, shared pipeline), then 2, 5, then 7–
 - Annotation layer for structural breaks, rule changes, missing years, outliers.
 - A "why" panel: mechanism, competing explanations, what would falsify the reading.
 - Every trend/model claim names its baseline; descriptive charts name their reference group or era.
+- **Sourced and unsourced data never share a fill.** A value with a source key is drawn solid; a value without one is drawn dotted or hatched and labelled editorial in the caption. If a chart mixes the two, the distinction is drawn, not described.
 - Responsive; never stretch a map or distort an axis; hover is never the only way to read a value.
 
 Components: `ChartFrame`, `Scatter`, `Line`, `Bar`, `Ridgeline`, `ECDF`, `Survival`, `Forest`, `Heatmap`, `SmallMultiples`, `Map`, `Profile`.
