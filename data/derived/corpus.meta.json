@@ -1,0 +1,24 @@
+{
+  "id": "DT-003",
+  "path": "data/derived/corpus.csv",
+  "recipe": "pipeline/derive/corpus.py",
+  "inputs": [
+    {
+      "id": "DS-003",
+      "path": "data/raw/ugent/race_results_2017_2023.csv"
+    },
+    {
+      "id": "DS-004",
+      "path": "data/raw/ugent/structured_course_data.csv"
+    }
+  ],
+  "output_sha256": "1d5b61f2ca1a28b41f3d6bc23bfa189440fdede37cb010423dfff62dea4d9d11",
+  "rows": 8094,
+  "generated": "2026-12-07",
+  "licence": "CC BY 4.0 (inherited from DS-003/DS-004)",
+  "rules": [
+    "join of DS-003 results and DS-004 course rows on (race_name, season)",
+    "8,094 editions; 6,378 with a winner time; geometry_source records which course row was used",
+    "manifest added 2026-12-08 so R3 hash-checks the table and the refresh runner can re-derive it"
+  ]
+}

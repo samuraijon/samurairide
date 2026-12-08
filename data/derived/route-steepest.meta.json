@@ -1,0 +1,26 @@
+{
+  "id": "DT-015",
+  "path": "data/derived/route-steepest.csv",
+  "recipe": "scripts/route_steepest.py",
+  "inputs": [
+    {
+      "id": "DS-005",
+      "path": "data/raw/ugent/gpx_files.zip"
+    }
+  ],
+  "output_sha256": "66453ed67a14472adf43fe54772b02055ccc7c48a5fd7af18aee8c947115188d",
+  "rows": 201,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-005)",
+  "chart_payload": {
+    "path": "data/derived/route-steepest.json",
+    "sha256": "414d3bc89b39b2310f60884ea4f619cfadac086cd435fd4e71178e1b338803ce"
+  },
+  "rules": [
+    "every 40th .gpx member of 8092, the same sample as DT-012 and DT-013",
+    "elevation smoothed over 5 points before differencing",
+    "steepest 1 km window: walk forward from each point to the first point at least 1 km on, take the maximum positive elevation difference",
+    "descents are ignored; this is the steepest climb, not the steepest absolute gradient",
+    "GPS/DEM elevation, not a survey; an organiser's gradient signs will differ"
+  ]
+}

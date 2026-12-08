@@ -2,9 +2,9 @@
 
 > `GR-009`. §23 quotes 43 studies; the tables there name **42** (41 in the branch rows plus
 > aero-per-euro in the prose). The arithmetic is corrected here and in plan rev 18: the catalogue
-> is 42, of which **6 are executed**, 2 are executable from data already held, and 34 are blocked
-> on an acquisition, a season dimension or a human source. No row is marked done without a chart
-> record.
+> is 42, of which **8 are executed**, **none is executable from data already held**, and 34 are
+> blocked on an acquisition, a season dimension or a human source. No row is marked done without a
+> chart record, a hashed table and a rendered page.
 
 ## Executed (6)
 
@@ -14,18 +14,19 @@
 | A2 change-point | `CH-006` | `DT-009`; tests the published 1993 break, `SRC-011` |
 | B1 winner age | `CH-002` | `DT-001`, page `/charts/age/` |
 | B2 pro career survival (KM) | `CH-008` | `DT-011`, `rider-survival.json`, page `/charts/rider-survival/` |
+| A3 distance × elevation vs speed | `CH-010` | `DT-014`, page `/charts/course-speed/`, `docs/analysis/course-speed.md` |
 | C1 elevation profiles | `CH-009` | `DT-013`, `route-profiles.json`, page `/charts/route-profiles/`, `docs/analysis/route-profiles.md` |
+| C5 steepest kilometre | `CH-011` | `DT-015`, page `/charts/route-steepest/`, `docs/analysis/route-steepest.md` |
 | F3 kit colours over time | `CH-005` | `DT-004`, page `/charts/kit-colours/` |
 
 Three further charts are studies the catalogue does not enumerate: `CH-003` winning span,
 `CH-004` kit-deal survival (K6), `CH-007` home advantage. They are counted in `§27`, not here.
 
-## Executable from data already held (2)
+## Executable from data already held (0)
 
-| Study | What it needs |
-|---|---|
-| A3 distance × elevation vs speed | the join rule between `DS-004`'s course rows and `DT-003`'s editions, then a chart |
-| C5 steepest kilometre | `DT-013` now holds the 101-point series for 203 routes; a steepest-window statistic over those series is a script and a chart |
+Both rows that stood here on rev 18 were built on 2026-12-08: **A3** became `CH-010` (`DT-014`, the
+`DS-004`→`DT-003` join filtered to 5,791 editions) and **C5** became `CH-011` (`DT-015`, the 1 km
+window over the same 203-route sample). Nothing in the catalogue is now waiting only on work.
 
 ## Blocked — with the specific missing thing (34)
 
@@ -108,12 +109,16 @@ Three further charts are studies the catalogue does not enumerate: `CH-003` winn
 | I2 cycleway km | same |
 | I3 destination month-suitability | the 24 route brochures were in the lost build; re-acquisition required |
 
-## Two corrections this table forced
+## Three findings this table forced
 
 1. **43 → 42.** The plan's own count did not match its own tables.
 2. **F4 was listed as executable and is not.** The kit supplier tables are a single-season snapshot,
    discovered only by opening them to run the study. A catalogue row can be wrong in the optimistic
    direction too, which is why each "executable" claim was checked against the file itself.
+3. **A3's join was already half-made.** `DT-003` carries the `(race_name, season)` join between
+   `DS-003` results and `DS-004` courses, so A3 is a filter and a model, not a re-join. Writing it as
+   a re-join would have duplicated a rule the corpus already owns — and the corpus had no manifest,
+   so `qms-check` was not hashing it. It has one now (`data/derived/corpus.meta.json`).
 
 ## Why this table exists
 

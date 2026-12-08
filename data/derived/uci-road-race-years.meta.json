@@ -1,0 +1,20 @@
+{
+  "id": "DT-007",
+  "path": "data/derived/uci-road-race-years.csv",
+  "recipe": "scripts/uci_placements.py",
+  "inputs": [
+    {
+      "id": "DS-006",
+      "path": "data/raw/uci/results_2021_10_08.csv"
+    }
+  ],
+  "output_sha256": "38b83f6e5c4a9c11ffb5955d08033297cb653e40faf443778569e6a8bf9c3244",
+  "rows": 9749,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-006)",
+  "rules": [
+    "race-year aggregation of DS-006: one row per season and race with ranked rows, countries and classes",
+    "9,749 race-years; 3,335,389 ranked placements",
+    "feeds DT-010 (home wins) and DT-011 (career survival)"
+  ]
+}

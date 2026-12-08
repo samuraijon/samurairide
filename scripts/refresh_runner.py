@@ -16,6 +16,14 @@ Every run appends to qms/records/refresh-runs.csv. Nothing is written to the
 register unless --apply is passed AND the bytes match the recorded hash: updating
 a verification date for a file that changed would be a lie with a timestamp.
 
+Re-derivation (GR-017, second half). Detection is not repair: when a fetched byte
+stream differs, every derived table built from that input is stale. `--rederive`
+walks the `.meta.json` manifests, finds the tables whose `inputs` contain a
+drifted id, re-runs their recipes and records whether the output hash changed.
+`--rederive-all` forces the whole chain, which is what the monthly job runs and
+what a local smoke test uses. A changed output is recorded as `changed`, never
+written back into the register: a new hash is a reviewed decision.
+
 Strategies
     http    re-fetch the URL, hash the body, compare with the register row's sha256
     manual  a human re-runs the ingestion script (a 727 MB deposit, an API batch,
@@ -28,6 +36,8 @@ import argparse
 import csv
 import datetime as dt
 import hashlib
+import json
+import subprocess
 import sys
 import time
 import urllib.request
@@ -108,6 +118,63 @@ def append_run(rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def derived_manifests() -> list[dict]:
+    """Every registered derived table, ordered so a table runs after its parents."""
+    metas = []
+    for path in sorted((ROOT / "data/derived").glob("*.meta.json")):
+        try:
+            meta = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        if {"id", "recipe", "inputs"} <= meta.keys():
+            metas.append(meta)
+    metas.sort(key=lambda m: m["id"])
+    ordered: list[dict] = []
+    pending = list(metas)
+    while pending:
+        progressed = False
+        for meta in list(pending):
+            parents = {i["id"] for i in meta["inputs"]}
+            if parents <= {m["id"] for m in ordered}:
+                ordered.append(meta)
+                pending.remove(meta)
+                progressed = True
+        if not progressed:          # a cycle: keep the rest in id order rather than looping
+            ordered.extend(pending)
+            break
+    return ordered
+
+
+def rederive(metas: list[dict], affected: set[str] | None) -> list[dict]:
+    """Re-run the recipes whose inputs were affected; record whether the bytes moved."""
+    runs: list[dict] = []
+    for meta in metas:
+        parents = {i["id"] for i in meta["inputs"]}
+        if affected is not None and not (parents & affected):
+            continue
+        started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        try:
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / meta["recipe"])],
+                cwd=ROOT, capture_output=True, text=True, timeout=900,
+            )
+            out_path = ROOT / meta["path"]
+            digest = hashlib.sha256(out_path.read_bytes()).hexdigest() if out_path.exists() else ""
+            same = digest == meta.get("output_sha256")
+            result = "unchanged" if same and proc.returncode == 0 else ("changed" if proc.returncode == 0 else "error")
+            note = f"exit {proc.returncode}; output {'' if same else 'differs from'} the registered hash"
+            print(f"  {meta['id']}: {result} ({meta['recipe']})")
+        except Exception as exc:
+            digest, result, note = "", "error", str(exc)[:180]
+            print(f"  {meta['id']}: error {exc}")
+        runs.append({
+            "run_at": started, "id": meta["id"], "url": meta["recipe"], "strategy": "rederive",
+            "http_status": "", "bytes": "", "sha256": digest,
+            "register_sha256": meta.get("output_sha256", ""), "result": result, "note": note,
+        })
+    return runs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", action="store_true")
@@ -115,6 +182,8 @@ def main() -> int:
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--all", action="store_true", help="treat every non-R4 row as due (audit/smoke test)")
+    ap.add_argument("--rederive", action="store_true", help="re-run recipes of tables built from a drifted input")
+    ap.add_argument("--rederive-all", action="store_true", help="re-run every registered derived-table recipe")
     args = ap.parse_args()
 
     today = dt.date.today()
@@ -135,13 +204,17 @@ def main() -> int:
             return own
         return (by_id.get(HASH_FALLBACK.get(row["id"], ""), {}).get("sha256") or "").strip()
 
-    if args.plan or not args.run:
+    if args.plan or not (args.run or args.rederive_all):
         print(f"refresh runner - {today.isoformat()} - {len(due)} row(s) due\n")
         for row in due:
             kind, note = strategy(row["id"])
             print(f"  {row['id']:8s} {row['refresh_grade']}  due {row['due']}  {kind:6s} {note}")
         if not due:
             print("  nothing due")
+        metas = derived_manifests()
+        print(f"\nderived tables: {len(metas)} registered")
+        for meta in metas:
+            print(f"  {meta['id']:8s} <- {', '.join(i['id'] for i in meta['inputs']):24s} {meta['recipe']}")
         return 0
 
     runs = []
@@ -184,8 +257,21 @@ def main() -> int:
             print(f"  {row['id']}: error {exc}")
         time.sleep(PACE_SECONDS)
 
+    metas = derived_manifests()
+    if args.rederive_all:
+        runs.extend(rederive(metas, affected=None))
+    elif args.rederive:
+        affected = {r["id"] for r in runs if r["result"] in {"drift", "unhashed", "error"}}
+        if affected:
+            print(f"\nre-deriving tables built from {', '.join(sorted(affected))}")
+            runs.extend(rederive(metas, affected=affected))
+        else:
+            print("\nno drift: nothing to re-derive")
+
     append_run(runs)
     print(f"\n{len(runs)} row(s) recorded in {RUNS.relative_to(ROOT)}; {fetched} fetched, {drift} drifted")
+    if any(r["result"] == "changed" for r in runs):
+        print("CHANGED: a derived table no longer matches its registered hash. Re-read the source, then approve a new hash.")
     if drift:
         print("DRIFT: a hash changed. Re-derive the affected tables and let a person approve the new hash.")
     return 0

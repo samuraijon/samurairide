@@ -1,0 +1,20 @@
+# A3 distance, climbing and winning speed
+
+corpus rows          8094
+kept after filters   5791  (stages 4349)
+excluded             {'no_time_or_distance': 1812, 'no_vertical_gain': 13, 'under_40km': 463, 'speed_out_of_range': 15}
+median winning speed 41.61 km/h
+climb tercile cuts   8.04 / 13.42 m per km
+regression           speed = 42.347 + 0.541·ln(km) -0.3132·climb, R2 0.318, resid sd 3.11 km/h
+
+band      flat (n / med)   mixed (n / med)   hilly (n / med)
+40–65       53 / 49.4      38 / 46.4      16 / 39.5 
+65–90       68 / 42.8      61 / 42.2      69 / 35.7 
+90–115     227 / 42.9     217 / 40.1     241 / 37.7 
+115–140    362 / 42.6     309 / 40.9     356 / 38.1 
+140–165    403 / 44.2     424 / 42.3     453 / 39.1 
+165–190    434 / 44.2     513 / 42.1     518 / 39.7 
+190–215    320 / 43.9     308 / 42.4     221 / 40.2 
+215–400     63 / 43.9      60 / 42.0      57 / 39.8 
+
+sha256 bf6a2440bdae0950503f00e4c7a84d491fa9ac89bb4d60b4c09b5d2ebb0a5cd3  (course-speed.csv, the registered table)

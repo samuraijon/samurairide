@@ -1,0 +1,192 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/route-steepest.json';
+
+interface RouteRow {
+  route_id: string;
+  distance_km: number;
+  steepest_km_gain_m: number;
+  steepest_km_grade_pct: number;
+  steepest_km_at_km: number;
+}
+
+const routes = payload.routes as RouteRow[];
+const stats = payload.stats;
+const n = payload.n;
+
+const W = 960;
+const plotL = 70;
+const plotR = W - 34;
+const plotW = plotR - plotL;
+const top = 58;
+const plotH = 340;
+const H = top + plotH + 82;
+
+const binWidth = 1;
+const maxGrade = Math.ceil(stats.max_grade);
+const bins: { from: number; count: number }[] = [];
+for (let g = 0; g < maxGrade; g += binWidth) {
+  bins.push({ from: g, count: routes.filter((r) => r.steepest_km_grade_pct >= g && r.steepest_km_grade_pct < g + binWidth).length });
+}
+const maxCount = Math.max(...bins.map((b) => b.count));
+const tickStep = Math.ceil(maxCount / 4 / 4) * 4;   // round counts, not 23 and 31
+const countTop = tickStep * Math.ceil(maxCount / tickStep);
+const ticks = Array.from({ length: countTop / tickStep + 1 }, (_, i) => i * tickStep);
+const xFor = (g: number) => plotL + (g / maxGrade) * plotW;
+const yFor = (c: number) => top + plotH * (1 - c / countTop);
+const barW = plotW / bins.length;
+
+const steepest = routes[routes.length - 1];
+const values = [
+  { label: 'Median steepest km', value: `${stats.median_grade}% over 1 km` },
+  { label: '90th percentile', value: `${stats.p90}%` },
+  { label: 'Routes above 8%', value: `${(stats.share_over_8 * 100).toFixed(1)}% of ${n}` },
+  { label: 'Steepest route', value: `${steepest.route_id} · ${steepest.steepest_km_grade_pct}% at km ${steepest.steepest_km_at_km}` },
+];
+---
+
+<Base
+  title="What is the steepest kilometre on a race route?"
+  description="The steepest one-kilometre window on 201 sampled professional race routes, as a gradient, with the distribution and the outliers named."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-011 · Routes &amp; parcours</p>
+      <h1>Every route has one hard kilometre. Most are not that hard.</h1>
+      <p class="lede">
+        The median sampled route contains a kilometre at {stats.median_grade}%. One route in ten
+        contains one above {stats.p90}%, and {(stats.share_over_8 * 100).toFixed(0)}% of routes have
+        a kilometre steeper than 8%. The extremes are not where the postcards say: the steepest in
+        this sample is {steepest.route_id}, at {steepest.steepest_km_grade_pct}% starting{' '}
+        {steepest.steepest_km_at_km} km in.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-011"
+      data-dt="DT-015"
+      data-source-id="SRC-013"
+      data-licence="CC BY 4.0"
+      data-n={n}
+      kicker={`${n} of 203 routes with a usable 1 km window · 1 percentage-point bins`}
+      title="Steepest kilometre on each sampled route"
+      source="Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI 10.6084/m9.figshare.24566542 (CC BY 4.0)"
+      sourceUrl="https://doi.org/10.6084/m9.figshare.24566542"
+      licence="CC BY 4.0"
+      n={n}
+      method={`For each route the trace is walked once; from every point we take the first point at least 1.0 km further along and record the elevation difference, keeping the largest. Elevation is smoothed over 5 points first, because raw GPS noise manufactures 12% "climbs" on flat roads. Descents are ignored: this is the steepest climb, not the steepest absolute gradient. Same deterministic sample as the geometry and profile work — ${payload.sample}. ${payload.skipped} routes were skipped because they were too short to contain a 1 km window.`}
+      dataDate="2023-11-15"
+      caveat={`<b>This is a DEM estimate, not a sign at the roadside.</b> An organiser's gradient sign measures a surveyed segment chosen for drama; this measures whatever the single steepest kilometre in the smoothed trace happens to be, which is usually a short ramp. Expect this figure to disagree with the official one in both directions. The sample is 201 of 8,092 routes, so a route not drawn here is not a route without a steep kilometre — it is a route not sampled.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Histogram of the steepest one-kilometre gradient across ${n} sampled routes. The median is ${stats.median_grade} percent, the 90th percentile ${stats.p90} percent, and the maximum ${stats.max_grade} percent.`}
+      >
+        {ticks.map((c) => (
+          <g>
+            <line class="grid" x1={plotL} x2={plotR} y1={yFor(c)} y2={yFor(c)} />
+            <text x={plotL - 10} y={yFor(c) + 4} text-anchor="end">
+              {c}
+            </text>
+          </g>
+        ))}
+        <text class="axis-title" x={plotL - 10} y={top - 24} text-anchor="end">
+          routes
+        </text>
+
+        {bins.map((b) => (
+          <rect
+            x={xFor(b.from) + 1}
+            y={yFor(b.count)}
+            width={Math.max(1, barW - 2)}
+            height={top + plotH - yFor(b.count)}
+            fill="var(--accent)"
+            opacity="0.62"
+          >
+            <title>{`${b.from}–${b.from + binWidth}% · ${b.count} routes`}</title>
+          </rect>
+        ))}
+
+        {[
+          { v: stats.median_grade, label: `median ${stats.median_grade}%` },
+          { v: stats.p90, label: `90th pct ${stats.p90}%` },
+        ].map((m) => (
+          <g>
+            <line x1={xFor(m.v)} x2={xFor(m.v)} y1={top} y2={top + plotH} stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75" />
+            <text class="annotation-muted" x={xFor(m.v) + 6} y={top + 14}>
+              {m.label}
+            </text>
+          </g>
+        ))}
+
+        <line
+          x1={xFor(steepest.steepest_km_grade_pct)}
+          x2={xFor(steepest.steepest_km_grade_pct)}
+          y1={top}
+          y2={top + plotH}
+          stroke="var(--ink)"
+          stroke-width="1"
+          stroke-dasharray="1 3"
+          opacity="0.6"
+        />
+        <text class="annotation-muted" x={xFor(steepest.steepest_km_grade_pct) - 6} y={top - 10} text-anchor="end">
+          steepest · {steepest.steepest_km_grade_pct}%
+        </text>
+
+        {[0, 4, 8, 12, 16].filter((g) => g <= maxGrade).map((g) => (
+          <text x={xFor(g)} y={top + plotH + 20} text-anchor="middle">
+            {g}%
+          </text>
+        ))}
+        <text class="axis-title" x={(plotL + plotR) / 2} y={top + plotH + 48} text-anchor="middle">
+          Steepest 1 km gradient
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Why the steepest kilometre is a better question than average gradient</h2>
+      </div>
+      <div class="prose">
+        <h3>Races are decided on short ramps</h3>
+        <p>
+          A route's average gradient tells you almost nothing: 150 km of valley road and a 3 km wall
+          average out to something gentle. The steepest kilometre is where selection happens — it is
+          the stretch where a rider either has the gear or does not. That is why the distribution
+          matters more than the median: the median route's hardest kilometre is a drag, and the top
+          decile's is a wall.
+        </p>
+        <h3>What this cannot say</h3>
+        <p>
+          It cannot say the steepest kilometre mattered. A 17% ramp at km 19 of a 190 km stage and a
+          17% ramp 2 km from the line are the same number here and different races. Position along
+          the route is recorded in the table for exactly this reason, but the analysis that would use
+          it — where the hard kilometre sits relative to the finish — is not built.
+        </p>
+        <h3>What would falsify it</h3>
+        <p>
+          Published climb profiles for the same routes would test the DEM against the survey. If the
+          ordering held but the levels shifted down, the finding that "every route has one hard
+          kilometre" survives; the specific percentages would not.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/">All charts →</a>
+    </div>
+  </div>
+</Base>

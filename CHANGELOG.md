@@ -2,6 +2,33 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 19 — 2026-12-08
+
+**Published.** `CH-010` Does a longer race mean a slower winner? `DS-004`'s courses joined through
+`DT-003` to 5,791 editions: doubling a race's length adds **0.54 km/h**, while 10 m of extra climbing
+per kilometre costs **3.1 km/h** (R² 0.318, residual sd 3.11 km/h). `CH-011` What is the steepest
+kilometre on a route? A 1 km window over the same 203-route GPX sample: median **7.14%**, 90th
+percentile 11.14%, steepest 17.6% (2018 Arctic Race of Norway, stage 3). Both tables are hashed
+(`DT-014`, `DT-015`) and both pages were rendered and looked at before shipping.
+
+**GR-017 re-derivation.** The runner no longer only detects drift: `--rederive` walks the
+`.meta.json` manifests and re-runs every recipe built from a drifted input, and `--rederive-all`
+reproduced all **11 derived tables byte-for-byte** (`verification/refresh-rederive.txt`). The
+DS-006 subset re-derived exactly DT-007/008/010/011. The monthly workflow now runs both, and commits
+`data/derived` and `verification` alongside the run record.
+
+**A wrong hash, found by giving a table a manifest.** `DT-003`, `DT-007` and `DT-008` had no
+`.meta.json`, so `qms-check` was never hashing them. Adding the manifests showed that DT-008's
+registered hash (`ecc5d6…`) did not match its committed bytes (`7e2179…`): the register had carried a
+wrong value since the table was made, and nothing could catch it. Corrected in the register and the
+manifest, with the correction recorded there.
+
+**R3, examined rather than deferred.** Two of its five page families — `/sportives/` and
+`/gran-fondo/` — need the data that `NC-004` destroyed and no copy is held; the other three need the
+8,092-route census and page templates. The family-by-family finding is in
+`docs/restoration/STATUS.md`, and R3 stays blocked on a named prerequisite instead of being
+half-built and called done.
+
 ## rev 18 — 2026-12-08
 
 **Published.** `CH-008` How long does a road career last? Kaplan–Meier over 51,861 riders in the

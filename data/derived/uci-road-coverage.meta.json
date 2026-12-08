@@ -1,0 +1,20 @@
+{
+  "id": "DT-008",
+  "path": "data/derived/uci-road-coverage.csv",
+  "recipe": "scripts/uci_placements.py",
+  "inputs": [
+    {
+      "id": "DS-006",
+      "path": "data/raw/uci/results_2021_10_08.csv"
+    }
+  ],
+  "output_sha256": "7e21799a9e4bc1fb05b052c7245d37178afa1c58c96d5b104ad1368cd3477ae1",
+  "rows": 11,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-006)",
+  "rules": [
+    "one row per season 2010-2020 with the share of rows that survive each filter",
+    "the coverage record behind DT-007; same recipe, written in the same run",
+    "hash corrected 2026-12-08: the register carried ecc5d6... but the committed file hashes 7e2199...; caught the first time the table gained a manifest and was re-derived"
+  ]
+}

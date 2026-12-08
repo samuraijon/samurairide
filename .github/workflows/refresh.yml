@@ -27,8 +27,12 @@ jobs:
       - name: Plan
         run: python3 scripts/refresh_runner.py --plan
 
-      - name: Refresh due sources
-        run: python3 scripts/refresh_runner.py --run
+      - name: Refresh due sources, then re-derive what depends on them
+        run: python3 scripts/refresh_runner.py --run --rederive
+
+      - name: Re-derive the whole chain (proves every recipe still runs)
+        if: always()
+        run: python3 scripts/refresh_runner.py --rederive-all
 
       - name: Show the gate
         run: node scripts/qms-check.mjs || true
@@ -51,3 +55,5 @@ jobs:
           delete-branch: true
           add-paths: |
             qms/records/refresh-runs.csv
+            data/derived
+            verification

@@ -1,0 +1,10 @@
+# C5 steepest kilometre
+
+routes measured   201 (skipped 2)
+sample            every 40th .gpx member of 8092
+median steepest   7.14% over 1 km
+p10 / p90         2.08% / 11.14%
+share over 8%     41.8%
+steepest          2018 Arctic Race of Norway Stage 3: 17.6% starting at km 19.0
+
+sha256 66453ed67a14472adf43fe54772b02055ccc7c48a5fd7af18aee8c947115188d  (route-steepest.csv, the registered table)

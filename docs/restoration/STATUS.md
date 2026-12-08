@@ -8,9 +8,26 @@
 | **R0** Remote, PR-007, first commit | **done 2026-12-08** | `origin/main` = `HEAD` on `samuraijon/samuraibike`; clean tree at every pass since; earlier `main` preserved as `archive/trip-briefs` | — |
 | **R1** Re-acquire the deposit; inclusion rule first | **done 2026-12-08** | `docs/restoration/R1-deposit.md`; `verification/deposit-hashes.txt` (5 files, 0 failures); `n` published per table | `DS-002` API responses were never archived — named gap, affects `GR-014` only |
 | **R2** Route pipeline and tolerance | **pipeline done, page assertions open** | `pipeline/routes/geometry.py`; `DT-012` (203 routes, every 40th member); `verification/r2-route-tolerance.txt`: median **0.0075 km** (limit 0.40), max **0.0445 km** (limit 0.71), 0 failures; compact 252-vertex line 0.0128 / 0.2054 km, 0 failures | The other two R2 done-when clauses need pages that do not exist yet: *TdF 2023 stage 17 = 5,362 m on every page* needs an official source row and a race page; *`/map/` gzip ≤ 1.08 MB* needs `/map/` |
-| **R3** Pages in dependency order (`/atlas/` → `/map/` → races → `/sportives/` → `/gran-fondo/`) | **blocked** | Current site builds 14 pages, none of them these | `/atlas/`, `/map/`, race pages, `/sportives/`, `/gran-fondo/` do not exist in this rebuild; each needs the R2 route table as a census (8,092, not the 203 sample) and a page template |
+| **R3** Pages in dependency order (`/atlas/` → `/map/` → races → `/sportives/` → `/gran-fondo/`) | **blocked** | Current site builds 17 pages, none of them these; the route census question is sized below | **Two of the five page families need data this repo does not hold.** See "R3, precisely" below |
 | **R4** Re-curate the human layer (24 events, first-party dates, measured profiles) | **blocked** | — | The 24-event table was in the lost build (`NC-004`); `figures_status` / `figures_source` have no rows to carry. Re-acquisition is a sourcing task, not a coding one |
 | **R5** Gates | **blocked** | `qms-check` PASS; route tolerance passes | `§15` cannot pass: keyboard inspection, screen-reader reading and the comprehension test are human checks nobody has run, so `PG-002` cannot be signed |
+
+## R3, precisely — why it is not executed rather than not attempted
+
+R3 orders five page families. Checked family by family on 2026-12-08:
+
+| Family | Machine-executable from held data? | What it needs |
+|---|---|---|
+| `/atlas/`, `/map/` | **no, not honestly** | the R2 route table as a **census** (8,092 routes, not the 203 sample). The pipeline reads the zip in place, so the compute is available, but an atlas drawn from 203 routes would be claiming a census it does not have. No page template exists either. |
+| race pages | partly | `DT-003` holds 6,378 editions with results and `DT-014` holds speed and climbing, so a results page per edition is computable. The R3 clause *"each passes the R2 tests"* is not: it needs the per-edition drawn geometry from the census above. |
+| `/sportives/` | **no** | the sportive dataset was in the lost build (`NC-004`) and is not in any held deposit, not in `DS-003`/`DS-004`, and not on Figshare `10.6084/m9.figshare.24566542`, which contains professional race data only. |
+| `/gran-fondo/` | **no** | the same: the 24-route brochure layer was lost with `NC-004` and no copy is held. |
+
+So the programme cannot complete as specified, and building three families while calling it R3 would be exactly the
+kind of half-claim this register exists to prevent. What would close R3: (1) a census run of
+`pipeline/routes/geometry.py` over all 8,092 members with the tolerance still passing per route,
+(2) page templates for atlas, map and race pages, (3) re-acquisition of the sportive and gran-fondo
+data that `NC-004` destroyed, or an owner decision that those two families are out of scope.
 
 ## R2, in detail, because it changed the design
 

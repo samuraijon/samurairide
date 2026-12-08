@@ -16,6 +16,6 @@ compact path (coarsest DP within 252 vertices, 40-252 per route)
   vertices         median 208 per route
 distance range    0.7 to 243.4 km
 table sha256      f4444979c7d776cea200cdc32fb7c487bc7141e1a76972b837dd9aef07d848dc
-runtime           50.2 s
+runtime           41.3 s
 
 RESULT: PASS

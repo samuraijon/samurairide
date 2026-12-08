@@ -1,0 +1,30 @@
+{
+  "id": "DT-014",
+  "path": "data/derived/course-speed.csv",
+  "recipe": "scripts/course_speed.py",
+  "inputs": [
+    {
+      "id": "DT-003",
+      "path": "data/derived/corpus.csv"
+    },
+    {
+      "id": "DS-004",
+      "path": "data/raw/ugent/structured_course_data.csv"
+    }
+  ],
+  "output_sha256": "bf6a2440bdae0950503f00e4c7a84d491fa9ac89bb4d60b4c09b5d2ebb0a5cd3",
+  "rows": 5791,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-003/DS-004)",
+  "chart_payload": {
+    "path": "data/derived/course-speed.json",
+    "sha256": "9357fc92c47894b9a72f96ffda841e7c74d90618818a9fd582549a91769b5cb9"
+  },
+  "rules": [
+    "join is DT-003's (race_name, season) key; A3 filters and computes, it does not re-join the deposits",
+    "excluded: no time or distance, no vertical gain, distance < 40 km, implied speed outside 20-60 km/h ({'no_time_or_distance': 1812, 'no_vertical_gain': 13, 'under_40km': 463, 'speed_out_of_range': 15})",
+    "speed is the winner's average over the organiser's published distance; it is not a rider's power",
+    "climbing terciles are cut on climb_m_per_km at 8.04 and 13.42 m/km over the kept rows",
+    "regression speed ~ log(distance) + climb_m_per_km: R2 0.318, residual sd 3.11 km/h"
+  ]
+}

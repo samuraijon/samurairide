@@ -1,0 +1,186 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/course-speed.json';
+
+interface Cell {
+  n: number;
+  median: number | null;
+}
+interface Band {
+  band: string;
+  lo: number;
+  flat: Cell;
+  mixed: Cell;
+  hilly: Cell;
+}
+
+const bands = payload.bands as Band[];
+const reg = payload.regression;
+const n = payload.n;
+
+const W = 960;
+const plotL = 78;
+const plotR = W - 156;
+const plotW = plotR - plotL;
+const top = 56;
+const plotH = 360;
+const H = top + plotH + 78;
+
+const yMin = 34;
+const yMax = 52;
+const xFor = (i: number) => plotL + (i + 0.5) * (plotW / bands.length);
+const yFor = (v: number) => top + plotH * (1 - (v - yMin) / (yMax - yMin));
+
+const series = [
+  { key: 'flat' as const, label: 'flat (< 8.0 m/km)', cls: 'A' },
+  { key: 'mixed' as const, label: 'mixed (8.0–13.4 m/km)', cls: 'B' },
+  { key: 'hilly' as const, label: 'hilly (> 13.4 m/km)', cls: 'C' },
+];
+
+const path = (key: 'flat' | 'mixed' | 'hilly') =>
+  bands
+    .map((b, i) => {
+      const v = b[key].median;
+      return v === null ? '' : `${i === 0 ? 'M' : 'L'}${xFor(i).toFixed(1)},${yFor(v).toFixed(1)}`;
+    })
+    .join(' ')
+    .replace(/L(?!.*L)/, 'L');
+
+const values = bands.map((b) => ({
+  label: `${b.band} km`,
+  value: `flat ${b.flat.median ?? '–'} (n=${b.flat.n}) · mixed ${b.mixed.median ?? '–'} (n=${b.mixed.n}) · hilly ${b.hilly.median ?? '–'} (n=${b.hilly.n})`,
+}));
+
+const first = bands[0];
+const last = bands[bands.length - 1];
+---
+
+<Base
+  title="Does a longer race mean a slower winner?"
+  description="Winning speed against distance and climbing across 5,791 professional road editions, 2017–2023, with the climbing split into terciles."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-010 · Racing &amp; events</p>
+      <h1>Distance barely matters. What the road does, matters.</h1>
+      <p class="lede">
+        Across {n.toLocaleString('en-GB')} professional road editions, the winner's average speed
+        moves only about 2 km/h between a 50 km and a 220 km race — but it drops more than 3 km/h
+        for every 10 m of climbing per kilometre. The short flat races are the fastest thing in the
+        sport at {first.flat.median} km/h; the long ones all converge on 40–44 whatever their
+        profile.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-010"
+      data-dt="DT-014"
+      data-source-id="SRC-013"
+      data-licence="CC BY 4.0"
+      data-n={n}
+      kicker={`${n.toLocaleString('en-GB')} editions · 2017–2023 · stages and one-day races together`}
+      title="Winning speed by race distance, split by how much the route climbs"
+      source="Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI 10.6084/m9.figshare.24566542 (CC BY 4.0)"
+      sourceUrl="https://doi.org/10.6084/m9.figshare.24566542"
+      licence="CC BY 4.0"
+      n={n}
+      method={`Points are median winning speeds within distance bands and climbing terciles; the tercile cuts are ${payload.cut1_m_per_km} and ${payload.cut2_m_per_km} m of ascent per km. Speed is course distance divided by the winner's finishing time — an average over the organiser's published distance, not a power figure. Excluded: ${payload.excluded.no_time_or_distance.toLocaleString('en-GB')} editions with no winner time or distance, ${payload.excluded.no_vertical_gain} without vertical gain, ${payload.excluded.under_40km} under 40 km (prologues and short time trials are a different event), ${payload.excluded.speed_out_of_range} whose implied speed fell outside 20–60 km/h. The regression behind the page is speed = ${reg.intercept} + ${reg.log_distance}·ln(km) ${reg.climb_per_km > 0 ? '+' : '−'} ${Math.abs(reg.climb_per_km)}·(m per km), R² ${reg.r2}, residual sd ${reg.resid_sd_kmh} km/h.`}
+      dataDate="2023-11-15"
+      caveat={`<b>Climbing costs more than distance buys.</b> In the model a doubling of race length adds ${reg.log_distance} km/h, while 10 m of extra climbing per kilometre costs about ${Math.abs(reg.climb_per_km * 10).toFixed(1)} km/h. R² of ${reg.r2} means two thirds of the variation is something else: weather, field strength, tactics, road surface and the fact that this is a winner's average rather than a field average. The first band holds only ${first.flat.n + first.mixed.n + first.hilly.n} editions, so its high flat median rests on ${first.flat.n} races. Where a route's vertical gain is missing from the course data the edition is dropped, not imputed.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Median winning speed by distance band and climbing tercile over ${n} editions. Flat 40 to 65 kilometre races have a median of ${first.flat.median} km/h; the hilly long races sit near ${last.hilly.median} km/h.`}
+      >
+        {[34, 38, 42, 46, 50].map((v) => (
+          <g>
+            <line class="grid" x1={plotL} x2={plotR} y1={yFor(v)} y2={yFor(v)} />
+            <text x={plotL - 10} y={yFor(v) + 4} text-anchor="end">
+              {v}
+            </text>
+          </g>
+        ))}
+        <text class="axis-title" x={plotL - 10} y={top - 22} text-anchor="end">
+          km/h
+        </text>
+
+        {bands.map((b, i) => (
+          <text x={xFor(i)} y={top + plotH + 20} text-anchor="middle">
+            {b.band}
+          </text>
+        ))}
+        <text class="axis-title" x={(plotL + plotR) / 2} y={top + plotH + 48} text-anchor="middle">
+          Race distance (km)
+        </text>
+
+        {series.map((s, idx) => {
+          const stroke = idx === 0 ? 'var(--accent)' : idx === 1 ? 'var(--ink)' : 'var(--muted)';
+          const dash = idx === 1 ? '6 5' : idx === 2 ? '2 4' : undefined;
+          return (
+            <g>
+              <path d={path(s.key)} fill="none" stroke={stroke} stroke-width="2.2" stroke-dasharray={dash} />
+              {bands.map((b, i) => {
+                const v = b[s.key].median;
+                if (v === null) return null;
+                return (
+                  <circle cx={xFor(i)} cy={yFor(v)} r={b[s.key].n < 60 ? 3 : 4.5} fill={stroke} opacity={b[s.key].n < 60 ? 0.55 : 1}>
+                    <title>{`${b.band} km · ${s.label} · ${v} km/h over ${b[s.key].n} editions`}</title>
+                  </circle>
+                );
+              })}
+              <text x={plotR + 14} y={yFor(bands[bands.length - 1][s.key].median ?? 42) + 4} fill={stroke} class="annotation-muted">
+                {s.label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Why the calendar's two ends behave differently</h2>
+      </div>
+      <div class="prose">
+        <h3>Distance is almost free, climbing is not</h3>
+        <p>
+          A rider goes faster over 200 km than over 100 km at the same effort: the peloton's
+          drafting, the steady tempo of a long stage and the smaller relative cost of accelerations
+          all work in that direction. What it cannot absorb is gravity. The model's climb
+          coefficient — about {Math.abs(reg.climb_per_km).toFixed(2)} km/h per metre of ascent per
+          kilometre — is six times the distance coefficient over any realistic range.
+        </p>
+        <h3>The short-race tail</h3>
+        <p>
+          The 40–65 km band is the fastest and the most stratified: {first.flat.median} km/h flat
+          against {first.hilly.median} hilly. Those are semi-classics and hilly one-day races where
+          the whole field rides close to the limit from the start, so the route shape is not diluted
+          by 150 km of rolling tempo.
+        </p>
+        <h3>What would falsify it</h3>
+        <p>
+          Winner's average speed is a blunt instrument: a defensive race and an aggressive one can
+          produce the same number. Field-average speed, or time at threshold, would test whether this
+          is the road or the racing. Neither is in this deposit, and both are recorded as open rather
+          than assumed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/route-steepest/">What is the steepest kilometre on a race route? →</a>
+    </div>
+  </div>
+</Base>

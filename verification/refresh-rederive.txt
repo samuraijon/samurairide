@@ -1,0 +1,33 @@
+# GR-017 re-derivation evidence
+# 2026-12-08
+
+registered chain, in run order:
+  DT-001 -> DT-003 -> DT-007 -> DT-008 -> DT-009 -> DT-010 -> DT-011 -> DT-012 -> DT-013 -> DT-014 -> DT-015
+
+1. every table re-derived (--rederive-all):
+  DT-001: unchanged (scripts/build_tour_data.py)
+  DT-003: unchanged (pipeline/derive/corpus.py)
+  DT-007: unchanged (scripts/uci_placements.py)
+  DT-008: unchanged (scripts/uci_placements.py)
+  DT-009: unchanged (scripts/tour_speed_era.py)
+  DT-010: unchanged (scripts/home_wins.py)
+  DT-011: unchanged (scripts/rider_careers.py)
+  DT-012: unchanged (pipeline/routes/geometry.py)
+  DT-013: unchanged (scripts/route_profiles.py)
+  DT-014: unchanged (scripts/course_speed.py)
+  DT-015: unchanged (scripts/route_steepest.py)
+   11 tables, all unchanged: True
+
+2. affected-subset re-derivation, as a DS-006 drift would trigger it:
+  DT-007: unchanged (scripts/uci_placements.py)
+  DT-008: unchanged (scripts/uci_placements.py)
+  DT-010: unchanged (scripts/home_wins.py)
+  DT-011: unchanged (scripts/rider_careers.py)
+   DT-007: unchanged
+   DT-008: unchanged
+   DT-010: unchanged
+   DT-011: unchanged
+   all unchanged: True
+
+3. a source fetch with --rederive (SRC-001, no drift): see qms/records/refresh-runs.csv
+   'no drift: nothing to re-derive' is the branch taken when bytes match.
