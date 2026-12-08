@@ -10,7 +10,7 @@
 
 | File | Contents | Size |
 |---|---|---|
-| `public/data/map/density.png` | 2048 × 2048 Web Mercator heat raster, red ramp, soft 9 px dot per trace point so it survives the world view | 142,667 B |
+| `public/data/map/density.png` | 2048 × 2048 Web Mercator heat raster, red ramp, soft 9 px dot per trace point so it survives the world view | 120,530 B |
 | `public/data/map/overview.json` | 5-point line per route, 2-decimal coordinates, keyed by slug | 876,267 B (230,984 B gzip) |
 | `public/data/map/lookup.json` | slug → 5° region chunk, for `#r-<slug>` deep links | 383,903 B (59,523 B gzip) |
 | `public/data/map/routes/*.json` | 223 chunks: metadata (`k`, `m`, `y`) and the full compact line | 13.6 MB total, fetched on demand |
@@ -23,7 +23,7 @@ the deposit and appear only in the census and the appendix table.
 
 | Zoom | Layer |
 |---|---|
-| 2–5 | Density raster on OpenTopoMap relief; no route geometry |
+| 2–5 | Density raster on CyclOSM relief; no route geometry |
 | 6–9 | Overview lines, coloured by season, one canvas redrawn on move |
 | 10+ | Density removed; regional chunks fetched for the viewport, full compact lines with popups |
 
@@ -52,7 +52,7 @@ edition pages.
   namesake.
 - **The density is not ridership.** A grand tour crossing a cell adds one route, and
   a one-day loop inside it adds one too.
-- **Tiles are third-party.** OpenTopoMap (CC BY-SA) and OpenStreetMap are fetched at
+- **Tiles are third-party.** CyclOSM (CC BY-SA) and OpenStreetMap are fetched at
   view time and not stored; an unavailable tile service leaves the lines on a blank
   ground.
 - **Deep links force zoom 11.** `fitBounds` on a 190 km route lands at z9, where the

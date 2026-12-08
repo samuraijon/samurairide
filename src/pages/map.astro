@@ -39,7 +39,7 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
         {points.length.toLocaleString('en-GB')} routes, {totalKm.toLocaleString('en-GB')} km of
         racing across {seasons.length} seasons. At world zoom the map shows density — how many
         distinct routes pass through a cell. Zoom in and the routes themselves appear, drawn from
-        the deposit's GPX traces on OpenTopoMap's relief.
+        the deposit's GPX traces on a monochrome relief basemap.
       </p>
     </header>
   </div>
@@ -87,7 +87,7 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
         Source: Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI
         10.6084/m9.figshare.24566542 (CC BY 4.0). Lines: DT-017, the tolerance-tested census
         (median deviation 0.0384 km, maximum 0.2226 km, zero failures). Density: computed from the
-        same traced lines at 0.05°. Basemaps: OpenStreetMap contributors and OpenTopoMap (CC BY-SA).
+        same traced lines at 0.05°. Basemaps: OpenStreetMap contributors and CyclOSM (CC BY-SA).
       </p>
 
       <noscript>
@@ -116,7 +116,7 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
         <p>
           Line colour is the season, not the race. The line under the cursor at city zoom is the
           measured DT-017 line, and its popup repeats the distance, ascent and season held for that
-          route. Tiles are fetched from OpenTopoMap and OpenStreetMap when the page is viewed; they
+          route. Tiles are fetched from CyclOSM and OpenStreetMap when the page is viewed; they
           are not stored with the site.
         </p>
       </div>
@@ -164,10 +164,15 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
       });
-      const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-        maxZoom: 17,
+      // Monochrome relief: CyclOSM keeps its contours and hillshading but is
+      // rendered in grey, so the ground reads as terrain and the season colours
+      // stay the only colour on the page.
+      const topo = L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        maxNativeZoom: 18,
+        className: 'mono-topo',
         attribution:
-          '&copy; OpenStreetMap contributors, SRTM · &copy; <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)',
+          '&copy; OpenStreetMap contributors · <a href="https://www.cyclosm.org" target="_blank" rel="noopener">CyclOSM</a> (CC-BY-SA)',
       });
       topo.addTo(map);
 
@@ -185,7 +190,13 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
       };
       map.on('zoomend', syncDensity);
 
-      L.control.layers({ OpenTopoMap: topo, OpenStreetMap: osm }, { 'Route density': density }, { collapsed: true }).addTo(map);
+      L.control
+        .layers(
+          { 'Monochrome relief': topo, 'Plain map': osm },
+          { 'Route density': density },
+          { collapsed: true },
+        )
+        .addTo(map);
       L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
 
       const canvas = document.createElement('canvas');
@@ -424,6 +435,9 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
   .season-legend .season-2023 { background: #14213d; }
   .overview-canvas { position: absolute; inset: 0; pointer-events: none; z-index: 350; }
   .map-canvas :global(.leaflet-control-attribution) { font-size: 10px; }
+  .map-canvas :global(.mono-topo) {
+    filter: grayscale(1) contrast(0.9) brightness(1.04);
+  }
   @media (max-width: 620px) {
     .map-toolbar { flex-direction: column; align-items: flex-start; }
     .map-hint { text-align: left; }

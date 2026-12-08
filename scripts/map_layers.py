@@ -98,39 +98,45 @@ def mercator_png(cells: dict[tuple[int, int], int], path: Path, size: int = 2048
     0.18 deg at world scale; several cells can fall in one pixel, and the pixel
     shows the strongest of them rather than a sum.
     """
-    counts = sorted(cells.values())
-    # A single dense cell (a Belgian town on every route) would flatten the rest;
-    # normalise against the 98th percentile instead of the maximum.
+    # Bin 5x5 cells (0.25 deg) for the raster: at 2048 px a single 0.05 deg cell
+    # is sub-pixel, and stamping every one of them makes a speckle, not a surface.
+    bins: dict[tuple[int, int], list[int]] = {}
+    for (cy, cx), routes in cells.items():
+        key = (cy // 5, cx // 5)
+        bins.setdefault(key, []).append(routes)
+    counts = sorted(sum(v) / len(v) for v in bins.values())
+    # A single dense bin would flatten the rest; normalise at the 98th percentile.
     max_routes = counts[int(len(counts) * 0.98)] if counts else 1
     # A one-pixel mark disappears when a 2048 px world is shown at 1200 px, so
     # each route point is stamped as a soft 5x5 dot. Density is a reading aid,
     # not a measurement: the table DT-021 carries the counts.
     alpha_map = bytearray(size * size)
     colour = bytearray(size * size * 3)
-    for (cy, cx), routes in cells.items():
-        lat = (cy + 0.5) * CELL
-        lon = (cx + 0.5) * CELL
+    for (by, bx), vals in bins.items():
+        routes = sum(vals) / len(vals)
+        lat = (by * 5 + 2.5) * CELL
+        lon = (bx * 5 + 2.5) * CELL
         rad = math.radians(max(-85.0, min(85.0, lat)))
         x = int((lon + 180.0) / 360.0 * size)
         y = int((1.0 - math.log(math.tan(rad) + 1.0 / math.cos(rad)) / math.pi) / 2.0 * size)
         if not (0 <= x < size and 0 <= y < size):
             continue
         t = min(1.0, (routes / max_routes) ** 0.45)
-        a = int(185 + 70 * t)
-        # deep red against green/brown relief; amber only at the thinnest cells
-        r = int(255 - 40 * t)
-        g = int(120 - 100 * t)
-        b = int(20 + 40 * t)
-        for dy in range(-4, 5):
-            for dx in range(-4, 5):
+        a = int(65 + 85 * t)
+        # ink, not heat: the relief is monochrome, so density reads as a light shadow
+        r = int(60 - 30 * t)
+        g = int(60 - 30 * t)
+        b = int(64 - 30 * t)
+        for dy in range(-2, 3):
+            for dx in range(-2, 3):
                 dist = (dx * dx + dy * dy) ** 0.5
-                if dist > 4.2:
+                if dist > 2.2:
                     continue
                 xx, yy = x + dx, y + dy
                 if xx < 0 or yy < 0 or xx >= size or yy >= size:
                     continue
                 j = yy * size + xx
-                aa = int(a * (1 - dist / 5.2))
+                aa = int(a * (1 - dist / 2.8))
                 if aa > alpha_map[j]:
                     alpha_map[j] = aa
                     colour[j * 3:j * 3 + 3] = bytes((r, g, b))

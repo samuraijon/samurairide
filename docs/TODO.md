@@ -12,7 +12,7 @@
 - **Home.** Hero plus the eight branches. The eleven-chart list is gone; charts live in their branch.
 - **Atlas.** `/atlas/` retired to a redirect; the season table moved to `/appendix/corpus/`.
 - **Map rebuilt.** Density raster at world zoom, real GPX lines from zoom 6, full DT-017 lines
-  above zoom 10, OpenTopoMap relief by default, season colours (no grey), season filter and
+  above zoom 10, monochrome CyclOSM relief by default, season colours (no grey), season filter and
   deep links. `DT-021` density grid (63,064 cells), `docs/analysis/map-layers.md`.
 - **Kit brands.** `DT-022` brand profiles from the Kit Index tables (298 brands: 297 with a
   country, 40 with a founding year, 24 with an owner group) and three charts — CH-012 origins,
