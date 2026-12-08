@@ -9,3 +9,5 @@ RISK-A01,Accessibility failure,8.6,medium,medium,Keyboard and text-alternative c
 RISK-O01,Scope creep stalls release 1,6.2,high,medium,Objectives capped; phase 4a gated on release 1 shipping,Quality Owner,2026-12-07,open
 RISK-Q01,QMS bureaucracy outgrows the project,10.3,medium,high,Six-document cap; machine enforcement; review at MR-001,Quality Owner,2026-12-07,open
 RISK-S01,Single-maintainer bus factor,7.1,medium,high,Everything reproducible from manifest; no undocumented manual steps,Quality Owner,2026-12-07,open
+RISK-D06,"Silent staleness: an upstream source changes, the chart keeps publishing the old value, and the data date is the only clue",9.1,high,high,"Refresh grade per register row (PR-008), due date in the register, rule 13 blocks an overdue release",Data Steward,2026-12-08,open
+RISK-D07,"Discovery blind spot: a better or more open dataset exists and is never found, so the site answers with the weaker source indefinitely",7.1.6,high,medium,Monthly sweep with a fixed registry list and logged queries; candidates recorded even when rejected,Data Steward,2026-12-08,open

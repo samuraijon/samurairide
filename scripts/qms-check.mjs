@@ -224,6 +224,19 @@ if (exists('src/pages/charts/index.astro') && exists('data/charts.csv')) {
 }
 
 // ---------------------------------------------------------------------------
+// Rule 13: nothing on a chart is older than its refresh grade allows
+// ---------------------------------------------------------------------------
+// A source can change under a published number. Each register row carries an
+// R1-R4 refresh grade and a due date (PR-008); this fails the release when a
+// chart-linked row is overdue, so staleness is a build error, not a surprise.
+try {
+  const out = execSync('python3 scripts/refresh_due.py --check', { encoding: 'utf8' }).trim();
+  note(`R13 ${out}`);
+} catch (e) {
+  fail('R13', (e.stdout || e.message || '').toString().trim().split('\n').pop() || 'refresh queue overdue (PR-008)');
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 aligned\n');

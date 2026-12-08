@@ -104,3 +104,19 @@
 5. **Raw data stays out, derived data goes in.** `data/raw/` remains gitignored, but every retrieval is registered with a hash so it can be re-fetched; code and derived artefacts are always committed.
 
 **Records.** `git log`, `origin`. **Owner.** Whoever runs the build.
+
+---
+
+## PR-008 — Monitoring, source refresh and discovery (9.1, 8.4)
+
+**Purpose.** A reference site fails by going stale, not by being wrong once. Every published number is a snapshot of a source on a date; this procedure decides how long a snapshot may be trusted, and how the next one is found.
+
+1. **Grade every row at registration.** Each `data/register.csv` row carries a refresh grade (`R1` live, 31 days; `R2` quarterly, 92 days; `R3` annual, 366 days; `R4` event-driven). The assignment rule is PLAN §29.1 and is mechanical: first match wins, so two people grading the same row reach the same answer. `R4` is for versioned deposits and owner-authored data, which are watched for a new version rather than a clock.
+2. **The gate enforces the grade.** `qms-check` rule 13 runs `scripts/refresh_due.py --check` and fails the release when any row is more than 14 days past `next_due`. The grace exists so one missed day does not block an unrelated fix; it is not a licence to drift.
+3. **Run the queue as a worklist.** `python3 scripts/refresh_due.py --write` prints the rows due and writes `data/derived/refresh-queue.csv`. Order by grade, then by how many charts depend on the row.
+4. **A refresh is a re-retrieval, not a glance.** Fetch the source again, hash it, compare with the stored hash. Three outcomes, all recorded: unchanged (move `last_verified`, record "checked, unchanged" — this is a result, not a non-event); changed (new `DS` retrieval, new hash, recompute derived tables, update the chart's `n` and data date, raise a `CR`); gone (quarantine the row, apply RISK-D03, and either find a successor source or withdraw the chart under §11).
+5. **Sweep monthly for what is not yet held.** On the first build of each month, run the discovery pass in PLAN §29.3: a fixed set of registries and seed queries, one `qms/records/discovery-log.csv` row per query, one `data/candidates.csv` row per candidate with licence, class, coverage and a decision. The licence gate (PR-001) runs **before** any download.
+6. **New data must answer a new question.** A candidate is only accepted with a named question it can answer that the current catalogue cannot. Accepted candidates enter the §23 study catalogue; rejected ones keep their reason, so the same dead end is not re-walked next month.
+7. **Escalate rather than accumulate.** A row that has been overdue for two intervals, or a sweep that has been skipped twice, is a nonconformity against this procedure (`NC`), not a backlog item.
+
+**Records.** `data/register.csv`, `data/derived/refresh-queue.csv`, `qms/records/discovery-log.csv`, `data/candidates.csv`, `CR`/`NC` logs. **Owner.** Data Steward; Quality Owner for escalation.

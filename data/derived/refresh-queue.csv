@@ -1,0 +1,22 @@
+id,name,class,refresh_grade,last_verified,interval_days,next_due,days_left,state,url
+SRC-001,Wikipedia - List of Tour de France general classification winners,B,R3,2026-12-08,366,2027-12-09,366,current,https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners
+SRC-002,Wikidata - rider birth dates (P569),A,R3,2026-12-08,366,2027-12-09,366,current,https://www.wikidata.org/wiki/Property:P569
+SRC-003,Wikipedia - 2025 Tour de France,B,R3,2026-12-08,366,2027-12-09,366,current,https://en.wikipedia.org/wiki/2025_Tour_de_France
+SRC-004,Wikipedia - 2026 Tour de France,B,R1,2026-12-08,31,2027-01-08,31,current,https://en.wikipedia.org/wiki/2026_Tour_de_France
+DS-001,tour-winners.html,B,R3,2026-12-08,366,2027-12-09,366,current,https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners
+DS-002,Wikidata P569 batch query,A,R3,2026-12-08,366,2027-12-09,366,current,https://www.wikidata.org/w/api.php
+DT-001,tour-winners.csv,B,R3,2026-12-08,366,2027-12-09,366,current,data/derived/tour-winners.csv
+DS-003,race_results_2017_2023.csv,A,R4,2026-12-08,,,,event-driven,https://ndownloader.figshare.com/files/43153738
+DS-004,structured_course_data.csv,A,R4,2026-12-08,,,,event-driven,https://ndownloader.figshare.com/files/43153741
+DS-005,gpx_files.zip,A,R4,2026-12-08,,,,event-driven,https://ndownloader.figshare.com/files/43153744
+SRC-005,UK Companies House - Tour Racing Limited (04078205),A,R3,2026-12-08,366,2027-12-09,366,current,https://find-and-update.company-information.service.gov.uk/company/04078205
+SRC-006,Belgium NBB - Central Balance Sheet Office,B,R3,2026-12-08,366,2027-12-09,366,current,https://consult.cbso.nbb.be/
+SRC-007,UCI Cycling Regulations Part 2 - Road Races,C,R2,2026-12-08,92,2027-03-10,92,current,https://assets.ctfassets.net/761l7gh5x5an/6FEzFHeA2oKMBGb5sdIvQ7/9da669a83c210f198edf4783dcb49113/2-ROA-20260901-E.pdf
+SRC-008,Wikimedia Commons - cycling jersey graphics,A,R2,2026-12-08,92,2027-03-10,92,current,https://commons.wikimedia.org/wiki/Category:Cycling_jerseys
+DT-002,kit-colours.csv,A,R2,2026-12-08,92,2027-03-10,92,current,data/derived/kit-colours.csv
+DT-003,corpus.csv,A,R4,2026-12-08,,,,event-driven,data/derived/corpus.csv
+SRC-009,Kit Index - owner-built cycling kit encyclopedia,A,R4,2026-12-08,,,,event-driven,https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU
+SRC-010,Kit Index artefact data (browser extraction),A,R4,2026-12-08,,,,event-driven,https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU
+DT-004,Kit Index tables (9 files),A,R4,2026-12-08,,,,event-driven,data/derived/kit-index-manifest.csv
+DT-005,Kit image archive (files + palette),A,R2,2026-12-08,92,2027-03-10,92,current,data/derived/kit-images.csv
+DT-006,"Kit Index tables, second pass (13 files)",A,R4,2026-12-08,,,,event-driven,data/derived/kit-index-manifest-2.csv

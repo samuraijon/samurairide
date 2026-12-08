@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 12 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
+> **QMS-DOC-001** · rev 13 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -23,6 +23,7 @@
 | 10 | 2026-12-07 | §27 status by branch, §28 gap register | The plan described intent; nothing stated what is actually held | CR-006, AUD-004 |
 | 10.1 | 2026-12-07 | §27 figures generated; GR-013–015 added after AUD-004 | AUD-004 found three wrong counts and three missing gaps | AUD-004 |
 | 12 | 2026-12-08 | Gate rule 12; GR-016 recorded from a rendered-page review | Shipping CH-004 and CH-005 exposed copy and layout defects that a passing build could not see | NC-006, CA-007 |
+| 13 | 2026-12-08 | §29 refresh grades and the monthly discovery sweep; PR-008; gate rule 13; GR-017–018 | Nothing kept the site current: the data date was printed but nothing acted on it | QO-11–13, RISK-D06/D07 |
 | 11 | 2026-12-07 | GR-003/004/005/010/011 closed; two charts published; §11 editorial-fill rule | Gap closure after AUD-004 | AUD-004, CR-007 |
 
 ---
@@ -697,5 +698,89 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-014** | Raw data has no mirror off this worktree (`§22`, `CA-005`). The original loss was uncommitted work; the mirror is still unbuilt. | A raw file deleted from the worktree is restored from the mirror and its sha256 matches the register. | open |
 | **GR-015** | The PCS licence question (`§19.5`) is untracked, and GR-007 depends on it: the 2010–2020 set covers 2010–2020, while pre-2010 placements need either that route or a licence decision. | A recorded decision — licensed, or explicitly out of scope — with a date and a reason. | open |
 | **GR-016** | Page copy and the charts index can lag the chart register: `/` and `/charts/` still said "Three charts" after five existed, and a build that exits 0 cannot see it. | `qms-check` rule 12 fails when a registered chart has no card on `/charts/`. | open | **closed 2026-12-08** — R12 in the gate; `NC-006` logged |
+| **GR-017** | Nothing fetches on a schedule: rule 13 catches staleness at build time, but the re-retrieval itself is a person running a command. | A scheduled job runs `refresh_due.py --write`, re-fetches every due row with pacing, and opens a pull request containing only hash and derived-table changes. | open — needs `GR-001` before a runner exists |
+| **GR-018** | The monthly discovery sweep has never run: `candidates.csv` and `discovery-log.csv` exist with headers and no rows. | One full sweep, one log row per query, one decision per candidate. | open — first sweep due with the January build |
 
-**Ordering rule.** GR-004 and GR-005 come first: they convert 22 held tables into visible output and are the only gaps whose closure is purely local. GR-011 comes second because every subsequent join depends on it. GR-007 and GR-002 need the network and can wait behind them.
+**Ordering rule.** GR-017 and GR-018 are the standing items: they recur every month, they are cheap, and skipping them is how a current site becomes an archive. GR-004 and GR-005 come first: they convert 22 held tables into visible output and are the only gaps whose closure is purely local. GR-011 comes second because every subsequent join depends on it. GR-007 and GR-002 need the network and can wait behind them.
+
+---
+
+## 29. Keeping it current — refresh grades and the discovery sweep
+
+A reference site does not fail by being wrong once. It fails by being right once and never again: the source moves, the chart does not, and the only clue is a date in small type. Every number here is a snapshot, so §29 answers two questions with the same mechanism — **how long may this snapshot be trusted**, and **how do we find the snapshot we do not have yet**.
+
+### 29.1 The grade, and the rule that assigns it
+
+Each register row carries one of four grades. The grade is the maximum age at which the published value may still be trusted against its upstream.
+
+| Grade | Interval | What belongs | Held today |
+|---|---|---|---|
+| **R1** live | 31 days | values that move inside a season: results, kit supplier lists, shop prices, rosters | `SRC-004` (2026 Tour page) |
+| **R2** quarterly | 92 days | regulations, category inventories, licences whose terms need re-reading | `SRC-007` UCI regs, `SRC-008` Commons, `DT-002`, `DT-005` |
+| **R3** annual | 366 days | reference pages, statutory accounts, birth dates | `SRC-001/002/003/005/006`, `DS-001/002`, `DT-001` |
+| **R4** event | none | versioned deposits and owner-authored data: a new version, not a clock | `DS-003/004/005`, `DT-003/004/006`, `SRC-009/010` |
+
+Assignment is mechanical, **first match wins**, so two people grading the same row get the same answer:
+
+1. Class D → never registered (the sweep may *find* such a source; it is logged as rejected, not held).
+2. Owner-authored (`SRC-009/010`) → **R4**.
+3. Versioned deposit or DOI (UGent, Zenodo, Dryad, Figshare) → **R4**, watched for a new version.
+4. Statutory filing (Companies House, NBB) → **R3**.
+5. Reference page or Wikidata property → **R3**, unless it covers the season in progress → **R1** until that edition ends, then **R3**.
+6. Regulation, licence, or category inventory → **R2**.
+7. Team kit, supplier, price or roster table → **R1**.
+8. Anything unclassifiable → **R2** (the conservative default) plus a `CR` to classify it.
+
+Why a rank rather than one cadence: a monthly re-fetch of statutory accounts is waste, and an annual re-check of a live results page is negligence. The rank is how the same effort is spent where the drift actually is.
+
+### 29.2 Where the grade lives, and what enforces it
+
+- `data/register.csv` gains `refresh_grade`, `last_verified`, `next_due`.
+- `scripts/refresh_due.py` prints the worklist, writes `data/derived/refresh-queue.csv`, and with `--check` fails when a row is more than 14 days past due. The grace stops one missed day blocking an unrelated fix; it is not a licence to drift.
+- **Gate rule 13** runs that check on every build. Staleness is therefore a build error, not a discovery.
+- **A refresh is a re-retrieval, not a glance** (`PR-008` §4): re-fetch, hash, compare. Unchanged → `last_verified` moves and the note says "checked, unchanged", which is a result. Changed → new `DS`, new hash, recomputed derived tables, updated chart `n` and data date, and a `CR`. Gone → quarantine, apply `RISK-D03`, find a successor or withdraw the chart under §11.
+
+### 29.3 The monthly discovery sweep
+
+Run on the first build of each month. The point is to find repositories, datasets and questions that are not held — the failure mode that no amount of refreshing can fix.
+
+**Registries swept**, in this order, because that is roughly the order of licence quality:
+
+1. Zenodo, Dryad, Figshare, OSF — academic deposits, usually with a DOI and a stated licence.
+2. data.gov.uk and data.gov — transport, sport and municipal open data.
+3. GitHub: repository and `*.csv`/`*.geojson` search on cycling terms, licence read before use.
+4. Wikidata — new properties and new item coverage for riders, teams and editions.
+5. Wikimedia Commons — category diffs for jerseys, kits and logos, licence read per file.
+6. Federation and organiser publications (UCI, national federations, race organisers) where they publish data rather than prose.
+7. University groups known to deposit cycling data (UGent, KU Leuven, and new names turned up by the sweep itself).
+
+**Seed queries** (fixed, so month-to-month results are comparable): `road cycling results dataset`, `grand tour route gpx open data`, `professional cycling team finances`, `cycling contract data`, `women's cycling results dataset`, `cycling jersey colour history`, plus one rotating topic per month taken from §23's open questions.
+
+**Per query** → one row in `qms/records/discovery-log.csv`: date, registry, query, hits, new candidates, accepted, rejected, notes. **Per candidate** → one row in `data/candidates.csv`: licence, class, coverage, the question it can answer, the decision, and the reason.
+
+**Dedupe** by URL and by content hash against `register.csv`. A candidate already held is logged as *held*, not as new — the log's job is to prove the sweep ran, not to inflate it.
+
+**The licence gate runs before the download** (`PR-001`). A promising dataset under an unclear licence is a candidate with a decision, never a retrieval.
+
+### 29.4 New data must answer a new question
+
+An accepted candidate must name a question the current catalogue cannot answer. That question is written into `candidates.question`; if it needs more than a day of work it becomes a §23 study rather than a build task. The catalogue grows by evidence, not by idea — which is also the only defence against `RISK-D07`.
+
+### 29.5 What runs itself, and what does not
+
+Honest split. **Rule 13 runs itself** at every build, so a source cannot quietly age past its grade. **The sweep does not yet run itself.** There is no runner and no remote (`GR-001`), so the monthly pass is manual and keeps the same records (`GR-017`, `GR-018`). Once pushed, the target is a scheduled job that runs `refresh_due.py --write`, re-fetches due rows with pacing, and opens a pull request containing only hash and derived-table changes; the sweep job opens one with its log rows. Until that exists, the procedure is the same and the records are the same — only the trigger is a person.
+
+### 29.6 Failure handling
+
+| Situation | Response |
+|---|---|
+| Row 1–14 days past due | queue item; release still allowed |
+| Row past due by more than 14 days | **release blocked** (rule 13) |
+| Row overdue for two intervals | `NC` against `PR-008` |
+| Source gone or licence withdrawn | quarantine, apply `RISK-D03`; successor source or chart withdrawn under §11 |
+| Sweep skipped twice | `NC` against `PR-008` |
+| Sweep finds only Class D sources | logged as rejected with a reason; the finding is the record |
+
+### 29.7 Measures
+
+`QO-11` overdue rows at release = 0 (rule 13). `QO-12` twelve sweeps a year, each with a decision per candidate. `QO-13` accepted dataset to published chart within one release. The first two are enforced or logged now; the third has no events yet, which is itself stated rather than implied.

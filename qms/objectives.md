@@ -16,6 +16,9 @@ Reviewed at every management review (`MR`). A target that has never been measure
 | QO-8 | Reader comprehension: 5 first-time readers state finding + one limitation | ≥ 3 of 5 | recorded test note | per release | Editorial Reviewer | not yet measured |
 | QO-9 | Class A/B sources re-verified within 12 months | 100% | `data/register.csv` verification dates | quarterly | Data Steward | active |
 | QO-10 | Corrective actions effectiveness-checked before closure | 100% | `CA` log | per action | Quality Owner | active |
+| QO-11 | Register rows overdue past their refresh grade at release | 0 | `qms-check` rule 13 | every build | Data Steward | active |
+| QO-12 | Monthly discovery sweep run, with a logged decision for every candidate | 12 / year | `discovery-log.csv`, `candidates.csv` | monthly | Data Steward | not yet measured — no sweep has run (GR-018) |
+| QO-13 | Accepted new dataset to published chart | ≤ 1 release | `candidates.csv` → `data/charts.csv` | per candidate | Editorial Reviewer | not yet measured |
 
 ## Baseline at rev 1
 
@@ -23,3 +26,5 @@ Reviewed at every management review (`MR`). A target that has never been measure
 - QO-6: not yet measured; release 1 must record the test.
 - QO-8: not yet measured; first comprehension test due with release 1.
 - QO-4, QO-9, QO-10: no events yet; the log starts with `NC-001`.
+- QO-11: enforced by rule 13; 21 rows graded on 2026-12-08, none overdue.
+- QO-12, QO-13: instruments exist and are empty; the first sweep is the baseline.
