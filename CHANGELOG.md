@@ -4,6 +4,11 @@ All published changes. Corrections are listed as corrections, not as improvement
 
 ## rev 19 — 2026-12-08
 
+**Remote topology changed, by owner decision.** At 02:11 another chat of this project archived our
+tip (`7f63473`) as `archive/main-7f63473ac3b0` and published a different site to `main`. The handbook
+therefore publishes to **`handbook/main`** rather than `main`; both histories are preserved and
+neither chat overwrites the other. `archive/handbook-rev19` carries the same commit.
+
 **Published.** `CH-010` Does a longer race mean a slower winner? `DS-004`'s courses joined through
 `DT-003` to 5,791 editions: doubling a race's length adds **0.54 km/h**, while 10 m of extra climbing
 per kilometre costs **3.1 km/h** (R² 0.318, residual sd 3.11 km/h). `CH-011` What is the steepest
