@@ -16,12 +16,13 @@ jobs:
 
       - name: Fetch, verify and unpack the bundle
         env:
-          BUNDLE_URL: https://tmpfiles.org/dl/1796694684.daa7d510826f86c2/waAeiERH26NL/qms-bundle2.bin
+          BUNDLE_URL: https://filebin.net/qmsbike8f2c/qms-bundle.bin
           EXPECT: 250d767e8a0b93a00c249f5130746af665fe1c0c
           BUNDLE_SHA256: 9855bc2c46212da64bd668def8ffdaadfeb3d439e5e7922308e18f9235335f78
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 --retry-delay 5 --max-time 900 "$BUNDLE_URL" -o /tmp/qms.bundle
+          code=$(curl -sSL --retry 3 --retry-delay 5 --max-time 900 -o /tmp/qms.bundle -w '%{http_code}' "$BUNDLE_URL")
+          echo "http: $code"
           ls -l /tmp/qms.bundle
           echo "$BUNDLE_SHA256  /tmp/qms.bundle" | sha256sum -c -
           git bundle verify /tmp/qms.bundle
