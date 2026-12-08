@@ -14,7 +14,7 @@ jobs:
 
       - name: Fetch and verify the bundle
         env:
-          BUNDLE_URL: https://tmpfiles.org/dl/wnAoiDRdYNyQ/qms-bundle.bin
+          BUNDLE_URL: https://tmpfiles.org/dl/1796694154.9144dceb290c41b3/wnAoiDRdYNyQ/qms-bundle.bin
           EXPECT: 319f5f1d3d98a04148503346d94681317f9231bf
           BUNDLE_SHA256: a8fb960f4d6e880e991e0174212b3083140e920ec3277361d6f748247dafe30c
         run: |
@@ -27,6 +27,7 @@ jobs:
           tip=$(git rev-parse refs/remotes/bundle/publish)
           echo "bundle tip: $tip"
           test "$tip" = "$EXPECT"
+          git cat-file -p "$EXPECT" | head -5
 
       - name: Fast-forward main without force
         env:
@@ -39,4 +40,7 @@ jobs:
           echo "main before: $before"
           git merge-base --is-ancestor "$before" "$EXPECT"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "${EXPECT}:refs/heads/main"
-          echo "main after: $(git rev-parse refs/remotes/origin/main) -> ${EXPECT}"
+          git fetch --no-tags origin '+refs/heads/main:refs/remotes/origin/main'
+          after=$(git rev-parse refs/remotes/origin/main)
+          echo "main after:  $after"
+          test "$after" = "$EXPECT"
