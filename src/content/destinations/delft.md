@@ -50,10 +50,10 @@ airports:
     transferSource: https://www.ns.nl/en/journeyplanner
     transferChecked: 2026-12-08
 bikeHire:
-  - name: "FieldFiets"
+  - name: "Fietsverhuur Delftse Hout"
     town: "Delft"
-    url: https://fieldfiets.com/
-    note: "Second-hand city bikes from EUR 7.50 a day, pickup or delivery in Delft."
+    url: https://www.delftsehout.nl/faciliteiten/fietsverhuur
+    note: "Bike hire at the Delftse Hout holiday park, EUR 12 a day."
     checked: 2026-12-08
 dailyCost:
   low: 110

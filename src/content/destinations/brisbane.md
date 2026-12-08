@@ -57,7 +57,7 @@ bikeHire:
     checked: 2026-12-08
   - name: "BikeRental.cc"
     town: "Paddington"
-    url: https://bikerental.cc/pages/brisbanebikerental
+    url: https://bikerental.cc/
     note: "Carbon road and gravel bikes, delivered to your hotel or picked up in Paddington."
     checked: 2026-12-08
 dailyCost:
