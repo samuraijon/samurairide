@@ -35,7 +35,6 @@ const CLIMBS_DIR = 'src/content/climbs';
 const GEOMETRY_DIR = 'src/data/climb-geometry';
 const BASELINE = 'src/data/data-baseline.json';
 
-const LENGTH_TOLERANCE = 0.05; // ±5%
 const SUMMIT_TOLERANCE_M = 20; // ±20 m
 const GRADIENT_TOLERANCE_PP = 0.5; // ±0.5 percentage points
 
@@ -119,17 +118,8 @@ export function checkData({ strict = false } = {}) {
     plotted.add(slug);
     stats.climbsPlotted += 1;
 
-    const publishedLength = Number(climb.lengthKm);
-    if (Number.isFinite(publishedLength) && publishedLength > 0) {
-      const error = Math.abs(geometry.lengthKm - publishedLength) / publishedLength;
-      if (error > LENGTH_TOLERANCE) {
-        errors.push(
-          `climb ${slug}: modelled ${geometry.lengthKm} km vs published ${publishedLength} km — ${(error * 100).toFixed(1)}% over the ${LENGTH_TOLERANCE * 100}% tolerance`
-        );
-      }
-    } else {
-      errors.push(`climb ${slug}: no lengthKm on the page to check the profile against`);
-    }
+    // Length is deliberately not re-checked here: qms-check.mjs already owns the ±5% rule for
+    // both climbs and routes, and one rule with two owners is how two numbers appear.
 
     const publishedSummit = Number(climb.summitM);
     if (Number.isFinite(publishedSummit)) {
