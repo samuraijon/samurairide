@@ -57,8 +57,9 @@ non-zero. This file is therefore evidence, not intent.
 `git remote get-url` and the §3 rows record the resolved `git@github.com:…` form. Nothing about
 the remote's identity changes: the same repository, reached by a key instead of a password.
 
-The current tip is `f6dc4dc` — the ledger commit of the relay publish — read from this sandbox on
-8 December at 02:21 UTC with the deploy key. The repository is private, so an unauthenticated read
+The tip moves with every recorded push, so §3 is the authority rather than this paragraph: at
+02:21 UTC on 8 December the deploy key read `f6dc4dc…`, equal to local `HEAD` at that moment, and
+every §3 row names the tip it left behind. The repository is private, so an unauthenticated read
 is refused rather than empty: the API answers `HTTP 404` with
 `{"message":"Not Found","documentation_url":"https://docs.github.com/rest/git/refs#get-a-reference","status":"404"}`
 and `git ls-remote` over HTTPS without a credential exits 128 with `could not read Username for
