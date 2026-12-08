@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Document | REG-11 |
-| Version | 1.2 |
+| Version | 1.3 |
 | Owner | Jon |
-| Last reviewed | 2026-12-07 |
+| Last reviewed | 2026-12-08 |
 | Next review | 2027-03-07 |
 
 Every decision a reader of this project would otherwise have to reconstruct from 27 sections of
@@ -32,3 +32,4 @@ plan. Status: `active`, `superseded`, `parked`. A decision is never deleted; it 
 | D-017 | 2026-12-07 | A publisher's signed distance and an OSM road measurement may disagree; where they do, no line is drawn | A router follows the shortest legal path between the same places, a signed route follows specific roads. Trimming the line or widening the tolerance would make a true page false | active | REG-12, PR-09 |
 | D-018 | 2026-12-07 | Route waypoints come from the route page's own description before any external data is acquired | The page already names the villages, passes and split distances; a generic shortest road is not the route, and the first attempt proved it | active | `scripts/build-geometry.mjs` |
 | D-019 | 2026-12-07 | Every change is committed as it is made, not batched at the end | A gate that passes on an uncommitted tree proves nothing about what was shipped; the commit is the record the release points at | active | PR-03, REG-07 |
+| D-020 | 2026-12-08 | Every iteration ends in one commit; push immediately when a remote exists, and record the commit. Where no remote exists, record that push is unavailable rather than claiming it | The commit is local truth; a push is a separate, verifiable act. This checkout has no remote, so its iteration record is commit-only | active | PR-11, `docs/plan.md` |

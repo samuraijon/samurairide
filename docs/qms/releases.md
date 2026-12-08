@@ -16,6 +16,7 @@ Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links 
 | R-002 | 2026-12-08 | 68d1ebd (record follows) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | P4/P5: Calpe + Girona cards, cost receipt, reach rings, photo gate; render pass repaired six layout defects (REG-12) |
 | R-003 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Source grades A/B/C, overdue enforcement, REG-20 discovery sweep and question queue; 39 controlled documents |
 | R-004 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | 14-source fetch probe with state fingerprints, monthly GitHub Actions workflow (dormant: no remote), dead/blocked/moved handling |
+| R-005 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Saved Markdown plan and first-full-pass audit; S-011 re-sourced to Ecovies de Girona; commit-only iteration rule (no remote) |
 
 ## R-001 detail
 
@@ -105,3 +106,27 @@ broken, structural a11y clean, 39 controlled documents, 0 overdue sources.
 
 **Known limitation at release.** No host means no unattended run yet. Discovery remains a human
 monthly sweep; changed fingerprints are review signals, not automatic edits.
+
+## R-005 detail
+
+**Plan.** The plan is saved and canonical at `docs/plan.md` (formerly the dated
+`plan-2026-12-07.md`). Its first-full-pass table records steps 0–7 executed and step 8
+(one-hop redirects) blocked by the absent host. The audit found one stale QMS claim — PR-11 said
+everything is pushed to a remote — and corrected it instead of repeating it.
+
+**Source.** S-011 was re-sourced after the old `viesverdes.cat` URL redirected to the same
+consortium at `ecoviesdegirona.cat`. The official `/en/downloads` page returned 200; the first
+probe recorded the URL change and the second recorded the new page unchanged. Q-008 is closed.
+Final state: 10 unchanged, 2 moved, 2 blocked, 0 dead.
+
+**Iteration record.** This checkout has no git remote (`git remote` returns 0). Commits
+`37a28fa`, `4053296` and `7f68f48` are local records; D-020 says push is part of done only when
+a remote exists, and that no push is claimed here. The missing action is to add a remote and
+`git push -u origin HEAD`.
+
+**Gate and build.** `bun run qms:release` exit 0: 110 pages, 20,344 internal links, 0 broken,
+structural a11y clean, 39 controlled documents, 17 risks, 0 overdue sources.
+
+**Still open.** No host or remote; Cloudflare redirects; the six Calpe routes without a
+published extract; the remaining Girona cards without both published figures; P5's data-hungry
+modules; P6's scans; P7/P8 accounts and deploy.

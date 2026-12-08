@@ -4,6 +4,7 @@ Everything learned while building samuraibike, in the order you would need it.
 
 | Doc | Answers |
 |---|---|
+| [`plan.md`](plan.md) | The saved Markdown plan of record: first-full-pass status, phases, open blockers, and the iteration/commit rule. |
 | [`ia.md`](ia.md) | What the site's hierarchy is, what the competitors do, and why this is place-first. Includes the post-build revision that retired the wiki. |
 | [`design-system.md`](design-system.md) | Palette (PMS 279), type scale, spacing, components, motion, map and terrain styling, and the rules that keep it coherent. |
 | [`content-model.md`](content-model.md) | Every collection, every field, the status system, and how to add a destination, route, climb, guide, field note or stay. |

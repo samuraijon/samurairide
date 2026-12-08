@@ -254,3 +254,28 @@ remains the monthly human sweep in REG-20 §4; the probe checks the sources alre
 and a changed fingerprint is a review signal, not an automatic content update. Two sources block
 automated access (S-009 200 bot wall, S-012 403); they are recorded as blocked, never as
 successful fetches.
+
+## 2026-12-08 — saved plan, S-011 re-source, and the iteration rule
+
+**Plan saved.** The canonical Markdown plan is now `docs/plan.md` (renamed from the dated file,
+with the old path absent). It carries the first-full-pass table, the plan audit, and the
+iteration record. Steps 0–7 are executed; step 8 is blocked by the absent host.
+
+**S-011 verified and moved.** The old `viesverdes.cat` domain redirects to the same Consorci de
+les Vies Verdes at `ecoviesdegirona.cat`. Its English downloads page returned 200 and lists the
+official maps, guides and per-route GPX. `S-011`, `src/data/sources.ts`,
+`src/data/officialRoutes.ts` and `docs/sources.md` now point there, with the publisher renamed
+“Ecovies de Girona · Consorci de les Vies Verdes” and checked 2026-12-08. Q-008 is closed.
+
+**Probe after the move.** First run: `S-011 changed 200` because the registered URL intentionally
+changed; second run: `S-011 unchanged 200`, fingerprint
+`sha256:8252d157a8f7f2f8…`. Final state is 10 unchanged, 2 moved (S-008, S-016) and 2 blocked
+(S-009 200 anti-bot page, S-012 403), 0 dead. The probe still exits 0 for warnings.
+
+**Git record.** This checkout has no remote (`git remote` → 0). Commits `37a28fa` (probe/state/
+workflow), `4053296` (QMS records) and `7f68f48` (S-011) are local. PR-11 no longer claims a
+push: it says commits are local until a remote exists. D-020 makes the rule explicit. A push
+cannot be verified or claimed here; the missing action is a user-supplied remote.
+
+**Release.** R-005 records `bun run qms:release` exit 0: 110 pages, 20,344 internal links with 0
+broken, structural a11y clean, 39 controlled documents, 17 risks, 0 overdue sources.

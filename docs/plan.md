@@ -1,8 +1,47 @@
-# Plan — 7 December 2026
+# samuraibike — plan of record
 
-The working plan after two audits. The long version, with the data map and the evidence
-ledger, is the “samuraibike — audited plan and data map (7 Dec 2026)” document; this file is the
-part a builder needs.
+**Saved Markdown plan, last updated 8 December 2026.** This is the canonical, buildable plan:
+the long narrative and evidence ledger remain in the plan artifact, but every active step, its
+status and its blocker is here. The QMS is in `docs/qms/`; releases are in
+`docs/qms/releases.md`.
+
+## Plan control and iteration record
+
+- **One iteration, one commit.** Every coherent change is committed as it is made; the commit is
+  the record a release points at (D-019).
+- **Push is part of done when a remote exists.** Push immediately after each commit. This
+  checkout has **no git remote** (checked 8 December 2026), so no push can be made from here; the
+  commit hash is the available record and the limitation is written down, not hidden. When a
+  remote is added, `git push -u origin HEAD` is the missing step.
+- **Never claim a push that did not happen.** PR-11 is corrected to say the same.
+
+| Date | Commit | Scope | Push |
+|---|---|---|---|
+| 2026-12-08 | `37a28fa` | Fetch probe, fingerprint state, monthly workflow | unavailable — no remote |
+| 2026-12-08 | `4053296` | QMS records for the probe and scheduler | unavailable — no remote |
+| 2026-12-08 | `7f68f48` | Girona source moved to `ecoviesdegirona.cat`; Q-008 closed | unavailable — no remote |
+| 2026-12-08 | latest (`git log -1`) | Saved `docs/plan.md`, iteration rule, QMS record | unavailable — no remote |
+
+## What “first full pass” means
+
+Every plan step that can be completed from the repository and public sources, followed by the
+release gate and a built site. It does **not** mean inventing the external data listed under
+“Open”: a missing publisher figure, a hosting account or a first-hand ride is not a build task.
+
+| Order step | State at the first full pass | Evidence |
+|---|---|---|
+| 0. Ads, GPX policy, pilot | Done | `docs/monetisation.md`, D-002/D-015, Mallorca cards |
+| 1. Brief contract | Done | `docs/ia.md` §6 |
+| 2. Mallorca pilot | Done | six sourced cards, nine-block brief |
+| 3. Girona cards | Done as far as published figures allow | two cards with distance **and** ascent; the rest lack one figure |
+| 4. Transfer block | Done where a real service exists | base access blocks; no invented leg |
+| 5. Geometry gate | Done | 7 climbs and 11 routes plotted; 4 routes withheld with the reason on the page |
+| 6. Cost block | Done | `CostReceipt.astro`, seven assumptions |
+| 7. Events | Done | `/events/` and place modules from one array |
+| 8. Redirects + admin | Blocked by the host | `/when/` and `/riding-weather/` need one-hop 301s at Cloudflare; no account or domain |
+
+**Result:** steps 0–7 are executed; step 8 cannot be executed without the host. The site builds
+from this plan, and every remaining item is dated under “Open” below.
 
 ## The claim
 
@@ -56,13 +95,17 @@ POI layer, pace estimator (needs calibration), new destination briefs beyond Cal
 | Area | State |
 |---|---|
 | QMS | Complete: 39 controlled documents in `docs/qms/`, release gate `bun run qms:release`, status `qms:status`, source register in code, 14 audit findings closed. The photo-licence and source-refresh checks now run inside the release gate |
-| Refresh | Every source is graded A/B/C (monthly/quarterly/annual) in REG-01; the gate fails an overdue active source. `qms:refresh` now fetches all active sources and writes status, final URL and fingerprint to `source-refresh-state.json`, classifying dead, blocked, rate-limited, moved and changed without throwing. A monthly GitHub Actions workflow runs the probe and gate and publishes the worklist; it is dormant until the repo has a remote (none today) |
+| Refresh | Every source is graded A/B/C (monthly/quarterly/annual) in REG-01; the gate fails an overdue active source. `qms:refresh` fetches all active sources and writes status, final URL and fingerprint to `source-refresh-state.json`, classifying dead, blocked, rate-limited, moved and changed without throwing. A monthly GitHub Actions workflow runs the probe and gate and publishes the worklist; it is dormant until the repo has a remote (none today). S-011’s move to `ecoviesdegirona.cat` was verified as the same consortium and the register now points at its official downloads page |
 | Geometry | 7 climbs and 11 of 13 routes plot a modelled BRouter/OSM line with profile and provenance; taroko (36.1%) and tamborine (139%) withheld, each page stating the alignment tried. Alishan and Sa Calobra remain text-only below the 5% gate |
 | P3 | Base dossier and spine shipped: 12 base pages answer their own eleven blocks; 5 destination briefs render the twelve sections with rail and REG-01 references; 19 routes carry `startBase` |
 | P4 | Place rollout shipped as far as sourced data allows: Calpe brief, Calpe and Altea bases and four Calpe cards from the Ajuntament leaflet; two Girona cards (Els Àngels, Costa Brava) and the Girona base link. The spine runs on every destination, including Calpe |
 | P5 | Cost receipt replaces the plain daily range; base maps carry 15/35/60 km reach rings; `check-photos.mjs` is a release gate. Four page types were rendered at 1440×900 and 390×844, read, repaired and re-rendered (REG-12, 8 December) |
 | Site | 110 pages; 20,344 internal links, 0 broken; structural a11y clean; 174 images |
-| Repository | Every change committed as it is made (D-019). The commit is the record a release points at |
+| Repository | Every change committed as it is made (D-019). The commit is the record a release points at. **No remote is configured**, so no push is possible from this checkout; D-020 records the gap instead of claiming a push |
+
+### Plan audit — 8 December 2026
+
+Checked the plan against the repository and the release output: 39 controlled documents match REG-04, 110 pages build, 20,344 internal links resolve, the source probe has no dead entry, and S-011’s move is closed. One stale claim was found and fixed: PR-11 said “pushed to a remote” when this checkout has none. The historical release records R-001–R-004 are not rewritten; R-005 records this pass.
 
 ## Open — dated 8 December 2026
 
@@ -76,5 +119,5 @@ These are carried, not omitted. Each names what is missing and why it cannot be 
 - **P6:** Gran Canaria OCR needs the scanned PDFs run through `pdftoppm`/`tesseract`; the Échappée import needs the URL and the name/licence decision. Both are outside the repo today.
 - **P7/P8:** hosting, custom domain, AdSense/affiliate accounts and consent are user decisions. No deploy has been made.
 - **R-16:** DINish web/commercial licence is still unconfirmed; the font is not shipped in a way that depends on it.
-- **Refresh execution:** the probe and state are automated and exercised (`qms:refresh`), and `.github/workflows/qms-refresh.yml` is parsed and validated. The repository has **no git remote, deploy config or CI**, so the monthly 06:17 UTC job is dormant until it is pushed to a GitHub host. Discovery is still a human monthly sweep (first run 2027-01-08). S-009 returns a 200 anti-bot page and S-012 returns 403, so both are recorded as blocked with no fingerprint; S-011 now redirects to `ecoviesdegirona.cat` and needs a human re-source decision.
+- **Refresh execution:** the probe and state are automated and exercised (`qms:refresh`), and `.github/workflows/qms-refresh.yml` is parsed and validated. The repository has **no git remote, deploy config or CI**, so the monthly 06:17 UTC job is dormant until it is pushed to a GitHub host. Discovery is still a human monthly sweep (first run 2027-01-08). S-009 returns a 200 anti-bot page and S-012 returns 403, so both are recorded as blocked with no fingerprint. S-011’s move is closed: the new domain is the same consortium and the register points at its official downloads page.
 - **Verified stays, field notes and ridden lines:** no first-hand data exists. The honest empty states remain.

@@ -57,6 +57,7 @@ docs/             research, IA, competitors, monetisation, sources, operations
 
 Start at [`docs/README.md`](docs/README.md). The short version:
 
+- [`docs/plan.md`](docs/plan.md) — the saved plan of record, first-full-pass status and open blockers.
 - [`docs/ia.md`](docs/ia.md) — the architecture and why it is place-first.
 - [`docs/design-system.md`](docs/design-system.md) — palette, type, components, motion.
 - [`docs/content-model.md`](docs/content-model.md) — collections, fields, editorial rules.

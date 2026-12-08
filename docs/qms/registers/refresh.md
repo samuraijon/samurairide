@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-20 |
-| Version | 1.1 |
+| Version | 1.2 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-06-08 |
