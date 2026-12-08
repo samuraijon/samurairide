@@ -8,7 +8,6 @@ import {
   RIDING_WEATHER,
   bestRidingWindow,
   formatDays,
-  ridingLeaders,
   ridingTotals,
 } from '../../lib/ridingWeather';
 
@@ -28,7 +27,6 @@ const ranked = RIDING_LOCATIONS.map((location) => ({
 
 const leader = ranked[0]!;
 const last = ranked[ranked.length - 1]!;
-const leaders = ridingLeaders();
 ---
 
 <Base
@@ -128,39 +126,10 @@ const leaders = ridingLeaders();
         This is the weather layer only; the <a href="/when-to-go/">month hub</a> ranks the same
         places on the published month scores, which also weigh crowds and road conditions.
       </p>
-      <table class="table-plain month-leaderboard">
-        <caption class="sr-only">
-          The destination with the most modelled riding days in each month, with the day count.
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Month</th>
-            <th scope="col">Most riding days</th>
-            <th scope="col">Days</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            leaders.map((leader) => (
-              <tr>
-                <th scope="row">{leader.month.name}</th>
-                <td>
-                  {leader.winners.map((location, index) => (
-                    <>
-                      {index > 0 ? ' / ' : ''}
-                      <a href={`/riding-weather/${location.id}/`}>{titleFor(location.id)}</a>
-                    </>
-                  ))}
-                </td>
-                <td>{formatDays(leader.max)}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-      <p class="cap" style="margin-top:.8rem;">
-        Ties share the month. The count is a monthly average over {RIDING_WEATHER.period}, not a
-        guarantee for a particular week.
+      <p style="max-width:68ch;">
+        The leaderboard itself now sits next to the editorial month scores, on the month hub, so
+        there is one place to pick a month and one table to read:
+        <a href="/when-to-go/#riding-days">most modelled riding days, month by month →</a>
       </p>
     </section>
 

@@ -6,7 +6,7 @@ distanceKm: 91.01
 ascentM: 1612
 startBase: calpe
 surface: road
-difficulty: 4
+difficulty: 5
 startPoint: "Calpe"
 finishPoint: "Calpe (loop)"
 approx: true

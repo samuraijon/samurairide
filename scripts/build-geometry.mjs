@@ -9,7 +9,7 @@
  * distance is more than 5% away from the published figure is skipped, loudly, and the page
  * states the absence instead (REG-12).
  */
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync, existsSync, unlinkSync } from 'node:fs';
 
 const CLIMB_SRC = '.research/climb-geometry';
 const ROUTE_SRC = '.research/route-geometry';
@@ -34,6 +34,19 @@ mkdirSync(ROUTE_SRC, { recursive: true });
 const ROUTE_ALIGNMENT = {
   'taroko-gorge-hualien': 'Hualien to Tianxiang on Route 8, the one-way ride the page describes',
   'mount-tamborine-climb': 'Canungra to North Tamborine, the nearest named foot of the climb the page admits it has not fixed',
+  // The ten Calpe routes: the alignment below is the loop the leaflet names, rebuilt from geocoded
+  // villages. The leaflet prints a line on a map, not coordinates, so a mismatch is a statement
+  // about our waypoints, never about the publisher's figures.
+  'r01-calpe-carriles-bici': 'Calpe — Platja de la Fossa — Penyal d\u2019Ifac — Calpe, the bike-lane ride the leaflet names',
+  'r02-calpe-coll-de-rates': 'Calpe — Benissa — Gata — Xaló — Llíber — Parcent — Coll de Rates — Tàrbena — Callosa — Altea — Calpe',
+  'r03-calpe-vall-de-laguar': 'Calpe — Benissa — Xaló — Alcalalí — Murla — Vall de Laguar — Vall d\u2019Ebo — Pego — Orba — Calpe',
+  'r04-calpe-tudons': 'Calpe — Callosa — Guadalest — Confrides — Port de Tudons — Alcoleja — Confrides — Callosa — Altea — Calpe',
+  'r05-calpe-bernia': 'Calpe — Callosa — Bolulla — Tàrbena — Xaló — Benissa — Calpe',
+  'r06-calpe-sierra-de-olto': 'Calpe — the Cala — Serra d\u2019Oltà — Corralets — Port de Calp — Calpe',
+  'r07-calpe-denia-cumbre-del-sol': 'Calpe — Moraira — Teulada — Dénia — Cumbre del Sol — Moraira — Calpe',
+  'r08-calpe-coll-de-rates-bernia': 'Calpe — Callosa — Coll de Rates — Tàrbena — Bolulla — Callosa — Altea — Calpe',
+  'r09-calpe-casa-dels-corralets': 'Calpe — the Cala — Ermita Vella — Corralets — Serra d\u2019Oltà — Calpe',
+  'r10-calpe-la-rosina': 'Calpe — the Cala — Corralets — la Cometa — La Rosina — Calpe',
 };
 
 const ROUTE_WAYPOINTS = {
@@ -63,6 +76,32 @@ const ROUTE_WAYPOINTS = {
   'wuling-pass-from-puli': [[120.96915, 23.96667], [121.27614, 24.13711]],
   // “A hinterland climb … the exact start point [is] still to verify.” Canungra is the western foot.
   'mount-tamborine-climb': [[153.14191, -28.03859], [153.20586, -27.92263]],
+  // --- Calpe, the ten routes printed by the Ajuntament. Village coordinates geocoded from
+  // OpenStreetMap by name (Nominatim, 8 Dec 2026); they are waypoints for the model, not
+  // published facts, and every name below is the one the leaflet prints.
+  // R01: town, the Cala, the Fossa beach, the Penyal d'Ifac, Les Bassetes and back.
+  'r01-calpe-carriles-bici': [[0.0461, 38.6444], [0.055, 38.6415], [0.07344, 38.64528], [0.07446, 38.63496], [0.0461, 38.6444]],
+  // No researched line exists for these two, so they keep a recorded absence rather than a guess.
+  'els-angels-loop': null,
+  'costa-brava-ride': null,
+  // R02: Coll de Rates loop through Gata, Xaló, Llíber, the pass, Tàrbena and the coast road home.
+  'r02-calpe-coll-de-rates': [[0.0461, 38.6444], [0.0534, 38.71637], [0.06724, 38.76957], [-0.0116, 38.74083], [0.00611, 38.74298], [-0.06534, 38.74526], [-0.05948, 38.72361], [-0.10208, 38.69367], [-0.12253, 38.65139], [-0.04721, 38.60282], [0.0461, 38.6444]],
+  // R03: Vall de Laguar, the longest line in the leaflet, north via the Ebo valley.
+  'r03-calpe-vall-de-laguar': [[0.0461, 38.6444], [0.0534, 38.71637], [-0.0116, 38.74083], [-0.04143, 38.74965], [-0.08269, 38.76012], [-0.13302, 38.76737], [-0.15983, 38.80572], [-0.11788, 38.84219], [-0.06388, 38.78038], [0.0461, 38.6444]],
+  // R04: over the Port de Tudons, back through Alcoleja, Sella and Orxeta.
+  'r04-calpe-tudons': [[0.0461, 38.6444], [-0.12253, 38.65139], [-0.19959, 38.67546], [-0.26843, 38.68332], [-0.32481, 38.65026], [-0.33113, 38.67559], [-0.26843, 38.68332], [-0.12253, 38.65139], [-0.04721, 38.60282], [0.0461, 38.6444]],
+  // R05: the Bèrnia ridge, Callosa, Tàrbena, Xaló and home along the coast.
+  'r05-calpe-bernia': [[0.0461, 38.6444], [-0.12253, 38.65139], [-0.11221, 38.6766], [-0.10208, 38.69367], [-0.0116, 38.74083], [0.0534, 38.71637], [0.0461, 38.6444]],
+  // R06: the Oltà ridge behind town, approached from the Mascarat side.
+  'r06-calpe-sierra-de-olto': [[0.0461, 38.6444], [0.02946, 38.62843], [0.02051, 38.66391], [0.03578, 38.65679], [0.07198, 38.63738], [0.0461, 38.6444]],
+  // R07: north along the coast to Dénia, back over Cumbre del Sol.
+  'r07-calpe-denia-cumbre-del-sol': [[0.0461, 38.6444], [0.13446, 38.68809], [0.10449, 38.72868], [0.10611, 38.84084], [0.16966, 38.71642], [0.13446, 38.68809], [0.0461, 38.6444]],
+  // R08: both named passes in one loop.
+  'r08-calpe-coll-de-rates-bernia': [[0.0461, 38.6444], [-0.12253, 38.65139], [-0.05948, 38.72361], [-0.10208, 38.69367], [-0.11221, 38.6766], [-0.12253, 38.65139], [-0.04721, 38.60282], [0.0461, 38.6444]],
+  // R09: Corralets and the Ermita Vella, out through the Cala and back over the Oltà shoulder.
+  'r09-calpe-casa-dels-corralets': [[0.0461, 38.6444], [0.02946, 38.62843], [0.02321, 38.64843], [0.03578, 38.65679], [0.02051, 38.66391], [0.0461, 38.6444]],
+  // R10: La Rosina, reaching it across the Oltà foothills rather than straight up the road.
+  'r10-calpe-la-rosina': [[0.0461, 38.6444], [0.02946, 38.62843], [0.03578, 38.65679], [0.06347, 38.66842], [0.06381, 38.67805], [0.0461, 38.6444]],
 };
 
 const round = (value, places) => Number(Number(value).toFixed(places));
@@ -202,12 +241,54 @@ function accept(kind, slug, lengthKm, extra = '') {
   return true;
 }
 
+/** A payload the current run did not accept must not linger, or the gate checks a stale line. */
+const drop = (kind, slug) => {
+  const path = `${kind === 'climb' ? CLIMB_OUT : ROUTE_OUT}/${slug}.json`;
+  if (existsSync(path)) {
+    unlinkSync(path);
+    console.log(`  - ${slug}: stale payload removed, it no longer passes`);
+  }
+};
+
 // --- climbs --------------------------------------------------------------------------------
 for (const file of readdirSync(CLIMB_SRC).filter((name) => name.endsWith('.final.json'))) {
   const slug = file.replace('.final.json', '');
   const raw = JSON.parse(readFileSync(`${CLIMB_SRC}/${file}`, 'utf8'));
-  if (!raw.profile?.length || !raw.map?.line?.length) continue;
-  if (!accept('climb', slug, raw.lengthKm)) continue;
+  if (!raw.profile?.length || !raw.map?.line?.length) {
+    drop('climb', slug);
+    continue;
+  }
+  // The gate (F-03) refuses a summit more than 20 m from the published figure. The builder used to
+  // publish it regardless, so a rebuild could turn a green gate red; the same rule applies here.
+  const publishedSummit = Number(
+    readFileSync(`src/content/climbs/${slug}.md`, 'utf8').match(/^summitM:\s*([\d.]+)/m)?.[1] ?? 'NaN'
+  );
+  if (!Number.isNaN(publishedSummit) && Math.abs(raw.summitM - publishedSummit) > 20) {
+    console.log(
+      `skip ${slug}: modelled summit ${Math.round(raw.summitM)} m vs published ${publishedSummit} m — over the 20 m tolerance (F-03)`
+    );
+    drop('climb', slug);
+    continue;
+  }
+  // And the gradient rule from the same audit: ±0.5 percentage points against the published
+  // average grade, computed exactly the way the gate does it.
+  const publishedGrade = Number(
+    readFileSync(`src/content/climbs/${slug}.md`, 'utf8').match(/^avgGrade:\s*([\d.]+)/m)?.[1] ?? 'NaN'
+  );
+  if (Number.isFinite(publishedGrade) && raw.lengthKm > 0) {
+    const modelledGrade = raw.ascentM / (raw.lengthKm * 10);
+    if (Math.abs(modelledGrade - publishedGrade) > 0.5) {
+      console.log(
+        `skip ${slug}: modelled ${modelledGrade.toFixed(2)}% vs published ${publishedGrade}% — over the 0.5 pp tolerance (F-03)`
+      );
+      drop('climb', slug);
+      continue;
+    }
+  }
+  if (!accept('climb', slug, raw.lengthKm)) {
+    drop('climb', slug);
+    continue;
+  }
   write('climb', slug, {
     slug,
     kind: 'climb',
@@ -234,6 +315,7 @@ for (const slug of Object.keys(ROUTE_WAYPOINTS)) {
   if (!collection?.features?.length) {
     console.log(`skip ${slug}: no extract and no usable response`);
     rejections[slug] = { reason: 'no-extract' };
+    drop('route', slug);
     continue;
   }
   const feature = collection.features[0];
@@ -241,7 +323,10 @@ for (const slug of Object.keys(ROUTE_WAYPOINTS)) {
   const start = content.match(/^startPoint:\s*(.+)$/m)?.[1].trim() ?? '';
   const finish = content.match(/^finishPoint:\s*(.+)$/m)?.[1].trim() ?? '';
   const geometry = payload('route', slug, feature, slug, start, finish);
-  if (!accept('route', slug, geometry.lengthKm)) continue;
+  if (!accept('route', slug, geometry.lengthKm)) {
+    drop('route', slug);
+    continue;
+  }
   write('route', slug, geometry);
 }
 

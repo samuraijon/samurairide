@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-12 |
-| Version | 1.11 |
+| Version | 1.12 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-06-07 |
@@ -601,6 +601,66 @@ The gate was demonstrated, not asserted: with the baseline emptied it exits 0; i
 airport row with no source into `calpe.md` makes it exit 1 with
 `✗ transfer calpe:VLC: claim is missing transferSource, transferChecked — an unsourced transport
 claim is not a fact (F-09)`; removing the injection returns it to 0.
+
+## 2026-12-08 (third) — F-08 executed: ten Calpe cards, seven lines, three absences
+
+The leaflet was read from the PDF itself (`calpe_destino_cycling_friendly.pdf`, 13 MB, rendered with
+PyMuPDF) rather than from paraphrase. Each panel prints distance, ascent and a five-diamond grade;
+the figures below are those printed values, and the diamond counts were checked in the rendered
+image rather than guessed.
+
+| Route | Printed | Modelled (BRouter) | Disposition |
+|---|---|---|---|
+| R01 Carriles Bici – Peñón de Ifac | 14.13 km, 212 m, grade 1 | 11.57 km (−18.1%) | **absence** — closest of four alignments tried |
+| R02 Coll de Rates | 91.01 km, 1,612 m, grade 5 | **91.03 km** | **published** — 0.02% out |
+| R03 Vall de Laguar | 104.09 km, 2,263 m, grade 5 | **101.43 km** | **published** — 2.6% out |
+| R04 Tudons | 121.40 km, 2,588 m, grade 5 | 115.05 km (−5.2%) | **absence** — four alignments tried |
+| R05 Bèrnia | 76.73 km, 1,376 m, grade 4 | **73.15 km** | **published** — 4.7% out |
+| R06 Sierra de Oltà | 20.64 km, 550 m, grade 1 | **21.24 km** | **published** — 2.9% out |
+| R07 Dénia – Cumbre del Sol | 82.37 km, 1,624 m, grade 5 | **85.44 km** | **published** — 3.7% out |
+| R08 Coll de Rates – Bèrnia | 87.40 km, 1,823 m, grade 5 | **86.00 km** | **published** — 1.6% out |
+| R09 Casa dels Corralets – Ermita Vella | 22.15 km, 641 m, grade 2 | 20.42 km (−7.8%) | **absence** — four alignments tried |
+| R10 La Rosina | 20.12 km, 449 m, grade 2 | **20.76 km** | **published** — 3.2% out |
+
+### Three errors the source itself corrected
+
+1. **The card numbered R10 was R09.** The repo held "R10 Calpe — Casa dels Corralets — Ermita
+   Vella" carrying 20.12 km and 449 m. The leaflet prints Casa dels Corralets – Ermita Vella as
+   **R09** (22.15 km, 641 m) and **La Rosina** as R10 (20.12 km, 449 m). So the old card carried R10's
+   figures under R09's name. It is now `r09-calpe-casa-dels-corralets` with its own numbers, and
+   R10 La Rosina exists as a separate card.
+2. **The plan listed the missing six as R03–R06, R08, R09.** They were R03–R06, R08 and **R10** — R09
+   was present all along, under the wrong number. That is why the absence never cleared: the slug
+   named no route the leaflet numbers.
+3. **Two grades were wrong.** R02 and R07 are printed at five of five diamonds; the cards said four.
+
+### The pipeline bug this exposed
+
+Running `build-geometry.mjs` on the fresh leaflet data republished **mt-coot-tha, rocacorba and
+els-angels**, which the gate withdraws (summit 61 m out; gradient 0.91 pp and 0.55 pp out), and left
+the previous payload on disk whenever a route stopped passing. A rebuild therefore turned a green gate
+red. The builder now applies the same rules as `check-data.mjs` — summit ±20 m, gradient ±0.5 pp —
+and deletes any payload the current run does not accept. Rebuilding now reproduces the committed
+state exactly (4 climb payloads, 18 route payloads).
+
+The three remaining absences are statements about **our waypoints**, not about the publisher: the
+leaflet prints a line on a map, not coordinates. Each records the numbers and the alignment that came
+closest, so the next attempt has somewhere to start.
+
+### F-13 — the leaderboard moved, the redirects still need a host
+
+The inbound inventory is the 20 references below; `/when/` is the older duplicate of the month grid
+that `/when-to-go/` already carries in full.
+
+- `footer` → both, `start-here` → both, `compare` → both (3 references each)
+- `when-to-go/index` → `/when/` twice (month planner), `when-to-go/[month]` → `/when/` twice
+- `when.astro` → `/riding-weather/`, `destinations/[...path]` → `/riding-weather/`
+- `riding-weather/[destination]` → `/riding-weather/` (4, its own hub)
+
+The modelled-days leaderboard now lives at **`/when-to-go/#riding-days`**, next to the editorial
+scores it argues with; `/riding-weather/` keeps the matrix, the method and its place pages, and points
+at the new home. What remains for F-13 is the retirement itself: Astro's static `redirects` emit a
+meta refresh, and a real one-hop 301 needs the host that F-15 has not chosen.
 
 **F-08: elevation is available; waypoints are the blocker.** A live call to BRouter's public service
 returned `HTTP 200`, 63,324 bytes, **810 points all carrying elevation** (2–178.5 m, SRTM) for a

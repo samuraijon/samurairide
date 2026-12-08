@@ -4,6 +4,7 @@ import MonthNav from '../../components/MonthNav.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../../lib/seo';
 import { MONTHS, monthGuide, monthCell, bestWindowFor, type MonthEntry } from '../../lib/monthGuide';
+import { RIDING_WEATHER, formatDays, ridingLeaders } from '../../lib/ridingWeather';
 
 const destinations = (await getCollection('destinations')).sort((a, b) =>
   a.data.title.localeCompare(b.data.title)
@@ -44,6 +45,12 @@ const windowCopy = (window: ReturnType<typeof bestWindowFor>) => {
 };
 
 const totalScores = destinations.length * MONTHS.length;
+
+// The modelled-days leaderboard used to live only on /riding-weather/. It belongs here, where the
+// month decision is made, so the table moves rather than being duplicated (F-13).
+const titlesById = Object.fromEntries(destinations.map((destination) => [destination.id, destination.data.title]));
+const titleFor = (id: string) => titlesById[id] ?? id;
+const monthLeaders = ridingLeaders();
 ---
 
 <Base
@@ -198,6 +205,55 @@ const totalScores = destinations.length * MONTHS.length;
       <p class="cap" style="margin:1rem 0 0; max-width:70ch;">
         This grid is the editorial score. For the measured NASA POWER riding-day counts behind
         each climate section, open the <a href="/riding-weather/">riding-weather planner</a>.
+      </p>
+    </section>
+
+    <section class="section" id="riding-days">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The modelled layer</span>
+          <h2>Most riding days, month by month.</h2>
+        </div>
+        <a class="more" href="/riding-weather/">The method and the matrix →</a>
+      </div>
+      <p style="max-width:68ch; color:var(--muted); font-size:.94rem;">
+        The editorial scores above weigh crowds and road conditions. This table is the weather layer
+        alone: for each month, the destination with the most modelled riding days at its station
+        grid, from NASA POWER reanalysis. The two can disagree, and when they do both are shown.
+      </p>
+      <table class="table-plain month-leaderboard">
+        <caption class="sr-only">
+          The destination with the most modelled riding days in each month, with the day count.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">Most riding days</th>
+            <th scope="col">Days</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            monthLeaders.map((leader) => (
+              <tr>
+                <th scope="row">{leader.month.name}</th>
+                <td>
+                  {leader.winners.map((location, index) => (
+                    <>
+                      {index > 0 ? ' / ' : ''}
+                      <a href={`/riding-weather/${location.id}/`}>{titleFor(location.id)}</a>
+                    </>
+                  ))}
+                </td>
+                <td>{formatDays(leader.max)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:.8rem; max-width:70ch;">
+        Ties share the month. The count is a monthly average over {RIDING_WEATHER.period}, not a
+        guarantee for a particular week.
       </p>
     </section>
 

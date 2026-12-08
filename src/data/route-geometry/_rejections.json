@@ -16,21 +16,33 @@
     "gross": true
   },
   "r01-calpe-carriles-bici": {
-    "reason": "no-extract"
-  },
-  "r02-calpe-coll-de-rates": {
-    "reason": "no-extract"
-  },
-  "r07-calpe-denia-cumbre-del-sol": {
-    "reason": "no-extract"
-  },
-  "r10-calpe-casa-dels-corralets": {
-    "reason": "no-extract"
+    "reason": "distance-tolerance",
+    "publishedKm": 14.13,
+    "modelledKm": 11.57,
+    "errorPct": 18.1,
+    "alignment": "Calpe — Platja de la Fossa — Penyal d’Ifac — Calpe, the bike-lane ride the leaflet names",
+    "gross": false
   },
   "els-angels-loop": {
     "reason": "no-extract"
   },
   "costa-brava-ride": {
     "reason": "no-extract"
+  },
+  "r04-calpe-tudons": {
+    "reason": "distance-tolerance",
+    "publishedKm": 121.4,
+    "modelledKm": 115.05,
+    "errorPct": 5.2,
+    "alignment": "Calpe — Callosa — Guadalest — Confrides — Port de Tudons — Alcoleja — Confrides — Callosa — Altea — Calpe",
+    "gross": false
+  },
+  "r09-calpe-casa-dels-corralets": {
+    "reason": "distance-tolerance",
+    "publishedKm": 22.15,
+    "modelledKm": 20.42,
+    "errorPct": 7.8,
+    "alignment": "Calpe — the Cala — Ermita Vella — Corralets — Serra d’Oltà — Calpe",
+    "gross": false
   }
 }
