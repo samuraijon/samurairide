@@ -297,8 +297,8 @@ throwaway credential helper; the token is never written to `.git/config`, argv o
 
 **Executed.** `bun run qms:push --check` reported the remote, branch, local HEAD, an unreadable
 remote tip and “no credential in the environment”. `bun run qms:push` then failed at
-authentication: `fatal: could not read Username for 'https://github.com': terminal prompts
-disabled` (exit 1), and REG-21 §3 stayed empty — no ledger row was written. `git ls-remote origin`
+authentication: `fatal: could not read Username for 'https://github.com': No such device or
+address` (exit 1), and REG-21 §3 stayed empty — no ledger row was written. `git ls-remote origin`
 fails the same way, `ssh -T git@github.com` returns `Permission denied (publickey)` with no
 `~/.ssh`, no `git-credential-*` helper is on `PATH`, and `GITHUB_TOKEN` is unset. The connected
 GitHub app can read and write the repository through the API, but that is not a git credential and

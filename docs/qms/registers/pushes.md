@@ -49,7 +49,7 @@ Kept so the gap is a record rather than a memory. A blocked attempt is never cou
 
 | Date (UTC) | Commit | Blocked by | Evidence |
 |---|---|---|---|
-| 2026-12-08 | local `main` work after `627d0ad` | no git credential in this environment | `qms:push` → `fatal: could not read Username for 'https://github.com': terminal prompts disabled`; `git ls-remote origin` fails the same way; `ssh -T git@github.com` → `Permission denied (publickey)`; no credential helper on `PATH`; `GITHUB_TOKEN` unset. Unblock: add `GITHUB_TOKEN` (Contents: read and write) under Settings → Project settings → Secrets, then run `bun run qms:push` |
+| 2026-12-08 | local `main` work after `627d0ad` | no git credential in this environment | `qms:push` → `fatal: could not read Username for 'https://github.com': No such device or address`, exit 1, and no row was written here; `git ls-remote origin` fails the same way; `ssh -T git@github.com` → `Permission denied (publickey)`; no credential helper on `PATH`; `GITHUB_TOKEN` unset. Unblock: add `GITHUB_TOKEN` (Contents: read and write) under Settings → Project settings → Secrets, then run `bun run qms:push` |
 
 ## 5. What this does not prove
 

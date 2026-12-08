@@ -30,6 +30,8 @@ status and its blocker is here. The QMS is in `docs/qms/`; releases are in
 | 2026-12-08 | `4053296` | QMS records for the probe and scheduler | blocked — origin added later, no credential |
 | 2026-12-08 | `7f68f48` | Girona source moved to `ecoviesdegirona.cat`; Q-008 closed | blocked — origin added later, no credential |
 | 2026-12-08 | `848b7cb` | Saved `docs/plan.md`, iteration rule, QMS record | blocked — origin added later, no credential |
+| 2026-12-08 | `627d0ad` | Recorded the saved-plan commit | blocked — origin added later, no credential |
+| 2026-12-08 | `5b30f73` | GitHub remote, `qms:push`, REG-21 ledger, D-021 | **blocked — no credential**; attempt recorded in REG-21 §4 |
 
 Rows are added here as each iteration closes; the authoritative per-push record is REG-21, which
 is written by the push step itself rather than by hand.
