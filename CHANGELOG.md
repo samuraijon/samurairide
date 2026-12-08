@@ -2,6 +2,23 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 22.1 — 2026-12-08
+
+**The colour chart can now follow a team.** `DT-019` was already one row per team-season, so the page
+gained a third view: **35 teams, one row each, one cell per season**, 2010–2026, with the same family
+colours, editorial spans outlined and a gap where the record has no season. 19 of the 35 teams change
+colour family at least once — 11 of 21 men's, 8 of 14 women's — and `SD Worx-Protime` changes most, four
+times across four families. The share chart was rebuilt as **two equal panels** (men and women, same
+0–100% scale, same season axis, both axes labelled), and the waffle grew to a 7-column grid.
+
+**Sources for extending it are recorded, not used.** `docs/data/jersey-colour-sources.md` sets out what
+would turn 35 teams into the peloton: UCI WorldTeam/Women's WorldTeam rosters as the spine (Class B),
+Cyclingnews annual kit galleries and team press kits for 2019–2026 (Class C, facts citable, images not
+mirrored), the larger Wikimedia Commons jersey and template crawl (`SRC-008`, Class A, still rate-limited
+under `GR-002`/`GR-012`), and ProCyclingStats' "shirts per season" pages — the only near-complete team ×
+season index, and **Class D/E with a scraping prohibition**, so a licence enquiry rather than a crawl.
+No source was registered or fetched in this pass.
+
 ## rev 22 — 2026-12-08
 
 **CH-005 rebuilt on the whole colour record.** The old chart drew six of the thirteen colour names in

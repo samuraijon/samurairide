@@ -3,12 +3,11 @@ import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
 
-// CH-005, rebuilt. The old page drew six of thirteen colour names as twelve
-// lines over 7–15 teams, which hid half the field and made one team's kit look
-// like a trend. This page draws every recorded team-season instead: a stacked
-// composition of the twelve families the Kit Index publishes, a waffle where one
-// square is one team, and small multiples for the individual families. The
-// table is DT-019, one row per team-season, with a sourced flag per row.
+// CH-005, third form. The first drew six of thirteen colour names as twelve
+// lines; the second drew the field as a composition and a waffle. This one adds
+// the thing the record is actually good for: one row per team, one cell per
+// season, so a single team's colour history is legible across 2010–2026. The
+// table is DT-019 (one row per team-season, with a sourced flag).
 
 function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
@@ -39,8 +38,11 @@ const teams = parseCsv(fs.readFileSync('data/derived/colour-teams.csv', 'utf8'))
 const families = parseCsv(fs.readFileSync('data/derived/kit-colour-families.csv', 'utf8'))
   .slice(1)
   .map(([family, hex]) => ({ family, hex }));
+const hexOf = new Map(families.map((f) => [f.family, f.hex]));
 
 const seasons = [...new Set(teams.map((t) => t.season))].sort((a, b) => a - b);
+const first = seasons[0];
+const last = seasons[seasons.length - 1];
 const menSeasons = seasons.filter((s) => teams.some((t) => t.sex === 'men' && t.season === s));
 const womenSeasons = seasons.filter((s) => teams.some((t) => t.sex === 'women' && t.season === s));
 
@@ -54,12 +56,9 @@ for (const t of teams) {
 const total = (sex: string, season: number) => teams.filter((t) => t.sex === sex && t.season === season).length;
 const sourcedIn = (sex: string, season: number) =>
   teams.filter((t) => t.sex === sex && t.season === season && t.sourced).length;
-
 const familyTotal = (family: string) => teams.filter((t) => t.family === family).length;
 const usedFamilies = families.filter((f) => familyTotal(f.family) > 0).length;
-const hexOf = new Map(families.map((f) => [f.family, f.hex]));
 
-// The largest share any family has held in one season, computed rather than asserted.
 let peak = { sex: '', season: 0, family: '', teams: 0, total: 0, share: 0 };
 for (const sex of ['men', 'women']) {
   for (const season of seasons) {
@@ -72,16 +71,20 @@ for (const sex of ['men', 'women']) {
   }
 }
 
-const W = 1100;
-const plotL = 74;
-const plotR = W - 250;
-const xAll = (season: number) => plotL + ((season - seasons[0]) / (seasons[seasons.length - 1] - seasons[0])) * (plotR - plotL);
-const colW = ((plotR - plotL) / seasons.length) * 0.72;
+// ---- Figure 1: two equal panels, shared 0–100% and 2010–2026 axes -----------
+const W = 1200;
+const shareTop = 96;
+const shareBottom = 356;
+const panelA = { x0: 96, x1: 520 };
+const panelB = { x0: 566, x1: 990 };
+const xFor = (panel: { x0: number; x1: number }, season: number) =>
+  panel.x0 + ((season - first) / (last - first)) * (panel.x1 - panel.x0);
+const shareColW = ((panelA.x1 - panelA.x0) / seasons.length) * 0.74;
 
-interface Slice { family: string; hex: string; y: number; h: number; share: number; teams: number; sourced: number; season: number; sex: string }
-function columns(sex: string, yTop: number, yBot: number): Slice[] {
+interface Slice { family: string; hex: string; x: number; y: number; h: number; teams: number; sourced: number; season: number; sex: string }
+function columns(sex: string, panel: { x0: number; x1: number }): Slice[] {
   const out: Slice[] = [];
-  const height = yBot - yTop;
+  const height = shareBottom - shareTop;
   for (const season of seasons) {
     const n = total(sex, season);
     if (!n) continue;
@@ -98,9 +101,9 @@ function columns(sex: string, yTop: number, yBot: number): Slice[] {
       out.push({
         family: f.family,
         hex: f.hex,
-        y: yBot - (cum + share) * height,
+        x: xFor(panel, season) - shareColW / 2,
+        y: shareBottom - (cum + share) * height,
         h: share * height,
-        share,
         teams: k,
         sourced: sourced.get(f.family) ?? 0,
         season,
@@ -111,16 +114,15 @@ function columns(sex: string, yTop: number, yBot: number): Slice[] {
   }
   return out;
 }
+const menCols = columns('men', panelA);
+const womenCols = columns('women', panelB);
 
-const menCols = columns('men', 96, 336);
-const womenCols = columns('women', 392, 512);
-
-// Waffle seasons: the peak share, the largest small-n season, and the latest.
+// ---- Waffle: one square, one recorded team ---------------------------------
 const waffleAge = [
   { sex: 'men', season: 2013 },
-  { sex: 'men', season: 2026 },
+  { sex: 'men', season: last },
   { sex: 'women', season: 2017 },
-  { sex: 'women', season: 2026 },
+  { sex: 'women', season: last },
 ];
 const waffles = waffleAge.map((w) => {
   const list = teams
@@ -129,19 +131,67 @@ const waffles = waffleAge.map((w) => {
   return { ...w, teams: list, sourced: list.filter((t) => t.sourced).length };
 });
 
-// Small multiples: one panel per family, share of recorded teams per season.
-const miniW = 246;
+// ---- Figure 2: one team, season by season ----------------------------------
+interface TeamRow {
+  team: string;
+  sex: string;
+  cells: { season: number; family: string; sourced: boolean }[];
+  first: number;
+  last: number;
+}
+const teamRows: TeamRow[] = (() => {
+  const by = new Map<string, TeamRow>();
+  for (const t of teams) {
+    const key = `${t.sex}|${t.teamId}|${t.team}`;
+    const row = by.get(key) ?? { team: t.team, sex: t.sex, cells: [], first: t.season, last: t.season };
+    row.cells.push({ season: t.season, family: t.family, sourced: t.sourced });
+    row.first = Math.min(row.first, t.season);
+    row.last = Math.max(row.last, t.season);
+    by.set(key, row);
+  }
+  return [...by.values()].sort((a, b) => a.first - b.first || a.team.localeCompare(b.team));
+})();
+const menRows = teamRows.filter((r) => r.sex === 'men');
+const womenRows = teamRows.filter((r) => r.sex === 'women');
+const changedTeams = teamRows.filter((r) => {
+  const fams = r.cells.sort((a, b) => a.season - b.season).map((c) => c.family);
+  return fams.some((f, i) => i > 0 && f !== fams[i - 1]);
+});
+const mostSwitches = [...teamRows]
+  .map((r) => {
+    const fams = [...r.cells].sort((a, b) => a.season - b.season).map((c) => c.family);
+    return { team: r.team, switches: fams.filter((f, i) => i > 0 && f !== fams[i - 1]).length, distinct: new Set(fams).size };
+  })
+  .sort((a, b) => b.switches - a.switches || b.distinct - a.distinct)[0];
+
+const T = 1200;
+const tLabelW = 200;
+const tCellW = 40;
+const tCellH = 19;
+const tRowH = 23;
+const tX = (season: number) => tLabelW + 16 + ((season - first) / (last - first)) * ((last - first) * tCellW);
+const menTop = 92;
+const womenTop = menTop + menRows.length * tRowH + 76;
+const timelineH = womenTop + womenRows.length * tRowH + 52;
+const timelineX0 = tLabelW + 4;
+const timelineX1 = tX(last) + tCellW / 2;
+
+// ---- Figure 3: small multiples ---------------------------------------------
+const miniW = 268;
 const miniH = 96;
 const miniCols = 4;
 const miniRows = Math.ceil(families.length / miniCols);
+const miniSpan = last - first;
+const miniX = (m: { x: number }, season: number) => m.x + ((season - first) / miniSpan) * (miniW - 48);
+const gridL = 20;
+const gridR = 20 + (miniCols - 1) * miniW + (miniW - 48);
+const axisX = (season: number) => gridL + ((season - first) / miniSpan) * (gridR - gridL);
+const miniTotalH = miniRows * (miniH + 34) + 40;
 const mini = families.map((f, i) => {
   const series = (sex: string) =>
     seasons
       .filter((s) => total(sex, s) > 0 && (count.get(`${sex}|${s}`)?.get(f.family) ?? 0) > 0)
-      .map((s) => ({
-        season: s,
-        share: (count.get(`${sex}|${s}`)?.get(f.family) ?? 0) / total(sex, s),
-      }));
+      .map((s) => ({ season: s, share: (count.get(`${sex}|${s}`)?.get(f.family) ?? 0) / total(sex, s) }));
   const all = [...series('men'), ...series('women')];
   const max = all.length ? Math.max(...all.map((p) => p.share)) : 0;
   return {
@@ -154,45 +204,38 @@ const mini = families.map((f, i) => {
     women: series('women'),
   };
 });
-
-const values = families.map((f) => ({
-  label: `${f.family} · team-seasons as dominant colour`,
-  value: `${familyTotal(f.family)} of ${teams.length}`,
-}));
-
-const lastMen = Math.max(...menSeasons);
-const lastWomen = Math.max(...womenSeasons);
-const ledger = `Blue is the most-held family across the record (${familyTotal('blue')} of ${teams.length} team-seasons), and eleven of the twelve families appear.`;
-
-const waffleW = 262;
-const miniTotalH = miniRows * (miniH + 34) + 40;
-const miniSpan = seasons[seasons.length - 1] - seasons[0];
-const miniX = (m: { x: number }, season: number) => m.x + ((season - seasons[0]) / miniSpan) * (miniW - 40);
-const gridL = 20;
-const gridR = 20 + (miniCols - 1) * miniW + (miniW - 40);
-const axisX = (season: number) => gridL + ((season - seasons[0]) / miniSpan) * (gridR - gridL);
 const miniSummary = families
   .map((f) => {
     const m = mini.find((row) => row.family === f.family)!;
     return `${f.family}: ${familyTotal(f.family)} team-seasons, largest share ${Math.round((m?.max ?? 0) * 100)} percent`;
   })
   .join('. ');
+
+const values = [
+  ...families.map((f) => ({
+    label: `${f.family} · team-seasons as dominant colour`,
+    value: `${familyTotal(f.family)} of ${teams.length}`,
+  })),
+  { label: 'Teams traced across seasons', value: `${teamRows.length} (${menRows.length} men's, ${womenRows.length} women's)` },
+  { label: 'Teams that changed family at least once', value: `${changedTeams.length} of ${teamRows.length}` },
+  { label: 'Most changes by one team', value: `${mostSwitches.team} · ${mostSwitches.switches} changes, ${mostSwitches.distinct} families` },
+];
 ---
 
 <Base
   title="Colour of the peloton, 2010–2026"
-  description="Every team-season in the Kit Index colour record, drawn as one square: the twelve jersey colour families, by season, men and women, with sourced spans distinguished from editorial ones."
+  description="Every team-season in the Kit Index colour record: the twelve jersey colour families by season, one square per team, and one row per team showing how its colour changed over time."
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Chart CH-005 · Kit branch · 12 colour families</p>
-      <h1>Blue leads, and eleven colours make the peloton.</h1>
+      <p class="eyebrow">Chart CH-005 · Kit branch · 12 colour families · 35 teams traced</p>
+      <h1>Blue leads, eleven colours make the peloton, and half the teams change kit.</h1>
       <p class="lede">
-        {ledger} Every recorded team-season is on this page: a stacked share per season, one square per
-        team, and a panel for each family. The record's limit is coverage, not colour — 7 men's teams in
-        2010 and 13 in {lastMen}, 2 to {total('women', lastWomen)} women's teams, so a single kit change
-        moves a share by several points. Where the Kit Index span carries a source key the mark is
-        solid; where it does not, it is outlined and hatched.
+        Every recorded team-season is on this page three ways: a share per season, one square per team,
+        and — new here — one row per team across the years, so a single team's colour history can be
+        followed from 2010 to {last}. The record's limit is coverage, not colour: 7 men's teams in 2010
+        and {total('men', last)} in {last}, 2 to {total('women', last)} women's teams. Where the Kit Index
+        span carries a source key the mark is solid; where it does not, it is outlined.
       </p>
     </header>
   </div>
@@ -210,76 +253,75 @@ const miniSummary = families
       sourceUrl="https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU"
       licence="owner-authored (SRC-010)"
       n={teams.length}
-      method="Each Kit Index colour span (start–end year, dominant colour, source key) is expanded to one row per team-season and mapped to one of the twelve published colour families. A season's share for a family is its teams over the teams recorded that season. The stacked panels use no smoothing and no interpolation: each season is a column. The waffle draws one square per recorded team (solid = span with a source key; outlined and hatched = editorial span). The small multiples repeat the same shares one family at a time. Nothing here is a share of the full peloton."
+      method="Each Kit Index colour span (start–end year, dominant colour, source key) is expanded to one row per team-season and mapped to one of the twelve published colour families. A season's share for a family is its teams over the teams recorded that season. Men and women are drawn in equal panels on the same 0–100% scale and the same 2010–2026 season axis; the women's record begins in 2016, and the empty years are absence, not zero. The waffle draws one square per recorded team (solid = span with a source key; outlined = editorial span). No smoothing and no interpolation: each season is a column."
       dataDate="2026-12-08"
-      caveat={`<b>Coverage is not the peloton.</b> In ${lastMen} the men's record holds ${total('men', lastMen)} teams (${sourcedIn('men', lastMen)} with a source key); the women's holds ${total('women', lastWomen)} (${sourcedIn('women', lastWomen)} sourced). The largest share any family has held is ${Math.round(peak.share * 100)}% (${peak.family}, ${peak.teams} of ${peak.total} ${peak.sex}'s teams, ${peak.season}) — a small field makes a large share. The colour families are the Kit Index's own; folding light blue and turquoise into blue and silver into grey is recorded in DT-019, and it moves counts, so it is a stated choice rather than a hidden one.`}
+      caveat={`<b>Coverage is not the peloton.</b> In ${last} the men's record holds ${total('men', last)} teams (${sourcedIn('men', last)} with a source key); the women's holds ${total('women', last)} (${sourcedIn('women', last)} sourced). The largest share any family has held is ${Math.round(peak.share * 100)}% (${peak.family}, ${peak.teams} of ${peak.total} ${peak.sex}'s teams, ${peak.season}) — a small field makes a large share. The colour families are the Kit Index's own; folding light blue and turquoise into blue and silver into grey is recorded in DT-019, and it moves counts, so it is a stated choice rather than a hidden one.`}
       values={values}
     >
-      <svg class="chart-svg" viewBox={`0 0 ${W} 700`} role="img"
-        aria-label={`Stacked composition of jersey colour families by season. Blue is the most-held family with ${familyTotal('blue')} of ${teams.length} team-seasons. The largest single share is ${Math.round(peak.share * 100)} percent, ${peak.family} in ${peak.season}.`}>
+      <svg class="chart-svg" viewBox={`0 0 ${W} 600`} role="img"
+        aria-label={`Two equal panels, men and women, of the share of recorded teams by jersey colour family, every season 2010 to ${last}. Blue is the most-held family with ${familyTotal('blue')} of ${teams.length} team-seasons. The largest single share is ${Math.round(peak.share * 100)} percent, ${peak.family} in ${peak.season}.`}>
         {[0, 0.25, 0.5, 0.75, 1].map((g) => (
           <g>
-            <line class="grid" x1={plotL} x2={plotR} y1={336 - g * 240} y2={336 - g * 240} />
-            <line class="grid" x1={plotL} x2={plotR} y1={512 - g * 120} y2={512 - g * 120} />
-            <text x={plotL - 10} y={336 - g * 240 + 4} text-anchor="end">{Math.round(g * 100)}%</text>
+            <line class="grid" x1={panelA.x0} x2={panelA.x1} y1={shareBottom - g * (shareBottom - shareTop)} y2={shareBottom - g * (shareBottom - shareTop)} />
+            <line class="grid" x1={panelB.x0} x2={panelB.x1} y1={shareBottom - g * (shareBottom - shareTop)} y2={shareBottom - g * (shareBottom - shareTop)} />
+            <text x={panelA.x0 - 10} y={shareBottom - g * (shareBottom - shareTop) + 4} text-anchor="end">{Math.round(g * 100)}%</text>
+            <text x={panelB.x0 - 10} y={shareBottom - g * (shareBottom - shareTop) + 4} text-anchor="end">{Math.round(g * 100)}%</text>
           </g>
         ))}
 
-        <text class="axis-title" x={plotL} y={80}>Men · 21 teams, {menSeasons[0]}–{lastMen}</text>
-        <text class="axis-title" x={plotL} y={376}>Women · 14 teams, {womenSeasons[0]}–{lastWomen}</text>
+        <text class="axis-title" x={panelA.x0} y={shareTop - 26}>Men · {menRows.length} teams · {menSeasons[0]}–{last}</text>
+        <text class="axis-title" x={panelB.x0} y={shareTop - 26}>Women · {womenRows.length} teams · {womenSeasons[0]}–{last}</text>
+        <text class="axis-title" x={28} y={(shareTop + shareBottom) / 2} transform={`rotate(-90 28 ${(shareTop + shareBottom) / 2})`} text-anchor="middle">Share of recorded teams (%)</text>
 
         {menCols.map((s) => (
-          <rect x={xAll(s.season) - colW / 2} y={s.y} width={colW} height={s.h} fill={s.hex}
+          <rect x={s.x} y={s.y} width={shareColW} height={s.h} fill={s.hex}
             stroke={s.sourced === s.teams ? 'none' : 'var(--ink)'} stroke-width={s.sourced === s.teams ? 0 : 1}
             opacity={s.sourced === s.teams ? 1 : 0.72}>
             <title>{`${s.season} men · ${s.family}: ${s.teams} of ${total('men', s.season)} teams (${s.sourced} sourced)`}</title>
           </rect>
         ))}
         {womenCols.map((s) => (
-          <rect x={xAll(s.season) - colW / 2} y={s.y} width={colW} height={s.h} fill={s.hex}
+          <rect x={s.x} y={s.y} width={shareColW} height={s.h} fill={s.hex}
             stroke={s.sourced === s.teams ? 'none' : 'var(--ink)'} stroke-width={s.sourced === s.teams ? 0 : 1}
             opacity={s.sourced === s.teams ? 1 : 0.72}>
             <title>{`${s.season} women · ${s.family}: ${s.teams} of ${total('women', s.season)} teams (${s.sourced} sourced)`}</title>
           </rect>
         ))}
 
-        {seasons.filter((s) => s % 2 === 0).map((s) => (
-          <text x={xAll(s)} y={532} text-anchor="middle">{s}</text>
+        {[panelA, panelB].map((panel) => (
+          <g>
+            <line class="axis" x1={panel.x0} x2={panel.x1} y1={shareBottom} y2={shareBottom} />
+            {seasons.filter((s) => s % 2 === 0).map((s) => (
+              <text x={xFor(panel, s)} y={shareBottom + 20} text-anchor="middle">{s}</text>
+            ))}
+          </g>
         ))}
-        <line class="axis" x1={plotL} x2={plotR} y1={512} y2={512} />
-        <text class="axis-title" x={plotR} y={556} text-anchor="end">Season</text>
+        <text class="axis-title" x={(panelA.x0 + panelA.x1) / 2} y={shareBottom + 46} text-anchor="middle">Season</text>
+        <text class="axis-title" x={(panelB.x0 + panelB.x1) / 2} y={shareBottom + 46} text-anchor="middle">Season</text>
 
         {families.map((f, i) => (
           <g>
-            <rect x={plotR + 26} y={92 + i * 40} width={12} height={12} fill={f.hex} stroke="var(--line)" stroke-width="0.5" />
-            <text x={plotR + 46} y={102 + i * 40} fill="var(--ink)">{f.family}</text>
-            <text class="annotation-muted" x={W - 22} y={102 + i * 40} text-anchor="end">{familyTotal(f.family)}</text>
+            <rect x={1030} y={shareTop + 6 + i * 26} width={12} height={12} fill={f.hex} stroke="var(--line)" stroke-width="0.5" />
+            <text x={1050} y={shareTop + 16 + i * 26} fill="var(--ink)">{f.family}</text>
+            <text class="annotation-muted" x={W - 22} y={shareTop + 16 + i * 26} text-anchor="end">{familyTotal(f.family)}</text>
           </g>
         ))}
-        <text class="annotation-muted" x={plotR + 26} y={80}>family · team-seasons</text>
+        <text class="annotation-muted" x={1030} y={shareTop - 8}>family · team-seasons</text>
 
-        {/* Waffle: one square is one team. */}
-        <text class="axis-title" x={20} y={600}>One square, one recorded team</text>
+        <text class="axis-title" x={32} y={410}>One square, one recorded team</text>
         {waffles.map((w, wi) => {
-          const x0 = 20 + wi * waffleW;
-          const y0 = 606;
+          const x0 = 32 + wi * 288;
+          const y0 = 422;
           return (
             <g>
               {w.teams.map((t, i) => (
-                <rect
-                  x={x0 + (i % 6) * 20}
-                  y={y0 + Math.floor(i / 6) * 20}
-                  width={16}
-                  height={16}
-                  fill={hexOf.get(t.family)}
-                  opacity={t.sourced ? 1 : 0.55}
-                  stroke="var(--ink)"
-                  stroke-width={t.sourced ? 0 : 1.4}
-                >
+                <rect x={x0 + (i % 7) * 19} y={y0 + Math.floor(i / 7) * 19} width={15} height={15}
+                  fill={hexOf.get(t.family)} opacity={t.sourced ? 1 : 0.55}
+                  stroke={t.sourced ? 'none' : 'var(--ink)'} stroke-width={t.sourced ? 0 : 1.3}>
                   <title>{`${t.season} ${t.sex} · ${t.team} · ${t.family}${t.sourced ? '' : ' (editorial span)'}`}</title>
                 </rect>
               ))}
-              <text class="annotation-muted" x={x0} y={y0 + Math.ceil(w.teams.length / 6) * 20 + 14}>
+              <text class="annotation-muted" x={x0} y={y0 + Math.ceil(w.teams.length / 7) * 19 + 14}>
                 {w.season} {w.sex} · {w.teams.length} teams, {w.sourced} sourced
               </text>
             </g>
@@ -292,8 +334,74 @@ const miniSummary = families
   <section class="section">
     <div class="wrap">
       <div class="section-head">
+        <h2>One team, season by season</h2>
+        <p>35 teams, one row each. Every cell is a recorded season; a gap is a season the record does not cover.</p>
+      </div>
+      <figure class="chart-frame">
+        <figcaption class="chart-body">
+          <svg class="chart-svg" viewBox={`0 0 ${T} ${timelineH}`} role="img"
+            aria-label={`Team-by-season colour timelines: ${menRows.length} men's teams and ${womenRows.length} women's teams, 2010 to ${last}. ${changedTeams.length} of ${teamRows.length} teams changed colour family at least once; ${mostSwitches.team} changed ${mostSwitches.switches} times.`}>
+            <text class="axis-title" x={20} y={52}>Men · {menRows.length} teams</text>
+            <text class="axis-title" x={20} y={womenTop - 34}>Women · {womenRows.length} teams</text>
+            <text class="axis-title" x={28} y={menTop + (menRows.length * tRowH) / 2} transform={`rotate(-90 28 ${menTop + (menRows.length * tRowH) / 2})`} text-anchor="middle">Team</text>
+
+            {[0, 1].map((panelIndex) => {
+              const rows = panelIndex === 0 ? menRows : womenRows;
+              const top = panelIndex === 0 ? menTop : womenTop;
+              return (
+                <g>
+                  {rows.map((r, i) => (
+                    <g>
+                      <text x={tLabelW - 10} y={top + i * tRowH + tCellH - 5} text-anchor="end" fill="var(--muted)" font-size="10.5">
+                        {r.team.length > 26 ? `${r.team.slice(0, 25)}…` : r.team}
+                      </text>
+                      {r.cells.map((c) => (
+                        <rect x={tX(c.season) - tCellW / 2} y={top + i * tRowH} width={tCellW - 2} height={tCellH}
+                          fill={hexOf.get(c.family)} opacity={c.sourced ? 1 : 0.55}
+                          stroke={c.sourced ? 'none' : 'var(--ink)'} stroke-width={c.sourced ? 0 : 1.3}>
+                          <title>{`${r.team} · ${c.season} · ${c.family}${c.sourced ? '' : ' (editorial span)'}`}</title>
+                        </rect>
+                      ))}
+                    </g>
+                  ))}
+                  <line class="axis" x1={timelineX0} x2={timelineX1} y1={top + rows.length * tRowH} y2={top + rows.length * tRowH} />
+                  {seasons.filter((s) => s % 2 === 0).map((s) => (
+                    <text x={tX(s)} y={top + rows.length * tRowH + 17} text-anchor="middle">{s}</text>
+                  ))}
+                </g>
+              );
+            })}
+
+            <text class="axis-title" x={(timelineX0 + timelineX1) / 2} y={womenTop + womenRows.length * tRowH + 44} text-anchor="middle">Season</text>
+
+            {families.map((f, i) => (
+              <g>
+                <rect x={1030} y={menTop + 4 + i * 24} width={11} height={11} fill={f.hex} stroke="var(--line)" stroke-width="0.5" />
+                <text x={1048} y={menTop + 13 + i * 24} fill="var(--ink)" font-size="11.5">{f.family}</text>
+              </g>
+            ))}
+            <text class="annotation-muted" x={1030} y={menTop - 12}>family</text>
+            <rect x={1030} y={menTop + 300} width={11} height={11} fill="none" stroke="var(--ink)" stroke-width="1.3" />
+            <text class="annotation-muted" x={1048} y={menTop + 309}>outlined = editorial span</text>
+          </svg>
+        </figcaption>
+      </figure>
+      <p class="annotation-muted">
+        A cell is the family of that team's dominant colour that season, as the Kit Index records it;
+        outlined cells are spans the index marks as editorial rather than sourced. Read down a column for
+        one season's field, along a row for one team's history. {changedTeams.length} of {teamRows.length}
+        teams change family at least once — {mostSwitches.team} most often, {mostSwitches.switches} times
+        across {mostSwitches.distinct} families. Team names are the corpus's strings, so a renamed sponsor
+        appears as the name the source uses for that span.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
         <h2>Every family, one panel each</h2>
-        <p>The same shares as above, separated so a small family is not buried by a large one.</p>
+        <p>The same shares, separated so a small family is not buried by a large one.</p>
       </div>
       <figure class="chart-frame">
         <figcaption class="chart-body">
@@ -304,27 +412,20 @@ const miniSummary = families
                 <text x={m.x} y={m.y} fill="var(--ink)" font-size="12">
                   <tspan fill={m.hex}>■</tspan> {m.family}
                 </text>
-                <text class="annotation-muted" x={m.x + miniW - 40} y={m.y} text-anchor="end">
+                <text class="annotation-muted" x={m.x + miniW - 44} y={m.y} text-anchor="end">
                   {familyTotal(m.family)} · max {Math.round(m.max * 100)}%
                 </text>
-                <line class="axis" x1={m.x} x2={m.x + miniW - 40} y1={m.y + miniH} y2={m.y + miniH} />
+                <line class="axis" x1={m.x} x2={m.x + miniW - 48} y1={m.y + miniH} y2={m.y + miniH} />
                 {[0.5, 1].map((g) => (
-                  <line class="grid" x1={m.x} x2={m.x + miniW - 40} y1={m.y + miniH - g * (miniH - 24)} y2={m.y + miniH - g * (miniH - 24)} />
+                  <line class="grid" x1={m.x} x2={m.x + miniW - 48} y1={m.y + miniH - g * (miniH - 24)} y2={m.y + miniH - g * (miniH - 24)} />
                 ))}
                 {(['men', 'women'] as const).map((sex) => {
                   const pts = (sex === 'men' ? m.men : m.women)
                     .map((p) => `${miniX(m, p.season).toFixed(1)} ${(m.y + miniH - (p.share / Math.max(m.max, 0.01)) * (miniH - 24)).toFixed(1)}`);
                   if (pts.length === 0) return null;
                   return (
-                    <path
-                      class="mini-line"
-                      d={pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p}`).join(' ')}
-                      fill="none"
-                      stroke={m.hex}
-                      stroke-width={1.8}
-                      stroke-dasharray={sex === 'women' ? '4 3' : undefined}
-                      opacity={0.95}
-                    />
+                    <path d={pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p}`).join(' ')} fill="none" stroke={m.hex}
+                      stroke-width={1.8} stroke-dasharray={sex === 'women' ? '4 3' : undefined} opacity={0.95} />
                   );
                 })}
               </g>
@@ -339,7 +440,7 @@ const miniSummary = families
       <p class="annotation-muted">
         Men solid, women dashed. Each panel shares the 2010–2026 axis; a woman's season before 2016 is
         absent rather than zero. Peak share is printed per family — the panels do not share a y-scale,
-        because a family that never exceeds 5% would be a flat line beside blue.
+        because a family that never exceeds 9% would be a flat line beside blue.
       </p>
     </div>
   </section>
@@ -353,21 +454,22 @@ const miniSummary = families
       <div class="prose">
         <h3>Colour is a brand asset, not a design choice</h3>
         <p>
-          A team's colour carries its sponsors, which is why the record moves in steps: a kit change is a
-          decision taken once, usually with a new clothing supplier. Twelve families is a coarse grid on
-          purpose — it is the grid the Kit Index publishes, not a quantiser's opinion.
+          A team's colour carries its sponsors. That is why a team timeline moves in steps and holds for
+          years: a kit change is a decision taken once, usually with a new clothing supplier or a new
+          title sponsor. {changedTeams.length} of {teamRows.length} teams in this record change family at
+          least once; the rest keep one colour for as long as the record covers them.
         </p>
         <h3>What would falsify it</h3>
         <p>
           A fuller record could move any season, especially before 2016 where two to seven teams are
           recorded and many spans are editorial. The reading that would survive is the recent one: from
-          2022 the men's field is 13–15 teams and 11 of the 13 spans in {lastMen} carry a source key.
+          2022 the men's field is 13–15 teams and 11 of the 13 spans in {last} carry a source key.
         </p>
         <h3>What this page still cannot say</h3>
         <p>
-          Which team a colour belongs to at a glance: the waffle names each square in its title, and the
-          values list gives family totals, but there is no per-team table. Secondary and trim colours are
-          out of scope — that needs the archived <i>jersey images</i>, not the dominant-colour record.
+          Secondary and trim colours, which need the archived jersey images rather than the
+          dominant-colour record; teams outside the 35 the Kit Index covers; and full 2026 coverage,
+          since 4 of the 13 men's spans and 4 of the 9 women's are editorial.
         </p>
       </div>
     </div>
