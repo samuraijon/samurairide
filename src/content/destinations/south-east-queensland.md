@@ -49,7 +49,9 @@ bases:
 airports:
   - name: Brisbane
     code: BNE
-    transfer: 20 min by train to the city; bikes travel free on the AirTrain with a box.
+    transfer: 20 min by train to the city. Bike carriage is not confirmed for this line — check Airtrain before you book.
+    transferSource: https://www.airtrain.com.au/catch-airtrain-to/brisbane-city
+    transferChecked: 2026-12-08
   - name: Gold Coast
     code: OOL
     transfer: 30 min to Surfers Paradise; good for the hinterland.

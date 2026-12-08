@@ -49,7 +49,9 @@ bases:
 airports:
   - name: Palma de Mallorca
     code: PMI
-    transfer: 45–60 min to Port de Pollença by car or bus.
+    transfer: "By car, 45–60 min to Port de Pollença. No direct airport bus: TIB line A33 runs to Port d’Alcúdia, then a local service for the last stretch."
+    transferSource: https://www.tib.org/en/web/ctm/linies-i-horaris
+    transferChecked: 2026-12-08
 dailyCost:
   low: 90
   high: 170

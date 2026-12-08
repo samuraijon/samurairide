@@ -456,7 +456,14 @@ const bodyWords = (d.hook?.split(/\s+/).length ?? 0) + (d.honest?.split(/\s+/).l
               <tr>
                 <td>{airport.name}</td>
                 <td style="font-family:var(--mono); font-size:.82rem;">{airport.code}</td>
-                <td>{airport.transfer}</td>
+                <td>
+                  {airport.transfer}
+                  {!airport.transferSource && (
+                    <span style="display:block; margin-top:.25rem; font-size:.85em; color:var(--muted);">
+                      Unverified — we have not read this on the operator's own page. Check before you book.
+                    </span>
+                  )}
+                </td>
               </tr>
             ))
           }

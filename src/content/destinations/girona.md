@@ -45,7 +45,9 @@ bases:
 airports:
   - name: Girona–Costa Brava
     code: GRO
-    transfer: 15 min to the city; limited routes.
+    transfer: Sagalés line 607 links the airport with Girona city; the airport has few other routes.
+    transferSource: https://www.sagalesairportline.com/en/timetables-and-lines/girona
+    transferChecked: 2026-12-08
   - name: Barcelona
     code: BCN
     transfer: 40 min by AVE to Girona.

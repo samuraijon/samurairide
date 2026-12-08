@@ -80,6 +80,8 @@ export function checkData({ strict = false } = {}) {
     absences: 0,
     routeClimbComparisons: 0,
     destinationsCosted: 0,
+    transfersVerified: 0,
+    transfersUnverified: 0,
   };
 
   const baseline = existsSync(BASELINE) ? JSON.parse(read(BASELINE)) : { routes: {} };
@@ -204,6 +206,37 @@ export function checkData({ strict = false } = {}) {
   }
   stats.routeClimbComparisons = comparisons;
 
+  // --- transport claims (F-09) ---------------------------------------------------------------
+  // A transfer sentence without an operator page and a reading date is prose presenting itself as
+  // fact. Every airport claim must carry both, or be listed in the baseline as known-unverified;
+  // the page renders the unverified ones with a caveat rather than dropping them silently.
+  let transfersVerified = 0;
+  let transfersUnverified = 0;
+  for (const file of readdirSync('src/content/destinations').filter((name) => name.endsWith('.md'))) {
+    const slug = file.replace(/\.md$/, '');
+    const destination = frontmatter(`src/content/destinations/${file}`);
+    for (const airport of destination.airports ?? []) {
+      const key = `${slug}:${airport.code}`;
+      const missing = ['transferSource', 'transferChecked'].filter((field) => !has(airport[field]));
+      if (!missing.length) {
+        transfersVerified += 1;
+        continue;
+      }
+      transfersUnverified += 1;
+      const known = new Set(baseline.transports?.[key] ?? []);
+      const fresh = missing.filter((field) => !known.has(field));
+      if (fresh.length) {
+        errors.push(
+          `transfer ${key}: claim is missing ${fresh.join(', ')} — an unsourced transport claim is not a fact (F-09)`
+        );
+      } else {
+        warnings.push(`transfer ${key}: unverified — ${missing.join(', ')} (baseline, page says so)`);
+      }
+    }
+  }
+  stats.transfersVerified = transfersVerified;
+  stats.transfersUnverified = transfersUnverified;
+
   // --- destination cost block (audited plan §11.5) -------------------------------------------
   // The component already renders the seven assumptions; what it cannot do is notice a place that
   // was never costed, or a band whose low is above its high.
@@ -266,6 +299,9 @@ if (import.meta.main) {
       `  Climbs        ${stats.climbsPlotted} plotted, ${stats.absences} withdrawn with a reason, of ${stats.climbsPublished}.`
     );
     console.log(`  Reconciliation ${stats.routeClimbComparisons} route↔climb pairs compared, ${stats.destinationsCosted} places costed.`);
+    console.log(
+      `  Transfers     ${stats.transfersVerified} airport claims sourced, ${stats.transfersUnverified} marked unverified.`
+    );
     if (errors.length) {
       console.log(`\nFAILURES (${errors.length}):`);
       for (const message of errors) console.log(`  ✗ ${message}`);

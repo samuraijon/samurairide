@@ -417,7 +417,14 @@ const crumbs = [
             <tr>
               <td>{airport.name}</td>
               <td style="font-family:var(--mono); font-size:.82rem;">{airport.code}</td>
-              <td>{airport.transfer}</td>
+              <td>
+                {airport.transfer}
+                {!airport.transferSource && (
+                  <span style="display:block; margin-top:.25rem; font-size:.85em; color:var(--muted);">
+                  Unverified — we have not read this on the operator's own page.
+                </span>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>

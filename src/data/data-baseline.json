@@ -2,16 +2,104 @@
   "updated": "2026-12-08",
   "why": "Cards that predate the §11.3 standard. The gate fails on a new gap, not on these. Remove an entry when the card is completed; `bun scripts/check-data.mjs --strict` prints the true count.",
   "reconciliation": {
-    "wuling-pass-from-puli": ["wuling-pass"]
+    "wuling-pass-from-puli": [
+      "wuling-pass"
+    ]
   },
   "reconciliationWhy": "The Wuling route states 2,700 m; the climb page's 53 km at 5.5% implies 2,915 m. Both come from publisher figures that have not been re-read against the same source, so the conflict is recorded rather than resolved by picking one. It becomes an error again the moment the entry is removed.",
   "routes": {
-    "bei-yi-highway": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
-    "east-coast-hualien-taitung": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
-    "mount-tamborine-climb": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
-    "sun-moon-lake-loop": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
-    "taipei-riverside-yangmingshan": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
-    "taroko-gorge-hualien": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
-    "wuling-pass-from-puli": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"]
-  }
+    "bei-yi-highway": [
+      "notTold",
+      "sourceId",
+      "gpxStatus",
+      "source.publisher",
+      "source.url",
+      "source.checked",
+      "caveat",
+      "suits"
+    ],
+    "east-coast-hualien-taitung": [
+      "notTold",
+      "sourceId",
+      "gpxStatus",
+      "source.publisher",
+      "source.url",
+      "source.checked",
+      "caveat",
+      "suits"
+    ],
+    "mount-tamborine-climb": [
+      "notTold",
+      "sourceId",
+      "gpxStatus",
+      "source.publisher",
+      "source.url",
+      "source.checked",
+      "caveat",
+      "suits"
+    ],
+    "sun-moon-lake-loop": [
+      "notTold",
+      "sourceId",
+      "gpxStatus",
+      "source.publisher",
+      "source.url",
+      "source.checked",
+      "caveat",
+      "suits"
+    ],
+    "taipei-riverside-yangmingshan": [
+      "notTold",
+      "sourceId",
+      "gpxStatus",
+      "source.publisher",
+      "source.url",
+      "source.checked",
+      "caveat",
+      "suits"
+    ],
+    "taroko-gorge-hualien": [
+      "notTold",
+      "sourceId",
+      "gpxStatus",
+      "source.publisher",
+      "source.url",
+      "source.checked",
+      "caveat",
+      "suits"
+    ],
+    "wuling-pass-from-puli": [
+      "notTold",
+      "sourceId",
+      "gpxStatus",
+      "source.publisher",
+      "source.url",
+      "source.checked",
+      "caveat",
+      "suits"
+    ]
+  },
+  "transports": {
+    "calpe:ALC": [
+      "transferSource",
+      "transferChecked"
+    ],
+    "girona:BCN": [
+      "transferSource",
+      "transferChecked"
+    ],
+    "south-east-queensland:OOL": [
+      "transferSource",
+      "transferChecked"
+    ],
+    "taiwan:TSA": [
+      "transferSource",
+      "transferChecked"
+    ],
+    "taiwan:KHH": [
+      "transferSource",
+      "transferChecked"
+    ]
+  },
+  "transportsWhy": "Claims carried over from paraphrase (Wikivoyage and the briefs) that no operator page has been read for yet. The pages render them with an explicit unverified caveat; the gate fails if a new one appears without a source."
 }

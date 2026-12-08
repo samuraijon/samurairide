@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-12 |
-| Version | 1.9 |
+| Version | 1.10 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-06-07 |
@@ -537,3 +537,54 @@ broken, structural a11y clean.
 (R-14); the two redirects need the month leaderboard re-homed in `/when-to-go/` first and a host
 that can answer 301s (P7); the transfer block needs verified operator timetables, which the repo
 does not hold; and the 7 baselined cards remain the largest content debt.
+
+## 2026-12-08 — transport claims checked, Calpe elevation found, browser unavailable
+
+**F-09 was misdiagnosed, and this is the correction.** The previous entry said the transfer block was
+blocked because "the repo does not hold operator timetables". The repo did not need to hold them: the
+operators publish them, and reading four of them took minutes. What was actually missing was the
+discipline of citing them, and the work of deciding which claims survive.
+
+| Airport | Claim after the pass | Source | Read |
+|---|---|---|---|
+| PMI → Port de Pollença | By car 45–60 min; **no direct airport bus** — TIB A33 to Port d'Alcúdia, then a local service | `tib.org/en/web/ctm/linies-i-horaris` (route list: A33 Port d'Alcúdia–Aeroport, 301 Port de Pollença–Palma) | 2026-12-08 |
+| GRO → Girona | Sagalés **line 607** links the airport with the city; few other routes | `sagalesairportline.com/en/timetables-and-lines/girona` | 2026-12-08 |
+| BNE → Brisbane | 20 min by train to the city; bike carriage **not confirmed** | `airtrain.com.au/catch-airtrain-to/brisbane-city` | 2026-12-08 |
+| TPE → Taipei | 35 min express / ~49 min commuter to Taipei Main; bike carriage **not confirmed** | `travel.tycg.gov.tw/en/traffic/airportmrt` | 2026-12-08 |
+| ALC, BCN, OOL, TSA, KHH | unchanged, **marked unverified on the page** | none read | — |
+
+Two claims were contradicted by their own source and rewritten rather than kept: Mallorca's "45–60
+min to Port de Pollença by car or bus" (there is no direct airport bus) and Taiwan's "40–50 min by
+airport MRT" (35 express, 49 commuter). One claim was withdrawn as unverifiable — bikes travelling
+free on the Airtrain — and replaced with "not confirmed". Nothing was silently deleted.
+
+Enforcement lives in `check-data.mjs`: every airport claim needs `transferSource` and
+`transferChecked`, or an entry in `data-baseline.json`'s `transports` map. The five unverified claims
+render with a visible caveat on the destination and base pages. Result: **4 sourced, 5 unverified, 0
+silently asserted.**
+
+**F-08: elevation is available; waypoints are the blocker.** A live call to BRouter's public service
+returned `HTTP 200`, 63,324 bytes, **810 points all carrying elevation** (2–178.5 m, SRTM) for a
+Calpe→Altea line built from coordinates already in `src/content/bases/`. So the toolchain works from
+this machine and elevation is not the missing input. What is missing is a waypoint list per official
+route: the Ajuntament leaflet publishes names, distances and ascent, not coordinates, and
+`src/data/route-geometry/_rejections.json` records all six as `no-extract`. Turning names into
+coordinates is a data-authoring job (geocoding each town and pass against OSM), not a run of an
+existing script.
+
+**F-14 and F-17 stay blocked: no browser can run in this environment.** Three attempts, three
+failures, recorded verbatim:
+
+1. `npx playwright install chromium` downloaded `chromium-1148` and `chromium_headless_shell-1148`, then
+   `install-deps` failed: `sudo: The "no new privileges" flag is set, which prevents sudo from
+   running as root.` The binary then failed with
+   `error while loading shared libraries: libglib-2.0.so.0: cannot open shared object file`.
+2. `@sparticuz/chromium@131` produced a self-contained binary, which failed with
+   `error while loading shared libraries: libnss3.so: cannot open shared object file`.
+3. Extracting the missing `.deb`s without root failed at the package source:
+   `E: Can't find a source to download version '2.6.1-2ubuntu0.7' of 'libexpat1:amd64'` — the apt index
+   here does not match what is installed, and `sudo` cannot refresh it.
+
+No screenshot, no axe run, no keyboard pass and no admin acceptance were produced, because none could
+be. F-14 and F-17 remain open with this evidence; the structural `a11y-check.mjs` result in R-007 is
+the only accessibility evidence that exists.

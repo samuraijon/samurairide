@@ -19,6 +19,20 @@ Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links 
 | R-005 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Saved Markdown plan and first-full-pass audit; S-011 re-sourced to Ecovies de Girona; commit-only iteration rule (no remote) |
 | R-006 | 2026-12-08 | record follows (first full pass) | 108 link-checked | pass — 0 errors, 7 baselined card warnings, 1 known Wuling conflict | pass | 20,336 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Longest single pass since R-002: the data gate is now enforced inside the release gate. Climbs and routes: three profiles withdrawn (mt-coot-tha, rocacorba, els-angels) against the §11.4 tolerance, seven absences recorded with numbers, route↔climb reconciliation added to the schema and the checker (3 pairs compared, 1 known conflict recorded), destination cost blocks checked for all 5 places, events on place pages verified, `robots.txt` added, and the eleven built climb pages read from the generated HTML (REG-12 1.9) |
 
+| R-007 | 2026-12-08 | record follows | 108 link-checked | pass — 0 errors, 13 baselined warnings | pass | 20,335 checked, 0 broken | pass, structural only | Jon | Transport claims sourced or marked unverified (4/9 sourced, 2 corrected against the operator's own page), Calpe elevation confirmed available via BRouter, no browser obtainable in this environment (REG-12 1.10) |
+
+## R-007 detail
+
+**Gate.** 40 controlled documents; 12/19 cards complete with 7 baselined; 4 climb profiles, 7
+withdrawn; 3 route↔climb pairs reconciled; 5 places costed; **4 airport transfer claims sourced and
+5 marked unverified**. `bun run qms:check` exit 0.
+
+**Build.** `bun run build` exit 0. Link and structural a11y checks run as part of `qms:release`.
+
+**Not verified.** No browser could be started in this environment (three attempts, errors in REG-12
+1.10), so neither the manual accessibility pass (R-14) nor the admin-surface acceptance (F-14) was
+performed. The a11y result is structural only.
+
 ## R-006 detail
 
 **Gate.** 14 active sources, 40 controlled documents in 34 files, 12 of 19 route cards complete

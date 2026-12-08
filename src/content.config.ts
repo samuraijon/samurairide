@@ -88,7 +88,18 @@ const destinations = defineCollection({
       )
       .default([]),
     airports: z
-      .array(z.object({ name: z.string(), code: z.string(), transfer: z.string() }))
+      .array(
+        z.object({
+          name: z.string(),
+          code: z.string(),
+          /** The claim, in one sentence. */
+          transfer: z.string(),
+          /** Operator page the claim was read from. Absent means the claim is unverified and says so. */
+          transferSource: z.string().url().optional(),
+          /** The date the operator page was read. */
+          transferChecked: isoDate.optional(),
+        })
+      )
       .default([]),
     dailyCost: z.object({
       low: z.number(),

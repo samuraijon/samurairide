@@ -58,7 +58,9 @@ bases:
 airports:
   - name: Taiwan Taoyuan International
     code: TPE
-    transfer: 40–50 min by airport MRT + HSR or taxi to central Taipei. Bike boxes fit in the MRT.
+    transfer: 35–50 min by airport MRT to Taipei Main — 35 on the express, about 49 on the commuter. Bike carriage is not confirmed — check the operator.
+    transferSource: https://travel.tycg.gov.tw/en/traffic/airportmrt
+    transferChecked: 2026-12-08
   - name: Taipei Songshan
     code: TSA
     transfer: 15 min to the city centre; useful for domestic connections to Hualien and Taitung.
