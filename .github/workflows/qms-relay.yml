@@ -14,9 +14,9 @@ jobs:
 
       - name: Fetch and verify the bundle
         env:
-          BUNDLE_URL: https://tmpfiles.org/dl/1796694154.9144dceb290c41b3/wnAoiDRdYNyQ/qms-bundle.bin
-          EXPECT: 319f5f1d3d98a04148503346d94681317f9231bf
-          BUNDLE_SHA256: a8fb960f4d6e880e991e0174212b3083140e920ec3277361d6f748247dafe30c
+          BUNDLE_URL: https://tmpfiles.org/dl/1796694684.daa7d510826f86c2/waAeiERH26NL/qms-bundle2.bin
+          EXPECT: 250d767e8a0b93a00c249f5130746af665fe1c0c
+          BUNDLE_SHA256: 9855bc2c46212da64bd668def8ffdaadfeb3d439e5e7922308e18f9235335f78
         run: |
           set -euo pipefail
           curl -fsSL --retry 3 --retry-delay 5 --max-time 900 "$BUNDLE_URL" -o /tmp/qms.bundle
@@ -27,19 +27,27 @@ jobs:
           tip=$(git rev-parse refs/remotes/bundle/publish)
           echo "bundle tip: $tip"
           test "$tip" = "$EXPECT"
-          git cat-file -p "$EXPECT" | head -5
 
-      - name: Fast-forward main without force
+      - name: Publish to main with the sibling build archived
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECT: 319f5f1d3d98a04148503346d94681317f9231bf
+          EXPECT: 250d767e8a0b93a00c249f5130746af665fe1c0c
+          ARCHIVED: 5b5867b806de68b45cf0cbd2ee19926a253714d9
         run: |
           set -euo pipefail
           git fetch --no-tags origin '+refs/heads/main:refs/remotes/origin/main'
+          git fetch --no-tags origin '+refs/heads/archive/trip-build:refs/remotes/origin/archive-trip-build'
           before=$(git rev-parse refs/remotes/origin/main)
+          archived=$(git rev-parse refs/remotes/origin/archive-trip-build)
           echo "main before: $before"
-          git merge-base --is-ancestor "$before" "$EXPECT"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "${EXPECT}:refs/heads/main"
+          echo "archive:     $archived"
+          test "$archived" = "$ARCHIVED"
+          if [ "$before" = "$EXPECT" ]; then
+            echo "main already carries this build"
+            exit 0
+          fi
+          test "$before" = "$ARCHIVED" || { echo "main moved to an unexpected commit: $before"; exit 1; }
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "${EXPECT}:refs/heads/main"
           git fetch --no-tags origin '+refs/heads/main:refs/remotes/origin/main'
           after=$(git rev-parse refs/remotes/origin/main)
           echo "main after:  $after"
