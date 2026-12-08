@@ -48,7 +48,7 @@ and the file count differ.
 | REG-09 | Objectives and KPIs | `docs/qms/objectives.md` | 1.0 | Jon | 2026-12-07 | 2027-03-07 | active |
 | REG-10 | Competence | `docs/qms/competence.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | REG-11 | Decision log | `docs/qms/decisions.md` | 1.4 | Jon | 2026-12-08 | 2027-03-07 | active |
-| REG-12 | Verification log | `docs/qms/verification-log.md` | 1.5 | Jon | 2026-12-08 | 2027-06-07 | active |
+| REG-12 | Verification log | `docs/qms/verification-log.md` | 1.6 | Jon | 2026-12-08 | 2027-06-07 | active |
 | REG-13 | Accessibility scope | `docs/qms/accessibility.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | REG-14 | Context, scope, parties, roles | `docs/qms/context.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | REG-15 | Tools and data versions | `docs/qms/registers/tools.md` | 1.3 | Jon | 2026-12-07 | 2027-06-07 | active |
@@ -57,7 +57,7 @@ and the file count differ.
 | REG-18 | Improvement log | `docs/qms/registers/improvement.md` | 1.3 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-19 | Audit programme | `docs/qms/registers/audit-programme.md` | 1.1 | Jon | 2026-12-07 | 2027-03-07 | active |
 | REG-20 | Source refresh and discovery | `docs/qms/registers/refresh.md` | 1.2 | Jon | 2026-12-08 | 2027-06-08 | active |
-| REG-21 | Push ledger | `docs/qms/registers/pushes.md` | 1.0 | Jon | 2026-12-08 | 2027-06-08 | active |
+| REG-21 | Push ledger | `docs/qms/registers/pushes.md` | 1.1 | Jon | 2026-12-08 | 2027-06-08 | active |
 
 ## Notes
 
