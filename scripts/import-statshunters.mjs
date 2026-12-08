@@ -59,6 +59,13 @@ const DESTINATIONS = {
   'palma-spain': 'spain/mallorca',
   'taipei-taiwan': 'taiwan',
   'gold-coast-australia': 'australia/south-east-queensland',
+  'puerto-de-la-cruz-spain': 'spain/tenerife',
+  'las-palmas-spain': 'spain/gran-canaria',
+  'san-bartolome-de-tirajana-spain': 'spain/gran-canaria',
+  'tias-spain': 'spain/lanzarote',
+  'pajara-spain': 'spain/fuerteventura',
+  'brena-baja-spain': 'spain/la-palma',
+  'linkoping-sweden': 'sweden/linkoping',
 };
 
 /** Names the geocoder returns that are not the name the site uses. */
@@ -380,12 +387,23 @@ fs.writeFileSync(
  * The existing per-destination shape. Only places that already have a destination page are
  * folded in; the rest wait for their page.
  */
+/**
+ * Content id per base. Islands are one page: the Canary bases fold into an island id, so the
+ * page shows the island's rides rather than only the town where the cluster happened to sit.
+ */
 const DESTINATION_IDS = {
   calpe: 'calpe',
   girona: 'girona',
   palma: 'mallorca',
   taipei: 'taiwan',
   'gold-coast': 'south-east-queensland',
+  'puerto-de-la-cruz': 'tenerife',
+  'las-palmas': 'gran-canaria',
+  'san-bartolome-de-tirajana': 'gran-canaria',
+  tias: 'lanzarote',
+  pajara: 'fuerteventura',
+  'brena-baja': 'la-palma',
+  linkoping: 'linkoping',
 };
 const destinations = {};
 let publishedRides = 0;
@@ -393,14 +411,15 @@ let publishedKm = 0;
 for (const base of bases) {
   const id = DESTINATION_IDS[base.id];
   if (!id) continue;
+  const existing = destinations[id];
   destinations[id] = {
     destination: base.destination,
-    rides: base.rides,
-    km: base.km,
-    first: base.first,
-    last: base.last,
-    days: base.days,
-    visits: base.visits,
+    rides: (existing?.rides ?? 0) + base.rides,
+    km: (existing?.km ?? 0) + base.km,
+    first: !existing?.first || base.first < existing.first ? base.first : existing.first,
+    last: !existing?.last || base.last > existing.last ? base.last : existing.last,
+    days: (existing?.days ?? 0) + base.days,
+    visits: (existing?.visits ?? 0) + base.visits,
   };
   publishedRides += base.rides;
   publishedKm += base.km;

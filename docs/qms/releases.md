@@ -23,6 +23,43 @@ Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links 
 
 | R-010 | 2026-12-08 | record follows | 116 (114 link-checked) | pass — 0 errors, 7 baselined warnings | pass | 21,465 checked, 0 broken | pass, structural only | Jon | StatsHunters share imported end to end: 69 bases with 3+ rides (4,708 of 4,780 outdoor ride starts), per-base aggregates and month histograms, ridden strips live on the five existing destination pages, new `/bases/#ridden-bases` table, the share-API path documented and the "do not scrape" rule replaced with an aggregates-only policy (REG-12 1.13) |
 
+| R-011 | 2026-12-08 | record follows | 132 (130 link-checked) | pass — 0 errors, 7 baselined card warnings | pass | 25,399 checked, 0 broken | pass, structural only | Jon | Six ridden bases published as destination pages: Tenerife (Puerto de la Cruz), Gran Canaria (Las Palmas + Maspalomas), Lanzarote, Fuerteventura and La Palma as one page per island, plus Linköping; eleven route cards with modelled lines, one recorded absence, per-island cost bands from S-025 and operator-backed transfers (REG-12 1.14) |
+
+## R-011 detail
+
+**Scope.** The owner's six remaining Tier A ridden bases, one page per island rather than one per
+cluster. Tenerife is written around Puerto de la Cruz; Gran Canaria aggregates Las Palmas and
+Maspalomas; the five Mallorca/Calpe/Girona/Palma/Taipei/Gold Coast pages were not touched. The
+`/bases/` table now links every mapped town row to its island page, so a town does not compete
+with the page that covers it.
+
+**Ridden data.** `scripts/import-statshunters.mjs` maps the seven clusters to six destinations and
+aggregates the island towns before writing `src/data/ridden.json`: Tenerife 14 rides · 861 km ·
+last 2026-02-02; Gran Canaria 18 · 1,070 · 2025-11-16; Lanzarote 5 · 377 · 2021-12-24;
+Fuerteventura 4 · 167 · 2020-01-21; La Palma 3 · 301 · 2022-12-23; Linköping 17 · 440 · 2016-08-26.
+Each page's strip is read from that file and matches the `/bases/#ridden-bases` row for the same
+base.
+
+**Routes.** Eleven cards from recorded rides (S-018) carry modelled lines; waypoints are sampled
+from the track and BRouter `trekking` models the shape, while distance and ascent stay the ride's
+own. The 105.5 km Fuerteventura interior ride is recorded as a no-extract absence
+(`_rejections.json`) because no routing within 5% of it was found; the page says so. The 101 km
+Las Palmas ride was replaced by the 83.6 km version that models at −2.1% rather than publishing a
+line 8% short.
+
+**Cost and transport.** All five islands cite the Promotur/ISTAC 2025 spend table (S-025) with
+median and mean; Linköping is built from HotelsCombined (S-026), Numbeo (S-027) and the ECB rate
+(S-028). Transfers cite TITSA 343, Global 60/91/66/90, Arrecife Bus 162, Aena's Fuerteventura bus
+page, TILP 500/200 and SJ Stockholm–Linköping; each URL was fetched on 2026-12-08.
+
+**Gate and build.** `bun run qms:release` exit 0: 132 pages, 25,399 internal links, 0 broken,
+structural a11y clean, 40 controlled documents, 30/37 route cards complete, 4 climbs and 29 routes
+plotted. Built HTML read per page: every strip shows the aggregated rides and kilometres above,
+and every page links its two cards.
+
+**Still open.** No photo on the six new pages; no verified stay; the Fuerteventura interior card
+stays an absence until a line can be reconciled; the remaining 58 ridden bases still have no page.
+
 ## R-010 detail
 
 **Scope.** The owner approved the public StatsHunters share as the import path, public aggregates,

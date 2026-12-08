@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-08",
-  "rides": 51,
-  "km": 2738,
+  "rides": 112,
+  "km": 5954,
   "destinations": {
     "calpe": {
       "destination": "spain/calpe",
@@ -11,6 +11,24 @@
       "last": "2024-02-10",
       "days": 8,
       "visits": 1
+    },
+    "linkoping": {
+      "destination": "sweden/linkoping",
+      "rides": 17,
+      "km": 440,
+      "first": "2014-06-23",
+      "last": "2016-08-26",
+      "days": 14,
+      "visits": 2
+    },
+    "tenerife": {
+      "destination": "spain/tenerife",
+      "rides": 14,
+      "km": 861,
+      "first": "2022-05-06",
+      "last": "2026-02-02",
+      "days": 10,
+      "visits": 3
     },
     "girona": {
       "destination": "spain/girona",
@@ -30,6 +48,15 @@
       "days": 10,
       "visits": 8
     },
+    "gran-canaria": {
+      "destination": "spain/gran-canaria",
+      "rides": 18,
+      "km": 1070,
+      "first": "2020-12-03",
+      "last": "2025-11-16",
+      "days": 15,
+      "visits": 3
+    },
     "mallorca": {
       "destination": "spain/mallorca",
       "rides": 6,
@@ -47,6 +74,33 @@
       "last": "2025-08-12",
       "days": 6,
       "visits": 2
+    },
+    "lanzarote": {
+      "destination": "spain/lanzarote",
+      "rides": 5,
+      "km": 377,
+      "first": "2021-12-21",
+      "last": "2021-12-24",
+      "days": 4,
+      "visits": 1
+    },
+    "fuerteventura": {
+      "destination": "spain/fuerteventura",
+      "rides": 4,
+      "km": 167,
+      "first": "2020-01-19",
+      "last": "2020-01-21",
+      "days": 3,
+      "visits": 1
+    },
+    "la-palma": {
+      "destination": "spain/la-palma",
+      "rides": 3,
+      "km": 301,
+      "first": "2022-12-21",
+      "last": "2022-12-23",
+      "days": 3,
+      "visits": 1
     }
   }
 }

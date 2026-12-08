@@ -730,3 +730,35 @@ redistribution" to the actual rule — no track, name or home-coordinate redistr
 page. A destination page needs `dailyCost` (gate-enforced), route cards that clear the geometry and
 reconciliation rules, and a sourced transfer claim; none of that can be generated from ride counts
 without inventing it.
+
+## 2026-12-08 (fifth) — six ridden bases become destination pages
+
+**What was built.** Six destination pages: Tenerife (`/destinations/spain/tenerife/`), Gran Canaria
+(`/destinations/spain/gran-canaria/`), Lanzarote, Fuerteventura, La Palma and Linköping
+(`/destinations/sweden/linkoping/`). One page per island, not per town: Gran Canaria carries both
+Las Palmas and Maspalomas in its bases list, and every mapped town row in `/bases/#ridden-bases`
+links to the island page.
+
+**Ridden strips, read from the built HTML.** Tenerife 14 rides · 861 km · last 2026-02-02; Gran
+Canaria 18 · 1070 · 2025-11-16; Lanzarote 5 · 377 · 2021-12-24; Fuerteventura 4 · 167 ·
+2020-01-21; La Palma 3 · 301 · 2022-12-23; Linköping 17 · 440 · 2016-08-26. Each equals the sum of
+its town rows in `src/data/ridden-bases.json`.
+
+**Route geometry.** Twelve cards were written from the owner's recorded rides; eleven carry a
+modelled line. Sparse waypoints (10–14) let BRouter shortcut by 7–25%, so each card's waypoints
+were re-sampled at 10–60 points along the track until the modelled length fell inside 5%. The
+final eleven: Tenerife Arafo −4.5% and Punta del Hidalgo −3.2%; Gran Canaria Las Palmas −2.1% and
+Mogán −4.3%; Lanzarote Haría −2.7% and Yaiza +3.1%; La Palma Garafía −0.5% and Fuencaliente
+−4.6%; Linköping Norrköping −3.2% and northeast +0.5%; Fuerteventura Pájara −0.4%. The Fuerteventura 105.5 km interior
+ride could not be routed at all (`no track found at pass=0`, and an 11% shortcut once the start was
+nudged), so it is recorded as an absence instead of drawn. The 101 km Las Palmas day modelled 8.1%
+short; the 83.6 km version was used instead.
+
+**Gate.** `bun run qms:release` exit 0: 132 pages generated (130 link-checked, 1 redirect stub
+skipped), 25,399 internal links with 0 broken, structural a11y clean (alt, labels, one h1, non-empty
+links), 40 controlled documents. 30/37 route cards complete with 7 baselined Taiwan gaps; 4 climbs
+and 29 routes plotted; 8 route absences, one of them new.
+
+**What is not published.** No photo, no verified stay and no field note on any of the six pages;
+the Fuerteventura interior ride has no line; each page states these limits in its own words rather
+than filling them.
