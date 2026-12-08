@@ -273,9 +273,10 @@ changed; second run: `S-011 unchanged 200`, fingerprint
 (S-009 200 anti-bot page, S-012 403), 0 dead. The probe still exits 0 for warnings.
 
 **Git record.** This checkout has no remote (`git remote` → 0). Commits `37a28fa` (probe/state/
-workflow), `4053296` (QMS records) and `7f68f48` (S-011) are local. PR-11 no longer claims a
-push: it says commits are local until a remote exists. D-020 makes the rule explicit. A push
-cannot be verified or claimed here; the missing action is a user-supplied remote.
+workflow), `4053296` (QMS records), `7f68f48` (S-011) and `848b7cb` (saved plan and QMS records)
+are local. PR-11 no longer claims a push: it says commits are local until a remote exists. D-020
+makes the rule explicit. A push cannot be verified or claimed here; the missing action is a
+user-supplied remote.
 
 **Release.** R-005 records `bun run qms:release` exit 0: 110 pages, 20,344 internal links with 0
 broken, structural a11y clean, 39 controlled documents, 17 risks, 0 overdue sources.

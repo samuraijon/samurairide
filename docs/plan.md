@@ -20,7 +20,7 @@ status and its blocker is here. The QMS is in `docs/qms/`; releases are in
 | 2026-12-08 | `37a28fa` | Fetch probe, fingerprint state, monthly workflow | unavailable — no remote |
 | 2026-12-08 | `4053296` | QMS records for the probe and scheduler | unavailable — no remote |
 | 2026-12-08 | `7f68f48` | Girona source moved to `ecoviesdegirona.cat`; Q-008 closed | unavailable — no remote |
-| 2026-12-08 | latest (`git log -1`) | Saved `docs/plan.md`, iteration rule, QMS record | unavailable — no remote |
+| 2026-12-08 | `848b7cb` | Saved `docs/plan.md`, iteration rule, QMS record | unavailable — no remote |
 
 ## What “first full pass” means
 
