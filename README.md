@@ -14,6 +14,8 @@ bun install
 bun run dev        # http://localhost:4321
 bun run build      # static output in dist/
 bun run check:links
+bun run qms:release   # gate + build + links + a11y + status
+bun run qms:push      # publish HEAD to origin/main and record it in REG-21
 ```
 
 Bun only — there is no Node/npm workflow in this repo.

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-04 |
-| Version | 1.4 |
+| Version | 1.5 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-12-07 |
@@ -13,7 +13,7 @@ and that its version and review dates match the document's own control table; it
 document under `docs/qms/` is missing from this table. `bun run qms:status` reports anything
 overdue.
 
-**39 controlled documents in 33 files.** Five forms share `forms.md`, which is why the row count
+**40 controlled documents in 34 files.** Five forms share `forms.md`, which is why the row count
 and the file count differ.
 
 | ID | Document | File | Version | Owner | Last reviewed | Next review | Status |
@@ -29,7 +29,7 @@ and the file count differ.
 | PR-08 | Control of external providers | `docs/qms/PR-08-external-providers.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | PR-09 | Design and development | `docs/qms/PR-09-design.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | PR-10 | Reader requirements and feedback | `docs/qms/PR-10-reader-requirements.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
-| PR-11 | Records, retention, knowledge | `docs/qms/PR-11-records.md` | 1.1 | Jon | 2026-12-08 | 2027-12-07 | active |
+| PR-11 | Records, retention, knowledge | `docs/qms/PR-11-records.md` | 1.2 | Jon | 2026-12-08 | 2027-12-07 | active |
 | PR-12 | Control of documented information | `docs/qms/PR-12-document-control.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | WI-01 | Producing a page | `docs/qms/WI-01-content-production.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | FRM-01 | Page checklist (before release) | `docs/qms/forms.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
@@ -40,15 +40,15 @@ and the file count differ.
 | REG-01 | Source register | `src/data/sources.ts` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-02 | Claims index | page frontmatter | 0.1 | Jon | 2026-12-07 | 2027-03-07 | active |
 | REG-03 | Requirements R1–R24 | `docs/qms/traceability.md` | 1.0 | Jon | 2026-12-07 | 2027-03-07 | active |
-| REG-04 | Document register | `docs/qms/document-register.md` | 1.4 | Jon | 2026-12-08 | 2027-12-07 | active |
+| REG-04 | Document register | `docs/qms/document-register.md` | 1.5 | Jon | 2026-12-08 | 2027-12-07 | active |
 | REG-05 | Risk register | `docs/qms/risks.md` | 1.2 | Jon | 2026-12-08 | 2027-06-07 | active |
 | REG-06 | Nonconformities | `docs/qms/nonconformities.md` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-07 | Releases | `docs/qms/releases.md` | 1.0 | Jon | 2026-12-08 | 2027-06-07 | active |
 | REG-08 | Échappée import manifest | `docs/qms/import-echappee.md` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-09 | Objectives and KPIs | `docs/qms/objectives.md` | 1.0 | Jon | 2026-12-07 | 2027-03-07 | active |
 | REG-10 | Competence | `docs/qms/competence.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
-| REG-11 | Decision log | `docs/qms/decisions.md` | 1.3 | Jon | 2026-12-08 | 2027-03-07 | active |
-| REG-12 | Verification log | `docs/qms/verification-log.md` | 1.4 | Jon | 2026-12-07 | 2027-06-07 | active |
+| REG-11 | Decision log | `docs/qms/decisions.md` | 1.4 | Jon | 2026-12-08 | 2027-03-07 | active |
+| REG-12 | Verification log | `docs/qms/verification-log.md` | 1.5 | Jon | 2026-12-08 | 2027-06-07 | active |
 | REG-13 | Accessibility scope | `docs/qms/accessibility.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | REG-14 | Context, scope, parties, roles | `docs/qms/context.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | REG-15 | Tools and data versions | `docs/qms/registers/tools.md` | 1.3 | Jon | 2026-12-07 | 2027-06-07 | active |
@@ -57,6 +57,7 @@ and the file count differ.
 | REG-18 | Improvement log | `docs/qms/registers/improvement.md` | 1.3 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-19 | Audit programme | `docs/qms/registers/audit-programme.md` | 1.1 | Jon | 2026-12-07 | 2027-03-07 | active |
 | REG-20 | Source refresh and discovery | `docs/qms/registers/refresh.md` | 1.2 | Jon | 2026-12-08 | 2027-06-08 | active |
+| REG-21 | Push ledger | `docs/qms/registers/pushes.md` | 1.0 | Jon | 2026-12-08 | 2027-06-08 | active |
 
 ## Notes
 

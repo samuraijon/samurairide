@@ -16,7 +16,8 @@
     "og": "bun scripts/build-og.mjs",
     "photos": "bun scripts/build-photos.mjs",
     "qms:photos": "bun scripts/check-photos.mjs",
-    "qms:refresh": "bun scripts/refresh-report.mjs"
+    "qms:refresh": "bun scripts/refresh-report.mjs",
+    "qms:push": "bun scripts/qms-push.mjs"
   },
   "dependencies": {
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",

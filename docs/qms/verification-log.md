@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Document | REG-12 |
-| Version | 1.4 |
+| Version | 1.5 |
 | Owner | Jon |
-| Last reviewed | 2026-12-07 |
+| Last reviewed | 2026-12-08 |
 | Next review | 2027-06-07 |
 
 What was checked, against which page, and what could not be checked. This is the record that
@@ -280,3 +280,31 @@ user-supplied remote.
 
 **Release.** R-005 records `bun run qms:release` exit 0: 110 pages, 20,344 internal links with 0
 broken, structural a11y clean, 39 controlled documents, 17 risks, 0 overdue sources.
+
+## 2026-12-08 — GitHub remote, the push step and the credential gap
+
+**Remote.** `origin` is now `https://github.com/samuraijon/samuraibike.git`, published branch
+`main`, with `branch.<name>.remote=origin` and `merge=refs/heads/main` set on this checkout. The
+repository already existed (private, created 2026-12-06) and its `main` tip is `931a789`, which is
+this branch's root commit: the work after it is a fast-forward, so no published history is
+rewritten.
+
+**Push step.** `bun run qms:push` (`scripts/qms-push.mjs`) refuses a dirty tree, pushes
+`HEAD:refs/heads/main`, reads the branch back with `git ls-remote`, and appends the ledger row in
+REG-21 only when the remote tip equals the local commit. On any failure, or when the branch cannot
+be read back, it writes no row and exits 1. With `GITHUB_TOKEN` set it authenticates through a
+throwaway credential helper; the token is never written to `.git/config`, argv or a log.
+
+**Executed.** `bun run qms:push --check` reported the remote, branch, local HEAD, an unreadable
+remote tip and “no credential in the environment”. `bun run qms:push` then failed at
+authentication: `fatal: could not read Username for 'https://github.com': terminal prompts
+disabled` (exit 1), and REG-21 §3 stayed empty — no ledger row was written. `git ls-remote origin`
+fails the same way, `ssh -T git@github.com` returns `Permission denied (publickey)` with no
+`~/.ssh`, no `git-credential-*` helper is on `PATH`, and `GITHUB_TOKEN` is unset. The connected
+GitHub app can read and write the repository through the API, but that is not a git credential and
+was not used to imitate a push.
+
+**Not verified.** No commit from this checkout has been published. The repository's `main` still
+shows the 6 December state, `.github/workflows/qms-refresh.yml` has therefore never run, and no CI
+has built this branch. The unblock is a fine-grained `GITHUB_TOKEN` with Contents: read and write,
+saved under Settings → Project settings → Secrets, followed by `bun run qms:push`.

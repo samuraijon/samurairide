@@ -2,7 +2,7 @@
 
 | Document | PR-11 |
 |---|---|
-| Version | 1.1 |
+| Version | 1.2 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-12-07 |
@@ -34,11 +34,19 @@ A reader's GPX, photograph or Strava link is **their property and personal data*
 
 ## 3. Preservation (8.5.4)
 
-- Everything in git. Every iteration ends in a commit, and a push immediately follows when a
-  remote exists.
-- **This checkout has no git remote (checked 8 December 2026), so its commits are local only.**
-  No push is claimed. When a remote is added, `git push -u origin HEAD` closes the gap; until then
-  the commit hash is the record and the limitation is stated in REG-12.
+- Everything in git. Every iteration ends in a commit, and every commit is published to `origin`
+  (`https://github.com/samuraijon/samuraibike.git`, branch `main`) with `bun run qms:push` (D-021).
+- **The push is recorded, not asserted.** `qms:push` reads the remote branch back after pushing
+  and writes the row in REG-21 only when it equals the local commit. A failed push writes nothing
+  and exits non-zero.
+- **The credential is never in this repository.** `qms:push` takes an optional `GITHUB_TOKEN` from
+  the environment and hands it to git through a throwaway credential helper, so it is not written
+  to `.git/config`, argv or a log. Repository secrets live in Settings → Project settings →
+  Secrets.
+- **State on 8 December 2026:** the remote is configured and this branch descends from the
+  remote's `main` (`931a789`), but no credential exists in this environment, so the commits after
+  that point are local. REG-21 §4 records the blocked attempt with its evidence, and REG-12 holds
+  the check history. No push is claimed.
 - Derived data (geometry, climate snapshots) cached in the repo so the site can be rebuilt if an
   API disappears.
 - One offsite archive, refreshed quarterly.
