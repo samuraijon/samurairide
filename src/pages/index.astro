@@ -1,39 +1,75 @@
 ---
+import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
-import { editions, summary } from '../lib/tour';
 import { branches } from '../lib/branches';
-import { linear, linePath } from '../lib/svg';
 
-const rows = editions;
-const W = 980;
-const M = { l: 46, r: 18, t: 18 };
-const x = linear(1900, 2032, M.l, W - M.r);
-const y = linear(20, 46, 300, M.t);
+const heroCredit = fs.existsSync('data/derived/image-credits.csv')
+  ? fs.readFileSync('data/derived/image-credits.csv', 'utf8').trim().split('\n').slice(1)
+      .map((line) => line.split(','))
+      .find((cells) => cells[0] === 'hero')
+  : undefined;
 
-const pts: Array<[number, number]> = rows.map((r) => [x.at(r.year), y.at(r.speed_kmh)]);
-const spark = linePath(pts);
-
-const fastest = summary.fastest;
+// Kept deliberately short: one promise, eight branches, eleven charts, one method link.
+const charts = [
+  { id: 'CH-001', href: '/charts/speed/', title: 'Has the Tour stopped getting faster?', note: 'Winning speed against route length, 1903–2026.' },
+  { id: 'CH-002', href: '/charts/age/', title: 'How old is a Tour winner?', note: 'Ninety-eight winners, and a median that barely moves.' },
+  { id: 'CH-003', href: '/charts/winners/', title: 'How long do winners keep winning?', note: 'First title to last, for the repeat winners.' },
+  { id: 'CH-004', href: '/charts/kit-deals/', title: 'How long does a kit deal last?', note: 'A survival curve over 102 clothing contracts.' },
+  { id: 'CH-005', href: '/charts/kit-colours/', title: 'Colour of the peloton', note: 'Every recorded team-season, 2010–2026, men and women.' },
+  { id: 'CH-006', href: '/charts/speed-era/', title: 'Beyond the published plateau', note: 'What a peer-reviewed speed study leaves open.' },
+  { id: 'CH-007', href: '/charts/home-wins/', title: 'Do locals win local races?', note: '6,925 race-years, split by UCI class.' },
+  { id: 'CH-008', href: '/charts/rider-survival/', title: 'How long does a road career last?', note: '51,861 riders, with censoring drawn in.' },
+  { id: 'CH-009', href: '/charts/route-profiles/', title: 'How much does a race route climb?', note: '203 routes as elevation profiles.' },
+  { id: 'CH-010', href: '/charts/course-speed/', title: 'Does a longer race mean a slower winner?', note: 'Distance, climbing and winning speed.' },
+  { id: 'CH-011', href: '/charts/route-steepest/', title: 'What is the steepest kilometre on a route?', note: 'Every 1 km window on 201 sampled routes.' },
+];
 ---
 
 <Base
-  title="Tour history, in numbers"
-  description="Chart-first analysis of the Tour de France: winning speed, winner age and how long winners keep winning. Every number traceable to a licensed source."
+  title="Cycling, plotted"
+  description="A chart-first handbook of cycling. Eight branches, eleven charts, every number traceable to a licensed source."
 >
-  <section class="hero">
+  <section class="hero home-hero">
     <div class="wrap">
-      <p class="eyebrow">Release 01 · Tour history · 98 editions</p>
+      <p class="eyebrow">A handbook of cycling, in numbers</p>
       <h1>Cycling,<br /><em>plotted.</em></h1>
       <p class="lede">
-        A reference handbook of cycling, analysed. It starts with the only domain where the
-        held data is strong enough to prove the promise end to end: the Tour de France,
-        1903 to 2026.
+        Eight branches, eleven charts, and one rule: if a number is on a page, the source, the licence
+        and the method are on it too. Start anywhere — the peloton's colours, a Tour winner's age, or
+        the steepest kilometre of a race you have ridden.
       </p>
-      <div class="hero-meta">
-        <span><b>{summary.editions}</b> editions</span>
-        <span><b>{summary.fastest.speed_kmh.toFixed(2)}</b> km/h fastest</span>
-        <span><b>{summary.meanAge.toFixed(2)}</b> mean winner age</span>
-        <span><b>{summary.repeatWinners}</b> repeat winners</span>
+      {heroCredit && (
+        <figure class="home-figure">
+          <img src="/images/branches/hero.jpg" alt="A road race peloton on a town circuit" />
+          <figcaption>
+            <a href={heroCredit[4]}>{heroCredit[1]}</a> · {heroCredit[3]} · Wikimedia Commons
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Eight branches</h2>
+        <p>The topics the handbook is built to hold. Each page says what is in it, and what is not.</p>
+      </div>
+      <div class="branch-grid">
+        {branches.map((branch) => (
+          <a class={`branch-tile tile-${branch.status}`} href={`/branches/${branch.slug}/`}>
+            <span class="branch-num">{String(branch.number).padStart(2, '0')}</span>
+            <span class="branch-name">{branch.name}</span>
+            <span class="branch-question">{branch.question}</span>
+            <span class="branch-tally">
+              {branch.charts.length > 0
+                ? `${branch.charts.length} chart${branch.charts.length === 1 ? '' : 's'}`
+                : branch.held.length > 0
+                  ? `${branch.held.length} held, no chart`
+                  : 'nothing held yet'}
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -42,291 +78,151 @@ const fastest = summary.fastest;
     <div class="wrap">
       <div class="section-head">
         <h2>Eleven charts, one set of rules</h2>
-        <p>Four on Tour history, three on routes and parcours, two on the pro calendar, one on clothing counts, one on careers — different sources, identical rules.</p>
+        <p>Different sources, the same discipline: source, licence, sample, method, caveat.</p>
       </div>
-
-      <svg class="sparkline" viewBox="0 0 980 60" role="img" aria-label="Winning speed over time, 1903 to 2026, rising from about 25 to about 44 kilometres per hour">
-        <path d={spark} fill="none" stroke="var(--accent)" stroke-width="1.6" opacity="0.75"></path>
-        <line x1={M.l} y1="58" x2={W - M.r} y2="58" stroke="var(--line-soft)"></line>
-      </svg>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="card-grid">
-        <a class="card" href="/charts/speed/">
-          <span class="num">CH-001</span>
-          <h3>Has the Tour stopped getting faster?</h3>
-          <p>
-            Winning speed against route length. The 1990–2026 trend, and why a shorter route
-            makes a faster race without anyone riding harder.
-          </p>
-          <div class="card-foot">
-            <span class="big">{fastest.speed_kmh.toFixed(1)}<small> km/h · {fastest.year}</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-
-        <a class="card" href="/charts/age/">
-          <span class="num">CH-002</span>
-          <h3>How old is a Tour winner?</h3>
-          <p>
-            98 winners, 19 to 36 years old. The median has barely moved in a century, which is
-            not what the "younger than ever" story predicts.
-          </p>
-          <div class="card-foot">
-            <span class="big">{summary.meanAge.toFixed(1)}<small> years mean</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-
-        <a class="card" href="/charts/winners/">
-          <span class="num">CH-003</span>
-          <h3>How long do winners keep winning?</h3>
-          <p>
-            Winning span, first title to last. Bartali waited ten years between his first and
-            last Tour; most winners never get a second.
-          </p>
-          <div class="card-foot">
-            <span class="big">{summary.repeatShare.toFixed(0)}<small>% of editions won by a repeat winner</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-
-        <a class="card" href="/charts/kit-deals/">
-          <span class="num">CH-004</span>
-          <h3>How long does a kit deal last?</h3>
-          <p>
-            Kaplan–Meier over 102 clothing contracts. Thirty-seven have not ended yet — and those
-            are what make the curve a survival estimate rather than an average.
-          </p>
-          <div class="card-foot">
-            <span class="big">3<small> years · median deal</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-
-        <a class="card" href="/charts/kit-colours/">
-          <span class="num">CH-005</span>
-          <h3>Colour of the peloton</h3>
-          <p>
-            Share of teams by dominant jersey colour, 2010–2026, men and women drawn separately
-            and the thin seasons said out loud.
-          </p>
-          <div class="card-foot">
-            <span class="big">30<small>% · largest men's share</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-
-        <a class="card" href="/charts/speed-era/">
-          <span class="num">CH-006</span>
-          <h3>Beyond the published plateau</h3>
-          <p>
-            A peer-reviewed speed study put the post-1993 level at 40.26 km/h. The Tour's winners
-            now sit above it — and the chart says what that comparison can and cannot settle.
-          </p>
-          <div class="card-foot">
-            <span class="big">40.56<small> km/h · 2009–26 median</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-
-        <a class="card" href="/charts/home-wins/">
-          <span class="num">CH-007</span>
-          <h3>Do locals win local races?</h3>
-          <p>
-            Home wins fall with the level of the race: 51% at Class 1 one-days, 17% at WorldTour
-            one-days, 6% at the World Championships.
-          </p>
-          <div class="card-foot">
-            <span class="big">34<small>% · won by a host-country rider</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-
-        <a class="card" href="/charts/rider-survival/">
-          <span class="num">CH-008</span>
-          <h3>How long does a road career last?</h3>
-          <p>
-            Kaplan–Meier over 51,861 riders inside the 2010–2020 window: half are gone after two
-            seasons. Censoring and left truncation are drawn, not assumed away.
-          </p>
-          <div class="card-foot">
-            <span class="big">2<small> years · median observed career</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-
-        <a class="card" href="/charts/route-profiles/">
-          <span class="num">CH-009</span>
-          <h3>How much does a race route climb?</h3>
-          <p>
-            203 sampled routes as elevation profiles: a median of 1,036 m per 100 km, a flattest
-            tenth under 300, and one route in five above 1,500.
-          </p>
-          <div class="card-foot">
-            <span class="big">1,036<small> m per 100 km · median route</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-
-        <a class="card" href="/charts/route-steepest/">
-          <span class="num">CH-011</span>
-          <h3>What is the steepest kilometre on a race route?</h3>
-          <p>
-            Every 1 km window on 201 sampled routes: a median hardest kilometre of 7.1%, a top decile
-            above 11.1%, and one route whose wall reaches 17.6%.
-          </p>
-          <div class="card-foot">
-            <span class="big">7.1<small>% · median steepest kilometre</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-
-        <a class="card" href="/charts/course-speed/">
-          <span class="num">CH-010</span>
-          <h3>Does a longer race mean a slower winner?</h3>
-          <p>
-            5,791 editions, 2017–2023: distance barely moves the winning speed, but every 10 m per km
-            of extra climbing costs about 3 km/h.
-          </p>
-          <div class="card-foot">
-            <span class="big">3.1<small> km/h per 10 m/km of climbing</small></span>
-            <span class="arrow">→</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Eight branches, one handbook</h2>
-        <p>
-          Racing is where the data started. These are the topics the handbook is built to hold —
-          each one showing what is held in it, not what is planned.
-        </p>
-      </div>
-      <div class="branch-strip">
-        {branches.map((branch) => (
-          <a class="branch-chip" href={`/branches/${branch.slug}/`}>
-            <span class="branch-num">{String(branch.number).padStart(2, '0')}</span>
-            <span class="branch-name">{branch.name}</span>
-            <span class={`branch-status status-${branch.status}`}>
-              {branch.charts.length > 0
-                ? `${branch.charts.length} charts`
-                : branch.held.length > 0
-                  ? `${branch.held.length} held, no chart`
-                  : 'nothing held'}
-            </span>
+      <div class="chart-list">
+        {charts.map((chart) => (
+          <a class="chart-row" href={chart.href}>
+            <span class="chart-id">{chart.id}</span>
+            <span class="chart-title">{chart.title}</span>
+            <span class="chart-note">{chart.note}</span>
+            <span class="chart-arrow">→</span>
           </a>
         ))}
       </div>
-      <p class="annotation-muted branch-link">
-        <a href="/branches/">The eight branches, and what is held in each →</a>
+      <p class="annotation-muted" style="margin-top:18px">
+        <a href="/charts/">All eleven, plus the thirty-one we cannot draw yet →</a>
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="stats">
-        <div>
-          <p class="k">Slowest winning speed</p>
-          <p class="v">{summary.slowest.speed_kmh.toFixed(2)} <small>km/h · {summary.slowest.year}</small></p>
-        </div>
-        <div>
-          <p class="k">Youngest winner</p>
-          <p class="v">{summary.youngest.age} <small>· {summary.youngest.year}</small></p>
-        </div>
-        <div>
-          <p class="k">Oldest winner</p>
-          <p class="v">{summary.oldest.age} <small>· {summary.oldest.year}</small></p>
-        </div>
-        <div>
-          <p class="k">Distances checked as-ran</p>
-          <p class="v">{summary.asRan} <small>of {summary.editions}</small></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="why">
-    <div class="wrap why-grid">
-      <div>
-        <p class="eyebrow">Why this, why now</p>
-        <h2>Every number has a paper trail.</h2>
-      </div>
-      <div class="prose">
-        <p>
-          This site is built to a quality management system aligned to ISO 9001:2015. That
-          sounds like a joke about a cycling blog until you try to check someone's chart: the
-          source has changed, the licence is unclear, the denominator is the route they
-          <em>planned</em> rather than the one they rode.
-        </p>
-        <p>
-          So every chart here carries its source, licence, sample size, method and data date.
-          Every derived table is reproducible from a committed script and a recorded hash. When
-          something is wrong, it is corrected in public and the correction is logged.
-        </p>
-        <p><a href="/method/">How the numbers are made →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
       <div class="next">
-        <span class="label">Start here</span>
-        <a href="/charts/speed/">Winning speed vs route length, 1903–2026 →</a>
+        <span class="label">How this works</span>
+        <a href="/method/">Every number has a paper trail — source, licence, sample and method →</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .branch-strip {
+  .home-hero {
+    padding-bottom: 40px;
+  }
+  .home-figure {
+    margin: 34px 0 0;
+  }
+  .home-figure img {
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.92);
+  }
+  .home-figure figcaption {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--dim);
+    padding-top: 8px;
+  }
+  .branch-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1px;
     background: var(--line-soft);
     border: 1px solid var(--line-soft);
   }
-  .branch-chip {
+  .branch-tile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'num name'
+      'question question'
+      'tally tally';
+    gap: 8px 14px;
+    padding: 22px 22px 18px;
     background: var(--bg);
-    padding: 16px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
     text-decoration: none;
+    min-height: 168px;
   }
-  .branch-chip:hover {
+  .branch-tile:hover {
     background: var(--panel);
   }
   .branch-num {
+    grid-area: num;
     font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
+    font-size: 11px;
+    letter-spacing: 0.1em;
     color: var(--dim);
+    padding-top: 5px;
   }
   .branch-name {
+    grid-area: name;
     font-family: var(--serif);
-    font-size: 1.15rem;
+    font-size: 1.35rem;
   }
-  .branch-status {
+  .branch-question {
+    grid-area: question;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .branch-tally {
+    grid-area: tally;
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 10.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--dim);
+    align-self: end;
   }
-  .branch-status.status-charts {
+  .tile-charts .branch-tally {
     color: var(--accent);
   }
-  .branch-link {
-    margin-top: 16px;
+  .chart-list {
+    border-top: 1px solid var(--line-soft);
+  }
+  .chart-row {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1.2fr) minmax(0, 1fr) 24px;
+    gap: 20px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-soft);
+    text-decoration: none;
+  }
+  .chart-row:hover .chart-title {
+    color: var(--accent);
+  }
+  .chart-id {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+  }
+  .chart-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+  }
+  .chart-note {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .chart-arrow {
+    color: var(--dim);
+    text-align: right;
+  }
+  @media (max-width: 720px) {
+    .chart-row {
+      grid-template-columns: 58px 1fr;
+      gap: 4px 14px;
+    }
+    .chart-note {
+      grid-column: 2;
+    }
+    .chart-arrow {
+      display: none;
+    }
   }
 </style>

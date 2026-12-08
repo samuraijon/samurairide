@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import { branches, branchBySlug } from '../../lib/branches';
 
@@ -14,6 +15,16 @@ const branch = branchBySlug.get(slug)!;
 const position = branches.findIndex((b) => b.slug === slug);
 const previous = position > 0 ? branches[position - 1] : branches[branches.length - 1];
 const next = position < branches.length - 1 ? branches[position + 1] : branches[0];
+
+const imagePath = `/images/branches/${slug}.jpg`;
+const hasImage = fs.existsSync(`public${imagePath}`);
+const credits = fs.existsSync('data/derived/image-credits.csv')
+  ? fs.readFileSync('data/derived/image-credits.csv', 'utf8').trim().split('\n').slice(1).map((line) => {
+      const cells = line.split(',');
+      return { slug: cells[0], file: cells[1], licence: cells[3], source: cells[4] };
+    })
+  : [];
+const credit = credits.find((c) => c.slug === slug);
 
 const statusWord =
   branch.status === 'charts'
@@ -40,6 +51,14 @@ const statusWord =
           {branch.held.length} held · {branch.charts.length} chart{branch.charts.length === 1 ? '' : 's'}
         </span>
       </p>
+      {hasImage && credit && (
+        <figure class="branch-figure">
+          <img src={imagePath} alt={`Photograph illustrating the ${branch.name} branch`} loading="lazy" />
+          <figcaption>
+            <a href={credit.source}>{credit.file}</a> · {credit.licence} · Wikimedia Commons
+          </figcaption>
+        </figure>
+      )}
     </header>
   </div>
 
@@ -182,6 +201,22 @@ const statusWord =
 </Base>
 
 <style>
+  .branch-figure {
+    margin: 30px 0 0;
+  }
+  .branch-figure img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.92);
+  }
+  .branch-figure figcaption {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--dim);
+    padding-top: 8px;
+  }
   .branch-status {
     display: flex;
     align-items: center;

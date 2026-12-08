@@ -73,18 +73,23 @@ for (const sex of ['men', 'women']) {
 
 // ---- Figure 1: two equal panels, shared 0–100% and 2010–2026 axes -----------
 const W = 1200;
-const shareTop = 96;
-const shareBottom = 356;
-const panelA = { x0: 96, x1: 520 };
-const panelB = { x0: 566, x1: 990 };
-const xFor = (panel: { x0: number; x1: number }, season: number) =>
-  panel.x0 + ((season - first) / (last - first)) * (panel.x1 - panel.x0);
-const shareColW = ((panelA.x1 - panelA.x0) / seasons.length) * 0.74;
+const x0 = 96;
+const x1 = 1160;
+const menTeamCount = new Set(teams.filter((t) => t.sex === 'men').map((t) => t.teamId)).size;
+const womenTeamCount = new Set(teams.filter((t) => t.sex === 'women').map((t) => t.teamId)).size;
+const menFrom = Math.min(...teams.filter((t) => t.sex === 'men').map((t) => t.season));
+const womenFrom = Math.min(...teams.filter((t) => t.sex === 'women').map((t) => t.season));
+const panels = [
+  { sex: 'men', label: 'Men', top: 96, bottom: 376, teams: menTeamCount, from: menFrom },
+  { sex: 'women', label: 'Women', top: 452, bottom: 732, teams: womenTeamCount, from: womenFrom },
+];
+const xFor = (season: number) => x0 + ((season - first) / (last - first)) * (x1 - x0);
+const shareColW = ((x1 - x0) / seasons.length) * 0.74;
 
 interface Slice { family: string; hex: string; x: number; y: number; h: number; teams: number; sourced: number; season: number; sex: string }
-function columns(sex: string, panel: { x0: number; x1: number }): Slice[] {
+function columns(sex: string, panel: { top: number; bottom: number }): Slice[] {
   const out: Slice[] = [];
-  const height = shareBottom - shareTop;
+  const height = panel.bottom - panel.top;
   for (const season of seasons) {
     const n = total(sex, season);
     if (!n) continue;
@@ -101,8 +106,8 @@ function columns(sex: string, panel: { x0: number; x1: number }): Slice[] {
       out.push({
         family: f.family,
         hex: f.hex,
-        x: xFor(panel, season) - shareColW / 2,
-        y: shareBottom - (cum + share) * height,
+        x: xFor(season) - shareColW / 2,
+        y: panel.bottom - (cum + share) * height,
         h: share * height,
         teams: k,
         sourced: sourced.get(f.family) ?? 0,
@@ -114,8 +119,8 @@ function columns(sex: string, panel: { x0: number; x1: number }): Slice[] {
   }
   return out;
 }
-const menCols = columns('men', panelA);
-const womenCols = columns('women', panelB);
+const menCols = columns('men', panels[0]);
+const womenCols = columns('women', panels[1]);
 
 // ---- Waffle: one square, one recorded team ---------------------------------
 const waffleAge = [
@@ -253,83 +258,90 @@ const values = [
       sourceUrl="https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU"
       licence="owner-authored (SRC-010)"
       n={teams.length}
-      method="Each Kit Index colour span (start–end year, dominant colour, source key) is expanded to one row per team-season and mapped to one of the twelve published colour families. A season's share for a family is its teams over the teams recorded that season. Men and women are drawn in equal panels on the same 0–100% scale and the same 2010–2026 season axis; the women's record begins in 2016, and the empty years are absence, not zero. The waffle draws one square per recorded team (solid = span with a source key; outlined = editorial span). No smoothing and no interpolation: each season is a column."
+      method="Each Kit Index colour span (start–end year, dominant colour, source key) is expanded to one row per team-season and mapped to one of the twelve published colour families. A season's share for a family is its teams over the teams recorded that season. Men and women are drawn as two full-width panels, one above the other, on the same 0–100% scale and the same 2010–2026 season axis; the women's record begins in 2016, and the empty years are absence, not zero. The waffle draws one square per recorded team (solid = span with a source key; outlined = editorial span). No smoothing and no interpolation: each season is a column."
       dataDate="2026-12-08"
       caveat={`<b>Coverage is not the peloton.</b> In ${last} the men's record holds ${total('men', last)} teams (${sourcedIn('men', last)} with a source key); the women's holds ${total('women', last)} (${sourcedIn('women', last)} sourced). The largest share any family has held is ${Math.round(peak.share * 100)}% (${peak.family}, ${peak.teams} of ${peak.total} ${peak.sex}'s teams, ${peak.season}) — a small field makes a large share. The colour families are the Kit Index's own; folding light blue and turquoise into blue and silver into grey is recorded in DT-019, and it moves counts, so it is a stated choice rather than a hidden one.`}
       values={values}
     >
-      <svg class="chart-svg" viewBox={`0 0 ${W} 600`} role="img"
-        aria-label={`Two equal panels, men and women, of the share of recorded teams by jersey colour family, every season 2010 to ${last}. Blue is the most-held family with ${familyTotal('blue')} of ${teams.length} team-seasons. The largest single share is ${Math.round(peak.share * 100)} percent, ${peak.family} in ${peak.season}.`}>
-        {[0, 0.25, 0.5, 0.75, 1].map((g) => (
+      <svg class="chart-svg chart-tall" viewBox={`0 0 ${W} 880`} role="img"
+        aria-label={`Two full-width panels, men above women, of the share of recorded teams by jersey colour family, every season 2010 to ${last}, on a shared 0 to 100 percent scale. Blue is the most-held family with ${familyTotal('blue')} of ${teams.length} team-seasons; the largest single share is ${Math.round(peak.share * 100)} percent, ${peak.family} in ${peak.season}.`}>
+        {panels.map((panel) => (
           <g>
-            <line class="grid" x1={panelA.x0} x2={panelA.x1} y1={shareBottom - g * (shareBottom - shareTop)} y2={shareBottom - g * (shareBottom - shareTop)} />
-            <line class="grid" x1={panelB.x0} x2={panelB.x1} y1={shareBottom - g * (shareBottom - shareTop)} y2={shareBottom - g * (shareBottom - shareTop)} />
-            <text x={panelA.x0 - 10} y={shareBottom - g * (shareBottom - shareTop) + 4} text-anchor="end">{Math.round(g * 100)}%</text>
-            <text x={panelB.x0 - 10} y={shareBottom - g * (shareBottom - shareTop) + 4} text-anchor="end">{Math.round(g * 100)}%</text>
-          </g>
-        ))}
-
-        <text class="axis-title" x={panelA.x0} y={shareTop - 26}>Men · {menRows.length} teams · {menSeasons[0]}–{last}</text>
-        <text class="axis-title" x={panelB.x0} y={shareTop - 26}>Women · {womenRows.length} teams · {womenSeasons[0]}–{last}</text>
-        <text class="axis-title" x={28} y={(shareTop + shareBottom) / 2} transform={`rotate(-90 28 ${(shareTop + shareBottom) / 2})`} text-anchor="middle">Share of recorded teams (%)</text>
-
-        {menCols.map((s) => (
-          <rect x={s.x} y={s.y} width={shareColW} height={s.h} fill={s.hex}
-            stroke={s.sourced === s.teams ? 'none' : 'var(--ink)'} stroke-width={s.sourced === s.teams ? 0 : 1}
-            opacity={s.sourced === s.teams ? 1 : 0.72}>
-            <title>{`${s.season} men · ${s.family}: ${s.teams} of ${total('men', s.season)} teams (${s.sourced} sourced)`}</title>
-          </rect>
-        ))}
-        {womenCols.map((s) => (
-          <rect x={s.x} y={s.y} width={shareColW} height={s.h} fill={s.hex}
-            stroke={s.sourced === s.teams ? 'none' : 'var(--ink)'} stroke-width={s.sourced === s.teams ? 0 : 1}
-            opacity={s.sourced === s.teams ? 1 : 0.72}>
-            <title>{`${s.season} women · ${s.family}: ${s.teams} of ${total('women', s.season)} teams (${s.sourced} sourced)`}</title>
-          </rect>
-        ))}
-
-        {[panelA, panelB].map((panel) => (
-          <g>
-            <line class="axis" x1={panel.x0} x2={panel.x1} y1={shareBottom} y2={shareBottom} />
+            {[0, 0.25, 0.5, 0.75, 1].map((g) => (
+              <g>
+                <line class="grid" x1={x0} x2={x1} y1={panel.bottom - g * (panel.bottom - panel.top)} y2={panel.bottom - g * (panel.bottom - panel.top)} />
+                <text x={x0 - 10} y={panel.bottom - g * (panel.bottom - panel.top) + 4} text-anchor="end">{Math.round(g * 100)}%</text>
+              </g>
+            ))}
+            <text class="axis-title" x={x0} y={panel.top - 22}>
+              {panel.label} · {panel.teams} teams · {panel.from}–{last}
+            </text>
+            <line class="axis" x1={x0} x2={x1} y1={panel.bottom} y2={panel.bottom} />
             {seasons.filter((s) => s % 2 === 0).map((s) => (
-              <text x={xFor(panel, s)} y={shareBottom + 20} text-anchor="middle">{s}</text>
+              <text x={xFor(s)} y={panel.bottom + 20} text-anchor="middle">{s}</text>
+            ))}
+            <text class="axis-title" x={(x0 + x1) / 2} y={panel.bottom + 46} text-anchor="middle">Season</text>
+            {(panel.sex === 'men' ? menCols : womenCols).map((slice) => (
+              <rect x={slice.x} y={slice.y} width={shareColW} height={slice.h} fill={slice.hex}
+                stroke={slice.sourced === slice.teams ? 'none' : 'var(--ink)'}
+                stroke-width={slice.sourced === slice.teams ? 0 : 1}
+                opacity={slice.sourced === slice.teams ? 1 : 0.72}>
+                <title>{`${slice.season} ${slice.sex} · ${slice.family}: ${slice.teams} of ${total(slice.sex, slice.season)} teams (${slice.sourced} sourced)`}</title>
+              </rect>
             ))}
           </g>
         ))}
-        <text class="axis-title" x={(panelA.x0 + panelA.x1) / 2} y={shareBottom + 46} text-anchor="middle">Season</text>
-        <text class="axis-title" x={(panelB.x0 + panelB.x1) / 2} y={shareBottom + 46} text-anchor="middle">Season</text>
+        {panels.map((panel) => (
+          <text class="axis-title" x={26} y={(panel.top + panel.bottom) / 2}
+            transform={`rotate(-90 26 ${(panel.top + panel.bottom) / 2})`} text-anchor="middle">Share of recorded teams (%)</text>
+        ))}
 
         {families.map((f, i) => (
           <g>
-            <rect x={1030} y={shareTop + 6 + i * 26} width={12} height={12} fill={f.hex} stroke="var(--line)" stroke-width="0.5" />
-            <text x={1050} y={shareTop + 16 + i * 26} fill="var(--ink)">{f.family}</text>
-            <text class="annotation-muted" x={W - 22} y={shareTop + 16 + i * 26} text-anchor="end">{familyTotal(f.family)}</text>
+            <rect x={96 + (i % 6) * 178} y={790 + Math.floor(i / 6) * 26} width={12} height={12}
+              fill={f.hex} stroke="var(--line)" stroke-width="0.5" />
+            <text x={114 + (i % 6) * 178} y={800 + Math.floor(i / 6) * 26} fill="var(--ink)">{f.family}</text>
+            <text class="annotation-muted" x={160 + (i % 6) * 178} y={800 + Math.floor(i / 6) * 26}>{familyTotal(f.family)}</text>
           </g>
         ))}
-        <text class="annotation-muted" x={1030} y={shareTop - 8}>family · team-seasons</text>
-
-        <text class="axis-title" x={32} y={410}>One square, one recorded team</text>
-        {waffles.map((w, wi) => {
-          const x0 = 32 + wi * 288;
-          const y0 = 422;
-          return (
-            <g>
-              {w.teams.map((t, i) => (
-                <rect x={x0 + (i % 7) * 19} y={y0 + Math.floor(i / 7) * 19} width={15} height={15}
-                  fill={hexOf.get(t.family)} opacity={t.sourced ? 1 : 0.55}
-                  stroke={t.sourced ? 'none' : 'var(--ink)'} stroke-width={t.sourced ? 0 : 1.3}>
-                  <title>{`${t.season} ${t.sex} · ${t.team} · ${t.family}${t.sourced ? '' : ' (editorial span)'}`}</title>
-                </rect>
-              ))}
-              <text class="annotation-muted" x={x0} y={y0 + Math.ceil(w.teams.length / 7) * 19 + 14}>
-                {w.season} {w.sex} · {w.teams.length} teams, {w.sourced} sourced
-              </text>
-            </g>
-          );
-        })}
+        <text class="annotation-muted" x={96} y={776}>family · team-seasons</text>
       </svg>
     </ChartFrame>
   </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>One square, one recorded team</h2>
+        <p>Four seasons, every team drawn once. Solid squares are sourced spans; outlined squares are editorial.</p>
+      </div>
+      <figure class="chart-frame">
+        <figcaption class="chart-body">
+          <svg class="chart-svg" viewBox="0 0 1200 440" role="img"
+            aria-label="Waffle grids for 2013 and 2026 men, and 2017 and 2026 women, one square per recorded team.">
+            {waffles.map((w, wi) => {
+              const bx = 96 + (wi % 2) * 540;
+              const by = 60 + Math.floor(wi / 2) * 190;
+              return (
+                <g>
+                  <text class="axis-title" x={bx} y={by - 16}>
+                    {w.season} {w.sex} · {w.teams.length} teams, {w.sourced} sourced
+                  </text>
+                  {w.teams.map((t, i) => (
+                    <rect x={bx + (i % 10) * 22} y={by + Math.floor(i / 10) * 22} width={18} height={18}
+                      fill={hexOf.get(t.family)} opacity={t.sourced ? 1 : 0.55}
+                      stroke={t.sourced ? 'none' : 'var(--ink)'} stroke-width={t.sourced ? 0 : 1.3}>
+                      <title>{`${t.season} ${t.sex} · ${t.team} · ${t.family}${t.sourced ? '' : ' (editorial span)'}`}</title>
+                    </rect>
+                  ))}
+                </g>
+              );
+            })}
+          </svg>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap">

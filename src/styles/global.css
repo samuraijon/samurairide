@@ -128,6 +128,9 @@ p { margin: 0 0 1em; }
   .chart-hero { margin-inline: calc(50% - 720px); }
 }
 .chart-hero .chart-body svg { max-height: 74vh; }
+/* A stacked chart keeps its full height: the 74vh cap would letterbox a tall
+   drawing and shrink its type rather than let the page scroll. */
+.chart-hero .chart-body svg.chart-tall { max-height: none; }
 .chart-head { padding: 24px 26px 0; }
 .chart-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
 .chart-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); max-width: 22ch; }

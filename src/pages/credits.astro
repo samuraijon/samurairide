@@ -1,0 +1,43 @@
+---
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+
+const rows = fs.existsSync('data/derived/image-credits.csv')
+  ? fs.readFileSync('data/derived/image-credits.csv', 'utf8').trim().split('\n').slice(1).map((line) => {
+      const c = line.split(',');
+      return { slug: c[0], file: c[1], licence: c[3], source: c[4], width: c[5], height: c[6] };
+    })
+  : [];
+---
+
+<Base title="Image credits" description="Every photograph on the site, its author, licence and source page.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Credits</p>
+      <h1>Every photograph, credited.</h1>
+      <p class="lede">
+        The photographs on this site come from Wikimedia Commons. Each row carries the file, its
+        licence and the page it came from. Images are illustrative; they are not evidence for a
+        chart.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <table class="table">
+        <thead><tr><th>Where</th><th>File</th><th>Licence</th><th>Size</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td class="mono">{r.slug}</td>
+              <td><a href={r.source}>{r.file}</a></td>
+              <td>{r.licence}</td>
+              <td class="mono">{r.width}×{r.height}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

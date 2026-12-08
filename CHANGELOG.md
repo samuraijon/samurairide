@@ -2,6 +2,25 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 22.2 — 2026-12-08
+
+**Home is a front door again.** Hero, eight branch tiles, eleven chart rows, one method link. The
+sparkline and the four record blocks left the home page; the records belong beside the charts that
+own them. Branch tiles carry the branch question and its tally.
+
+**Photographs, credited.** `scripts/fetch_branch_images.py` picks a free Commons lead image per
+branch, stores a 1600 px JPEG and writes `data/derived/image-credits.csv`; `/credits/` lists every
+file, licence and source, and the branch header and home hero show the credit inline. Nine images
+are held (one per branch plus the hero); the selection favours a free licence and a landscape crop
+over a perfect subject.
+
+**Wiki kit crawl, built and piloted.** `scripts/wiki_kit_crawl.py` reads kit parameters
+(`pattern_b1`, `body1`, `leftarm1`) and jersey photos from English and Dutch team articles, dates
+kit parameters by the pattern filename, samples the colours and archives fair-use photos only in the
+gitignored cache. The pilot's numbers, the 429 block on `api.php` and the licence-parsing fix are in
+`docs/data/wiki-kit-crawl.md`. Nothing is registered: the 26-row pilot is a coverage measurement, not
+a table.
+
 ## rev 22.1 — 2026-12-08
 
 **The colour chart can now follow a team.** `DT-019` was already one row per team-season, so the page
