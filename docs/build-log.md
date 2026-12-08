@@ -1104,3 +1104,12 @@ browser at a 390×844 viewport: home, /explore/, /when/, destination, route, gui
 - `bun run build`: 48 pages, exit 0.
 - `bun run check:links`: 6,849 internal links, 0 broken; 39 external URLs: 34 ok, 5 restricted
   (marked), 0 dead.
+
+### Ridden bases from the StatsHunters share
+
+`scripts/import-statshunters.mjs` reads the share's own API, decodes the first point of every
+outdoor ride and clusters starts into places. It writes `src/data/ridden-bases.json` (69 bases,
+4,708 rides, aggregates only) and folds the five existing destinations into `src/data/ridden.json`,
+so their pages now show a real ridden strip. `/bases/#ridden-bases` lists every base with its
+months and last visit, and says how the clustering works and what it dropped. The home cities are
+included as places but pinned to a town centre; the geocode cache is gitignored.

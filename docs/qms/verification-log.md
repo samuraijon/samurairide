@@ -687,3 +687,45 @@ failures, recorded verbatim:
 No screenshot, no axe run, no keyboard pass and no admin acceptance were produced, because none could
 be. F-14 and F-17 remain open with this evidence; the structural `a11y-check.mjs` result in R-007 is
 the only accessibility evidence that exists.
+
+## 2026-12-08 (fourth) — the StatsHunters share, read end to end
+
+**Decision.** The owner approved the public StatsHunters share as the import path, public
+aggregates, Delft and Brisbane as included places without any home location, route cards derived
+from ridden loops, and one page per island.
+
+**What was actually readable.** The share HTML is a 2.4 kB JavaScript shell, but the app's own
+share API answers without credentials: `/share/de6fff5c82fds/api/activities?page=N` returned 500
+activities a page (5,349 in total, 2012-07-12 → 2026-12-08), and
+`/api/activities/lines?page=N` returned one encoded polyline per activity. The first decoded point
+is the ride's start. All figures below come from that response, not from the heatmap image.
+
+**Recovery.** 5,349 activities → 4,780 outdoor `Ride` starts (143 `VirtualRide` excluded; 182
+records had no decodable line). 39 starts sit further than 30 km from any cluster and are not
+counted. Clustering: 5 km density bins, peaks with two or more rides, merged within 8 km, rides
+assigned to the nearest centre within 30 km, minimum three rides.
+
+**Result.** 69 bases, 4,708 rides. Top: Brisbane 2,259 · Delft 2,053 · Calpe 17 · Linköping 17 ·
+Leiden 15 · Puerto de la Cruz (Tenerife) 14 · Girona 11 · Gold Coast 11. Months come from the ride
+dates themselves: Calpe 17/17 in February, Girona 11/11 in August, Tenerife Jan/Feb/May, Lanzarote
+December, Mallorca January.
+
+**Published, and checked in the built HTML.** `src/data/ridden.json` now carries five destinations;
+the built pages read `Ridden — 17 rides · 727 km · last 2024-02-10` (Calpe), `11 · 410 · 2021-08-09`
+(Girona), `11 · 889 · 2024-04-14` (South-East Queensland), `6 · 443 · 2025-01-22` (Mallorca) and
+`6 · 269 · 2025-08-12` (Taiwan). The `/bases/#ridden-bases` table lists all 69, with months, days
+and last visit; the section states the method, the 182 undecodable records and the 39 unassigned
+starts rather than hiding them.
+
+**Privacy.** Two-decimal coordinates only; Delft and Brisbane are pinned to a public town centre
+(52.0116, 4.3571 and -27.4698, 153.0251), never to the cluster peak. The leftover geocode cache is
+gitignored. No activity name, id, track or exact timestamp is written anywhere.
+
+**Policy change, recorded.** `docs/importing-rides.md` said "do not scrape it" and described only
+the GPX export. That is now two paths: the share API as the default aggregates import, the GPX
+export for a specific trip. `docs/sources.md` §3 was changed from "no Strava or StatsHunters data
+redistribution" to the actual rule — no track, name or home-coordinate redistribution.
+
+**Not done.** 47 bases have no page. A destination page needs `dailyCost` (gate-enforced), route
+cards that clear the geometry and reconciliation rules, and a sourced transfer claim; none of that
+can be generated from ride counts without inventing it.

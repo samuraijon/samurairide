@@ -4,6 +4,9 @@ import { getCollection } from 'astro:content';
 import { breadcrumbs } from '../../lib/seo';
 import {
   RIDE_COVERAGE,
+  RIDDEN_BASES,
+  RIDDEN_TOTALS,
+  RIDDEN_UPDATED,
   basePath,
   getBasesSafe,
   statusLabel,
@@ -25,6 +28,13 @@ const groups = destinations
     bases: bases.filter((base) => base.data.destination === destination.id),
   }))
   .filter((group) => group.bases.length > 0);
+
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthLabel = (months: number[]) =>
+  months.map((count, index) => (count ? MONTH_NAMES[index] : null)).filter(Boolean).join(' · ') || '—';
+const riddenBases = [...RIDDEN_BASES].sort(
+  (a, b) => b.rides - a.rides || a.name.localeCompare(b.name)
+);
 
 const countries = Object.entries(RIDE_COVERAGE.briefedCountries) as [string, number][];
 const written = bases.filter((base) => base.data.status !== 'draft').length;
@@ -164,6 +174,75 @@ const basesForCountry = (country: string) =>
         </a>.
         The other {RIDE_COVERAGE.countriesRidden - countries.length} countries with recorded rides do not have a researched
         base page here yet; they are noted as a to-do, not as a claim.
+      </p>
+    </section>
+
+    <section class="section" id="ridden-bases">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Ridden bases</span>
+          <h2>Every place ridden from, not just the briefed ones.</h2>
+        </div>
+        <span class="meta">
+          {RIDDEN_TOTALS.bases} bases · {RIDDEN_TOTALS.ridesInBases.toLocaleString('en-GB')} rides · {RIDDEN_UPDATED}
+        </span>
+      </div>
+      <p style="max-width:68ch; color:var(--muted); font-size:.94rem;">
+        A base is a place where at least three outdoor rides started, recovered from the first
+        point of each recorded ride and grouped by town. Delft and Brisbane are home bases: they
+        are listed as places, but each coordinate is the town centre and no home location is
+        published — nothing here is a pin within half a kilometre of a house. Islands are grouped
+        under the island they belong to and get one page per island.
+      </p>
+      <table class="table-plain">
+        <caption class="sr-only">
+          Places with at least three recorded ride starts, with rides, distance, riding days and the
+          months they were ridden.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Base</th>
+            <th scope="col">Country</th>
+            <th scope="col">Rides</th>
+            <th scope="col">km</th>
+            <th scope="col">Days</th>
+            <th scope="col">Months ridden</th>
+            <th scope="col">Last</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            riddenBases.map((base) => (
+              <tr>
+                <th scope="row">
+                  {base.destination ? (
+                    <a href={`/destinations/${base.destination}/`}>{base.name}</a>
+                  ) : (
+                    base.name
+                  )}
+                  {base.island && <span class="cap"> · {base.island}</span>}
+                  {base.home && <span class="cap"> · home</span>}
+                </th>
+                <td>{base.country}</td>
+                <td>{base.rides.toLocaleString('en-GB')}</td>
+                <td>{base.km.toLocaleString('en-GB')}</td>
+                <td>{base.days}</td>
+                <td>{monthLabel(base.months)}</td>
+                <td>{base.last?.slice(0, 7) ?? '—'}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:.8rem; max-width:70ch;">
+        Method: start points from the share's own polyline data, grouped by 5 km density and merged
+        across an 8 km radius; a ride is assigned to the nearest base within 30 km. {RIDDEN_TOTALS.undecoded}
+        records had no decodable line and {RIDDEN_TOTALS.unassigned} starts sit further than 30 km
+        from any base, so they are not counted here. Counts are ride starts, not distinct routes.
+        Source:{' '}
+        <a href={RIDE_COVERAGE.source} target="_blank" rel="noopener">
+          {RIDE_COVERAGE.sourceLabel}<span class="sr-only"> (opens in a new tab)</span>
+        </a>.
       </p>
     </section>
 

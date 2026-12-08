@@ -21,6 +21,36 @@ Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links 
 
 | R-007 | 2026-12-08 | record follows | 108 link-checked | pass — 0 errors, 13 baselined warnings | pass | 20,335 checked, 0 broken | pass, structural only | Jon | Transport claims sourced or marked unverified (4/9 sourced, 2 corrected against the operator's own page), Calpe elevation confirmed available via BRouter, no browser obtainable in this environment (REG-12 1.10) || R-008 | 2026-12-08 | record follows | 108 link-checked | pass — 0 errors, 13 baselined warnings | pass | 20,336 checked, 0 broken | pass, structural only | Jon | All nine airport rows sourced at the operator and the transport baseline emptied; the gate was shown to fail on an injected unsourced claim; four rows needed two operators and three had no operator-published duration to assert (REG-12 1.11) || R-009 | 2026-12-08 | record follows | 114 link-checked | pass — 0 errors, 7 baselined warnings | pass | 21,465 checked, 0 broken | pass, structural only | Jon | Calpe reaches ten cards from the leaflet's own panels; seven routes carry modelled lines, three carry recorded absences; the R09/R10 confusion and two wrong grades are fixed; the geometry builder can no longer republish a climb the gate rejects; the month leaderboard moved to `/when-to-go/` (REG-12 1.12) |
 
+| R-010 | 2026-12-08 | record follows | 116 (114 link-checked) | pass — 0 errors, 7 baselined warnings | pass | 21,465 checked, 0 broken | pass, structural only | Jon | StatsHunters share imported end to end: 69 bases with 3+ rides (4,708 of 4,780 outdoor ride starts), per-base aggregates and month histograms, ridden strips live on the five existing destination pages, new `/bases/#ridden-bases` table, the share-API path documented and the "do not scrape" rule replaced with an aggregates-only policy (REG-12 1.13) |
+
+## R-010 detail
+
+**Scope.** The owner approved the public StatsHunters share as the import path, public aggregates,
+inclusion of Delft and Brisbane with no home location, route cards derived from ridden loops, and
+one page per island.
+
+**Pipeline.** `scripts/import-statshunters.mjs` reads `/api/activities` and `/api/activities/lines`
+from the share already cited in `src/data/rideCoverage.json`, decodes the first point of every
+outdoor ride, clusters starts (5 km bins, 8 km merge, 30 km assignment, minimum three rides) and
+writes `src/data/ridden-bases.json` plus the existing per-destination `src/data/ridden.json`.
+
+**Result.** 5,349 activities read; 4,780 outdoor ride starts recovered (182 lines undecodable, 39
+starts further than 30 km from any base); **69 bases** covering 4,708 rides. Brisbane (2,259) and
+Delft (2,053) are the home clusters. Five existing destinations now render their strip: Calpe 17
+rides · 727 km · last 2024-02-10, Girona 11 · 410 · 2021-08-09, South-East Queensland 11 · 889 ·
+2024-04-14, Mallorca 6 · 443 · 2025-01-22, Taiwan 6 · 269 · 2025-08-12.
+
+**Privacy.** Coordinates are written at two decimals and the two home cities are pinned to a public
+town centre; the geocode cache that holds cluster centres is gitignored. No activity name, id,
+track or exact timestamp enters the repository.
+
+**Gate and build.** `bun run qms:release` exit 0: 116 pages, 21,465 internal links, 0 broken,
+structural a11y clean, 40 controlled documents, 0 open nonconformities.
+
+**Still open.** 47 bases with three or more rides have no destination page; each needs a sourced
+cost range, route cards that clear the geometry gate, and a transport claim before it can leave
+`draft`.
+
 ## R-009 detail
 
 **Gate.** 40 controlled documents; **18/25 route cards complete** with 7 baselined; **4 climb profiles,

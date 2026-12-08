@@ -1,73 +1,68 @@
 # Importing your rides
 
-The site can mark places you have actually ridden, and tell you which bases already have
-history. Nothing here is fetched automatically: there is no Strava login and no API token in
-this project, and there should not be.
+The site marks places you have actually ridden, and tells you which bases already have history.
+There are two paths: the default reads the owner's public StatsHunters share and writes aggregates
+only, and an optional GPX path reads a specific export when the share is not enough.
 
-## 1. Get your data out
-
-**Strava (bulk export).** Settings → My Account → *Download or Delete Your Account* →
-*Request your archive*. Strava emails a zip. Inside it, `activities/` holds `.gpx` or
-`.fit.gz` files and there is an `activities.csv`.
-
-**StatsHunters.** Individual routes can be downloaded as GPX. If you can get a bulk GPX
-export, the same pipeline reads it.
-
-FIT files are not supported — convert them to GPX, or ask and the script can be extended.
-
-## 2. Put it in the project
-
-```
-data/rides/
-  activities.csv        (optional, from the Strava export root)
-  1234567890.gpx        (or .gpx.gz)
-  ...
-```
-
-`data/rides/` and `data/strava/` are gitignored. Raw activity data should never be committed:
-it reveals where you sleep.
-
-## 3. Run the import
+## 1. The share API (default)
 
 ```bash
-bun scripts/import-rides.ts
+bun run import-statshunters
 ```
 
-It reads the first track point of each GPX, finds the nearest documented base within 60 km,
-and writes:
+It reads the owner's own share — the hash already cited in `src/data/rideCoverage.json`:
 
-- `src/data/ridden.json` — **aggregates only**: ride count, total km, first/last date, and
-  which base. No coordinates, no activity names, no timestamps beyond the date.
-- `data/rides/unmatched.json` — start points (rounded to ~1 km) for rides that did not match a
-  base. Gitignored. Use it to spot places that deserve an article.
+- `/share/<hash>/api/activities?page=N` — 500 activities a page: date, distance, ascent, type,
+  country.
+- `/share/<hash>/api/activities/lines?page=N` — one encoded polyline per activity; the first point
+  is where the ride started.
 
-## 4. What the site does with it
+Outdoor `Ride`s only (`VirtualRide` is excluded: trainer coordinates are fictional). Start points
+are grouped by 5 km density, peaks within 8 km are merged, and a ride is assigned to the nearest
+base within 30 km. A place needs **at least three rides** to count as a base. Each base centre is
+reverse-geocoded to a town once and cached in `.research/statshunters/geocode.json`, so later runs
+are offline-safe (`--offline`).
 
-Destination pages show a small "Ridden" line when there is data:
+Outputs:
 
-> Ridden — 8 rides · 420 km · last 2025-11-08
+- `src/data/ridden-bases.json` — one row per base: rides, km, ascent, riding days, visits,
+  first/last date, month histogram, longest ride, a town-level coordinate, whether it is a home
+  city, and which destination page it already has.
+- `src/data/ridden.json` — the same rides folded into the destination ids that already exist, which
+  is what renders the `Ridden — N rides · X km · last DATE` strip.
+- `src/data/rideCoverage.json` — the `viewed` date only.
 
-Nothing is published until you run the import, and deleting `src/data/ridden.json` back to
-its empty state removes it.
+## 2. GPX export (optional)
 
-## Privacy note
+For a specific trip, or when the share is private:
 
-The aggregate is deliberately thin: it cannot locate a home, a route, or a time of day.
-If you would rather not publish even the counts, keep the import local and don't commit
-`src/data/ridden.json`.
+**Strava (bulk export).** Settings → My Account → *Download or Delete Your Account* →
+*Request your archive*. Inside it, `activities/` holds `.gpx` or `.fit.gz` files and an
+`activities.csv`.
 
-## StatsHunters and Strava exports
+Put GPX files in `data/rides/` (gitignored) and run:
 
-A StatsHunters share page (`statshunters.com/share/<id>`) is a JavaScript app: the HTML contains
-the rider's name and activity count, but distances, regions and the heatmap are fetched after
-load. Do not scrape it, and do not publish the share link as if it were data.
+```bash
+bun run import-rides
+```
 
-The supported path is an export:
+That script reads the first track point of each GPX, finds the nearest documented base within
+60 km, and writes aggregates. FIT files are not supported — convert them to GPX first.
 
-1. In StatsHunters or Strava, export the rides you want to use as GPX (per activity or by bulk
-   export tool).
-2. Drop the files in `data/rides/` (gitignored).
-3. `bun run import-rides`.
-4. Check `data/rides/unmatched.json` and add matching destination ids.
+## 3. What gets published
 
-Only aggregates are written to `src/data/ridden.json`. Raw tracks never enter the repo.
+- The destination "Ridden" strip: ride count, km, last date.
+- The base table on `/bases/#ridden-bases`: every place with 3+ rides, its months and its last
+  visit.
+
+Nothing else. Not activity names, not activity ids, not timestamps beyond the date, not routes,
+not polylines, not the share link presented as data.
+
+## Privacy rules
+
+- Coordinates are written at two decimals (~1 km), and the two home cities (Delft, Brisbane) are
+  pinned to a public town centre, never to the cluster peak. No published point is a home
+  location.
+- Raw tracks, activity names and exact timestamps stay out of the repo and out of the build.
+- If you would rather not publish even the counts, delete `src/data/ridden-bases.json` and reset
+  `src/data/ridden.json` to its empty state; the strips and the table disappear.

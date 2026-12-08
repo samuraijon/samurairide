@@ -75,9 +75,10 @@ none should be copied wholesale, and none substitutes for having ridden the road
 - **No scraping map providers.** Google Maps/Street View terms forbid it. OSM has an API and a
   tile policy; use those, within them.
 - **No hotlinking Commons images.** Download, resize, credit, serve locally.
-- **No Strava or StatsHunters data redistribution.** Ride history is imported by the owner from
-  their own export, reduced to aggregates (`src/data/ridden.json`), and raw tracks are
-  gitignored. No third-party activity data is published.
+- **No Strava or StatsHunters track redistribution.** Ride history is read from the owner's own
+  public share (read-only, aggregates only) or a GPX export, and reduced to counts, distances and
+  months in `src/data/ridden.json` and `src/data/ridden-bases.json`. Raw tracks, activity names,
+  exact timestamps and home coordinates are gitignored and never published.
 - **No “found on the internet” images.** If the licence is not stated, it is not open.
 - **No NC or ND licences** in photography: non-commercial and no-derivatives terms do not fit a
   site that may carry ads or crop images.
