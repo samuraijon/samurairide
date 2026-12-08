@@ -14,7 +14,7 @@ moved to `/appendix/corpus/`, and the page redirects to `/races/`.
 **The map draws the routes.** World zoom shows a density raster built from all 8,092 traces
 (`DT-021`, 63,064 cells) instead of grey dots; from zoom 6 the page draws a five-point overview
 of every route and above zoom 10 fetches the full `DT-017` line for the 5-degree cell in view.
-a monochrome CyclOSM relief basemap is the default, routes are coloured by season, and the season filter
+a monochrome CyclOSM relief basemap is the default, every route is drawn in one ink with the linked route in blue, and the season filter
 and `#r-<slug>` links still work. Two routes have no trace and are census-only; 122 slugs collide
 and get a numeric suffix. Method and sizes: `docs/analysis/map-layers.md`.
 

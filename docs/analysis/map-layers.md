@@ -24,7 +24,7 @@ the deposit and appear only in the census and the appendix table.
 | Zoom | Layer |
 |---|---|
 | 2–5 | Density raster on CyclOSM relief; no route geometry |
-| 6–9 | Overview lines, coloured by season, one canvas redrawn on move |
+| 6–9 | Overview lines in one ink, capped at 450 for the viewport, one canvas redrawn on move |
 | 10+ | Density removed; regional chunks fetched for the viewport, full compact lines with popups |
 
 The density overlay is removed above z6 deliberately: a 0.05° cell is smaller than a
