@@ -1,0 +1,215 @@
+---
+/**
+ * The daily cost as a receipt, not a single number.
+ *
+ * The total is the destination's editorial band. The split is a *model*: the proportions are
+ * taken from the site's own cost guide (`/guides/what-a-cycling-holiday-costs/`, budget column)
+ * and applied to that total. It is labelled as modelled on the page, because no destination has
+ * a source that publishes a per-category daily split. A fake precision would be worse than the
+ * range it replaces.
+ */
+interface Props {
+  low: number;
+  high: number;
+  currency: string;
+  basis: string;
+  checked?: string;
+  season?: string;
+}
+
+const { low, high, currency, basis, checked, season } = Astro.props;
+
+const SEGMENTS = [
+  { key: 'bed', label: 'Bed', share: 0.49 },
+  { key: 'food', label: 'Food and coffee', share: 0.32 },
+  { key: 'snacks', label: 'Water, snacks, entries', share: 0.08 },
+  { key: 'transport', label: 'Local transport', share: 0.11 },
+] as const;
+
+const rounded = (value: number) => Math.round(value);
+const rows = SEGMENTS.map((segment) => ({
+  ...segment,
+  low: rounded(low * segment.share),
+  high: rounded(high * segment.share),
+}));
+
+const assumptions = [
+  { label: 'Checked', value: checked ?? 'not dated', state: checked ? 'recorded' : 'missing' },
+  { label: 'Currency', value: `${currency}, no FX conversion applied`, state: 'recorded' },
+  { label: 'Season', value: season ?? 'the brief’s best months', state: season ? 'recorded' : 'modelled' },
+  { label: 'Nights', value: '7 nights, one base', state: 'assumption' },
+  { label: 'Occupancy', value: 'two people sharing a double', state: 'assumption' },
+  { label: 'Includes', value: 'bed, food and coffee, local transport', state: 'modelled' },
+  { label: 'Excludes', value: 'flights, bike hire, insurance, entries, airport transfer', state: 'recorded' },
+] as const;
+---
+
+<figure class="receipt" aria-labelledby="receipt-title">
+  <figcaption class="receipt-head">
+    <span class="eyebrow">Daily cost receipt</span>
+    <strong id="receipt-title">{currency} {low}–{high} per person, per day</strong>
+    <span class="cap">{basis}</span>
+  </figcaption>
+
+  <div class="receipt-bar" role="img" aria-label={`Modelled daily split: ${rows.map((row) => `${row.label} ${currency} ${row.low} to ${row.high}`).join('; ')}`}>
+    {
+      rows.map((row, index) => (
+        <span
+          class={`receipt-seg seg-${row.key}`}
+          style={`--w:${row.share * 100}%;`}
+          title={`${row.label}: ${currency} ${row.low}–${row.high}`}
+        >
+          {index < 2 && <b>{row.label}</b>}
+        </span>
+      ))
+    }
+  </div>
+
+  <ul class="receipt-legend">
+    {
+      rows.map((row) => (
+        <li>
+          <span class={`swatch seg-${row.key}`} aria-hidden="true" />
+          <span>{row.label}</span>
+          <b>{currency} {row.low}–{row.high}</b>
+        </li>
+      ))
+    }
+  </ul>
+
+  <details class="receipt-assumptions">
+    <summary>The seven assumptions</summary>
+    <dl>
+      {assumptions.map((item) => (
+        <div>
+          <dt>{item.label}</dt>
+          <dd>{item.value} <span class="state">{item.state}</span></dd>
+        </div>
+      ))}
+    </dl>
+    <p class="cap">
+      The split is modelled from the site's cost guide's budget column, not surveyed for this
+      place. Only the total range and the basis line are this page's own figures.
+    </p>
+  </details>
+</figure>
+
+<style>
+  .receipt {
+    margin: 1.4rem 0 0;
+    padding: 1.1rem 1.2rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+  .receipt-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.9rem;
+  }
+  .receipt-head strong {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    letter-spacing: -0.02em;
+  }
+  .receipt-bar {
+    display: flex;
+    height: 34px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--accent-soft);
+  }
+  .receipt-seg {
+    display: flex;
+    align-items: center;
+    width: var(--w);
+    min-width: 0;
+    padding-left: 0.5rem;
+    overflow: hidden;
+    color: #fff;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+  .receipt-seg b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .seg-bed {
+    background: #2e5f94;
+  }
+  .seg-food {
+    background: #3f6fa6;
+  }
+  .seg-snacks {
+    background: #7fa8cd;
+  }
+  .seg-transport {
+    background: #b9cfdf;
+    color: var(--ink);
+  }
+  .receipt-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1.2rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.86rem;
+  }
+  .receipt-legend li {
+    display: grid;
+    grid-template-columns: 0.7rem 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .receipt-legend b {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .swatch {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+  }
+  .receipt-assumptions {
+    margin-top: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.8rem;
+    font-size: 0.86rem;
+  }
+  .receipt-assumptions summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+  }
+  .receipt-assumptions dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.6rem 1.4rem;
+    margin: 0.8rem 0;
+  }
+  .receipt-assumptions dt {
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .receipt-assumptions dd {
+    margin: 0.15rem 0 0;
+  }
+  .receipt-assumptions .state {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-style: italic;
+  }
+  @media (max-width: 620px) {
+    .receipt-legend {
+      grid-template-columns: 1fr;
+    }
+    .receipt-seg b {
+      display: none;
+    }
+  }
+</style>

@@ -175,6 +175,11 @@ const baseMap = {
   zoom: baseRoutes.length > 1 ? 9 : 11,
   places: mapPlaces,
   lines: mapLines,
+  rings: [
+    { km: 15, label: '15 km from this base' },
+    { km: 35, label: '35 km from this base' },
+    { km: 60, label: '60 km from this base' },
+  ],
   line: [] as [number, number][],
 };
 
@@ -487,7 +492,8 @@ const crumbs = [
       <h2 id="block-map">Everything at once.</h2>
       <p style="max-width:64ch; color:var(--muted); font-size:.94rem;">
         The base, the airport, every ride that starts here with its modelled line, and the climbs
-        within {reachKm} km. Solid lines are modelled; a ride with no line is not drawn.
+        within {reachKm} km. The dashed rings mark 15, 35 and 60 km from this bed. Solid lines are
+        modelled; a ride with no line is not drawn.
       </p>
       <Map
         map={baseMap}

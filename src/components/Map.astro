@@ -14,6 +14,8 @@ interface Props {
     line?: [number, number][];
     /** Several modelled lines at once, e.g. every ride that starts at a base. [lng, lat]. */
     lines?: { name: string; line: [number, number][]; modelled?: boolean }[];
+    /** Reach bands around the map centre, in kilometres. */
+    rings?: { km: number; label?: string }[];
   };
   title?: string;
   caption?: string;
@@ -107,6 +109,7 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
     places?: Place[];
     line?: [number, number][];
     lines?: { name: string; line: [number, number][]; modelled?: boolean }[];
+    rings?: { km: number; label?: string }[];
   };
 
   async function initMap(el: HTMLElement) {
@@ -147,6 +150,19 @@ const present = [...new Set((map.places ?? []).map((p) => p.type))];
       }).addTo(map);
       line.bindTooltip('Indicative line — not a surveyed track', { sticky: true });
       for (const pt of cfg.line) bounds.push(pt);
+    }
+
+    for (const ring of cfg.rings ?? []) {
+      L.circle(cfg.center, {
+        radius: ring.km * 1000,
+        color: '#4a7ebb',
+        weight: 1,
+        opacity: 0.55,
+        dashArray: '4 6',
+        fill: false,
+      })
+        .addTo(map)
+        .bindTooltip(ring.label ?? `${ring.km} km`, { sticky: true });
     }
 
     for (const extra of cfg.lines ?? []) {

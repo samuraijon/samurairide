@@ -17,6 +17,7 @@ import BaseDetails from '../../components/BaseDetails.astro';
 import DossierNav from '../../components/DossierNav.astro';
 import DossierSection from '../../components/DossierSection.astro';
 import References from '../../components/References.astro';
+import CostReceipt from '../../components/CostReceipt.astro';
 import { VIBES } from '../../lib/vibes';
 import { localInfoFor } from '../../data/localInfo';
 import { routesFor } from '../../data/officialRoutes';
@@ -262,7 +263,7 @@ const bodyWords = (d.hook?.split(/\s+/).length ?? 0) + (d.honest?.split(/\s+/).l
       </ul>
 
       {
-        info && (
+        info && info.traffic.windows.length > 0 && (
           <>
             <h3>Traffic and timing</h3>
             <p style="max-width:64ch; color:var(--muted); font-size:.94rem;">
@@ -472,12 +473,17 @@ const bodyWords = (d.hook?.split(/\s+/).length ?? 0) + (d.honest?.split(/\s+/).l
       }
 
       <h3 id="cost">What it costs</h3>
-      <div class="stats">
-        <div class="stat"><span class="k">Per day, per person</span><span class="v">{d.dailyCost.currency} {d.dailyCost.low}–{d.dailyCost.high}</span></div>
-        <div class="stat"><span class="k">Basis</span><span class="v" style="font-family:var(--sans); font-size:.92rem; line-height:1.4;">{d.dailyCost.basis}</span></div>
-      </div>
-      <p style="font-size:.9rem; color:var(--muted);">
-        A range, not a quote. <a href="/guides/what-a-cycling-holiday-costs/">The full assumptions →</a>
+      <CostReceipt
+        low={d.dailyCost.low}
+        high={d.dailyCost.high}
+        currency={d.dailyCost.currency}
+        basis={d.dailyCost.basis}
+        checked={d.checkedAt ?? d.verifiedAt ?? undefined}
+        season={bestMonths.join(', ')}
+      />
+      <p style="font-size:.9rem; color:var(--muted); margin-top:.8rem;">
+        A range and a modelled split, not a quote.
+        <a href="/guides/what-a-cycling-holiday-costs/">The cost guide behind the proportions →</a>
       </p>
 
       <h3 id="events">Events</h3>
