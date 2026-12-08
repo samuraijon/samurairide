@@ -43,7 +43,7 @@ and the file count differ.
 | REG-04 | Document register | `docs/qms/document-register.md` | 1.1 | Jon | 2026-12-07 | 2027-12-07 | active |
 | REG-05 | Risk register | `docs/qms/risks.md` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-06 | Nonconformities | `docs/qms/nonconformities.md` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
-| REG-07 | Releases | `docs/qms/releases.md` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
+| REG-07 | Releases | `docs/qms/releases.md` | 1.0 | Jon | 2026-12-08 | 2027-06-07 | active |
 | REG-08 | Échappée import manifest | `docs/qms/import-echappee.md` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-09 | Objectives and KPIs | `docs/qms/objectives.md` | 1.0 | Jon | 2026-12-07 | 2027-03-07 | active |
 | REG-10 | Competence | `docs/qms/competence.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
