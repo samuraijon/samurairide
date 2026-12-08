@@ -438,8 +438,9 @@ reachable: `archive/trip-briefs`, `archive/trip-build`, `archive/trip-build-2`,
 **What this does not prove.** The site was not browsed from the remote (there is no host yet:
 P7 is a user decision), so nothing here says a deployed page renders. The monthly refresh workflow
 is now in the published tree but has never executed. `bun run qms:push` was not run to a successful
-push: this sandbox has no git credential and a script cannot call the integration, so that command
-still needs a user `GITHUB_TOKEN`; the relay needed none.
+push at that point: this sandbox then had no git credential, and a script cannot call the
+integration, so the relay carried the bytes. That gap is closed in the section below, by a deploy
+key rather than a token.
 
 ## 2026-12-08 — closing the iteration from the sandbox (deploy key, not a token)
 
