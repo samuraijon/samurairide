@@ -5,7 +5,7 @@
 | Document | REG-07 |
 | Version | 1.0 |
 | Owner | Jon |
-| Last reviewed | 2026-12-07 |
+| Last reviewed | 2026-12-08 |
 | Next review | 2027-06-07 |
 
 Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links to its NC.
@@ -13,6 +13,7 @@ Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links 
 | Release | Date | Commit | Pages | Gate | Build | Links | A11y | By | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | R-001 | 2026-12-07 | working tree (pre-deploy) | 101 | pass — 0 errors, 0 warnings | pass | 18,432 checked, 0 broken | pass, 1 redirect stub skipped | Jon | QMS v1.0 + audit closure: 11 active sources, all cited; six cards verified (REG-12) |
+| R-002 | 2026-12-08 | 68d1ebd (record follows) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | P4/P5: Calpe + Girona cards, cost receipt, reach rings, photo gate; render pass repaired six layout defects (REG-12) |
 
 ## R-001 detail
 
@@ -36,3 +37,30 @@ redirect stub (`/wiki/`) skipped by design.
 
 **Known limitations at release.** Manual screen-reader and contrast pass deferred (REG-13).
 Claim lint is advisory (REG-09 O-11). The five pending sources are not published anywhere.
+
+## R-002 detail
+
+**Gate.** 14 active sources, 3 pending for unpublished places; 14/14 registered sources cited.
+54 content files, 12 with a source and an S-ID, 16 declared photos licence-checked. 38
+controlled documents matched to 32 files both ways. Zero errors and zero warnings.
+
+**Build.** 110 pages. The new pages are the Calpe brief, Calpe and Altea bases, four Calpe
+route cards and two Girona route cards. `qms:photos` runs before the build and refuses an
+image with no file, no attribution or a licence outside the allowlist.
+
+**Links and accessibility.** 20,344 internal links across 108 pages, 0 broken; month hub
+12/12 and riding weather 4/4 linked both ways. 174 images and 14 form controls pass the
+structural checks; one redirect stub is skipped by design. Contrast and screen-reader flow
+remain manual (REG-13).
+
+**Render check.** The index, a destination brief, a base dossier and a route page were
+rendered at 1440×900 and 390×844 on the built preview, read as images, repaired and
+re-rendered. Six defects were found and fixed: coordinate order and missing map CSS in the
+terrain route, map-layer bleed over the chart, the mobile hero credit collision, anchors under
+the sticky header, and the receipt's small-text contrast. The final pass shows no page-level
+overflow and no broken images. Details and the dated remainder are in REG-12, 8 December.
+
+**Known limitations at release.** No Calpe climb or traffic data; six Calpe and the remaining
+Girona routes lack an extract; `/when/` and `/riding-weather/` still resolve as pages until the
+host provides 301s; P5's schematic/scatter/OG/then-now modules, P6's OCR and Échappée import,
+P7/P8's hosting and accounts, R-16's licence, and all first-hand data remain open and dated.
