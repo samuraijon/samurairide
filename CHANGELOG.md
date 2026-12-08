@@ -8,6 +8,13 @@ All published changes. Corrections are listed as corrections, not as improvement
 2010–2020 window: median observed career 2 years, 9,649 right-censored at 2020. Left truncation,
 the `(name, country)` identity rule and the window limits are on the page, not in a footnote.
 
+**Published.** `CH-009` How much does a race route climb? Twelve elevation profiles from the same 203-route
+sample as R2, on a shared 0–2,000 m scale: median **1,036 m per 100 km**, p10 304, p90 1,742, one
+route in five above 1,500. `DT-013` carries the 203-row table and the 101-point series; the ascent
+is cross-checked against `DT-012`'s independent computation and disagrees by a median of 1.86%.
+The first rendering drew all 203 profiles as one spaghetti plot, which was illegible; it was
+replaced by twelve small multiples rather than shipped as texture.
+
 **Restoration.** `GR-013` R1 closed with `scripts/verify_deposit.py` (5 retrievals re-hashed, 0
 failures, `verification/deposit-hashes.txt`). The R2 pipeline landed: `DT-012`, 203 routes sampled
 deterministically from 8,092, Douglas–Peucker median deviation **0.0075 km** and max **0.0445 km**
@@ -21,9 +28,11 @@ km. The first attempt at the plan's literal 1-vertex-per-1.2 km rule failed on 6
 830,201 bytes and matched `DS-001`'s hash exactly; `SRC-003`/`SRC-004` fetched and recorded as
 unhashed. Still open: the first cron run, and automatic re-derivation on drift.
 
-**Catalogue.** Reconciled from 43 to **42 studies** (the tables named 42); 5 executed, 4 executable
-from held data, 33 blocked with the missing source named row by row in
-`docs/analysis/catalogue-status.md`.
+**Catalogue.** Reconciled from 43 to **42 studies** (the tables named 42); **6 executed**, 2
+executable from held data (A3, C5), 34 blocked with the missing source named row by row in
+`docs/analysis/catalogue-status.md`. Building C1 also disproved one of its own rows: F4 was listed
+as executable, but the kit supplier tables have no season column, so the study has no time
+dimension and is blocked.
 
 **Corrected on inspection.** Both rev-16 charts were rendered headlessly and looked at for the
 first time: `CH-006`'s inline plateau labels collided with the data and `CH-007`'s axis title ran

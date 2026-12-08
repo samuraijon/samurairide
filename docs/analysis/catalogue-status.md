@@ -2,10 +2,11 @@
 
 > `GR-009`. §23 quotes 43 studies; the tables there name **42** (41 in the branch rows plus
 > aero-per-euro in the prose). The arithmetic is corrected here and in plan rev 18: the catalogue
-> is 42, of which **5 are executed**, 4 are executable from data already held, and 33 are blocked
-> on an acquisition or a human source. No row is marked done without a chart record.
+> is 42, of which **6 are executed**, 2 are executable from data already held, and 34 are blocked
+> on an acquisition, a season dimension or a human source. No row is marked done without a chart
+> record.
 
-## Executed (5)
+## Executed (6)
 
 | Study | Chart | Evidence |
 |---|---|---|
@@ -13,21 +14,20 @@
 | A2 change-point | `CH-006` | `DT-009`; tests the published 1993 break, `SRC-011` |
 | B1 winner age | `CH-002` | `DT-001`, page `/charts/age/` |
 | B2 pro career survival (KM) | `CH-008` | `DT-011`, `rider-survival.json`, page `/charts/rider-survival/` |
+| C1 elevation profiles | `CH-009` | `DT-013`, `route-profiles.json`, page `/charts/route-profiles/`, `docs/analysis/route-profiles.md` |
 | F3 kit colours over time | `CH-005` | `DT-004`, page `/charts/kit-colours/` |
 
 Three further charts are studies the catalogue does not enumerate: `CH-003` winning span,
 `CH-004` kit-deal survival (K6), `CH-007` home advantage. They are counted in `§27`, not here.
 
-## Executable from data already held (4)
+## Executable from data already held (2)
 
-| Study | Blocker | What it needs |
-|---|---|---|
-| A3 distance × elevation vs speed | none — `DS-004` holds vertical gain for 8,094 courses and `DT-003` holds the editions | the join rule between course row and edition, then a chart |
-| F4 kit sponsors | none — `DT-004`/`DT-006` hold team–supplier pairs | a concentration or churn chart with a stated denominator |
-| C1 elevation profiles | `DT-012` has ascent and bbox, not the elevation series | one extra output column-set from `pipeline/routes/geometry.py` |
-| D1 The Soup | method frozen? | the variable dictionary must be committed **before** the run (§16); then a rank screen on `DT-007` |
+| Study | What it needs |
+|---|---|
+| A3 distance × elevation vs speed | the join rule between `DS-004`'s course rows and `DT-003`'s editions, then a chart |
+| C5 steepest kilometre | `DT-013` now holds the 101-point series for 203 routes; a steepest-window statistic over those series is a script and a chart |
 
-## Blocked — with the specific missing thing (33)
+## Blocked — with the specific missing thing (34)
 
 ### A. Performance and era
 
@@ -49,15 +49,15 @@ Three further charts are studies the catalogue does not enumerate: `CH-003` winn
 
 | Study | Missing prerequisite |
 |---|---|
-| C2 FPCA taxonomy | full census of elevation series (8,092 routes, not the 203 sample) and a numeric stack for FPCA |
+| C2 FPCA taxonomy | a full census of elevation series (8,092 routes, not the 203 sample) and a numeric stack for FPCA |
 | C3 race embedding | same census, plus a stated embedding method and a stability test |
 | C4 gradient vs speed | winning time per edition is held, race distance is not |
-| C5 steepest kilometre | needs the elevation series that C1 would emit |
 
 ### D. Crossovers
 
 | Study | Missing prerequisite |
 |---|---|
+| D1 The Soup | the variable dictionary must be committed **before** the run (§16 pre-registration); running a screen before freezing the variables is the thing that rule exists to prevent |
 | D2 entry fee × field age | no entry-fee data and no amateur field ages |
 | D3 quantile speed law | distances again (as A5) |
 | D4 bike price × rider age | no dataset carries both; blocked by the plan itself |
@@ -80,6 +80,7 @@ Three further charts are studies the catalogue does not enumerate: `CH-003` winn
 |---|---|
 | F1 price vs mass | Kit Index holds prices; no mass column anywhere |
 | F2 stack–reach | a geometry dataset has not been acquired (`dorianprill` or an API licence) |
+| F4 kit sponsors | `DT-004`/`DT-006` map team to supplier for **one season only** — checked 2026-12-08, the tables have no year column, so there is no time dimension to chart. Needs a dated supplier mapping per season |
 | F5 aero per euro | no common wind-tunnel protocol; blocked by the plan itself |
 
 ### G. Safety
@@ -106,6 +107,13 @@ Three further charts are studies the catalogue does not enumerate: `CH-003` winn
 | I1 EuroVelo development status | the ODbL route data was in the lost build; re-acquisition required |
 | I2 cycleway km | same |
 | I3 destination month-suitability | the 24 route brochures were in the lost build; re-acquisition required |
+
+## Two corrections this table forced
+
+1. **43 → 42.** The plan's own count did not match its own tables.
+2. **F4 was listed as executable and is not.** The kit supplier tables are a single-season snapshot,
+   discovered only by opening them to run the study. A catalogue row can be wrong in the optimistic
+   direction too, which is why each "executable" claim was checked against the file itself.
 
 ## Why this table exists
 

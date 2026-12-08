@@ -28,7 +28,7 @@
 | 15 | 2026-12-08 | §30 usage basis; PR-001 rewritten; register gains `usage_basis`; GR-019 | Class was doing double duty as permission, so only open licences could be used and the academic literature was excluded | PR-001, R2 |
 | 16 | 2026-12-08 | GR-008 model, GR-015 decision, GR-018 and GR-019 closed; CH-006 and CH-007; §25 citation route recorded | Every gap still open was blocked on the network or a remote, so the local ones were closed rather than restated | CR-008, SRC-011/012, DT-009/010 |
 | 17 | 2026-12-08 | Remote established and pushed; GR-001 and NC-004 closed after a fresh-clone rebuild | A pass that cannot be cloned is not durable, which is exactly what NC-004 recorded | CR-009, NC-004, CA-004 |
-| 18 | 2026-12-08 | CH-008 career survival; R1 and the R2 pipeline; refresh runner and workflow; catalogue reconciled from 43 to 42 with a per-row prerequisite matrix; CH-006 and CH-007 visually inspected and fixed | The remaining work was either executable or blocked, and nobody had said which row was which | CR-010, DT-011/012, `docs/analysis/catalogue-status.md` |
+| 18 | 2026-12-08 | CH-008 career survival and CH-009 route profiles; R1 and the R2 pipeline; refresh runner and workflow; catalogue reconciled from 43 to 42 with a per-row prerequisite matrix; CH-006, CH-007 and CH-009 visually inspected and fixed; GR-020 recorded from a 390 px measurement | The remaining work was either executable or blocked, and nobody had said which row was which | CR-010, DT-011/012/013, `docs/analysis/catalogue-status.md` |
 | 11 | 2026-12-07 | GR-003/004/005/010/011 closed; two charts published; §11 editorial-fill rule | Gap closure after AUD-004 | AUD-004, CR-007 |
 
 ---
@@ -666,23 +666,24 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Measured jersey palettes (one hex each) | **103** | `data/derived/kit-colours.csv` |
 | Kit images archived and measured | **6** | `data/derived/kit-images.csv` |
 | Palette measurements (8 per image) | **48** | `data/derived/kit-palettes.csv` |
-| Charts published | **8** | `data/charts.csv` |
-| Sources registered | **12** | `data/register.csv` |
+| Charts published | **9** | `data/charts.csv` |
+| Sources registered | **13** | `data/register.csv` |
 | Statutory filings registered | **2** | `data/register.csv` |
 | Files inside the GPX deposit zip | **8,093** | `data/raw/ugent/gpx_files.zip` |
 | …of which are GPX | **8,092** | `data/raw/ugent/gpx_files.zip` |
 | Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
 | Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
 | …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |
-<!-- FIGURES:JSON {"charts": 8, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 12, "tour_editions": 98} -->
+<!-- FIGURES:JSON {"charts": 9, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 13, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
-Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is eight charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
+Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is nine charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
 
 | Branch | Held | Missing | Charts |
 |---|---|---|---|
 | Tour history | winners, age, speed for every edition | team depth, prize money per rider | 4 |
 | Pro race corpus | editions and courses, 2017–2023 | everything before 2017 | 2 |
+| Race routes | 203 sampled GPX profiles, shared scale | the other 7,889 files, uncensused | 1 |
 | Kit Index | brands, deals, colours, prices, ownership | most brand images; some team suppliers | 0 |
 | Kit colours | one measured hex per jersey, plus a handful of full palettes | the full Commons crawl | 0 |
 | Team finances | filings identified and registered | parsed accounts for all WorldTeams | 0 |
@@ -705,7 +706,7 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-006** | Course geometry starts 2017; nothing before. | Not closable by licence — documented in `docs/data/ugent-corpus.md`. | accepted limit |
 | **GR-007** | Placements before 2010 not held. | UCI 2010–2020 set fetched, hashed, registered. | open | **closed 2026-12-08** — `DS-006` sha256 `9c2e62ff…`, 3,335,389 placements / 9,749 race-years; placements now 2010–2023 |
 | **GR-008** | No predictive model. | Model trained on held data with a stated error and a null baseline. | open | **closed 2026-12-08** — home-win logistic model: train 2010–17, test 2018–20, Brier 0.2004 vs 0.2116 null (5.3% better), AUC 0.625; card in `docs/analysis/home-wins.md` |
-| **GR-009** | 5 of 42 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | open — 5 executed (A1, A2, B1, B2, F3); 4 executable from held data; 33 blocked with the missing source named row by row in `docs/analysis/catalogue-status.md` |
+| **GR-009** | 6 of 42 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | open — 6 executed (A1, A2, B1, B2, C1 via CH-009, F3); 2 executable from held data (A3, C5); 34 blocked with the missing source named row by row in `docs/analysis/catalogue-status.md` |
 | **GR-010** | Colour spans without a source key are editorial, and nothing enforces how they are drawn. | Chart grammar forbids solid fill without a source key; check enforces it. | open | **closed 2026-12-07** — §11 rule + `qms-check` R11 |
 | **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | open | **closed 2026-12-07** — `team_id` on 5 tables, registry of 72 teams |
 | **GR-012** | No automation for the kit crawl; each pass is manual and partial. | One unattended run of the three Commons categories completes with zero unrecorded skips and writes a manifest row per file. | open |

@@ -1,0 +1,27 @@
+{
+  "id": "DT-013",
+  "path": "data/derived/route-profiles.csv",
+  "recipe": "scripts/route_profiles.py",
+  "inputs": [
+    {
+      "id": "DS-005",
+      "path": "data/raw/ugent/gpx_files.zip"
+    }
+  ],
+  "output_sha256": "151330b9be204fa3bb78a7a3a6c06986881d0153298a577c6da87c2bc6cfe0ed",
+  "rows": 203,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-005)",
+  "chart_payload": {
+    "path": "data/derived/route-profiles.json",
+    "sha256": "f06de322e737478be55fc7ea24af2b198e087cd3e782d95612c2a31862031ade"
+  },
+  "rules": [
+    "every 40th .gpx member of 8092, the same sample as DT-012",
+    "each track is resampled to 101 equally spaced fractions of route length and smoothed over 5 points",
+    "ascent is the sum of positive elevation deltas over the smoothed trace, reported per 100 km",
+    "GPS/DEM elevation, not an organiser's published climb total",
+    "cross-check against DT-012 ascent: median disagreement 1.86% over 202 routes",
+    "skipped 0 routes with no usable elevation"
+  ]
+}

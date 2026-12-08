@@ -1,0 +1,184 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/route-profiles.json';
+
+interface Profile {
+  id: string;
+  km: number;
+  ascent_m: number;
+  m_per_100km: number;
+  max_m: number;
+  series: number[];
+}
+
+const profiles = payload.profiles as Profile[];
+const stats = payload.stats;
+const n = payload.n;
+const POINTS = payload.fractions as number;
+
+// Twelve routes, evenly spaced through the sorted-by-ascent list, so the panel shows
+// the shape of the distribution rather than twelve examples of the same thing.
+const step = (profiles.length - 1) / 11;
+const shown = Array.from({ length: 12 }, (_, i) => profiles[Math.round(i * step)]);
+
+const W = 960;
+const cols = 4;
+const rows = 3;
+const padL = 40;
+const padR = 20;
+const panelW = (W - padL - padR - (cols - 1) * 18) / cols;
+const panelH = 118;
+const panelTop = 52;
+const rowGap = 46;
+const H = panelTop + rows * panelH + (rows - 1) * rowGap + 64;
+
+const yTop = Math.ceil(Math.max(...shown.map((p) => Math.max(...p.series))) / 500) * 500;
+const panelX = (c: number) => padL + c * (panelW + 18);
+const panelY = (r: number) => panelTop + r * (panelH + rowGap);
+const yFor = (v: number, base: number) => base + panelH * (1 - v / yTop);
+
+const shortId = (id: string) => (id.length > 26 ? `${id.slice(0, 25)}…` : id);
+
+const values = shown.map((p) => ({
+  label: p.id,
+  value: `${p.m_per_100km} m per 100 km · ${p.km} km · ${p.ascent_m} m total`,
+}));
+
+const median = stats.median_m_per_100km;
+---
+
+<Base
+  title="How much does a race route climb?"
+  description="Elevation profiles for 203 sampled professional race routes: a median of 1,036 m climbed per 100 km, a flattest tenth under 304, and one route in five above 1,500."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-009 · Routes &amp; parcours</p>
+      <h1>A thousand metres per hundred kilometres, then a long tail.</h1>
+      <p class="lede">
+        The median sampled race route climbs {median.toLocaleString('en-GB')} m for every 100 km it
+        travels. The median hides the sport: the flattest tenth climbs under{' '}
+        {stats.p10_m_per_100km.toLocaleString('en-GB')} m per 100 km and one route in five climbs
+        more than 1,500. Twelve routes, drawn on one shared scale, show what "a race route" actually
+        is — several different things.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-009"
+      data-dt="DT-013"
+      data-source-id="SRC-013"
+      data-licence="CC BY 4.0"
+      data-n={n}
+      kicker={`12 of ${n} profiled routes · one shared elevation scale · ${stats.median_route_km} km median length`}
+      title="Twelve route profiles, from the flattest to the hilliest"
+      source="Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI 10.6084/m9.figshare.24566542 (CC BY 4.0)"
+      sourceUrl="https://doi.org/10.6084/m9.figshare.24566542"
+      licence="CC BY 4.0"
+      n={n}
+      method={`Each route's elevation is resampled to ${POINTS + 1} equally spaced fractions of its length and smoothed over 5 points, then drawn against share of route completed (0–100%), so routes of different lengths compare. All twelve panels share one elevation scale of 0–${yTop.toLocaleString('en-GB')} m: a flat stage really does hug the baseline rather than being stretched to fill its box. The twelve are evenly spaced through all ${n} routes sorted by ascent per 100 km, which is why they read from sprinters' stages at the top to mountain routes at the bottom. Ascent is the sum of positive elevation deltas over the smoothed trace. Cross-checked against DT-012's independently computed ascent: median disagreement 1.86%.`}
+      dataDate="2023-11-15"
+      caveat={`<b>A sample, and a GPS elevation.</b> These are ${n} of 8,092 files, taken as every 40th member in sorted order, so race types appear in whatever proportion the deposit holds them. Elevation comes from consumer GPS corrected against a DEM: good enough to separate a flat stage from an alpine one, not good enough to grade a climb. An organiser's published climb total will differ by a few per cent, usually upward.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Twelve elevation profiles from ${n} sampled routes, on a shared 0 to ${yTop} metre scale. The flattest panel climbs ${shown[0].m_per_100km} metres per 100 kilometres and the hilliest ${shown[shown.length - 1].m_per_100km}. The median across all ${n} routes is ${median} metres per 100 kilometres.`}
+      >
+        <text class="annotation-muted" x={padL} y={26}>
+          elevation (m) · shared scale, 0–{yTop.toLocaleString('en-GB')}
+        </text>
+        <text class="annotation-muted" x={W - padR} y={26} text-anchor="end">
+          left→right: share of route completed · sorted by ascent per 100 km
+        </text>
+
+        {shown.map((p, i) => {
+          const c = i % cols;
+          const r = Math.floor(i / cols);
+          const x0 = panelX(c);
+          const y0 = panelY(r);
+          const w = panelW;
+          const path = p.series
+            .map((v, k) => {
+              const x = x0 + (k * w) / POINTS;
+              return `${k === 0 ? 'M' : 'L'}${x.toFixed(1)},${yFor(v, y0).toFixed(1)}`;
+            })
+            .join(' ');
+          return (
+            <g>
+              <rect x={x0} y={y0} width={w} height={panelH} fill="none" stroke="var(--line-soft)" />
+              <line
+                class="grid"
+                x1={x0}
+                x2={x0 + w}
+                y1={yFor(yTop / 2, y0)}
+                y2={yFor(yTop / 2, y0)}
+              />
+              <path d={`${path} L${(x0 + w).toFixed(1)},${(y0 + panelH).toFixed(1)} L${x0.toFixed(1)},${(y0 + panelH).toFixed(1)} Z`} fill="var(--accent)" opacity="0.12" stroke="none" />
+              <path d={path} fill="none" stroke="var(--accent)" stroke-width="1.6">
+                <title>{`${p.id} · ${p.km} km · ${p.ascent_m} m ascent`}</title>
+              </path>
+              <text class="annotation" x={x0} y={y0 + panelH + 17}>
+                {shortId(p.id)}
+              </text>
+              <text class="annotation-muted" x={x0} y={y0 + panelH + 32}>
+                {p.m_per_100km.toLocaleString('en-GB')} m / 100 km · {p.km} km
+              </text>
+            </g>
+          );
+        })}
+
+        {[1, 0.5, 0].map((t) => (
+          <text x={padL - 8} y={yFor(yTop * t, panelTop) + 4} text-anchor="end">
+            {Math.round(yTop * t).toLocaleString('en-GB')}
+          </text>
+        ))}
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Why one median describes almost no race</h2>
+      </div>
+      <div class="prose">
+        <h3>The distribution is the finding</h3>
+        <p>
+          A single number — {median.toLocaleString('en-GB')} m per 100 km — would suggest a
+          homogeneous calendar. The spread says otherwise: the 10th percentile is{' '}
+          {stats.p10_m_per_100km.toLocaleString('en-GB')} and the 90th is{' '}
+          {stats.p90_m_per_100km.toLocaleString('en-GB')}, a factor of five. Any model of race
+          outcomes that treats "a road race" as one population is averaging across two different
+          sports that happen to share a start line.
+        </p>
+        <h3>Shape, not just totals</h3>
+        <p>
+          Ascent per 100 km says how much a route climbs; the profile says where. The hilliest panels
+          climb late and steeply, which is what a summit finish looks like on paper. The flattest
+          ones wander by a few tens of metres for 200 km, which is what a sprinter's stage looks
+          like — and why a single "difficulty" score for the calendar is nearly meaningless.
+        </p>
+        <h3>What would falsify it</h3>
+        <p>
+          An organiser's published climb totals for the same routes, compared against these, would
+          test the DEM correction. If the ordering held but the levels shifted, the shape finding
+          stands and the absolute figures do not. Those totals are not in this deposit.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/">All charts →</a>
+    </div>
+  </div>
+</Base>

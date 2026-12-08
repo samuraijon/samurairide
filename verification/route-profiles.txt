@@ -1,0 +1,11 @@
+# C1 elevation profiles — route-profiles.json
+
+routes profiled      203 (skipped 0: no usable elevation)
+sample               every 40th .gpx member of 8092
+median ascent         1036 m per 100 km
+p10 / p90             304 / 1742 m per 100 km
+share over 1,500      20.2%
+median route length   148.5 km
+
+cross-check vs DT-012 ascent: median disagreement 1.86% over 202 routes
+sha256 151330b9be204fa3bb78a7a3a6c06986881d0153298a577c6da87c2bc6cfe0ed  (route-profiles.csv, the registered table)
