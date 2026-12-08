@@ -130,3 +130,55 @@ have no route starting there and say so.
 
 **Checks run:** `bun run qms:release` exit 0 — 101 pages, 18,372 internal links with 0 broken,
 a11y structural clean, 38 controlled documents matched both ways, 11 routes and 7 climbs plotted.
+
+## 2026-12-08 — P4 place rollout, P5 cost/photo gates, and the first real render pass
+
+**What changed.** Calpe became a full destination: the Ajuntament's vector leaflet (S-014) gave
+ten official route figures, four of which (R01, R02, R07, R10) now have cards and a base; the
+Calpe and Altea bases and an Alicante-station climate record (S-017, labelled as the nearest
+published AEMET station, 81 m) were added. Girona gained two cards from the Catalan Tourist
+Board (S-013): the 91 km / 1,519 m Els Àngels loop and the 99.6 km / 1,613 m Costa Brava ride.
+The remaining six Calpe routes and the other Girona brochure rides are recorded in
+`_rejections.json` as `no-extract`, not plotted or guessed.
+
+At P5 the destination page now renders `CostReceipt` — the daily band split into bed 49%, food
+32%, snacks/entries 8% and local transport 11%, explicitly modelled from the site's own cost
+guide, with the seven assumptions — instead of two plain stats. Base maps accept `rings` and
+draw 15/35/60 km circles. `scripts/check-photos.mjs` is now `qms:photos` inside
+`qms:release`: it checks declared photos exist, carry author/licence/source, and use an
+allowed licence.
+
+**First render pass — defects found and fixed, not assumed away.**
+
+The built site was served with `astro preview` on the preview port (the dev server returned
+504 for Leaflet's on-demand chunk, which made every map look blank; the built bundle renders
+it). Playwright loaded the index, a destination brief, a base dossier and a route page at
+1440×900 and 390×844, saved viewport screenshots, and the images were read before any fix.
+
+| Defect seen in the screenshot | Cause | Fix |
+|---|---|---|
+| Far de Formentor's terrain map showed Kenya/Menorca-scale country and no route line | geometry is `[lng, lat]`, but RouteTerrain passed it to `L.latLng(lat, lng)` | corrected the destructuring and added the missing Leaflet + MapLibre stylesheets; panes regained their `z-index`, so the overlay is above the basemap |
+| Map canvas (1.2× its container by design) painted over the elevation chart and caption | the terrain map container had no clipping or stacking context | `position:relative; z-index:0; overflow:hidden` on `.route-terrain-map` |
+| Index photo credit sat behind the “Wuling, Taiwan” pill at 390 px | credit had no reserved width and the pill is corner-absolute | `.hero-credit` with a 7 rem reserve below 700 px; credit now wraps clear of the pill |
+| In-page links landed under the sticky header | no scroll offset for sticky navigation | `scroll-margin-top: calc(var(--header-h) + 1rem)` on `[id]` |
+| Cost receipt's “Food and coffee” white label was borderline at 0.7 rem | #4a7ebb fills sat under 4.5:1 for small text | darkened the segment to #3f6fa6 |
+
+After the fixes the same four page types were re-rendered at both widths. The maps show the
+Mallorcan route line, the chart and caption are no longer covered, the receipt and legend are
+fully visible under the header, and the index credit and pill do not collide. No page-level
+horizontal overflow remained; the only elements wider than the viewport are MapLibre's
+intentionally padded panes inside clipped map containers.
+
+**Gate result.** `bun run qms:release` exit 0: 14 active sources (3 pending for unpublished
+places), 14/14 registered sources cited, 54 content files, 16 declared photos with valid
+licences and files, 110 pages built, 20,344 internal links across 108 pages with 0 broken,
+structural a11y clean (174 images, 14 controls), 38 controlled documents, 3 NCs with 0 open.
+
+**What is not done, dated 2026-12-08.** No Calpe climb is plotted (no measured profile);
+Calpe traffic is absent because the leaflet publishes no traffic counts; six Calpe and the
+remaining Girona routes have no extract that passes the 5% gate; `/when/` and
+`/riding-weather/` still resolve as pages because one-hop 301s need the host; P5's access
+schematic, climb scatter, OG route cards and then/now pairs are not built (the scatter is on
+hold until 20 verified profiles, then/now needs ridden photographs); P6's OCR and Échappée
+import need the scans and the URL/licence decision; P7/P8 need hosting and ad/affiliate
+accounts; R-16's font licence is unconfirmed; no stay, field note or ridden line exists.
