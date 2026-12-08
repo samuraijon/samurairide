@@ -1,0 +1,131 @@
+---
+import fs from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import { linear } from '../../lib/svg';
+
+const rows = fs.readFileSync('data/derived/deal-survival.csv', 'utf8').trim().split('\n').slice(1).map((l) => {
+  const [t, risk, ev, cens, s, lo, hi] = l.split(',');
+  return { t: +t, risk: +risk, ev: +ev, cens: +cens, s: +s, lo: +lo, hi: +hi };
+});
+
+const W = 960;
+const M = { l: 58, r: 24, t: 26 };
+const H = 360;
+const tMax = Math.ceil(Math.max(...rows.map((r) => r.t)));
+const xT = linear(0, tMax, M.l, W - M.r);
+const yS = linear(0, 1, H - 56, M.t);
+
+let line = `M${xT.at(0).toFixed(1)} ${yS.at(1).toFixed(1)}`;
+let prev = 1;
+for (const r of rows.slice(1)) {
+  line += ` L${xT.at(r.t).toFixed(1)} ${yS.at(prev).toFixed(1)} L${xT.at(r.t).toFixed(1)} ${yS.at(r.s).toFixed(1)}`;
+  prev = r.s;
+}
+const fwd = rows.map((r) => `${xT.at(r.t).toFixed(1)} ${yS.at(r.lo).toFixed(1)}`).join(' L');
+const back = [...rows].reverse().map((r) => `${xT.at(r.t).toFixed(1)} ${yS.at(r.hi).toFixed(1)}`).join(' L');
+const bandPath = `M${xT.at(0).toFixed(1)} ${yS.at(1).toFixed(1)} L${fwd} L${back} Z`;
+
+const med = rows.find((r) => r.s <= 0.5);
+const at5 = rows.filter((r) => r.t <= 5).at(-1)?.s ?? 1;
+const values = rows.map((r) => ({
+  label: `after ${r.t} year${r.t === 1 ? '' : 's'} · at risk ${r.risk}`,
+  value: `${(r.s * 100).toFixed(0)}% still running (95% ${(r.lo * 100).toFixed(0)}–${(r.hi * 100).toFixed(0)}%)`,
+}));
+---
+
+<Base
+  title="How long does a kit deal last?"
+  description="Kaplan–Meier survival of 102 professional cycling clothing contracts, 2003–2026, with deals still running right-censored at 2026."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-004 · Clothing &amp; money</p>
+      <h1>Half of all kit deals are over within three years.</h1>
+      <p class="lede">
+        A cycling clothing contract is usually shorter than the rider it dresses. Of 102 deals
+        traced to a start and an end, 37 have not ended yet — and those are the ones that make
+        this a survival curve rather than a list of durations.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-004"
+      data-dt="DT-004"
+      data-source-id="SRC-010"
+      data-licence="owner-authored (SRC-010)"
+      data-n="102"
+      kicker="2003–2026 · 102 deals · 37 still running"
+      title="Probability a kit deal is still in place, by years since it began"
+      source="Kit Index, owner-built (SRC-010): 70 men's deals and 32 women's deals, each with a start year and an end year"
+      sourceUrl="https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU"
+      licence="owner-authored (SRC-010)"
+      n={102}
+      method={`Kaplan–Meier, event = the deal ended before 2026; a deal still running in 2026 is right-censored at 2026 and contributes exposure without an event. Band is a Greenwood 95% interval. Durations are end year minus start year, so a contract recorded 2019→2023 counts as 4 years. Median survival: ${med ? `${med.t} years` : 'not reached'}.`}
+      dataDate="2026-12-07"
+      caveat={`<b>This is a survival curve, not a churn rate.</b> Right-censoring is the whole point: 37 of 102 deals have not finished, and dropping them would bias the estimate downwards. Ten of the 102 carry an uncertainty flag on their start or end year, so the curve is a best reading of the sourced record rather than a measured truth.`}
+      values={values}
+    >
+      <svg class="chart-svg" viewBox={`0 0 ${W} ${H + 60}`} role="img"
+        aria-label={`Kaplan-Meier curve of kit deal survival: ${(at5 * 100).toFixed(0)} percent of deals are still running after five years.`}>
+        {[0, 0.25, 0.5, 0.75, 1].map((g) => (
+          <g>
+            <line class="grid" x1={M.l} x2={W - M.r} y1={yS.at(g)} y2={yS.at(g)} />
+            <text x={M.l - 10} y={yS.at(g) + 4} text-anchor="end">{Math.round(g * 100)}%</text>
+          </g>
+        ))}
+        <path d={bandPath} fill="var(--ink)" opacity="0.10" stroke="none" />
+        <path d={line} fill="none" stroke="var(--ink)" stroke-width="2" />
+        <line class="axis" x1={M.l} x2={W - M.r} y1={H - 56} y2={H - 56} />
+        <text class="axis-title" x={M.l} y={M.t - 8}>Share of deals still running</text>
+        <text class="axis-title" x={W - M.r} y={H - 30} text-anchor="end">Years since the deal began</text>
+        {Array.from({ length: tMax + 1 }, (_, i) => i).map((t) => (
+          <text x={xT.at(t)} y={H - 38} text-anchor="middle">{t}</text>
+        ))}
+        {med && (
+          <g>
+            <line x1={xT.at(med.t)} x2={xT.at(med.t)} y1={yS.at(0.5)} y2={H - 56} stroke="var(--ink)" stroke-dasharray="3 3" opacity="0.6" />
+            <text class="annotation" x={xT.at(med.t) + 8} y={yS.at(0.5) - 8}>median {med.t} years</text>
+          </g>
+        )}
+      </svg>
+
+      <div style="padding:0 26px 8px">
+        <table class="risk-table">
+          <caption>Deals at risk, by years elapsed</caption>
+          <thead><tr><th>Years</th><th>At risk</th><th>Ended</th><th>Still running</th></tr></thead>
+          <tbody>
+            {rows.filter((r) => Number.isInteger(r.t) && r.t <= 12).map((r) => (
+              <tr><td>{r.t}</td><td>{r.risk}</td><td>{r.ev}</td><td>{r.cens}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What would change this reading?</h2>
+      </div>
+      <div class="prose">
+        <h3>Contracts are short because the money is annual</h3>
+        <p>
+          Kit deals are typically two to four seasons, renewed or lost on the strength of a
+          season's exposure. A curve that falls this fast is the signature of annual budgeting,
+          not of dissatisfaction.
+        </p>
+        <h3>What would falsify it</h3>
+        <p>
+          A record that systematically misses renewals would show the same shape as real churn.
+          The check is internal: 37 deals are still open in 2026, so the curve cannot be produced
+          by truncation alone.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

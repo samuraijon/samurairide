@@ -1,0 +1,135 @@
+---
+import fs from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import { linear } from '../../lib/svg';
+
+const csv = fs.readFileSync('data/derived/colour-share.csv', 'utf8').trim().split('\n').slice(1).map((l) => {
+  const [sex, season, colour, teams, total, share, sourced] = l.split(',');
+  return { sex, season: +season, colour, teams: +teams, total: +total, share: +share, sourced: +sourced };
+});
+
+const HEX: Record<string, string> = {
+  black: '#111111', navy: '#1f2f5c', blue: '#0a66c2', green: '#1a9a3a', white: '#e9e9e9',
+  grey: '#9a9a9a', red: '#e1251b', pink: '#f06aa5', purple: '#7b3fa0', yellow: '#ffd200',
+  orange: '#f58a00', brown: '#8a5a33', 'light blue': '#7fb3e0', silver: '#b9bec4', turquoise: '#1fb6c9',
+};
+
+const totals: Record<string, number> = {};
+for (const r of csv) totals[r.colour] = (totals[r.colour] ?? 0) + r.teams;
+const top = Object.entries(totals).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([c]) => c);
+
+const seasons = [...new Set(csv.map((r) => r.season))].sort((a, b) => a - b);
+const s0 = Math.min(...seasons), s1 = Math.max(...seasons);
+const W = 960, M = { l: 58, r: 190, t: 26 }, H = 400;
+const xS = linear(s0, s1, M.l, W - M.r);
+const maxShare = Math.max(...csv.map((r) => r.share));
+const yS = linear(0, Math.ceil(maxShare * 10) / 10, H - 60, M.t);
+
+const series = top.map((colour) => {
+  const mk = (sex: string) => {
+    const pts = csv.filter((r) => r.colour === colour && r.sex === sex).sort((a, b) => a.season - b.season);
+    return pts.length < 2 ? '' : pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xS.at(p.season).toFixed(1)} ${yS.at(p.share).toFixed(1)}`).join(' ');
+  };
+  return { colour, hex: HEX[colour.toLowerCase()] ?? '#888888', men: mk('men'), women: mk('women') };
+});
+
+const last = (sex: string) => {
+  const y = Math.max(...csv.filter((r) => r.sex === sex).map((r) => r.season));
+  const row = csv.filter((r) => r.sex === sex && r.season === y).sort((a, b) => b.teams - a.teams)[0];
+  return { year: y, colour: row.colour, teams: row.teams, total: row.total };
+};
+const menNow = last('men'), womenNow = last('women');
+const editorial = csv.filter((r) => r.season === s1);
+const values = series.map((s) => ({
+  label: `${s.colour} · seasons as dominant colour`,
+  value: `${totals[s.colour]} team-seasons across men and women`,
+}));
+---
+
+<Base
+  title="Colour of the peloton, 2010–2026"
+  description="Share of WorldTour teams whose main jersey colour was each colour, by season, from the Kit Index's cited kit records."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-005 · Clothing &amp; colour</p>
+      <h1>Navy leads, but never by much — and the field is thin.</h1>
+      <p class="lede">
+        Among men's teams the largest single share in any season is
+        30% (Blue, 2013, 10 teams recorded),
+        and the colours below trade places slowly. Where the recorded field is small — women's
+        teams before 2020, three teams in 2017 — one team's kit looks like a trend,
+        which is a property of the record and not of the peloton.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-005"
+      data-dt="DT-004"
+      data-source-id="SRC-010"
+      data-licence="owner-authored (SRC-010)"
+      data-n="121"
+      kicker="2010–2026 · 121 colour records · men solid, women dashed"
+      title="Share of teams with each dominant jersey colour, by season"
+      source="Kit Index colour records (SRC-010): dominant jersey colour per team-season, 21 men's and 14 women's teams"
+      sourceUrl="https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU"
+      licence="owner-authored (SRC-010)"
+      n={121}
+      method="Each colour record is a start–end span with a dominant colour; spans are expanded to seasons and the share is that colour's count over the teams with a recorded colour that season. Solid lines are men's teams, dashed are women's. Only colours with two or more recorded seasons are drawn."
+      dataDate="2026-12-07"
+      caveat={`<b>Coverage is not the full peloton.</b> In ${s1}, ${menNow.total} of 21 men's teams and ${womenNow.total} of 14 women's teams have a recorded colour, so a share is of the teams recorded, not of the field. Spans with no source key are editorial in the original index; this chart does not distinguish them, which is a known gap (GR-010).`}
+      values={values}
+    >
+      <svg class="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img"
+        aria-label={`Colour share over time. In ${menNow.year} the most common men's colour was ${menNow.colour}, ${menNow.teams} of ${menNow.total} teams.`}>
+        {[0, 0.1, 0.2, 0.3, 0.4].filter((g) => g <= Math.ceil(maxShare * 10) / 10).map((g) => (
+          <g>
+            <line class="grid" x1={M.l} x2={W - M.r} y1={yS.at(g)} y2={yS.at(g)} />
+            <text x={M.l - 10} y={yS.at(g) + 4} text-anchor="end">{Math.round(g * 100)}%</text>
+          </g>
+        ))}
+        {seasons.filter((s) => s % 2 === 0).map((s) => (
+          <text x={xS.at(s)} y={H - 38} text-anchor="middle">{s}</text>
+        ))}
+        <line class="axis" x1={M.l} x2={W - M.r} y1={H - 60} y2={H - 60} />
+        <text class="axis-title" x={M.l} y={M.t - 8}>Share of recorded teams</text>
+        <text class="axis-title" x={W - M.r} y={H - 16} text-anchor="end">Season</text>
+
+        {series.map((s) => (
+          <g>
+            {s.men && <path d={s.men} fill="none" stroke={s.hex} stroke-width="2.4" />}
+            {s.women && <path d={s.women} fill="none" stroke={s.hex} stroke-width="2" stroke-dasharray="5 4" opacity="0.85" />}
+            <text x={W - M.r + 12} y={yS.at(csv.filter((r) => r.colour === s.colour).at(-1)?.share ?? 0) + 4}
+              fill={s.hex} font-size="12">{s.colour}</text>
+          </g>
+        ))}
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What would change this reading?</h2>
+      </div>
+      <div class="prose">
+        <h3>Colour is a brand asset, not a design choice</h3>
+        <p>
+          A team's colour carries its sponsors. Changing it costs recognition, which is why the
+          lines move in steps rather than drifting: a kit change is a decision, taken once, and
+          usually with a new clothing supplier.
+        </p>
+        <h3>What would falsify it</h3>
+        <p>
+          If colours changed every season, the lines would be noise. They are not, but the
+          coverage is thin before 2016 — a fuller source could move the early years and leave the
+          recent reading intact.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
