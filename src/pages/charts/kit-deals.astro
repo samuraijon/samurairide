@@ -129,3 +129,37 @@ const values = rows.map((r) => ({
     </div>
   </section>
 </Base>
+
+<style>
+  .risk-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 28px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .risk-table caption {
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 10px;
+  }
+  .risk-table th {
+    text-align: right;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .risk-table td {
+    text-align: right;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .risk-table th:first-child,
+  .risk-table td:first-child {
+    text-align: left;
+  }
+</style>
