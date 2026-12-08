@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 11 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
+> **QMS-DOC-001** · rev 12 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -22,6 +22,7 @@
 | 9 | 2026-12-07 | §26 kit image archive: store the file, not just the hex | Primary colour alone cannot answer a secondary-colour question | CR-005 |
 | 10 | 2026-12-07 | §27 status by branch, §28 gap register | The plan described intent; nothing stated what is actually held | CR-006, AUD-004 |
 | 10.1 | 2026-12-07 | §27 figures generated; GR-013–015 added after AUD-004 | AUD-004 found three wrong counts and three missing gaps | AUD-004 |
+| 12 | 2026-12-08 | Gate rule 12; GR-016 recorded from a rendered-page review | Shipping CH-004 and CH-005 exposed copy and layout defects that a passing build could not see | NC-006, CA-007 |
 | 11 | 2026-12-07 | GR-003/004/005/010/011 closed; two charts published; §11 editorial-fill rule | Gap closure after AUD-004 | AUD-004, CR-007 |
 
 ---
@@ -695,5 +696,6 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-013** | **§21 R0–R5 is absent from this register.** The 840-page restoration — remote, deposit re-acquisition, route pipeline with its 0.40 km median tolerance, page rebuild, curation, gates — has no entry, so "all gaps closed" could read as true with the rebuild untouched. | R0–R5 each have a completion artefact: R0 a push, R2 a route table passing the tolerance, R3 pages that build. | open |
 | **GR-014** | Raw data has no mirror off this worktree (`§22`, `CA-005`). The original loss was uncommitted work; the mirror is still unbuilt. | A raw file deleted from the worktree is restored from the mirror and its sha256 matches the register. | open |
 | **GR-015** | The PCS licence question (`§19.5`) is untracked, and GR-007 depends on it: the 2010–2020 set covers 2010–2020, while pre-2010 placements need either that route or a licence decision. | A recorded decision — licensed, or explicitly out of scope — with a date and a reason. | open |
+| **GR-016** | Page copy and the charts index can lag the chart register: `/` and `/charts/` still said "Three charts" after five existed, and a build that exits 0 cannot see it. | `qms-check` rule 12 fails when a registered chart has no card on `/charts/`. | open | **closed 2026-12-08** — R12 in the gate; `NC-006` logged |
 
 **Ordering rule.** GR-004 and GR-005 come first: they convert 22 held tables into visible output and are the only gaps whose closure is purely local. GR-011 comes second because every subsequent join depends on it. GR-007 and GR-002 need the network and can wait behind them.
