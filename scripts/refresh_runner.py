@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Refresh runner - QMS PR-008 / GR-017.
+
+Rule 13 catches a stale source at build time; this is the thing that goes and
+looks. It does not silently overwrite the register: a re-fetched file whose bytes
+differ from the recorded sha256 is recorded as DRIFT and left for a person, because
+a changed page is not automatically the same fact.
+
+Usage
+    python3 scripts/refresh_runner.py --plan          # what is due, and how it would be fetched
+    python3 scripts/refresh_runner.py --run           # fetch every due HTTP source, pace 1.5 s
+    python3 scripts/refresh_runner.py --run --limit 1 # one fetch, for a smoke test
+    python3 scripts/refresh_runner.py --run --apply   # also move last_verified/next_due on a match
+
+Every run appends to qms/records/refresh-runs.csv. Nothing is written to the
+register unless --apply is passed AND the bytes match the recorded hash: updating
+a verification date for a file that changed would be a lie with a timestamp.
+
+Strategies
+    http    re-fetch the URL, hash the body, compare with the register row's sha256
+    manual  a human re-runs the ingestion script (a 727 MB deposit, an API batch,
+            a Commons category walk); listed in --plan so it cannot be forgotten
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import hashlib
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REGISTER = ROOT / "data/register.csv"
+RUNS = ROOT / "qms/records/refresh-runs.csv"
+PACE_SECONDS = 1.5
+UA = "samurai-ride-refresh/1.0 (QMS PR-008; +https://github.com/samuraijon/samuraibike)"
+
+# Only sources whose *bytes* are the artefact can be compared by hash. A Wikipedia
+# page is fetched to detect drift, not to prove the old bytes were wrong.
+HTTP_SOURCES = {
+    "SRC-001": "Wikipedia list of Tour winners - the page behind DS-001",
+    "SRC-003": "Wikipedia 2025 Tour de France - the as-ran distance source",
+    "SRC-004": "Wikipedia 2026 Tour de France - the as-ran distance source",
+}
+
+MANUAL_NOTES = {
+    "SRC-002": "Wikidata API batch; re-run scripts/build_tour_data.py",
+    "SRC-005": "Companies House filing; read in the browser",
+    "SRC-006": "NBB consultation; read in the browser",
+    "SRC-007": "UCI regulation PDF; re-download and re-read the cited articles",
+    "SRC-008": "Wikimedia Commons categories; paced crawl, GR-012",
+    "SRC-009": "owner-authored artefact; ask the owner",
+    "SRC-010": "owner-authored artefact; ask the owner",
+    "SRC-011": "journal article; check for correction or retraction",
+    "SRC-012": "727 MB deposit; re-fetch by doi and re-run scripts/uci_placements.py",
+}
+
+
+def load_register() -> list[dict]:
+    with open(REGISTER, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def due_rows(today: dt.date) -> list[dict]:
+    INTERVALS = {"R1": 31, "R2": 92, "R3": 366}
+    out = []
+    for row in load_register():
+        grade = (row.get("refresh_grade") or "").strip()
+        if grade == "R4" or row.get("kind") == "derived":
+            continue
+        last = (row.get("last_verified") or "").strip()
+        if not last:
+            continue
+        due = (row.get("next_due") or "").strip()
+        due_date = dt.date.fromisoformat(due) if due else (
+            dt.date.fromisoformat(last) + dt.timedelta(days=INTERVALS[grade])
+        )
+        if due_date <= today:
+            out.append({**row, "due": due_date.isoformat()})
+    return out
+
+
+def strategy(source_id: str) -> tuple[str, str]:
+    if source_id in HTTP_SOURCES:
+        return "http", HTTP_SOURCES[source_id]
+    return "manual", MANUAL_NOTES.get(source_id, "no fetch route registered")
+
+
+def fetch(url: str) -> tuple[int, int, str]:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=45) as res:
+        body = res.read()
+        return res.status, len(body), hashlib.sha256(body).hexdigest()
+
+
+def append_run(rows: list[dict]) -> None:
+    new = not RUNS.exists()
+    RUNS.parent.mkdir(parents=True, exist_ok=True)
+    with open(RUNS, "a", encoding="utf-8", newline="") as fh:
+        fields = ["run_at", "id", "url", "strategy", "http_status", "bytes", "sha256", "register_sha256", "result", "note"]
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        if new:
+            writer.writeheader()
+        writer.writerows(rows)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--plan", action="store_true")
+    ap.add_argument("--run", action="store_true")
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--all", action="store_true", help="treat every non-R4 row as due (audit/smoke test)")
+    args = ap.parse_args()
+
+    today = dt.date.today()
+    due = due_rows(today)
+    if args.all:
+        due = [{**r, "due": r.get("next_due") or r.get("last_verified", "")}
+               for r in load_register()
+               if (r.get("refresh_grade") or "") != "R4" and r.get("kind") != "derived"]
+
+    # A source row often carries no hash of its own: the bytes belong to the
+    # retrieval it produced. Compare against that row rather than calling it unhashed.
+    by_id = {r["id"]: r for r in load_register()}
+    HASH_FALLBACK = {"SRC-001": "DS-001"}
+
+    def expected_hash(row: dict) -> str:
+        own = (row.get("sha256") or "").strip()
+        if own:
+            return own
+        return (by_id.get(HASH_FALLBACK.get(row["id"], ""), {}).get("sha256") or "").strip()
+
+    if args.plan or not args.run:
+        print(f"refresh runner - {today.isoformat()} - {len(due)} row(s) due\n")
+        for row in due:
+            kind, note = strategy(row["id"])
+            print(f"  {row['id']:8s} {row['refresh_grade']}  due {row['due']}  {kind:6s} {note}")
+        if not due:
+            print("  nothing due")
+        return 0
+
+    runs = []
+    fetched = 0
+    drift = 0
+    for row in due:
+        kind, note = strategy(row["id"])
+        if kind != "http":
+            runs.append({
+                "run_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "id": row["id"], "url": row["url"], "strategy": kind, "http_status": "",
+                "bytes": "", "sha256": "", "register_sha256": row.get("sha256", ""),
+                "result": "manual", "note": note,
+            })
+            continue
+        if args.limit and fetched >= args.limit:
+            continue
+        try:
+            status, size, digest = fetch(row["url"])
+            want = expected_hash(row)
+            match = bool(want) and digest == want
+            result = "match" if match else ("drift" if want else "unhashed")
+            if result == "drift":
+                drift += 1
+            runs.append({
+                "run_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "id": row["id"], "url": row["url"], "strategy": kind, "http_status": status,
+                "bytes": size, "sha256": digest, "register_sha256": want,
+                "result": result, "note": note,
+            })
+            fetched += 1
+            print(f"  {row['id']}: HTTP {status}, {size} bytes, {result}")
+        except Exception as exc:  # network failure is a recorded result, not a crash
+            runs.append({
+                "run_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "id": row["id"], "url": row["url"], "strategy": kind, "http_status": "",
+                "bytes": "", "sha256": "", "register_sha256": row.get("sha256", ""),
+                "result": "error", "note": str(exc)[:180],
+            })
+            print(f"  {row['id']}: error {exc}")
+        time.sleep(PACE_SECONDS)
+
+    append_run(runs)
+    print(f"\n{len(runs)} row(s) recorded in {RUNS.relative_to(ROOT)}; {fetched} fetched, {drift} drifted")
+    if drift:
+        print("DRIFT: a hash changed. Re-derive the affected tables and let a person approve the new hash.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

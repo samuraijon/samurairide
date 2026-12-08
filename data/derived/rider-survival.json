@@ -1,0 +1,116 @@
+{
+ "n": 51861,
+ "censored": 9649,
+ "events": 42212,
+ "median_years": 2,
+ "max_duration": 11,
+ "window": "2010-2020",
+ "step": [
+  {
+   "t": 1,
+   "s": 0.58568,
+   "lo": 0.58144,
+   "hi": 0.58992,
+   "at_risk": 51861,
+   "events": 21487,
+   "censored": 2650
+  },
+  {
+   "t": 2,
+   "s": 0.42758,
+   "lo": 0.42323,
+   "hi": 0.43193,
+   "at_risk": 27724,
+   "events": 7484,
+   "censored": 1363
+  },
+  {
+   "t": 3,
+   "s": 0.33867,
+   "lo": 0.33443,
+   "hi": 0.34292,
+   "at_risk": 18877,
+   "events": 3925,
+   "censored": 1065
+  },
+  {
+   "t": 4,
+   "s": 0.27312,
+   "lo": 0.26904,
+   "hi": 0.2772,
+   "at_risk": 13887,
+   "events": 2688,
+   "censored": 1146
+  },
+  {
+   "t": 5,
+   "s": 0.22237,
+   "lo": 0.21845,
+   "hi": 0.22629,
+   "at_risk": 10053,
+   "events": 1868,
+   "censored": 744
+  },
+  {
+   "t": 6,
+   "s": 0.17551,
+   "lo": 0.17179,
+   "hi": 0.17923,
+   "at_risk": 7441,
+   "events": 1568,
+   "censored": 454
+  },
+  {
+   "t": 7,
+   "s": 0.13619,
+   "lo": 0.13271,
+   "hi": 0.13967,
+   "at_risk": 5419,
+   "events": 1214,
+   "censored": 371
+  },
+  {
+   "t": 8,
+   "s": 0.10809,
+   "lo": 0.10483,
+   "hi": 0.11136,
+   "at_risk": 3834,
+   "events": 791,
+   "censored": 340
+  },
+  {
+   "t": 9,
+   "s": 0.08378,
+   "lo": 0.08073,
+   "hi": 0.08683,
+   "at_risk": 2703,
+   "events": 608,
+   "censored": 252
+  },
+  {
+   "t": 10,
+   "s": 0.05746,
+   "lo": 0.05472,
+   "hi": 0.0602,
+   "at_risk": 1843,
+   "events": 579,
+   "censored": 283
+  },
+  {
+   "t": 11,
+   "s": 0.05746,
+   "lo": 0.05472,
+   "hi": 0.0602,
+   "at_risk": 981,
+   "events": 0,
+   "censored": 981
+  }
+ ],
+ "caveats": [
+  "A rider whose last recorded year is 2020 is right-censored: the career is at least as long as observed, not over.",
+  "A rider who first appears in 2010 is left-truncated: the career may have begun before the window, so the curve understates how long careers last.",
+  "Identity is (fullname, country) because the deposit carries no rider id; nationality changes and name variants split one rider into two, and same-name compatriots merge.",
+  "One appearance is not necessarily one season: a rider who raced once in 2013 and never again may have retired, switched discipline, or simply not been in this file.",
+  "Road rows only; a rider who moved to track or cyclocross looks like a retirement here."
+ ]
+}

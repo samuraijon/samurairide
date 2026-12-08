@@ -69,7 +69,7 @@ const values = rows.map((r) => ({
       data-source-id="SRC-011"
       data-licence="cited figures (SRC-011) + CC BY-SA 4.0 (DT-001)"
       data-n="98"
-      kicker="1903–2026 · 98 editions · two published asymptotes"
+      kicker={`1903–2026 · 98 editions · Tour median 2009–26 ${medAfter.toFixed(2)} km/h`}
       title="Tour winner speed, against the published era plateaus"
       source="El Helou, Berthelot, Thibault, Tafflet, Nassif, Campion, Hermine & Toussaint (2010), Journal of Sports Sciences 28(7):789–796, DOI 10.1080/02640411003739654"
       sourceUrl="https://doi.org/10.1080/02640411003739654"
@@ -96,18 +96,20 @@ const values = rows.map((r) => ({
         <text class="axis-title" x={M.l} y={y.at(46) - 14}>Winning speed (km/h)</text>
 
         <line class="grid" x1={x.at(2008)} x2={x.at(2008)} y1={y.at(22)} y2={y.at(46)} stroke-dasharray="2 5" />
-        <text class="annotation-muted" x={x.at(2008) + 8} y={y.at(45.2)}>study ends 2008</text>
+        <text class="annotation-muted" x={x.at(2008) + 6} y={y.at(22) - 8}>study ends 2008</text>
 
         <line class="trend" x1={x.at(1960)} x2={x.at(1992)} y1={y.at(37.85)} y2={y.at(37.85)} stroke-dasharray="7 5" />
-        <text class="annotation-muted" x={x.at(1960) + 4} y={y.at(37.85) - 8}>37.85 · published plateau, 1960–1992</text>
-
         <line class="trend" x1={x.at(1993)} x2={x.at(2008)} y1={y.at(40.26)} y2={y.at(40.26)} stroke-dasharray="7 5" />
-        <text class="annotation-muted" x={x.at(1993) + 4} y={y.at(40.26) - 8}>40.26 · published plateau, 1993–2008</text>
-
         <line class="axis" x1={x.at(2009)} x2={x.at(2026)} y1={y.at(medAfter)} y2={y.at(medAfter)} stroke-dasharray="1 4" />
-        <text class="annotation" x={x.at(2026)} y={y.at(medAfter) + 18} text-anchor="end">
-          2009–2026 median {medAfter.toFixed(2)}
-        </text>
+
+        <g>
+          <line class="trend" x1={x.at(1908)} x2={x.at(1930)} y1={y.at(44.9)} y2={y.at(44.9)} stroke-dasharray="7 5" />
+          <text class="annotation-muted" x={x.at(1932)} y={y.at(44.9) + 4}>published plateau 1960–1992 · 37.85 km/h</text>
+          <line class="trend" x1={x.at(1908)} x2={x.at(1930)} y1={y.at(43.6)} y2={y.at(43.6)} stroke-dasharray="7 5" />
+          <text class="annotation-muted" x={x.at(1932)} y={y.at(43.6) + 4}>published plateau 1993–2008 · 40.26 km/h</text>
+          <line class="axis" x1={x.at(1908)} x2={x.at(1930)} y1={y.at(42.3)} y2={y.at(42.3)} stroke-dasharray="1 4" />
+          <text class="annotation-muted" x={x.at(1932)} y={y.at(42.3) + 4}>Tour winners 2009–2026 · median {medAfter.toFixed(2)} km/h</text>
+        </g>
 
         {rows.map((r) => (
           <circle

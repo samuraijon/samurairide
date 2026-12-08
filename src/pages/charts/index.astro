@@ -5,12 +5,12 @@ import { summary } from '../../lib/tour';
 
 <Base
   title="Charts"
-  description="Seven charts: four on Tour de France history, two on cycling kit, one on home advantage across professional races. Each with source, licence, sample size and method."
+  description="Eight charts: four on Tour de France history, two on cycling kit, one on home advantage across professional races, one on rider career survival. Each with source, licence, sample size and method."
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Release 01 · Tour history · Kit Index</p>
-      <h1>Seven charts, and the ones we cannot draw yet.</h1>
+      <h1>Eight charts, and the ones we cannot draw yet.</h1>
       <p class="lede">
         Release 1 is deliberately small. These are the charts the held data supports end to end:
         a licensed source, a documented inclusion rule, a reproducible derivation and a stated
@@ -89,6 +89,20 @@ import { summary } from '../../lib/tour';
           </div>
         </a>
 
+        <a class="card" href="/charts/rider-survival/">
+          <span class="num">CH-008</span>
+          <h3>How long does a road career last?</h3>
+          <p>
+            Kaplan–Meier over 51,861 riders in the 2010–2020 window. Median observed career:
+            two seasons. Nine thousand six hundred are still active, and censoring is what keeps
+            that from being a guess.
+          </p>
+          <div class="card-foot">
+            <span class="big">2<small> years · median observed career</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
         <a class="card" href="/charts/home-wins/">
           <span class="num">CH-007</span>
           <h3>Do locals win local races?</h3>
@@ -114,10 +128,10 @@ import { summary } from '../../lib/tour';
       <div class="card-grid">
         <div class="card is-blocked">
           <span class="num">Blocked</span>
-          <h3>Career survival</h3>
+          <h3>Men vs women prize money</h3>
           <p>
-            Needs every rider-season, including riders who never won, so that censoring is
-            defined. The winners table has none of them. Unblocks with UGent 2017–23 (CC BY 4.0).
+            Needs a dated prize schedule per race and year. The UCI regulations fix the mechanism
+            and some totals, but the per-race scales are published by organisers, not in bulk.
           </p>
         </div>
         <div class="card is-blocked">

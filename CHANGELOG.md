@@ -2,6 +2,39 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 18 — 2026-12-08
+
+**Published.** `CH-008` How long does a road career last? Kaplan–Meier over 51,861 riders in the
+2010–2020 window: median observed career 2 years, 9,649 right-censored at 2020. Left truncation,
+the `(name, country)` identity rule and the window limits are on the page, not in a footnote.
+
+**Restoration.** `GR-013` R1 closed with `scripts/verify_deposit.py` (5 retrievals re-hashed, 0
+failures, `verification/deposit-hashes.txt`). The R2 pipeline landed: `DT-012`, 203 routes sampled
+deterministically from 8,092, Douglas–Peucker median deviation **0.0075 km** and max **0.0445 km**
+against the 0.40 / 0.71 km tolerance, 0 failures; the compact 252-vertex path is 0.0128 / 0.2054
+km. The first attempt at the plan's literal 1-vertex-per-1.2 km rule failed on 62 of 203 routes
+(worst 1.87 km) and was replaced, not thresholded. R3–R5 stay blocked with named prerequisites in
+`docs/restoration/STATUS.md`.
+
+**Refresh.** `GR-017` runner and workflow built: `scripts/refresh_runner.py` plus
+`.github/workflows/refresh.yml` (monthly, opens a PR). Locally exercised — `SRC-001` re-fetched at
+830,201 bytes and matched `DS-001`'s hash exactly; `SRC-003`/`SRC-004` fetched and recorded as
+unhashed. Still open: the first cron run, and automatic re-derivation on drift.
+
+**Catalogue.** Reconciled from 43 to **42 studies** (the tables named 42); 5 executed, 4 executable
+from held data, 33 blocked with the missing source named row by row in
+`docs/analysis/catalogue-status.md`.
+
+**Corrected on inspection.** Both rev-16 charts were rendered headlessly and looked at for the
+first time: `CH-006`'s inline plateau labels collided with the data and `CH-007`'s axis title ran
+into the 100% tick. Both are fixed (a legend block and a centred axis title) and re-rendered.
+
+**Found by measuring, not looking.** At a 390 px viewport a 960-unit chart scales to 338 px and
+its 11 px labels render at about 4 px. That fails the mobile-readability bullet in `§15`. The
+containment is `@media (max-width:720px)`: the figure keeps a 900-unit drawing width and scrolls
+sideways instead of shrinking. That is a workaround, not a reflow, so it is logged as `GR-020`
+rather than declared fixed.
+
 ## rev 17 — 2026-12-08
 
 **Repository established.** The project is now cloned from `github.com/samuraijon/samuraibike`,

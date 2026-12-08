@@ -1,0 +1,192 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import { linear, linePath } from '../../lib/svg';
+import payload from '../../../data/derived/rider-survival.json';
+
+interface Step {
+  t: number;
+  s: number;
+  lo: number;
+  hi: number;
+  at_risk: number;
+  events: number;
+  censored: number;
+}
+
+const steps = payload.step as Step[];
+const n = payload.n as number;
+const censored = payload.censored as number;
+const medianYears = payload.median_years as number;
+const maxT = steps[steps.length - 1].t;
+
+const W = 960;
+const M = { l: 62, r: 26 };
+const top = 30;
+const bottom = 330;
+const x = linear(0.6, maxT + 0.4, M.l, W - M.r);
+const y = linear(0, 1, bottom, top);
+
+// Kaplan-Meier is a step function: hold the level until the next year, then drop.
+function stepPoints(key: 's' | 'lo' | 'hi') {
+  const pts: Array<[number, number]> = [[x.at(steps[0].t), y.at(steps[0][key])]];
+  for (let i = 1; i < steps.length; i++) {
+    pts.push([x.at(steps[i].t), y.at(steps[i - 1][key])]);
+    pts.push([x.at(steps[i].t), y.at(steps[i][key])]);
+  }
+  return pts;
+}
+
+const curve = linePath(stepPoints('s'));
+const band =
+  linePath(stepPoints('hi')) +
+  ' ' +
+  linePath(stepPoints('lo').slice().reverse())
+    .replace(/^M/, 'L')
+    .replace('L', 'L') +
+  ' Z';
+
+const yTicks = [0, 0.25, 0.5, 0.75, 1];
+const values = steps.map((row) => ({
+  label: `${row.t} year${row.t === 1 ? '' : 's'} · ${row.events} careers ended, ${row.censored} censored`,
+  value: `${(row.s * 100).toFixed(1)}% still racing (95% CI ${(row.lo * 100).toFixed(0)}–${(row.hi * 100).toFixed(0)}%) · ${row.at_risk.toLocaleString('en-GB')} at risk`,
+}));
+---
+
+<Base
+  title="How long does a professional road career last?"
+  description="Kaplan-Meier survival of observed career length for 51,861 riders in the UCI road results 2010–2020, with censoring and an at-risk table."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-008 · Careers</p>
+      <h1>Most riders are here for one season.</h1>
+      <p class="lede">
+        Across 3.3 million ranked road placements, 42% of the 51,861 riders who appear at all
+        appear in exactly one year. Half the field is gone within two. But this is a window, not
+        a working life — a career that began before 2010 is invisible to it, and a rider still
+        racing in 2020 has not finished.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-008"
+      data-dt="DT-011"
+      data-source-id="SRC-012"
+      data-licence="CC BY 4.0"
+      data-n="51861"
+      kicker={`${payload.window} · 51,861 riders · ${censored.toLocaleString('en-GB')} censored`}
+      title="Share of riders still racing after N years"
+      source="Korf, Jesse (2023), UCI race results 2010–2020, Mendeley Data V2, DOI 10.17632/mkzht8948x.2 (CC BY 4.0)"
+      sourceUrl="https://doi.org/10.17632/mkzht8948x.2"
+      licence="CC BY 4.0"
+      n={n}
+      method={`Kaplan-Meier on observed career length, duration = last year with a ranked road result − first year + 1. A rider whose last year is 2020 is right-censored; everyone else is an event at their last observed year. The Greenwood 95% interval is drawn as a shaded band, but at this sample size it is narrower than the stroke — 0.85 percentage points at year 1 — so it reads as a line rather than a ribbon. ${n.toLocaleString('en-GB')} riders, ${(n - censored).toLocaleString('en-GB')} observed career ends, ${censored.toLocaleString('en-GB')} censored.`}
+      dataDate="2021-10-08"
+      caveat={`<b>This is a within-window estimate, not the length of a professional career.</b> The deposit starts in 2010, so a rider who turned professional in 2004 is left-truncated: the window sees only the tail of that career. The identity key is (name, country) because the deposit carries no rider id, so a nationality change or a respelled name splits one rider in two. One appearance is not proof of a full season: a single result in 2013 and nothing after may be a retirement, a move to track, or a gap in the file.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} 420`}
+        role="img"
+        aria-label={`Kaplan-Meier curve of observed career length. ${(steps[0].s * 100).toFixed(0)} percent of riders are still present after one year, ${(steps[1].s * 100).toFixed(0)} percent after two, and ${(steps[steps.length - 2].s * 100).toFixed(0)} percent after ten. ${censored.toLocaleString('en-GB')} careers are censored.`}
+      >
+        {yTicks.map((t) => (
+          <g>
+            <line class="grid" x1={M.l} x2={W - M.r} y1={y.at(t)} y2={y.at(t)} />
+            <text x={M.l - 10} y={y.at(t) + 4} text-anchor="end">{Math.round(t * 100)}%</text>
+          </g>
+        ))}
+        <line class="axis" x1={M.l} x2={W - M.r} y1={bottom} y2={bottom} />
+        <text class="axis-title" x={M.l} y={top - 12}>Share of riders still racing</text>
+
+        <path d={band} fill="var(--accent)" opacity="0.3" stroke="none" />
+        <path d={curve} fill="none" stroke="var(--accent)" stroke-width="2.2" />
+
+        <line
+          x1={M.l}
+          x2={W - M.r}
+          y1={y.at(0.5)}
+          y2={y.at(0.5)}
+          stroke="var(--ink)"
+          stroke-dasharray="3 5"
+          opacity="0.5"
+        />
+        <text class="annotation-muted" x={W - M.r} y={y.at(0.5) - 8} text-anchor="end">
+          half the field
+        </text>
+
+        {steps.map((row) => (
+          <g>
+            <line
+              x1={x.at(row.t)}
+              x2={x.at(row.t)}
+              y1={y.at(row.s) - 6}
+              y2={y.at(row.s) + 6}
+              stroke="var(--ink)"
+              stroke-width="1.2"
+              opacity="0.8"
+            >
+              <title>{`${row.t} years · ${row.censored} censored`}</title>
+            </line>
+            <text x={x.at(row.t)} y={bottom + 22} text-anchor="middle" class="annotation-muted">
+              {row.t}
+            </text>
+            <text x={x.at(row.t)} y={bottom + 44} text-anchor="middle" class="annotation-muted" opacity="0.85">
+              {row.at_risk >= 1000 ? `${(row.at_risk / 1000).toFixed(1)}k` : row.at_risk}
+            </text>
+          </g>
+        ))}
+
+        <text class="axis-title" x={W - M.r} y={bottom + 74} text-anchor="end">
+          Years observed since first result
+        </text>
+        <text class="annotation-muted" x={M.l - 10} y={bottom + 44} text-anchor="end">at risk</text>
+        <text class="annotation-muted" x={M.l - 10} y={bottom + 22} text-anchor="end">year</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What the curve is really measuring</h2>
+      </div>
+      <div class="prose">
+        <h3>The mechanism is entry, not survival alone</h3>
+        <p>
+          A UCI road calendar registers thousands of riders a year, and a national championship
+          alone puts a whole country's field into the file. Many of these riders are not
+          professionals with a career to end: they are juniors, amateurs and one-day entrants.
+          The steep first drop is that population leaving, not a mass retirement of professionals.
+        </p>
+        <h3>The competing explanation</h3>
+        <p>
+          Left truncation. The deposit begins in 2010, so careers already running are seen only
+          from 2010. That biases the curve <em>downward</em> at short durations in one direction —
+          a rider seen once in 2010 and never again may have had a ten-year career before the
+          window — and it cannot be corrected without earlier data. A second bias runs the other
+          way: a rider who moved to track or cyclocross leaves the road file and looks retired.
+        </p>
+        <h3>What would falsify the reading</h3>
+        <p>
+          A second decade of data, or a start-list field that marks a rider as a professional.
+          If the first-year drop flattened once amateurs were excluded, "most riders are here for
+          one season" would be a statement about entry, not about careers — which is why the chart
+          says "riders in the road results", never "professionals".
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/home-wins/">Do locals win local races? →</a>
+    </div>
+  </div>
+</Base>

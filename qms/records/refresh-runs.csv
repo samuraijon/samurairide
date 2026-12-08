@@ -1,0 +1,12 @@
+run_at,id,url,strategy,http_status,bytes,sha256,register_sha256,result,note
+2026-12-08T01:49:19+00:00,SRC-001,https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners,http,200,830201,bd1946424bd0956821d77b3d51bde20858573e9c9a82892f75fa951fe564e1ec,bd1946424bd0956821d77b3d51bde20858573e9c9a82892f75fa951fe564e1ec,match,Wikipedia list of Tour winners - the page behind DS-001
+2026-12-08T01:49:21+00:00,SRC-002,https://www.wikidata.org/wiki/Property:P569,manual,,,,,manual,Wikidata API batch; re-run scripts/build_tour_data.py
+2026-12-08T01:49:21+00:00,SRC-003,https://en.wikipedia.org/wiki/2025_Tour_de_France,http,200,1153012,5dbc82cd0b180883db9370378b22983792c36cfc447724bb1445e18c2377a979,,unhashed,Wikipedia 2025 Tour de France - the as-ran distance source
+2026-12-08T01:49:22+00:00,SRC-004,https://en.wikipedia.org/wiki/2026_Tour_de_France,http,200,1139543,3bc0c6b78b938abc0984bb336b8f99f40b921cf602f981c2f12dba3d6750c88f,,unhashed,Wikipedia 2026 Tour de France - the as-ran distance source
+2026-12-08T01:49:24+00:00,DS-001,https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners,manual,,,,bd1946424bd0956821d77b3d51bde20858573e9c9a82892f75fa951fe564e1ec,manual,no fetch route registered
+2026-12-08T01:49:24+00:00,DS-002,https://www.wikidata.org/w/api.php,manual,,,,,manual,no fetch route registered
+2026-12-08T01:49:24+00:00,SRC-005,https://find-and-update.company-information.service.gov.uk/company/04078205,manual,,,,,manual,Companies House filing; read in the browser
+2026-12-08T01:49:24+00:00,SRC-006,https://consult.cbso.nbb.be/,manual,,,,,manual,NBB consultation; read in the browser
+2026-12-08T01:49:24+00:00,SRC-007,https://assets.ctfassets.net/761l7gh5x5an/6FEzFHeA2oKMBGb5sdIvQ7/9da669a83c210f198edf4783dcb49113/2-ROA-20260901-E.pdf,manual,,,,,manual,UCI regulation PDF; re-download and re-read the cited articles
+2026-12-08T01:49:24+00:00,SRC-008,https://commons.wikimedia.org/wiki/Category:Cycling_jerseys,manual,,,,,manual,"Wikimedia Commons categories; paced crawl, GR-012"
+2026-12-08T01:49:24+00:00,SRC-011,https://doi.org/10.1080/02640411003739654,manual,,,,,manual,journal article; check for correction or retraction

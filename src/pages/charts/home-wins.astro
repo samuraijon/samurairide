@@ -23,7 +23,7 @@ const plotL = labelW + 20;
 const plotR = W - 96;
 const rowH = 34;
 const top = 34;
-const H = top + rows.length * rowH + 46;
+const H = top + rows.length * rowH + 68;
 
 const px = (v: number) => plotL + v * (plotR - plotL);
 const yAt = (i: number) => top + i * rowH + rowH / 2;
@@ -82,7 +82,7 @@ const values = rows.map((r) => ({
             </text>
           </g>
         ))}
-        <text class="axis-title" x={plotR} y={top + rows.length * rowH + 20} text-anchor="end">
+        <text class="axis-title" x={(plotL + plotR) / 2} y={top + rows.length * rowH + 46} text-anchor="middle">
           Share of race-years won by a host-country rider
         </text>
 

@@ -1,0 +1,16 @@
+GR-013 R1 - deposit hash verification
+======================================
+
+ok   DS-001  data/raw/tour-winners.html  830,201 bytes
+     sha256 bd1946424bd0956821d77b3d51bde20858573e9c9a82892f75fa951fe564e1ec
+ok   DS-003  data/raw/ugent/race_results_2017_2023.csv  76,292,032 bytes
+     sha256 faf0e8375175ca7f45bcce7af8d9a973bad8478d6f863df7d410dbb6786125ef
+ok   DS-004  data/raw/ugent/structured_course_data.csv  966,661 bytes
+     sha256 99ba6b18e1fbb4789237e368cfad4fe64d325fe08773f9f9b1f46dcbfec4c3fc
+ok   DS-005  data/raw/ugent/gpx_files.zip  402,527,012 bytes
+     sha256 d3c83163deebe4304dd1e1b5fa42750e78ae31ec2cf49805010d7bb78e099003
+ok   DS-006  data/raw/uci/results_2021_10_08.csv  727,417,652 bytes
+     sha256 9c2e62ffc03ab1879cc6ad0bcc29391bd5de8773821b04d32e434074528ebcdb
+gap  DS-002: Wikidata API batch; responses not archived (recorded gap, see NC-004 candidate in the register)
+
+5 file(s) checked, 0 failure(s)

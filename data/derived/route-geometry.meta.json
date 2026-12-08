@@ -1,0 +1,24 @@
+{
+  "id": "DT-012",
+  "path": "data/derived/route-geometry.csv",
+  "recipe": "pipeline/routes/geometry.py",
+  "inputs": [
+    {
+      "id": "DS-005",
+      "path": "data/raw/ugent/gpx_files.zip"
+    }
+  ],
+  "output_sha256": "f4444979c7d776cea200cdc32fb7c487bc7141e1a76972b837dd9aef07d848dc",
+  "rows": 203,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-005)",
+  "rules": [
+    "deterministic sample: every 40th .gpx member in sorted order (203 of 8092 routes), not a census",
+    "distance is the haversine sum over the full trace; ascent is the raw sum of positive elevation deltas",
+    "drawn line is Douglas-Peucker at 0.0004 deg (~44 m) in a local equirectangular projection with cos(mid-lat)",
+    "deviation is each original vertex's distance to the drawn segment that spans it",
+    "tolerance_pass is median <= 0.40 km and max <= 0.71 km per route",
+    "compact_* columns are the R2 rendering target: the coarsest Douglas-Peucker that stays within 252 vertices (40-252 per route)",
+    "both renderings are measured against the same full trace"
+  ]
+}

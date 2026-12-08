@@ -1,0 +1,25 @@
+{
+  "id": "DT-011",
+  "path": "data/derived/rider-careers.csv",
+  "recipe": "scripts/rider_careers.py",
+  "inputs": [
+    {
+      "id": "DS-006",
+      "path": "data/raw/uci/results_2021_10_08.csv"
+    },
+    {
+      "id": "DT-007",
+      "path": "data/derived/uci-road-race-years.csv"
+    }
+  ],
+  "output_sha256": "22e8eff978ce2518e0225e26c1b9cb370e57799a191b6cefbac65a4cf4b4a245",
+  "rows": 51861,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited)",
+  "rules": [
+    "road rows only, years 2010-2020 inclusive; 2009 and 2021 counted and excluded",
+    "rider identity is (fullname, country); the deposit has no rider id",
+    "duration_years = last_year - first_year + 1; last_year 2020 is right-censored",
+    "rider_id is deterministic: sorted by (fullname, country), then R000001 upward"
+  ]
+}

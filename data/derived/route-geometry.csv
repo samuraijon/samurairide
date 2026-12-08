@@ -1,0 +1,204 @@
+route_id,file,n_points,distance_km,ascent_m,min_lat,max_lat,min_lon,max_lon,geometry_source,drawn_vertices,median_dev_km,max_dev_km,tolerance_pass,compact_vertices,compact_median_dev_km,compact_max_dev_km,compact_tolerance_pass
+2017 4 Jours de Dunkerque,gpx_before_dem/2017 4 Jours de Dunkerque .gpx,8708,192.229,706.0,50.18225,50.98459,2.42207,3.35161,community,302,0.0067,0.0444,yes,249,0.0089,0.0601,yes
+2017 BinckBank Tour Stage 2,gpx_before_dem/2017 BinckBank Tour Stage 2.gpx,594,8.843,4.0,52.06773,52.08773,4.35875,4.40035,community,24,0.0054,0.0386,yes,40,0.0055,0.1137,yes
+2017 Classic Loire Atlantique,gpx_before_dem/2017 Classic Loire Atlantique.gpx,11991,187.256,2357.0,47.12183,47.16205,-1.44426,-1.39573,community,554,0.0075,0.043,yes,239,0.0286,0.1464,yes
+2017 Dwars Door Vlaanderen,gpx_before_dem/2017 Dwars Door Vlaanderen .gpx,6388,205.442,1395.0,50.75921,51.00404,3.09818,3.7844,community,341,0.0071,0.0445,yes,228,0.0138,0.0798,yes
+2017 Giro Ciclistico d'Italia Stage 4,gpx_before_dem/2017 Giro Ciclistico d'Italia Stage 4.gpx,7349,151.612,1074.0,43.9132,44.29734,12.07118,12.82477,community,283,0.0072,0.0444,yes,237,0.0096,0.0584,yes
+2017 Giro della Toscana Stage 1,gpx_before_dem/2017 Giro della Toscana Stage 1.gpx,9901,178.713,1561.0,43.54754,43.6669,10.55992,10.72295,community,366,0.0073,0.0439,yes,240,0.0143,0.0811,yes
+2017 Italian Road National Championships - ITT,gpx_before_dem/2017 Italian Road National Championships - ITT.gpx,1496,40.211,117.0,45.20252,45.3157,7.60832,7.88938,community,61,0.0062,0.0436,yes,61,0.0062,0.0436,yes
+2017 Memorial Pantani,gpx_before_dem/2017 Memorial Pantani.gpx,10077,186.531,2238.0,44.04489,44.23259,12.17572,12.42206,community,500,0.0075,0.044,yes,226,0.0198,0.1075,yes
+2017 Paris-Nice Stage 6,gpx_before_dem/2017 Paris-Nice Stage 6.gpx,12650,193.419,3263.0,43.29061,43.66963,5.60936,6.75849,community,497,0.0079,0.0445,yes,196,0.0267,0.1477,yes
+2017 Russian Road National Championships,gpx_before_dem/2017 Russian Road National Championships.gpx,6243,194.057,1731.0,51.66035,51.69418,39.20527,39.2337,community,341,0.004,0.0393,yes,142,0.026,0.0782,yes
+2017 Telkom 947 Cycle Challenge,gpx_before_dem/2017 Telkom 947 Cycle Challenge.gpx,2577,94.406,1261.0,-26.2005,-25.92634,27.92562,28.09523,community,126,0.0065,0.0445,yes,126,0.0065,0.0445,yes
+2017 Tour de France Stage 19,gpx_before_dem/2017 Tour de France Stage 19.gpx,11461,222.34,2613.0,43.6391,44.54502,5.08832,6.48073,community,438,0.0077,0.0444,yes,229,0.0168,0.1093,yes
+2017 Tour de Suisse Stage 4,gpx_before_dem/2017 Tour de Suisse Stage 4.gpx,10751,219.45,3399.0,46.10315,46.31963,7.00354,8.75706,community,400,0.0074,0.0445,yes,239,0.0144,0.0811,yes
+2017 Tour du Limousin Stage 4,gpx_before_dem/2017 Tour du Limousin Stage 4.gpx,9230,168.703,2340.0,45.79984,46.05833,0.8244,1.3077,community,400,0.0068,0.0441,yes,205,0.0195,0.1084,yes
+2017 Tour of Hainan Stage 8,gpx_before_dem/2017 Tour of Hainan Stage 8.gpx,11793,196.202,2726.0,18.38638,19.04216,109.50495,110.04007,community,494,0.0079,0.0445,yes,252,0.0197,0.1091,yes
+2017 Tour of Slovenia Stage 2,gpx_before_dem/2017 Tour of Slovenia Stage 2.gpx,4106,170.83,1392.0,45.93511,46.27181,14.3485,14.88314,community,349,0.008,0.0444,yes,228,0.014,0.081,yes
+2017 Volta Ciclista a Catalunya Stage 4,gpx_before_dem/2017 Volta Ciclista a Catalunya Stage 4.gpx,9712,194.701,2217.0,41.58364,42.45714,1.18486,1.96713,community,366,0.0083,0.0444,yes,249,0.0143,0.079,yes
+2017 Vuelta Ciclista a la Provincia de San Juan Stage 6,gpx_before_dem/2017 Vuelta Ciclista a la Provincia de San Juan Stage 6.gpx,2127,180.163,490.0,-31.75971,-31.5974,-68.58677,-67.97987,community,115,0.0062,0.0437,yes,115,0.0062,0.0437,yes
+2017 Vuelta al Pais Vasco Stage 1,gpx_before_dem/2017 Vuelta al Pais Vasco Stage 1.gpx,8898,148.441,1822.0,42.77099,42.98205,-1.61171,-1.35253,community,308,0.0075,0.0437,yes,247,0.0097,0.0597,yes
+2018 58 Vuelta a Guatemala Stage 4,gpx_before_dem/2018 58 Vuelta a Guatemala Stage 4.gpx,2825,121.422,911.0,14.26372,14.49345,-91.42274,-90.62847,community,137,0.0065,0.0444,yes,137,0.0065,0.0444,yes
+2018 Arctic Race of Norway Stage 3,gpx_before_dem/2018 Arctic Race of Norway Stage 3.gpx,10228,191.567,2309.0,70.43154,70.99595,23.64187,25.95719,community,329,0.009,0.044,yes,225,0.0158,0.0811,yes
+2018 BinckBank Tour Stage 4,gpx_before_dem/2018 BinckBank Tour Stage 4.gpx,2057,165.261,232.0,50.96515,51.31257,2.8745,3.24377,community,225,0.0068,0.0444,yes,225,0.0068,0.0444,yes
+2018 Carpathian Couriers Race Stage 5,gpx_before_dem/2018 Carpathian Couriers Race Stage 5.gpx,4368,118.857,1269.0,49.44357,49.75772,20.39668,20.92934,community,234,0.0073,0.044,yes,234,0.0073,0.044,yes
+2018 Coppa della Pace - Trofeo Fratelli Anelli,gpx_before_dem/2018 Coppa della Pace - Trofeo Fratelli Anelli.gpx,9021,171.962,1753.0,43.98218,44.06274,12.40096,12.49727,community,357,0.0067,0.0438,yes,202,0.0163,0.0805,yes
+2018 Danish Road National Championships,gpx_before_dem/2018 Danish Road National Championships.gpx,1755,165.428,840.0,55.47098,55.49284,8.4991,8.55842,community,226,0.0108,0.0404,yes,226,0.0108,0.0404,yes
+2018 Estonian Road National Championships,gpx_before_dem/2018 Estonian Road National Championships.gpx,5670,163.477,1360.0,58.01071,58.05019,26.36466,26.45507,community,331,0.0073,0.0436,yes,200,0.0149,0.0801,yes
+2018 GP General Patton Stage 2,gpx_before_dem/2018 GP General Patton Stage 2.gpx,3756,95.297,1517.0,50.01926,50.05253,6.02256,6.07901,community,225,0.0078,0.0392,yes,225,0.0078,0.0392,yes
+2018 Giro Ciclistico della Valle d'Aosta Mont Blanc Stage 2,gpx_before_dem/2018 Giro Ciclistico della Valle d'Aosta Mont Blanc Stage 2.gpx,3678,148.643,2988.0,45.37821,45.62368,7.69059,7.96032,community,428,0.0089,0.0445,yes,226,0.0188,0.1089,yes
+2018 Giro dell'Emilia Internazionale Donne Elite,gpx_before_dem/2018 Giro dell'Emilia Internazionale Donne Elite.gpx,2831,104.896,331.0,44.47908,44.72478,11.19368,11.4973,community,114,0.0066,0.0438,yes,114,0.0066,0.0438,yes
+2018 Grand Prix Doliny Baryczy Zmigrod - The XXVIII th Mem. Jozefa Grundmana i Jerzego Wizowskiego,gpx_before_dem/2018 Grand Prix Doliny Baryczy Zmigrod - The XXVIII th Mem. Jozefa Grundmana i Jerzego Wizowskiego.gpx,3303,156.929,179.0,51.43909,51.47345,16.90569,17.00325,community,272,0.0059,0.0413,yes,195,0.0111,0.0589,yes
+2018 Healthy Ageing Junior Women Tour Stage 2,gpx_before_dem/2018 Healthy Ageing Junior Women Tour Stage 2.gpx,3699,83.452,55.0,53.32958,53.36195,6.45059,6.51493,community,159,0.0079,0.042,yes,159,0.0079,0.042,yes
+2018 Irish Road National Championships,gpx_before_dem/2018 Irish Road National Championships.gpx,3582,105.394,846.0,54.17949,54.21155,-8.59426,-8.4925,community,181,0.0066,0.0435,yes,181,0.0066,0.0435,yes
+2018 La Coupe du President de la Ville de Grudziadz Stage 2,gpx_before_dem/2018 La Coupe du President de la Ville de Grudziadz Stage 2.gpx,2441,100.98,552.0,53.40133,53.43566,18.38218,18.45673,community,149,0.0062,0.0445,yes,149,0.0062,0.0445,yes
+2018 Le Tour de Filipinas Stage 1,gpx_before_dem/2018 Le Tour de Filipinas Stage 1.gpx,3248,155.61,524.0,14.65491,15.57951,120.74747,121.15695,community,150,0.0063,0.0445,yes,150,0.0063,0.0445,yes
+2018 Memorial Marco Pantani,gpx_before_dem/2018 Memorial Marco Pantani.gpx,11165,199.051,2860.0,44.04489,44.20085,11.946,12.42206,community,586,0.0067,0.044,yes,208,0.0269,0.1466,yes
+2018 Oita Urban Classic,gpx_before_dem/2018 Oita Urban Classic.gpx,6735,159.169,1845.0,33.18675,33.21686,131.64686,131.66184,community,497,0.0068,0.0441,yes,241,0.0234,0.134,yes
+2018 PostNord Danmark Rundt - Tour of Denmark Stage 3,gpx_before_dem/2018 PostNord Danmark Rundt - Tour of Denmark Stage 3.gpx,4876,178.188,844.0,54.95219,55.20726,11.73609,12.5461,community,332,0.0068,0.0443,yes,217,0.015,0.0802,yes
+2018 Ronde de l'Oise Stage 3,gpx_before_dem/2018 Ronde de l'Oise Stage 3.gpx,5678,174.816,1413.0,49.11504,49.47726,2.80515,3.06597,community,249,0.0083,0.0423,yes,249,0.0083,0.0423,yes
+2018 Setmana Ciclista Valenciana Stage 3,gpx_before_dem/2018 Setmana Ciclista Valenciana Stage 3.gpx,9785,139.893,1145.0,39.46567,39.7493,-0.48083,-0.24651,community,265,0.0077,0.0439,yes,222,0.0094,0.0594,yes
+2018 Swiss Road National Championship,gpx_before_dem/2018 Swiss Road National Championship.gpx,6128,109.376,1231.0,51.46939,51.48955,7.62849,7.65615,community,208,0.0096,0.0443,yes,208,0.0096,0.0443,yes
+2018 Tour Cycliste International La Provence Stage 3,gpx_before_dem/2018 Tour Cycliste International La Provence Stage 3.gpx,10619,171.551,2382.0,43.21552,43.61085,5.37344,5.96018,community,427,0.0082,0.0443,yes,215,0.02,0.1093,yes
+2018 Tour d'Algerie Cycliste Stage 5,gpx_before_dem/2018 Tour d'Algerie Cycliste Stage 5.gpx,2785,126.37,947.0,36.13956,36.3733,2.79635,3.89543,community,196,0.0079,0.0431,yes,196,0.0079,0.0431,yes
+2018 Tour de France Stage 4,gpx_before_dem/2018 Tour de France Stage 4.gpx,7459,195.524,1148.0,47.31399,47.66915,-2.75452,-1.58802,community,245,0.0068,0.0443,yes,245,0.0068,0.0443,yes
+2018 Tour de Normandie Stage 5,gpx_before_dem/2018 Tour de Normandie Stage 5.gpx,8134,174.647,2089.0,48.49234,49.05992,-0.65841,-0.3398,community,327,0.0068,0.0445,yes,225,0.0116,0.0801,yes
+2018 Tour de Suisse Stage 9,gpx_before_dem/2018 Tour de Suisse Stage 9.gpx,1330,34.277,252.0,46.15872,46.25508,8.949,9.04989,community,68,0.0047,0.0416,yes,68,0.0047,0.0416,yes
+2018 Tour de l'Eurometropole,gpx_before_dem/2018 Tour de l'Eurometropole.gpx,6547,206.153,1693.0,50.48327,50.79118,3.38903,4.16457,community,369,0.0061,0.0438,yes,239,0.013,0.0805,yes
+2018 Tour du Rwanda Stage 5,gpx_before_dem/2018 Tour du Rwanda Stage 5.gpx,2111,104.205,1458.0,-2.08905,-1.68775,29.26168,29.41859,community,390,0.0093,0.0439,yes,190,0.0205,0.1089,yes
+2018 Tour of China I Stage 4,gpx_before_dem/2018 Tour of China I Stage 4.gpx,821,80.463,1758.0,30.63681,30.81469,107.52523,107.77853,community,249,0.008,0.0442,yes,249,0.008,0.0442,yes
+2018 Tour of Hainan Stage 6,gpx_before_dem/2018 Tour of Hainan Stage 6.gpx,10289,189.822,2478.0,18.3966,18.93947,109.50495,110.04324,community,446,0.0079,0.0445,yes,211,0.0227,0.1095,yes
+2018 Tour of Oman Stage 4,gpx_before_dem/2018 Tour of Oman Stage 4.gpx,3719,116.809,2611.0,23.43621,23.61587,58.40823,58.7637,community,244,0.0097,0.0445,yes,244,0.0097,0.0445,yes
+2018 Tour of Thailand Stage 2,gpx_before_dem/2018 Tour of Thailand Stage 2.gpx,2969,167.029,786.0,12.62444,13.68929,102.10346,102.50635,community,132,0.0065,0.0437,yes,132,0.0065,0.0437,yes
+2018 Trofeo Porreres-Felanitx-Ses Salines-Campos,gpx_before_dem/2018 Trofeo Porreres-Felanitx-Ses Salines-Campos.gpx,7492,177.512,1030.0,39.31699,39.51778,2.90689,3.23587,community,242,0.0064,0.0439,yes,242,0.0064,0.0439,yes
+2018 Volta a Portugal em Bicicleta Santander Totta Prologue,gpx_before_dem/2018 Volta a Portugal em Bicicleta Santander Totta Prologue.gpx,90,1.856,3.0,38.51993,38.52304,-8.89976,-8.88935,community,5,0.0047,0.0224,yes,40,0.0,0.0088,yes
+2018 Vuelta Ciclista a Venezuela Stage 7,gpx_before_dem/2018 Vuelta Ciclista a Venezuela Stage 7.gpx,2556,141.282,605.0,10.13117,10.50241,-68.88163,-68.18017,community,132,0.008,0.0444,yes,132,0.008,0.0444,yes
+2018 Vuelta a Burgos Stage 4,gpx_before_dem/2018 Vuelta a Burgos Stage 4.gpx,5874,164.943,1500.0,41.67557,42.2984,-3.7698,-3.36013,community,277,0.0072,0.0445,yes,215,0.0116,0.0596,yes
+2018 Vuelta al Tachira en Bicicleta Stage 9,gpx_before_dem/2018 Vuelta al Tachira en Bicicleta Stage 9.gpx,3655,122.826,2268.0,7.68523,7.91949,-72.4502,-72.2478,community,258,0.007,0.0443,yes,207,0.0101,0.0599,yes
+2019 59a Vuelta a Guatemala Stage 10,gpx_before_dem/2019 59a Vuelta a Guatemala Stage 10.gpx,4339,141.43,1106.0,14.58994,14.64591,-90.56181,-90.534,community,175,0.0112,0.0416,yes,175,0.0112,0.0416,yes
+2019 Amgen Tour of California Stage 6,gpx_before_dem/2019 Amgen Tour of California Stage 6.gpx,9244,127.664,3529.0,34.08978,34.26975,-117.91146,-117.57585,community,354,0.0084,0.0445,yes,236,0.0134,0.0806,yes
+2019 BeNe Ladies Tour Stage 2-2,gpx_before_dem/2019 BeNe Ladies Tour Stage 2-2.gpx,313,13.802,8.0,51.25768,51.28922,3.61885,3.67785,community,21,0.0041,0.0428,yes,40,0.0022,0.1067,yes
+2019 British Road National Championships,gpx_before_dem/2019 British Road National Championships.gpx,6611,190.325,1543.0,52.62848,52.95797,0.73039,1.47511,community,305,0.0075,0.0442,yes,250,0.0105,0.0591,yes
+2019 Chilean Road National Championships,gpx_before_dem/2019 Chilean Road National Championships.gpx,3886,149.835,1480.0,-41.42467,-41.15052,-73.53608,-73.09781,community,125,0.0078,0.0419,yes,125,0.0078,0.0419,yes
+2019 Coppa Agostoni - Giro delle Brianze,gpx_before_dem/2019 Coppa Agostoni - Giro delle Brianze.gpx,14723,194.3,2860.0,45.60664,45.76942,9.23151,9.39106,community,470,0.0065,0.0443,yes,247,0.0151,0.1072,yes
+2019 Czech Tour Stage 1,gpx_before_dem/2019 Czech Tour Stage 1.gpx,757,15.315,182.0,49.81734,49.83679,18.28691,18.34618,community,34,0.0055,0.0407,yes,40,0.0102,0.2054,yes
+2019 Emakummen XXXI Bira Stage 1,gpx_before_dem/2019 Emakummen XXXI Bira Stage 1.gpx,506,100.681,633.0,43.12999,43.36753,-2.88877,-2.54522,community,174,0.0079,0.0435,yes,174,0.0079,0.0435,yes
+2019 GP Beiras e Serra da Estrela Stage 3,gpx_before_dem/2019 GP Beiras e Serra da Estrela Stage 3.gpx,11093,173.272,3561.0,40.2661,40.62094,-7.71887,-7.3223,community,453,0.008,0.0442,yes,238,0.0201,0.1095,yes
+2019 Giro Toscana Int. Femminile - Memorial Michela Fanini Stage 1,gpx_before_dem/2019 Giro Toscana Int. Femminile - Memorial Michela Fanini Stage 1.gpx,6314,135.965,358.0,43.83337,43.89454,10.55826,10.62129,community,165,0.0068,0.0433,yes,165,0.0068,0.0433,yes
+2019 Giro della Lunigiana Stage 2-1,gpx_before_dem/2019 Giro della Lunigiana Stage 2-1.gpx,1862,70.546,244.0,44.03597,44.20783,9.84913,10.0625,community,133,0.0065,0.0432,yes,133,0.0065,0.0432,yes
+2019 Grand Prix Cycliste de Gatineau,gpx_before_dem/2019 Grand Prix Cycliste de Gatineau.gpx,5829,103.969,1348.0,45.43093,45.52556,-75.88636,-75.74131,community,256,0.0091,0.0443,yes,235,0.0103,0.0597,yes
+2019 Grote Prijs Jef Scherens - Rondom Leuven,gpx_before_dem/2019 Grote Prijs Jef Scherens - Rondom Leuven.gpx,3421,191.512,1391.0,50.86783,50.90135,4.6821,4.71606,community,457,0.0075,0.0415,yes,210,0.0362,0.1994,yes
+2019 Il Lombardia,gpx_before_dem/2019 Il Lombardia.gpx,19140,243.429,4087.0,45.58716,45.97276,9.05256,9.90722,community,562,0.0078,0.0445,yes,223,0.0252,0.1478,yes
+2019 Juegos Deportivos Panamericanos Lima 2019 - ITT,gpx_before_dem/2019 Juegos Deportivos Panamericanos Lima 2019 - ITT.gpx,632,37.014,626.0,-12.14553,-12.09172,-77.08495,-77.02529,community,56,0.0095,0.0442,yes,56,0.0095,0.0442,yes
+2019 La Route d'Occitanie - La Depeche du Midi Stage 1,gpx_before_dem/2019 La Route d'Occitanie - La Depeche du Midi Stage 1.gpx,11994,175.199,3012.0,43.69237,44.50775,2.96301,3.58118,community,435,0.008,0.0445,yes,219,0.0191,0.1088,yes
+2019 Le Tour de France Saitama Criterium,gpx_before_dem/2019 Le Tour de France Saitama Criterium.gpx,3655,59.21,136.0,35.89047,35.89563,139.62981,139.64046,community,155,0.0127,0.0387,yes,155,0.0127,0.0387,yes
+2019 Memorial Marco Pantani,gpx_before_dem/2019 Memorial Marco Pantani.gpx,11165,199.051,2860.0,44.04489,44.20085,11.946,12.42206,community,586,0.0067,0.044,yes,208,0.0269,0.1466,yes
+2019 Oberoesterreichrundfahrt Prologue,gpx_before_dem/2019 Oberoesterreichrundfahrt Prologue.gpx,74,0.68,35.0,48.30382,48.30577,14.28043,14.28716,community,4,0.0109,0.0422,yes,40,0.0,0.0014,yes
+2019 Panamanians Road National Championships,gpx_before_dem/2019 Panamanians Road National Championships.gpx,4300,174.145,1223.0,7.95331,8.12896,-80.6883,-80.43174,community,119,0.0215,0.0443,yes,119,0.0215,0.0443,yes
+2019 Puchar Uzdrowisk Karpackich,gpx_before_dem/2019 Puchar Uzdrowisk Karpackich.gpx,6909,146.28,1767.0,49.52435,49.73301,21.60727,21.86781,community,304,0.0068,0.0443,yes,187,0.014,0.08,yes
+2019 Ruota d'Oro - GP Festa del Perdono,gpx_before_dem/2019 Ruota d'Oro - GP Festa del Perdono.gpx,9306,163.657,1821.0,43.51293,43.62264,11.53278,11.6908,community,459,0.0071,0.0444,yes,210,0.0179,0.1087,yes
+2019 Sibiu Cycling Tour Stage 2,gpx_before_dem/2019 Sibiu Cycling Tour Stage 2.gpx,6822,162.187,2693.0,45.60342,45.98899,24.20026,24.62,community,304,0.0083,0.0445,yes,248,0.0111,0.0598,yes
+2019 The Larry Miller Tour of Utah Stage 5,gpx_before_dem/2019 The Larry Miller Tour of Utah Stage 5.gpx,4330,127.831,1527.0,40.62499,40.89744,-111.56687,-111.28072,community,178,0.0083,0.0444,yes,178,0.0083,0.0444,yes
+2019 Tour Poitou-Charentes en Nouvelle Aquitaine Stage 1,gpx_before_dem/2019 Tour Poitou-Charentes en Nouvelle Aquitaine Stage 1.gpx,10307,193.101,1311.0,45.93079,46.58201,-0.97038,-0.31786,community,346,0.0073,0.0444,yes,229,0.0138,0.081,yes
+2019 Tour de France Stage 13,gpx_before_dem/2019 Tour de France Stage 13.gpx,1958,27.192,391.0,43.2216,43.29862,-0.39068,-0.33704,community,66,0.0056,0.0439,yes,66,0.0056,0.0439,yes
+2019 Tour de Kumano Stage 2,gpx_before_dem/2019 Tour de Kumano Stage 2.gpx,5219,108.766,1902.9,33.8448,33.92754,135.90067,136.07891,community,341,0.0084,0.044,yes,214,0.0147,0.0766,yes
+2019 Tour de Singkarak Stage 4,gpx_before_dem/2019 Tour de Singkarak Stage 4.gpx,5208,205.067,1699.0,-1.21924,-0.68057,100.77703,101.82854,community,331,0.0076,0.0442,yes,228,0.0154,0.0807,yes
+2019 Tour de l'Avenir Stage 2,gpx_before_dem/2019 Tour de l'Avenir Stage 2.gpx,1714,32.559,301.0,44.66662,44.84828,0.4004,0.51089,community,77,0.0074,0.0444,yes,77,0.0074,0.0444,yes
+2019 Tour du Limousin - Nouvelle Aquitaine Stage 1,gpx_before_dem/2019 Tour du Limousin - Nouvelle Aquitaine Stage 1.gpx,11722,172.233,2766.0,45.76206,46.26674,1.29523,1.9998,community,444,0.0084,0.0442,yes,243,0.0192,0.1085,yes
+2019 Tour of Albania Stage 1,gpx_before_dem/2019 Tour of Albania Stage 1.gpx,4602,150.77,1431.0,41.65879,42.06742,19.49004,20.02502,community,201,0.0079,0.0442,yes,201,0.0079,0.0442,yes
+2019 Tour of Estonia Prologue,gpx_before_dem/2019 Tour of Estonia Prologue.gpx,182,3.621,41.0,59.44343,59.4543,24.80172,24.81493,community,17,0.0051,0.0308,yes,40,0.0009,0.0303,yes
+2019 Tour of Mersin Stage 4,gpx_before_dem/2019 Tour of Mersin Stage 4.gpx,4940,116.262,951.0,36.68749,36.83993,34.42393,34.62537,community,124,0.011,0.044,yes,124,0.011,0.044,yes
+2019 Tour of Rhodes Stage 2,gpx_before_dem/2019 Tour of Rhodes Stage 2.gpx,5425,156.095,2269.0,36.0937,36.42718,27.86088,28.24035,community,353,0.0073,0.0444,yes,218,0.0147,0.081,yes
+2019 Tour of Zhoushan Island II Stage 2,gpx_before_dem/2019 Tour of Zhoushan Island II Stage 2.gpx,6294,84.632,1372.0,30.69606,30.73252,122.45594,122.51992,community,262,0.0082,0.0441,yes,222,0.01,0.0592,yes
+2019 UCI Road World Championships - Mixed Relay TTT,gpx_before_dem/2019 UCI Road World Championships - Mixed Relay TTT.gpx,1066,27.779,407.0,53.97489,53.99969,-1.59294,-1.53943,community,60,0.0053,0.042,yes,60,0.0053,0.042,yes
+2019 Volta a Portugal Santander Stage 8,gpx_before_dem/2019 Volta a Portugal Santander Stage 8.gpx,11488,162.524,1999.0,41.18216,41.68348,-8.80031,-8.14271,community,348,0.007,0.0437,yes,232,0.0119,0.081,yes
+2019 Vuelta Ciclista a Venezuela Stage 6,gpx_before_dem/2019 Vuelta Ciclista a Venezuela Stage 6.gpx,3572,134.777,956.0,9.9126,10.36585,-69.62335,-68.73512,community,126,0.0085,0.0444,yes,126,0.0085,0.0444,yes
+2019 Vuelta a Burgos Stage 4,gpx_before_dem/2019 Vuelta a Burgos Stage 4.gpx,8008,176.441,1678.0,41.68526,42.40013,-3.63362,-3.36013,community,287,0.008,0.0445,yes,238,0.0111,0.0597,yes
+2019 Vuelta al Tachira en Bicicleta Stage 6,gpx_before_dem/2019 Vuelta al Tachira en Bicicleta Stage 6.gpx,4714,163.422,2726.0,7.81516,8.23484,-72.27556,-72.18087,community,283,0.0083,0.0443,yes,214,0.0129,0.0601,yes
+2020 60a Vuelta a Guatemala Stage 10,gpx_before_dem/2020 60a Vuelta a Guatemala Stage 10.gpx,3278,106.479,817.0,14.58994,14.64591,-90.56181,-90.534,community,133,0.0113,0.0416,yes,133,0.0113,0.0416,yes
+2020 Bizkaikoloreak Stage 2,gpx_before_dem/2020 Bizkaikoloreak Stage 2.gpx,4824,67.532,853.0,43.12999,43.20374,-2.64318,-2.53336,community,162,0.0059,0.0432,yes,162,0.0059,0.0432,yes
+2020 Czech Cycling Tour Stage 4,gpx_before_dem/2020 Czech Cycling Tour Stage 4.gpx,8709,172.958,2985.0,49.72418,50.163,16.92791,17.31978,community,365,0.0088,0.0443,yes,245,0.0138,0.0806,yes
+2020 GP Manavgat,gpx_before_dem/2020 GP Manavgat.gpx,3837,111.802,1291.0,36.65196,36.79158,31.3908,31.77567,community,150,0.0084,0.0445,yes,150,0.0084,0.0445,yes
+2020 Giro d'Italia Stage 7,gpx_before_dem/2020 Giro d'Italia Stage 7.gpx,4530,144.724,450.0,40.45757,40.68162,16.60788,17.93888,community,140,0.0058,0.0438,yes,140,0.0058,0.0438,yes
+2020 Hafjell TT,gpx_before_dem/2020 Hafjell TT.gpx,1257,21.54,279.0,61.2666,61.30779,10.28333,10.40999,community,35,0.0083,0.044,yes,40,0.0136,0.148,yes
+2020 La Tropicale Amissa Bongo Stage 3,gpx_before_dem/2020 La Tropicale Amissa Bongo Stage 3.gpx,1917,185.656,1580.0,-0.18857,0.78204,10.7497,11.55123,community,402,0.0077,0.0442,yes,209,0.0235,0.1055,yes
+2020 North Macedonian Road National Championships,gpx_before_dem/2020 North Macedonian Road National Championships.gpx,10557,175.298,2154.0,43.08029,43.83104,5.66689,6.09976,community,423,0.0074,0.0442,yes,222,0.0174,0.1082,yes
+2020 Ronde de l'Isard Stage 3,gpx_before_dem/2020 Ronde de l'Isard Stage 3.gpx,3180,139.992,3044.0,42.69878,43.25019,1.56069,2.00541,community,294,0.0066,0.0437,yes,233,0.0099,0.059,yes
+2020 Sibiu Cycling Tour Stage 3-2,gpx_before_dem/2020 Sibiu Cycling Tour Stage 3-2.gpx,4081,108.179,906.0,45.7175,45.81092,23.88704,24.15152,community,173,0.0071,0.0443,yes,173,0.0071,0.0443,yes
+2020 Tour Colombia 2.1 Stage 2,gpx_before_dem/2020 Tour Colombia 2.1 Stage 2.gpx,5175,152.937,907.0,5.71551,5.80966,-73.11263,-72.90599,community,179,0.007,0.0421,yes,179,0.007,0.0421,yes
+2020 Tour de Hongrie Stage 3,gpx_before_dem/2020 Tour de Hongrie Stage 3.gpx,2696,181.195,236.0,47.32466,47.9544,20.76235,21.87494,community,138,0.0068,0.0441,yes,138,0.0068,0.0441,yes
+2020 Tour du Limousin - Nouvelle Aquitaine Stage 4,gpx_before_dem/2020 Tour du Limousin - Nouvelle Aquitaine Stage 4.gpx,10613,167.238,2370.0,45.83568,46.18174,1.10003,1.37466,community,378,0.0071,0.0442,yes,205,0.0171,0.1079,yes
+2020 UAE Tour Stage 1,gpx_before_dem/2020 UAE Tour Stage 1.gpx,3478,148.471,1531.0,24.81181,25.16867,55.13336,55.59254,community,122,0.0098,0.0441,yes,122,0.0098,0.0441,yes
+2020 Volta ao Algarve Cofidis Stage 3,gpx_before_dem/2020 Volta ao Algarve Cofidis Stage 3.gpx,13792,202.493,2414.0,37.03335,37.49295,-7.93119,-7.43871,community,454,0.007,0.0443,yes,224,0.0201,0.1093,yes
+2020 Vuelta a Espana Stage 3,gpx_before_dem/2020 Vuelta a Espana Stage 3.gpx,7614,166.098,2779.0,41.76519,42.41636,-2.84301,-2.06889,community,306,0.0087,0.0442,yes,207,0.0138,0.0809,yes
+2021 46. Int. Junioren Rundfahrt Stage 2,gpx_before_dem/2021 46. Int. Junioren Rundfahrt Stage 2.gpx,4379,102.756,1308.0,48.49629,48.58437,13.94399,13.99692,community,238,0.0092,0.0445,yes,238,0.0092,0.0445,yes
+2021 Alpes Isere Tour Stage 4,gpx_before_dem/2021 Alpes Isere Tour Stage 4.gpx,10144,174.841,2230.0,45.26077,45.44103,4.76521,5.48103,community,320,0.0075,0.0438,yes,230,0.012,0.0809,yes
+2021 Belgrade GP Woman Tour Stage 2,gpx_before_dem/2021 Belgrade GP Woman Tour Stage 2.gpx,1227,68.934,1150.0,44.81856,44.82776,20.44602,20.45576,community,199,0.0044,0.0406,yes,199,0.0044,0.0406,yes
+2021 Ceratizit Challenge by la Vuelta Stage 1,gpx_before_dem/2021 Ceratizit Challenge by la Vuelta Stage 1.gpx,9041,118.904,2086.0,42.23513,42.4196,-7.33054,-6.97669,community,330,0.0086,0.0445,yes,204,0.0154,0.0805,yes
+2021 Course de la Paix Juniors Stage 2-2,gpx_before_dem/2021 Course de la Paix Juniors Stage 2-2.gpx,2381,57.342,467.0,50.44256,50.51665,14.29506,14.40191,community,123,0.0079,0.0426,yes,123,0.0079,0.0426,yes
+2021 Druivenkoers - Overijse,gpx_before_dem/2021 Druivenkoers - Overijse.gpx,6804,192.26,1573.0,50.75139,50.81964,4.53505,4.62979,community,408,0.007,0.0444,yes,230,0.0165,0.0811,yes
+2021 Fyn Rundt - Tour of Funen,gpx_before_dem/2021 Fyn Rundt - Tour of Funen.gpx,6230,205.867,1513.0,55.12654,55.54748,9.70278,10.26555,community,352,0.0067,0.0445,yes,207,0.0169,0.1079,yes
+2021 Giro d'Italia Internazionale Femminile Stage 7,gpx_before_dem/2021 Giro d'Italia Internazionale Femminile Stage 7.gpx,8612,108.627,1211.0,45.54303,45.5823,10.46581,10.5616,community,319,0.0069,0.0424,yes,247,0.0085,0.06,yes
+2021 Grand Prix Alanya,gpx_before_dem/2021 Grand Prix Alanya.gpx,6351,147.614,2395.0,36.41221,36.57144,31.9992,32.20561,community,377,0.008,0.044,yes,214,0.0141,0.0809,yes
+2021 Healthy Ageing Tour Stage 1,gpx_before_dem/2021 Healthy Ageing Tour Stage 1.gpx,2298,127.134,336.0,52.95277,52.96465,6.51109,6.53127,community,422,0.008,0.0405,yes,226,0.0223,0.107,yes
+2021 Kahramanmaras Grand Prix Road Race,gpx_before_dem/2021 Kahramanmaras Grand Prix Road Race.gpx,3491,132.976,1506.0,37.26072,37.63179,36.74806,36.92729,community,153,0.008,0.0426,yes,153,0.008,0.0426,yes
+2021 La Vuelta ciclista a Espana Stage 14,gpx_before_dem/2021 La Vuelta ciclista a Espana Stage 14.gpx,9892,166.042,3448.0,38.98591,39.51234,-5.84716,-5.21822,community,326,0.0083,0.0445,yes,221,0.0138,0.0805,yes
+2021 Lotto Belgium Tour Prologue,gpx_before_dem/2021 Lotto Belgium Tour Prologue.gpx,135,4.38,30.0,50.05364,50.06749,4.28835,4.30666,community,9,0.003,0.0382,yes,40,0.0002,0.0187,yes
+2021 Oberosterreichrundfahrt Stage 2,gpx_before_dem/2021 Oberosterreichrundfahrt Stage 2.gpx,7229,147.855,2316.0,48.28357,48.52542,13.99178,14.34897,community,346,0.0086,0.0444,yes,222,0.0148,0.0809,yes
+2021 Polish National Road Championships,gpx_before_dem/2021 Polish National Road Championships.gpx,5467,133.067,1205.0,54.29014,54.40109,17.96518,18.20147,community,301,0.0082,0.0435,yes,203,0.0115,0.081,yes
+2021 Sazka Tour Stage 1,gpx_before_dem/2021 Sazka Tour Stage 1.gpx,7270,151.178,1678.0,49.44328,49.77043,16.72568,17.11825,community,307,0.0064,0.044,yes,247,0.009,0.0599,yes
+2021 South African Road National Championships - ITT,gpx_before_dem/2021 South African Road National Championships - ITT.gpx,773,39.865,621.0,-34.02566,-33.96696,20.24825,20.43058,community,59,0.0075,0.0435,yes,59,0.0075,0.0435,yes
+2021 Tour Poitou - Charentes en Nouvelle Aquitaine Stage 1,gpx_before_dem/2021 Tour Poitou - Charentes en Nouvelle Aquitaine Stage 1.gpx,11705,198.026,1629.0,45.5976,46.6607,-0.51516,-0.18993,community,354,0.0071,0.0442,yes,222,0.014,0.0809,yes
+2021 Tour de Hongrie Stage 5,gpx_before_dem/2021 Tour de Hongrie Stage 5.gpx,974,93.002,636.0,47.50045,47.51857,19.07008,19.1044,community,166,0.0039,0.0399,yes,166,0.0039,0.0399,yes
+2021 Tour de la Mirabelle Prologue,gpx_before_dem/2021 Tour de la Mirabelle Prologue.gpx,272,3.098,18.0,48.68311,48.68928,6.20742,6.2212,community,10,0.0154,0.0437,yes,40,0.001,0.0443,yes
+2021 Tour du Rwanda Stage 8,gpx_before_dem/2021 Tour du Rwanda Stage 8.gpx,3801,75.816,1809.0,-2.00005,-1.935,30.04464,30.08092,community,190,0.009,0.0445,yes,190,0.009,0.0445,yes
+2021 Tour of Qinghai Lake Stage 5,gpx_before_dem/2021 Tour of Qinghai Lake Stage 5.gpx,2806,125.973,1114.0,36.2929,36.95206,100.62433,100.98626,community,93,0.0099,0.0438,yes,93,0.0099,0.0438,yes
+2021 UAE Tour Stage 1,gpx_before_dem/2021 UAE Tour Stage 1.gpx,3695,175.803,339.0,23.60799,24.11248,53.33411,53.97268,community,110,0.0093,0.0441,yes,110,0.0093,0.0441,yes
+2021 Volta ao Alentejo Stage 4-2,gpx_before_dem/2021 Volta ao Alentejo Stage 4-2.gpx,1251,8.462,225.0,39.39953,39.41925,-7.47753,-7.44453,community,25,0.0104,0.0445,yes,40,0.0075,0.0836,yes
+2021 Vuelta a Colombia Prologue,gpx_before_dem/2021 Vuelta a Colombia Prologue.gpx,282,7.644,23.0,5.30871,5.32087,-72.41254,-72.39227,community,12,0.0066,0.039,yes,40,0.0018,0.0204,yes
+2021 XXVI. Gipuzkoa Klasika,gpx_before_dem/2021 XXVI. Gipuzkoa Klasika.gpx,11295,121.256,1684.0,43.01463,43.17931,-2.43449,-2.30225,community,308,0.0078,0.0444,yes,248,0.0115,0.06,yes
+2022 Baloise Belgium Tour Stage 3,gpx_before_dem/2022 Baloise Belgium Tour Stage 3.gpx,423,11.792,26.0,51.02094,51.04166,4.93106,4.99133,community,29,0.0044,0.04,yes,40,0.0036,0.114,yes
+2022 Bretagne Ladies Tour CERATIZIT Stage 4,gpx_before_dem/2022 Bretagne Ladies Tour CERATIZIT Stage 4.gpx,8264,124.863,1693.0,48.0562,48.27916,-3.13012,-2.66314,community,260,0.0075,0.0445,yes,205,0.0104,0.06,yes
+2022 Circuito de Getxo - Memorial Hermanos Otxoa,gpx_before_dem/2022 Circuito de Getxo - Memorial Hermanos Otxoa.gpx,16967,202.321,2412.0,43.23179,43.3566,-3.01601,-2.79218,community,466,0.007,0.0444,yes,248,0.0166,0.1095,yes
+2022 Cro Race Stage 2,gpx_before_dem/2022 Cro Race Stage 2.gpx,6531,162.817,1142.0,44.10581,44.86963,15.22122,15.8376,community,263,0.0086,0.0438,yes,218,0.0114,0.0596,yes
+2022 Estonian Road National Championships - ITT,gpx_before_dem/2022 Estonian Road National Championships - ITT.gpx,839,35.115,125.0,58.6845,58.74246,26.51645,26.60422,community,47,0.0072,0.044,yes,47,0.0072,0.044,yes
+2022 GP Kranj,gpx_before_dem/2022 GP Kranj.gpx,8947,162.443,1969.0,46.2177,46.24872,14.3485,14.37223,community,437,0.0063,0.0443,yes,252,0.0176,0.1078,yes
+2022 Giro d'Italia Stage 13,gpx_before_dem/2022 Giro d'Italia Stage 13.gpx,9608,150.771,1807.9,43.8209,44.40974,7.54296,8.06231,community,304,0.0071,0.0444,yes,243,0.0096,0.0599,yes
+2022 Gracia Stage 1,gpx_before_dem/2022 Gracia Stage 1.gpx,4738,103.135,1283.0,49.59042,49.87259,18.07883,18.54195,community,213,0.0079,0.0445,yes,213,0.0079,0.0445,yes
+2022 Grand Prix Kayseri,gpx_before_dem/2022 Grand Prix Kayseri.gpx,12797,131.004,1856.0,38.59178,38.79858,35.23252,35.59516,community,161,0.0062,0.0445,yes,161,0.0062,0.0445,yes
+2022 International Rhodes Grand Prix,gpx_before_dem/2022 International Rhodes Grand Prix.gpx,13816,187.635,1730.0,35.94206,36.4498,27.73846,28.24028,community,333,0.008,0.0445,yes,221,0.0145,0.081,yes
+2022 Junioren Rundfahrt Stage 1-1,gpx_before_dem/2022 Junioren Rundfahrt Stage 1-1.gpx,93,2.899,58.0,48.18748,48.19347,14.23384,14.24967,community,7,0.0126,0.0382,yes,40,0.0,0.0161,yes
+2022 La Route d'Occitanie - La Depeche du Midi Stage 4,gpx_before_dem/2022 La Route d'Occitanie - La Depeche du Midi Stage 4.gpx,12916,188.896,1939.0,42.59396,43.36042,1.47114,2.15746,community,432,0.0076,0.0437,yes,218,0.0188,0.1084,yes
+2022 Liege - Bastogne - Liege Femmes,gpx_before_dem/2022 Liege - Bastogne - Liege Femmes.gpx,7710,141.811,2257.0,50.02061,50.62211,5.54717,5.97136,community,304,0.0074,0.0444,yes,249,0.0098,0.06,yes
+2022 National Road Championships - Ecuador,gpx_before_dem/2022 National Road Championships - Ecuador.gpx,1464,156.532,2006.0,-0.19096,-0.1745,-78.49313,-78.47355,community,172,0.0059,0.0435,yes,172,0.0059,0.0435,yes
+2022 Paris - Camembert,gpx_before_dem/2022 Paris - Camembert.gpx,11719,211.498,2672.0,48.88051,49.35784,0.1094,0.55764,community,381,0.0081,0.0441,yes,231,0.0165,0.1094,yes
+2022 Presidential Cycling Tour of Turkey Stage 5,gpx_before_dem/2022 Presidential Cycling Tour of Turkey Stage 5.gpx,3147,186.095,822.0,38.64367,39.31277,26.6639,27.75059,community,140,0.0084,0.0437,yes,140,0.0084,0.0437,yes
+2022 Saudi Tour Stage 5,gpx_before_dem/2022 Saudi Tour Stage 5.gpx,3104,139.507,759.0,26.32511,26.71744,37.83038,38.06453,community,166,0.0085,0.043,yes,166,0.0085,0.043,yes
+2022 Slovakian Road National Championship,gpx_before_dem/2022 Slovakian Road National Championship.gpx,3871,97.872,1781.0,49.48964,49.54374,14.80877,14.87315,community,260,0.0076,0.0439,yes,225,0.0101,0.0599,yes
+2022 Tour Cycliste International de la Guadeloupe Stage 5,gpx_before_dem/2022 Tour Cycliste International de la Guadeloupe Stage 5.gpx,6095,155.798,1313.0,16.20706,16.31284,-61.59818,-61.36545,community,394,0.008,0.0445,yes,207,0.0198,0.1066,yes
+2022 Tour de France Stage 18,gpx_before_dem/2022 Tour de France Stage 18.gpx,13115,144.141,4036.0,42.95392,43.15189,-0.43139,-0.00848,community,410,0.0079,0.0443,yes,248,0.0154,0.0808,yes
+2022 Tour de Pologne Stage 7,gpx_before_dem/2022 Tour de Pologne Stage 7.gpx,9077,176.36,1853.0,49.77375,50.06741,19.59349,20.04327,community,339,0.0073,0.0443,yes,219,0.0137,0.0808,yes
+2022 Tour de l'Avenir Stage 1,gpx_before_dem/2022 Tour de l'Avenir Stage 1.gpx,7601,120.687,795.0,46.52144,46.73664,-1.57265,-1.21499,community,233,0.0075,0.0442,yes,233,0.0075,0.0442,yes
+2022 Tour du Pays de Vaud Prologue,gpx_before_dem/2022 Tour du Pays de Vaud Prologue.gpx,206,4.475,65.0,46.50126,46.51661,6.78271,6.79831,community,12,0.0103,0.0418,yes,40,0.0019,0.0269,yes
+2022 Tour of Japan Stage 4,gpx_before_dem/2022 Tour of Japan Stage 4.gpx,1122,107.64,544.0,35.58447,35.60133,139.76147,139.77023,community,177,0.0097,0.0411,yes,177,0.0097,0.0411,yes
+2022 Tour of Sakarya Stage 4,gpx_before_dem/2022 Tour of Sakarya Stage 4.gpx,5337,154.63,1090.0,40.77323,41.12395,30.25292,30.66018,community,242,0.0077,0.0443,yes,242,0.0077,0.0443,yes
+2022 Trofej Porec - Porec Trophy,gpx_before_dem/2022 Trofej Porec - Porec Trophy.gpx,5980,149.608,1587.0,45.19403,45.30694,13.58858,13.6867,community,154,0.0071,0.0441,yes,154,0.0071,0.0441,yes
+2022 USA Road National Championships,gpx_before_dem/2022 USA Road National Championships.gpx,10867,187.236,2575.0,37.42554,37.53693,-79.98417,-79.88456,community,352,0.0068,0.0435,yes,243,0.0127,0.0793,yes
+2022 Volta ao Alentejo Stage 4,gpx_before_dem/2022 Volta ao Alentejo Stage 4.gpx,1255,8.359,224.0,39.39953,39.41925,-7.47753,-7.44453,community,27,0.0098,0.0445,yes,40,0.0078,0.0805,yes
+2022 Vuelta a Burgos Feminas Stage 2,gpx_before_dem/2022 Vuelta a Burgos Feminas Stage 2.gpx,6529,127.747,1255.0,42.43304,42.81993,-4.25953,-3.92707,community,201,0.006,0.0442,yes,201,0.006,0.0442,yes
+2022 Vuelta a Guatemala Stage 5,gpx_before_dem/2022 Vuelta a Guatemala Stage 5.gpx,7309,132.705,2318.0,14.85614,14.96945,-91.82875,-91.37231,community,299,0.0089,0.0442,yes,203,0.0155,0.0802,yes
+2022 ZLM Tour Stage 3,gpx_before_dem/2022 ZLM Tour Stage 3.gpx,2262,192.268,1217.0,50.76597,51.21724,5.73134,5.96603,community,404,0.008,0.0442,yes,241,0.0171,0.1093,yes
+2023 Asian Road Cycling Championship,gpx_before_dem/2023 Asian Road Cycling Championship.gpx,4239,130.34,927.0,12.84595,12.88693,101.16492,101.23174,community,161,0.0094,0.0441,yes,161,0.0094,0.0441,yes
+2023 Binche - Chimay - Binche,gpx_before_dem/2023 Binche - Chimay - Binche .gpx,7675,201.762,1977.0,50.04678,50.41595,4.13443,4.41976,community,294,0.0062,0.0443,yes,245,0.0084,0.0596,yes
+2023 Circuit Franco-Belge,gpx_before_dem/2023 Circuit Franco-Belge.gpx,9257,191.493,2150.0,50.61488,50.76586,3.39971,3.56507,community,375,0.0079,0.0439,yes,244,0.0153,0.0788,yes
+2023 Criterium du Dauphine Stage 6,gpx_before_dem/2023 Criterium du Dauphine Stage 6.gpx,14381,171.122,3406.0,45.79339,46.17698,5.63687,6.5243,community,413,0.0084,0.0443,yes,204,0.0198,0.109,yes
+2023 Dwars door Vlaanderen - A travers la Flandre,gpx_before_dem/2023 Dwars door Vlaanderen - A travers la Flandre.gpx,7789,184.062,1436.0,50.74775,50.98238,3.15877,3.68626,community,355,0.007,0.0444,yes,236,0.0139,0.081,yes
+2023 Fleche du Sud Stage 4,gpx_before_dem/2023 Fleche du Sud Stage 4.gpx,7562,147.997,1194.0,49.48412,49.53219,5.96469,6.03943,community,319,0.0103,0.0441,yes,230,0.0161,0.0779,yes
+2023 Giro Ciclistico della Valle dAosta - Mont Blanc Stage 3,gpx_before_dem/2023 Giro Ciclistico della Valle dAosta - Mont Blanc Stage 3.gpx,13138,137.945,3443.0,45.59484,45.89985,7.27063,7.82209,community,381,0.0082,0.0443,yes,248,0.0131,0.0809,yes
+2023 Giro dItalia Stage 6,gpx_before_dem/2023 Giro dItalia Stage 6.gpx,15605,162.674,2562.7,40.60806,40.87093,14.2305,14.62131,community,432,0.0075,0.0445,yes,211,0.0195,0.1092,yes
+2023 Gran Premio Industrie del Marmo,gpx_before_dem/2023 Gran Premio Industrie del Marmo.gpx,8215,173.746,2241.0,44.03603,44.09564,10.03067,10.12919,community,321,0.0069,0.0442,yes,213,0.0095,0.08,yes
+2023 Grand Prix du Morbihan,gpx_before_dem/2023 Grand Prix du Morbihan.gpx,13537,181.215,2578.0,47.79792,47.97135,-2.66278,-2.40595,community,450,0.0074,0.0443,yes,216,0.0228,0.1428,yes
+2023 Internationale Cottbuser Junioren-Etappenfahrt Stage 1,gpx_before_dem/2023 Internationale Cottbuser Junioren-Etappenfahrt Stage 1.gpx,2128,71.944,367.0,51.6202,51.66526,14.21504,14.28368,community,95,0.0072,0.0414,yes,95,0.0072,0.0414,yes
+2023 Kirikkale Road Race Stage 1,gpx_before_dem/2023 Kirikkale Road Race Stage 1.gpx,13108,141.691,1952.0,39.50142,39.81817,33.40846,33.62319,community,196,0.009,0.0439,yes,196,0.009,0.0439,yes
+2023 La Tropicale Amissa Bongo Stage 1,gpx_before_dem/2023 La Tropicale Amissa Bongo Stage 1.gpx,4201,121.616,1305.0,1.57684,2.07075,11.49379,11.65024,community,262,0.0074,0.0445,yes,237,0.0089,0.06,yes
+2023 Leiedal Koerse,gpx_before_dem/2023 Leiedal Koerse.gpx,5787,132.598,1009.0,50.72115,50.89892,3.29106,3.62287,community,267,0.0074,0.0445,yes,226,0.0095,0.0591,yes
+2023 National Road Championships - South Africa,gpx_before_dem/2023 National Road Championships - South Africa.gpx,3539,136.067,1440.0,-33.74769,-33.65471,22.07383,22.16052,community,188,0.0087,0.0405,yes,188,0.0087,0.0405,yes
+2023 Paris - Bourges,gpx_before_dem/2023 Paris - Bourges.gpx,9502,193.784,2002.0,47.08888,47.68033,2.39366,2.87336,community,297,0.006,0.0442,yes,189,0.0121,0.0811,yes
+2023 PostNord Danmark Rundt - Tour of Denmark Stage 4,gpx_before_dem/2023 PostNord Danmark Rundt - Tour of Denmark Stage 4.gpx,6432,178.468,992.0,55.50206,55.85545,11.13225,12.47475,community,319,0.007,0.0443,yes,229,0.0117,0.0797,yes
+2023 Ronde van de Achterhoek,gpx_before_dem/2023 Ronde van de Achterhoek.gpx,8727,199.889,486.0,51.85834,52.14953,6.19651,6.70405,community,397,0.0065,0.0442,yes,202,0.0223,0.1478,yes
+2023 Simac Ladies Tour Stage 2,gpx_before_dem/2023 Simac Ladies Tour Stage 2.gpx,423,7.096,58.0,50.87914,50.90136,4.69466,4.70631,community,24,0.0055,0.0384,yes,40,0.0041,0.0734,yes
+2023 The Princess Maha Chakri Sirindhorns Cup Tour of Thailand Stage 2,gpx_before_dem/2023 The Princess Maha Chakri Sirindhorns Cup Tour of Thailand Stage 2.gpx,3444,178.323,278.0,14.0488,14.50327,99.41755,100.56933,community,95,0.0044,0.0436,yes,95,0.0044,0.0436,yes
+2023 Tour d'Algerie International de Cyclisme Stage 1,gpx_before_dem/2023 Tour d'Algerie International de Cyclisme Stage 1.gpx,3773,120.463,949.0,35.63974,36.05627,4.5076,5.03169,community,176,0.0076,0.044,yes,176,0.0076,0.044,yes
+2023 Tour de France Stage 10,gpx_before_dem/2023 Tour de France Stage 10.gpx,13979,167.447,3151.0,45.3883,45.77825,2.71104,3.25349,community,438,0.0079,0.0444,yes,212,0.0219,0.1095,yes
+2023 Tour de Pologne Stage 3,gpx_before_dem/2023 Tour de Pologne Stage 3.gpx,10006,162.319,3134.0,50.32724,50.77132,16.30464,16.67862,community,394,0.0078,0.0444,yes,202,0.0197,0.1094,yes
+2023 Tour de lAin Stage 2,gpx_before_dem/2023 Tour de lAin Stage 2.gpx,9118,123.962,2208.0,45.66587,45.89854,5.34989,5.6528,community,300,0.0077,0.044,yes,244,0.0103,0.0597,yes
+2023 Tour du Finistere,gpx_before_dem/2023 Tour du Finistere.gpx,12328,194.47,2790.0,48.00175,48.23169,-4.26906,-3.8321,community,396,0.0081,0.0439,yes,234,0.017,0.1095,yes
+2023 Tour of Britain Stage 3,gpx_before_dem/2023 Tour of Britain Stage 3.gpx,7636,154.127,694.0,53.73166,54.11106,-0.90135,-0.12364,community,206,0.0079,0.0439,yes,206,0.0079,0.0439,yes
+2023 Tour of Japan Stage 5,gpx_before_dem/2023 Tour of Japan Stage 5.gpx,1110,11.138,1152.0,35.36162,35.36901,138.77739,138.85772,community,45,0.0067,0.0337,yes,45,0.0067,0.0337,yes
+2023 Tour of Salalah Stage 4,gpx_before_dem/2023 Tour of Salalah Stage 4.gpx,3401,147.133,680.0,16.99084,17.10404,54.06278,54.70048,community,129,0.0086,0.0436,yes,129,0.0086,0.0436,yes
+2023 Tour of the Gila Stage 5,gpx_before_dem/2023 Tour of the Gila Stage 5.gpx,7496,161.72,2865.0,32.77927,33.22454,-108.24432,-107.93186,community,356,0.0083,0.0441,yes,230,0.0145,0.0804,yes
+2023 UCI Road World Championships,gpx_before_dem/2023 UCI Road World Championships.gpx,8091,127.551,1459.0,55.85758,55.87572,-4.29503,-4.23682,community,478,0.0028,0.043,yes,195,0.0362,0.1448,yes
+2023 Volta a la Comunitat Valenciana Stage 3,gpx_before_dem/2023 Volta a la Comunitat Valenciana Stage 3.gpx,11904,145.531,1650.0,39.59926,39.75049,-0.71443,-0.2797,community,304,0.0078,0.0444,yes,250,0.0097,0.0597,yes
+2023 Vuelta Espana Femenina Stage 2,gpx_before_dem/2023 Vuelta Espana Femenina Stage 2.gpx,7172,106.478,632.0,37.85971,38.15756,-0.91665,-0.72812,community,212,0.0069,0.0445,yes,212,0.0069,0.0445,yes
+2023 Vuelta a Colombia Stage 5,gpx_before_dem/2023 Vuelta a Colombia Stage 5.gpx,10891,165.563,3457.0,4.85206,5.36984,-75.86173,-75.59263,community,445,0.0075,0.0445,yes,208,0.0207,0.1082,yes
+2023 Watersley Womens Challenge Stage 1,gpx_before_dem/2023 Watersley Womens Challenge Stage 1.gpx,174,2.766,0.0,50.992,50.99569,5.84541,5.85072,community,15,0.0074,0.0415,yes,40,0.0009,0.0151,yes

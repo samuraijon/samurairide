@@ -1,0 +1,21 @@
+GR-013 R2 — route geometry tolerance
+====================================
+source            data/raw/ugent/gpx_files.zip (8092 .gpx members)
+sample            every 40th member in sorted order: 203 selected, 203 parsed, 0 unreadable
+simplifier        Douglas-Peucker, 0.0004 deg = 0.045 km
+routes in table   203
+median deviation  0.0075 km   (limit 0.40)
+max deviation     0.0445 km   (limit 0.71)
+routes failing    0
+drawn vertices    median 1.99 per km, median 267 per route
+
+compact path (coarsest DP within 252 vertices, 40-252 per route)
+  median deviation 0.0128 km   (limit 0.40)
+  max deviation    0.2054 km   (limit 0.71)
+  routes failing   0
+  vertices         median 208 per route
+distance range    0.7 to 243.4 km
+table sha256      f4444979c7d776cea200cdc32fb7c487bc7141e1a76972b837dd9aef07d848dc
+runtime           50.2 s
+
+RESULT: PASS
