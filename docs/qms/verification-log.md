@@ -762,3 +762,30 @@ and 29 routes plotted; 8 route absences, one of them new.
 **What is not published.** No photo, no verified stay and no field note on any of the six pages;
 the Fuerteventura interior ride has no line; each page states these limits in its own words rather
 than filling them.
+
+
+## 2026-12-08 (sixth) — nine pages, eighteen cards, and the islands that were never ridden
+
+**Scope.** Six ridden meccas (Oudenaarde, Bormio, Innsbruck, Andermatt, Le Bourg-d'Oisans, Selva)
+and the three Balearic islands the owner has not ridden (Menorca, Ibiza, Formentera). Nine pages,
+eighteen cards, six new sources, six ridden strips.
+
+**Mecca geometry, read from the builder output.** Oudenaarde 81.62/83.5 and 116.66/119.5; Bormio
+111.02/106.2 and 116.67/115.1; Innsbruck 112.86/113.8 and 114.15/108.9; Andermatt 108.48/108.3 and
+123.48/121.2; Bourg 54.17/55.3 and 55.14/56.3; Selva 100.80/104.6 and 7.97/8.0. Every one is inside
+the 5% tolerance; none was added to `_rejections.json`.
+
+**Island geometry.** Menorca 19.22/18.74 and 6.03/6.0; Ibiza 17.06/17.0 and 8.78/9.0; Formentera
+10.07/9.6 and 3.42/3.3. The island lines are models from named town and cove waypoints, not traces
+of the publishers' maps, and each card says so.
+
+**Hire links fetched.** Asfra (Oudenaarde) and Tom & Thierry (Bourg) both answered 403 and were
+replaced; Centrum Ronde van Vlaanderen and Bike Experience 21 answered 200. The other seven shops
+answered 200. Menorca's RC01 distance conflict (18.74 km on the sheet, 16.5 km on the tourism page)
+is stated on the card and the page.
+
+**Gate and build.** `bun run qms:release` exit 0: 167 pages generated (165 link-checked, 1 redirect
+stub skipped), 32,187 internal links with 0 broken, structural a11y clean (alt, labels, one h1,
+non-empty links), 40 controlled documents, 29/29 sources cited. `/destinations/` reads "22
+destinations so far"; all six mecca rows in `/bases/` link to their pages; every new page renders
+its hire block and month notes, and the three island pages state that the owner has not ridden them.

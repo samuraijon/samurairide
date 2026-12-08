@@ -68,6 +68,12 @@ const DESTINATIONS = {
   'linkoping-sweden': 'sweden/linkoping',
   'brisbane-australia': 'australia/brisbane',
   'delft-netherlands': 'netherlands/delft',
+  'oudenaarde-belgium': 'belgium/oudenaarde',
+  'bormio-italy': 'italy/bormio',
+  'innsbruck-austria': 'austria/innsbruck',
+  'andermatt-switzerland': 'switzerland/andermatt',
+  'le-bourg-d-oisans-france': 'france/le-bourg-d-oisans',
+  'selva-di-val-gardena-italy': 'italy/selva-di-val-gardena',
 };
 
 /** Names the geocoder returns that are not the name the site uses. */
@@ -408,6 +414,12 @@ const DESTINATION_IDS = {
   linkoping: 'linkoping',
   brisbane: 'brisbane',
   delft: 'delft',
+  oudenaarde: 'oudenaarde',
+  bormio: 'bormio',
+  innsbruck: 'innsbruck',
+  andermatt: 'andermatt',
+  'le-bourg-d-oisans': 'le-bourg-d-oisans',
+  'selva-di-val-gardena': 'selva-di-val-gardena',
 };
 const destinations = {};
 let publishedRides = 0;

@@ -25,6 +25,8 @@ Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links 
 
 | R-011 | 2026-12-08 | record follows | 132 (130 link-checked) | pass — 0 errors, 7 baselined card warnings | pass | 25,399 checked, 0 broken | pass, structural only | Jon | Six ridden bases published as destination pages: Tenerife (Puerto de la Cruz), Gran Canaria (Las Palmas + Maspalomas), Lanzarote, Fuerteventura and La Palma as one page per island, plus Linköping; eleven route cards with modelled lines, one recorded absence, per-island cost bands from S-025 and operator-backed transfers (REG-12 1.14) |
 
+| R-012 | 2026-12-08 | record follows | 167 (165 link-checked) | pass — 0 errors, 7 baselined card warnings | pass | 32,187 checked, 0 broken | pass, structural only | Jon | Nine more destination pages: six ridden meccas (Oudenaarde, Bormio, Innsbruck, Andermatt, Le Bourg-d'Oisans, Selva) and three unridden Balearic islands (Menorca, Ibiza, Formentera); eighteen cards, twelve from recorded rides and six from published island stages (REG-12 1.15) |
+
 ## R-011 detail
 
 **Scope.** The owner's six remaining Tier A ridden bases, one page per island rather than one per
