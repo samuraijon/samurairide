@@ -80,7 +80,7 @@ const values = rows.map((r) => ({
         <path d={line} fill="none" stroke="var(--ink)" stroke-width="2" />
         <line class="axis" x1={M.l} x2={W - M.r} y1={H - 56} y2={H - 56} />
         <text class="axis-title" x={M.l} y={M.t - 8}>Share of deals still running</text>
-        <text class="axis-title" x={W - M.r} y={H - 30} text-anchor="end">Years since the deal began</text>
+        <text class="axis-title" x={(M.l + W - M.r) / 2} y={H - 10} text-anchor="middle">Years since the deal began</text>
         {Array.from({ length: tMax + 1 }, (_, i) => i).map((t) => (
           <text x={xT.at(t)} y={H - 38} text-anchor="middle">{t}</text>
         ))}
