@@ -14,5 +14,23 @@
     "errorPct": 139,
     "alignment": "Canungra to North Tamborine, the nearest named foot of the climb the page admits it has not fixed",
     "gross": true
+  },
+  "r01-calpe-carriles-bici": {
+    "reason": "no-extract"
+  },
+  "r02-calpe-coll-de-rates": {
+    "reason": "no-extract"
+  },
+  "r07-calpe-denia-cumbre-del-sol": {
+    "reason": "no-extract"
+  },
+  "r10-calpe-casa-dels-corralets": {
+    "reason": "no-extract"
+  },
+  "els-angels-loop": {
+    "reason": "no-extract"
+  },
+  "costa-brava-ride": {
+    "reason": "no-extract"
   }
 }

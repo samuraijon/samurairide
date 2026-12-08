@@ -166,7 +166,6 @@ export const ALL_SOURCES: Source[] = [
   },
   {
     id: 'S-013',
-    pending: true,
     publisher: 'Catalan Tourist Board',
     title: 'Cycling route brochures (Girona)',
     url: 'https://act.gencat.cat/',
@@ -177,10 +176,9 @@ export const ALL_SOURCES: Source[] = [
   },
   {
     id: 'S-014',
-    pending: true,
     publisher: 'Ajuntament de Calpe',
-    title: 'Calpe cycling routes leaflet (R01–R10)',
-    url: 'https://www.calpe.es/',
+    title: 'Calpe Destino Cycling Friendly — route leaflet (R01–R10)',
+    url: 'https://www.calpe.es/sites/default/files/descubre_calpe_docs/2023-02/calpe_destino_cycling_friendly.pdf',
     licence: 'All rights reserved — linked, not hosted',
     accessed: '2026-12-07',
     kind: 'official',
@@ -196,6 +194,17 @@ export const ALL_SOURCES: Source[] = [
     accessed: '2026-12-07',
     kind: 'reference',
     usedFor: 'Leads for new places and climbs — never evidence; every fact is re-sourced (REG-08)',
+  },
+  {
+    id: 'S-017',
+    publisher: 'AEMET (table compiled on Wikipedia)',
+    title: 'Alicante climate normals 1991–2020',
+    url: 'https://en.wikipedia.org/wiki/Alicante',
+    licence: 'AEMET OpenData, reuse with attribution; table under CC BY-SA 4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    accessed: '2026-12-07',
+    kind: 'official',
+    usedFor: 'Monthly station figures for the Calpe brief (Alicante is the nearest published AEMET station)',
   },
   {
     id: 'S-016',

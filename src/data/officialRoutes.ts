@@ -144,6 +144,19 @@ export const OFFICIAL_ROUTES: OfficialRoute[] = [
     checked: '2026-12-06',
   },
 
+  // Calpe
+  {
+    publisher: 'Ajuntament de Calpe · Tourist Info',
+    name: 'Calpe Destino Cycling Friendly — R01–R10',
+    url: 'https://www.calpe.es/sites/default/files/descubre_calpe_docs/2023-02/calpe_destino_cycling_friendly.pdf',
+    note: 'Ten signed routes from Calpe, each with the publisher’s distance, ascent and difficulty: bike lanes to the Peñón, Coll de Rates, Vall de Laguar, Tudons, Bèrnia, Oltà, Dénia–Cumbre del Sol, Rates–Bèrnia, La Rosina and Corralets. One route page links a Wikiloc trace; the leaflet is all rights reserved.',
+    licence: '© Ajuntament de Calpe. All rights reserved; linked, not hosted.',
+    region: 'Spain',
+    destinations: ['calpe'],
+    format: 'PDF map',
+    checked: '2026-12-07',
+  },
+
   // South East Queensland
   {
     publisher: 'Transport and Main Roads Queensland',

@@ -371,6 +371,56 @@ export const LOCAL_INFO: Record<string, LocalInfo> = {
       },
     ],
   },
+  calpe: {
+    checked: '2026-12-07',
+    climate: {
+      station: 'Alicante (El Altet), 81 m — nearest published AEMET station',
+      period: '1991–2020 normals',
+      source: 'https://en.wikipedia.org/wiki/Alicante',
+      high: [17.2, 17.7, 19.6, 21.6, 24.5, 28.3, 30.7, 31.1, 28.5, 25.0, 20.5, 17.9],
+      low: [6.7, 7.2, 9.1, 11.4, 14.6, 18.5, 21.3, 21.8, 18.8, 14.8, 10.3, 7.5],
+      precip: [23.9, 17.3, 28.7, 28.6, 18.9, 8.4, 3.2, 13.4, 51.1, 33.1, 32.8, 25.1],
+      packing:
+        'Mild winters (17 °C/7 °C) and hot, humid summers (31 °C/22 °C), with the rain concentrated in September and October. Layers for January and February, light kit from May, and a shell for the autumn cold drop.',
+    },
+    traffic: {
+      windows: [],
+      basis:
+        'No hourly traffic-count window is published for Calpe, so this brief does not model one. The coast road and the AP-7 are the roads to check locally.',
+      basisSource: {
+        label: 'Ajuntament de Calpe',
+        url: 'https://www.calpe.es/',
+      },
+      counts: {
+        label: 'Ajuntament de Calpe',
+        url: 'https://www.calpe.es/',
+        note: 'No open hourly traffic series was found for the town; nothing is modelled in its place.',
+      },
+      note:
+        'The traffic block is empty because the source does not exist, not because the roads are quiet.',
+    },
+    transport: [
+      {
+        label: 'TRAM from Alicante',
+        text: 'Tram Alicante (el Trenet) links Alicante and Dénia along the coast; the trip from Alicante takes about 90 minutes with a change at Benidorm, and a single costs €1.35–7.15 depending on distance.',
+        source: 'https://en.wikivoyage.org/wiki/Calpe',
+      },
+      {
+        label: 'Buses',
+        text: 'Alsa runs the regional coach route along the coast between Valencia and Alicante, calling at Calpe, Altea, Benidorm and Dénia; Autobuses Ifach runs three local lines.',
+        source: 'https://en.wikivoyage.org/wiki/Calpe',
+      },
+      {
+        label: 'By car',
+        text: 'From the AP-7 motorway between Valencia and Alicante, take exit 63 onto the N-332 toward Calpe.',
+        source: 'https://en.wikivoyage.org/wiki/Calpe',
+      },
+    ],
+    stay: {
+      text: 'Wikivoyage lists mid-range and splurge hotels within walking distance of the beach, and a campsite with bungalows. No hotel has been visited for this brief.',
+      source: 'https://en.wikivoyage.org/wiki/Calpe',
+    },
+  },
 };
 
 export const localInfoFor = (destination: string): LocalInfo | undefined => LOCAL_INFO[destination];
