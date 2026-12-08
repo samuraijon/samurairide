@@ -1,0 +1,12 @@
+rows: 188
+chart editions: 187
+Giro d'Italia: 107 editions 1909–2025, median 36.06 km/h, fastest 41.87 (2024 Tadej Pogačar)
+Vuelta a España: 80 editions 1935–2025, median 37.94 km/h, fastest 42.598 (2025 Jonas Vingegaard)
+1900–1949 Giro d'Italia: 31 editions, median 27.21 km/h
+1900–1949 Vuelta a España: 8 editions, median 28.05 km/h
+1950–1979 Giro d'Italia: 30 editions, median 35.56 km/h
+1950–1979 Vuelta a España: 26 editions, median 35.91 km/h
+1980–1999 Giro d'Italia: 20 editions, median 37.58 km/h
+1980–1999 Vuelta a España: 20 editions, median 38.34 km/h
+2000–2026 Giro d'Italia: 26 editions, median 39.46 km/h
+2000–2026 Vuelta a España: 26 editions, median 39.7 km/h

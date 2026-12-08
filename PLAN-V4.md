@@ -656,7 +656,7 @@ Three things about that deposit are in the data doc and belong here too, because
 
 ## 27. Where the project actually is
 
-> **The remote exists; the release gate still has untested bullets.** §15 requires a commit *and a push* every pass, and since 2026-12-08 both happen: `origin` is `github.com/samuraijon/samuraibike`, `origin/main` equals `HEAD`, and a fresh clone installed from the lockfile and rebuilt CH-006 with no help from this worktree — which is `NC-004`'s closure test. That closes `GR-001` and R0 of `GR-013`. It does **not** sign a `PG` record: the keyboard, screen-reader and comprehension bullets have not been tested by a person, and the route-geometry tolerance has no table yet. "Gate PASS" in a log still means *`qms-check` passed* — the check implements rules 1–4, 6, 8–13 and asserts nothing about the remote itself.
+> **The remote exists; the release gate still has untested bullets.** §15 requires a commit *and a push* every pass, and since 2026-12-08 both happen: `origin` is `github.com/samuraijon/samurairide`, `origin/main` equals `HEAD`, and a fresh clone installed from the lockfile and rebuilt CH-006 with no help from this worktree — which is `NC-004`'s closure test. That closes `GR-001` and R0 of `GR-013`. It does **not** sign a `PG` record: the keyboard, screen-reader and comprehension bullets have not been tested by a person, and the route-geometry tolerance has no table yet. "Gate PASS" in a log still means *`qms-check` passed* — the check implements rules 1–4, 6, 8–13 and asserts nothing about the remote itself.
 
 Every figure below is computed by `scripts/project_figures.py` and compared against this block by `qms-check` rule 10. A hand-typed version of this table claimed 2,355 kit rows when the manifests said 860; the point of generating it is that the same drift cannot recur silently.
 
@@ -671,15 +671,15 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Measured jersey palettes (one hex each) | **103** | `data/derived/kit-colours.csv` |
 | Kit images archived and measured | **6** | `data/derived/kit-images.csv` |
 | Palette measurements (8 per image) | **48** | `data/derived/kit-palettes.csv` |
-| Charts published | **14** | `data/charts.csv` |
-| Sources registered | **14** | `data/register.csv` |
+| Charts published | **15** | `data/charts.csv` |
+| Sources registered | **15** | `data/register.csv` |
 | Statutory filings registered | **2** | `data/register.csv` |
 | Files inside the GPX deposit zip | **8,093** | `data/raw/ugent/gpx_files.zip` |
 | …of which are GPX | **8,092** | `data/raw/ugent/gpx_files.zip` |
 | Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
 | Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
 | …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |
-<!-- FIGURES:JSON {"charts": 14, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 14, "tour_editions": 98} -->
+<!-- FIGURES:JSON {"charts": 15, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 15, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
 Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is eleven charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
@@ -703,7 +703,7 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 
 | ID | Gap | Closure test | State |
 |---|---|---|---|
-| **GR-001** | No git remote. `PR-007` requires a push; nothing can be pushed. | `git push` succeeds and `origin/main` matches `HEAD`. | blocked | **closed 2026-12-08** — `origin` = `github.com/samuraijon/samuraibike`, `origin/main` = `c9fdcd2` = `HEAD`; the previous `main` kept as `archive/trip-briefs`; a fresh clone rebuilt 13 pages including CH-006 (`NC-004`, `CA-004`) |
+| **GR-001** | No git remote. `PR-007` requires a push; nothing can be pushed. | `git push` succeeds and `origin/main` matches `HEAD`. | blocked | **closed 2026-12-08** — `origin` = `github.com/samuraijon/samurairide`, `origin/main` = `c9fdcd2` = `HEAD`; the previous `main` kept as `archive/trip-briefs`; a fresh clone rebuilt 13 pages including CH-006 (`NC-004`, `CA-004`) |
 | **GR-002** | Kit image archive holds **6** measured images against 298 brands. | ≥100 images decoded and measured. | open — Wikimedia 429s originals; paced multi-pass required |
 | **GR-003** | **8 of 44** teams have no supplier recorded (Burgos, Kern Pharma, Euskaltel, MBH Bank, Modern Adventure, Polti, Toscana Nippo, Unibet). | Each is either sourced or marked `no supplier found` with a date. | open | **closed 2026-12-07** — 8 teams carry `supplier_status = no supplier found` with a date |
 | **GR-004** | No chart exists from any Kit Index table. | ≥2 charts registered with formula, source, n, caveat. | open | **closed 2026-12-07** — CH-004, CH-005 |

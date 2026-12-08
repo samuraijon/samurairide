@@ -2,6 +2,17 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 24 — 2026-12-08
+
+**Giro and Vuelta winners, from Wikipedia.** `DT-024` holds 188 editions, 1909–2025: 108 Giro
+(one decided by team classification) and 80 Vuelta, each with as-ran distance, winning time, winner
+and team parsed from the edition article. Study A5 had been blocked on exactly this missing distance;
+`CH-015` now compares winning speed across the Tour, Giro and Vuelta, 1903–2025. Since 2000 the
+medians are 40.55, 39.46 and 39.70 km/h; in 1950–1979 the order reverses (35.41, 35.56, 35.91), which
+is the reason the chart is titled *the Tour's lead is recent*. Six infoboxes left the time blank and
+fall back to the general-classification table, each row saying so; the 1912 Giro is excluded from the
+chart. Method and missing editions: `docs/analysis/grand-tours.md`.
+
 ## rev 23 — 2026-12-08
 
 **The site is now Cycling, Measured.** The name was the old site's; the look is new — a light,

@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REGISTER = ROOT / "data/register.csv"
 RUNS = ROOT / "qms/records/refresh-runs.csv"
 PACE_SECONDS = 1.5
-UA = "samurai-ride-refresh/1.0 (QMS PR-008; +https://github.com/samuraijon/samuraibike)"
+UA = "samurai-ride-refresh/1.0 (QMS PR-008; +https://github.com/samuraijon/samurairide)"
 
 # Only sources whose *bytes* are the artefact can be compared by hash. A Wikipedia
 # page is fetched to detect drift, not to prove the old bytes were wrong.

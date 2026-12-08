@@ -1,0 +1,1766 @@
+{
+ "editions": [
+  {
+   "tour": "Giro d'Italia",
+   "year": 1909,
+   "winner": "Luigi Ganna",
+   "nationality": "ITA",
+   "distance_km": 2447.9,
+   "speed_kmh": 27.258,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1909_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1910,
+   "winner": "Carlo Galetti",
+   "nationality": "ITA",
+   "distance_km": 2987.4,
+   "speed_kmh": 26.114,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1910_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1911,
+   "winner": "Carlo Galetti",
+   "nationality": "ITA",
+   "distance_km": 3530.3,
+   "speed_kmh": 26.664,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1911_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1913,
+   "winner": "Carlo Oriani",
+   "nationality": "ITA",
+   "distance_km": 2932.0,
+   "speed_kmh": 21.676,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1913_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1914,
+   "winner": "Alfonso Calzolari",
+   "nationality": "ITA",
+   "distance_km": 3162.0,
+   "speed_kmh": 23.37,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1914_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1919,
+   "winner": "Costante Girardengo",
+   "nationality": "ITA",
+   "distance_km": 2984.0,
+   "speed_kmh": 26.44,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1919_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1920,
+   "winner": "Gaetano Belloni",
+   "nationality": "ITA",
+   "distance_km": 2632.0,
+   "speed_kmh": 25.617,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1920_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1921,
+   "winner": "Giovanni Brunero",
+   "nationality": "ITA",
+   "distance_km": 3107.0,
+   "speed_kmh": 25.803,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1921_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1922,
+   "winner": "Giovanni Brunero",
+   "nationality": "ITA",
+   "distance_km": 3095.0,
+   "speed_kmh": 25.853,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1922_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1923,
+   "winner": "Costante Girardengo",
+   "nationality": "ITA",
+   "distance_km": 3202.7,
+   "speed_kmh": 22.283,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1923_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1924,
+   "winner": "Giuseppe Enrici",
+   "nationality": "ITA",
+   "distance_km": 3613.0,
+   "speed_kmh": 25.138,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1924_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1925,
+   "winner": "Alfredo Binda",
+   "nationality": "ITA",
+   "distance_km": 3520.5,
+   "speed_kmh": 25.6,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1925_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1926,
+   "winner": "Giovanni Brunero",
+   "nationality": "ITA",
+   "distance_km": 3249.7,
+   "speed_kmh": 23.56,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1926_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1927,
+   "winner": "Alfredo Binda",
+   "nationality": "ITA",
+   "distance_km": 3758.3,
+   "speed_kmh": 26.052,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1927_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1928,
+   "winner": "Alfredo Binda",
+   "nationality": "ITA",
+   "distance_km": 3044.6,
+   "speed_kmh": 26.647,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1928_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1929,
+   "winner": "Alfredo Binda",
+   "nationality": "ITA",
+   "distance_km": 2920.0,
+   "speed_kmh": 27.213,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1929_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1930,
+   "winner": "Luigi Marchisio",
+   "nationality": "ITA",
+   "distance_km": 3095.0,
+   "speed_kmh": 26.867,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1930_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1931,
+   "winner": "Francesco Camusso",
+   "nationality": "ITA",
+   "distance_km": 3012.0,
+   "speed_kmh": 29.334,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1931_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1932,
+   "winner": "Antonio Pesenti",
+   "nationality": "ITA",
+   "distance_km": 3235.0,
+   "speed_kmh": 30.602,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1932_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1933,
+   "winner": "Alfredo Binda",
+   "nationality": "ITA",
+   "distance_km": 3343.0,
+   "speed_kmh": 30.109,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1933_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1934,
+   "winner": "Learco Guerra",
+   "nationality": "ITA",
+   "distance_km": 3712.7,
+   "speed_kmh": 30.611,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1934_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1935,
+   "winner": "Vasco Bergamaschi",
+   "nationality": "ITA",
+   "distance_km": 3577.0,
+   "speed_kmh": 31.549,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1935_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1936,
+   "winner": "Gino Bartali",
+   "nationality": "ITA",
+   "distance_km": 3766.0,
+   "speed_kmh": 31.329,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1936_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1937,
+   "winner": "Gino Bartali",
+   "nationality": "ITA",
+   "distance_km": 3840.0,
+   "speed_kmh": 34.035,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1937_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1938,
+   "winner": "Giovanni Valetti",
+   "nationality": "ITA",
+   "distance_km": 3645.8,
+   "speed_kmh": 32.314,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1938_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1939,
+   "winner": "Giovanni Valetti",
+   "nationality": "ITA",
+   "distance_km": 3011.4,
+   "speed_kmh": 34.207,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1939_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1940,
+   "winner": "Fausto Coppi",
+   "nationality": "ITA",
+   "distance_km": 3574.0,
+   "speed_kmh": 33.24,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1940_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1946,
+   "winner": "Gino Bartali",
+   "nationality": "ITA",
+   "distance_km": 3039.5,
+   "speed_kmh": 31.814,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1946_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1947,
+   "winner": "Fausto Coppi",
+   "nationality": "ITA",
+   "distance_km": 3843.0,
+   "speed_kmh": 33.153,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1947_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1948,
+   "winner": "Fiorenzo Magni",
+   "nationality": "ITA",
+   "distance_km": 4164.0,
+   "speed_kmh": 33.348,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1948_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1949,
+   "winner": "Fausto Coppi",
+   "nationality": "ITA",
+   "distance_km": 4088.0,
+   "speed_kmh": 32.592,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1949_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1950,
+   "winner": "Hugo Koblet",
+   "nationality": "SUI",
+   "distance_km": 3981.0,
+   "speed_kmh": 33.89,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1950_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1951,
+   "winner": "Fiorenzo Magni",
+   "nationality": "ITA",
+   "distance_km": 4153.0,
+   "speed_kmh": 34.267,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1951_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1952,
+   "winner": "Fausto Coppi",
+   "nationality": "ITA",
+   "distance_km": 3964.0,
+   "speed_kmh": 34.586,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1952_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1953,
+   "winner": "Fausto Coppi",
+   "nationality": "ITA",
+   "distance_km": 4035.5,
+   "speed_kmh": 34.019,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1953_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1954,
+   "winner": "Carlo Clerici",
+   "nationality": "SUI",
+   "distance_km": 4337.0,
+   "speed_kmh": 33.563,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1954_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1955,
+   "winner": "Fiorenzo Magni",
+   "nationality": "ITA",
+   "distance_km": 3871.0,
+   "speed_kmh": 35.534,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1955_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1956,
+   "winner": "Charly Gaul",
+   "nationality": "LUX",
+   "distance_km": 3523.4,
+   "speed_kmh": 34.658,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1956_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1957,
+   "winner": "Gastone Nencini",
+   "nationality": "ITA",
+   "distance_km": 3926.7,
+   "speed_kmh": 37.486,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1957_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1958,
+   "winner": "Ercole Baldini",
+   "nationality": "ITA",
+   "distance_km": 3341.1,
+   "speed_kmh": 36.254,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1958_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1959,
+   "winner": "Charly Gaul",
+   "nationality": "LUX",
+   "distance_km": 3657.0,
+   "speed_kmh": 35.909,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1959_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1960,
+   "winner": "Jacques Anquetil",
+   "nationality": "FRA",
+   "distance_km": 3481.2,
+   "speed_kmh": 37.008,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1960_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1961,
+   "winner": "Arnaldo Pambianco",
+   "nationality": "ITA",
+   "distance_km": 4001.0,
+   "speed_kmh": 35.908,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1961_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1962,
+   "winner": "Franco Balmamion",
+   "nationality": "ITA",
+   "distance_km": 4180.0,
+   "speed_kmh": 33.956,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1962_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1963,
+   "winner": "Franco Balmamion",
+   "nationality": "ITA",
+   "distance_km": 4063.0,
+   "speed_kmh": 34.775,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1963_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1964,
+   "winner": "Jacques Anquetil",
+   "nationality": "FRA",
+   "distance_km": 4119.0,
+   "speed_kmh": 35.763,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1964_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1965,
+   "winner": "Vittorio Adorni",
+   "nationality": "ITA",
+   "distance_km": 4051.0,
+   "speed_kmh": 33.441,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1965_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1966,
+   "winner": "Gianni Motta",
+   "nationality": "ITA",
+   "distance_km": 3976.0,
+   "speed_kmh": 35.762,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1966_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1967,
+   "winner": "Felice Gimondi",
+   "nationality": "ITA",
+   "distance_km": 3572.0,
+   "speed_kmh": 35.334,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1967_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1968,
+   "winner": "Eddy Merckx",
+   "nationality": "BEL",
+   "distance_km": 3917.3,
+   "speed_kmh": 36.035,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1968_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1969,
+   "winner": "Felice Gimondi",
+   "nationality": "ITA",
+   "distance_km": 3851.0,
+   "speed_kmh": 36.063,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1969_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1970,
+   "winner": "Eddy Merckx",
+   "nationality": "BEL",
+   "distance_km": 3292.0,
+   "speed_kmh": 36.518,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1970_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1971,
+   "winner": "Gösta Pettersson",
+   "nationality": "SWE",
+   "distance_km": 3567.0,
+   "speed_kmh": 36.622,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1971_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1972,
+   "winner": "Eddy Merckx",
+   "nationality": "BEL",
+   "distance_km": 3725.0,
+   "speed_kmh": 36.141,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1972_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1973,
+   "winner": "Eddy Merckx",
+   "nationality": "BEL",
+   "distance_km": 3801.0,
+   "speed_kmh": 35.553,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1973_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1974,
+   "winner": "Eddy Merckx",
+   "nationality": "BEL",
+   "distance_km": 4001.0,
+   "speed_kmh": 35.359,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1974_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1975,
+   "winner": "Fausto Bertoglio",
+   "nationality": "ITA",
+   "distance_km": 3963.0,
+   "speed_kmh": 35.535,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1975_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1976,
+   "winner": "Felice Gimondi",
+   "nationality": "ITA",
+   "distance_km": 4161.0,
+   "speed_kmh": 34.683,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1976_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1977,
+   "winner": "Michel Pollentier",
+   "nationality": "BEL",
+   "distance_km": 3968.0,
+   "speed_kmh": 36.927,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1977_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1978,
+   "winner": "Johan De Muynck",
+   "nationality": "BEL",
+   "distance_km": 3610.5,
+   "speed_kmh": 35.563,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1978_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1979,
+   "winner": "Giuseppe Saronni",
+   "nationality": "ITA",
+   "distance_km": 3301.0,
+   "speed_kmh": 36.887,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1979_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1980,
+   "winner": "Bernard Hinault",
+   "nationality": "FRA",
+   "distance_km": 4025.0,
+   "speed_kmh": 35.893,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1980_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1981,
+   "winner": "Giovanni Battaglin",
+   "nationality": "ITA",
+   "distance_km": 3895.6,
+   "speed_kmh": 37.156,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1981_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1982,
+   "winner": "Bernard Hinault",
+   "nationality": "FRA",
+   "distance_km": 4010.5,
+   "speed_kmh": 36.415,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1982_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1983,
+   "winner": "Giuseppe Saronni",
+   "nationality": "ITA",
+   "distance_km": 3922.0,
+   "speed_kmh": 38.925,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1983_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1984,
+   "winner": "Francesco Moser",
+   "nationality": "ITA",
+   "distance_km": 3808.0,
+   "speed_kmh": 38.645,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1984_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1985,
+   "winner": "Bernard Hinault",
+   "nationality": "FRA",
+   "distance_km": 3998.6,
+   "speed_kmh": 37.801,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1985_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1986,
+   "winner": "Roberto Visentini",
+   "nationality": "ITA",
+   "distance_km": 3858.6,
+   "speed_kmh": 37.621,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1986_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1987,
+   "winner": "Stephen Roche",
+   "nationality": "IRL",
+   "distance_km": 3915.0,
+   "speed_kmh": 37.052,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1987_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1988,
+   "winner": "Andrew Hampsten",
+   "nationality": "USA",
+   "distance_km": 3579.0,
+   "speed_kmh": 36.777,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1988_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1989,
+   "winner": "Laurent Fignon",
+   "nationality": "FRA",
+   "distance_km": 3418.0,
+   "speed_kmh": 36.554,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1989_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1990,
+   "winner": "Gianni Bugno",
+   "nationality": "ITA",
+   "distance_km": 3450.0,
+   "speed_kmh": 37.561,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1990_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1991,
+   "winner": "Franco Chioccioli",
+   "nationality": "ITA",
+   "distance_km": 3715.0,
+   "speed_kmh": 37.301,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1991_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1992,
+   "winner": "Miguel Induráin",
+   "nationality": "ESP",
+   "distance_km": 3843.0,
+   "speed_kmh": 37.094,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1992_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1993,
+   "winner": "Miguel Induráin",
+   "nationality": "ESP",
+   "distance_km": 3702.0,
+   "speed_kmh": 37.713,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1993_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1994,
+   "winner": "Evgeni Berzin",
+   "nationality": "RUS",
+   "distance_km": 3730.0,
+   "speed_kmh": 37.045,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1994_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1995,
+   "winner": "Tony Rominger",
+   "nationality": "SUI",
+   "distance_km": 3736.0,
+   "speed_kmh": 38.254,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1995_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1996,
+   "winner": "Pavel Tonkov",
+   "nationality": "RUS",
+   "distance_km": 3990.0,
+   "speed_kmh": 37.877,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1996_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1997,
+   "winner": "Ivan Gotti",
+   "nationality": "ITA",
+   "distance_km": 3912.0,
+   "speed_kmh": 38.018,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1997_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1998,
+   "winner": "Marco Pantani",
+   "nationality": "ITA",
+   "distance_km": 3830.0,
+   "speed_kmh": 38.762,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1998_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 1999,
+   "winner": "Ivan Gotti",
+   "nationality": "ITA",
+   "distance_km": 3757.0,
+   "speed_kmh": 37.595,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1999_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2000,
+   "winner": "Stefano Garzelli",
+   "nationality": "ITA",
+   "distance_km": 3676.0,
+   "speed_kmh": 41.071,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2000_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2001,
+   "winner": "Gilberto Simoni",
+   "nationality": "ITA",
+   "distance_km": 3356.0,
+   "speed_kmh": 37.687,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2001_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2002,
+   "winner": "Paolo Savoldelli",
+   "nationality": "ITA",
+   "distance_km": 3354.5,
+   "speed_kmh": 37.531,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2002_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2003,
+   "winner": "Gilberto Simoni",
+   "nationality": "ITA",
+   "distance_km": 3476.5,
+   "speed_kmh": 38.828,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2003_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2004,
+   "winner": "Damiano Cunego",
+   "nationality": "ITA",
+   "distance_km": 3423.9,
+   "speed_kmh": 38.61,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2004_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2005,
+   "winner": "Paolo Savoldelli",
+   "nationality": "ITA",
+   "distance_km": 3447.2,
+   "speed_kmh": 37.708,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2005_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2006,
+   "winner": "Ivan Basso",
+   "nationality": "ITA",
+   "distance_km": 3526.2,
+   "speed_kmh": 38.512,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2006_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2007,
+   "winner": "Danilo Di Luca",
+   "nationality": "ITA",
+   "distance_km": 3486.0,
+   "speed_kmh": 37.486,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2007_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2008,
+   "winner": "Alberto Contador",
+   "nationality": "ESP",
+   "distance_km": 3407.0,
+   "speed_kmh": 37.878,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2008_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2009,
+   "winner": "Denis Menchov",
+   "nationality": "RUS",
+   "distance_km": 3456.5,
+   "speed_kmh": 40.167,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2009_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2010,
+   "winner": "Ivan Basso",
+   "nationality": "ITA",
+   "distance_km": 3485.0,
+   "speed_kmh": 39.723,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2010_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2011,
+   "winner": "<s>Alberto Contador</s> Michele Scarponi",
+   "nationality": "ITA",
+   "distance_km": 3434.0,
+   "speed_kmh": 40.789,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2011_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2012,
+   "winner": "Ryder Hesjedal",
+   "nationality": "CAN",
+   "distance_km": 3502.1,
+   "speed_kmh": 38.211,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2012_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2013,
+   "winner": "Vincenzo Nibali",
+   "nationality": "ITA",
+   "distance_km": 3405.0,
+   "speed_kmh": 40.11,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2013_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2014,
+   "winner": "Nairo Quintana",
+   "nationality": "COL",
+   "distance_km": 3445.5,
+   "speed_kmh": 39.046,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2014_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2015,
+   "winner": "Alberto Contador",
+   "nationality": "ESP",
+   "distance_km": 3481.8,
+   "speed_kmh": 39.399,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2015_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2016,
+   "winner": "Vincenzo Nibali",
+   "nationality": "ITA",
+   "distance_km": 3467.1,
+   "speed_kmh": 40.06,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2016_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2017,
+   "winner": "Tom Dumoulin",
+   "nationality": "NED",
+   "distance_km": 3609.1,
+   "speed_kmh": 39.844,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2017_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2018,
+   "winner": "Chris Froome",
+   "nationality": "GBR",
+   "distance_km": 3572.4,
+   "speed_kmh": 40.139,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2018_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2019,
+   "winner": "Richard Carapaz",
+   "nationality": "ECU",
+   "distance_km": 3546.8,
+   "speed_kmh": 39.396,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2019_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2020,
+   "winner": "Tao Geoghegan Hart",
+   "nationality": "GBR",
+   "distance_km": 3361.4,
+   "speed_kmh": 39.235,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2020_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2021,
+   "winner": "Egan Bernal",
+   "nationality": "COL",
+   "distance_km": 3410.9,
+   "speed_kmh": 39.528,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2021_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2022,
+   "winner": "Jai Hindley",
+   "nationality": "AUS",
+   "distance_km": 3445.6,
+   "speed_kmh": 39.824,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2022_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2023,
+   "winner": "Primož Roglič",
+   "nationality": "SLO",
+   "distance_km": 3448.0,
+   "speed_kmh": 40.335,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2023_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2024,
+   "winner": "Tadej Pogačar",
+   "nationality": "SLO",
+   "distance_km": 3317.5,
+   "speed_kmh": 41.87,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2024_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Giro d'Italia",
+   "year": 2025,
+   "winner": "Simon Yates",
+   "nationality": "GBR",
+   "distance_km": 3443.3,
+   "speed_kmh": 41.728,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2025_Giro_d%27Italia&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1935,
+   "winner": "Gustaaf Deloor",
+   "nationality": "BEL",
+   "distance_km": 3425.0,
+   "speed_kmh": 28.541,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1935_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1936,
+   "winner": "Gustaaf Deloor",
+   "nationality": "BEL",
+   "distance_km": 4354.0,
+   "speed_kmh": 29.001,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1936_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1941,
+   "winner": "Julián Berrendero",
+   "nationality": "ESP",
+   "distance_km": 4409.0,
+   "speed_kmh": 26.126,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1941_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1942,
+   "winner": "Julián Berrendero",
+   "nationality": "ESP",
+   "distance_km": 3683.0,
+   "speed_kmh": 27.467,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1942_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1945,
+   "winner": "Delio Rodríguez",
+   "nationality": "ESP",
+   "distance_km": 3818.0,
+   "speed_kmh": 28.129,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1945_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1946,
+   "winner": "Dalmacio Langarica",
+   "nationality": "ESP",
+   "distance_km": 3836.0,
+   "speed_kmh": 27.964,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1946_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1947,
+   "winner": "Edouard Van Dyck",
+   "nationality": "BEL",
+   "distance_km": 3893.0,
+   "speed_kmh": 29.392,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1947_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1948,
+   "winner": "Bernardo Ruiz",
+   "nationality": "ESP",
+   "distance_km": 4090.0,
+   "speed_kmh": 26.369,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1948_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1950,
+   "winner": "Emilio Rodríguez",
+   "nationality": "ESP",
+   "distance_km": 3984.0,
+   "speed_kmh": 29.55,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1950_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1955,
+   "winner": "Jean Dotto",
+   "nationality": "FRA",
+   "distance_km": 2776.0,
+   "speed_kmh": 34.243,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1955_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1956,
+   "winner": "Angelo Conterno",
+   "nationality": "ITA",
+   "distance_km": 3537.0,
+   "speed_kmh": 33.484,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1956_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1957,
+   "winner": "Jesús Loroño",
+   "nationality": "ESP",
+   "distance_km": 2967.0,
+   "speed_kmh": 35.015,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1957_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1958,
+   "winner": "Jean Stablinski",
+   "nationality": "FRA",
+   "distance_km": 3241.8,
+   "speed_kmh": 34.158,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1958_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1959,
+   "winner": "Antonio Suárez",
+   "nationality": "ESP",
+   "distance_km": 3048.0,
+   "speed_kmh": 36.026,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1959_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1960,
+   "winner": "Frans De Mulder",
+   "nationality": "BEL",
+   "distance_km": 3567.0,
+   "speed_kmh": 34.598,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1960_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1961,
+   "winner": "Angelino Soler",
+   "nationality": "ESP",
+   "distance_km": 2856.5,
+   "speed_kmh": 36.808,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1961_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1962,
+   "winner": "Rudi Altig",
+   "nationality": "FRG",
+   "distance_km": 2813.0,
+   "speed_kmh": 35.793,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1962_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1963,
+   "winner": "Jacques Anquetil",
+   "nationality": "FRA",
+   "distance_km": 2442.0,
+   "speed_kmh": 37.701,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1963_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1964,
+   "winner": "Raymond Poulidor",
+   "nationality": "FRA",
+   "distance_km": 2860.0,
+   "speed_kmh": 36.483,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1964_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1965,
+   "winner": "Rolf Wolfshohl",
+   "nationality": "FRG",
+   "distance_km": 3410.0,
+   "speed_kmh": 36.825,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1965_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1966,
+   "winner": "Francisco Gabica",
+   "nationality": "ESP",
+   "distance_km": 2949.5,
+   "speed_kmh": 37.383,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1966_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1967,
+   "winner": "Jan Janssen",
+   "nationality": "NETHERLANDS",
+   "distance_km": 2940.5,
+   "speed_kmh": 38.37,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1967_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1968,
+   "winner": "Felice Gimondi",
+   "nationality": "ITA",
+   "distance_km": 3014.0,
+   "speed_kmh": 38.403,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1968_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1969,
+   "winner": "Roger Pingeon",
+   "nationality": "FRA",
+   "distance_km": 2921.4,
+   "speed_kmh": 39.849,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1969_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1970,
+   "winner": "Luis Ocaña",
+   "nationality": "ESP",
+   "distance_km": 3568.0,
+   "speed_kmh": 39.665,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1970_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1971,
+   "winner": "Ferdinand Bracke",
+   "nationality": "BEL",
+   "distance_km": 2892.0,
+   "speed_kmh": 39.169,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1971_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1972,
+   "winner": "José Manuel Fuente",
+   "nationality": "ESP",
+   "distance_km": 3079.3,
+   "speed_kmh": 37.293,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1972_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1973,
+   "winner": "Eddy Merckx",
+   "nationality": "BEL",
+   "distance_km": 3061.8,
+   "speed_kmh": 36.157,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1973_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1974,
+   "winner": "José Manuel Fuente",
+   "nationality": "ESP",
+   "distance_km": 2987.0,
+   "speed_kmh": 34.41,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1974_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1975,
+   "winner": "Agustín Tamames",
+   "nationality": "ESP",
+   "distance_km": 3104.0,
+   "speed_kmh": 35.266,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1975_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1976,
+   "winner": "José Pesarrodona",
+   "nationality": "ESP",
+   "distance_km": 3340.0,
+   "speed_kmh": 35.791,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1976_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1977,
+   "winner": "Freddy Maertens",
+   "nationality": "BEL",
+   "distance_km": 2785.0,
+   "speed_kmh": 35.293,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1977_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1978,
+   "winner": "Bernard Hinault",
+   "nationality": "FRA",
+   "distance_km": 2995.0,
+   "speed_kmh": 35.069,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1978_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1979,
+   "winner": "Joop Zoetemelk",
+   "nationality": "NED",
+   "distance_km": 3373.0,
+   "speed_kmh": 35.524,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1979_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1980,
+   "winner": "Faustino Rupérez",
+   "nationality": "ESP",
+   "distance_km": 3225.0,
+   "speed_kmh": 36.486,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1980_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1981,
+   "winner": "Giovanni Battaglin",
+   "nationality": "ITA",
+   "distance_km": 3446.0,
+   "speed_kmh": 35.134,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1981_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1982,
+   "winner": "Marino Lejarreta",
+   "nationality": "ESP",
+   "distance_km": 3456.0,
+   "speed_kmh": 36.079,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1982_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1983,
+   "winner": "Bernard Hinault",
+   "nationality": "FRA",
+   "distance_km": 3398.0,
+   "speed_kmh": 35.968,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1983_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1984,
+   "winner": "Éric Caritoux",
+   "nationality": "FRA",
+   "distance_km": 3593.0,
+   "speed_kmh": 39.863,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1984_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1985,
+   "winner": "Pedro Delgado",
+   "nationality": "ESP",
+   "distance_km": 3474.0,
+   "speed_kmh": 36.2,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1985_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1986,
+   "winner": "Álvaro Pino",
+   "nationality": "ESP",
+   "distance_km": 3666.0,
+   "speed_kmh": 37.306,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1986_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1987,
+   "winner": "Luis Herrera",
+   "nationality": "COL",
+   "distance_km": 3921.0,
+   "speed_kmh": 37.14,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1987_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1988,
+   "winner": "Sean Kelly",
+   "nationality": "IRL",
+   "distance_km": 3425.0,
+   "speed_kmh": 38.344,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1988_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1989,
+   "winner": "Pedro Delgado",
+   "nationality": "ESP",
+   "distance_km": 3656.0,
+   "speed_kmh": 39.299,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1989_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1990,
+   "winner": "Marco Giovannetti",
+   "nationality": "ITA",
+   "distance_km": 3680.0,
+   "speed_kmh": 38.896,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1990_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1991,
+   "winner": "Melcior Mauri",
+   "nationality": "ESP",
+   "distance_km": 3215.5,
+   "speed_kmh": 38.834,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1991_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1992,
+   "winner": "Tony Rominger",
+   "nationality": "SUI",
+   "distance_km": 3395.0,
+   "speed_kmh": 35.274,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1992_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1993,
+   "winner": "Tony Rominger",
+   "nationality": "SUI",
+   "distance_km": 3605.0,
+   "speed_kmh": 37.506,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1993_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1994,
+   "winner": "Tony Rominger",
+   "nationality": "SUI",
+   "distance_km": 3531.6,
+   "speed_kmh": 38.333,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1994_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1995,
+   "winner": "Laurent Jalabert",
+   "nationality": "FRA",
+   "distance_km": 3750.0,
+   "speed_kmh": 39.263,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1995_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1996,
+   "winner": "Alex Zülle",
+   "nationality": "SUI",
+   "distance_km": 3898.0,
+   "speed_kmh": 39.967,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1996_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1997,
+   "winner": "Alex Zülle",
+   "nationality": "SUI",
+   "distance_km": 3773.0,
+   "speed_kmh": 41.341,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1997_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1998,
+   "winner": "Abraham Olano",
+   "nationality": "ESP",
+   "distance_km": 3774.0,
+   "speed_kmh": 40.262,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1998_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 1999,
+   "winner": "Jan Ullrich",
+   "nationality": "GER",
+   "distance_km": 3576.0,
+   "speed_kmh": 39.792,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=1999_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2000,
+   "winner": "Roberto Heras",
+   "nationality": "ESP",
+   "distance_km": 2893.6,
+   "speed_kmh": 41.081,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2000_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2001,
+   "winner": "Ángel Casero",
+   "nationality": "ESP",
+   "distance_km": 3012.2,
+   "speed_kmh": 42.534,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2001_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2002,
+   "winner": "Aitor González",
+   "nationality": "ESP",
+   "distance_km": 2957.0,
+   "speed_kmh": 39.306,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2002_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2003,
+   "winner": "Roberto Heras",
+   "nationality": "ESP",
+   "distance_km": 2957.0,
+   "speed_kmh": 42.528,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2003_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2004,
+   "winner": "Roberto Heras",
+   "nationality": "ESP",
+   "distance_km": 2925.0,
+   "speed_kmh": 37.639,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2004_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2005,
+   "winner": "Roberto Heras",
+   "nationality": "ESP",
+   "distance_km": 3192.0,
+   "speed_kmh": 38.71,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2005_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2006,
+   "winner": "Alexander Vinokourov",
+   "nationality": "KAZ",
+   "distance_km": 3192.0,
+   "speed_kmh": 39.221,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2006_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2007,
+   "winner": "Denis Menchov",
+   "nationality": "RUS",
+   "distance_km": 3241.0,
+   "speed_kmh": 40.02,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2007_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2008,
+   "winner": "Alberto Contador",
+   "nationality": "ESP",
+   "distance_km": 3133.8,
+   "speed_kmh": 38.846,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2008_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2009,
+   "winner": "Alejandro Valverde",
+   "nationality": "ESP",
+   "distance_km": 3292.3,
+   "speed_kmh": 37.679,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2009_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2010,
+   "winner": "Vincenzo Nibali",
+   "nationality": "ITA",
+   "distance_km": 3333.8,
+   "speed_kmh": 38.184,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2010_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2011,
+   "winner": "<s>Juan José Cobo</s> Chris Froome",
+   "nationality": "GBR",
+   "distance_km": 3300.0,
+   "speed_kmh": 38.826,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2011_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2012,
+   "winner": "Alberto Contador",
+   "nationality": "ESP",
+   "distance_km": 3360.2,
+   "speed_kmh": 39.533,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2012_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2013,
+   "winner": "Chris Horner",
+   "nationality": "USA",
+   "distance_km": 3358.9,
+   "speed_kmh": 39.703,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2013_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2014,
+   "winner": "Alberto Contador",
+   "nationality": "ESP",
+   "distance_km": 3181.5,
+   "speed_kmh": 39.076,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2014_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2015,
+   "winner": "Fabio Aru",
+   "nationality": "ITA",
+   "distance_km": 3358.1,
+   "speed_kmh": 39.228,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2015_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2016,
+   "winner": "Nairo Quintana",
+   "nationality": "COL",
+   "distance_km": 3315.4,
+   "speed_kmh": 39.694,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2016_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2017,
+   "winner": "Chris Froome",
+   "nationality": "GBR",
+   "distance_km": 3324.1,
+   "speed_kmh": 40.292,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2017_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2018,
+   "winner": "Simon Yates",
+   "nationality": "GBR",
+   "distance_km": 3271.4,
+   "speed_kmh": 39.847,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2018_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2019,
+   "winner": "Primož Roglič",
+   "nationality": "SLO",
+   "distance_km": 3290.7,
+   "speed_kmh": 39.589,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2019_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2020,
+   "winner": "Primož Roglič",
+   "nationality": "SLO",
+   "distance_km": 2892.6,
+   "speed_kmh": 39.75,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2020_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2021,
+   "winner": "Primož Roglič",
+   "nationality": "SLO",
+   "distance_km": 3417.0,
+   "speed_kmh": 40.715,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2021_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2022,
+   "winner": "Remco Evenepoel",
+   "nationality": "BEL",
+   "distance_km": 3280.5,
+   "speed_kmh": 40.777,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2022_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2023,
+   "winner": "Sepp Kuss",
+   "nationality": "USA",
+   "distance_km": 3153.8,
+   "speed_kmh": 41.062,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2023_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2024,
+   "winner": "Primož Roglič",
+   "nationality": "SLO",
+   "distance_km": 3304.3,
+   "speed_kmh": 40.384,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2024_Vuelta_a_Espa%C3%B1a&action=raw"
+  },
+  {
+   "tour": "Vuelta a España",
+   "year": 2025,
+   "winner": "Jonas Vingegaard",
+   "nationality": "DEN",
+   "distance_km": 3166.8,
+   "speed_kmh": 42.598,
+   "article_url": "https://en.wikipedia.org/w/index.php?title=2025_Vuelta_a_Espa%C3%B1a&action=raw"
+  }
+ ],
+ "tours": [
+  {
+   "name": "Giro d'Italia",
+   "n": 107,
+   "first": 1909,
+   "last": 2025,
+   "median_speed": 36.06,
+   "fastest": {
+    "year": 2024,
+    "winner": "Tadej Pogačar",
+    "speed_kmh": 41.87
+   }
+  },
+  {
+   "name": "Vuelta a España",
+   "n": 80,
+   "first": 1935,
+   "last": 2025,
+   "median_speed": 37.94,
+   "fastest": {
+    "year": 2025,
+    "winner": "Jonas Vingegaard",
+    "speed_kmh": 42.598
+   }
+  }
+ ],
+ "eras": [
+  {
+   "era": "1900–1949",
+   "tour": "Giro d'Italia",
+   "n": 31,
+   "median_speed": 27.21
+  },
+  {
+   "era": "1900–1949",
+   "tour": "Vuelta a España",
+   "n": 8,
+   "median_speed": 28.05
+  },
+  {
+   "era": "1950–1979",
+   "tour": "Giro d'Italia",
+   "n": 30,
+   "median_speed": 35.56
+  },
+  {
+   "era": "1950–1979",
+   "tour": "Vuelta a España",
+   "n": 26,
+   "median_speed": 35.91
+  },
+  {
+   "era": "1980–1999",
+   "tour": "Giro d'Italia",
+   "n": 20,
+   "median_speed": 37.58
+  },
+  {
+   "era": "1980–1999",
+   "tour": "Vuelta a España",
+   "n": 20,
+   "median_speed": 38.34
+  },
+  {
+   "era": "2000–2026",
+   "tour": "Giro d'Italia",
+   "n": 26,
+   "median_speed": 39.46
+  },
+  {
+   "era": "2000–2026",
+   "tour": "Vuelta a España",
+   "n": 26,
+   "median_speed": 39.7
+  }
+ ],
+ "excluded": [
+  "1912 Giro d'Italia: team classification, no individual winner"
+ ]
+}

@@ -1,0 +1,241 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/grand-tours.json';
+import { editions as tourRows, cleanName } from '../../lib/tour';
+import { linear, linePath } from '../../lib/svg';
+
+interface Edition {
+  tour: string;
+  year: number;
+  winner: string;
+  speed_kmh: number;
+}
+interface TourSummary {
+  name: string;
+  n: number;
+  first: number;
+  last: number;
+  median_speed: number;
+  fastest: { year: number; winner: string; speed_kmh: number };
+}
+interface Era {
+  era: string;
+  tour: string;
+  n: number;
+  median_speed: number;
+}
+
+const tours = payload.tours as TourSummary[];
+const eras = payload.eras as Era[];
+
+const COLOURS: Record<string, string> = {
+  'Tour de France': '#1d1d1f',
+  "Giro d'Italia": '#0071e3',
+  'Vuelta a España': '#86868b',
+};
+
+const series = [
+  {
+    name: 'Tour de France',
+    rows: (tourRows as { year: number; speed_kmh: number }[]).map((r) => ({
+      year: r.year,
+      speed_kmh: r.speed_kmh,
+    })),
+  },
+  ...tours
+    .filter((t) => t.name !== 'Tour de France')
+    .map((t) => ({
+      name: t.name,
+      rows: (payload.editions as Edition[])
+        .filter((e) => e.tour === t.name)
+        .map((e) => ({ year: e.year, speed_kmh: e.speed_kmh })),
+    })),
+];
+
+// Median of editions within ±5 years, so one anomalous route does not bend the line.
+function rolling(rows: { year: number; speed_kmh: number }[]) {
+  return rows
+    .map((r) => {
+      const near = rows
+        .filter((o) => Math.abs(o.year - r.year) <= 5)
+        .map((o) => o.speed_kmh)
+        .sort((a, b) => a - b);
+      const mid = Math.floor(near.length / 2);
+      const median = near.length % 2 ? near[mid] : (near[mid - 1] + near[mid]) / 2;
+      return { year: r.year, speed_kmh: median };
+    })
+    .filter((r) => rows.filter((o) => Math.abs(o.year - r.year) <= 5).length >= 3);
+}
+
+const W = 960;
+const M = { l: 58, r: 30, t: 34, b: 48 };
+const x = linear(1900, 2030, M.l, W - M.r);
+const y = linear(20, 46, 420 - M.b, M.t);
+
+const smoothed = series.map((s) => ({ ...s, line: rolling(s.rows) }));
+const all = smoothed.flatMap((s) => s.rows);
+const fastest = all.reduce((a, b) => (b.speed_kmh > a.speed_kmh ? b : a));
+const yTicks = y.ticks(5);
+const xTicks = [1910, 1930, 1950, 1970, 1990, 2010, 2025];
+
+const recent = eras.filter((e) => e.era === '2000–2026');
+const fifties = eras.filter((e) => e.era === '1950–1979');
+
+function median(values: number[]) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+function tourMedian(rows: { year: number; speed_kmh: number }[], lo: number, hi: number) {
+  return median(rows.filter((r) => r.year >= lo && r.year <= hi).map((r) => r.speed_kmh));
+}
+const tourRecent = tourMedian(tourRows, 2000, 2026);
+const tourFifties = tourMedian(tourRows, 1950, 1979);
+const giroRecent = recent.find((e) => e.tour === "Giro d'Italia");
+const vueltaRecent = recent.find((e) => e.tour === 'Vuelta a España');
+const giroFifties = fifties.find((e) => e.tour === "Giro d'Italia");
+const vueltaFifties = fifties.find((e) => e.tour === 'Vuelta a España');
+
+const tourFastest = tourRows.reduce((a, b) => (b.speed_kmh > a.speed_kmh ? b : a));
+const values = [
+  {
+    label: `Tour de France · fastest (${tourFastest.year})`,
+    value: `${tourFastest.speed_kmh.toFixed(2)} km/h · ${cleanName(tourFastest.rider)}`,
+  },
+  ...tours.map((t) => ({
+    label: `${t.name} · fastest (${t.fastest.year})`,
+    value: `${t.fastest.speed_kmh.toFixed(2)} km/h · ${cleanName(t.fastest.winner)}`,
+  })),
+  { label: 'Tour de France · median 2000–2026', value: `${tourRecent.toFixed(2)} km/h` },
+  ...recent.map((e) => ({
+    label: `${e.tour} · median ${e.era}`,
+    value: `${e.median_speed.toFixed(2)} km/h · ${e.n} editions`,
+  })),
+];
+const n = all.length;
+---
+
+<Base
+  title="Three grand tours, three winning speeds"
+  description="Winning speed at the Tour de France, Giro d'Italia and Vuelta a España, 1903–2025, from Wikipedia edition articles."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-015 · Racing &amp; events</p>
+      <h1>The Tour’s lead is recent.</h1>
+      <p class="lede">
+        Since 2000 the Tour de France has been the fastest of the three grand tours. That was not
+        always true: in 1950–1979 the Giro and the Vuelta were both quicker at the median. The
+        separation is a fact about routes, fields and racing style — not proof that one race is
+        harder.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-015"
+      data-dt="DT-024"
+      data-source-id="SRC-015"
+      data-licence="CC BY-SA 4.0"
+      data-n={n}
+      kicker={`1903–2025 · ${n} editions`}
+      title="Winning speed at the three grand tours"
+      source="Wikipedia edition articles for the Giro d’Italia and Vuelta a España (DT-024); Tour de France from DT-001"
+      sourceUrl="https://en.wikipedia.org/wiki/Giro_d%27Italia"
+      licence="CC BY-SA 4.0"
+      n={n}
+      method={`Speed = as-ran distance ÷ winner's finishing time, computed from the infobox or, where that was blank, the general classification table. Line is the median of editions within ±5 years; dots are single editions. 1912 Giro excluded: decided by team classification, no individual winner.`}
+      dataDate="2025-09-14"
+      caveat={`<b>Comparable, not equivalent.</b> The three races differ in length, climbing and field depth, and all three changed route philosophy across the century. Read the gap between lines, not the height of one.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} 470`}
+        role="img"
+        aria-label={`Winning speed at the Tour de France, Giro d'Italia and Vuelta a España. The fastest edition is ${fastest.speed_kmh.toFixed(1)} km/h in ${fastest.year}.`}
+      >
+        {yTicks.map((t) => (
+          <g>
+            <line class="grid" x1={M.l} x2={W - M.r} y1={y.at(t)} y2={y.at(t)} />
+            <text x={M.l - 10} y={y.at(t) + 4} text-anchor="end">{t}</text>
+          </g>
+        ))}
+        <line class="axis" x1={M.l} x2={W - M.r} y1={420 - M.b} y2={420 - M.b} />
+        <text class="axis-title" x={M.l} y={M.t - 12}>Winning speed (km/h)</text>
+
+        {smoothed.map((s) => (
+          <g>
+            {s.rows.map((r) => (
+              <circle class="dot" cx={x.at(r.year)} cy={y.at(r.speed_kmh)} r="2.1" opacity="0.28">
+                <title>{`${s.name} ${r.year} · ${r.speed_kmh.toFixed(2)} km/h`}</title>
+              </circle>
+            ))}
+            <path
+              d={linePath(s.line.map((r) => [x.at(r.year), y.at(r.speed_kmh)]))}
+              fill="none"
+              stroke={COLOURS[s.name]}
+              stroke-width="2.6"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+          </g>
+        ))}
+
+        {xTicks.map((t) => (
+          <text x={x.at(t)} y={420 - M.b + 24} text-anchor="middle">{t}</text>
+        ))}
+
+        <g transform={`translate(${M.l + 4}, ${M.t + 6})`}>
+          {series.map((s, i) => (
+            <g transform={`translate(0, ${i * 18})`}>
+              <line x1="0" x2="18" y1="0" y2="0" stroke={COLOURS[s.name]} stroke-width="2.6" />
+              <text x="24" y="4" font-size="12">{s.name}</text>
+            </g>
+          ))}
+        </g>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What the gap does and does not say</h2>
+      </div>
+      <div class="prose">
+        <h3>The recent gap is small</h3>
+        <p>
+          In 2000–2026 the medians are {tourRecent.toFixed(2)} km/h for the Tour,
+          {' '}{giroRecent?.median_speed.toFixed(2)} for the Giro and {vueltaRecent?.median_speed.toFixed(2)} for
+          the Vuelta — roughly one kilometre an hour across three-week races. In 1950–1979 the order
+          reverses: {giroFifties?.median_speed.toFixed(2)} and {vueltaFifties?.median_speed.toFixed(2)}
+          against {tourFifties.toFixed(2)} for the Tour.
+        </p>
+        <h3>What would change the reading</h3>
+        <p>
+          A climbing control. Route length is not the explanation: since 2000 the Tour and Giro
+          medians are 3,459 km and 3,448 km, within 11 km of each other, and the Vuelta is shorter
+          still at 3,256 km while sitting between them on speed. Climbing, field depth and racing
+          style are not in this table, so the gap remains a description of the races as run.
+        </p>
+        <h3>What this chart cannot tell you</h3>
+        <p>
+          It cannot rank the difficulty of the three races, compare riders across eras, or separate
+          route design from equipment and training. It is the pace of the winning ride, computed
+          from the published distance and time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/speed/">Winning speed and route length at the Tour →</a>
+    </div>
+  </div>
+</Base>

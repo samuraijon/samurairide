@@ -2,11 +2,11 @@
 
 > `GR-009`. §23 quotes 43 studies; the tables there name **42** (41 in the branch rows plus
 > aero-per-euro in the prose). The arithmetic is corrected here and in plan rev 18: the catalogue
-> is 42, of which **8 are executed**, **none is executable from data already held**, and 34 are
+> is 42, of which **9 are executed**, **none is executable from data already held**, and 33 are
 > blocked on an acquisition, a season dimension or a human source. No row is marked done without a
 > chart record, a hashed table and a rendered page.
 
-## Executed (6)
+## Executed (9)
 
 | Study | Chart | Evidence |
 |---|---|---|
@@ -18,6 +18,7 @@
 | C1 elevation profiles | `CH-009` | `DT-013`, `route-profiles.json`, page `/charts/route-profiles/`, `docs/analysis/route-profiles.md` |
 | C5 steepest kilometre | `CH-011` | `DT-015`, page `/charts/route-steepest/`, `docs/analysis/route-steepest.md` |
 | F3 kit colours over time | `CH-005` | `DT-004`, page `/charts/kit-colours/` |
+| A5 Tour/Giro/Vuelta comparison | `CH-015` | `DT-024` (Giro and Vuelta) + `DT-001` (Tour), page `/charts/grand-tours/`, `docs/analysis/grand-tours.md` |
 
 Three further charts are studies the catalogue does not enumerate: `CH-003` winning span,
 `CH-004` kit-deal survival (K6), `CH-007` home advantage. They are counted in `§27`, not here.
@@ -28,14 +29,13 @@ Both rows that stood here on rev 18 were built on 2026-12-08: **A3** became `CH-
 `DS-004`→`DT-003` join filtered to 5,791 editions) and **C5** became `CH-011` (`DT-015`, the 1 km
 window over the same 203-route sample). Nothing in the catalogue is now waiting only on work.
 
-## Blocked — with the specific missing thing (34)
+## Blocked — with the specific missing thing (33)
 
 ### A. Performance and era
 
 | Study | Missing prerequisite |
 |---|---|
-| A4 decade speed distribution | n per decade is 4–12 from the Tour alone; needs a second race's winner speeds (blocked under A5) before a distribution means anything |
-| A5 Tour/Giro/Vuelta comparison | no per-edition total distance for the Giro or Vuelta; `DS-006` carries stage times, not race distance |
+| A4 decade speed distribution | the second and third races' winner speeds are now held (`DT-024`), so this is a drawing task rather than an acquisition; it is not drawn yet |
 | A6 monuments over a century | pre-2010 results not held — decided out of scope, `GR-015` |
 
 ### B. Careers
@@ -60,7 +60,7 @@ window over the same 203-route sample). Nothing in the catalogue is now waiting 
 |---|---|
 | D1 The Soup | the variable dictionary must be committed **before** the run (§16 pre-registration); running a screen before freezing the variables is the thing that rule exists to prevent |
 | D2 entry fee × field age | no entry-fee data and no amateur field ages |
-| D3 quantile speed law | distances again (as A5) |
+| D3 quantile speed law | distances are now held in `DT-024`; the quantile fit is not drawn |
 | D4 bike price × rider age | no dataset carries both; blocked by the plan itself |
 
 ### E. Money

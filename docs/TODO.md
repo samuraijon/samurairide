@@ -17,6 +17,8 @@
 - **Kit brands.** `DT-022` brand profiles from the Kit Index tables (298 brands: 297 with a
   country, 40 with a founding year, 24 with an owner group) and three charts — CH-012 origins,
   CH-013 age, CH-014 ownership.
+- **Giro and Vuelta winners.** `DT-024` / `SRC-015`: 188 editions parsed from Wikipedia, 1909–2025,
+  with as-ran distance and winning time; `CH-015` compares all three grand tours and unblocks A5.
 - **Pre-2010.** `DT-020` / `SRC-014`: 4,868 top-ten placings from 513 editions, 1900–2009,
   including every women's edition article that exists (22 editions). Published at
   `/appendix/pre-2010/`; coverage in `docs/analysis/pre2010-coverage.md`.

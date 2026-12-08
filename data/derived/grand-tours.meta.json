@@ -1,0 +1,25 @@
+{
+  "id": "DT-024",
+  "path": "data/derived/grand-tours.csv",
+  "recipe": "scripts/wiki_grand_tours.py",
+  "inputs": [
+    {
+      "id": "SRC-015",
+      "path": "https://en.wikipedia.org/wiki/Giro_d%27Italia"
+    }
+  ],
+  "output_sha256": "33b84363f73888c97448563c4a69b440ab2a33ab69d87b7d06ffb6666c77101f",
+  "rows": 188,
+  "generated": "2026-12-08",
+  "licence": "CC BY-SA 4.0 (inherited from SRC-015)",
+  "chart_payload": {
+    "path": "data/derived/grand-tours.json",
+    "sha256": "599b67b4e6123ceeb093675ac4bda9074552aea42bae3470960a790b5766c574"
+  },
+  "rules": [
+    "one row per edition article parsed from {{Infobox cycling race report}}",
+    "speed = distance / finishing time, computed from the source values",
+    "1912 Giro is a team classification and is excluded from the chart",
+    "editions not held (wars and the Vuelta's early gaps) are absent, not zero"
+  ]
+}
