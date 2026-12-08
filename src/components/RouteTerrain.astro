@@ -1,4 +1,7 @@
 ---
+import 'leaflet/dist/leaflet.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
+
 interface Props {
   map: {
     center: [number, number];
@@ -219,7 +222,10 @@ const payload = {
     font-weight: 500;
   }
   .route-terrain-map {
+    position: relative;
+    z-index: 0;
     height: var(--route-terrain-height, 360px);
+    overflow: hidden;
     background: #e8eef4;
   }
   .route-terrain-chart {
@@ -385,7 +391,8 @@ const payload = {
       attributionControl: { customAttribution: BASEMAP_ATTRIBUTION },
     }).addTo(map);
 
-    const latlngs = line.map(([lat, lng]) => L.latLng(lat, lng));
+    // Geometry is stored [lng, lat]; Leaflet wants [lat, lng].
+    const latlngs = line.map(([lng, lat]) => L.latLng(lat, lng));
     const first = latlngs[0];
     const last = latlngs[latlngs.length - 1];
     const isLoop = map.distance(first, last) < 180;

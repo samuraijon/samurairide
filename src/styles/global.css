@@ -195,6 +195,11 @@ hr {
   margin-inline: auto;
 }
 
+/* An in-page link must not land under the sticky header. */
+:where([id]) {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
 .section {
   padding: clamp(2.5rem, 5vw, 4.5rem) 0;
 }
@@ -701,6 +706,19 @@ body[data-menu='open'] {
 
 .hero-photo .lede {
   color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-credit {
+  margin: 0.9rem 0 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.7rem;
+}
+
+@media (max-width: 700px) {
+  /* Keep the credit clear of the location pill in the corner. */
+  .hero-credit {
+    max-width: calc(100% - 7rem);
+  }
 }
 
 .hero-photo--tall {
