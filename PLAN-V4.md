@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 13 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
+> **QMS-DOC-001** · rev 14 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -24,6 +24,7 @@
 | 10.1 | 2026-12-07 | §27 figures generated; GR-013–015 added after AUD-004 | AUD-004 found three wrong counts and three missing gaps | AUD-004 |
 | 12 | 2026-12-08 | Gate rule 12; GR-016 recorded from a rendered-page review | Shipping CH-004 and CH-005 exposed copy and layout defects that a passing build could not see | NC-006, CA-007 |
 | 13 | 2026-12-08 | §29 refresh grades and the monthly discovery sweep; PR-008; gate rule 13; GR-017–018 | Nothing kept the site current: the data date was printed but nothing acted on it | QO-11–13, RISK-D06/D07 |
+| 14 | 2026-12-08 | §25 placements held 2010–2020; `DS-006` registered and derived; GR-007 closed | The owner named the deposit; a fetch is only real when it is hashed, registered and derived | DS-006, DT-007/008 |
 | 11 | 2026-12-07 | GR-003/004/005/010/011 closed; two charts published; §11 editorial-fill rule | Gap closure after AUD-004 | AUD-004, CR-007 |
 
 ---
@@ -593,7 +594,7 @@ The request was for stage winners, placements, and ride-level data (heart rate, 
 | Source | What it gives | Licence | Status |
 |---|---|---|---|
 | `DS-003` (UGent deposit) | 769,311 rider-race results, 2017–2023, joined to courses | CC BY 4.0 | ✅ held |
-| UCI race results 2010–2020 (Mendeley `mkzht8948x`) | all disciplines, placements, athlete age/country; 727 MB | CC BY 4.0 | 🔁 fetch |
+| `DS-006` — UCI race results 2010–2020 (Mendeley `mkzht8948x` V2) | 3,335,389 ranked road placements, 9,749 race-years, 51,736 riders, age/country/team per row; 727 MB | CC BY 4.0 | ✅ **held** — sha256 `9c2e62ff…`, derived to `DT-007`/`DT-008` |
 | `tw-cycling-data` | ~146,000 amateur finishes, 2009–2026, age band, gender, race type | CC BY 4.0 (verify) | 🔁 fetch |
 | GoldenCheetah OpenData | 6,613 athletes, 2.6 M activities, power/HR/cadence — **no GPS** | CC0 | ✅ identified |
 | MMASH | daily HRV, sleep, mood for a small cohort | open access | 🔁 small n |
@@ -602,7 +603,9 @@ The request was for stage winners, placements, and ride-level data (heart rate, 
 
 **Garmin and in-race FIT files: no public source exists.** Garmin does not publish race files, teams do not release them, and Strava Metro is aggregated counts with redistribution restrictions. Saying so is the honest end state; it is recorded here so it is not chased a fourth time.
 
-**Placements before 2010** are the one gap a licence can close: the Mendeley set covers 2010–2020 across disciplines, and ProCyclingStats remains the only complete route for 1903–2009 — Class D, licence enquiry, not a scrape.
+**Placements before 2010** are the one gap a licence can close. The UCI deposit (`DS-006`) is held and hashed: 3,335,389 ranked road placements 2010–2020, derived into `DT-007` (race-years) and `DT-008` (coverage by year), so **placements now run 2010–2023** — 2017–2020 from both sources, which is the first place the corpus can be cross-checked against an independent compile. ProCyclingStats remains the only complete route for 1903–2009: Class D, licence enquiry, not a scrape (`GR-015`).
+
+Three things about that deposit are in the data doc and belong here too, because each one changes what a chart may say: **stages are pooled** (there is no stage field, so a grand tour is one race-year summing to five figures), **`ranked_rows` counts finishers, not starters** (no rank means no finish), and **2020 is a COVID year** at half the volume of 2019. Women are 10% of road rows, which is the UCI calendar rather than the dataset. Race names are organiser strings, so the join to `corpus.csv` and `team-registry.csv` is still undone and remains a task, not an assumption (`docs/data/uci-results.md`).
 
 ---
 
@@ -658,7 +661,10 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Statutory filings registered | **2** | `data/register.csv` |
 | Files inside the GPX deposit zip | **8,093** | `data/raw/ugent/gpx_files.zip` |
 | …of which are GPX | **8,092** | `data/raw/ugent/gpx_files.zip` |
-<!-- FIGURES:JSON {"charts": 5, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "sources": 10, "tour_editions": 98} -->
+| Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
+| Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
+| …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |
+<!-- FIGURES:JSON {"charts": 5, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 10, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
 Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is three charts against a catalogue of forty-three**. The plan has been describing intent; this table describes assets.
@@ -687,8 +693,8 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-004** | No chart exists from any Kit Index table. | ≥2 charts registered with formula, source, n, caveat. | open | **closed 2026-12-07** — CH-004, CH-005 |
 | **GR-005** | 23 of 70 deals are right-censored and no survival analysis exists. | Kaplan–Meier published with censoring stated. | open | **closed 2026-12-07** — Kaplan–Meier, 102 deals, 37 censored, median 3 years |
 | **GR-006** | Course geometry starts 2017; nothing before. | Not closable by licence — documented in `docs/data/ugent-corpus.md`. | accepted limit |
-| **GR-007** | Placements before 2010 not held. | UCI 2010–2020 set fetched, hashed, registered. | open |
-| **GR-008** | No predictive model. | Model trained on held data with a stated error and a null baseline. | blocked on GR-007 |
+| **GR-007** | Placements before 2010 not held. | UCI 2010–2020 set fetched, hashed, registered. | open | **closed 2026-12-08** — `DS-006` sha256 `9c2e62ff…`, 3,335,389 placements / 9,749 race-years; placements now 2010–2023 |
+| **GR-008** | No predictive model. | Model trained on held data with a stated error and a null baseline. | open — unblocked: `DS-006` + `DT-007` now hold the training surface |
 | **GR-009** | 3 of 43 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | open |
 | **GR-010** | Colour spans without a source key are editorial, and nothing enforces how they are drawn. | Chart grammar forbids solid fill without a source key; check enforces it. | open | **closed 2026-12-07** — §11 rule + `qms-check` R11 |
 | **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | open | **closed 2026-12-07** — `team_id` on 5 tables, registry of 72 teams |
@@ -696,7 +702,7 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 
 | **GR-013** | **§21 R0–R5 is absent from this register.** The 840-page restoration — remote, deposit re-acquisition, route pipeline with its 0.40 km median tolerance, page rebuild, curation, gates — has no entry, so "all gaps closed" could read as true with the rebuild untouched. | R0–R5 each have a completion artefact: R0 a push, R2 a route table passing the tolerance, R3 pages that build. | open |
 | **GR-014** | Raw data has no mirror off this worktree (`§22`, `CA-005`). The original loss was uncommitted work; the mirror is still unbuilt. | A raw file deleted from the worktree is restored from the mirror and its sha256 matches the register. | open |
-| **GR-015** | The PCS licence question (`§19.5`) is untracked, and GR-007 depends on it: the 2010–2020 set covers 2010–2020, while pre-2010 placements need either that route or a licence decision. | A recorded decision — licensed, or explicitly out of scope — with a date and a reason. | open |
+| **GR-015** | The PCS licence question (`§19.5`) is untracked, and it now sits underneath a closed gap rather than an open one: `GR-007` is closed for 2010–2020 (`DS-006`), while pre-2010 placements still need either that route or a licence decision. | A recorded decision — licensed, or explicitly out of scope — with a date and a reason. | open |
 | **GR-016** | Page copy and the charts index can lag the chart register: `/` and `/charts/` still said "Three charts" after five existed, and a build that exits 0 cannot see it. | `qms-check` rule 12 fails when a registered chart has no card on `/charts/`. | open | **closed 2026-12-08** — R12 in the gate; `NC-006` logged |
 | **GR-017** | Nothing fetches on a schedule: rule 13 catches staleness at build time, but the re-retrieval itself is a person running a command. | A scheduled job runs `refresh_due.py --write`, re-fetches every due row with pacing, and opens a pull request containing only hash and derived-table changes. | open — needs `GR-001` before a runner exists |
 | **GR-018** | The monthly discovery sweep has never run: `candidates.csv` and `discovery-log.csv` exist with headers and no rows. | One full sweep, one log row per query, one decision per candidate. | open — first sweep due with the January build |

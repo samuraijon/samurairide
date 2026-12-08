@@ -36,6 +36,11 @@ with zipfile.ZipFile("data/raw/ugent/gpx_files.zip") as z:
     names = z.namelist()
 f["deposit_members"] = len(names)
 f["deposit_gpx"] = sum(1 for n in names if n.lower().endswith(".gpx"))
+f["road_race_years"] = rows("data/derived/uci-road-race-years.csv")
+with open("data/derived/uci-road-coverage.csv", encoding="utf-8") as fh:
+    cover = list(csv.DictReader(fh))
+f["road_placements"] = sum(int(r["ranked_rows"]) for r in cover)
+f["road_placement_years"] = len(cover)
 
 json.dump(f, open("data/derived/project-figures.json", "w"), indent=1, sort_keys=True)
 
@@ -53,6 +58,9 @@ LABELS = {
  "filings": ("Statutory filings registered", "`data/register.csv`"),
  "deposit_members": ("Files inside the GPX deposit zip", "`data/raw/ugent/gpx_files.zip`"),
  "deposit_gpx": ("…of which are GPX", "`data/raw/ugent/gpx_files.zip`"),
+ "road_race_years": ("Road race-years 2010–2020 (UCI deposit)", "`data/derived/uci-road-race-years.csv`"),
+ "road_placements": ("Ranked road placements 2010–2020", "`data/derived/uci-road-coverage.csv`"),
+ "road_placement_years": ("…years those placements cover", "`data/derived/uci-road-coverage.csv`"),
 }
 lines = ["<!-- FIGURES:BEGIN -->",
          "| Measure | Value | Read from |", "|---|---|---|"]
