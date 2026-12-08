@@ -296,7 +296,8 @@ for (const collection of CONTENT_DIRS) {
   const dir = 'src/data/climb-geometry';
   if (existsSync(dir)) {
     let plotted = 0;
-    for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    // `_rejections.json` is the record of withdrawn profiles, not a profile.
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.json') && !name.startsWith('_'))) {
       const slug = file.replace('.json', '');
       const path = `${dir}/${file}`;
       const climbPath = `src/content/climbs/${slug}.md`;
@@ -386,6 +387,17 @@ for (const collection of CONTENT_DIRS) {
   }
 }
 
+// --- data gate (PR-01, PR-02, WI-01) -------------------------------------------------------
+// The route-card standard and the climb-consistency rule live in check-data.mjs: one rule, one
+// owner. Known debt is in src/data/data-baseline.json, so this fails on regressions only.
+{
+  const { checkData } = await import('./check-data.mjs');
+  const data = checkData();
+  for (const message of data.errors) errors.push(message);
+  for (const message of data.warnings) warnings.push(message);
+  stats.data = data.stats;
+}
+
 // --- output -------------------------------------------------------------------------------
 const summary = {
   errors: errors.length,
@@ -412,8 +424,15 @@ if (process.argv.includes('--json')) {
     `Documents: ${stats.documents ?? 0} controlled in ${stats.documentFiles ?? 0} files (REG-04, matched both ways).`
   );
   console.log(
-    `Geometry: ${stats.climbsPlotted ?? 0} climbs and ${stats.routesPlotted ?? 0} routes plotted from modelled line data (P2).\n`
+    `Geometry: ${stats.climbsPlotted ?? 0} climbs and ${stats.routesPlotted ?? 0} routes plotted from modelled line data (P2).`
   );
+  if (stats.data) {
+    console.log(
+      `Data: ${stats.data.cardsComplete}/${stats.data.routes} route cards complete; ${stats.data.climbsPlotted} climb profiles live, ${stats.data.absences} withdrawn with a reason.\n`
+    );
+  } else {
+    console.log('');
+  }
 
   if (errors.length) {
     console.log(`ERRORS (${errors.length}) — the gate is closed:`);

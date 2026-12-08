@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-12 |
-| Version | 1.7 |
+| Version | 1.8 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-06-07 |
@@ -471,5 +471,27 @@ row with the observed remote SHA and tree, commits that row as the ledger commit
 and exits 0 — nothing is pushed, because nothing is missing. When there is a delta it pushes, reads
 the branch back, and records the same way. If the read or the push is refused it writes nothing,
 exits 1, quotes the refusal verbatim and names the Actions relay as the mechanism that can move the
-bytes. It never stores a credential, never invents a SHA, and a ledger-only commit on top of the
-verified commit is recognised as already recorded so re-runs add no rows.
+bytes. It never stores a credential, never invents a SHA, and a ledger-only commit on top of the verified commit is recognised as already recorded so re-runs add no rows.
+
+## 2026-12-08 — the data gate: eight failures found, three profiles withdrawn
+
+**What was built.** `scripts/check-data.mjs` (also `bun run qms:data`), now called by the release gate: it checks the route-card standard (audited plan §11.3 — publisher, URL, checked date, source ID, distance, ascent, surface, start, what it suits, caveat, GPX status, and the "what this does not tell you" line) and the climb-consistency rule (§11.4 — length within 5%, computed summit within 20 m, computed gradient within 0.5 pp). Known debt lives in `src/data/data-baseline.json` as a dated list of the exact fields each card is missing, so the gate fails on a regression and never on a known gap; `--strict` prints the true count.
+
+**What it found on its first run** — eight failures, none of them invented:
+
+| Climb | Check | Measured | Published | Outcome |
+|---|---|---|---|---|
+| mt-coot-tha | summit | 226 m | 287 m (61 m out) | **withdrawn** |
+| mt-coot-tha | gradient | 7.35% | 8.7% (1.35 pp) | **withdrawn** |
+| rocacorba | gradient | 5.59% | 6.5% (0.91 pp) | **withdrawn** |
+| els-angels | gradient | 3.55% | 3% (0.55 pp) | **withdrawn** |
+| alishan | length | 70.5 km | 75 km (6.0%) | absence recorded |
+| sa-calobra | length | 10 km | 9.5 km (5.3%) | absence recorded |
+| northern-cross-island | — | never traced | — | absence recorded |
+| yangmingshan | — | never traced | — | absence recorded |
+
+**The policy applied, not argued.** Per §11.4 a failing climb ships no profile: the three files were deleted from `src/data/climb-geometry/`, the pages keep the publisher's text and figures, and each withdrawal is recorded in `src/data/climb-geometry/_rejections.json` with the check, the measured value, the published value and — for Els Àngels — an explicit note that 0.55 pp is marginal and the profile returns if a re-trace lands inside tolerance. Mt Coot-tha was withdrawn rather than repaired because its trace was also flagged as footway-routed and that flag cannot be re-derived from the committed artifacts.
+
+**Result.** 4 climb profiles live (coll-de-soller, mare-de-deu-del-mont, puig-major, wuling-pass), 7 withdrawn with a reason, 11 climbs published; 12 of 19 route cards carry every field, 7 recorded in the baseline. `bun run build` still renders 110 pages with the three profiles gone, and the gate prints the counts on every run.
+
+**What this does not prove.** The climbs that lost a profile now show text without terrain; that is the intended trade, and it was not checked in a browser. The card standard catches missing fields, not a figure misread from a PDF layout — the Calpe and Mallorca layout re-read is still owed. And the 7 baselined cards are debt this gate makes visible, not debt it paid.

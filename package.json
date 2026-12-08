@@ -10,6 +10,7 @@
     "import-rides": "bun scripts/import-rides.ts",
     "check:links": "bun scripts/check-links.mjs",
     "qms:check": "bun scripts/qms-check.mjs",
+    "qms:data": "bun scripts/check-data.mjs",
     "qms:a11y": "bun scripts/a11y-check.mjs",
     "qms:status": "bun scripts/qms-status.mjs",
     "qms:release": "bun scripts/qms-check.mjs && bun scripts/check-photos.mjs && bun run build && bun scripts/check-links.mjs --internal-only && bun scripts/a11y-check.mjs && bun scripts/qms-status.mjs",

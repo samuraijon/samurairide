@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-08",
+  "why": "Cards that predate the §11.3 standard. The gate fails on a new gap, not on these. Remove an entry when the card is completed; `bun scripts/check-data.mjs --strict` prints the true count.",
+  "routes": {
+    "bei-yi-highway": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
+    "east-coast-hualien-taitung": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
+    "mount-tamborine-climb": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
+    "sun-moon-lake-loop": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
+    "taipei-riverside-yangmingshan": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
+    "taroko-gorge-hualien": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"],
+    "wuling-pass-from-puli": ["notTold", "sourceId", "gpxStatus", "source.publisher", "source.url", "source.checked", "caveat", "suits"]
+  }
+}

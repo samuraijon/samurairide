@@ -1,0 +1,58 @@
+{
+  "_meta": {
+    "why": "A climb profile is a model. When the model disagrees with the published figures on its own page, the profile is withdrawn and the page keeps the publisher's numbers (audited plan §11.4). Every entry carries the check and the measured value.",
+    "updated": "2026-12-08"
+  },
+  "mt-coot-tha": {
+    "reason": "summit-and-gradient",
+    "check": "summit within 20 m, gradient within 0.5 pp",
+    "measured": {
+      "summitM": 226,
+      "gradientPct": 7.35
+    },
+    "published": {
+      "summitM": 287,
+      "avgGrade": 8.7
+    },
+    "note": "The trace was also flagged in the audit as routed over footways; it was withdrawn rather than repaired."
+  },
+  "rocacorba": {
+    "reason": "gradient-mismatch",
+    "check": "gradient within 0.5 pp",
+    "measured": 5.59,
+    "published": 6.5,
+    "tolerance": "0.5 pp"
+  },
+  "els-angels": {
+    "reason": "gradient-mismatch",
+    "check": "gradient within 0.5 pp",
+    "measured": 3.55,
+    "published": 3,
+    "tolerance": "0.5 pp",
+    "note": "Marginal: 0.55 pp. Withdrawn under the stated rule rather than argued around it; the profile returns if a re-trace lands inside tolerance."
+  },
+  "alishan": {
+    "reason": "distance-tolerance",
+    "check": "length within 5%",
+    "measured": 70.5,
+    "published": 75,
+    "tolerance": "5%",
+    "note": "6.0% out. Kept off the page; the alignment tried is described in the page text."
+  },
+  "sa-calobra": {
+    "reason": "distance-tolerance",
+    "check": "length within 5%",
+    "measured": 10,
+    "published": 9.5,
+    "tolerance": "5%",
+    "note": "5.3% out. Kept off the page rather than shown as a line that disagrees with the publisher."
+  },
+  "northern-cross-island": {
+    "reason": "unmodelled",
+    "note": "No trace was ever computed for this climb."
+  },
+  "yangmingshan": {
+    "reason": "unmodelled",
+    "note": "No trace was ever computed for this climb."
+  }
+}
