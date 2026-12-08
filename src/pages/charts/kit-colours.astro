@@ -34,6 +34,20 @@ const series = top.map((colour) => {
   return { colour, hex: HEX[colour.toLowerCase()] ?? '#888888', men: mk('men'), women: mk('women') };
 });
 
+// label positions: place at the colour's last value, then push apart so they never stack
+const labels = series
+  .map((s) => {
+    const rows = csv.filter((r) => r.colour === s.colour);
+    const lastMen = rows.filter((r) => r.sex === 'men').at(-1);
+    const lastWomen = rows.filter((r) => r.sex === 'women').at(-1);
+    const share = (lastMen ?? lastWomen)?.share ?? 0;
+    return { colour: s.colour, hex: s.hex, y: yS.at(share), anchorY: yS.at(share) };
+  })
+  .sort((a, b) => a.y - b.y);
+for (let i = 1; i < labels.length; i++) {
+  if (labels[i].y - labels[i - 1].y < 18) labels[i].y = labels[i - 1].y + 18;
+}
+
 const last = (sex: string) => {
   const y = Math.max(...csv.filter((r) => r.sex === sex).map((r) => r.season));
   const row = csv.filter((r) => r.sex === sex && r.season === y).sort((a, b) => b.teams - a.teams)[0];
@@ -85,7 +99,7 @@ const values = series.map((s) => ({
     >
       <svg class="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img"
         aria-label={`Colour share over time. In ${menNow.year} the most common men's colour was ${menNow.colour}, ${menNow.teams} of ${menNow.total} teams.`}>
-        {[0, 0.1, 0.2, 0.3, 0.4].filter((g) => g <= Math.ceil(maxShare * 10) / 10).map((g) => (
+        {Array.from({ length: Math.round(Math.ceil(maxShare * 10) / 10 * 10) + 1 }, (_, i) => i / 10).map((g) => (
           <g>
             <line class="grid" x1={M.l} x2={W - M.r} y1={yS.at(g)} y2={yS.at(g)} />
             <text x={M.l - 10} y={yS.at(g) + 4} text-anchor="end">{Math.round(g * 100)}%</text>
@@ -102,8 +116,13 @@ const values = series.map((s) => ({
           <g>
             {s.men && <path d={s.men} fill="none" stroke={s.hex} stroke-width="2.4" />}
             {s.women && <path d={s.women} fill="none" stroke={s.hex} stroke-width="2" stroke-dasharray="5 4" opacity="0.85" />}
-            <text x={W - M.r + 12} y={yS.at(csv.filter((r) => r.colour === s.colour).at(-1)?.share ?? 0) + 4}
-              fill={s.hex} font-size="12">{s.colour}</text>
+          </g>
+        ))}
+
+        {labels.map((l) => (
+          <g>
+            <line x1={W - M.r} y1={l.anchorY} x2={W - M.r + 8} y2={l.y} stroke={l.hex} stroke-width="1" opacity="0.5" />
+            <text x={W - M.r + 12} y={l.y} fill={l.hex} font-size="12">{l.colour}</text>
           </g>
         ))}
       </svg>
