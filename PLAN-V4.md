@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 9 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
+> **QMS-DOC-001** · rev 10 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -20,6 +20,7 @@
 | 7 | 2026-12-07 | Restoration programme §21, durability §22, analysis catalogue §23, PR-007, route-geometry gate | Prior build lost uncommitted | CR-003, AUD-002 |
 | 8 | 2026-12-07 | Kit Index branch §24, results and physiology datasets §25 | Owner supplied the kit encyclopedia | CR-004, AUD-003 |
 | 9 | 2026-12-07 | §26 kit image archive: store the file, not just the hex | Primary colour alone cannot answer a secondary-colour question | CR-005 |
+| 10 | 2026-12-07 | §27 status by branch, §28 gap register | The plan described intent; nothing stated what is actually held | CR-006, AUD-004 |
 
 ---
 
@@ -627,3 +628,44 @@ The request was for stage winners, placements, and ride-level data (heart rate, 
 **Known gaps.** Non-bitmap and document-format files (DJVU, PDF) are skipped by the image filter; a first 10-file trial kept 6 and skipped 4 without recording why. The skip reason must be logged before the full run, or the archive silently under-reports its own coverage — recorded as a to-do, not claimed as done.
 
 **Team logos are a separate problem.** Most professional team marks on Wikipedia are hosted as non-free fair-use files and will be refused by the gate. Free-licensed logos (simple geometric marks on Commons) are admissible; the rest can only be described in words, never stored. That asymmetry is a finding about the record, not a failure of the crawl.
+
+---
+
+## 27. Where the project actually is
+
+The plan above describes what the site should be. This section states what exists, because the two had drifted: 43 studies were catalogued against 3 charts built, and 22 Kit Index tables were held against 0 charts drawn from them.
+
+| Branch | Held | Not held | Charts |
+|---|---|---|---|
+| Tour history (1903–2026) | `DT-001`, 98 editions, winners, age, speed | team-level depth, prize money per rider | **3** (CH-001–003) |
+| Pro race corpus 2017–2023 | `DT-003`, 8,094 editions, 6,378 with results | anything before 2017 | 0 |
+| Kit Index | `DT-004`/`DT-006`, 22 tables, 2,355 rows | 6 of 298 brand images; 8 of 44 team suppliers unknown | 0 |
+| Kit colours | `DT-002` (103 hex), `DT-005` (6 images × 8 colours) | full Commons crawl | 0 |
+| Team finances | 3 filings identified, 1 turnover figure | parsed accounts for all WorldTeams | 0 |
+| Routes / geography | 8,093 GPX in the deposit (unopened) | bbox, point counts, gradients | 0 |
+| Results 1903–2016 | Wikipedia winners only | placements | 0 |
+
+**Execution is 3 charts against a catalogue of 43.** Any "the site is built" claim is false at that ratio, and §15's gate cannot pass on intent.
+
+---
+
+## 28. Gap register
+
+Every gap carries a closure test, so "closed" is a fact rather than an opinion. `GR` items are tracked here; structural blockers point at their QMS record.
+
+| ID | Gap | Closure test | State |
+|---|---|---|---|
+| **GR-001** | No git remote. `PR-007` requires a push; nothing can be pushed. | `git push` succeeds and `origin/main` matches `HEAD`. | blocked — needs repo URL + token (`NC-004`, `CA-004`) |
+| **GR-002** | Kit image archive holds **6** measured images against 298 brands. | ≥100 images decoded and measured. | open — Wikimedia 429s originals; paced multi-pass required |
+| **GR-003** | **8 of 44** teams have no supplier recorded (Burgos, Kern Pharma, Euskaltel, MBH Bank, Modern Adventure, Polti, Toscana Nippo, Unibet). | Each is either sourced or marked `no supplier found` with a date. | open |
+| **GR-004** | No chart exists from any Kit Index table. | ≥2 charts registered with formula, source, n, caveat. | open |
+| **GR-005** | 23 of 70 deals are right-censored and no survival analysis exists. | Kaplan–Meier published with censoring stated. | open |
+| **GR-006** | Course geometry starts 2017; nothing before. | Not closable by licence — documented in `docs/data/ugent-corpus.md`. | accepted limit |
+| **GR-007** | Placements before 2010 not held. | UCI 2010–2020 set fetched, hashed, registered. | open |
+| **GR-008** | No predictive model. | Model trained on held data with a stated error and a null baseline. | blocked on GR-007 |
+| **GR-009** | 3 of 43 catalogued studies executed. | Each published study has a chart record and a page. | open |
+| **GR-010** | Colour spans without a source key are editorial, and nothing enforces how they are drawn. | Chart grammar forbids solid fill without a source key; check enforces it. | open |
+| **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | open |
+| **GR-012** | No automation for the kit crawl; each pass is manual and partial. | A paced runner completes the category list unattended. | open |
+
+**Ordering rule.** GR-004 and GR-005 come first: they convert 22 held tables into visible output and are the only gaps whose closure is purely local. GR-011 comes second because every subsequent join depends on it. GR-007 and GR-002 need the network and can wait behind them.
