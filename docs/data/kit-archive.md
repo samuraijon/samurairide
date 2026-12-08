@@ -34,9 +34,9 @@ Commons file-namespace counts at 2026-12-07: "cycling jersey" 4,773, "cycling ki
 
 Most pro team marks on Wikipedia are fair-use files and will be refused. Free geometric marks on Commons pass. Where no free mark exists, the team is described in words and no image is stored.
 
-## Status at 2026-12-07: 7 images, rate-limited
+## Status at 2026-12-07: 6 measured images, rate-limited
 
-Measured state: **6 images, 48 palette rows** (2.7 MB). Not 298, and the reason is documented rather than papered over.
+Measured state: **6 images, 48 palette rows** (2.7 MB). Not 298, and the reason is documented rather than papered over. Files on disk: 7; of those 6 decoded and were measured; 1 did not decode and is excluded from the counts but left in place for inspection.
 
 `upload.wikimedia.org` returns **HTTP 429 to every original-file fetch** from this host, while thumbnails (1400 px) serve normally. The Commons API (`api.php`) also throttles. Three crawls — 10, 40 and 70 candidates — all landed on the same 6–7 files because each cycle stalls in the limiter rather than failing visibly.
 
@@ -46,4 +46,4 @@ The script now:
 2. falls back to the 1400 px render, recording `render1400 (original rate-limited)` in the `saved` column;
 3. counts and prints skips, so a partial run can no longer look like a complete one.
 
-**This is a limitation of the host's request budget, not of the licence gate**: all 24 sampled files passed the licence and MIME checks. A complete crawl needs either a paced multi-pass run (the script appends and dedupes, so it resumes), or Commons bulk access with a proper contact address. Until then the archive is 7 files, labelled as 7.
+**This is a limitation of the host's request budget, not of the licence gate**: all 24 sampled files passed the licence and MIME checks. A complete crawl needs either a paced multi-pass run (the script appends and dedupes, so it resumes), or Commons bulk access with a proper contact address. Until then the archive is 6 measured images, labelled as 6.
