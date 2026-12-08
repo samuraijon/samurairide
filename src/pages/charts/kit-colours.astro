@@ -47,6 +47,15 @@ const labels = series
 for (let i = 1; i < labels.length; i++) {
   if (labels[i].y - labels[i - 1].y < 18) labels[i].y = labels[i - 1].y + 18;
 }
+// keep every label inside the plot area: the axis labels sit below H - 60
+const lowest = H - 60 - 12;
+const overflow = labels.length ? labels[labels.length - 1].y - lowest : 0;
+if (overflow > 0) for (const l of labels) l.y -= overflow;
+const ceiling = M.t + 10;
+if (labels.length && labels[0].y < ceiling) {
+  const shift = ceiling - labels[0].y;
+  for (const l of labels) l.y += shift;
+}
 
 const last = (sex: string) => {
   const y = Math.max(...csv.filter((r) => r.sex === sex).map((r) => r.season));
