@@ -40,8 +40,8 @@ const fastest = summary.fastest;
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Three charts, one pipeline</h2>
-        <p>Same source family, same cleaning rules, same chart grammar.</p>
+        <h2>Five charts, one set of rules</h2>
+        <p>Three on Tour history, two on clothing — different sources, identical rules.</p>
       </div>
 
       <svg class="sparkline" viewBox="0 0 980 60" role="img" aria-label="Winning speed over time, 1903 to 2026, rising from about 25 to about 44 kilometres per hour">
@@ -89,6 +89,32 @@ const fastest = summary.fastest;
           </p>
           <div class="card-foot">
             <span class="big">{summary.repeatShare.toFixed(0)}<small>% of editions won by a repeat winner</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/kit-deals/">
+          <span class="num">CH-004</span>
+          <h3>How long does a kit deal last?</h3>
+          <p>
+            Kaplan–Meier over 102 clothing contracts. Thirty-seven have not ended yet — and those
+            are what make the curve a survival estimate rather than an average.
+          </p>
+          <div class="card-foot">
+            <span class="big">3<small> years · median deal</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/kit-colours/">
+          <span class="num">CH-005</span>
+          <h3>Colour of the peloton</h3>
+          <p>
+            Share of teams by dominant jersey colour, 2010–2026, men and women drawn separately
+            and the thin seasons said out loud.
+          </p>
+          <div class="card-foot">
+            <span class="big">30<small>% · largest men's share</small></span>
             <span class="arrow">→</span>
           </div>
         </a>

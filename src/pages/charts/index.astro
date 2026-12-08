@@ -5,12 +5,12 @@ import { summary } from '../../lib/tour';
 
 <Base
   title="Charts"
-  description="Release 1: three charts on Tour de France history, each with source, licence, sample size and method."
+  description="Five charts: three on Tour de France history, two on cycling kit. Each with source, licence, sample size and method."
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Release 01 · Tour history</p>
-      <h1>Three charts, and the ones we cannot draw yet.</h1>
+      <p class="eyebrow">Release 01 · Tour history · Kit Index</p>
+      <h1>Five charts, and the ones we cannot draw yet.</h1>
       <p class="lede">
         Release 1 is deliberately small. These are the charts the held data supports end to end:
         a licensed source, a documented inclusion rule, a reproducible derivation and a stated
@@ -46,6 +46,32 @@ import { summary } from '../../lib/tour';
           <p>First title to last, for the riders who won more than once.</p>
           <div class="card-foot">
             <span class="big">{summary.repeatShare.toFixed(0)}<small>% of editions</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/kit-deals/">
+          <span class="num">CH-004</span>
+          <h3>How long does a kit deal last?</h3>
+          <p>
+            Kaplan–Meier over 102 clothing contracts. Thirty-seven have not ended yet — and those
+            are what make the curve a survival estimate rather than an average.
+          </p>
+          <div class="card-foot">
+            <span class="big">3<small> years · median deal</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/kit-colours/">
+          <span class="num">CH-005</span>
+          <h3>Colour of the peloton</h3>
+          <p>
+            Share of teams by dominant jersey colour, 2010–2026, men and women drawn separately
+            and the thin seasons said out loud.
+          </p>
+          <div class="card-foot">
+            <span class="big">30<small>% · largest men's share</small></span>
             <span class="arrow">→</span>
           </div>
         </a>
