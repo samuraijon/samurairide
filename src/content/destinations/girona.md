@@ -5,6 +5,15 @@ country: Spain
 region: Catalonia
 summary: The professional peloton's adopted hometown — coffee, quiet roads and three distinct climbing zones within an hour.
 headline: The city that turned cycling into its economy.
+standfirst: "Girona's old town, three climbs and the greenways — a research brief with no route card yet."
+hook: >-
+  Girona has become the default European base for riders who want a city, a coast and a climb in the same week. The old town is compact and walkable, the rides start at the edge of it, and the greenways give a traffic-free way out. The famous climbs — Els Àngels, Rocacorba, Mare de Déu del Mont — are short by alpine standards and steep enough to matter. The catch is that the route library here is still empty: the Catalan Tourist Board's brochures have the numbers, but they are all rights reserved and no card has been built from them yet. This page states that gap rather than filling it with unsourced rides.
+honest: >-
+  There is no route card for Girona, so the ladder, the distance range and the 'what will I ride' answer are all absent. The three climbs have modelled lines and published figures, but a climb is not a route. The old town is cobbled and stepped — do not ride through it. We have no verified stay, no field note and no ridden line. The greenway files are CC BY-NC-SA, so they stay linked rather than hosted, and advertising would force that decision to change. This is a research brief, not yet a trip you can plan from the page alone.
+verdict: "Wait until route cards exist before planning a Girona week around this page. Go now only if you already know the climbs and want the city as a base."
+publishedAt: 2026-12-06
+checkedAt: 2026-12-07
+references: [S-011, S-005, S-006, S-016]
 bestFor:
   - A week of varied riding from one base
   - Gravel and road in the same trip

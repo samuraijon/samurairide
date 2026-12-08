@@ -4,6 +4,15 @@ path: taiwan
 country: Taiwan
 summary: An island with a 3,275 m pass, a gorge cut through marble, and a 180 km coast road. Asia's best road cycling, and almost nobody in English writes about it properly.
 headline: The island that climbs from sea level to 3,275 m in a morning.
+standfirst: "Six routes and four climbs from Taipei to Wuling, with publisher figures and modelled lines where they pass."
+hook: >-
+  Taiwan is the deepest brief on the site: a high-mountain road at 3,275 m, a gorge cut into marble, a lake loop and a city riverside path twenty minutes from a hotel. The range is the point. You can ride from sea level to alpine in a day, and trains and buses take bikes more readily than in most countries in the region. It is also wet: the summer monsoon and typhoon season reshape the calendar, and the east coast is not a place to be caught out. These figures come from Taiwan Bike and the national open-data portal, not from a tour operator's brochure.
+honest: >-
+  The gorge route is not drawn: our model comes out 36% short of the published 62 km, which is a different corridor rather than a rounding difference, so the page shows the numbers and the alignment we tried instead of a line. Wuling's weather is the real limit — snow, ice and cloud can close the upper road, and nothing here is a forecast. Three of the four climbs have no modelled line, so they stay text-only. We have not ridden any of these routes, so there is no field note and no claim about surface or traffic. The month scores are editorial. Distances from Hualien to the gorge, and the state of the road after landslides, must be checked with the operator.
+verdict: "Go for Wuling and the east coast between November and April, when the monsoon eases. Do not go in typhoon season expecting a fixed plan."
+publishedAt: 2026-12-06
+checkedAt: 2026-12-07
+references: [S-009, S-010, S-005, S-006, S-016]
 bestFor:
   - Riders who want a big mountain day without Alps traffic
   - Anyone escaping a European winter

@@ -14,9 +14,13 @@ import RidingWeather from '../../components/RidingWeather.astro';
 import OfficialSources from '../../components/OfficialSources.astro';
 import GettingAround from '../../components/GettingAround.astro';
 import BaseDetails from '../../components/BaseDetails.astro';
+import DossierNav from '../../components/DossierNav.astro';
+import DossierSection from '../../components/DossierSection.astro';
+import References from '../../components/References.astro';
 import { VIBES } from '../../lib/vibes';
 import { localInfoFor } from '../../data/localInfo';
 import { routesFor } from '../../data/officialRoutes';
+import { EVENTS } from '../../data/events';
 import { getCollection, render } from 'astro:content';
 import { getStaysSafe, getReviewsSafe } from '../../lib/content';
 import { basePath, getBasesSafe } from '../../lib/bases';
@@ -60,6 +64,19 @@ const baseReviewId = (name: string) => baseReview(name)?.id;
 const guides = (await getCollection('guides')).filter((g) => g.data.destination === dest.id);
 const info = localInfoFor(dest.id);
 const officialRoutes = routesFor(dest.id);
+const events = EVENTS.filter((event) => event.destination === dest.id);
+
+const bestMonths = d.monthScores
+  .map((score, i) => ({ score, i }))
+  .filter((month) => month.score >= 4)
+  .slice(0, 3)
+  .map((month) => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month.i]);
+
+const distanceValues = routes.map((route) => route.data.distanceKm);
+const ascentValues = routes.map((route) => route.data.ascentM);
+const routeKm = distanceValues.length
+  ? `${Math.min(...distanceValues)}–${Math.max(...distanceValues)} km`
+  : 'no route cards yet';
 
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -69,6 +86,23 @@ const crumbs = [
 
 const difficultyName = ['', 'Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
 const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
+
+const sections = [
+  { n: 1, id: 'title', label: 'Title' },
+  { n: 2, id: 'standfirst', label: 'Standfirst' },
+  { n: 3, id: 'dateline', label: 'Dateline' },
+  { n: 4, id: 'hook', label: 'The hook' },
+  { n: 5, id: 'why-go', label: 'Why go' },
+  { n: 6, id: 'questions', label: 'What this answers' },
+  { n: 7, id: 'first-hand', label: 'First-hand' },
+  { n: 8, id: 'plan', label: 'The plan' },
+  { n: 9, id: 'found', label: 'What we found' },
+  { n: 10, id: 'honest', label: 'The honest part' },
+  { n: 11, id: 'verdict', label: 'Verdict' },
+  { n: 12, id: 'references', label: 'References' },
+];
+
+const bodyWords = (d.hook?.split(/\s+/).length ?? 0) + (d.honest?.split(/\s+/).length ?? 0) + 500;
 ---
 
 <Base
@@ -83,7 +117,7 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
       title: `Cycling in ${d.title}`,
       description: d.summary,
       type: 'Place',
-      updated: d.verifiedAt ?? undefined,
+      updated: d.verifiedAt ?? d.checkedAt ?? undefined,
     }),
     breadcrumbs(crumbs, Astro.site),
   ]}
@@ -93,11 +127,12 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
       <a href="/">Home</a> / <a href="/destinations/">Destinations</a> / {d.title}
     </nav>
 
-    <header class="hero" style="padding-bottom:0.5rem;">
+    <header class="hero dossier-hero" id="title" data-dossier-section="title" style="padding-bottom:0.5rem;">
       <p class="kicker">{d.country}{d.region ? ` · ${d.region}` : ''}</p>
       <h1>Cycling in {d.title}</h1>
-      <p class="lede">{d.headline}</p>
-      <p style="max-width:62ch; color:var(--ink-soft);">{d.summary}</p>
+      <p class="lede" id="standfirst" data-dossier-section="standfirst" style="max-width:58ch;">
+        {d.standfirst ?? d.headline}
+      </p>
       {
         d.vibes.length > 0 && (
           <div class="vibe-row" style="margin-top:1rem;">
@@ -117,23 +152,35 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
 
     {d.photo && <div style="margin:1.2rem 0 2rem;"><Photo photo={d.photo} priority /></div>}
 
-    <Infobox dest={dest} />
+    <DossierNav
+      sections={sections}
+      published={d.publishedAt ?? d.verifiedAt ?? undefined}
+      checked={d.checkedAt ?? d.verifiedAt ?? undefined}
+      ridden={d.riddenAt}
+      words={bodyWords}
+    />
 
-    {
-      riddenHere && (
-        <div class="ridden-strip">
-          <span class="k">Ridden</span>
-          <span class="v">
-            {riddenHere.rides} ride{riddenHere.rides === 1 ? '' : 's'} · {riddenHere.km} km
-            {riddenHere.last ? ` · last ${riddenHere.last}` : ''}
-          </span>
-        </div>
-      )
-    }
+    <div id="dateline" data-dossier-section="dateline">
+      <Infobox dest={dest} />
+      {
+        riddenHere && (
+          <div class="ridden-strip">
+            <span class="k">Ridden</span>
+            <span class="v">
+              {riddenHere.rides} ride{riddenHere.rides === 1 ? '' : 's'} · {riddenHere.km} km
+              {riddenHere.last ? ` · last ${riddenHere.last}` : ''}
+            </span>
+          </div>
+        )
+      }
+      <DraftBanner verifiedAt={d.verifiedAt} status={d.status} what={d.title} />
+    </div>
 
-    <DraftBanner verifiedAt={d.verifiedAt} status={d.status} what={d.title} />
+    <DossierSection n={4} id="hook" title="The hook" lede="Why this place, why now.">
+      <p class="prose">{d.hook ?? d.summary}</p>
+    </DossierSection>
 
-    <section class="section" style="border-top:none; padding-top:0;">
+    <DossierSection n={5} id="why-go" title="Why go" lede="What it rewards, and who it does not suit.">
       <div class="verdict">
         <div>
           <h3>Best for</h3>
@@ -145,83 +192,104 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
         </div>
       </div>
 
-      <h2>When to go</h2>
-      <p style="max-width:60ch; color:var(--muted); font-size:.94rem;">
-        Scored for weather, crowds and road conditions. Hover or tap a month for the note.
-      </p>
-      <MonthGrid scores={d.monthScores} notes={d.monthNotes} />
+      <div class="prose" style="margin-top:1.6rem;">
+        <Content />
+      </div>
+    </DossierSection>
 
-      <ul class="list-clean" style="margin:.9rem 0 0; font-size:.9rem; color:var(--muted);">
+    <DossierSection n={6} id="questions" title="What this answers" lede="Three questions, settled on this page.">
+      <ul class="list-clean">
+        <li>
+          <strong>When should I go?</strong> The twelve-month scores above use the
+          {' '}{d.title} brief's own basis ({bestMonths.join(', ') || 'no month scores four or better'}).
+        </li>
+        <li>
+          <strong>Where should I sleep, and what is it near?</strong>{' '}
+          {baseEntries.length > 0
+            ? `${baseEntries.length} base${baseEntries.length === 1 ? '' : 's'}, each with its own page: ${baseEntries.map((base) => base.data.title).join(', ')}.`
+            : 'No base has a published page yet.'}
+        </li>
+        <li>
+          <strong>What will I actually ride?</strong>{' '}
+          {routes.length > 0
+            ? `${routes.length} route card${routes.length === 1 ? '' : 's'} (${routeKm}) and ${climbs.length} climb${climbs.length === 1 ? '' : 's'}, every figure attributed.`
+            : 'No sourced route card yet, and the page says so.'}
+        </li>
+      </ul>
+    </DossierSection>
+
+    <DossierSection n={7} id="first-hand" title="First-hand" lede="Only what was actually ridden is written as ridden.">
+      {
+        reviews.length > 0 ? (
+          <div class="grid">
+            {reviews.map((r) => (
+              <Card
+                href={`/reports/${r.id}/`}
+                eyebrow={r.data.kind === 'base' ? `Base review · ${r.data.base}` : 'Trip report'}
+                title={r.data.title}
+                summary={r.data.summary}
+                meta={r.data.riddenAt ?? ''}
+                img={r.data.photo?.src}
+                imgAlt={r.data.photo?.alt}
+              />
+            ))}
+          </div>
+        ) : (
+          <div class="draft-banner">
+            <strong>Not ridden yet.</strong> No field note is published for {d.title}, so this
+            page makes no past-tense claim about riding here. Everything below is researched:
+            publisher figures, a modelled line, or a named station record. When a trip is ridden,
+            it goes here first.
+          </div>
+        )
+      }
+    </DossierSection>
+
+    <DossierSection n={8} id="plan" title="The plan" lede="Access, bases, rides, costs and events — the whole method.">
+      <h3>When to go</h3>
+      <MonthGrid scores={d.monthScores} notes={d.monthNotes} />
+      <ul class="list-clean" style="margin:.9rem 0 1.6rem; font-size:.9rem; color:var(--muted);">
         {
           Object.entries(d.monthNotes).map(([m, note]) => (
-            <li><strong style="color:var(--ink); font-weight:600; min-width:7rem;">{[
-              'January','February','March','April','May','June','July','August','September','October','November','December'
-            ][Number(m) - 1]}</strong> <span>{note}</span></li>
+            <li>
+              <strong style="color:var(--ink); font-weight:600; min-width:7rem;">
+                {['January','February','March','April','May','June','July','August','September','October','November','December'][Number(m) - 1]}
+              </strong>{' '}
+              <span>{note}</span>
+            </li>
           ))
         }
       </ul>
-    </section>
 
-    {
-      info && (
-        <section class="section">
-          <h2>Traffic and timing</h2>
-          <p style="max-width:64ch; color:var(--muted); font-size:.94rem;">
-            If riding near traffic worries you, the useful question is when the roads fill up.
-            These are the peak windows the traffic authority publishes, laid over a day: a
-            planning model for when to start, not a count of cars on these roads.
-          </p>
-          <TrafficModel traffic={info.traffic} />
-          <p style="max-width:64ch; color:var(--muted); font-size:.9rem; margin-top:.9rem;">
-            The practical version: start at first light, be off the main road by the morning
-            peak, and do not plan to finish on a busy road at 18:00.
-          </p>
-        </section>
-      )
-    }
+      {
+        info && (
+          <>
+            <h3>Traffic and timing</h3>
+            <p style="max-width:64ch; color:var(--muted); font-size:.94rem;">
+              The peak windows the traffic authority publishes, laid over a day: a planning model
+              for when to start, not a count of cars on these roads.
+            </p>
+            <TrafficModel traffic={info.traffic} />
+          </>
+        )
+      }
 
-    {
-      info && (
-        <section class="section" id="climate">
-          <h2>Climate and what to pack</h2>
-          <ClimateChart climate={info.climate} />
-          <ClimateTable climate={info.climate} />
-          <RidingWeather destination={dest.id} />
-          <p class="cap" style="margin-top:1rem; max-width:72ch;">
-            This is the station record and the modelled NASA POWER table. Compare all four grids
-            in the <a href="/riding-weather/">riding-weather planner</a>, or open the
-            <a href={`/riding-weather/${dest.id}/`}>full riding-weather page for {d.title}</a>.
-          </p>
-        </section>
-      )
-    }
+      {
+        info && (
+          <>
+            <h3 id="climate">Climate and what to pack</h3>
+            <ClimateChart climate={info.climate} />
+            <ClimateTable climate={info.climate} />
+            <RidingWeather destination={dest.id} />
+            <p class="cap" style="margin-top:1rem; max-width:72ch;">
+              Station record and modelled NASA POWER table. Compare all four grids in the
+              <a href="/riding-weather/"> riding-weather planner</a>.
+            </p>
+          </>
+        )
+      }
 
-    {
-      info?.bases && info.bases.length > 0 && (
-        <section class="section">
-          <h2>Bases in detail</h2>
-          <p class="lede" style="max-width:66ch;">
-            Station figures and no-car access for the other bases this brief uses. Each is a base
-            inside the {d.title} brief, not a separate destination page — they are too small to
-            carry a full brief on their own, so the numbers live here.
-          </p>
-          <BaseDetails bases={info.bases} />
-          <p class="cap" style="margin-top:1.2rem; max-width:74ch;">
-            Climate figures are monthly averages from the named station, not a forecast. Transport
-            notes come from Wikivoyage (CC BY-SA 4.0) and are a snapshot of a wiki: confirm fares,
-            bike carriage and timetables with the operator. The traffic model above is the
-            regional window, not a count for these towns.
-          </p>
-        </section>
-      )
-    }
-
-    <section class="section">
-      <h2>Where to base</h2>
-      <p style="max-width:68ch; color:var(--muted); font-size:.94rem;">
-        Each base has its own page with a map, route links and the next/previous base pager.
-        <a href="/bases/">Browse every base →</a>
-      </p>
+      <h3 id="bases">Where to base</h3>
       <table class="table-plain">
         <thead>
           <tr><th>Base</th><th>Why</th><th>Price</th></tr>
@@ -252,54 +320,46 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
           }
         </tbody>
       </table>
-    </section>
 
-    {
-      d.map && (
-        <section class="section">
-          <h2>Where everything actually is</h2>
-          <p style="max-width:64ch; color:var(--muted); margin-top:-.4rem;">
-            Bases, airports, the climbs worth the trip, and the bike shops and cafés you will end
-            up needing. Click a pin.
-          </p>
-          <Map
-            map={d.map}
-            title={`${d.title} at a glance`}
-            caption="Approximate locations for planning. Confirm opening hours and bike-hire availability before you rely on them."
-          />
-          <p style="font-size:.86rem; color:var(--muted);">
-            Want to build your own day around these? <a href="/plan/">Plan a ride →</a>
-          </p>
-        </section>
-      )
-    }
+      {
+        info?.bases && info.bases.length > 0 && (
+          <>
+            <h3>Bases in detail</h3>
+            <p class="lede" style="max-width:66ch;">
+              Station figures and no-car access for the other bases this brief uses — too small
+              to carry a full brief on their own, so the numbers live here.
+            </p>
+            <BaseDetails bases={info.bases} />
+            <p class="cap" style="margin-top:1.2rem; max-width:74ch;">
+              Climate figures are monthly averages from the named station, not a forecast.
+              Transport notes come from Wikivoyage (CC BY-SA 4.0) and are a wiki snapshot.
+            </p>
+          </>
+        )
+      }
 
-    <section class="section">
-      <div class="section-head">
-        <h2>The route ladder</h2>
-        <a class="more" href="/routes/">All routes →</a>
-      </div>
+      <h3 id="rides">The route ladder</h3>
       {
         routes.length > 0 ? (
           <>
             <div class="grid">
-            {routes.map((route) => (
-              <Card
-                href={`/routes/${route.id}/`}
-                eyebrow={`${difficultyName[route.data.difficulty]} · ${route.data.surface}`}
-                title={route.data.title}
-                summary={route.data.summary}
-                meta={`${route.data.distanceKm} km · ${route.data.ascentM.toLocaleString()} m ascent`}
-                img={route.data.photo?.src}
-                imgAlt={route.data.photo?.alt}
-                vibes={route.data.vibes}
-              />
-            ))}
+              {routes.map((route) => (
+                <Card
+                  href={`/routes/${route.id}/`}
+                  eyebrow={`${difficultyName[route.data.difficulty]} · ${route.data.surface}`}
+                  title={route.data.title}
+                  summary={route.data.summary}
+                  meta={`${route.data.distanceKm} km · ${route.data.ascentM.toLocaleString()} m ascent`}
+                  img={route.data.photo?.src}
+                  imgAlt={route.data.photo?.alt}
+                  vibes={route.data.vibes}
+                />
+              ))}
             </div>
             <p class="cap" style="margin-top:1.2rem; max-width:72ch;">
-              Distances and ascents are the publisher’s figures, named on each card, not our
-              measurements. No GPX is hosted here until a route has been ridden and the line
-              checked.
+              Distances and ascents are the publisher's figures, named on each card. Lines are
+              modelled from OpenStreetMap and SRTM and labelled as modelled; a route the model
+              cannot reproduce keeps its text and states the absence.
             </p>
           </>
         ) : (
@@ -310,55 +370,43 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
           </div>
         )
       }
-    </section>
 
-    {
-      climbs.length > 0 && (
-        <section class="section">
-          <h2>Climbs</h2>
-          <p class="cap" style="max-width:70ch;">
-            Lengths, gradients and summit heights are published approximations, not measurements.
-            No GPX is hosted until a route has been ridden.
-          </p>
-          <ul class="list-clean">
-            {climbs.map((climb) => (
-              <li>
-                <a href={`/climbs/${climb.id}/`}><strong>{climb.data.title}</strong></a>
-                <span style="font-size:.86rem; color:var(--muted);">
-                  {climb.data.lengthKm} km · {climb.data.avgGrade}% avg · {climb.data.summitM} m
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
+      {
+        climbs.length > 0 && (
+          <>
+            <h3 id="climbs">Climbs</h3>
+            <p class="cap" style="max-width:70ch;">
+              Published approximations, not measurements. A climb plots a profile only when the
+              model passes the geometry gate; otherwise it stays text.
+            </p>
+            <ul class="list-clean">
+              {climbs.map((climb) => (
+                <li>
+                  <a href={`/climbs/${climb.id}/`}><strong>{climb.data.title}</strong></a>
+                  <span style="font-size:.86rem; color:var(--muted);">
+                    {climb.data.lengthKm} km · {climb.data.avgGrade}% avg · {climb.data.summitM} m
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
 
-    {
-      officialRoutes.length > 0 && (
-        <section class="section">
-          <div class="section-head">
-            <div>
-              <h2>Official routes and local sources</h2>
-            </div>
-            <a class="more" href="/routes/">All sources →</a>
-          </div>
-          <p class="lede" style="max-width:64ch;">
-            Route files published by the tourism board, province or city itself — the ones worth
-            checking before you trust a line on a map. Some are freely licensed, some are not.
-          </p>
-          <OfficialSources routes={officialRoutes} />
-        </section>
-      )
-    }
+      {
+        officialRoutes.length > 0 && (
+          <>
+            <h3>Official routes and local sources</h3>
+            <p class="lede" style="max-width:64ch;">
+              Files published by the tourism board, province or city itself. Some are freely
+              licensed, some are not.
+            </p>
+            <OfficialSources routes={officialRoutes} />
+          </>
+        )
+      }
 
-    <section class="section" id="stay">
-      <div class="section-head">
-        <div>
-          <h2>Where to sleep</h2>
-        </div>
-        <a class="more" href="/disclosure/">How booking links work →</a>
-      </div>
+      <h3 id="stay">Where to sleep</h3>
       {
         stays.length > 0 ? (
           <table class="table-plain">
@@ -378,8 +426,7 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
           <>
             <p class="lede" style="max-width:60ch; margin-bottom:1.4rem;">
               No hotel has been verified for {d.title} yet, so there are no “three best” picks to
-              give you honestly. What each base does have is a price band and a reason to be
-              there — start with the search, then check bike storage before you book.
+              give you honestly. Each base has a price band and a reason to be there.
             </p>
             <div class="grid three">
               {baseEntries.map((base) => (
@@ -387,36 +434,19 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
                   <span class="eyebrow" style="margin-bottom:.4rem;">{base.data.priceBand ?? 'Price to check'}</span>
                   <h3 style="margin-top:0;"><a href={basePath(base)} style="text-decoration:none; color:inherit;">{base.data.title}</a></h3>
                   <p style="color:var(--muted); font-size:.92rem;">{base.data.why}</p>
-                  {base.data.bikeStorage && (
-                    <p style="font-size:.82rem; color:var(--muted); margin-bottom:1rem;">
-                      <strong style="color:var(--ink);">Bikes:</strong> {base.data.bikeStorage}
-                    </p>
-                  )}
                   <a class="more" style="margin-top:auto;" href={basePath(base)}>Open the base guide →</a>
-                  <a
-                    class="more"
-                    style="margin-top:.55rem;"
-                    href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(base.data.title)}&group_adults=2&no_rooms=1&selected_currency=EUR`}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    Search stays in {base.data.title} →
-                  </a>
                 </div>
               ))}
             </div>
             <p class="cap" style="margin-top:1.2rem; max-width:70ch;">
-              These are plain search links, not affiliate links: we earn nothing from them today.
-              When a booking partnership is live, the link will be marked and the disclosure page
-              will say so. Nobody pays for a place on this page.
+              No booking link is monetised today. When a partnership is live, the link will be
+              marked and the disclosure page will say so.
             </p>
           </>
         )
       }
-    </section>
 
-    <section class="section">
-      <h2>Getting there</h2>
+      <h3 id="access">Getting there</h3>
       <table class="table-plain">
         <thead><tr><th>Airport</th><th>Code</th><th>Transfer</th></tr></thead>
         <tbody>
@@ -431,80 +461,116 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
           }
         </tbody>
       </table>
-    </section>
 
-    {
-      info && (
-        <section class="section">
-          <h2>Getting around without a car</h2>
-          <GettingAround facts={info.transport} stay={info.stay} />
-        </section>
-      )
-    }
+      {
+        info && (
+          <>
+            <h3>Getting around without a car</h3>
+            <GettingAround facts={info.transport} stay={info.stay} />
+          </>
+        )
+      }
 
-    <section class="section">
-      <h2>What it costs</h2>
+      <h3 id="cost">What it costs</h3>
       <div class="stats">
         <div class="stat"><span class="k">Per day, per person</span><span class="v">{d.dailyCost.currency} {d.dailyCost.low}–{d.dailyCost.high}</span></div>
         <div class="stat"><span class="k">Basis</span><span class="v" style="font-family:var(--sans); font-size:.92rem; line-height:1.4;">{d.dailyCost.basis}</span></div>
       </div>
       <p style="font-size:.9rem; color:var(--muted);">
-        See the full breakdown in <a href="/guides/what-a-cycling-holiday-costs/">what a cycling holiday actually costs</a>.
+        A range, not a quote. <a href="/guides/what-a-cycling-holiday-costs/">The full assumptions →</a>
       </p>
-    </section>
 
-    <section class="section">
-      <div class="prose">
-        <Content />
-      </div>
-    </section>
+      <h3 id="events">Events</h3>
+      {events.length > 0 ? (
+        <ul class="list-clean">
+          {events.map((event) => (
+            <li>
+              <a href={event.url} target="_blank" rel="noopener"><strong>{event.name}</strong></a>
+              <span style="font-size:.86rem; color:var(--muted);">
+                {event.dateLabel} · {event.discipline} · {event.distances}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="cap">No event is registered for {d.title}. That is an absence, not a quiet calendar.</p>
+      )}
 
-    <section class="section">
-      <div class="section-head">
-        <h2>Field notes</h2>
-        <a class="more" href="/reports/">All field notes →</a>
-      </div>
       {
-        reviews.length > 0 ? (
-          <div class="grid">
-            {reviews.map((r) => (
-              <Card
-                href={`/reports/${r.id}/`}
-                eyebrow={r.data.kind === 'base' ? `Base review · ${r.data.base}` : 'Trip report'}
-                title={r.data.title}
-                summary={r.data.summary}
-                meta={r.data.riddenAt ?? ''}
-                img={r.data.photo?.src}
-                imgAlt={r.data.photo?.alt}
-              />
-            ))}
-          </div>
-        ) : (
-          <div class="draft-banner">
-            <strong>Nothing written up yet.</strong> Trip reports and base reviews go here once
-            they have actually happened — dated, first-hand, and specific about the bits the brief
-            cannot know. <a href="/reports/">See the format →</a>
-          </div>
+        d.map && (
+          <>
+            <h3 id="map">Where everything actually is</h3>
+            <Map
+              map={d.map}
+              title={`${d.title} at a glance`}
+              caption="Approximate locations for planning. Confirm opening hours and bike-hire availability before you rely on them."
+            />
+          </>
         )
       }
-    </section>
 
-    {
-      guides.length > 0 && (
-        <section class="section">
-          <h2>Guides for {d.title}</h2>
-          <div class="grid">
-            {guides.map((guide) => (
-              <a class="card" href={`/guides/${guide.id}/`}>
-                <span class="meta" style="margin:0; padding:0;">{guide.data.category}</span>
-                <h3>{guide.data.title}</h3>
-                <p>{guide.data.summary}</p>
-              </a>
-            ))}
-          </div>
-        </section>
-      )
-    }
+      {
+        guides.length > 0 && (
+          <>
+            <h3>Guides for {d.title}</h3>
+            <div class="grid">
+              {guides.map((guide) => (
+                <a class="card" href={`/guides/${guide.id}/`}>
+                  <span class="meta" style="margin:0; padding:0;">{guide.data.category}</span>
+                  <h3>{guide.data.title}</h3>
+                  <p>{guide.data.summary}</p>
+                </a>
+              ))}
+            </div>
+          </>
+        )
+      }
+    </DossierSection>
+
+    <DossierSection n={9} id="found" title="What we found" lede="What the numbers say, before anyone has ridden it.">
+      <div class="stats">
+        <div class="stat"><span class="k">Route cards</span><span class="v">{routes.length}</span></div>
+        <div class="stat"><span class="k">Distance range</span><span class="v">{routeKm}</span></div>
+        <div class="stat">
+          <span class="k">Ascent range</span>
+          <span class="v">
+            {ascentValues.length ? `${Math.min(...ascentValues).toLocaleString()}–${Math.max(...ascentValues).toLocaleString()} m` : '—'}
+          </span>
+        </div>
+        <div class="stat"><span class="k">Climbs</span><span class="v">{climbs.length}</span></div>
+      </div>
+      <p class="prose" style="margin-top:1.4rem;">
+        {routes.length > 0
+          ? `The ${routes.length} route cards span ${routeKm}. That is the publisher's distance, not our measurement; where we have a modelled line it is checked against the published figure to within 5%, and a route that fails is withheld with its numbers shown.`
+          : `No route card is published for ${d.title} yet, so there is no distance or ascent to summarise. That is why this section is short.`}
+      </p>
+      <p class="cap" style="margin-top:1rem; max-width:74ch;">
+        No ridden result is presented here. A trip report replaces this section's tense, not its
+        numbers.
+      </p>
+    </DossierSection>
+
+    <DossierSection n={10} id="honest" title="The honest part" lede="Limits, and who should not come.">
+      <p class="prose">{d.honest ?? 'This page has no written limits yet, which is itself a gap: the brief is researched, not ridden, and nothing here knows the surface, the traffic on the day, or whether a road is open.'}</p>
+      <p class="cap" style="margin-top:1rem; max-width:74ch;">
+        No field note, no verified stay and no manual accessibility pass exist yet. Each is
+        tracked in the QMS registers rather than quietly assumed away.
+      </p>
+    </DossierSection>
+
+    <DossierSection n={11} id="verdict" title="Verdict" lede="One decision, and the condition that flips it.">
+      <p class="prose" style="font-size:1.15rem;">
+        {d.verdict ?? 'No verdict is written for this place yet. The figures above are real; the judgement is deliberately absent until someone has ridden it.'}
+      </p>
+    </DossierSection>
+
+    <DossierSection n={12} id="references" title="References" lede="Numbered, licensed and dated.">
+      <References ids={d.references} />
+      <p class="cap" style="margin-top:1rem;">
+        Checked {d.checkedAt ?? d.verifiedAt ?? 'not yet'}. A correction is logged, not silently
+        edited: <a href="/contact/">tell us</a>.
+      </p>
+    </DossierSection>
 
     <WikiFooter
       collection="destinations"
@@ -514,3 +580,16 @@ const riddenHere = (ridden.destinations as Record<string, any>)[dest.id];
     />
   </div>
 </Base>
+
+<style>
+  .dossier-hero {
+    padding-top: 0.4rem;
+  }
+  .dossier-hero .lede {
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    color: var(--muted);
+  }
+  .prose {
+    max-width: 72ch;
+  }
+</style>

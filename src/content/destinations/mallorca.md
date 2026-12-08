@@ -5,6 +5,15 @@ country: Spain
 region: Balearics
 summary: Sa Calobra, Puig Major and the Tramuntana coast — the most ridden training island in Europe, and for good reason.
 headline: The island every pro team uses, and every amateur can.
+standfirst: "Four bases, six signed Consell routes and the Tramuntana — what each figure is based on."
+hook: >-
+  Mallorca is the benchmark: a mountains-to-sea island with a road network built for cycling, a large bike-hotel industry and a season that runs from February to November. One range does most of the work. The Tramuntana puts Sa Calobra, Puig Major, Valldemossa and Lluc within a day's riding of the northern bays, which also have a flat warm-up road at the foot of the climbs. It is also busy, expensive in season and, in July and August, genuinely unpleasant on a bike. This brief treats the island as the test case for everything the site claims.
+honest: >-
+  The island is not quiet in April or October, whatever the shoulder-season copy says: the classic climbs become a procession by mid-morning and the coast roads carry resort traffic all day. We have no verified stay, no field note and no ridden line on Mallorca, so nothing here knows the surface, the traffic on the day, or whether a road is open. The month scores are editorial, not a station measurement. Sa Calobra does not pass our geometry gate, so it stays text-only even though it is the climb everyone means. If you want empty roads and a big climb from one base, February, March and November are the honest window; May works if you do not mind company.
+verdict: "Go in February, March or November for quiet roads and a big climb from one base. Avoid July and August, and do not book a hotel on our word — none is verified yet."
+publishedAt: 2026-12-06
+checkedAt: 2026-12-07
+references: [S-003, S-004, S-005, S-006, S-016]
 bestFor:
   - Early-season training camps
   - Big climbing days from a single base

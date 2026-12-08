@@ -5,6 +5,15 @@ country: Australia
 region: Queensland
 summary: Brisbane, the Gold Coast and the Sunshine Coast — subtropical climbing, rainforest roads and a winter that is made for riding.
 headline: Where the riding season is the Australian winter.
+standfirst: "Brisbane, the Gold Coast and the hinterland — city paths, one short climb and a lot of heat."
+hook: >-
+  South East Queensland is a city-and-coast brief rather than a mountain one. Brisbane gives river paths and Mount Coot-tha on the doorstep; the Gold Coast adds a 36 km oceanway and the hinterland climbs behind it. The riding is short and sharp rather than long and alpine, and the weather is the constraint: summer is hot, humid and stormy, and the shoulder seasons are the honest window. Queensland publishes a principal cycle network, but the route cards here are thin — one hinterland climb and no published loop. That is a gap, stated rather than papered over.
+honest: >-
+  One route card is not a route library. Mount Tamborine is a climb, not a loop, and our model puts it 139% out from the published 8 km, so it is withheld and the page says why. The heat is the other limit: December to February is 30 °C and humid, and the storm season can close the hinterland roads. We have no field note, no verified stay and no ridden line. The cycle-network source is marked restricted because the publisher blocks automated checks. This brief is a starting point, not a finished plan.
+verdict: "Go between April and October for the hinterland, or use Brisbane as a city base any time and ride early. Do not plan a climbing week here on one route card."
+publishedAt: 2026-12-06
+checkedAt: 2026-12-07
+references: [S-012, S-005, S-006, S-016]
 bestFor:
   - Escaping a northern-hemisphere winter
   - Rainforest climbs and quiet hinterland roads
