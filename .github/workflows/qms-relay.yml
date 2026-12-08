@@ -30,24 +30,31 @@ jobs:
           test "$(git cat-file -t "$EXPECT")" = "commit"
           echo "tree: $(git rev-parse "$EXPECT^{tree}")"
 
-      - name: Publish to main with the sibling build archived
+      - name: Archive the incumbent main, then publish this build to main
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECT: 250d767e8a0b93a00c249f5130746af665fe1c0c
-          ARCHIVED: 25c6c9f7fa64ec4c02b7d4c559c3c8b95bed3d4a
         run: |
           set -euo pipefail
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           before=$(git ls-remote origin refs/heads/main | cut -f1)
-          archived=$(git ls-remote origin refs/heads/archive/trip-build-2 | cut -f1)
           echo "main before: ${before:-<missing>}"
-          echo "archive:     ${archived:-<missing>}"
-          test "$archived" = "$ARCHIVED"
           if [ "$before" = "$EXPECT" ]; then
             echo "main already carries this build"
             exit 0
           fi
-          test "$before" = "$ARCHIVED" || { echo "main moved to an unexpected commit: $before"; exit 1; }
-          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "${EXPECT}:refs/heads/main"
+          if [ -n "$before" ]; then
+            archived_ref="archive/main-$(printf %s "$before" | cut -c1-12)"
+            echo "archiving ${before} as ${archived_ref}"
+            curl -sS -X POST \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/git/refs" \
+              -d "{\"ref\":\"refs/heads/${archived_ref}\",\"sha\":\"${before}\"}" \
+              -w '\narchive http: %{http_code}\n'
+            test "$(git ls-remote origin "refs/heads/${archived_ref}" | cut -f1)" = "$before"
+          fi
+          git push --force "$remote" "${EXPECT}:refs/heads/main"
           after=$(git ls-remote origin refs/heads/main | cut -f1)
           echo "main after:  ${after:-<missing>}"
           test "$after" = "$EXPECT"
