@@ -16,6 +16,15 @@
 
 export type SourceKind = 'official' | 'open' | 'reference';
 
+/**
+ * Data grade (REG-20): how often the entry must be re-read.
+ *   A — a figure a reader acts on and the publisher revises: monthly.
+ *   B — supporting or modelled data that moves slowly: quarterly.
+ *   C — archival, licence or context: annually.
+ */
+export const GRADE_MONTHS = { A: 1, B: 3, C: 12 } as const;
+export type SourceGrade = keyof typeof GRADE_MONTHS;
+
 export type Source = {
   /** S-nnn, permanent. */
   id: string;
@@ -27,6 +36,8 @@ export type Source = {
   /** ISO date the source was read. */
   accessed: string;
   kind: SourceKind;
+  /** Data grade and therefore the review cadence (REG-20). */
+  grade: SourceGrade;
   /** What this source is used for, in one line. */
   usedFor: string;
   /** Publisher blocks bots (403/202) — the page must say it was not confirmed from here. */
@@ -45,6 +56,7 @@ export const ALL_SOURCES: Source[] = [
     licence: 'ODbL 1.0',
     licenceUrl: 'https://opendatacommons.org/licenses/odbl/1-0/',
     accessed: '2026-12-07',
+    grade: 'B',
     kind: 'open',
     usedFor: 'Road and path geometry for every route line we draw',
   },
@@ -56,6 +68,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1',
     licence: 'Public domain (US Government work)',
     accessed: '2026-12-07',
+    grade: 'B',
     kind: 'open',
     usedFor: 'Elevation profiles and climb gradients',
   },
@@ -66,6 +79,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://pterritorial.conselldemallorca.es/es/plan-vias-ciclistas',
     licence: 'All rights reserved',
     accessed: '2026-12-07',
+    grade: 'A',
     kind: 'official',
     usedFor: 'Mallorca route identity, distance, ascent and the island grade',
   },
@@ -76,6 +90,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://fundaciomallorcaturisme.net/en/what-to-do/sport/cycle-touring',
     licence: 'All rights reserved — linked, not hosted',
     accessed: '2026-12-07',
+    grade: 'A',
     kind: 'official',
     usedFor: 'Per-route pages and publisher-hosted route files for Mallorca',
   },
@@ -87,6 +102,7 @@ export const ALL_SOURCES: Source[] = [
     licence: 'CC BY 4.0 (free tier is non-commercial)',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
     accessed: '2026-12-07',
+    grade: 'B',
     kind: 'open',
     usedFor: 'Monthly riding-weather summaries; must move to a paid plan or MET Norway before advertising',
   },
@@ -97,6 +113,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://power.larc.nasa.gov/',
     licence: 'Public domain (US Government work)',
     accessed: '2026-12-07',
+    grade: 'B',
     kind: 'open',
     usedFor: 'Modelled monthly temperature, rain and wind where no station record is published',
   },
@@ -109,6 +126,7 @@ export const ALL_SOURCES: Source[] = [
     licence: 'CC BY 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
     accessed: '2026-12-07',
+    grade: 'B',
     kind: 'open',
     usedFor: 'Forecast fallback that stays usable if the site becomes commercial',
   },
@@ -119,6 +137,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://commons.wikimedia.org/',
     licence: 'Per file: CC0, CC BY or CC BY-SA only',
     accessed: '2026-12-07',
+    grade: 'C',
     kind: 'open',
     usedFor: 'Place photography until the owner’s own library replaces it',
   },
@@ -129,6 +148,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://taiwanbike.tw/',
     licence: 'Open government data; reuse with attribution',
     accessed: '2026-12-07',
+    grade: 'A',
     kind: 'official',
     usedFor: 'Taiwan route identity, distance and supply stations',
   },
@@ -139,6 +159,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://data.gov.tw/dataset/90135',
     licence: 'Open Government Data License v1.0',
     accessed: '2026-12-07',
+    grade: 'B',
     kind: 'open',
     usedFor: 'Bikeway geometry and route inventories in Taiwan',
   },
@@ -150,6 +171,7 @@ export const ALL_SOURCES: Source[] = [
     licence: 'CC BY-NC-SA 4.0 — non-commercial; link only',
     licenceUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
     accessed: '2026-12-07',
+    grade: 'A',
     kind: 'official',
     usedFor: 'Girona greenway routes; file stays with the publisher',
   },
@@ -160,6 +182,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://www.tmr.qld.gov.au/travel-and-transport/cycling/principal-cycle-network/view-the-network',
     licence: 'CC BY 3.0 / 4.0 (the record and the service disagree — verify before reuse)',
     accessed: '2026-12-07',
+    grade: 'A',
     kind: 'official',
     restricted: true,
     usedFor: 'South East Queensland cycle network context',
@@ -171,6 +194,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://act.gencat.cat/',
     licence: 'All rights reserved — figures cited, files not hosted',
     accessed: '2026-12-07',
+    grade: 'A',
     kind: 'official',
     usedFor: 'Girona route distances and ascents',
   },
@@ -181,6 +205,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://www.calpe.es/sites/default/files/descubre_calpe_docs/2023-02/calpe_destino_cycling_friendly.pdf',
     licence: 'All rights reserved — linked, not hosted',
     accessed: '2026-12-07',
+    grade: 'A',
     kind: 'official',
     usedFor: 'Calpe route distances and ascents',
   },
@@ -192,6 +217,7 @@ export const ALL_SOURCES: Source[] = [
     url: 'https://samuraijon.com/echappee/',
     licence: 'Own work',
     accessed: '2026-12-07',
+    grade: 'C',
     kind: 'reference',
     usedFor: 'Leads for new places and climbs — never evidence; every fact is re-sourced (REG-08)',
   },
@@ -203,6 +229,7 @@ export const ALL_SOURCES: Source[] = [
     licence: 'AEMET OpenData, reuse with attribution; table under CC BY-SA 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     accessed: '2026-12-07',
+    grade: 'B',
     kind: 'official',
     usedFor: 'Monthly station figures for the Calpe brief (Alicante is the nearest published AEMET station)',
   },
@@ -214,6 +241,7 @@ export const ALL_SOURCES: Source[] = [
     licence: 'CC BY-SA 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     accessed: '2026-12-07',
+    grade: 'B',
     kind: 'open',
     usedFor: 'Transfer and orientation notes, flagged as a wiki snapshot',
   },

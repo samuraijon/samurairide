@@ -15,7 +15,8 @@
     "qms:release": "bun scripts/qms-check.mjs && bun scripts/check-photos.mjs && bun run build && bun scripts/check-links.mjs --internal-only && bun scripts/a11y-check.mjs && bun scripts/qms-status.mjs",
     "og": "bun scripts/build-og.mjs",
     "photos": "bun scripts/build-photos.mjs",
-    "qms:photos": "bun scripts/check-photos.mjs"
+    "qms:photos": "bun scripts/check-photos.mjs",
+    "qms:refresh": "bun scripts/refresh-report.mjs"
   },
   "dependencies": {
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",

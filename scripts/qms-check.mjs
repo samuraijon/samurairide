@@ -20,6 +20,7 @@ import {
   ALL_SOURCES,
   SOURCES,
   PENDING_SOURCES,
+  GRADE_MONTHS,
   LICENCE_ALLOWLIST,
   LICENCE_BLOCKLIST,
   sourceById,
@@ -33,7 +34,16 @@ const TODAY = new Date();
 
 const errors = [];
 const warnings = [];
-const stats = { files: 0, withSource: 0, withSourceId: 0, photos: 0, citations: 0 };
+const stats = {
+  files: 0,
+  withSource: 0,
+  withSourceId: 0,
+  photos: 0,
+  citations: 0,
+  refreshDueSoon: 0,
+  refreshOverdue: 0,
+  nextRefresh: null,
+};
 
 const fail = (message) => errors.push(message);
 const warn = (message) => warnings.push(message);
@@ -42,6 +52,19 @@ function daysSince(dateString) {
   const then = new Date(`${dateString}T00:00:00Z`);
   if (Number.isNaN(then.valueOf())) return null;
   return Math.floor((TODAY - then) / 86_400_000);
+}
+
+/** Calendar months, clamping to the last day of a shorter month. */
+function addMonths(dateString, months) {
+  const start = new Date(`${dateString}T00:00:00Z`);
+  if (Number.isNaN(start.valueOf())) return null;
+  const day = start.getUTCDate();
+  const target = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + months, 1));
+  const lastDay = new Date(
+    Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)
+  ).getUTCDate();
+  target.setUTCDate(Math.min(day, lastDay));
+  return target.toISOString().slice(0, 10);
 }
 
 async function walk(dir, extensions) {
@@ -85,9 +108,27 @@ for (const source of ALL_SOURCES) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(source.accessed)) {
     fail(`REG-01 ${source.id}: accessed must be YYYY-MM-DD`);
   }
-  const age = daysSince(source.accessed);
-  if (age !== null && age > STALE_DAYS) {
-    warn(`REG-01 ${source.id}: accessed ${source.accessed} (${age} days ago) — re-read it`);
+  if (!(source.grade in GRADE_MONTHS)) {
+    fail(`REG-01 ${source.id}: grade must be A, B or C (REG-20)`);
+    continue;
+  }
+  if (source.retired) continue;
+
+  const months = GRADE_MONTHS[source.grade];
+  const due = addMonths(source.accessed, months);
+  if (!due) continue;
+  if (!stats.nextRefresh || due < stats.nextRefresh) stats.nextRefresh = due;
+  // Pending entries are not relied on by a page yet; their due date is reported but not enforced.
+  if (source.pending) continue;
+
+  const daysLeft = Math.ceil((new Date(`${due}T00:00:00Z`) - TODAY) / 86_400_000);
+  if (daysLeft < 0) {
+    stats.refreshOverdue += 1;
+    fail(
+      `REG-01 ${source.id}: review overdue since ${due} (grade ${source.grade}, every ${months} month(s)) — re-read it and update accessed, or retire it`
+    );
+  } else if (daysLeft <= 30) {
+    stats.refreshDueSoon += 1;
   }
 }
 
@@ -359,6 +400,9 @@ if (process.argv.includes('--json')) {
   console.log('QMS release gate — samuraibike\n');
   console.log(
     `Register: ${SOURCES.length} active, ${PENDING_SOURCES.length} pending for unpublished places (REG-01).`
+  );
+  console.log(
+    `Refresh: ${stats.refreshDueSoon} due in the next 30 days, ${stats.refreshOverdue} overdue; next ${stats.nextRefresh ?? '—'} (REG-20).`
   );
   console.log(
     `Content: ${stats.files} files, ${stats.withSource} with a source, ${stats.withSourceId} with an S-ID, ${stats.photos} photos.`
