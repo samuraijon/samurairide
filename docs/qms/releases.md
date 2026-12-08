@@ -47,9 +47,9 @@ track or exact timestamp enters the repository.
 **Gate and build.** `bun run qms:release` exit 0: 116 pages, 21,465 internal links, 0 broken,
 structural a11y clean, 40 controlled documents, 0 open nonconformities.
 
-**Still open.** 47 bases with three or more rides have no destination page; each needs a sourced
-cost range, route cards that clear the geometry gate, and a transport claim before it can leave
-`draft`.
+**Still open.** 64 of the 69 bases (the 47 trip bases plus the home patch) have no destination
+page; each needs a sourced cost range, route cards that clear the geometry gate, and a transport
+claim before it can leave `draft`.
 
 ## R-009 detail
 

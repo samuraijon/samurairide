@@ -726,6 +726,7 @@ the GPX export. That is now two paths: the share API as the default aggregates i
 export for a specific trip. `docs/sources.md` §3 was changed from "no Strava or StatsHunters data
 redistribution" to the actual rule — no track, name or home-coordinate redistribution.
 
-**Not done.** 47 bases have no page. A destination page needs `dailyCost` (gate-enforced), route
-cards that clear the geometry and reconciliation rules, and a sourced transfer claim; none of that
-can be generated from ride counts without inventing it.
+**Not done.** 64 of the 69 bases (5 already have a page) are ridden history without a destination
+page. A destination page needs `dailyCost` (gate-enforced), route cards that clear the geometry and
+reconciliation rules, and a sourced transfer claim; none of that can be generated from ride counts
+without inventing it.
