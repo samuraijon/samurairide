@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 14 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
+> **QMS-DOC-001** · rev 15 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -25,6 +25,7 @@
 | 12 | 2026-12-08 | Gate rule 12; GR-016 recorded from a rendered-page review | Shipping CH-004 and CH-005 exposed copy and layout defects that a passing build could not see | NC-006, CA-007 |
 | 13 | 2026-12-08 | §29 refresh grades and the monthly discovery sweep; PR-008; gate rule 13; GR-017–018 | Nothing kept the site current: the data date was printed but nothing acted on it | QO-11–13, RISK-D06/D07 |
 | 14 | 2026-12-08 | §25 placements held 2010–2020; `DS-006` registered and derived; GR-007 closed | The owner named the deposit; a fetch is only real when it is hashed, registered and derived | DS-006, DT-007/008 |
+| 15 | 2026-12-08 | §30 usage basis; PR-001 rewritten; register gains `usage_basis`; GR-019 | Class was doing double duty as permission, so only open licences could be used and the academic literature was excluded | PR-001, R2 |
 | 11 | 2026-12-07 | GR-003/004/005/010/011 closed; two charts published; §11 editorial-fill rule | Gap closure after AUD-004 | AUD-004, CR-007 |
 
 ---
@@ -706,6 +707,7 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-016** | Page copy and the charts index can lag the chart register: `/` and `/charts/` still said "Three charts" after five existed, and a build that exits 0 cannot see it. | `qms-check` rule 12 fails when a registered chart has no card on `/charts/`. | open | **closed 2026-12-08** — R12 in the gate; `NC-006` logged |
 | **GR-017** | Nothing fetches on a schedule: rule 13 catches staleness at build time, but the re-retrieval itself is a person running a command. | A scheduled job runs `refresh_due.py --write`, re-fetches every due row with pacing, and opens a pull request containing only hash and derived-table changes. | open — needs `GR-001` before a runner exists |
 | **GR-018** | The monthly discovery sweep has never run: `candidates.csv` and `discovery-log.csv` exist with headers and no rows. | One full sweep, one log row per query, one decision per candidate. | open — first sweep due with the January build |
+| **GR-019** | The `academic-citation` basis exists but is unused: every held source is `open-licence` or `owner-authored`, so the doctrine that replaced "open only" has not yet admitted a single academic dataset. | One source registered on `academic-citation` with a `Cite:` string, a DOI, and one chart derived from it. | open — first candidate queued (`GR-020` watch) |
 
 **Ordering rule.** GR-017 and GR-018 are the standing items: they recur every month, they are cheap, and skipping them is how a current site becomes an archive. GR-004 and GR-005 come first: they convert 22 held tables into visible output and are the only gaps whose closure is purely local. GR-011 comes second because every subsequent join depends on it. GR-007 and GR-002 need the network and can wait behind them.
 
@@ -728,7 +730,7 @@ Each register row carries one of four grades. The grade is the maximum age at wh
 
 Assignment is mechanical, **first match wins**, so two people grading the same row get the same answer:
 
-1. Class D → never registered (the sweep may *find* such a source; it is logged as rejected, not held).
+1. `prohibited` basis → never registered (the sweep may *find* such a source; it is logged as rejected, not held).
 2. Owner-authored (`SRC-009/010`) → **R4**.
 3. Versioned deposit or DOI (UGent, Zenodo, Dryad, Figshare) → **R4**, watched for a new version.
 4. Statutory filing (Companies House, NBB) → **R3**.
@@ -766,7 +768,7 @@ Run on the first build of each month. The point is to find repositories, dataset
 
 **Dedupe** by URL and by content hash against `register.csv`. A candidate already held is logged as *held*, not as new — the log's job is to prove the sweep ran, not to inflate it.
 
-**The licence gate runs before the download** (`PR-001`). A promising dataset under an unclear licence is a candidate with a decision, never a retrieval.
+**The usage-basis gate runs before the download** (`PR-001`): open licence, official facts or academic citation, with the basis recorded before a byte moves. A promising dataset under an unclear licence is a candidate with a decision, never a retrieval.
 
 ### 29.4 New data must answer a new question
 
@@ -790,3 +792,47 @@ Honest split. **Rule 13 runs itself** at every build, so a source cannot quietly
 ### 29.7 Measures
 
 `QO-11` overdue rows at release = 0 (rule 13). `QO-12` twelve sweeps a year, each with a decision per candidate. `QO-13` accepted dataset to published chart within one release. The first two are enforced or logged now; the third has no events yet, which is itself stated rather than implied.
+
+---
+
+## 30. Usage basis — licence is one basis, citation is another
+
+The first version of the doctrine said: open licence, official, or press — and nothing else. It was written to keep the project honest, and it worked, but it conflated two different questions into one letter: **how good is this source** and **what may we do with it**. The cost was invisible until §25: a scientific paper would cite an all-rights-reserved academic dataset for a coefficient without a second thought, while this project would have refused it as "not open".
+
+### 30.1 Two axes, not one
+
+**Class is provenance.** A primary record, B compiled reference, C official but proprietary, D competitor with its own terms, E unverifiable. It says how much the source is worth, and nothing about permission.
+
+**Basis is permission.** Every register row carries exactly one:
+
+| Basis | Publish derived figures | Quote facts | Redistribute the data | Typical holder |
+|---|---|---|---|---|
+| `open-licence` | yes | yes | yes, per licence | Wikipedia, Wikidata, Commons, UGent, Korf |
+| `owner-authored` | yes | yes | yes | Kit Index, team registry |
+| `official-facts` | yes | yes | only if the licence allows | UCI regulations, NBB filings |
+| `academic-citation` | yes | yes | **no** | journal deposits, "all rights reserved" research sets |
+| `permission-required` | no | no | no | timing providers, paid licences |
+| `prohibited` | no | fact-level only | no | competitor databases, bulk harvesting |
+
+### 30.2 What citation actually buys
+
+It is not a magic word. It rests on four narrow grounds, and the site stays inside them:
+
+1. **Facts are not copyrightable.** A rider finished second on a date. Citing that is not reproduction.
+2. **Short quotation with attribution** is permitted in every jurisdiction this project cares about.
+3. **Deposited research data may be analysed** under the depositor's terms — and analysis produces derived measurements, not copies.
+4. **Database right limits bulk extraction**, not citation. This is why scraping a competitor's database stays `prohibited` while citing one of its facts does not.
+
+The consequence is a single rule that covers all four: **under a non-open basis we publish the figure and never the dataset.** The raw file stays in gitignored `data/raw/`, the derived table is ours, and the caption carries the citation.
+
+### 30.3 What this changes in practice
+
+- The **academic literature** becomes usable: a dataset deposited under "all rights reserved" or "available on request" can support a coefficient, provided the citation is complete and the rows are never republished.
+- **Official statistics** (NBB, Companies House) are cited as facts, which is what they already were.
+- **Kaggle compilations** are judged on their own terms and their provenance, not waved through because the word "open" appears somewhere. A derivative of sources already held adds nothing and stays out.
+- **Competitor harvesting remains prohibited**, and that line is now written in terms of database right rather than taste.
+- Chart captions gain a `Cite:` line wherever the basis is not open, and `qms-check` rule 2 refuses the row without it.
+
+### 30.4 Where it is enforced
+
+`qms-check` rule 2 rejects an unknown basis, a `prohibited` row held as a retrieval, an `academic-citation` row without a `Cite:` string, and an `academic-citation` row without a stable URL or DOI. The register is the record; the gate is the enforcement; `GR-019` tracks that no source has yet been admitted on the citation basis, so the axis is proven by use rather than by documentation alone.

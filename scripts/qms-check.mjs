@@ -106,6 +106,22 @@ if (!exists('data/register.csv')) {
     }
     if (!row.licence) fail('R2', `${id}: licence missing`);
     if (!['A', 'B', 'C', 'D', 'E'].includes(row.class)) fail('R2', `${id}: class must be A-E`);
+    // class is provenance; usage_basis is permission. Conflating them used to force
+    // every source through an open licence, which excluded the academic literature.
+    const BASES = ['open-licence', 'owner-authored', 'official-facts', 'academic-citation', 'permission-required', 'prohibited'];
+    if (!BASES.includes(row.usage_basis)) {
+      fail('R2', `${id}: usage_basis must be one of ${BASES.join(', ')}`);
+    } else {
+      if (row.usage_basis === 'prohibited' && row.kind === 'retrieval') {
+        fail('R2', `${id}: prohibited basis cannot be held as a retrieval`);
+      }
+      if (['official-facts', 'academic-citation'].includes(row.usage_basis) && !/Cite:/i.test(row.notes || '')) {
+        fail('R2', `${id}: ${row.usage_basis} needs a 'Cite:' string recording how it is attributed`);
+      }
+      if (row.usage_basis === 'academic-citation' && !/^https?:\/\//.test(row.url || '')) {
+        fail('R2', `${id}: academic-citation needs a stable URL or DOI to cite`);
+      }
+    }
     const t = Date.parse(row.retrieved);
     if (Number.isNaN(t)) fail('R2', `${id}: retrieved date invalid`);
     else if (now - t > year) fail('R2', `${id}: verification older than 12 months`);

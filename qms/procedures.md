@@ -6,18 +6,33 @@
 
 ---
 
-## PR-001 — Source qualification and supplier control (8.4)
+## PR-001 — Source qualification and usage basis (8.4)
 
-**Purpose.** Admit a dataset only when its licence and terms are known and recorded.
+**Purpose.** Admit a source only when we know **both** how good it is and what we are allowed to do with it. Those are two questions, and answering them with one letter is why the project spent its first weeks able to use open licences only — which quietly excluded the academic literature and official statistics that a paper cites every day.
+
 **Trigger.** A question needs data that is not yet in the register.
 
-1. Search for the **origin** — the statistical agency, governing body, organiser or manufacturer — before any aggregator.
-2. Classify: **A** open licence · **B** official/statutory · **C** press/editorial · **D** restricted/derive-only · **E** blocked.
-3. Record `SRC`: name, URL, licence, class, coverage, unit of observation, refresh cadence, redistribution rights, verification date.
-4. If the licence cannot be established, the source is **E** and no chart may use it. It is not "pending" forever.
-5. Re-verify every Class A/B source within 12 months (QO-9), or on notification of a change.
+1. **Find the origin** — the statistical agency, governing body, organiser, depositor or manufacturer — before any aggregator.
+2. **Class is provenance**, not permission: **A** primary record · **B** compiled reference · **C** official but proprietary · **D** competitor/proprietary with its own terms · **E** unverifiable.
+3. **Basis is permission.** Every row carries one:
 
-**Records.** `data/register.csv`. **Owner.** Data Steward.
+| `usage_basis` | What it allows | What it does not |
+|---|---|---|
+| `open-licence` | hold, rederive, republish, with attribution | exceed the licence terms |
+| `owner-authored` | everything | — |
+| `official-facts` | quote facts and short passages, cite the source | bulk redistribution unless the licence allows it |
+| `academic-citation` | analyse a lawfully accessed research dataset and publish **derived measurements**, cited | redistribute the dataset, mirror it, or serve the raw file |
+| `permission-required` | nothing until written permission is recorded | any use |
+| `prohibited` | nothing | any use |
+
+4. **Citation is a basis, not a licence.** It rests on four narrow things: facts are not copyrightable; short quotation with attribution is permitted; deposited data may be analysed under the depositor's research terms; and database right limits *bulk extraction* rather than citation. So what gets published under this basis is the figure — the coefficient, the share, the count — and never the dataset.
+5. **Cite as a paper would.** Author, year, title, publisher, DOI or version, access date, and one line on what was taken. The string lives in the register row and in the chart caption. `qms-check` rule 2 refuses an `academic-citation` row without a `Cite:` string and a stable URL or DOI.
+6. **Derived, not redistributed.** Under `official-facts` and `academic-citation` the raw file stays in gitignored `data/raw/`, is never committed, and is never served by the site. Only derived tables and charts are published.
+7. **Unknown terms means `permission-required`.** It is recorded and unused. It is not "pending forever" and it is not silently dropped.
+8. **Bulk extraction from a competitor database stays `prohibited`** — database right plus their terms. Citing a single fact from such a source, as a paper would, is not the same act as harvesting it, and the difference is written down rather than assumed.
+9. Re-verify Class A/B sources within 12 months (QO-9), or on notification of a change.
+
+**Records.** `data/register.csv` (`class`, `usage_basis`, `licence`, `notes` with `Cite:`). **Owner.** Data Steward.
 
 ---
 
