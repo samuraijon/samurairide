@@ -266,3 +266,33 @@ computed length within ±5% of the sourced length; computed summit within ±20 m
 consistent with the stated average to 0.5 points; no `footway`/`steps`/`path`/`cycleway` segments.
 Profiles are labelled “modelled from OpenStreetMap and SRTM — indicative”; the page's stated stats
 stay the publisher's. A climb that fails keeps its text and gets no profile.
+
+## 7. The page spine (7 December 2026)
+
+Every destination brief uses the same twelve sections, in the same order, numbered in the left
+margin with a section rail on wide screens. A section is either written or explicitly absent; it
+is never silently dropped.
+
+| # | Section | Holds |
+|---|---|---|
+| 01 | Title + kicker | Place · region · country |
+| 02 | Standfirst | One sentence: what the page is and what it is for (25 words) |
+| 03 | Dateline | Published, last checked, ridden or not; reading time; contents |
+| 04 | The hook | Why this place, why now, what is surprising |
+| 05 | Why go | Best for / avoid if, then the brief's prose |
+| 06 | What this answers | The three planning questions, answered on the page |
+| 07 | First-hand | Ridden notes, or a named "not ridden yet" panel |
+| 08 | The plan | Months, bases, routes, climbs, access, cost, events, map, stays, guides |
+| 09 | What we found | What the numbers say; no past tense unless ridden |
+| 10 | The honest part | Limits and who it is not for (≥150 words) |
+| 11 | Verdict | A decision and the condition that flips it (≤60 words) |
+| 12 | References | REG-01 ids, numbered, licensed and dated |
+
+Base pages keep the eleven-block dossier from §3.2 of the plan, numbered 01–11: verdict,
+months, rides from this base, climbs in reach, beds, access, costs, events, map, field notes,
+sources. When a block cannot be answered from data we hold, it says that in words.
+
+Implementation: `DossierNav.astro` (dateline, contents, rail), `DossierSection.astro` (number
+and rule), `References.astro` (REG-01 only), `RouteGlyph.astro` (line and profile from committed
+geometry). Schema fields `standfirst`, `hook`, `honest`, `verdict`, `publishedAt`, `checkedAt`,
+`riddenAt` and `references` live on the destination; `startBase` lives on the route.

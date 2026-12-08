@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-12 |
-| Version | 1.3 |
+| Version | 1.4 |
 | Owner | Jon |
 | Last reviewed | 2026-12-07 |
 | Next review | 2027-06-07 |
@@ -105,3 +105,28 @@ a record, which is what this system exists to stop.
 `_rejections.json` with alignment and gross flag), `bun run qms:check` (provenance, point
 floors, 12 KB cap, 5% tolerance, and every route plotted-or-explained), `bun run build`
 (101 pages), links and a11y clean.
+
+## 2026-12-07 — P3 base dossier and the twelve-section spine
+
+**What changed.** All twelve base pages now answer the eleven planning questions themselves
+instead of deferring to the parent brief. The four destination briefs render the twelve-section
+order (01 title, 02 standfirst, 03 dateline, 04 hook, 05 why go, 06 what this answers, 07
+first-hand, 08 the plan, 09 what we found, 10 the honest part, 11 verdict, 12 references), each
+with a section rail on wide screens and a contents list under the dateline.
+
+| Check | Result |
+|---|---|
+| Routes assigned a base | 13/13 — explicit `startBase` in frontmatter, derived from the modelled first point only where absent |
+| Base blocks rendered | 12/12 pages carry blocks 01–11 in order |
+| Destination spine | 4/4 pages carry all twelve section ids |
+| References | Rendered from REG-01 ids only (`S-nnn`), never a second URL list |
+| Standfirst length | All four under the 200-character schema cap; 25-word target met by Mallorca, Taiwan and Girona |
+| Prose claims against geometry | Checked by hand: Mallorca says Sa Calobra is text-only, Taiwan says three climbs, Girona says three modelled, SEQ says Tamborine withheld — each matches `src/data/*-geometry/` |
+
+**What is not verified.** No base page has been read in a browser at a set viewport this turn;
+the a11y check remains structural (alt, labels, one h1, non-empty controls), not a manual pass.
+No stay is listed, so block 05 is still an honest empty state. Girona and two Queensland bases
+have no route starting there and say so.
+
+**Checks run:** `bun run qms:release` exit 0 — 101 pages, 18,372 internal links with 0 broken,
+a11y structural clean, 38 controlled documents matched both ways, 11 routes and 7 climbs plotted.
