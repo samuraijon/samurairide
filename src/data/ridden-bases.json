@@ -18,7 +18,7 @@
       "name": "Brisbane",
       "country": "Australia",
       "island": null,
-      "destination": null,
+      "destination": "australia/brisbane",
       "lat": -27.47,
       "lng": 153.03,
       "rides": 2259,
@@ -50,7 +50,7 @@
       "name": "Delft",
       "country": "Netherlands",
       "island": null,
-      "destination": null,
+      "destination": "netherlands/delft",
       "lat": 52.01,
       "lng": 4.36,
       "rides": 2053,
@@ -111,7 +111,7 @@
     },
     {
       "id": "linkoping",
-      "name": "Linköping",
+      "name": "Link\u00f6ping",
       "country": "Sweden",
       "island": null,
       "destination": "sweden/linkoping",
@@ -271,7 +271,7 @@
     },
     {
       "id": "argeles-gazost",
-      "name": "Argelès-Gazost",
+      "name": "Argel\u00e8s-Gazost",
       "country": "France",
       "island": null,
       "destination": null,
@@ -367,7 +367,7 @@
     },
     {
       "id": "san-bartolome-de-tirajana",
-      "name": "San Bartolomé de Tirajana",
+      "name": "San Bartolom\u00e9 de Tirajana",
       "country": "Spain",
       "island": "Gran Canaria",
       "destination": "spain/gran-canaria",
@@ -687,7 +687,7 @@
     },
     {
       "id": "caceres",
-      "name": "Cáceres",
+      "name": "C\u00e1ceres",
       "country": "Spain",
       "island": null,
       "destination": null,
@@ -815,7 +815,7 @@
     },
     {
       "id": "limerle",
-      "name": "Limerlé",
+      "name": "Limerl\u00e9",
       "country": "Belgium",
       "island": null,
       "destination": null,
@@ -847,7 +847,7 @@
     },
     {
       "id": "malaga",
-      "name": "Málaga",
+      "name": "M\u00e1laga",
       "country": "Spain",
       "island": null,
       "destination": null,
@@ -1007,7 +1007,7 @@
     },
     {
       "id": "briancon",
-      "name": "Briançon",
+      "name": "Brian\u00e7on",
       "country": "France",
       "island": null,
       "destination": null,
@@ -1071,7 +1071,7 @@
     },
     {
       "id": "le-monetier-les-bains",
-      "name": "Le Monêtier-les-Bains",
+      "name": "Le Mon\u00eatier-les-Bains",
       "country": "France",
       "island": null,
       "destination": null,
@@ -1231,7 +1231,7 @@
     },
     {
       "id": "tias",
-      "name": "Tías",
+      "name": "T\u00edas",
       "country": "Spain",
       "island": "Lanzarote",
       "destination": "spain/lanzarote",
@@ -1391,7 +1391,7 @@
     },
     {
       "id": "gijon",
-      "name": "Gijón",
+      "name": "Gij\u00f3n",
       "country": "Spain",
       "island": null,
       "destination": null,
@@ -1583,7 +1583,7 @@
     },
     {
       "id": "pajara",
-      "name": "Pájara",
+      "name": "P\u00e1jara",
       "country": "Spain",
       "island": "Fuerteventura",
       "destination": "spain/fuerteventura",
@@ -1775,7 +1775,7 @@
     },
     {
       "id": "brena-baja",
-      "name": "Breña Baja",
+      "name": "Bre\u00f1a Baja",
       "country": "Spain",
       "island": "La Palma",
       "destination": "spain/la-palma",
@@ -1967,7 +1967,7 @@
     },
     {
       "id": "la-grande-beroche",
-      "name": "La Grande-Béroche",
+      "name": "La Grande-B\u00e9roche",
       "country": "Switzerland",
       "island": null,
       "destination": null,

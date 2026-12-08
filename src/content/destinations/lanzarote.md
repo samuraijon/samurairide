@@ -49,6 +49,12 @@ airports:
     transfer: "Intercity Lanzarote line 162 runs Arrecife — airport — Puerto del Carmen — Playa Blanca; the operator's stop list includes both airport terminals and Puerto del Carmen."
     transferSource: https://arrecifebus.com/lineas/162-estacion-arrecife-aeropuerto-pto-del-carmen-playa-blanca
     transferChecked: 2026-12-08
+bikeHire:
+  - name: "Fliston Rent a Bike"
+    town: "Puerto del Carmen"
+    url: https://www.flistonbikerent.com/
+    note: "Road, MTB, gravel and e-bikes in Puerto del Carmen."
+    checked: 2026-12-08
 dailyCost:
   low: 130
   high: 136

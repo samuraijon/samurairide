@@ -101,6 +101,24 @@
       "last": "2022-12-23",
       "days": 3,
       "visits": 1
+    },
+    "brisbane": {
+      "destination": "australia/brisbane",
+      "rides": 2259,
+      "km": 80208,
+      "first": "2012-07-12",
+      "last": "2026-11-11",
+      "days": 1850,
+      "visits": 9
+    },
+    "delft": {
+      "destination": "netherlands/delft",
+      "rides": 2053,
+      "km": 71682,
+      "first": "2018-10-27",
+      "last": "2026-12-05",
+      "days": 1721,
+      "visits": 5
     }
   }
 }

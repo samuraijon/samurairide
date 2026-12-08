@@ -53,6 +53,17 @@ airports:
     transfer: "Global lines 60 and 91 run the airport to Las Palmas (San Telmo about 20 minutes, Santa Catalina about 30); lines 66 and 90 run to Faro de Maspalomas in about 40 minutes."
     transferSource: https://guaguasglobal.com/lineas-horarios/informacion-turistica/aeropuerto
     transferChecked: 2026-12-08
+bikeHire:
+  - name: "Bikestation Las Palmas 24"
+    town: "Las Palmas"
+    url: http://rental-bike-station-gran-canaria.com/
+    note: "City, trekking, road and e-bikes in the capital."
+    checked: 2026-12-08
+  - name: "Linos Bike"
+    town: "Maspalomas"
+    url: https://www.linosbike.com/
+    note: "Rental in Maspalomas with hotel pick-up and drop-off."
+    checked: 2026-12-08
 dailyCost:
   low: 120
   high: 128

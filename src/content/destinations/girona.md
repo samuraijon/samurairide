@@ -54,6 +54,12 @@ airports:
     transferSource: https://rodalies.gencat.cat/en/sobre-rodalies/linies-i-estacions/servei_rodalia_barcelona/r2n/index.html
     transferSource2: https://www.renfe.com/es/es/experiencias/rutas/barcelona-girona
     transferChecked: 2026-12-08
+bikeHire:
+  - name: "Bike Rent Girona"
+    town: "Girona"
+    url: https://www.bikerentgirona.com/
+    note: "Bianchi road, gravel and e-bikes in Girona."
+    checked: 2026-12-08
 dailyCost:
   low: 85
   high: 160

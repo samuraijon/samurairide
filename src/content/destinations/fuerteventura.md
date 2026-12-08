@@ -48,6 +48,12 @@ airports:
     transfer: "Aena names bus line 10 as the airport service: airport — Puerto del Rosario — Morro Jable, with lines 3 and 16 for Caleta de Fuste and Gran Tarajal; the island operator publishes the timetables."
     transferSource: https://www.aena.es/en/fuerteventura/getting-there/bus.html
     transferChecked: 2026-12-08
+bikeHire:
+  - name: "FastMotion"
+    town: "Costa Calma"
+    url: https://fastmotion.bike/
+    note: "Bike hire in Costa Calma, where this page's recorded rides start."
+    checked: 2026-12-08
 dailyCost:
   low: 111
   high: 118

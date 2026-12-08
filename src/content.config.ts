@@ -103,6 +103,18 @@ const destinations = defineCollection({
         })
       )
       .default([]),
+    /** Sourced bike-hire shops, nearest first. Absent means no shop was verified. */
+    bikeHire: z
+      .array(
+        z.object({
+          name: z.string(),
+          town: z.string().optional(),
+          url: z.string().url(),
+          note: z.string().optional(),
+          checked: isoDate.optional(),
+        })
+      )
+      .default([]),
     dailyCost: z.object({
       low: z.number(),
       high: z.number(),

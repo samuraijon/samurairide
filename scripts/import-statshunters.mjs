@@ -66,6 +66,8 @@ const DESTINATIONS = {
   'pajara-spain': 'spain/fuerteventura',
   'brena-baja-spain': 'spain/la-palma',
   'linkoping-sweden': 'sweden/linkoping',
+  'brisbane-australia': 'australia/brisbane',
+  'delft-netherlands': 'netherlands/delft',
 };
 
 /** Names the geocoder returns that are not the name the site uses. */
@@ -404,6 +406,8 @@ const DESTINATION_IDS = {
   pajara: 'fuerteventura',
   'brena-baja': 'la-palma',
   linkoping: 'linkoping',
+  brisbane: 'brisbane',
+  delft: 'delft',
 };
 const destinations = {};
 let publishedRides = 0;

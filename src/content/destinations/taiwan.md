@@ -71,6 +71,12 @@ airports:
     transfer: MRT Red line from R4, with exits onto both terminals and a train every 4–6 min at peak; change at Formosa Boulevard for the Orange line. Best entry point for the south and the east coast.
     transferSource: https://www.kia.gov.tw/EN/TRANS.html
     transferChecked: 2026-12-08
+bikeHire:
+  - name: "Taipei Bike Works"
+    town: "Taipei"
+    url: https://taipeibikeworks.com/en/rentals
+    note: "Road and gravel bikes in Taipei, helmet and toolkit included."
+    checked: 2026-12-08
 dailyCost:
   low: 55
   high: 110

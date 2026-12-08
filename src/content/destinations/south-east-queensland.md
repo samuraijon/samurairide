@@ -57,6 +57,12 @@ airports:
     transfer: Translink route 777 (limited stops) links the airport with Burleigh Heads, where the G:link tram continues north to Broadbeach and Surfers Paradise; route 760 runs to Varsity Lakes for trains to Brisbane.
     transferSource: https://www.goldcoastairport.com.au/transport/transport-overview/transport-options
     transferChecked: 2026-12-08
+bikeHire:
+  - name: "Coast Cyclery"
+    town: "Coolangatta"
+    url: https://www.coastcyclery.com.au/pages/bike-hire
+    note: "Road, e-bike and kids' hire at Coolangatta."
+    checked: 2026-12-08
 dailyCost:
   low: 80
   high: 150

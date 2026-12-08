@@ -49,6 +49,12 @@ airports:
     transfer: "TILP line 500 runs the airport to Santa Cruz de La Palma, and line 200 continues south through Breña Baja to Mazo and Fuencaliente."
     transferSource: https://www.tilp.es/cogerlaguagua
     transferChecked: 2026-12-08
+bikeHire:
+  - name: "Alba Nueva Bike"
+    town: "Puntallana"
+    url: https://www.albanuevabike.com/en/bike-rent-la-palma-canary-islands/
+    note: "Road, MTB and e-bikes, with delivery anywhere on the island."
+    checked: 2026-12-08
 dailyCost:
   low: 96
   high: 106

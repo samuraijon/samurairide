@@ -49,6 +49,12 @@ airports:
     transfer: "SJ runs about 22 departures a day in each direction between Stockholm C and Linköping C, on Snabbtåg or InterCity services; the operator does not publish a journey time on that page."
     transferSource: https://www.sj.se/inspiration-och-kampanjer/strackor/stockholm-linkoping
     transferChecked: 2026-12-08
+bikeHire:
+  - name: "Cykelpunkten & Skoservice"
+    town: "Drottninggatan 26"
+    url: http://cykelpunktenilinkoping.se/
+    note: "City bikes from 130 kr a day in central Linköping."
+    checked: 2026-12-08
 dailyCost:
   low: 144
   high: 205

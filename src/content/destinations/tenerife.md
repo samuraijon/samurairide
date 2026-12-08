@@ -49,6 +49,12 @@ airports:
     transfer: "TITSA line 343 runs Puerto de la Cruz — TFN — TFS — Costa Adeje in about 100 minutes; the operator publishes four departures a day in each direction."
     transferSource: https://titsa.com/index.php/en/tenerife-by-bus/getting-to-the-airport/tenerife-south-airport/linea-343
     transferChecked: 2026-12-08
+bikeHire:
+  - name: "Basti's Bike Rental"
+    town: "Puerto de la Cruz"
+    url: https://www.roadbiketenerife.com/rental
+    note: "Road and gravel bikes in Puerto de la Cruz, the base this page is written around."
+    checked: 2026-12-08
 dailyCost:
   low: 125
   high: 132

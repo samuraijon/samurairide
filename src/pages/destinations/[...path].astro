@@ -339,6 +339,27 @@ const bodyWords = (d.hook?.split(/\s+/).length ?? 0) + (d.honest?.split(/\s+/).l
         )
       }
 
+      {
+        d.bikeHire.length > 0 && (
+          <>
+            <h3 id="bike-hire">Bike hire</h3>
+            <ul class="list-clean" style="max-width:74ch;">
+              {d.bikeHire.map((shop) => (
+                <li>
+                  <strong><a href={shop.url} target="_blank" rel="noopener">{shop.name}</a></strong>
+                  {shop.town ? `, ${shop.town}` : ''}
+                  {shop.note ? ` — ${shop.note}` : ''}
+                </li>
+              ))}
+            </ul>
+            <p class="cap" style="max-width:74ch;">
+              Shops are listed because they publish a hire service, not because we have used
+              them. Confirm stock, size and opening hours before you rely on one.
+            </p>
+          </>
+        )
+      }
+
       <h3 id="rides">The route ladder</h3>
       {
         routes.length > 0 ? (
