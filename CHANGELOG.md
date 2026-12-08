@@ -2,6 +2,37 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 23 — 2026-12-08
+
+**The site is now Cycling, Measured.** The name was the old site's; the look is new — a light,
+spacious system with one accent, rounded surfaces and a sticky translucent header. The nav is the
+eight branches and nothing else; races, map, charts, data, method, about, credits and the two
+appendices sit in the footer. The home page is the hero and the eight branches; the eleven-chart
+list is gone because the charts belong to their branches. `/atlas/` is retired: the season table
+moved to `/appendix/corpus/`, and the page redirects to `/races/`.
+
+**The map draws the routes.** World zoom shows a density raster built from all 8,092 traces
+(`DT-021`, 63,064 cells) instead of grey dots; from zoom 6 the page draws a five-point overview
+of every route and above zoom 10 fetches the full `DT-017` line for the 5-degree cell in view.
+OpenTopoMap relief is the default basemap, routes are coloured by season, and the season filter
+and `#r-<slug>` links still work. Two routes have no trace and are census-only; 122 slugs collide
+and get a numeric suffix. Method and sizes: `docs/analysis/map-layers.md`.
+
+**Kit brands, from the data we already had.** There is no Kit Index repository to clone — the
+connected GitHub account holds only `samuraibike`, `samurairun`, `samuraijon.com` and `test`. The
+298-brand table extracted from the Kit Index was already here, so `DT-022` profiles it: 297 brands
+carry a country, 40 a founding year, 24 an owner group. Three charts follow: CH-012 origins
+(USA 54, UK 41, Italy 32), CH-013 age (40 dated; 258 undated and counted), CH-014 ownership
+(18 groups, 24 brands). Nothing was filled in by guesswork.
+
+**Pre-2010 is held, at top-ten depth.** `SRC-014`/`DT-020`: 4,868 placings from 513 editions,
+1900–2009, parsed from Wikipedia edition articles through `action=raw`. The five monuments give
+491 men's editions. Women's coverage is exactly what the articles support: 22 editions — Flanders
+2004–07 and 2009, the World Championships 1982 and 1996–2009, the Giro Femminile 2008–09 — and
+`/appendix/pre-2010/` lists every winner. It is a record, not a series; the page and the coverage
+doc both say so. Team is blank on half the men's rows and nationality on an eighth; neither is
+inferred.
+
 ## rev 22.2 — 2026-12-08
 
 **Home is a front door again.** Hero, eight branch tiles, eleven chart rows, one method link. The

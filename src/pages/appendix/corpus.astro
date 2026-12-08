@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import corpusRaw from '../../../data/derived/corpus.csv?raw';
+
+// The appendix is the reference table the atlas used to carry. It reads DT-003
+// directly rather than a hand-kept list, so it cannot drift from the corpus.
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (ch !== '\r') field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(corpusRaw);
+const num = (v: string | undefined) => (v && v.trim() !== '' ? Number(v) : null);
+
+interface SeasonRow {
+  season: string;
+  editions: number;
+  withResults: number;
+  km: number;
+  ascent: number;
+  medianKm: number;
+}
+
+const bySeason = new Map<string, SeasonRow>();
+for (const r of rows) {
+  const season = (r.season ?? '').slice(0, 4);
+  if (!season) continue;
+  const entry =
+    bySeason.get(season) ?? { season, editions: 0, withResults: 0, km: 0, ascent: 0, medianKm: 0 };
+  entry.editions += 1;
+  const t = num(r.winner_time_s);
+  const d = num(r.distance_km);
+  const g = num(r.vertical_gain_m);
+  if (t && t > 0) entry.withResults += 1;
+  if (d) entry.km += d;
+  if (g) entry.ascent += g;
+  bySeason.set(season, entry);
+}
+
+const kmPerSeason = new Map<string, number[]>();
+for (const r of rows) {
+  const season = (r.season ?? '').slice(0, 4);
+  const d = num(r.distance_km);
+  if (!season || !d) continue;
+  const list = kmPerSeason.get(season) ?? [];
+  list.push(d);
+  kmPerSeason.set(season, list);
+}
+
+const seasons: SeasonRow[] = [...bySeason.values()]
+  .map((s) => {
+    const kms = (kmPerSeason.get(s.season) ?? []).slice().sort((a, b) => a - b);
+    return { ...s, medianKm: kms.length ? kms[Math.floor(kms.length / 2)] : 0 };
+  })
+  .sort((a, b) => a.season.localeCompare(b.season));
+
+const totalEditions = rows.length;
+const withResults = rows.filter((r) => (num(r.winner_time_s) ?? 0) > 0).length;
+const totalKm = Math.round(seasons.reduce((acc, s) => acc + s.km, 0));
+const first = seasons[0]?.season ?? '';
+const last = seasons[seasons.length - 1]?.season ?? '';
+const maxEditions = Math.max(...seasons.map((s) => s.editions));
+
+const W = 960;
+const barL = 150;
+const barR = W - 60;
+const barH = 26;
+const barGap = 18;
+const barTop = 40;
+const H = barTop + seasons.length * (barH + barGap) + 30;
+const labelW = 200;
+const barRight = barR - labelW;
+const px = (v: number) => barL + (v / maxEditions) * (barRight - barL);
+---
+
+<Base
+  title="Corpus appendix"
+  description="Every edition in the race corpus: 8,094 editions across 2017–2023 with course distance, climbing and results coverage, read from the registered table."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Appendix · the corpus table</p>
+      <h1>Every edition, season by season.</h1>
+      <p class="lede">
+        {totalEditions.toLocaleString('en-GB')} editions from {first} to {last}, of which{' '}
+        {withResults.toLocaleString('en-GB')} carry a winner's time. {totalKm.toLocaleString('en-GB')}
+        {' '}km of racing courses. This is reference material, not a finding: the readings are on
+        <a href="/races/">the races pages</a> and in the charts.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Editions per season</h2>
+        <p>Every edition the corpus holds — one-day races and stages alike.</p>
+      </div>
+      <figure class="chart-frame">
+        <figcaption class="chart-body">
+          <svg class="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Editions per season, ${first} to ${last}. Totals range from ${Math.min(...seasons.map((s) => s.editions))} to ${maxEditions}.`}>
+            {seasons.map((s, i) => {
+              const y = barTop + i * (barH + barGap);
+              return (
+                <g>
+                  <text x={barL - 12} y={y + barH / 2 + 4} text-anchor="end" class="annotation">{s.season}</text>
+                  <rect x={px(0)} y={y} width={Math.max(1, px(s.editions) - px(0))} height={barH} fill="var(--accent)" opacity="0.25" rx="4" />
+                  <rect x={px(0)} y={y} width={Math.max(1, px(s.withResults) - px(0))} height={barH} fill="var(--accent)" opacity="0.9" rx="4" />
+                  <text x={px(s.editions) + 10} y={y + barH / 2 + 4} class="annotation-muted">
+                    {s.editions} · {s.withResults} with a result
+                  </text>
+                </g>
+              );
+            })}
+            <text class="annotation-muted" x={barL} y={barTop - 16}>
+              solid = has a winner's time · pale = course only
+            </text>
+          </svg>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The numbers</h2>
+        <p>Distance and climbing come from the course rows; coverage is what the results join kept.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Season</th>
+              <th>Editions</th>
+              <th>With a result</th>
+              <th>Median distance</th>
+              <th>Total distance</th>
+              <th>Total climbing</th>
+            </tr>
+          </thead>
+          <tbody>
+            {seasons.map((s) => (
+              <tr>
+                <td>{s.season}</td>
+                <td>{s.editions.toLocaleString('en-GB')}</td>
+                <td>{s.withResults.toLocaleString('en-GB')}</td>
+                <td>{Math.round(s.medianKm)} km</td>
+                <td>{Math.round(s.km).toLocaleString('en-GB')} km</td>
+                <td>{Math.round(s.ascent).toLocaleString('en-GB')} m</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="annotation-muted">
+        Source: Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI
+        10.6084/m9.figshare.24566542 (CC BY 4.0). Table: DT-003, hash-verified by the release gate.
+        An edition with no winner's time is still listed: it has a course and may gain a result later.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Back</span>
+      <a href="/races/">The races, with their maps →</a>
+    </div>
+  </div>
+</Base>

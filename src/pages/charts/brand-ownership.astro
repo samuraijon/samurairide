@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import brandsRaw from '../../../data/derived/brand-profiles.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (ch !== '\r') field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(brandsRaw);
+const total = rows.length;
+const counts = new Map<string, number>();
+for (const r of rows) {
+  const group = (r.owner_group ?? '').trim();
+  if (group) counts.set(group, (counts.get(group) ?? 0) + 1);
+}
+const groups = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const owned = groups.reduce((acc, [, n]) => acc + n, 0);
+const independent = total - owned;
+const share = (owned / total) * 100;
+const max = Math.max(...groups.map(([, n]) => n));
+
+const W = 960;
+const top = 64;
+const rowH = 28;
+const H = top + groups.length * rowH + 42;
+const left = 250;
+const right = W - 90;
+const px = (n: number) => left + (n / max) * (right - left);
+
+const values = [
+  { label: 'Brands in the index', value: `${total}` },
+  { label: 'With an owner group recorded', value: `${owned} · ${share.toFixed(1)}%` },
+  { label: 'No owner group recorded', value: `${independent}` },
+  { label: 'Groups named', value: `${groups.length}` },
+  { label: 'Largest group', value: `${groups[0][0]} · ${groups[0][1]} brands` },
+];
+---
+
+<Base
+  title="Who owns cycling kit brands"
+  description="Twenty-four of the 298 Kit Index brands sit in a named owner group, and the largest of those groups holds four."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-014 · Kit</p>
+      <h1>Most kit brands stand alone. The ones that do not, cluster.</h1>
+      <p class="lede">
+        The Kit Index records a parent group for {owned} of its {total} brands — {share.toFixed(1)}%.
+        The largest is MVC Group, the Cremonese family vehicle behind Castelli, Sportful, Karpos and
+        Zoot. Below that the structure is small: a handful of two-brand groups, and everyone else
+        independent, at least as far as this index knows.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-014"
+      data-dt="DT-022"
+      data-source-id="SRC-010"
+      data-licence="owner-authored (SRC-010)"
+      data-n={total}
+      kicker={`${groups.length} groups · ${owned} of ${total} brands`}
+      title="Brands per named owner group"
+      source="Kit Index ownership table, extracted from the owner-built encyclopedia"
+      sourceUrl="https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU"
+      licence="owner-authored (SRC-010)"
+      n={total}
+      method={`A brand is counted under a group only where the Kit Index names one. Stake sizes are not recorded consistently (some are minority holdings), so the chart counts brands, not control. The ${independent} brands with no group are not "independent" as a fact — only as the index's current state.`}
+      dataDate="2026-12-08"
+      caveat={`<b>Absence of a group is not independence.</b> Only ${share.toFixed(1)}% of brands have an owner recorded. A brand with no group may be privately held, family-owned, owned by a company the index has not mapped, or simply unrecorded. The bar for "no group" would be ${independent} brands long — which is the point.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`${owned} of ${total} brands have a named owner group; the largest, ${groups[0][0]}, holds ${groups[0][1]}.`}
+      >
+        <text class="annotation-muted" x={left} y={top - 30}>
+          {owned} brands in a named group · {independent} with no group recorded
+        </text>
+        <rect x={left} y={top - 22} width={right - left} height="10" rx="5" fill="var(--line-soft)" />
+        <rect x={left} y={top - 22} width={((right - left) * owned) / total} height="10" rx="5" fill="var(--accent)" />
+
+        {groups.map(([group, n], i) => {
+          const y = top + i * rowH;
+          return (
+            <g>
+              <text x={left - 14} y={y + 18} text-anchor="end" class="annotation">{group}</text>
+              <rect x={left} y={y + 5} width={Math.max(3, px(n) - left)} height="18" rx="5" fill="var(--accent)" opacity="0.85" />
+              <text x={px(n) + 10} y={y + 19} class="annotation-muted">{n}</text>
+            </g>
+          );
+        })}
+        <line class="axis" x1={left} x2={left} y1={top - 2} y2={H - 34} />
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Concentration is small, and undercounted.</h2>
+      </div>
+      <div class="prose">
+        <h3>Four brands is the biggest group here</h3>
+        <p>
+          MVC Group holds Castelli, Sportful, Karpos and Zoot — a clothing portfolio built around
+          one Italian family. The next groups hold two each: Alé and DMT, Arden Bike and Cheese
+          Cycling, Stolen Goat and VeloVixen. No group in the index looks like a conglomerate.
+        </p>
+        <h3>But the index is not a cap table</h3>
+        <p>
+          Ownership is recorded where the encyclopedia's research reached it, not from a registry.
+          Private equity, minority stakes and licensing deals are inconsistently captured: TZP
+          Group's stake in ASSOS, RZC's in Rapha and Trocadero's 25% of Ekoï are noted, but many
+          smaller brands have no ownership row at all.
+        </p>
+        <h3>What would make this chart real</h3>
+        <p>
+          A structured ownership column, sourced per brand and dated, would turn this into a
+          concentration measure. Until then it is a count of what the index knows — and a reminder
+          that {independent} brands are unclassified rather than unowned.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Back to the branch</span>
+      <a href="/branches/kit/">Kit, and what it cannot show →</a>
+    </div>
+  </div>
+</Base>

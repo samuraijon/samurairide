@@ -1,0 +1,21 @@
+{
+  "id": "DT-022",
+  "path": "data/derived/brand-profiles.csv",
+  "recipe": "scripts/brand_profiles.py",
+  "inputs": [
+    { "id": "DT-004", "path": "data/derived/kit-brands.csv" },
+    { "id": "DT-004", "path": "data/derived/kit-owners.csv" },
+    { "id": "DT-004", "path": "data/derived/kit-team-suppliers.csv" },
+    { "id": "DT-004", "path": "data/derived/kit-prices.csv" }
+  ],
+  "output_sha256": "15cdedabdf391e9bdb044eefe38612028a74dd72e463176e2feb7d2c082ff95c",
+  "rows": 298,
+  "generated": "2026-12-08",
+  "licence": "owner-authored (SRC-010)",
+  "rules": [
+    "one row per Kit Index brand; 298 brands",
+    "country and founding year are copied from the Kit Index and never inferred; blanks stay blank",
+    "owner_group is joined from kit-owners.csv by brand name",
+    "team_seasons_supplied counts rows in kit-team-suppliers.csv"
+  ]
+}

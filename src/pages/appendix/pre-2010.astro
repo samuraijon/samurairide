@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import rowsRaw from '../../../data/derived/pre2010-top10.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (ch !== '\r') field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(rowsRaw);
+const editions = new Set(rows.map((r) => `${r.race}|${r.year}|${r.gender}`));
+const men = rows.filter((r) => r.gender === 'men');
+const women = rows.filter((r) => r.gender === 'women');
+const menEditions = new Set(men.map((r) => `${r.race}|${r.year}`)).size;
+const womenEditions = new Set(women.map((r) => `${r.race}|${r.year}`)).size;
+const womenWinners = women
+  .filter((r) => r.rank === '1')
+  .sort((a, b) => Number(a.year) - Number(b.year) || a.race.localeCompare(b.race));
+const womenRaces = [...new Set(womenWinners.map((r) => r.race))];
+const nationality = new Map<string, number>();
+for (const w of womenWinners) {
+  const n = w.nationality || 'not recorded';
+  nationality.set(n, (nationality.get(n) ?? 0) + 1);
+}
+const topNations = [...nationality.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+---
+
+<Base
+  title="Pre-2010 coverage"
+  description="What Wikipedia's edition articles support before 2010: 4,868 top-ten placings from 513 editions, including 22 women's editions and their winners."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Appendix · pre-2010</p>
+      <h1>Before 2010, the record is a top ten — and for women, a short list.</h1>
+      <p class="lede">
+        {rows.length.toLocaleString('en-GB')} placings from {editions.size} editions, parsed from
+        Wikipedia edition articles. {menEditions} men's editions across the five monuments, and{' '}
+        {womenEditions} women's editions: enough to name every winner, not enough to pretend to a
+        decade trend. This page says which is which.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The women's record, in full</h2>
+        <p>Every pre-2010 women's edition the articles carry.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Race</th>
+              <th>Winner</th>
+              <th>Country</th>
+              <th>Team</th>
+            </tr>
+          </thead>
+          <tbody>
+            {womenWinners.map((w) => (
+              <tr>
+                <td>{w.year}</td>
+                <td>{w.race}</td>
+                <td>{w.rider}</td>
+                <td>{w.nationality || '—'}</td>
+                <td>{w.team || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="annotation-muted">
+        {womenRaces.join(' · ')}. The list is short because the articles are short: no pre-2010
+        women's Roubaix, Liège or Lombardia existed, Milan–San Remo Women ran 1999–2005 as the
+        Primavera Rosa but has no edition articles, and the women's Tour de France has no edition
+        pages under the obvious titles. Of the winners, {topNations.map(([n, c]) => `${n} ${c}`).join(', ')}.
+        That is a record, not a series.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The men's record</h2>
+        <p>Podium depth, not a full field.</p>
+      </div>
+      <div class="stats">
+        <div><p class="k">Men's editions</p><p class="v">{menEditions}</p></div>
+        <div><p class="k">Placings</p><p class="v">{men.length.toLocaleString('en-GB')}</p></div>
+        <div><p class="k">With a team</p><p class="v">{Math.round((men.filter((r) => r.team).length / men.length) * 100)}<small>%</small></p></div>
+        <div><p class="k">With a country</p><p class="v">{Math.round((men.filter((r) => r.nationality).length / men.length) * 100)}<small>%</small></p></div>
+      </div>
+      <p class="annotation-muted" style="margin-top:20px">
+        The five monuments from 1900 to 2009. The source table usually stops at tenth, sometimes at
+        seventh; the field beyond that is absent, not zero. Nationality is missing on early editions
+        and team on about half, and neither is inferred. Full detail and the parser are in
+        <code>docs/analysis/pre2010-coverage.md</code>; the table is <b>DT-020</b>, hashed by the release gate.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Back</span>
+      <a href="/branches/racing-events/">Racing &amp; events →</a>
+    </div>
+  </div>
+</Base>

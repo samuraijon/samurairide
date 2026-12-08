@@ -1,5 +1,5 @@
 {
- "charts": 11,
+ "charts": 14,
  "corpus_editions": 8094,
  "corpus_with_results": 6378,
  "deposit_gpx": 8092,
@@ -13,6 +13,6 @@
  "road_placement_years": 11,
  "road_placements": 3335389,
  "road_race_years": 9749,
- "sources": 13,
+ "sources": 14,
  "tour_editions": 98
 }

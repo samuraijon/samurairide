@@ -88,6 +88,11 @@ export const branches: Branch[] = [
         note: '317 rows across 13 tables: teams, women’s timelines, verification records, tag legends.',
       },
       {
+        id: 'DT-022',
+        name: 'Brand profiles',
+        note: '298 brands with country, founding year, owner group and team-seasons supplied. 297 have a country, 40 a founding year, 24 an owner group.',
+      },
+      {
         id: 'DT-002',
         name: 'Measured jersey palettes',
         note: '103 Wikimedia jersey graphics, one dominant hex and area share each, every file free-licensed.',
@@ -101,6 +106,9 @@ export const branches: Branch[] = [
     charts: [
       { id: 'CH-004', title: 'How long does a kit deal last?', href: '/charts/kit-deals/' },
       { id: 'CH-005', title: 'Colour of the peloton, 2010–2026', href: '/charts/kit-colours/' },
+      { id: 'CH-012', title: 'Where kit brands come from', href: '/charts/brand-origins/' },
+      { id: 'CH-013', title: 'How old kit brands are', href: '/charts/brand-age/' },
+      { id: 'CH-014', title: 'Who owns kit brands', href: '/charts/brand-ownership/' },
     ],
     pages: [],
     gaps: [
@@ -186,6 +194,11 @@ export const branches: Branch[] = [
         name: 'Edition dates',
         note: '6,394 editions placed in the calendar, 2017-04-01 to 2022-10-31.',
       },
+      {
+        id: 'DT-020',
+        name: 'Pre-2010 top tens',
+        note: '4,868 placings across 513 editions, 1900–2009: the five monuments plus 22 women’s editions. Top-ten ceiling, not a full field.',
+      },
     ],
     charts: [
       { id: 'CH-001', title: 'Winning speed and route length, 1903–2026', href: '/charts/speed/' },
@@ -197,12 +210,13 @@ export const branches: Branch[] = [
       { id: 'CH-010', title: 'Does a longer race mean a slower winner?', href: '/charts/course-speed/' },
     ],
     pages: [
-      { label: 'The corpus by season', href: '/atlas/' },
+      { label: 'The corpus table (appendix)', href: '/appendix/corpus/' },
+      { label: 'Pre-2010 coverage', href: '/appendix/pre-2010/' },
       { label: 'Every race title and edition', href: '/races/' },
       { label: 'Where the routes are', href: '/map/' },
     ],
     gaps: [
-      'Placements before 2010 are out of scope by decision (GR-015): monuments over a century stay unplotted.',
+      'Pre-2010 placements are held at top-ten depth only (DT-020): 4,868 placings from 513 editions, with the field beyond tenth simply absent from the source. The women’s record is 22 editions — enough for a winners list, not a decade trend.',
       'The UCI deposit has no stage or date field and no starters — only finishers are ranked, so a DNF hazard cannot be estimated (B4).',
       'Mass participation has no data: the sportive layer and the 24-event gran fondo layer were lost with the previous build (NC-004) and no copy is held.',
     ],

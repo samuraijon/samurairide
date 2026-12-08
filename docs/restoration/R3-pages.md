@@ -69,3 +69,15 @@ disagrees with the registered row counts, so the promise cannot rot between buil
 
 Both remain open on data, not on effort. What would close them: re-acquisition of that layer, or an
 owner decision that the two families are out of scope for this release.
+
+## Update 2026-12-08 (rev 23)
+
+- `/atlas/` retired. The season table moved to `/appendix/corpus/` and `/atlas/` redirects to
+  `/races/`; the verifier's "atlas links to /races/" check still passes against the redirect page.
+- `/map/` rebuilt: density raster `DT-021` at world zoom, five-point overview lines above zoom 7,
+  full `DT-017` lines fetched per 5-degree cell above zoom 10, OpenTopoMap relief by default.
+  Page HTML gzips to 2,638 bytes; the raster is 142,667 bytes and region chunks total 13.8 MB on
+  demand. Method: `docs/analysis/map-layers.md`.
+- Pre-2010 results are no longer wholly out of scope: `DT-020` holds 4,868 top-ten placings from
+  513 editions (491 men, 22 women), published at `/appendix/pre-2010/`.
+- Still missing: `/sportives/` and `/gran-fondo/`. See `docs/TODO.md` for the ordered re-acquisition.

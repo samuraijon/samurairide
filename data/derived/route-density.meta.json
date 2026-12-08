@@ -1,0 +1,18 @@
+{
+  "id": "DT-021",
+  "path": "data/derived/route-density.csv",
+  "recipe": "scripts/map_layers.py",
+  "inputs": [
+    { "id": "DT-017", "path": "data/derived/route-polylines.json" },
+    { "id": "DT-016", "path": "data/derived/route-census.csv" }
+  ],
+  "output_sha256": "3dbe8183036317905a0010aef655df59ec71a444e88586eaacd0af152362bce3",
+  "rows": 63064,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-005)",
+  "rules": [
+    "0.05 degree cells; routes counts distinct courses touching the cell",
+    "km is split evenly across every cell a route touches, so it is an allocation, not a measured distance",
+    "feeds the low-zoom density layer on /map/; individual lines are drawn from DT-017 above zoom 7"
+  ]
+}

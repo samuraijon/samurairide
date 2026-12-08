@@ -1,0 +1,7717 @@
+{
+  "generated": "2026-12-08",
+  "mode": "full",
+  "attempted": 850,
+  "pages_with_results": 513,
+  "rows": 4868,
+  "by_gender": {
+    "men": {
+      "attempted": 550,
+      "pages_with_results": 491,
+      "rows": 4718
+    },
+    "women": {
+      "attempted": 300,
+      "pages_with_results": 22,
+      "rows": 219
+    }
+  },
+  "race_years": {
+    "men": 491,
+    "women": 22
+  },
+  "by_race": {
+    "Milan\u2013San Remo": {
+      "attempted": 110,
+      "pages_with_results": 100,
+      "rows": 955
+    },
+    "Tour of Flanders": {
+      "attempted": 110,
+      "pages_with_results": 93,
+      "rows": 928
+    },
+    "Paris\u2013Roubaix": {
+      "attempted": 110,
+      "pages_with_results": 103,
+      "rows": 992
+    },
+    "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge": {
+      "attempted": 110,
+      "pages_with_results": 92,
+      "rows": 893
+    },
+    "Giro di Lombardia": {
+      "attempted": 110,
+      "pages_with_results": 103,
+      "rows": 995
+    },
+    "Tour of Flanders (women)": {
+      "attempted": 180,
+      "pages_with_results": 5,
+      "rows": 50
+    },
+    "World Championships \u2013 Women's road race": {
+      "attempted": 60,
+      "pages_with_results": 15,
+      "rows": 150
+    },
+    "Giro d'Italia Femminile": {
+      "attempted": 60,
+      "pages_with_results": 2,
+      "rows": 19
+    }
+  },
+  "articles": [
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1900,
+      "gender": "men",
+      "title": "1900 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1901,
+      "gender": "men",
+      "title": "1901 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1902,
+      "gender": "men",
+      "title": "1902 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1903,
+      "gender": "men",
+      "title": "1903 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1904,
+      "gender": "men",
+      "title": "1904 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1905,
+      "gender": "men",
+      "title": "1905 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1906,
+      "gender": "men",
+      "title": "1906 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1907,
+      "gender": "men",
+      "title": "1907 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1908,
+      "gender": "men",
+      "title": "1908 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1909,
+      "gender": "men",
+      "title": "1909 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1910,
+      "gender": "men",
+      "title": "1910 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1911,
+      "gender": "men",
+      "title": "1911 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1912,
+      "gender": "men",
+      "title": "1912 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1913,
+      "gender": "men",
+      "title": "1913 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1914,
+      "gender": "men",
+      "title": "1914 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1915,
+      "gender": "men",
+      "title": "1915 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1916,
+      "gender": "men",
+      "title": "1916 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1917,
+      "gender": "men",
+      "title": "1917 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1918,
+      "gender": "men",
+      "title": "1918 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 7,
+      "table_rows": "7"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1919,
+      "gender": "men",
+      "title": "1919 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1920,
+      "gender": "men",
+      "title": "1920 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1921,
+      "gender": "men",
+      "title": "1921 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1922,
+      "gender": "men",
+      "title": "1922 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1923,
+      "gender": "men",
+      "title": "1923 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1924,
+      "gender": "men",
+      "title": "1924 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1925,
+      "gender": "men",
+      "title": "1925 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1926,
+      "gender": "men",
+      "title": "1926 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1927,
+      "gender": "men",
+      "title": "1927 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 9,
+      "table_rows": "9"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1928,
+      "gender": "men",
+      "title": "1928 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1929,
+      "gender": "men",
+      "title": "1929 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1930,
+      "gender": "men",
+      "title": "1930 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1931,
+      "gender": "men",
+      "title": "1931 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1932,
+      "gender": "men",
+      "title": "1932 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1933,
+      "gender": "men",
+      "title": "1933 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1934,
+      "gender": "men",
+      "title": "1934 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1935,
+      "gender": "men",
+      "title": "1935 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1936,
+      "gender": "men",
+      "title": "1936 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1937,
+      "gender": "men",
+      "title": "1937 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 5,
+      "table_rows": "5"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1938,
+      "gender": "men",
+      "title": "1938 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1939,
+      "gender": "men",
+      "title": "1939 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1940,
+      "gender": "men",
+      "title": "1940 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 9,
+      "table_rows": "9"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1941,
+      "gender": "men",
+      "title": "1941 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1942,
+      "gender": "men",
+      "title": "1942 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1943,
+      "gender": "men",
+      "title": "1943 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 8,
+      "table_rows": "8"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1944,
+      "gender": "men",
+      "title": "1944 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1945,
+      "gender": "men",
+      "title": "1945 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1946,
+      "gender": "men",
+      "title": "1946 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 7,
+      "table_rows": "7"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1947,
+      "gender": "men",
+      "title": "1947 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1948,
+      "gender": "men",
+      "title": "1948 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1949,
+      "gender": "men",
+      "title": "1949 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1950,
+      "gender": "men",
+      "title": "1950 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 8,
+      "table_rows": "8"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1951,
+      "gender": "men",
+      "title": "1951 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1952,
+      "gender": "men",
+      "title": "1952 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1953,
+      "gender": "men",
+      "title": "1953 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1954,
+      "gender": "men",
+      "title": "1954 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1955,
+      "gender": "men",
+      "title": "1955 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1956,
+      "gender": "men",
+      "title": "1956 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1957,
+      "gender": "men",
+      "title": "1957 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1958,
+      "gender": "men",
+      "title": "1958 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1959,
+      "gender": "men",
+      "title": "1959 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1960,
+      "gender": "men",
+      "title": "1960 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1961,
+      "gender": "men",
+      "title": "1961 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1962,
+      "gender": "men",
+      "title": "1962 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1963,
+      "gender": "men",
+      "title": "1963 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1964,
+      "gender": "men",
+      "title": "1964 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1965,
+      "gender": "men",
+      "title": "1965 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1966,
+      "gender": "men",
+      "title": "1966 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1967,
+      "gender": "men",
+      "title": "1967 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1968,
+      "gender": "men",
+      "title": "1968 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1969,
+      "gender": "men",
+      "title": "1969 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1970,
+      "gender": "men",
+      "title": "1970 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1971,
+      "gender": "men",
+      "title": "1971 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1972,
+      "gender": "men",
+      "title": "1972 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1973,
+      "gender": "men",
+      "title": "1973 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1974,
+      "gender": "men",
+      "title": "1974 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1975,
+      "gender": "men",
+      "title": "1975 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1976,
+      "gender": "men",
+      "title": "1976 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1977,
+      "gender": "men",
+      "title": "1977 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1978,
+      "gender": "men",
+      "title": "1978 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1979,
+      "gender": "men",
+      "title": "1979 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1980,
+      "gender": "men",
+      "title": "1980 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1981,
+      "gender": "men",
+      "title": "1981 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1982,
+      "gender": "men",
+      "title": "1982 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1983,
+      "gender": "men",
+      "title": "1983 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1984,
+      "gender": "men",
+      "title": "1984 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1985,
+      "gender": "men",
+      "title": "1985 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1986,
+      "gender": "men",
+      "title": "1986 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1987,
+      "gender": "men",
+      "title": "1987 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1988,
+      "gender": "men",
+      "title": "1988 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1989,
+      "gender": "men",
+      "title": "1989 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1990,
+      "gender": "men",
+      "title": "1990 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1991,
+      "gender": "men",
+      "title": "1991 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1992,
+      "gender": "men",
+      "title": "1992 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1993,
+      "gender": "men",
+      "title": "1993 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1994,
+      "gender": "men",
+      "title": "1994 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1995,
+      "gender": "men",
+      "title": "1995 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1996,
+      "gender": "men",
+      "title": "1996 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1997,
+      "gender": "men",
+      "title": "1997 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1998,
+      "gender": "men",
+      "title": "1998 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 1999,
+      "gender": "men",
+      "title": "1999 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 2000,
+      "gender": "men",
+      "title": "2000 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 2001,
+      "gender": "men",
+      "title": "2001 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 2002,
+      "gender": "men",
+      "title": "2002 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 2003,
+      "gender": "men",
+      "title": "2003 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 2004,
+      "gender": "men",
+      "title": "2004 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 2005,
+      "gender": "men",
+      "title": "2005 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 2006,
+      "gender": "men",
+      "title": "2006 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 2007,
+      "gender": "men",
+      "title": "2007 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 2008,
+      "gender": "men",
+      "title": "2008 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Milan\u2013San Remo",
+      "year": 2009,
+      "gender": "men",
+      "title": "2009 Milan\u2013San Remo",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1900,
+      "gender": "men",
+      "title": "1900 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1901,
+      "gender": "men",
+      "title": "1901 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1902,
+      "gender": "men",
+      "title": "1902 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1903,
+      "gender": "men",
+      "title": "1903 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1904,
+      "gender": "men",
+      "title": "1904 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1905,
+      "gender": "men",
+      "title": "1905 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1906,
+      "gender": "men",
+      "title": "1906 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1907,
+      "gender": "men",
+      "title": "1907 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1908,
+      "gender": "men",
+      "title": "1908 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1909,
+      "gender": "men",
+      "title": "1909 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1910,
+      "gender": "men",
+      "title": "1910 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1911,
+      "gender": "men",
+      "title": "1911 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1912,
+      "gender": "men",
+      "title": "1912 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1913,
+      "gender": "men",
+      "title": "1913 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1914,
+      "gender": "men",
+      "title": "1914 Tour of Flanders",
+      "exists": true,
+      "rows": 7,
+      "table_rows": "7"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1915,
+      "gender": "men",
+      "title": "1915 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1916,
+      "gender": "men",
+      "title": "1916 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1917,
+      "gender": "men",
+      "title": "1917 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1918,
+      "gender": "men",
+      "title": "1918 Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1919,
+      "gender": "men",
+      "title": "1919 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1920,
+      "gender": "men",
+      "title": "1920 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1921,
+      "gender": "men",
+      "title": "1921 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1922,
+      "gender": "men",
+      "title": "1922 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1923,
+      "gender": "men",
+      "title": "1923 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1924,
+      "gender": "men",
+      "title": "1924 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1925,
+      "gender": "men",
+      "title": "1925 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1926,
+      "gender": "men",
+      "title": "1926 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1927,
+      "gender": "men",
+      "title": "1927 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1928,
+      "gender": "men",
+      "title": "1928 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1929,
+      "gender": "men",
+      "title": "1929 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1930,
+      "gender": "men",
+      "title": "1930 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1931,
+      "gender": "men",
+      "title": "1931 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1932,
+      "gender": "men",
+      "title": "1932 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1933,
+      "gender": "men",
+      "title": "1933 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1934,
+      "gender": "men",
+      "title": "1934 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1935,
+      "gender": "men",
+      "title": "1935 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1936,
+      "gender": "men",
+      "title": "1936 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1937,
+      "gender": "men",
+      "title": "1937 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1938,
+      "gender": "men",
+      "title": "1938 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1939,
+      "gender": "men",
+      "title": "1939 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1940,
+      "gender": "men",
+      "title": "1940 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1941,
+      "gender": "men",
+      "title": "1941 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1942,
+      "gender": "men",
+      "title": "1942 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1943,
+      "gender": "men",
+      "title": "1943 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1944,
+      "gender": "men",
+      "title": "1944 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1945,
+      "gender": "men",
+      "title": "1945 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1946,
+      "gender": "men",
+      "title": "1946 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1947,
+      "gender": "men",
+      "title": "1947 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1948,
+      "gender": "men",
+      "title": "1948 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1949,
+      "gender": "men",
+      "title": "1949 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1950,
+      "gender": "men",
+      "title": "1950 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1951,
+      "gender": "men",
+      "title": "1951 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1952,
+      "gender": "men",
+      "title": "1952 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1953,
+      "gender": "men",
+      "title": "1953 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1954,
+      "gender": "men",
+      "title": "1954 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1955,
+      "gender": "men",
+      "title": "1955 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1956,
+      "gender": "men",
+      "title": "1956 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1957,
+      "gender": "men",
+      "title": "1957 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1958,
+      "gender": "men",
+      "title": "1958 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1959,
+      "gender": "men",
+      "title": "1959 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1960,
+      "gender": "men",
+      "title": "1960 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1961,
+      "gender": "men",
+      "title": "1961 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1962,
+      "gender": "men",
+      "title": "1962 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1963,
+      "gender": "men",
+      "title": "1963 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1964,
+      "gender": "men",
+      "title": "1964 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1965,
+      "gender": "men",
+      "title": "1965 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1966,
+      "gender": "men",
+      "title": "1966 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1967,
+      "gender": "men",
+      "title": "1967 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1968,
+      "gender": "men",
+      "title": "1968 Tour of Flanders",
+      "exists": true,
+      "rows": 11,
+      "table_rows": "11"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1969,
+      "gender": "men",
+      "title": "1969 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1970,
+      "gender": "men",
+      "title": "1970 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1971,
+      "gender": "men",
+      "title": "1971 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1972,
+      "gender": "men",
+      "title": "1972 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1973,
+      "gender": "men",
+      "title": "1973 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1974,
+      "gender": "men",
+      "title": "1974 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1975,
+      "gender": "men",
+      "title": "1975 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1976,
+      "gender": "men",
+      "title": "1976 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1977,
+      "gender": "men",
+      "title": "1977 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1978,
+      "gender": "men",
+      "title": "1978 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1979,
+      "gender": "men",
+      "title": "1979 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1980,
+      "gender": "men",
+      "title": "1980 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1981,
+      "gender": "men",
+      "title": "1981 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1982,
+      "gender": "men",
+      "title": "1982 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1983,
+      "gender": "men",
+      "title": "1983 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1984,
+      "gender": "men",
+      "title": "1984 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1985,
+      "gender": "men",
+      "title": "1985 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1986,
+      "gender": "men",
+      "title": "1986 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1987,
+      "gender": "men",
+      "title": "1987 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1988,
+      "gender": "men",
+      "title": "1988 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1989,
+      "gender": "men",
+      "title": "1989 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1990,
+      "gender": "men",
+      "title": "1990 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1991,
+      "gender": "men",
+      "title": "1991 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1992,
+      "gender": "men",
+      "title": "1992 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1993,
+      "gender": "men",
+      "title": "1993 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1994,
+      "gender": "men",
+      "title": "1994 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1995,
+      "gender": "men",
+      "title": "1995 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1996,
+      "gender": "men",
+      "title": "1996 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1997,
+      "gender": "men",
+      "title": "1997 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1998,
+      "gender": "men",
+      "title": "1998 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 1999,
+      "gender": "men",
+      "title": "1999 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 2000,
+      "gender": "men",
+      "title": "2000 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 2001,
+      "gender": "men",
+      "title": "2001 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 2002,
+      "gender": "men",
+      "title": "2002 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 2003,
+      "gender": "men",
+      "title": "2003 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 2004,
+      "gender": "men",
+      "title": "2004 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 2005,
+      "gender": "men",
+      "title": "2005 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 2006,
+      "gender": "men",
+      "title": "2006 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 2007,
+      "gender": "men",
+      "title": "2007 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 2008,
+      "gender": "men",
+      "title": "2008 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders",
+      "year": 2009,
+      "gender": "men",
+      "title": "2009 Tour of Flanders",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1900,
+      "gender": "men",
+      "title": "1900 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1901,
+      "gender": "men",
+      "title": "1901 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1902,
+      "gender": "men",
+      "title": "1902 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1903,
+      "gender": "men",
+      "title": "1903 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1904,
+      "gender": "men",
+      "title": "1904 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1905,
+      "gender": "men",
+      "title": "1905 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1906,
+      "gender": "men",
+      "title": "1906 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1907,
+      "gender": "men",
+      "title": "1907 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1908,
+      "gender": "men",
+      "title": "1908 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1909,
+      "gender": "men",
+      "title": "1909 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1910,
+      "gender": "men",
+      "title": "1910 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1911,
+      "gender": "men",
+      "title": "1911 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1912,
+      "gender": "men",
+      "title": "1912 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1913,
+      "gender": "men",
+      "title": "1913 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1914,
+      "gender": "men",
+      "title": "1914 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1915,
+      "gender": "men",
+      "title": "1915 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1916,
+      "gender": "men",
+      "title": "1916 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1917,
+      "gender": "men",
+      "title": "1917 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1918,
+      "gender": "men",
+      "title": "1918 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1919,
+      "gender": "men",
+      "title": "1919 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1920,
+      "gender": "men",
+      "title": "1920 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1921,
+      "gender": "men",
+      "title": "1921 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1922,
+      "gender": "men",
+      "title": "1922 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1923,
+      "gender": "men",
+      "title": "1923 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 6,
+      "table_rows": "6"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1924,
+      "gender": "men",
+      "title": "1924 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1925,
+      "gender": "men",
+      "title": "1925 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 6,
+      "table_rows": "6"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1926,
+      "gender": "men",
+      "title": "1926 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1927,
+      "gender": "men",
+      "title": "1927 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1928,
+      "gender": "men",
+      "title": "1928 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1929,
+      "gender": "men",
+      "title": "1929 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 5,
+      "table_rows": "5"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1930,
+      "gender": "men",
+      "title": "1930 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 5,
+      "table_rows": "5"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1931,
+      "gender": "men",
+      "title": "1931 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1932,
+      "gender": "men",
+      "title": "1932 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1933,
+      "gender": "men",
+      "title": "1933 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1934,
+      "gender": "men",
+      "title": "1934 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1935,
+      "gender": "men",
+      "title": "1935 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1936,
+      "gender": "men",
+      "title": "1936 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1937,
+      "gender": "men",
+      "title": "1937 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1938,
+      "gender": "men",
+      "title": "1938 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1939,
+      "gender": "men",
+      "title": "1939 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1940,
+      "gender": "men",
+      "title": "1940 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1941,
+      "gender": "men",
+      "title": "1941 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1942,
+      "gender": "men",
+      "title": "1942 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1943,
+      "gender": "men",
+      "title": "1943 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1944,
+      "gender": "men",
+      "title": "1944 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1945,
+      "gender": "men",
+      "title": "1945 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1946,
+      "gender": "men",
+      "title": "1946 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1947,
+      "gender": "men",
+      "title": "1947 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1948,
+      "gender": "men",
+      "title": "1948 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1949,
+      "gender": "men",
+      "title": "1949 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 11,
+      "table_rows": "11"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1950,
+      "gender": "men",
+      "title": "1950 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1951,
+      "gender": "men",
+      "title": "1951 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1952,
+      "gender": "men",
+      "title": "1952 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1953,
+      "gender": "men",
+      "title": "1953 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1954,
+      "gender": "men",
+      "title": "1954 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1955,
+      "gender": "men",
+      "title": "1955 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1956,
+      "gender": "men",
+      "title": "1956 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1957,
+      "gender": "men",
+      "title": "1957 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1958,
+      "gender": "men",
+      "title": "1958 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1959,
+      "gender": "men",
+      "title": "1959 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1960,
+      "gender": "men",
+      "title": "1960 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1961,
+      "gender": "men",
+      "title": "1961 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1962,
+      "gender": "men",
+      "title": "1962 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1963,
+      "gender": "men",
+      "title": "1963 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1964,
+      "gender": "men",
+      "title": "1964 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1965,
+      "gender": "men",
+      "title": "1965 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1966,
+      "gender": "men",
+      "title": "1966 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1967,
+      "gender": "men",
+      "title": "1967 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1968,
+      "gender": "men",
+      "title": "1968 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1969,
+      "gender": "men",
+      "title": "1969 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1970,
+      "gender": "men",
+      "title": "1970 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1971,
+      "gender": "men",
+      "title": "1971 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1972,
+      "gender": "men",
+      "title": "1972 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1973,
+      "gender": "men",
+      "title": "1973 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1974,
+      "gender": "men",
+      "title": "1974 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1975,
+      "gender": "men",
+      "title": "1975 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1976,
+      "gender": "men",
+      "title": "1976 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1977,
+      "gender": "men",
+      "title": "1977 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1978,
+      "gender": "men",
+      "title": "1978 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1979,
+      "gender": "men",
+      "title": "1979 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1980,
+      "gender": "men",
+      "title": "1980 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1981,
+      "gender": "men",
+      "title": "1981 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1982,
+      "gender": "men",
+      "title": "1982 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1983,
+      "gender": "men",
+      "title": "1983 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1984,
+      "gender": "men",
+      "title": "1984 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1985,
+      "gender": "men",
+      "title": "1985 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1986,
+      "gender": "men",
+      "title": "1986 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1987,
+      "gender": "men",
+      "title": "1987 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1988,
+      "gender": "men",
+      "title": "1988 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1989,
+      "gender": "men",
+      "title": "1989 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1990,
+      "gender": "men",
+      "title": "1990 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1991,
+      "gender": "men",
+      "title": "1991 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1992,
+      "gender": "men",
+      "title": "1992 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1993,
+      "gender": "men",
+      "title": "1993 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1994,
+      "gender": "men",
+      "title": "1994 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1995,
+      "gender": "men",
+      "title": "1995 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1996,
+      "gender": "men",
+      "title": "1996 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1997,
+      "gender": "men",
+      "title": "1997 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1998,
+      "gender": "men",
+      "title": "1998 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 1999,
+      "gender": "men",
+      "title": "1999 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 2000,
+      "gender": "men",
+      "title": "2000 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 2001,
+      "gender": "men",
+      "title": "2001 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 2002,
+      "gender": "men",
+      "title": "2002 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 2003,
+      "gender": "men",
+      "title": "2003 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 2004,
+      "gender": "men",
+      "title": "2004 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 2005,
+      "gender": "men",
+      "title": "2005 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 2006,
+      "gender": "men",
+      "title": "2006 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 2007,
+      "gender": "men",
+      "title": "2007 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 2008,
+      "gender": "men",
+      "title": "2008 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Paris\u2013Roubaix",
+      "year": 2009,
+      "gender": "men",
+      "title": "2009 Paris\u2013Roubaix",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1900,
+      "gender": "men",
+      "title": "1900 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1901,
+      "gender": "men",
+      "title": "1901 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1902,
+      "gender": "men",
+      "title": "1902 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1903,
+      "gender": "men",
+      "title": "1903 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1904,
+      "gender": "men",
+      "title": "1904 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1905,
+      "gender": "men",
+      "title": "1905 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1906,
+      "gender": "men",
+      "title": "1906 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1907,
+      "gender": "men",
+      "title": "1907 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1908,
+      "gender": "men",
+      "title": "1908 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1909,
+      "gender": "men",
+      "title": "1909 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1910,
+      "gender": "men",
+      "title": "1910 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1911,
+      "gender": "men",
+      "title": "1911 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1912,
+      "gender": "men",
+      "title": "1912 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1913,
+      "gender": "men",
+      "title": "1913 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1914,
+      "gender": "men",
+      "title": "1914 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1915,
+      "gender": "men",
+      "title": "1915 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1916,
+      "gender": "men",
+      "title": "1916 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1917,
+      "gender": "men",
+      "title": "1917 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1918,
+      "gender": "men",
+      "title": "1918 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1919,
+      "gender": "men",
+      "title": "1919 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 6,
+      "table_rows": "6"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1920,
+      "gender": "men",
+      "title": "1920 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1921,
+      "gender": "men",
+      "title": "1921 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1922,
+      "gender": "men",
+      "title": "1922 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1923,
+      "gender": "men",
+      "title": "1923 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1924,
+      "gender": "men",
+      "title": "1924 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1925,
+      "gender": "men",
+      "title": "1925 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1926,
+      "gender": "men",
+      "title": "1926 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1927,
+      "gender": "men",
+      "title": "1927 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1928,
+      "gender": "men",
+      "title": "1928 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1929,
+      "gender": "men",
+      "title": "1929 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1930,
+      "gender": "men",
+      "title": "1930 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1931,
+      "gender": "men",
+      "title": "1931 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1932,
+      "gender": "men",
+      "title": "1932 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1933,
+      "gender": "men",
+      "title": "1933 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1934,
+      "gender": "men",
+      "title": "1934 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1935,
+      "gender": "men",
+      "title": "1935 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1936,
+      "gender": "men",
+      "title": "1936 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1937,
+      "gender": "men",
+      "title": "1937 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1938,
+      "gender": "men",
+      "title": "1938 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1939,
+      "gender": "men",
+      "title": "1939 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1940,
+      "gender": "men",
+      "title": "1940 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1941,
+      "gender": "men",
+      "title": "1941 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1942,
+      "gender": "men",
+      "title": "1942 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1943,
+      "gender": "men",
+      "title": "1943 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1944,
+      "gender": "men",
+      "title": "1944 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1945,
+      "gender": "men",
+      "title": "1945 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1946,
+      "gender": "men",
+      "title": "1946 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1947,
+      "gender": "men",
+      "title": "1947 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1948,
+      "gender": "men",
+      "title": "1948 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1949,
+      "gender": "men",
+      "title": "1949 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1950,
+      "gender": "men",
+      "title": "1950 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1951,
+      "gender": "men",
+      "title": "1951 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1952,
+      "gender": "men",
+      "title": "1952 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1953,
+      "gender": "men",
+      "title": "1953 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1954,
+      "gender": "men",
+      "title": "1954 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1955,
+      "gender": "men",
+      "title": "1955 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1956,
+      "gender": "men",
+      "title": "1956 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1957,
+      "gender": "men",
+      "title": "1957 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1958,
+      "gender": "men",
+      "title": "1958 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1959,
+      "gender": "men",
+      "title": "1959 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1960,
+      "gender": "men",
+      "title": "1960 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1961,
+      "gender": "men",
+      "title": "1961 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1962,
+      "gender": "men",
+      "title": "1962 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1963,
+      "gender": "men",
+      "title": "1963 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1964,
+      "gender": "men",
+      "title": "1964 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1965,
+      "gender": "men",
+      "title": "1965 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1966,
+      "gender": "men",
+      "title": "1966 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1967,
+      "gender": "men",
+      "title": "1967 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1968,
+      "gender": "men",
+      "title": "1968 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1969,
+      "gender": "men",
+      "title": "1969 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1970,
+      "gender": "men",
+      "title": "1970 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1971,
+      "gender": "men",
+      "title": "1971 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1972,
+      "gender": "men",
+      "title": "1972 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1973,
+      "gender": "men",
+      "title": "1973 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1974,
+      "gender": "men",
+      "title": "1974 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 8,
+      "table_rows": "8"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1975,
+      "gender": "men",
+      "title": "1975 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1976,
+      "gender": "men",
+      "title": "1976 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1977,
+      "gender": "men",
+      "title": "1977 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1978,
+      "gender": "men",
+      "title": "1978 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1979,
+      "gender": "men",
+      "title": "1979 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1980,
+      "gender": "men",
+      "title": "1980 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1981,
+      "gender": "men",
+      "title": "1981 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1982,
+      "gender": "men",
+      "title": "1982 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1983,
+      "gender": "men",
+      "title": "1983 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1984,
+      "gender": "men",
+      "title": "1984 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1985,
+      "gender": "men",
+      "title": "1985 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1986,
+      "gender": "men",
+      "title": "1986 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1987,
+      "gender": "men",
+      "title": "1987 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1988,
+      "gender": "men",
+      "title": "1988 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1989,
+      "gender": "men",
+      "title": "1989 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1990,
+      "gender": "men",
+      "title": "1990 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1991,
+      "gender": "men",
+      "title": "1991 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1992,
+      "gender": "men",
+      "title": "1992 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1993,
+      "gender": "men",
+      "title": "1993 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1994,
+      "gender": "men",
+      "title": "1994 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1995,
+      "gender": "men",
+      "title": "1995 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1996,
+      "gender": "men",
+      "title": "1996 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1997,
+      "gender": "men",
+      "title": "1997 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1998,
+      "gender": "men",
+      "title": "1998 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 1999,
+      "gender": "men",
+      "title": "1999 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 2000,
+      "gender": "men",
+      "title": "2000 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 2001,
+      "gender": "men",
+      "title": "2001 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 2002,
+      "gender": "men",
+      "title": "2002 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 2003,
+      "gender": "men",
+      "title": "2003 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 2004,
+      "gender": "men",
+      "title": "2004 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 2005,
+      "gender": "men",
+      "title": "2005 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 2006,
+      "gender": "men",
+      "title": "2006 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 2007,
+      "gender": "men",
+      "title": "2007 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 2008,
+      "gender": "men",
+      "title": "2008 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "year": 2009,
+      "gender": "men",
+      "title": "2009 Li\u00e8ge\u2013Bastogne\u2013Li\u00e8ge",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1900,
+      "gender": "men",
+      "title": "1900 Giro di Lombardia",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1901,
+      "gender": "men",
+      "title": "1901 Giro di Lombardia",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1902,
+      "gender": "men",
+      "title": "1902 Giro di Lombardia",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1903,
+      "gender": "men",
+      "title": "1903 Giro di Lombardia",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1904,
+      "gender": "men",
+      "title": "1904 Giro di Lombardia",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1905,
+      "gender": "men",
+      "title": "1905 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1906,
+      "gender": "men",
+      "title": "1906 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1907,
+      "gender": "men",
+      "title": "1907 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1908,
+      "gender": "men",
+      "title": "1908 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1909,
+      "gender": "men",
+      "title": "1909 Giro di Lombardia",
+      "exists": true,
+      "rows": 5,
+      "table_rows": "5"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1910,
+      "gender": "men",
+      "title": "1910 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1911,
+      "gender": "men",
+      "title": "1911 Giro di Lombardia",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1912,
+      "gender": "men",
+      "title": "1912 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1913,
+      "gender": "men",
+      "title": "1913 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1914,
+      "gender": "men",
+      "title": "1914 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1915,
+      "gender": "men",
+      "title": "1915 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1916,
+      "gender": "men",
+      "title": "1916 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1917,
+      "gender": "men",
+      "title": "1917 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1918,
+      "gender": "men",
+      "title": "1918 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1919,
+      "gender": "men",
+      "title": "1919 Giro di Lombardia",
+      "exists": true,
+      "rows": 8,
+      "table_rows": "8"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1920,
+      "gender": "men",
+      "title": "1920 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1921,
+      "gender": "men",
+      "title": "1921 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1922,
+      "gender": "men",
+      "title": "1922 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1923,
+      "gender": "men",
+      "title": "1923 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1924,
+      "gender": "men",
+      "title": "1924 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1925,
+      "gender": "men",
+      "title": "1925 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1926,
+      "gender": "men",
+      "title": "1926 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1927,
+      "gender": "men",
+      "title": "1927 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1928,
+      "gender": "men",
+      "title": "1928 Giro di Lombardia",
+      "exists": true,
+      "rows": 8,
+      "table_rows": "8"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1929,
+      "gender": "men",
+      "title": "1929 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1930,
+      "gender": "men",
+      "title": "1930 Giro di Lombardia",
+      "exists": true,
+      "rows": 7,
+      "table_rows": "7"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1931,
+      "gender": "men",
+      "title": "1931 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1932,
+      "gender": "men",
+      "title": "1932 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1933,
+      "gender": "men",
+      "title": "1933 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1934,
+      "gender": "men",
+      "title": "1934 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1935,
+      "gender": "men",
+      "title": "1935 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1936,
+      "gender": "men",
+      "title": "1936 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1937,
+      "gender": "men",
+      "title": "1937 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1938,
+      "gender": "men",
+      "title": "1938 Giro di Lombardia",
+      "exists": true,
+      "rows": 6,
+      "table_rows": "6"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1939,
+      "gender": "men",
+      "title": "1939 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1940,
+      "gender": "men",
+      "title": "1940 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1941,
+      "gender": "men",
+      "title": "1941 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1942,
+      "gender": "men",
+      "title": "1942 Giro di Lombardia",
+      "exists": true,
+      "rows": 6,
+      "table_rows": "6"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1943,
+      "gender": "men",
+      "title": "1943 Giro di Lombardia",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1944,
+      "gender": "men",
+      "title": "1944 Giro di Lombardia",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1945,
+      "gender": "men",
+      "title": "1945 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1946,
+      "gender": "men",
+      "title": "1946 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1947,
+      "gender": "men",
+      "title": "1947 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1948,
+      "gender": "men",
+      "title": "1948 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1949,
+      "gender": "men",
+      "title": "1949 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1950,
+      "gender": "men",
+      "title": "1950 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1951,
+      "gender": "men",
+      "title": "1951 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1952,
+      "gender": "men",
+      "title": "1952 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1953,
+      "gender": "men",
+      "title": "1953 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1954,
+      "gender": "men",
+      "title": "1954 Giro di Lombardia",
+      "exists": true,
+      "rows": 3,
+      "table_rows": "3"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1955,
+      "gender": "men",
+      "title": "1955 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1956,
+      "gender": "men",
+      "title": "1956 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1957,
+      "gender": "men",
+      "title": "1957 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1958,
+      "gender": "men",
+      "title": "1958 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1959,
+      "gender": "men",
+      "title": "1959 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1960,
+      "gender": "men",
+      "title": "1960 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1961,
+      "gender": "men",
+      "title": "1961 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1962,
+      "gender": "men",
+      "title": "1962 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1963,
+      "gender": "men",
+      "title": "1963 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1964,
+      "gender": "men",
+      "title": "1964 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1965,
+      "gender": "men",
+      "title": "1965 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1966,
+      "gender": "men",
+      "title": "1966 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1967,
+      "gender": "men",
+      "title": "1967 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1968,
+      "gender": "men",
+      "title": "1968 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1969,
+      "gender": "men",
+      "title": "1969 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1970,
+      "gender": "men",
+      "title": "1970 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1971,
+      "gender": "men",
+      "title": "1971 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1972,
+      "gender": "men",
+      "title": "1972 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1973,
+      "gender": "men",
+      "title": "1973 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1974,
+      "gender": "men",
+      "title": "1974 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1975,
+      "gender": "men",
+      "title": "1975 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1976,
+      "gender": "men",
+      "title": "1976 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1977,
+      "gender": "men",
+      "title": "1977 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1978,
+      "gender": "men",
+      "title": "1978 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1979,
+      "gender": "men",
+      "title": "1979 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1980,
+      "gender": "men",
+      "title": "1980 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1981,
+      "gender": "men",
+      "title": "1981 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1982,
+      "gender": "men",
+      "title": "1982 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1983,
+      "gender": "men",
+      "title": "1983 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1984,
+      "gender": "men",
+      "title": "1984 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1985,
+      "gender": "men",
+      "title": "1985 Giro di Lombardia",
+      "exists": true,
+      "rows": 9,
+      "table_rows": "9"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1986,
+      "gender": "men",
+      "title": "1986 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1987,
+      "gender": "men",
+      "title": "1987 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1988,
+      "gender": "men",
+      "title": "1988 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1989,
+      "gender": "men",
+      "title": "1989 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1990,
+      "gender": "men",
+      "title": "1990 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1991,
+      "gender": "men",
+      "title": "1991 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1992,
+      "gender": "men",
+      "title": "1992 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1993,
+      "gender": "men",
+      "title": "1993 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1994,
+      "gender": "men",
+      "title": "1994 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1995,
+      "gender": "men",
+      "title": "1995 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1996,
+      "gender": "men",
+      "title": "1996 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1997,
+      "gender": "men",
+      "title": "1997 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1998,
+      "gender": "men",
+      "title": "1998 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 1999,
+      "gender": "men",
+      "title": "1999 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 2000,
+      "gender": "men",
+      "title": "2000 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 2001,
+      "gender": "men",
+      "title": "2001 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 2002,
+      "gender": "men",
+      "title": "2002 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 2003,
+      "gender": "men",
+      "title": "2003 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 2004,
+      "gender": "men",
+      "title": "2004 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 2005,
+      "gender": "men",
+      "title": "2005 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 2006,
+      "gender": "men",
+      "title": "2006 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 2007,
+      "gender": "men",
+      "title": "2007 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 2008,
+      "gender": "men",
+      "title": "2008 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro di Lombardia",
+      "year": 2009,
+      "gender": "men",
+      "title": "2009 Giro di Lombardia",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1950,
+      "gender": "women",
+      "title": "1950 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1950,
+      "gender": "women",
+      "title": "1950 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1950,
+      "gender": "women",
+      "title": "1950 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1951,
+      "gender": "women",
+      "title": "1951 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1951,
+      "gender": "women",
+      "title": "1951 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1951,
+      "gender": "women",
+      "title": "1951 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1952,
+      "gender": "women",
+      "title": "1952 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1952,
+      "gender": "women",
+      "title": "1952 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1952,
+      "gender": "women",
+      "title": "1952 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1953,
+      "gender": "women",
+      "title": "1953 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1953,
+      "gender": "women",
+      "title": "1953 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1953,
+      "gender": "women",
+      "title": "1953 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1954,
+      "gender": "women",
+      "title": "1954 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1954,
+      "gender": "women",
+      "title": "1954 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1954,
+      "gender": "women",
+      "title": "1954 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1955,
+      "gender": "women",
+      "title": "1955 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1955,
+      "gender": "women",
+      "title": "1955 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1955,
+      "gender": "women",
+      "title": "1955 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1956,
+      "gender": "women",
+      "title": "1956 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1956,
+      "gender": "women",
+      "title": "1956 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1956,
+      "gender": "women",
+      "title": "1956 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1957,
+      "gender": "women",
+      "title": "1957 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1957,
+      "gender": "women",
+      "title": "1957 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1957,
+      "gender": "women",
+      "title": "1957 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1958,
+      "gender": "women",
+      "title": "1958 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1958,
+      "gender": "women",
+      "title": "1958 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1958,
+      "gender": "women",
+      "title": "1958 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1959,
+      "gender": "women",
+      "title": "1959 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1959,
+      "gender": "women",
+      "title": "1959 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1959,
+      "gender": "women",
+      "title": "1959 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1960,
+      "gender": "women",
+      "title": "1960 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1960,
+      "gender": "women",
+      "title": "1960 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1960,
+      "gender": "women",
+      "title": "1960 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1961,
+      "gender": "women",
+      "title": "1961 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1961,
+      "gender": "women",
+      "title": "1961 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1961,
+      "gender": "women",
+      "title": "1961 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1962,
+      "gender": "women",
+      "title": "1962 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1962,
+      "gender": "women",
+      "title": "1962 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1962,
+      "gender": "women",
+      "title": "1962 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1963,
+      "gender": "women",
+      "title": "1963 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1963,
+      "gender": "women",
+      "title": "1963 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1963,
+      "gender": "women",
+      "title": "1963 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1964,
+      "gender": "women",
+      "title": "1964 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1964,
+      "gender": "women",
+      "title": "1964 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1964,
+      "gender": "women",
+      "title": "1964 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1965,
+      "gender": "women",
+      "title": "1965 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1965,
+      "gender": "women",
+      "title": "1965 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1965,
+      "gender": "women",
+      "title": "1965 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1966,
+      "gender": "women",
+      "title": "1966 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1966,
+      "gender": "women",
+      "title": "1966 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1966,
+      "gender": "women",
+      "title": "1966 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1967,
+      "gender": "women",
+      "title": "1967 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1967,
+      "gender": "women",
+      "title": "1967 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1967,
+      "gender": "women",
+      "title": "1967 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1968,
+      "gender": "women",
+      "title": "1968 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1968,
+      "gender": "women",
+      "title": "1968 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1968,
+      "gender": "women",
+      "title": "1968 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1969,
+      "gender": "women",
+      "title": "1969 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1969,
+      "gender": "women",
+      "title": "1969 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1969,
+      "gender": "women",
+      "title": "1969 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1970,
+      "gender": "women",
+      "title": "1970 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1970,
+      "gender": "women",
+      "title": "1970 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1970,
+      "gender": "women",
+      "title": "1970 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1971,
+      "gender": "women",
+      "title": "1971 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1971,
+      "gender": "women",
+      "title": "1971 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1971,
+      "gender": "women",
+      "title": "1971 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1972,
+      "gender": "women",
+      "title": "1972 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1972,
+      "gender": "women",
+      "title": "1972 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1972,
+      "gender": "women",
+      "title": "1972 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1973,
+      "gender": "women",
+      "title": "1973 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1973,
+      "gender": "women",
+      "title": "1973 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1973,
+      "gender": "women",
+      "title": "1973 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1974,
+      "gender": "women",
+      "title": "1974 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1974,
+      "gender": "women",
+      "title": "1974 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1974,
+      "gender": "women",
+      "title": "1974 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1975,
+      "gender": "women",
+      "title": "1975 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1975,
+      "gender": "women",
+      "title": "1975 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1975,
+      "gender": "women",
+      "title": "1975 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1976,
+      "gender": "women",
+      "title": "1976 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1976,
+      "gender": "women",
+      "title": "1976 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1976,
+      "gender": "women",
+      "title": "1976 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1977,
+      "gender": "women",
+      "title": "1977 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1977,
+      "gender": "women",
+      "title": "1977 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1977,
+      "gender": "women",
+      "title": "1977 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1978,
+      "gender": "women",
+      "title": "1978 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1978,
+      "gender": "women",
+      "title": "1978 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1978,
+      "gender": "women",
+      "title": "1978 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1979,
+      "gender": "women",
+      "title": "1979 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1979,
+      "gender": "women",
+      "title": "1979 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1979,
+      "gender": "women",
+      "title": "1979 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1980,
+      "gender": "women",
+      "title": "1980 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1980,
+      "gender": "women",
+      "title": "1980 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1980,
+      "gender": "women",
+      "title": "1980 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1981,
+      "gender": "women",
+      "title": "1981 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1981,
+      "gender": "women",
+      "title": "1981 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1981,
+      "gender": "women",
+      "title": "1981 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1982,
+      "gender": "women",
+      "title": "1982 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1982,
+      "gender": "women",
+      "title": "1982 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1982,
+      "gender": "women",
+      "title": "1982 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1983,
+      "gender": "women",
+      "title": "1983 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1983,
+      "gender": "women",
+      "title": "1983 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1983,
+      "gender": "women",
+      "title": "1983 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1984,
+      "gender": "women",
+      "title": "1984 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1984,
+      "gender": "women",
+      "title": "1984 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1984,
+      "gender": "women",
+      "title": "1984 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1985,
+      "gender": "women",
+      "title": "1985 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1985,
+      "gender": "women",
+      "title": "1985 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1985,
+      "gender": "women",
+      "title": "1985 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1986,
+      "gender": "women",
+      "title": "1986 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1986,
+      "gender": "women",
+      "title": "1986 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1986,
+      "gender": "women",
+      "title": "1986 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1987,
+      "gender": "women",
+      "title": "1987 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1987,
+      "gender": "women",
+      "title": "1987 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1987,
+      "gender": "women",
+      "title": "1987 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1988,
+      "gender": "women",
+      "title": "1988 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1988,
+      "gender": "women",
+      "title": "1988 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1988,
+      "gender": "women",
+      "title": "1988 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1989,
+      "gender": "women",
+      "title": "1989 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1989,
+      "gender": "women",
+      "title": "1989 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1989,
+      "gender": "women",
+      "title": "1989 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1990,
+      "gender": "women",
+      "title": "1990 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1990,
+      "gender": "women",
+      "title": "1990 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1990,
+      "gender": "women",
+      "title": "1990 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1991,
+      "gender": "women",
+      "title": "1991 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1991,
+      "gender": "women",
+      "title": "1991 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1991,
+      "gender": "women",
+      "title": "1991 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1992,
+      "gender": "women",
+      "title": "1992 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1992,
+      "gender": "women",
+      "title": "1992 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1992,
+      "gender": "women",
+      "title": "1992 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1993,
+      "gender": "women",
+      "title": "1993 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1993,
+      "gender": "women",
+      "title": "1993 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1993,
+      "gender": "women",
+      "title": "1993 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1994,
+      "gender": "women",
+      "title": "1994 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1994,
+      "gender": "women",
+      "title": "1994 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1994,
+      "gender": "women",
+      "title": "1994 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1995,
+      "gender": "women",
+      "title": "1995 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1995,
+      "gender": "women",
+      "title": "1995 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1995,
+      "gender": "women",
+      "title": "1995 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1996,
+      "gender": "women",
+      "title": "1996 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1996,
+      "gender": "women",
+      "title": "1996 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1996,
+      "gender": "women",
+      "title": "1996 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1997,
+      "gender": "women",
+      "title": "1997 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1997,
+      "gender": "women",
+      "title": "1997 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1997,
+      "gender": "women",
+      "title": "1997 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1998,
+      "gender": "women",
+      "title": "1998 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1998,
+      "gender": "women",
+      "title": "1998 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1998,
+      "gender": "women",
+      "title": "1998 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1999,
+      "gender": "women",
+      "title": "1999 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1999,
+      "gender": "women",
+      "title": "1999 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 1999,
+      "gender": "women",
+      "title": "1999 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2000,
+      "gender": "women",
+      "title": "2000 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2000,
+      "gender": "women",
+      "title": "2000 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2000,
+      "gender": "women",
+      "title": "2000 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2001,
+      "gender": "women",
+      "title": "2001 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2001,
+      "gender": "women",
+      "title": "2001 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2001,
+      "gender": "women",
+      "title": "2001 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2002,
+      "gender": "women",
+      "title": "2002 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2002,
+      "gender": "women",
+      "title": "2002 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2002,
+      "gender": "women",
+      "title": "2002 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2003,
+      "gender": "women",
+      "title": "2003 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2003,
+      "gender": "women",
+      "title": "2003 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2003,
+      "gender": "women",
+      "title": "2003 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2004,
+      "gender": "women",
+      "title": "2004 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2004,
+      "gender": "women",
+      "title": "2004 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2004,
+      "gender": "women",
+      "title": "2004 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2005,
+      "gender": "women",
+      "title": "2005 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2005,
+      "gender": "women",
+      "title": "2005 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2005,
+      "gender": "women",
+      "title": "2005 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2006,
+      "gender": "women",
+      "title": "2006 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2006,
+      "gender": "women",
+      "title": "2006 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2006,
+      "gender": "women",
+      "title": "2006 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2007,
+      "gender": "women",
+      "title": "2007 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2007,
+      "gender": "women",
+      "title": "2007 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2007,
+      "gender": "women",
+      "title": "2007 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2008,
+      "gender": "women",
+      "title": "2008 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2008,
+      "gender": "women",
+      "title": "2008 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2008,
+      "gender": "women",
+      "title": "2008 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2009,
+      "gender": "women",
+      "title": "2009 Tour of Flanders for Women",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2009,
+      "gender": "women",
+      "title": "2009 Tour of Flanders (women)",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Tour of Flanders (women)",
+      "year": 2009,
+      "gender": "women",
+      "title": "2009 Women's Tour of Flanders",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1950,
+      "gender": "women",
+      "title": "1950 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1951,
+      "gender": "women",
+      "title": "1951 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1952,
+      "gender": "women",
+      "title": "1952 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1953,
+      "gender": "women",
+      "title": "1953 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1954,
+      "gender": "women",
+      "title": "1954 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1955,
+      "gender": "women",
+      "title": "1955 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1956,
+      "gender": "women",
+      "title": "1956 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1957,
+      "gender": "women",
+      "title": "1957 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1958,
+      "gender": "women",
+      "title": "1958 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1959,
+      "gender": "women",
+      "title": "1959 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1960,
+      "gender": "women",
+      "title": "1960 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1961,
+      "gender": "women",
+      "title": "1961 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1962,
+      "gender": "women",
+      "title": "1962 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1963,
+      "gender": "women",
+      "title": "1963 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1964,
+      "gender": "women",
+      "title": "1964 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1965,
+      "gender": "women",
+      "title": "1965 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1966,
+      "gender": "women",
+      "title": "1966 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1967,
+      "gender": "women",
+      "title": "1967 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1968,
+      "gender": "women",
+      "title": "1968 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1969,
+      "gender": "women",
+      "title": "1969 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1970,
+      "gender": "women",
+      "title": "1970 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1971,
+      "gender": "women",
+      "title": "1971 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1972,
+      "gender": "women",
+      "title": "1972 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1973,
+      "gender": "women",
+      "title": "1973 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1974,
+      "gender": "women",
+      "title": "1974 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1975,
+      "gender": "women",
+      "title": "1975 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1976,
+      "gender": "women",
+      "title": "1976 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1977,
+      "gender": "women",
+      "title": "1977 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1978,
+      "gender": "women",
+      "title": "1978 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1979,
+      "gender": "women",
+      "title": "1979 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1980,
+      "gender": "women",
+      "title": "1980 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1981,
+      "gender": "women",
+      "title": "1981 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1982,
+      "gender": "women",
+      "title": "1982 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1983,
+      "gender": "women",
+      "title": "1983 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1984,
+      "gender": "women",
+      "title": "1984 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1985,
+      "gender": "women",
+      "title": "1985 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1986,
+      "gender": "women",
+      "title": "1986 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1987,
+      "gender": "women",
+      "title": "1987 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1988,
+      "gender": "women",
+      "title": "1988 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1989,
+      "gender": "women",
+      "title": "1989 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1990,
+      "gender": "women",
+      "title": "1990 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1991,
+      "gender": "women",
+      "title": "1991 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1992,
+      "gender": "women",
+      "title": "1992 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1993,
+      "gender": "women",
+      "title": "1993 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1994,
+      "gender": "women",
+      "title": "1994 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1995,
+      "gender": "women",
+      "title": "1995 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1996,
+      "gender": "women",
+      "title": "1996 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1997,
+      "gender": "women",
+      "title": "1997 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1998,
+      "gender": "women",
+      "title": "1998 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 1999,
+      "gender": "women",
+      "title": "1999 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 2000,
+      "gender": "women",
+      "title": "2000 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 2001,
+      "gender": "women",
+      "title": "2001 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 2002,
+      "gender": "women",
+      "title": "2002 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 2003,
+      "gender": "women",
+      "title": "2003 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 2004,
+      "gender": "women",
+      "title": "2004 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 2005,
+      "gender": "women",
+      "title": "2005 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 2006,
+      "gender": "women",
+      "title": "2006 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 2007,
+      "gender": "women",
+      "title": "2007 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 2008,
+      "gender": "women",
+      "title": "2008 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "World Championships \u2013 Women's road race",
+      "year": 2009,
+      "gender": "women",
+      "title": "2009 UCI Road World Championships \u2013 Women's road race",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1950,
+      "gender": "women",
+      "title": "1950 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1951,
+      "gender": "women",
+      "title": "1951 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1952,
+      "gender": "women",
+      "title": "1952 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1953,
+      "gender": "women",
+      "title": "1953 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1954,
+      "gender": "women",
+      "title": "1954 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1955,
+      "gender": "women",
+      "title": "1955 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1956,
+      "gender": "women",
+      "title": "1956 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1957,
+      "gender": "women",
+      "title": "1957 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1958,
+      "gender": "women",
+      "title": "1958 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1959,
+      "gender": "women",
+      "title": "1959 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1960,
+      "gender": "women",
+      "title": "1960 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1961,
+      "gender": "women",
+      "title": "1961 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1962,
+      "gender": "women",
+      "title": "1962 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1963,
+      "gender": "women",
+      "title": "1963 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1964,
+      "gender": "women",
+      "title": "1964 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1965,
+      "gender": "women",
+      "title": "1965 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1966,
+      "gender": "women",
+      "title": "1966 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1967,
+      "gender": "women",
+      "title": "1967 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1968,
+      "gender": "women",
+      "title": "1968 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1969,
+      "gender": "women",
+      "title": "1969 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1970,
+      "gender": "women",
+      "title": "1970 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1971,
+      "gender": "women",
+      "title": "1971 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1972,
+      "gender": "women",
+      "title": "1972 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1973,
+      "gender": "women",
+      "title": "1973 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1974,
+      "gender": "women",
+      "title": "1974 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1975,
+      "gender": "women",
+      "title": "1975 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1976,
+      "gender": "women",
+      "title": "1976 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1977,
+      "gender": "women",
+      "title": "1977 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1978,
+      "gender": "women",
+      "title": "1978 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1979,
+      "gender": "women",
+      "title": "1979 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1980,
+      "gender": "women",
+      "title": "1980 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1981,
+      "gender": "women",
+      "title": "1981 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1982,
+      "gender": "women",
+      "title": "1982 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1983,
+      "gender": "women",
+      "title": "1983 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1984,
+      "gender": "women",
+      "title": "1984 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1985,
+      "gender": "women",
+      "title": "1985 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1986,
+      "gender": "women",
+      "title": "1986 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1987,
+      "gender": "women",
+      "title": "1987 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1988,
+      "gender": "women",
+      "title": "1988 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1989,
+      "gender": "women",
+      "title": "1989 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1990,
+      "gender": "women",
+      "title": "1990 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1991,
+      "gender": "women",
+      "title": "1991 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1992,
+      "gender": "women",
+      "title": "1992 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1993,
+      "gender": "women",
+      "title": "1993 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1994,
+      "gender": "women",
+      "title": "1994 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1995,
+      "gender": "women",
+      "title": "1995 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1996,
+      "gender": "women",
+      "title": "1996 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1997,
+      "gender": "women",
+      "title": "1997 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1998,
+      "gender": "women",
+      "title": "1998 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 1999,
+      "gender": "women",
+      "title": "1999 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 2000,
+      "gender": "women",
+      "title": "2000 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 2001,
+      "gender": "women",
+      "title": "2001 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 2002,
+      "gender": "women",
+      "title": "2002 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 2003,
+      "gender": "women",
+      "title": "2003 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 2004,
+      "gender": "women",
+      "title": "2004 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 2005,
+      "gender": "women",
+      "title": "2005 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 2006,
+      "gender": "women",
+      "title": "2006 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 2007,
+      "gender": "women",
+      "title": "2007 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 0,
+      "table_rows": "0"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 2008,
+      "gender": "women",
+      "title": "2008 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 10,
+      "table_rows": "10"
+    },
+    {
+      "race": "Giro d'Italia Femminile",
+      "year": 2009,
+      "gender": "women",
+      "title": "2009 Giro d'Italia Femminile",
+      "exists": true,
+      "rows": 9,
+      "table_rows": "9"
+    }
+  ]
+}

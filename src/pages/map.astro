@@ -2,13 +2,11 @@
 import Base from '../layouts/Base.astro';
 import 'leaflet/dist/leaflet.css';
 import centroids from '../../data/derived/route-centroids.json';
-import { slugify } from '../lib/corpus';
-import { FAMILIES, raceFamily } from '../lib/race-colours';
 
-// R3's second page family, now on a real basemap. One dot per route in the
-// deposit — a census, not the 203-route sample the charts use. A dot is the
-// centre of a route's trace, not the route itself; the line lives on the
-// route's own edition page.
+// R3's map family, rebuilt around the routes themselves. At world zoom the page
+// shows where racing concentrates (a 0.05 deg density raster); from continental
+// zoom it draws the DT-017 lines; from city zoom it loads the full compact line
+// for the region in view, with the route's own facts in a popup.
 
 interface Point {
   id: string;
@@ -19,96 +17,84 @@ interface Point {
   s: string;
 }
 
-const points = (centroids as Point[]).map((p) => ({
-  ...p,
-  slug: slugify(p.id),
-  f: raceFamily(p.id),
-}));
-
-const counts = new Map<string, number>();
-for (const p of points) counts.set(p.f, (counts.get(p.f) ?? 0) + 1);
-const legend = FAMILIES.map((family) => ({ ...family, n: counts.get(family.key) ?? 0 })).filter(
-  (family) => family.n > 0,
-);
-const coloured = points.length - (counts.get('other') ?? 0);
-
-const lats = points.map((p) => p.lat);
-const lons = points.map((p) => p.lon);
+const points = centroids as Point[];
 const seasons = [...new Set(points.map((p) => p.s))].filter(Boolean).sort();
 const totalKm = Math.round(points.reduce((acc, p) => acc + p.km, 0));
-const longRoutes = points.filter((p) => p.km >= 200).length;
 const inEurope = points.filter(
   (p) => p.lon >= -12 && p.lon <= 32 && p.lat >= 34 && p.lat <= 62,
 ).length;
 const outsideEurope = points.length - inEurope;
-
-// One copy of the points: 8,092 inlined twice would double the page for nothing.
-const payload = JSON.stringify(points).replace(/</g, '\\u003c');
-const familyPayload = JSON.stringify(FAMILIES).replace(/</g, '\\u003c');
+const longRoutes = points.filter((p) => p.km >= 200).length;
 ---
 
 <Base
   title="Map"
-  description="Every route in the GPX deposit on an OpenStreetMap basemap: 8,092 professional race routes, 2017–2023, drawn at their trace centroids and coloured by race."
+  description="8,092 professional race routes, 2017–2023, drawn on a topographical basemap: density at world zoom, real GPX lines at continental and city zoom."
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Map · the whole deposit on a real basemap</p>
-      <h1>Where the races actually are, and how to zoom in.</h1>
+      <p class="eyebrow">Map · the whole deposit, on the ground</p>
+      <h1>Where the racing actually goes.</h1>
       <p class="lede">
-        {points.length.toLocaleString('en-GB')} routes from the deposit, each drawn as a single point at the
-        centre of its trace: {totalKm.toLocaleString('en-GB')} km of racing across {seasons.length} seasons,
-        zoned from the world down to a single town. {inEurope.toLocaleString('en-GB')} of the routes are
-        European and {outsideEurope.toLocaleString('en-GB')} are not. Switch the basemap to OpenTopoMap for
-        contour lines and major roads under the dots, and use the colours to find the three grand tours and
-        the five monuments.
+        {points.length.toLocaleString('en-GB')} routes, {totalKm.toLocaleString('en-GB')} km of
+        racing across {seasons.length} seasons. At world zoom the map shows density — how many
+        distinct routes pass through a cell. Zoom in and the routes themselves appear, drawn from
+        the deposit's GPX traces on OpenTopoMap's relief.
       </p>
     </header>
   </div>
 
-  <section class="section">
+  <section class="section map-section">
     <div class="wrap">
       <figure class="chart-frame map-figure">
+        <div class="map-toolbar">
+          <label class="map-control">
+            <span>Season</span>
+            <select id="map-season">
+              <option value="all">All seasons</option>
+              {seasons.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </label>
+          <span class="map-hint" id="map-hint">
+            Density at world zoom · routes from zoom 6 · full lines from zoom 10
+          </span>
+        </div>
         <div
           id="route-map"
           class="map-canvas"
           role="region"
-          aria-label={`Interactive map of ${points.length} professional race routes, plotted at their trace centroids, with the Tour de France, Giro d'Italia, Vuelta a España and the five monuments coloured and every other route in grey.`}
+          aria-label={`Interactive topographical map of ${points.length} professional race routes, 2017 to 2023, with a density overlay at world zoom and route lines at closer zooms.`}
         ></div>
         <figcaption class="map-foot">
-          <ul class="legend" aria-label="Race colours">
-            {legend.map((family) => (
-              <li>
-                <span class="swatch" style={`background:${family.hex}`} aria-hidden="true"></span>
-                <b>{family.label}</b>
-                <span class="count">
-                  {family.n.toLocaleString('en-GB')} route{family.n === 1 ? '' : 's'}
-                </span>
-                <span class="note">{family.note}</span>
-              </li>
+          <div class="season-legend" aria-label="Season colours">
+            {seasons.map((s) => (
+              <span><i class={`season-${s}`} aria-hidden="true"></i>{s}</span>
             ))}
-          </ul>
+          </div>
           <p class="annotation-muted">
-            {coloured.toLocaleString('en-GB')} of {points.length.toLocaleString('en-GB')} dots are coloured;
-            the rest are the muted grey. The colours are editorial labels for eight races — a way to find them
-            among the field — not a data claim about the event.
+            The density layer counts <b>distinct routes</b> touching each 0.05° cell (about 5 km),
+            not kilometres ridden and not riders. The raster is drawn from those same counts
+            (<b>DT-021</b>), so one screen pixel at world zoom covers several cells.
+            {longRoutes.toLocaleString('en-GB')} routes are
+            200 km or longer; {inEurope.toLocaleString('en-GB')} are European and {outsideEurope.toLocaleString('en-GB')}
+            {' '}are not. Two of the 8,092 deposited routes have no drawable trace and appear only in
+            the census.
           </p>
         </figcaption>
       </figure>
 
       <p class="annotation-muted">
         Source: Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI
-        10.6084/m9.figshare.24566542 (CC BY 4.0). Table: DT-016, one row per route, hash-verified by the
-        release gate. Points are the arithmetic mean of each trace's coordinates: a route that starts and
-        finishes in the same town sits at that town, and a point-to-point stage sits somewhere along its own
-        line. Basemap tiles are fetched from OpenStreetMap and OpenTopoMap when the page is viewed; they are
-        not stored with the site.
+        10.6084/m9.figshare.24566542 (CC BY 4.0). Lines: DT-017, the tolerance-tested census
+        (median deviation 0.0384 km, maximum 0.2226 km, zero failures). Density: computed from the
+        same traced lines at 0.05°. Basemaps: OpenStreetMap contributors and OpenTopoMap (CC BY-SA).
       </p>
 
       <noscript>
         <p class="prose">
-          This map needs JavaScript to draw its tiles and dots. The same corpus is readable as a table on the{' '}
-          <a href="/atlas/">atlas</a>, and every route is listed on the <a href="/races/">race pages</a>.
+          The map needs JavaScript to draw its tiles and lines. The same corpus is listed in the
+          <a href="/appendix/corpus/">corpus appendix</a> and every route is on a
+          <a href="/races/">race page</a>.
         </p>
       </noscript>
     </div>
@@ -117,24 +103,21 @@ const familyPayload = JSON.stringify(FAMILIES).replace(/</g, '\\u003c');
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>What this map does and does not claim</h2>
+        <h2>What the map claims</h2>
       </div>
       <div class="prose">
         <p>
-          It claims coverage: every readable route in the deposit is here, {seasons[0]}–{seasons[seasons.length - 1]},
-          and {longRoutes.toLocaleString('en-GB')} of them are 200 km or longer (drawn slightly larger). It does
-          not claim that the map is the sport: the deposit is a research dataset of professional races, so the
-          empty parts of Europe are empty of <i>sampled races</i>, not of cycling.
+          It claims coverage of the deposit: every readable route is drawn, from the 2017 season to
+          2023. It does not claim that this is the sport. The deposit is a research corpus of
+          professional races, so an empty region is empty of <i>sampled races</i>, not of cycling.
+          The density layer is a count of routes per cell, which is why a single grand tour crossing
+          a cell adds one route and a one-day race that loops inside it adds one too.
         </p>
         <p>
-          The dots are route centres, not route shapes — zooming separates dots that overlap at world extent,
-          it does not reveal a course. Drawing 8,092 traces on one page would produce a smear; a route's own
-          edition page carries its measured line and the R2 deviation that line earned.
-        </p>
-        <p>
-          The basemap is not ours: OpenStreetMap and OpenTopoMap draw it, both are attributed under the map,
-          and the contours and roads are theirs rather than a measurement of the course. If a tile service is
-          slow or unavailable, the dots still plot but the ground under them does not.
+          Line colour is the season, not the race. The line under the cursor at city zoom is the
+          measured DT-017 line, and its popup repeats the distance, ascent and season held for that
+          route. Tiles are fetched from OpenTopoMap and OpenStreetMap when the page is viewed; they
+          are not stored with the site.
         </p>
       </div>
     </div>
@@ -143,53 +126,38 @@ const familyPayload = JSON.stringify(FAMILIES).replace(/</g, '\\u003c');
   <div class="wrap">
     <div class="next">
       <span class="label">Next</span>
-      <a href="/atlas/">The same corpus as a table →</a>
+      <a href="/races/">The races behind these lines →</a>
     </div>
   </div>
 
-  <script type="application/json" id="map-points" set:html={payload}></script>
-  <script type="application/json" id="map-families" set:html={familyPayload}></script>
   <script>
     import L from 'leaflet';
 
-    interface MapPoint {
-      id: string;
-      lat: number;
-      lon: number;
-      km: number;
-      m: number;
-      s: string;
-      slug: string;
-      f: string;
-    }
-    interface MapFamily {
-      key: string;
-      label: string;
-      hex: string;
-      note: string;
-    }
-
-    const read = <T,>(id: string, fallback: T): T => {
-      const node = document.getElementById(id);
-      try {
-        return node?.textContent ? (JSON.parse(node.textContent) as T) : fallback;
-      } catch {
-        return fallback;
-      }
+    // A visible ramp on green/brown relief: amber through magenta to navy.
+    const SEASON_COLOURS: Record<string, string> = {
+      '2017': '#ffb703',
+      '2018': '#fb8500',
+      '2019': '#e63946',
+      '2020': '#b5179e',
+      '2021': '#7209b7',
+      '2022': '#3a0ca3',
+      '2023': '#14213d',
     };
-
-    const points = read<MapPoint[]>('map-points', []);
-    const families = read<MapFamily[]>('map-families', []);
-    const colour = new Map(families.map((f) => [f.key, f.hex]));
+    const colourFor = (season: number | string) => SEASON_COLOURS[String(season)] ?? '#0071e3';
 
     const container = document.getElementById('route-map');
-    if (container && points.length) {
+    const seasonSelect = document.getElementById('map-season') as HTMLSelectElement | null;
+    const hint = document.getElementById('map-hint');
+    const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+
+    if (container) {
       const map = L.map(container, {
         minZoom: 2,
-        maxZoom: 13,
+        maxZoom: 14,
         worldCopyJump: true,
         scrollWheelZoom: true,
-      }).setView([26, 8], 2);
+        preferCanvas: true,
+      }).setView([47, 8], 3);
 
       const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -201,103 +169,263 @@ const familyPayload = JSON.stringify(FAMILIES).replace(/</g, '\\u003c');
         attribution:
           '&copy; OpenStreetMap contributors, SRTM · &copy; <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)',
       });
-      osm.addTo(map);
+      topo.addTo(map);
 
-      L.control
-        .layers({ OpenStreetMap: osm, 'OpenTopoMap · contours and roads': topo }, {}, { collapsed: true })
-        .addTo(map);
+      // Density is a world-zoom layer: past z6 the same raster is scaled up until
+      // its cells stop meaning anything, so it is swapped out for the line layers.
+      const density = L.imageOverlay('/data/map/density.png', [[-85.0511, -180], [85.0511, 180]], {
+        opacity: 0.9,
+        interactive: false,
+        className: 'density-overlay',
+      }).addTo(map);
+      const syncDensity = () => {
+        const zoom = map.getZoom();
+        if (zoom >= 6 && map.hasLayer(density)) density.remove();
+        else if (zoom < 6 && !map.hasLayer(density)) density.addTo(map);
+      };
+      map.on('zoomend', syncDensity);
+
+      L.control.layers({ OpenTopoMap: topo, OpenStreetMap: osm }, { 'Route density': density }, { collapsed: true }).addTo(map);
       L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
 
-      const renderer = L.canvas({ padding: 0.4 });
-      const escape = (text: string) =>
-        text.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch] ?? ch);
+      const canvas = document.createElement('canvas');
+      canvas.className = 'overview-canvas';
+      map.getContainer().appendChild(canvas);
+      const ctx = canvas.getContext('2d')!;
 
-      const markers = new Map<string, L.CircleMarker>();
-      for (const p of points) {
-        const marker = L.circleMarker([p.lat, p.lon], {
-          renderer,
-          radius: p.km >= 200 ? 3.2 : 2.1,
-          stroke: false,
-          fillColor: colour.get(p.f) ?? '#7f8b99',
-          fillOpacity: p.f === 'other' ? 0.38 : 0.9,
-        });
-        marker.bindPopup(
-          `<b>${escape(p.id)}</b><br>${p.km.toFixed(1)} km · ${Math.round(p.m).toLocaleString('en-GB')} m ascent<br><span style="opacity:.65">${escape(p.s)}</span>`,
-        );
-        marker.addTo(map);
-        markers.set(p.slug, marker);
-      }
+      type Line = [number, number][];
+      let overview: Record<string, Line> = {};
+      let overviewLoaded = false;
+      let activeSeason = 'all';
+      let frame = 0;
 
-      // Edition pages link here as /map/#r-<route>: zoom to that dot and name it.
-      const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
-      const target = markers.get(hash);
-      const point = points.find((p) => p.slug === hash);
-      if (target && point) {
-        map.setView([point.lat, point.lon], 9);
-        target.setRadius(7);
-        target.setStyle({ fillColor: '#ffffff', fillOpacity: 1 });
-        target.bringToFront();
-        target.openPopup();
-      }
+      const sizeCanvas = () => {
+        const size = map.getSize();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = size.x * dpr;
+        canvas.height = size.y * dpr;
+        canvas.style.width = `${size.x}px`;
+        canvas.style.height = `${size.y}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const redraw = () => {
+        frame = 0;
+        const zoom = map.getZoom();
+        const size = map.getSize();
+        ctx.clearRect(0, 0, size.x, size.y);
+        if (!overviewLoaded || zoom < 6 || zoom >= 10) return;
+
+        const pad = 40;
+        const bounds = map.getBounds().pad(0.1);
+        const weight = zoom >= 9 ? 1.8 : zoom >= 7 ? 1.25 : 0.9;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (const [slug, line] of Object.entries(overview)) {
+          if (line.length < 2) continue;
+          const [lat0, lon0] = line[0];
+          if (!bounds.contains([lat0, lon0])) {
+            const [lat1, lon1] = line[line.length - 1];
+            if (!bounds.contains([lat1, lon1])) continue;
+          }
+          const season = slugSeason.get(slug);
+          if (activeSeason !== 'all' && String(season) !== activeSeason) continue;
+          ctx.beginPath();
+          for (let i = 0; i < line.length; i++) {
+            const p = map.latLngToContainerPoint([line[i][0], line[i][1]]);
+            if (p.x < -pad || p.y < -pad || p.x > size.x + pad || p.y > size.y + pad) continue;
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = colourFor(season ?? '');
+          ctx.globalAlpha = 0.75;
+          ctx.lineWidth = weight;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      };
+
+      const schedule = () => {
+        if (!frame) frame = requestAnimationFrame(redraw);
+      };
+
+      const slugSeason = new Map<string, number>();
+
+      const loadOverview = async () => {
+        if (overviewLoaded) return;
+        overviewLoaded = true;
+        try {
+          const response = await fetch('/data/map/overview.json');
+          overview = await response.json();
+          // Season is not repeated per line: it is read from the route name prefix.
+          for (const slug of Object.keys(overview)) {
+            const match = slug.match(/^(20\d{2})-/);
+            if (match) slugSeason.set(slug, Number(match[1]));
+          }
+          schedule();
+        } catch {
+          overviewLoaded = false;
+        }
+      };
+
+      map.on('move zoom resize', () => {
+        sizeCanvas();
+        schedule();
+      });
+      sizeCanvas();
+
+      // Regional chunks at city zoom: metadata and the full compact line.
+      type RegionRoute = { k: number; m: number; y: number; p: Line };
+      const loadedRegions = new Set<string>();
+      const regionLines = new Map<string, L.Polyline>();
+      // One canvas for every regional line: a renderer per polyline allocates a
+      // canvas per route and stalls the page on a dense region.
+      const regionRenderer = L.canvas({ padding: 0.3 });
+      let lookup: Record<string, string> | null = null;
+
+      const regionKey = (lat: number, lon: number) =>
+        `r${Math.floor((lat + 90) / 5)}_${Math.floor((lon + 180) / 5)}`;
+
+      const drawRegion = (_key: string, routes: Record<string, RegionRoute>) => {
+        for (const [slug, route] of Object.entries(routes)) {
+          if (activeSeason !== 'all' && String(route.y) !== activeSeason) continue;
+          if (regionLines.has(slug)) continue;
+          const line = L.polyline(route.p, {
+            color: colourFor(route.y),
+            weight: 1.8,
+            opacity: 0.5,
+            renderer: regionRenderer,
+          });
+          const name = slug.replace(/^20\d{2}-/, '').replace(/-/g, ' ');
+          line.bindPopup(
+            `<b>${name}</b><br>${route.k} km · ${route.m.toLocaleString('en-GB')} m ascent<br><span style="opacity:.6">${route.y}</span>`,
+          );
+          line.addTo(map);
+          regionLines.set(slug, line);
+        }
+      };
+
+      const loadRegions = async () => {
+        if (map.getZoom() < 10) return;
+        const bounds = map.getBounds();
+        const keys = new Set<string>();
+        for (let lat = Math.floor(bounds.getSouth() / 5) * 5; lat <= bounds.getNorth(); lat += 5) {
+          for (let lon = Math.floor(bounds.getWest() / 5) * 5; lon <= bounds.getEast(); lon += 5) {
+            keys.add(regionKey(lat, lon));
+          }
+        }
+        for (const key of keys) {
+          if (loadedRegions.has(key)) continue;
+          loadedRegions.add(key);
+          try {
+            const response = await fetch(`/data/map/routes/${key}.json`);
+            if (!response.ok) continue;
+            drawRegion(key, await response.json());
+          } catch {
+            loadedRegions.delete(key);
+          }
+        }
+      };
+
+      const openDeepLink = async () => {
+        if (!hash.startsWith('r-')) return;
+        const slug = hash.slice(2);
+        try {
+          const table: Record<string, string> =
+            lookup ?? (await (await fetch('/data/map/lookup.json')).json());
+          lookup = table;
+          const key = table[slug];
+          if (!key) return;
+          const routes: Record<string, RegionRoute> = await (await fetch(`/data/map/routes/${key}.json`)).json();
+          const route = routes[slug] ?? Object.values(routes)[0];
+          if (!route) return;
+          L.polyline(route.p, { color: '#0071e3', weight: 5, opacity: 1 }).addTo(map);
+          const middle = route.p[Math.floor(route.p.length / 2)];
+          map.setView([middle[0], middle[1]], 11);
+          const name = slug.replace(/^20\d{2}-/, '').replace(/-/g, ' ');
+          L.popup()
+            .setLatLng([middle[0], middle[1]])
+            .setContent(`<b>${name}</b><br>${route.k} km · ${route.m.toLocaleString('en-GB')} m ascent`)
+            .openOn(map);
+        } catch {
+          /* the map still works without the deep link */
+        }
+      };
+
+      map.on('zoomend moveend', () => {
+        if (map.getZoom() >= 6) void loadOverview();
+        if (map.getZoom() >= 10) void loadRegions();
+        if (hint) {
+          hint.textContent =
+            map.getZoom() < 6
+              ? 'Density: distinct routes per 0.05° cell'
+              : map.getZoom() < 10
+                ? 'Route lines · zoom in for the full trace and facts'
+                : 'Full traced lines · click a line for distance and ascent';
+        }
+        syncDensity();
+      });
+
+      seasonSelect?.addEventListener('change', () => {
+        activeSeason = seasonSelect.value;
+        // Drop regional lines and refetch them under the new filter; overview
+        // redraws in place because it is one canvas.
+        for (const line of regionLines.values()) line.remove();
+        regionLines.clear();
+        loadedRegions.clear();
+        if (map.getZoom() >= 10) void loadRegions();
+        schedule();
+      });
+
+      void openDeepLink();
     }
   </script>
 </Base>
 
 <style>
-  .map-figure {
-    margin: 0;
+  .map-section { padding-top: 10px; }
+  .map-figure { margin: 0; }
+  .map-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line-soft);
   }
+  .map-control { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .map-control select {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--ink);
+  }
+  .map-hint { font-size: 11.5px; color: var(--dim); text-align: right; }
   .map-canvas {
     width: 100%;
     height: min(72vh, 640px);
-    min-height: 420px;
-    background: #0b1017;
+    min-height: 440px;
+    background: #eef1f4;
     z-index: 0;
   }
-  .map-foot {
-    border-top: 1px solid var(--line-soft);
-    padding: 16px 20px 18px;
-  }
-  .legend {
-    list-style: none;
-    margin: 0 0 12px;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 6px 18px;
-  }
-  .legend li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .legend b {
-    color: var(--ink);
-    font-weight: 500;
-  }
-  .legend .swatch {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex: 0 0 auto;
-  }
-  .legend .count {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--dim);
-    white-space: nowrap;
-  }
-  .legend .note {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--dim);
-  }
-  .map-canvas :global(.leaflet-control-attribution) {
-    font-family: var(--mono);
-    font-size: 10px;
+  .map-foot { border-top: 1px solid var(--line-soft); padding: 16px 20px 18px; }
+  .season-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 10px; font-size: 11.5px; color: var(--muted); }
+  .season-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .season-legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .season-legend .season-2017 { background: #ffb703; }
+  .season-legend .season-2018 { background: #fb8500; }
+  .season-legend .season-2019 { background: #e63946; }
+  .season-legend .season-2020 { background: #b5179e; }
+  .season-legend .season-2021 { background: #7209b7; }
+  .season-legend .season-2022 { background: #3a0ca3; }
+  .season-legend .season-2023 { background: #14213d; }
+  .overview-canvas { position: absolute; inset: 0; pointer-events: none; z-index: 350; }
+  .map-canvas :global(.leaflet-control-attribution) { font-size: 10px; }
+  @media (max-width: 620px) {
+    .map-toolbar { flex-direction: column; align-items: flex-start; }
+    .map-hint { text-align: left; }
   }
 </style>

@@ -9,17 +9,16 @@ interface Props {
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/branches/', label: 'Branches' },
-  { href: '/charts/', label: 'Charts' },
-  { href: '/atlas/', label: 'Atlas' },
-  { href: '/map/', label: 'Map' },
-  { href: '/races/', label: 'Races' },
-  { href: '/data/', label: 'Data' },
-  { href: '/method/', label: 'Method' },
-  { href: '/about/', label: 'About' },
-  { href: '/credits/', label: 'Credits' },
+  { href: '/branches/machine/', label: 'Machine' },
+  { href: '/branches/kit/', label: 'Kit' },
+  { href: '/branches/rider/', label: 'Rider' },
+  { href: '/branches/racing-events/', label: 'Racing' },
+  { href: '/branches/places-routes-touring/', label: 'Places' },
+  { href: '/branches/safety-law-harm/', label: 'Safety' },
+  { href: '/branches/culture-history/', label: 'Culture' },
+  { href: '/branches/economy-industry/', label: 'Economy' },
 ];
-const canonical = new URL(path, Astro.site ?? 'https://samurairide.com');
+const canonical = new URL(path, Astro.site ?? 'https://cyclingmeasured.com');
 ---
 
 <!doctype html>
@@ -27,11 +26,11 @@ const canonical = new URL(path, Astro.site ?? 'https://samurairide.com');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · Samurai Ride</title>
+    <title>{title.includes('Cycling, measured') ? 'Cycling, measured' : `${title} · Cycling, measured`}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#080a0d" />
+    <meta name="theme-color" content="#fbfbfd" />
     <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={`${title} · Samurai Ride`} />
+    <meta property="og:title" content={`${title} · Cycling, Measured`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
@@ -42,12 +41,12 @@ const canonical = new URL(path, Astro.site ?? 'https://samurairide.com');
 
     <header class="site-head">
       <div class="wrap nav">
-        <a class="brand" href="/">Samurai<span>·</span>Ride</a>
-        <nav class="nav-links" aria-label="Sections">
+        <a class="brand" href="/">Cycling,<span> </span>measured.</a>
+        <nav class="nav-links" aria-label="The eight branches">
           {nav.map((item) => (
             <a
               href={item.href}
-              aria-current={path === item.href || path.startsWith(item.href) ? 'page' : undefined}
+              aria-current={path.startsWith(item.href) ? 'page' : undefined}
             >{item.label}</a>
           ))}
         </nav>
@@ -60,12 +59,19 @@ const canonical = new URL(path, Astro.site ?? 'https://samurairide.com');
 
     <footer class="foot">
       <div class="wrap">
-        <p><b>Samurai Ride</b> — cycling, in numbers. Chart-first, source-first, no accounts.</p>
-        <p>
-          Release 01 · Tour history. Data: Wikipedia (CC BY-SA 4.0) and Wikidata (CC0).
-          Speeds are computed from distance and finishing time, not copied.
-        </p>
-        <p>Independent project. Not affiliated with the Tour de France, ASO or any governing body.</p>
+        <p><b>Cycling, measured.</b> — a handbook of cycling in numbers. Every figure carries its source, licence, sample and method.</p>
+        <nav class="foot-links" aria-label="More pages">
+          <a href="/races/">Races</a>
+          <a href="/map/">Map</a>
+          <a href="/charts/">Charts</a>
+          <a href="/data/">Data</a>
+          <a href="/method/">Method</a>
+          <a href="/about/">About</a>
+          <a href="/credits/">Credits</a>
+          <a href="/appendix/corpus/">Appendix</a>
+          <a href="/appendix/pre-2010/">Pre-2010</a>
+        </nav>
+        <p>Independent project. Not affiliated with the Tour de France, ASO, the UCI or any governing body. Basemaps © OpenStreetMap contributors, OpenTopoMap (CC BY-SA).</p>
       </div>
     </footer>
   </body>

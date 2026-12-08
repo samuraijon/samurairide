@@ -1,0 +1,24 @@
+{
+  "id": "DT-020",
+  "path": "data/derived/pre2010-top10.csv",
+  "recipe": "scripts/wiki_pre2010.py",
+  "inputs": [
+    {
+      "id": "SRC-014",
+      "path": "https://en.wikipedia.org/w/index.php?title=<Edition>&action=raw"
+    }
+  ],
+  "output_sha256": "b687d3946a96a414ffc67d869e9a4688278aa6e2f0c07f07b32bb0b2126a7438",
+  "rows": 4868,
+  "generated": "2026-12-08",
+  "licence": "CC BY-SA 4.0 (Wikipedia edition articles)",
+  "rules": [
+    "one row per top-ten placing, not a full finishing order: the article's Results table is the ceiling",
+    "rank 1-3 are taken from the infobox podium when the table starts at 4th (notably the women's World Championships)",
+    "men: the five monuments, 1900-2009, 491 editions with results",
+    "women: every edition article that exists - Tour of Flanders 2004-07 and 2009, World Championships 1982 and 1996-2009, Giro d'Italia Femminile 2008-09, 22 editions",
+    "team is blank on 51% of rows and nationality on 12%; a missing cell is left empty rather than inferred",
+    "coverage_rows records how many ranked rows the source table carried (usually 10, sometimes 7)",
+    "fetched through index.php?action=raw at one request per second; raw wikitext cached under .cache/wiki-pre2010/ (gitignored)"
+  ]
+}

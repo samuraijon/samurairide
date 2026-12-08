@@ -8,41 +8,29 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
       .map((line) => line.split(','))
       .find((cells) => cells[0] === 'hero')
   : undefined;
-
-// Kept deliberately short: one promise, eight branches, eleven charts, one method link.
-const charts = [
-  { id: 'CH-001', href: '/charts/speed/', title: 'Has the Tour stopped getting faster?', note: 'Winning speed against route length, 1903–2026.' },
-  { id: 'CH-002', href: '/charts/age/', title: 'How old is a Tour winner?', note: 'Ninety-eight winners, and a median that barely moves.' },
-  { id: 'CH-003', href: '/charts/winners/', title: 'How long do winners keep winning?', note: 'First title to last, for the repeat winners.' },
-  { id: 'CH-004', href: '/charts/kit-deals/', title: 'How long does a kit deal last?', note: 'A survival curve over 102 clothing contracts.' },
-  { id: 'CH-005', href: '/charts/kit-colours/', title: 'Colour of the peloton', note: 'Every recorded team-season, 2010–2026, men and women.' },
-  { id: 'CH-006', href: '/charts/speed-era/', title: 'Beyond the published plateau', note: 'What a peer-reviewed speed study leaves open.' },
-  { id: 'CH-007', href: '/charts/home-wins/', title: 'Do locals win local races?', note: '6,925 race-years, split by UCI class.' },
-  { id: 'CH-008', href: '/charts/rider-survival/', title: 'How long does a road career last?', note: '51,861 riders, with censoring drawn in.' },
-  { id: 'CH-009', href: '/charts/route-profiles/', title: 'How much does a race route climb?', note: '203 routes as elevation profiles.' },
-  { id: 'CH-010', href: '/charts/course-speed/', title: 'Does a longer race mean a slower winner?', note: 'Distance, climbing and winning speed.' },
-  { id: 'CH-011', href: '/charts/route-steepest/', title: 'What is the steepest kilometre on a route?', note: 'Every 1 km window on 201 sampled routes.' },
-];
 ---
 
 <Base
-  title="Cycling, plotted"
-  description="A chart-first handbook of cycling. Eight branches, eleven charts, every number traceable to a licensed source."
+  title="Cycling, measured"
+  description="A handbook of cycling in numbers. Eight branches, every figure traceable to a licensed source, a stated sample and a method."
 >
-  <section class="hero home-hero">
+  <section class="hero">
     <div class="wrap">
       <p class="eyebrow">A handbook of cycling, in numbers</p>
-      <h1>Cycling,<br /><em>plotted.</em></h1>
+      <h1>Cycling,<br /><em>measured.</em></h1>
       <p class="lede">
-        Eight branches, eleven charts, and one rule: if a number is on a page, the source, the licence
-        and the method are on it too. Start anywhere — the peloton's colours, a Tour winner's age, or
-        the steepest kilometre of a race you have ridden.
+        Speeds, ages, routes, colours and money — the things about cycling that can actually be
+        counted. Eight branches, one rule: if a number is on a page, the source, the licence and
+        the method are on it too. Pick a branch and start reading.
       </p>
       {heroCredit && (
         <figure class="home-figure">
           <img src="/images/branches/hero.jpg" alt="A road race peloton on a town circuit" />
           <figcaption>
-            <a href={heroCredit[4]}>{heroCredit[1]}</a> · {heroCredit[3]} · Wikimedia Commons
+            <a href={heroCredit[4]}>
+              {heroCredit[1].replace(/^File:/, '').replace(/\.(jpg|jpeg|png)$/i, '')}
+            </a>{' '}
+            · {heroCredit[3]} · Wikimedia Commons
           </figcaption>
         </figure>
       )}
@@ -52,8 +40,8 @@ const charts = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Eight branches</h2>
-        <p>The topics the handbook is built to hold. Each page says what is in it, and what is not.</p>
+        <h2>The eight branches</h2>
+        <p>Each branch holds one dataset family, its charts, and an honest list of what it cannot show yet.</p>
       </div>
       <div class="branch-grid">
         {branches.map((branch) => (
@@ -68,31 +56,10 @@ const charts = [
                   ? `${branch.held.length} held, no chart`
                   : 'nothing held yet'}
             </span>
+            <span class="branch-arrow" aria-hidden="true">→</span>
           </a>
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Eleven charts, one set of rules</h2>
-        <p>Different sources, the same discipline: source, licence, sample, method, caveat.</p>
-      </div>
-      <div class="chart-list">
-        {charts.map((chart) => (
-          <a class="chart-row" href={chart.href}>
-            <span class="chart-id">{chart.id}</span>
-            <span class="chart-title">{chart.title}</span>
-            <span class="chart-note">{chart.note}</span>
-            <span class="chart-arrow">→</span>
-          </a>
-        ))}
-      </div>
-      <p class="annotation-muted" style="margin-top:18px">
-        <a href="/charts/">All eleven, plus the thirty-one we cannot draw yet →</a>
-      </p>
     </div>
   </section>
 
@@ -107,122 +74,53 @@ const charts = [
 </Base>
 
 <style>
-  .home-hero {
-    padding-bottom: 40px;
-  }
-  .home-figure {
-    margin: 34px 0 0;
-  }
+  .home-figure { margin: 40px 0 0; }
   .home-figure img {
     width: 100%;
-    max-height: 460px;
+    max-height: 520px;
     object-fit: cover;
     display: block;
-    filter: saturate(0.92);
+    border-radius: 24px;
   }
   .home-figure figcaption {
-    font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 11.5px;
     color: var(--dim);
-    padding-top: 8px;
+    padding-top: 10px;
   }
   .branch-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1px;
-    background: var(--line-soft);
-    border: 1px solid var(--line-soft);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
   }
   .branch-tile {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      'num name'
-      'question question'
-      'tally tally';
-    gap: 8px 14px;
-    padding: 22px 22px 18px;
-    background: var(--bg);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+    padding: 22px 20px 20px;
+    border: 1px solid var(--line-soft);
+    border-radius: 20px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
     text-decoration: none;
-    min-height: 168px;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
   .branch-tile:hover {
-    background: var(--panel);
+    transform: translateY(-3px);
+    border-color: var(--line);
+    box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 18px 44px rgba(0,0,0,.09);
   }
-  .branch-num {
-    grid-area: num;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--dim);
-    padding-top: 5px;
+  .branch-num { font-size: 11px; letter-spacing: .08em; color: var(--dim); }
+  .branch-name { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.025em; margin: 8px 0 6px; }
+  .branch-question { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .branch-tally { margin-top: auto; padding-top: 18px; font-size: 11.5px; color: var(--dim); }
+  .branch-arrow { position: absolute; right: 18px; top: 18px; color: var(--dim); font-size: 16px; }
+  .tile-blocked { background: var(--panel-2); box-shadow: none; border-style: dashed; }
+  @media (max-width: 1000px) {
+    .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .branch-name {
-    grid-area: name;
-    font-family: var(--serif);
-    font-size: 1.35rem;
-  }
-  .branch-question {
-    grid-area: question;
-    color: var(--muted);
-    font-size: 14.5px;
-    line-height: 1.5;
-  }
-  .branch-tally {
-    grid-area: tally;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--dim);
-    align-self: end;
-  }
-  .tile-charts .branch-tally {
-    color: var(--accent);
-  }
-  .chart-list {
-    border-top: 1px solid var(--line-soft);
-  }
-  .chart-row {
-    display: grid;
-    grid-template-columns: 68px minmax(0, 1.2fr) minmax(0, 1fr) 24px;
-    gap: 20px;
-    align-items: baseline;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line-soft);
-    text-decoration: none;
-  }
-  .chart-row:hover .chart-title {
-    color: var(--accent);
-  }
-  .chart-id {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    color: var(--dim);
-  }
-  .chart-title {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-  }
-  .chart-note {
-    color: var(--muted);
-    font-size: 13.5px;
-  }
-  .chart-arrow {
-    color: var(--dim);
-    text-align: right;
-  }
-  @media (max-width: 720px) {
-    .chart-row {
-      grid-template-columns: 58px 1fr;
-      gap: 4px 14px;
-    }
-    .chart-note {
-      grid-column: 2;
-    }
-    .chart-arrow {
-      display: none;
-    }
+  @media (max-width: 620px) {
+    .branch-grid { grid-template-columns: 1fr; }
+    .branch-tile { min-height: 0; }
   }
 </style>

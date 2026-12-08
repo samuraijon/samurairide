@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import brandsRaw from '../../../data/derived/brand-profiles.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (ch !== '\r') field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(brandsRaw);
+const total = rows.length;
+const withCountry = rows.filter((r) => r.country && r.country.trim() !== '');
+
+const counts = new Map<string, number>();
+for (const r of withCountry) counts.set(r.country, (counts.get(r.country) ?? 0) + 1);
+const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const top = sorted.slice(0, 15);
+const rest = sorted.slice(15);
+const restCount = rest.reduce((acc, [, n]) => acc + n, 0);
+const bars = [...top, ['Rest of the world', restCount] as [string, number]];
+const max = Math.max(...bars.map(([, n]) => n));
+
+const W = 960;
+const rowH = 34;
+const top0 = 46;
+const H = top0 + bars.length * rowH + 26;
+const left = 190;
+const right = W - 92;
+const px = (n: number) => left + (n / max) * (right - left);
+
+const top3 = top.slice(0, 3).reduce((acc, [, n]) => acc + n, 0);
+const share = ((top3 / total) * 100).toFixed(0);
+const values = bars.map(([country, n]) => ({
+  label: country,
+  value: `${n} brands · ${((n / total) * 100).toFixed(1)}%`,
+}));
+---
+
+<Base
+  title="Where cycling kit brands come from"
+  description="The country of origin of 298 cycling clothing and equipment brands in the Kit Index, led by the USA, the UK and Italy."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-012 · Kit</p>
+      <h1>Kit is worn everywhere. Its brands come from a few places.</h1>
+      <p class="lede">
+        The Kit Index lists 298 brands. Nearly all of them have a country: {withCountry.length} of
+        {' '}{total}. The USA, the UK and Italy account for {share}% between them, and the top five
+        countries for more than half. What the index does not carry is where the factories are —
+        this is the address on the label, not the address of the sewing floor.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-012"
+      data-dt="DT-022"
+      data-source-id="SRC-010"
+      data-licence="owner-authored (SRC-010)"
+      data-n={total}
+      kicker={`${total} brands · ${counts.size} countries`}
+      title="Brands by country of origin"
+      source="Kit Index brand table, extracted from the owner-built encyclopedia"
+      sourceUrl="https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU"
+      licence="owner-authored (SRC-010)"
+      n={total}
+      method={`Country read from the Kit Index brand table (kit-brands.csv), one row per brand, 298 rows. The bar is a count of brands, not of revenue, employees or bikes sold. "Rest of the world" pools ${rest.length} countries with fewer than five brands each.`}
+      dataDate="2026-12-08"
+      caveat={`<b>Headquarters, not manufacturing.</b> A brand registered in the Netherlands may sew in Portugal and dye in Taiwan. The index records the country on the label; it says nothing about where the product is made, who owns the factory, or how much of the price stays there.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Brands by country: USA ${top[0][1]}, UK ${top[1][1]}, Italy ${top[2][1]}, and a long tail.`}
+      >
+        <text class="annotation-muted" x={left} y={top0 - 16}>brands in the Kit Index</text>
+        {bars.map(([country, n], i) => {
+          const y = top0 + i * rowH;
+          const isRest = country === 'Rest of the world';
+          return (
+            <g>
+              <text x={left - 14} y={y + 18} text-anchor="end" class="annotation">{country}</text>
+              <rect
+                x={left}
+                y={y + 4}
+                width={Math.max(2, px(n) - left)}
+                height="22"
+                rx="6"
+                fill="var(--accent)"
+                opacity={isRest ? 0.28 : 0.9}
+              />
+              <text x={px(n) + 10} y={y + 19} class="annotation-muted">{n}</text>
+            </g>
+          );
+        })}
+        <line class="axis" x1={left} x2={left} y1={top0 - 4} y2={H - 30} />
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A map of the label, and its limits.</h2>
+      </div>
+      <div class="prose">
+        <h3>What the count says</h3>
+        <p>
+          The English-speaking market and Italy dominate the index: the USA has {top[0][1]} brands,
+          the UK {top[1][1]}, Italy {top[2][1]}. That is partly a real industrial geography —
+          Italian and British kit houses have long histories — and partly a selection effect: an
+          English-language encyclopedia is more likely to find English-language brands.
+        </p>
+        <h3>What it cannot say</h3>
+        <p>
+          It does not measure market share. A country with 54 brands may sell less kit than a
+          country with five. Ownership is separate: only {24} of {total} brands have an owner group
+          recorded, and those groups are often not in the brand's home country.
+        </p>
+        <h3>The missing column</h3>
+        <p>
+          Manufacturing origin is not in the index. Until it is, the honest reading is "brands are
+          registered here", not "kit is made here" — and the gap is a data gap, not a finding.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/brand-age/">How old the brands are →</a>
+    </div>
+  </div>
+</Base>
