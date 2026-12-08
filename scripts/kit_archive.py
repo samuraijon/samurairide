@@ -22,20 +22,30 @@ IMG_CSV = "data/derived/kit-images.csv"
 PAL_CSV = "data/derived/kit-palettes.csv"
 
 def get(url, tries=4):
+    """Return bytes, or None. 429 is expected: upload.wikimedia.org rate-limits
+    original-file fetches well below what a crawl wants, and asks for Retry-After
+    to be honoured rather than hammered."""
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=45) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                time.sleep([2, 5, 12.5, 20][min(i, 3)])
+                if tries <= 1:
+                    return None
+                wait = e.headers.get("Retry-After")
+                try:
+                    wait = float(wait) if wait else [3, 8, 20, 40][min(i, 3)]
+                except ValueError:
+                    wait = 8
+                time.sleep(min(wait, 45))
                 continue
             if e.code in (404, 403):
                 return None
             raise
         except Exception:
-            time.sleep(2)
+            time.sleep(3)
     return None
 
 def api(params):
@@ -109,6 +119,7 @@ def main():
     if new_pal: wp.writerow(["local_path","rank","hex","share","sat","light"])
 
     kept = refused = 0
+    skips = {"no url": 0, "download failed": 0, "not an image": 0}
     for i in range(0, len(titles), 20):
         batch = titles[i:i + 20]
         d = api({"action": "query", "prop": "imageinfo", "titles": "|".join(batch),
@@ -122,22 +133,29 @@ def main():
             if not free(lic):
                 refused += 1; continue
             mime = ii.get("mime", "")
+            ext = mime.split("/")[-1].replace("jpeg", "jpg")
             if mime.startswith("image/svg") or mime in ("image/tiff",):
-                url, ext, saved = ii.get("thumburl"), "png", "thumb1400"
+                url, ext, saved = ii.get("thumburl"), "png", "render1400"
             elif ii.get("size", 0) > 2_500_000:
-                url, ext, saved = ii.get("thumburl"), (mime.split("/")[-1].replace("jpeg","jpg")), "thumb1400"
+                url, saved = ii.get("thumburl"), "render1400"
             else:
-                url, ext, saved = ii.get("url"), (mime.split("/")[-1].replace("jpeg","jpg")), "original"
-            if not url: continue
-            blob = get(url)
-            if not blob: continue
+                url, saved = ii.get("url"), "original"
+            if not url:
+                skips["no url"] += 1; continue
+            # one attempt at the original: retrying a 429 costs minutes
+            blob = get(url, tries=1) if saved == "original" else get(url)
+            # original refused by the rate limiter -> take the 1400px render and say so
+            if not blob and saved == "original" and ii.get("thumburl"):
+                blob = get(ii["thumburl"]); saved = "render1400 (original rate-limited)"
+            if not blob:
+                skips["download failed"] += 1; continue
             name = hashlib.sha1(blob).hexdigest()[:16]
             path = os.path.join(RAW, f"{name}.{ext}")
             with open(path, "wb") as f: f.write(blob)
             try:
                 im = Image.open(io.BytesIO(blob)); im.load()
             except Exception:
-                os.remove(path); continue
+                os.remove(path); skips["not an image"] += 1; continue
             wi.writerow([path, page.get("title",""), ii.get("sha1",""), im.width, im.height,
                          mime, len(blob), saved, lic, strip(meta.get("Artist",{}).get("value","")),
                          strip(meta.get("ImageDescription",{}).get("value",""))[:300],
@@ -145,9 +163,9 @@ def main():
             for r, c in enumerate(palette(im, a.colors), 1):
                 wp.writerow([path, r, c["hex"], c["share"], c["sat"], c["light"]])
             kept += 1
-            time.sleep(0.4)
+            time.sleep(0.8)
     fi.close(); fp.close()
-    print(f"kept {kept}, refused {refused} (non-free) -> {IMG_CSV}, {PAL_CSV}")
+    print(f"kept {kept}, refused {refused} (non-free), skipped {skips} -> {IMG_CSV}, {PAL_CSV}")
 
 if __name__ == "__main__":
     main()

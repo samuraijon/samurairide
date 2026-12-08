@@ -33,3 +33,17 @@ Commons file-namespace counts at 2026-12-07: "cycling jersey" 4,773, "cycling ki
 ## Team logos
 
 Most pro team marks on Wikipedia are fair-use files and will be refused. Free geometric marks on Commons pass. Where no free mark exists, the team is described in words and no image is stored.
+
+## Status at 2026-12-07: 7 images, rate-limited
+
+Measured state: **6 images, 48 palette rows** (2.7 MB). Not 298, and the reason is documented rather than papered over.
+
+`upload.wikimedia.org` returns **HTTP 429 to every original-file fetch** from this host, while thumbnails (1400 px) serve normally. The Commons API (`api.php`) also throttles. Three crawls — 10, 40 and 70 candidates — all landed on the same 6–7 files because each cycle stalls in the limiter rather than failing visibly.
+
+The script now:
+
+1. attempts the original **once**, and returns immediately on 429 instead of sleeping up to 45 s;
+2. falls back to the 1400 px render, recording `render1400 (original rate-limited)` in the `saved` column;
+3. counts and prints skips, so a partial run can no longer look like a complete one.
+
+**This is a limitation of the host's request budget, not of the licence gate**: all 24 sampled files passed the licence and MIME checks. A complete crawl needs either a paced multi-pass run (the script appends and dedupes, so it resumes), or Commons bulk access with a proper contact address. Until then the archive is 7 files, labelled as 7.
