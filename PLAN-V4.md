@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 10 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
+> **QMS-DOC-001** · rev 11 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -22,6 +22,7 @@
 | 9 | 2026-12-07 | §26 kit image archive: store the file, not just the hex | Primary colour alone cannot answer a secondary-colour question | CR-005 |
 | 10 | 2026-12-07 | §27 status by branch, §28 gap register | The plan described intent; nothing stated what is actually held | CR-006, AUD-004 |
 | 10.1 | 2026-12-07 | §27 figures generated; GR-013–015 added after AUD-004 | AUD-004 found three wrong counts and three missing gaps | AUD-004 |
+| 11 | 2026-12-07 | GR-003/004/005/010/011 closed; two charts published; §11 editorial-fill rule | Gap closure after AUD-004 | AUD-004, CR-007 |
 
 ---
 
@@ -680,15 +681,15 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 |---|---|---|---|
 | **GR-001** | No git remote. `PR-007` requires a push; nothing can be pushed. | `git push` succeeds and `origin/main` matches `HEAD`. | blocked — needs repo URL + token (`NC-004`, `CA-004`) |
 | **GR-002** | Kit image archive holds **6** measured images against 298 brands. | ≥100 images decoded and measured. | open — Wikimedia 429s originals; paced multi-pass required |
-| **GR-003** | **8 of 44** teams have no supplier recorded (Burgos, Kern Pharma, Euskaltel, MBH Bank, Modern Adventure, Polti, Toscana Nippo, Unibet). | Each is either sourced or marked `no supplier found` with a date. | open |
-| **GR-004** | No chart exists from any Kit Index table. | ≥2 charts registered with formula, source, n, caveat. | open |
-| **GR-005** | 23 of 70 deals are right-censored and no survival analysis exists. | Kaplan–Meier published with censoring stated. | open |
+| **GR-003** | **8 of 44** teams have no supplier recorded (Burgos, Kern Pharma, Euskaltel, MBH Bank, Modern Adventure, Polti, Toscana Nippo, Unibet). | Each is either sourced or marked `no supplier found` with a date. | open | **closed 2026-12-07** — 8 teams carry `supplier_status = no supplier found` with a date |
+| **GR-004** | No chart exists from any Kit Index table. | ≥2 charts registered with formula, source, n, caveat. | open | **closed 2026-12-07** — CH-004, CH-005 |
+| **GR-005** | 23 of 70 deals are right-censored and no survival analysis exists. | Kaplan–Meier published with censoring stated. | open | **closed 2026-12-07** — Kaplan–Meier, 102 deals, 37 censored, median 3 years |
 | **GR-006** | Course geometry starts 2017; nothing before. | Not closable by licence — documented in `docs/data/ugent-corpus.md`. | accepted limit |
 | **GR-007** | Placements before 2010 not held. | UCI 2010–2020 set fetched, hashed, registered. | open |
 | **GR-008** | No predictive model. | Model trained on held data with a stated error and a null baseline. | blocked on GR-007 |
 | **GR-009** | 3 of 43 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | open |
-| **GR-010** | Colour spans without a source key are editorial, and nothing enforces how they are drawn. | Chart grammar forbids solid fill without a source key; check enforces it. | open |
-| **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | open |
+| **GR-010** | Colour spans without a source key are editorial, and nothing enforces how they are drawn. | Chart grammar forbids solid fill without a source key; check enforces it. | open | **closed 2026-12-07** — §11 rule + `qms-check` R11 |
+| **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | open | **closed 2026-12-07** — `team_id` on 5 tables, registry of 72 teams |
 | **GR-012** | No automation for the kit crawl; each pass is manual and partial. | One unattended run of the three Commons categories completes with zero unrecorded skips and writes a manifest row per file. | open |
 
 | **GR-013** | **§21 R0–R5 is absent from this register.** The 840-page restoration — remote, deposit re-acquisition, route pipeline with its 0.40 km median tolerance, page rebuild, curation, gates — has no entry, so "all gaps closed" could read as true with the rebuild untouched. | R0–R5 each have a completion artefact: R0 a push, R2 a route table passing the tolerance, R3 pages that build. | open |
