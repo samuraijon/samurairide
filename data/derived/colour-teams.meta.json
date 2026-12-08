@@ -1,0 +1,25 @@
+{
+  "id": "DT-019",
+  "path": "data/derived/colour-teams.csv",
+  "recipe": "scripts/colour_families.py",
+  "inputs": [
+    {
+      "id": "SRC-010",
+      "path": "data/derived/kit-team-colours.csv"
+    },
+    {
+      "id": "SRC-010",
+      "path": "data/derived/kit-women-colours.csv"
+    }
+  ],
+  "output_sha256": "6852ddef64d55de77b9fcae45f287e6ceffb85884febaa70aff02ab312748ec9",
+  "rows": 284,
+  "generated": "2026-12-08",
+  "licence": "owner-authored (SRC-010)",
+  "rules": [
+    "one row per team-season, expanded from the Kit Index colour spans (72 men's, 49 women's)",
+    "13 raw colour names mapped to the Kit Index's 12 families: light blue and turquoise -> blue, silver -> grey",
+    "sourced=yes where the span carries a source_key; CH-005 draws those solid and the rest hatched",
+    "replaces the six-of-thirteen line chart's input (colour-share.csv), which is left on disk unregistered and unused"
+  ]
+}

@@ -32,6 +32,7 @@
 | 19 | 2026-12-08 | A3 (CH-010) and C5 (CH-011) executed — the last two rows the catalogue called executable; GR-017 gained re-derivation of every table whose inputs drift, with the whole chain reproduced byte-for-byte; DT-003/007/008 gained manifests, which exposed a wrong registered hash on DT-008; R3 examined family by family and blocked on two families' missing data | "Executable now" is a promise the plan kept making; leaving it open would have been the same assertion-without-evidence the register exists to stop | CR-011, DT-014, DT-015 |
 | 20 | 2026-12-08 | R3 started: the 8,092-route census (`DT-016`, 0 unreadable, 377 s) and the first two page families, `/atlas/` and `/map/`, which build and were rendered and inspected | R3 had been deferred as "blocked"; the census was compute, not data, so the deferral was wrong for two of its five families | CR-012, DT-016 |
 | 21 | 2026-12-08 | R3's race and edition pages built — 1,739 race pages and 8,094 edition pages, each drawing the line `DT-017` measured rather than the 203-route sample's; `verify_race_pages.py` PASS and `qms-check` rule 14 added; layout defects found by rendering and fixed | The R2 clause belonged to pages that did not exist, and the geometry for it could be computed from the deposit rather than waited for | CR-013, DT-017, DT-018 |
+| 22 | 2026-12-08 | CH-005 rebuilt on DT-019 (284 team-seasons, 12 families, sourced vs editorial); /races/ split into a branch landing plus /races/all/; /map/ on OSM and OpenTopoMap with zoom and race colours; the eight §3 branches published as pages; chart figures take the viewport | The colour chart hid seven of thirteen colours and read as a trend over 7–15 teams; the race index was 34,442 px tall; the map had no basemap; §3 existed only as a plan | CR-014 |
 | 11 | 2026-12-07 | GR-003/004/005/010/011 closed; two charts published; §11 editorial-fill rule | Gap closure after AUD-004 | AUD-004, CR-007 |
 
 ---
@@ -680,7 +681,7 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 <!-- FIGURES:JSON {"charts": 11, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 13, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
-Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is nine charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
+Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is eleven charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
 
 | Branch | Held | Missing | Charts |
 |---|---|---|---|

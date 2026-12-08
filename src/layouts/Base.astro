@@ -9,6 +9,7 @@ interface Props {
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
+  { href: '/branches/', label: 'Branches' },
   { href: '/charts/', label: 'Charts' },
   { href: '/atlas/', label: 'Atlas' },
   { href: '/map/', label: 'Map' },

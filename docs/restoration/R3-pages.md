@@ -6,16 +6,18 @@
 >
 > Measured on 2026-12-08: `DT-017` covers 8,092 routes with 0 tolerance failures (median 0.0384 km,
 > max 0.2226 km, median 86 drawn vertices, payload 4.79 MB). The build produces 1,739 race pages and
-> 8,094 edition pages, 8,088 of which draw a route; `/races/` gzips to 45,136 bytes and an edition page
-> to about 1.7 KB. `verification/r2-pages.txt` reports PASS.
+> 8,094 edition pages, 8,088 of which draw a route; an edition page gzips to about 1.7 KB. The
+> 1,739-title A–Z index moved to `/races/all/` and `/races/` is now the branch landing, so the
+> index's gzip figure is re-measured after the split rather than carried over. `verification/r2-pages.txt`
+> reports PASS.
 
 ## What is built
 
 | Family | Page | Rests on | Notes |
 |---|---|---|---|
 | Atlas | `/atlas/` | `DT-003` | Seasons, editions, results coverage, distance, climbing. Reads the table directly. |
-| Map | `/map/` | `DT-016` | One point per route, all 8,092, world extent. Gzip 187,320 bytes against the 1.08 MB ceiling. |
-| Races | `/races/`, `/races/<race>/` | `DT-003`, `DT-018`, `DT-017` | 1,739 titles; each page lists its editions with result date, distance, climbing, winning speed and the R2 result for its route. |
+| Map | `/map/` | `DT-016` | One point per route, all 8,092, world extent. Gzip 277,123 bytes against the 1.08 MB ceiling. |
+| Races | `/races/` (landing), `/races/all/` (A–Z index), `/races/<race>/` | `DT-003`, `DT-018`, `DT-017` | 1,739 titles. The landing gives counts, the grand tours, the charts the corpus supports and a link to the full list; `/races/all/` holds every title with a live search, letter chips and collapsed letter groups; each race page lists its editions with result date, distance, climbing, winning speed and the R2 result for its route. |
 | Editions | `/races/<race>/<edition>/` | `DT-003`, `DT-018`, `DT-017` | One per corpus row (8,094), each with its held fields, a drawn route where the line passed its own tolerance test, and links back to its race and to its dot on `/map/`. |
 
 ## The geometry the R2 clause needed

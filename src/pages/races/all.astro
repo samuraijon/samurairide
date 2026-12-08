@@ -1,0 +1,212 @@
+---
+import Base from '../../layouts/Base.astro';
+import { races } from '../../lib/corpus';
+
+// The full A–Z index. It used to be /races/ itself, which made the landing page
+// 1,739 rows tall before a reader reached anything else. The list keeps every
+// title and gains a search box; /races/ is now the branch overview.
+
+const byLetter = new Map<string, typeof races>();
+for (const race of races) {
+  const letter = race.title[0]?.toUpperCase() ?? '#';
+  const list = byLetter.get(letter) ?? [];
+  list.push(race);
+  byLetter.set(letter, list);
+}
+const letters = [...byLetter.keys()].sort((a, b) => a.localeCompare(b));
+const editionCount = races.reduce((acc, r) => acc + r.editions.length, 0);
+---
+
+<Base
+  title="All races"
+  description={`All ${races.length.toLocaleString('en-GB')} race titles in the corpus, A–Z, with the editions the registered table holds for each.`}
+>
+  <div class="wrap">
+    <header class="page-head race-head">
+      <p class="eyebrow">Races · {races.length.toLocaleString('en-GB')} titles · A–Z</p>
+      <h1>All the races, A to Z.</h1>
+      <p class="lede">
+        {races.length.toLocaleString('en-GB')} race titles across{' '}
+        {editionCount.toLocaleString('en-GB')} editions. A race is a title with its year and stage
+        number removed — "Vuelta a España Stage 15" belongs to "Vuelta a España". Search the list, or
+        jump to a letter; the overview of what the corpus holds is on <a href="/races/">Racing &amp; events</a>.
+      </p>
+
+      <div class="race-tools">
+        <label class="race-search">
+          <span class="race-search-label">Search</span>
+          <input
+            id="race-search"
+            type="search"
+            placeholder="Type a race or stage name…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-controls="race-index"
+          />
+        </label>
+        <nav class="race-letters" aria-label="Jump to a letter">
+          {letters.map((letter) => (
+            <a href={`#letter-${letter}`} data-letter={letter}>{letter}</a>
+          ))}
+        </nav>
+        <p class="race-status" id="race-status" aria-live="polite">
+          {races.length.toLocaleString('en-GB')} titles
+        </p>
+      </div>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap" id="race-index">
+      {letters.map((letter, i) => (
+        <details class="race-letter" id={`letter-${letter}`} open={i === 0}>
+          <summary>
+            <h2 class="race-letter-head">{letter}</h2>
+            <span class="race-count">{(byLetter.get(letter) ?? []).length}</span>
+          </summary>
+          <ul class="race-list">
+            {(byLetter.get(letter) ?? []).map((race) => (
+              <li>
+                <a href={`/races/${race.slug}/`}>{race.title}</a>
+                <span class="race-count">
+                  {race.editions.length} edition{race.editions.length === 1 ? '' : 's'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+      <p class="race-empty" id="race-empty" hidden>No race title matches that search.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Back</span>
+      <a href="/races/">Racing &amp; events →</a>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Plain DOM, no dependency: the index is static HTML and works without this
+  // script (letters are <details>), the search only removes work from scrolling.
+  const input = document.getElementById('race-search') as HTMLInputElement | null;
+  const status = document.getElementById('race-status');
+  const empty = document.getElementById('race-empty');
+  const groups = Array.from(document.querySelectorAll<HTMLDetailsElement>('details.race-letter'));
+  const total = groups.reduce((n, g) => n + g.querySelectorAll('li').length, 0);
+
+  function apply(): void {
+    const query = (input?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+    for (const group of groups) {
+      let visible = 0;
+      for (const item of Array.from(group.querySelectorAll<HTMLLIElement>('li'))) {
+        const title = (item.querySelector('a')?.textContent ?? '').toLowerCase();
+        const hit = query === '' || title.includes(query);
+        item.hidden = !hit;
+        if (hit) visible += 1;
+      }
+      group.hidden = visible === 0;
+      if (query !== '' && visible > 0) group.open = true;
+      shown += visible;
+    }
+    if (status) {
+      status.textContent = query === ''
+        ? `${total.toLocaleString('en-GB')} titles`
+        : `${shown.toLocaleString('en-GB')} of ${total.toLocaleString('en-GB')} titles`;
+    }
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  input?.addEventListener('input', apply);
+  apply();
+
+  // A letter chip must open its group before the browser scrolls to it.
+  for (const chip of Array.from(document.querySelectorAll<HTMLAnchorElement>('.race-letters a'))) {
+    chip.addEventListener('click', () => {
+      const id = (chip.getAttribute('href') ?? '').replace(/^#/, '');
+      const group = document.getElementById(id);
+      if (group instanceof HTMLDetailsElement) group.open = true;
+    });
+  }
+</script>
+
+<style>
+  .race-head { padding-bottom: 18px; }
+  .race-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .race-search { display: flex; align-items: center; gap: 10px; flex: 1 1 280px; }
+  .race-search-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .race-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 9px 12px;
+  }
+  .race-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .race-letters { display: flex; flex-wrap: wrap; gap: 2px; }
+  .race-letters a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 7px;
+    border: 1px solid transparent;
+  }
+  .race-letters a:hover { color: var(--ink); border-color: var(--line); }
+  .race-status { margin: 0; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+
+  .race-letter { border-bottom: 1px solid var(--line-soft); padding: 6px 0 14px; }
+  .race-letter > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    cursor: pointer;
+    padding: 8px 0;
+    list-style: none;
+  }
+  .race-letter > summary::-webkit-details-marker { display: none; }
+  .race-letter > summary::before {
+    content: '+';
+    font-family: var(--mono);
+    color: var(--dim);
+    width: 12px;
+  }
+  .race-letter[open] > summary::before { content: '–'; }
+  .race-letter-head { font-size: 15px; color: var(--muted); margin: 0; font-family: var(--mono); }
+  .race-letter > summary .race-count { margin-left: auto; }
+  .race-list {
+    list-style: none;
+    padding: 0;
+    margin: 2px 0 0 22px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    gap: 4px 24px;
+  }
+  .race-list li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+  .race-list a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+  .race-list a:hover { border-bottom-color: var(--accent); }
+  .race-count { color: var(--dim); font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
+  .race-empty { color: var(--muted); font-size: 14px; padding: 18px 0; }
+  /* .race-list li sets display:flex, which would beat the UA rule for [hidden]. */
+  [hidden] { display: none !important; }
+</style>

@@ -1,0 +1,144 @@
+---
+import Base from '../../layouts/Base.astro';
+import { branches } from '../../lib/branches';
+
+const chartCount = branches.reduce((acc, b) => acc + b.charts.length, 0);
+const heldCount = branches.reduce((acc, b) => acc + b.held.length, 0);
+const withCharts = branches.filter((b) => b.status === 'charts').length;
+const blocked = branches.filter((b) => b.status === 'blocked').length;
+---
+
+<Base
+  title="The eight branches"
+  description="The handbook's eight branches — Machine, Kit, Rider, Racing & events, Places routes & touring, Safety law & harm, Culture & history, Economy & industry — and what is actually held in each."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">The handbook · 8 branches · {chartCount} charts</p>
+      <h1>Eight branches, and what is held in each.</h1>
+      <p class="lede">
+        Thirteen thin branches were merged into eight that each carry a real dataset and a real
+        question. Three carry published charts today; two hold tables that no chart has used yet;
+        three hold nothing, and say so with the source that would unblock them. A branch is a
+        status, not a promise.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="branch-meta">
+        <span><b>{branches.length}</b> branches</span>
+        <span><b>{chartCount}</b> charts</span>
+        <span><b>{heldCount}</b> held tables &amp; sources</span>
+        <span><b>{withCharts}</b> with charts</span>
+        <span><b>{blocked}</b> with nothing held</span>
+      </div>
+
+      <div class="card-grid">
+        {branches.map((branch) => (
+          <a class="card branch-card" href={`/branches/${branch.slug}/`}>
+            <span class="num">Branch {String(branch.number).padStart(2, '0')}</span>
+            <h3>{branch.name}</h3>
+            <p>{branch.question}</p>
+            <div class="card-foot">
+              <span class="big branch-count">
+                {branch.held.length}<small> held</small>
+                <span class="dot">·</span>
+                {branch.charts.length}<small> charts</small>
+              </span>
+              <span class={`status status-${branch.status}`}>
+                {branch.status === 'charts'
+                  ? 'charts'
+                  : branch.status === 'datasets'
+                    ? 'datasets, no chart'
+                    : 'nothing held'}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What each status means</h2>
+      </div>
+      <div class="prose">
+        <p>
+          <b>Charts</b> — at least one published chart rests on this branch’s held tables, with a
+          source, licence, sample size and method on the page.
+        </p>
+        <p>
+          <b>Datasets, no chart</b> — the branch holds a registered table (or one filing) but no
+          chart has been drawn from it yet. The gap is work, not acquisition, and the branch page
+          names the chart that would come next.
+        </p>
+        <p>
+          <b>Nothing held</b> — no dataset is held at all. The branch page names the source and the
+          licence that would unblock it, and publishes no chart rather than a weak one.
+        </p>
+        <p>
+          The charts themselves live at <a href="/charts/">/charts/</a>; the tables they read from
+          are listed at <a href="/data/">/data/</a>. Every figure on a branch page is a link to the
+          page that holds it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next</span>
+      <a href="/charts/">The eleven charts →</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .branch-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    padding: 0 0 26px;
+    border-bottom: 1px solid var(--line-soft);
+    margin-bottom: 26px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--dim);
+  }
+  .branch-meta b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .branch-card h3 {
+    font-size: 1.25rem;
+  }
+  .branch-count {
+    font-size: 1.1rem;
+  }
+  .branch-count .dot {
+    color: var(--dim);
+    margin: 0 6px;
+  }
+  .status {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .status-charts {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .status-blocked {
+    color: var(--dim);
+  }
+</style>

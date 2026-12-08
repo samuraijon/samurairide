@@ -28,7 +28,7 @@ const totalGain = editions.reduce((acc, e) => acc + (e.gainM ?? 0), 0);
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Race · {seasons[0]}–{seasons[seasons.length - 1]} · <a href="/races/">all races</a></p>
+      <p class="eyebrow">Race · {seasons[0]}–{seasons[seasons.length - 1]} · <a href="/races/all/">all races</a></p>
       <h1>{race.title}</h1>
       <p class="lede">
         {editions.length} edition{editions.length === 1 ? '' : 's'} held, {withResults.length} with a
@@ -44,6 +44,7 @@ const totalGain = editions.reduce((acc, e) => acc + (e.gainM ?? 0), 0);
         <h2>Editions</h2>
         <p>Each row links to the edition's own page; the last column is the R2 result for its route.</p>
       </div>
+      <div class="table-scroll">
       <table class="table">
         <thead>
           <tr>
@@ -73,6 +74,7 @@ const totalGain = editions.reduce((acc, e) => acc + (e.gainM ?? 0), 0);
           })}
         </tbody>
       </table>
+      </div>
       <p class="annotation-muted">
         Source: Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI
         10.6084/m9.figshare.24566542 (CC BY 4.0). Tables: DT-003 (editions), DT-018 (dates), DT-017
@@ -85,7 +87,7 @@ const totalGain = editions.reduce((acc, e) => acc + (e.gainM ?? 0), 0);
   <div class="wrap">
     <div class="next">
       <span class="label">Next</span>
-      <a href="/races/">All races →</a>
+      <a href="/races/all/">All races →</a>
     </div>
   </div>
 </Base>

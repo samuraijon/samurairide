@@ -2,69 +2,177 @@
 import Base from '../../layouts/Base.astro';
 import { races } from '../../lib/corpus';
 
-const byLetter = new Map<string, typeof races>();
-for (const race of races) {
-  const letter = race.title[0]?.toUpperCase() ?? '#';
-  const list = byLetter.get(letter) ?? [];
-  list.push(race);
-  byLetter.set(letter, list);
-}
-const letters = [...byLetter.keys()].sort((a, b) => a.localeCompare(b));
+// The racing branch landing. The 1,739-title list now lives at /races/all/ so a
+// reader meets the corpus — how big it is, what it supports, where to go — before
+// 34,000 pixels of alphabetical rows.
+
 const editionCount = races.reduce((acc, r) => acc + r.editions.length, 0);
+const withResults = races.reduce(
+  (acc, r) => acc + r.editions.filter((e) => e.winnerSeconds !== null).length,
+  0,
+);
+
+// The deposit spells some titles without their accents ("Vuelta a Espana"), so the
+// lookup normalises rather than matching display strings.
+const norm = (text: string) =>
+  text
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’']/g, '')
+    .replace(/[^a-z0-9]+/gi, ' ')
+    .trim()
+    .toLowerCase();
+const grandTours = ['tour de france', 'giro d italia', 'vuelta a espana']
+  .map((wanted) => races.find((r) => norm(r.title) === wanted))
+  .filter((race): race is (typeof races)[number] => Boolean(race));
+
+const biggest = races
+  .slice()
+  .sort((a, b) => b.editions.length - a.editions.length)
+  .slice(0, 6);
+
+const span = (race: (typeof races)[number]) => {
+  const years = race.editions.map((e) => Number(e.season)).filter((y) => Number.isFinite(y));
+  return years.length ? `${Math.min(...years)}–${Math.max(...years)}` : '';
+};
 ---
 
 <Base
-  title="Races"
-  description="Every race in the corpus, grouped by title, with the editions the registered table holds for each."
+  title="Racing & events"
+  description={`The racing branch: ${races.length.toLocaleString('en-GB')} race titles and ${editionCount.toLocaleString('en-GB')} editions from the 2017–2023 pro corpus, with route geometry, parcours charts and every edition page.`}
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Races · {races.length.toLocaleString('en-GB')} titles</p>
+      <p class="eyebrow">Branch 4 · Racing &amp; events</p>
       <h1>Every race, and what is held for it.</h1>
       <p class="lede">
         {races.length.toLocaleString('en-GB')} race titles across{' '}
-        {editionCount.toLocaleString('en-GB')} editions. A race is a title with its year and stage
-        number removed — "Vuelta a España Stage 15" belongs to "Vuelta a España" — so a race page
-        gathers every edition of it the corpus holds, and an edition page carries the numbers for one
-        running.
+        {editionCount.toLocaleString('en-GB')} editions, {withResults.toLocaleString('en-GB')} of them
+        with a winner's time. Each title has its own page of editions; each edition carries its own
+        numbers and, where the geometry passed its tolerance test, the line that was measured.
+      </p>
+      <p class="branch-links">
+        <a class="branch-cta" href="/races/all/">All {races.length.toLocaleString('en-GB')} races, A–Z →</a>
+        <a href="/atlas/">Season by season</a>
+        <a href="/map/">On the map</a>
       </p>
     </header>
   </div>
 
   <section class="section">
     <div class="wrap">
-      {letters.map((letter) => (
-        <div class="race-letter">
-          <h2 class="race-letter-head">{letter}</h2>
-          <ul class="race-list">
-            {(byLetter.get(letter) ?? []).map((race) => (
-              <li>
-                <a href={`/races/${race.slug}/`}>{race.title}</a>
-                <span class="race-count">
-                  {race.editions.length} edition{race.editions.length === 1 ? '' : 's'}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <div class="section-head">
+        <h2>The grand tours</h2>
+        <p>Present in the deposit for 2017–2023, with every stage page.</p>
+      </div>
+      <div class="card-grid">
+        {grandTours.map((race) => (
+          <a class="card" href={`/races/${race!.slug}/`}>
+            <span class="num">Race</span>
+            <h3>{race!.title}</h3>
+            <p>{race!.editions.length} editions, {span(race!)}.</p>
+            <div class="card-foot">
+              <span class="big">{race!.editions.length}<small> editions</small></span>
+              <span class="arrow">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What the corpus supports</h2>
+        <p>Charts and indexes built from the same 2017–2023 deposit.</p>
+      </div>
+      <div class="card-grid">
+        <a class="card" href="/charts/course-speed/">
+          <span class="num">CH-010</span>
+          <h3>Longer race, slower winner?</h3>
+          <p>Winning speed against distance and climbing for 5,791 editions.</p>
+          <div class="card-foot"><span class="big">R² 0.318<small> fit</small></span><span class="arrow">→</span></div>
+        </a>
+        <a class="card" href="/charts/route-profiles/">
+          <span class="num">CH-009</span>
+          <h3>How much does a route climb?</h3>
+          <p>Elevation profiles resampled to 101 points over a 203-route sample.</p>
+          <div class="card-foot"><span class="big">1,036 m<small> / 100 km median</small></span><span class="arrow">→</span></div>
+        </a>
+        <a class="card" href="/charts/route-steepest/">
+          <span class="num">CH-011</span>
+          <h3>The steepest kilometre</h3>
+          <p>The hardest 1 km window on each of 201 sampled routes.</p>
+          <div class="card-foot"><span class="big">17.6%<small> max</small></span><span class="arrow">→</span></div>
+        </a>
+        <a class="card" href="/charts/home-wins/">
+          <span class="num">CH-007</span>
+          <h3>Do locals win local races?</h3>
+          <p>Home-win share by UCI class, 6,925 race-years.</p>
+          <div class="card-foot"><span class="big">6,925<small> race-years</small></span><span class="arrow">→</span></div>
+        </a>
+        <a class="card" href="/map/">
+          <span class="num">R3</span>
+          <h3>Where the races are</h3>
+          <p>All 8,092 deposited routes, one point each, with the geography behind them.</p>
+          <div class="card-foot"><span class="big">8,092<small> routes</small></span><span class="arrow">→</span></div>
+        </a>
+        <a class="card" href="/atlas/">
+          <span class="num">R3</span>
+          <h3>The corpus, season by season</h3>
+          <p>Editions, results coverage, distance and climbing by season.</p>
+          <div class="card-foot"><span class="big">7<small> seasons</small></span><span class="arrow">→</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The biggest fields</h2>
+        <p>Titles with the most editions in the deposit — not the most prestigious, the best covered.</p>
+      </div>
+      <ul class="biggest">
+        {biggest.map((race) => (
+          <li>
+            <a href={`/races/${race.slug}/`}>{race.title}</a>
+            <span class="race-count">{race.editions.length} editions · {span(race)}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <div class="wrap">
     <div class="next">
-      <span class="label">Back</span>
+      <span class="label">Next</span>
       <a href="/atlas/">The corpus season by season →</a>
     </div>
   </div>
 </Base>
 
 <style>
-  .race-letter { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
-  .race-letter-head { font-size: 15px; color: var(--muted); margin: 4px 0 0; font-family: var(--mono); }
-  .race-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 4px 24px; }
-  .race-list li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
-  .race-list a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
-  .race-list a:hover { border-bottom-color: var(--accent); }
+  .branch-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 22px; }
+  .branch-cta {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+  .branch-cta:hover { color: var(--accent); }
+  .branch-links a:not(.branch-cta) { color: var(--muted); font-size: 13px; }
+  .biggest { list-style: none; margin: 0; padding: 0; }
+  .biggest li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .biggest a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+  .biggest a:hover { border-bottom-color: var(--accent); }
   .race-count { color: var(--dim); font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
 </style>

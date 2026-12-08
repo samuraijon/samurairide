@@ -1,0 +1,292 @@
+---
+import Base from '../../layouts/Base.astro';
+import { branches, branchBySlug } from '../../lib/branches';
+
+export function getStaticPaths() {
+  return branches.map((branch) => ({
+    params: { branch: branch.slug },
+    props: { slug: branch.slug },
+  }));
+}
+
+const { slug } = Astro.props;
+const branch = branchBySlug.get(slug)!;
+const position = branches.findIndex((b) => b.slug === slug);
+const previous = position > 0 ? branches[position - 1] : branches[branches.length - 1];
+const next = position < branches.length - 1 ? branches[position + 1] : branches[0];
+
+const statusWord =
+  branch.status === 'charts'
+    ? 'published charts'
+    : branch.status === 'datasets'
+      ? 'held tables, no chart yet'
+      : 'nothing held yet';
+---
+
+<Base
+  title={`${branch.name} — branch ${branch.number} of 8`}
+  description={`${branch.name}: ${branch.question} What is held, what is missing, and what would unblock it.`}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">
+        <a href="/branches/">Branches</a> · {String(branch.number).padStart(2, '0')} of 08 · {branch.name}
+      </p>
+      <h1>{branch.name}</h1>
+      <p class="lede">{branch.question}</p>
+      <p class="branch-status">
+        <span class={`status status-${branch.status}`}>{statusWord}</span>
+        <span class="branch-tally">
+          {branch.held.length} held · {branch.charts.length} chart{branch.charts.length === 1 ? '' : 's'}
+        </span>
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Overview</h2>
+        <p>One dataset family, one question. This is what the branch sets out to cover.</p>
+      </div>
+      <ul class="cover-list">
+        {branch.covers.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="annotation-muted">
+        Scope follows PLAN-V4 §3 and §4, where thirteen thin branches were merged into eight. A
+        topic inside this branch with no held data is a gap on this page, not a silent omission.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Key numbers</h2>
+      </div>
+      {branch.charts.length > 0 ? (
+        <div class="card-grid chart-grid">
+          {branch.charts.map((chart) => (
+            <a class="card" href={chart.href}>
+              <span class="num">{chart.id}</span>
+              <h3>{chart.title}</h3>
+              <div class="card-foot">
+                <span class="big">Open →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="prose">
+          <b>No chart on held data yet.</b>{' '}
+          {branch.status === 'datasets'
+            ? 'The branch holds a registered table, but no chart has been drawn from it. The gap is work, not acquisition — the table and the missing step are named below.'
+            : 'Nothing in this branch is held, so there is no number to plot. Publishing a placeholder chart here would be the one thing this handbook promises not to do.'}
+        </p>
+      )}
+      {branch.pages.length > 0 && (
+        <p class="branch-pages">
+          Pages this branch already carries:{' '}
+          {branch.pages.map((page, i) => (
+            <span>
+              {i > 0 && ' · '}
+              <a href={page.href}>{page.label}</a>
+            </span>
+          ))}
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Datasets</h2>
+        <p>Registered tables and sources this branch rests on. Ids resolve in the data register.</p>
+      </div>
+      {branch.held.length > 0 ? (
+        <table class="table branch-table">
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Table</th>
+              <th>What it carries</th>
+            </tr>
+          </thead>
+          <tbody>
+            {branch.held.map((table) => (
+              <tr>
+                <td class="mono">{table.id}</td>
+                <td>{table.name}</td>
+                <td class="branch-note">{table.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p class="prose">None held. The sources that would start this branch are named under “What would unblock it”.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where the data fails</h2>
+        <p>Named, not hedged. Each line is a study that cannot ship, and the thing it is missing.</p>
+      </div>
+      <ul class="gap-list">
+        {branch.gaps.map((gap) => <li>{gap}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="why-grid">
+        <div>
+          <p class="eyebrow">What would unblock it</p>
+          <h2>The next honest step.</h2>
+        </div>
+        <div class="prose">
+          <p>{branch.nextStep}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {branch.absurd && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Absurd but true</h2>
+          <p>Sourced to the same tables as the charts. The joke is in the framing, never in the number.</p>
+        </div>
+        <p class="absurd">{branch.absurd}</p>
+      </div>
+    </section>
+  )}
+
+  <div class="wrap">
+    <div class="branch-nav">
+      <a class="branch-nav-link" href={`/branches/${previous.slug}/`}>
+        <span class="label">Previous</span>
+        <span>{String(previous.number).padStart(2, '0')} · {previous.name}</span>
+      </a>
+      <a class="branch-nav-link branch-nav-next" href={`/branches/${next.slug}/`}>
+        <span class="label">Next</span>
+        <span>{String(next.number).padStart(2, '0')} · {next.name}</span>
+      </a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .branch-status {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--dim);
+  }
+  .status {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .status-charts {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .status-blocked {
+    color: var(--dim);
+  }
+  .cover-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px 24px;
+    color: var(--muted);
+  }
+  .cover-list li {
+    border-top: 1px solid var(--line-soft);
+    padding: 8px 0;
+  }
+  .chart-grid .card h3 {
+    font-size: 1.1rem;
+  }
+  .branch-pages {
+    margin-top: 22px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+  .branch-table {
+    font-size: 12px;
+  }
+  .branch-table td.mono {
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  .branch-table td.branch-note {
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+    white-space: normal;
+  }
+  .gap-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+  .gap-list li {
+    border-top: 1px solid var(--line-soft);
+    padding: 14px 0;
+    color: var(--muted);
+    max-width: 92ch;
+  }
+  .absurd {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+    line-height: 1.4;
+    max-width: 48ch;
+    margin: 0;
+  }
+  .branch-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    padding: 26px 0 60px;
+  }
+  .branch-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+  }
+  .branch-nav-link .label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .branch-nav-next {
+    text-align: right;
+  }
+  /* Branch cards hold a title and a link, not a chart card's stat block. */
+  .card { min-height: 0; }
+</style>

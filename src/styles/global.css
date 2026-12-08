@@ -113,6 +113,21 @@ p { margin: 0 0 1em; }
 
 /* Chart figure */
 .chart-frame { margin: 0; border: 1px solid var(--line); background: var(--panel); }
+
+/* A chart page's figure is the page's main picture: it takes the viewport's
+   width (up to 1440 px) instead of sitting inside the text column. Narrow
+   screens keep the column, where a full-bleed figure would only shrink the
+   labels. */
+@media (min-width: 900px) {
+  .chart-hero { margin-inline: calc(50% - 50vw); border-inline: 0; }
+  .chart-hero .chart-head { padding: 34px 28px 0; }
+  .chart-hero .chart-body { padding: 18px 20px 0; }
+  .chart-hero .chart-caption { padding: 18px 28px 22px; }
+}
+@media (min-width: 1520px) {
+  .chart-hero { margin-inline: calc(50% - 720px); }
+}
+.chart-hero .chart-body svg { max-height: 74vh; }
 .chart-head { padding: 24px 26px 0; }
 .chart-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
 .chart-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); max-width: 22ch; }
@@ -133,7 +148,10 @@ p { margin: 0 0 1em; }
   .route-figure .chart-body { overflow: hidden; }
   .route-figure .chart-body svg { min-width: 0; }
 }
-.route-figure .chart-body svg { max-height: 340px; }
+/* The frame follows the route, not the column: a north-south course in a
+   full-width box leaves most of the panel empty on both sides. */
+.route-figure { width: fit-content; max-width: 100%; }
+.route-figure .chart-body svg { width: auto; height: auto; max-width: 100%; max-height: 340px; }
 
 .chart-caption { border-top: 1px solid var(--line-soft); margin-top: 8px; padding: 16px 26px 20px; color: var(--dim); font-size: 12.5px; line-height: 1.55; }
 .chart-caption p { margin: 0 0 8px; max-width: 92ch; }
@@ -236,6 +254,8 @@ details.values summary:hover { color: var(--ink); }
 
 /* Atlas table: the index pages read from a registered table, so the numbers are
    monospaced and right-aligned where they are compared down a column. */
+/* Wide data tables scroll inside their column instead of pushing the page sideways. */
+.table-scroll { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
 .table th { text-align: left; font-weight: 500; color: var(--muted); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .table td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line-soft); color: var(--ink); }

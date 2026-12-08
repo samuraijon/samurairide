@@ -102,6 +102,8 @@ const fields: [string, string][] = [
             <figcaption class="chart-body">
               <svg
                 class="chart-svg"
+                width={map.width}
+                height={map.height}
                 viewBox={`0 0 ${map.width} ${map.height}`}
                 role="img"
                 aria-label={`Drawn route of ${edition.name}, simplified from the deposited trace.`}

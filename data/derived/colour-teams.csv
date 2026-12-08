@@ -1,0 +1,285 @@
+sex,season,team_id,team,colour,family,sourced
+men,2010,ineos-grenadiers,Ineos Grenadiers,Black,black,no
+men,2010,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2010,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2010,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2010,visma-lease-a-bike,Visma-Lease a Bike,Orange,orange,no
+men,2010,cofidis,Cofidis,Red,red,no
+men,2010,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2011,ineos-grenadiers,Ineos Grenadiers,Black,black,no
+men,2011,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2011,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2011,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2011,movistar,Movistar,Navy,navy,no
+men,2011,visma-lease-a-bike,Visma-Lease a Bike,Orange,orange,no
+men,2011,cofidis,Cofidis,Red,red,no
+men,2011,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2012,ineos-grenadiers,Ineos Grenadiers,Black,black,no
+men,2012,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2012,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2012,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2012,jayco-alula,Jayco AlUla,Navy,navy,no
+men,2012,movistar,Movistar,Navy,navy,no
+men,2012,visma-lease-a-bike,Visma-Lease a Bike,Orange,orange,yes
+men,2012,cofidis,Cofidis,Red,red,no
+men,2012,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2012,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2013,ineos-grenadiers,Ineos Grenadiers,Black,black,no
+men,2013,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2013,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2013,visma-lease-a-bike,Visma-Lease a Bike,Blue,blue,yes
+men,2013,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2013,jayco-alula,Jayco AlUla,Navy,navy,no
+men,2013,movistar,Movistar,Navy,navy,no
+men,2013,cofidis,Cofidis,Red,red,no
+men,2013,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2013,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2014,ineos-grenadiers,Ineos Grenadiers,Black,black,no
+men,2014,lidl-trek,Lidl-Trek,Black,black,yes
+men,2014,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2014,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2014,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2014,visma-lease-a-bike,Visma-Lease a Bike,Green,green,yes
+men,2014,jayco-alula,Jayco AlUla,Navy,navy,no
+men,2014,movistar,Movistar,Navy,navy,no
+men,2014,cofidis,Cofidis,Red,red,no
+men,2014,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2014,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2015,ineos-grenadiers,Ineos Grenadiers,Black,black,no
+men,2015,lidl-trek,Lidl-Trek,Black,black,yes
+men,2015,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2015,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2015,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2015,ef-education-easypost,EF Education-EasyPost,Green,green,yes
+men,2015,jayco-alula,Jayco AlUla,Navy,navy,no
+men,2015,movistar,Movistar,Navy,navy,no
+men,2015,cofidis,Cofidis,Red,red,no
+men,2015,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2015,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2015,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,yes
+men,2016,ineos-grenadiers,Ineos Grenadiers,Black,black,no
+men,2016,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2016,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2016,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2016,ef-education-easypost,EF Education-EasyPost,Green,green,no
+men,2016,jayco-alula,Jayco AlUla,Navy,navy,no
+men,2016,movistar,Movistar,Navy,navy,no
+men,2016,cofidis,Cofidis,Red,red,no
+men,2016,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2016,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2016,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,no
+men,2017,ineos-grenadiers,Ineos Grenadiers,Black,black,no
+men,2017,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2017,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2017,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2017,ef-education-easypost,EF Education-EasyPost,Green,green,no
+men,2017,jayco-alula,Jayco AlUla,Navy,navy,yes
+men,2017,movistar,Movistar,Navy,navy,no
+men,2017,bahrain-victorious,Bahrain Victorious,Red,red,yes
+men,2017,cofidis,Cofidis,Red,red,no
+men,2017,lotto-intermarch,Lotto Intermarché,Red,red,yes
+men,2017,decathlon-cma-cgm,Decathlon CMA CGM,White,white,yes
+men,2017,uae-team-emirates-xrg,UAE Team Emirates-XRG,White,white,yes
+men,2017,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,yes
+men,2018,ineos-grenadiers,Ineos Grenadiers,Black,black,no
+men,2018,jayco-alula,Jayco AlUla,Black,black,yes
+men,2018,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2018,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2018,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2018,red-bull-bora-hansgrohe,Red Bull-Bora-Hansgrohe,Green,green,no
+men,2018,movistar,Movistar,Navy,navy,no
+men,2018,bahrain-victorious,Bahrain Victorious,Red,red,yes
+men,2018,cofidis,Cofidis,Red,red,no
+men,2018,lidl-trek,Lidl-Trek,Red,red,yes
+men,2018,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2018,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2018,uae-team-emirates-xrg,UAE Team Emirates-XRG,White,white,yes
+men,2018,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,yes
+men,2019,jayco-alula,Jayco AlUla,Black,black,no
+men,2019,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2019,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2019,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2019,red-bull-bora-hansgrohe,Red Bull-Bora-Hansgrohe,Green,green,no
+men,2019,ineos-grenadiers,Ineos Grenadiers,Navy,navy,no
+men,2019,movistar,Movistar,Navy,navy,no
+men,2019,ef-education-easypost,EF Education-EasyPost,Pink,pink,yes
+men,2019,bahrain-victorious,Bahrain Victorious,Red,red,no
+men,2019,cofidis,Cofidis,Red,red,no
+men,2019,lidl-trek,Lidl-Trek,Red,red,yes
+men,2019,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2019,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2019,uae-team-emirates-xrg,UAE Team Emirates-XRG,White,white,yes
+men,2019,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,no
+men,2020,jayco-alula,Jayco AlUla,Black,black,no
+men,2020,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2020,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2020,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2020,red-bull-bora-hansgrohe,Red Bull-Bora-Hansgrohe,Green,green,no
+men,2020,ineos-grenadiers,Ineos Grenadiers,Navy,navy,no
+men,2020,movistar,Movistar,Navy,navy,no
+men,2020,ef-education-easypost,EF Education-EasyPost,Pink,pink,yes
+men,2020,bahrain-victorious,Bahrain Victorious,Red,red,no
+men,2020,cofidis,Cofidis,Red,red,yes
+men,2020,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2020,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2020,uae-team-emirates-xrg,UAE Team Emirates-XRG,White,white,yes
+men,2020,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,no
+men,2021,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2021,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2021,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2021,red-bull-bora-hansgrohe,Red Bull-Bora-Hansgrohe,Green,green,no
+men,2021,ineos-grenadiers,Ineos Grenadiers,Navy,navy,no
+men,2021,movistar,Movistar,Navy,navy,no
+men,2021,ef-education-easypost,EF Education-EasyPost,Pink,pink,yes
+men,2021,bahrain-victorious,Bahrain Victorious,Red,red,no
+men,2021,cofidis,Cofidis,Red,red,no
+men,2021,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2021,decathlon-cma-cgm,Decathlon CMA CGM,White,white,yes
+men,2021,jayco-alula,Jayco AlUla,White,white,yes
+men,2021,uae-team-emirates-xrg,UAE Team Emirates-XRG,White,white,yes
+men,2021,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,no
+men,2022,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2022,jayco-alula,Jayco AlUla,Light blue,blue,yes
+men,2022,soudal-quick-step,Soudal Quick-Step,Blue,blue,no
+men,2022,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2022,red-bull-bora-hansgrohe,Red Bull-Bora-Hansgrohe,Green,green,no
+men,2022,ineos-grenadiers,Ineos Grenadiers,Navy,navy,no
+men,2022,movistar,Movistar,Navy,navy,yes
+men,2022,ef-education-easypost,EF Education-EasyPost,Pink,pink,yes
+men,2022,bahrain-victorious,Bahrain Victorious,Red,red,no
+men,2022,cofidis,Cofidis,Red,red,no
+men,2022,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2022,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2022,lidl-trek,Lidl-Trek,White,white,yes
+men,2022,uae-team-emirates-xrg,UAE Team Emirates-XRG,White,white,yes
+men,2022,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,no
+men,2023,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2023,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2023,red-bull-bora-hansgrohe,Red Bull-Bora-Hansgrohe,Green,green,no
+men,2023,ineos-grenadiers,Ineos Grenadiers,Navy,navy,no
+men,2023,movistar,Movistar,Navy,navy,no
+men,2023,ef-education-easypost,EF Education-EasyPost,Pink,pink,yes
+men,2023,ark-a-b-and-b-hotels,Arkéa-B&B Hotels,Red,red,yes
+men,2023,bahrain-victorious,Bahrain Victorious,Red,red,no
+men,2023,cofidis,Cofidis,Red,red,yes
+men,2023,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2023,decathlon-cma-cgm,Decathlon CMA CGM,White,white,no
+men,2023,soudal-quick-step,Soudal Quick-Step,White,white,yes
+men,2023,uae-team-emirates-xrg,UAE Team Emirates-XRG,White,white,yes
+men,2023,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,no
+men,2024,decathlon-cma-cgm,Decathlon CMA CGM,Light blue,blue,yes
+men,2024,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2024,picnic-postnl,Picnic PostNL,Light blue,blue,yes
+men,2024,xds-astana,XDS Astana,Turquoise,blue,yes
+men,2024,red-bull-bora-hansgrohe,Red Bull-Bora-Hansgrohe,Green,green,yes
+men,2024,lidl-trek,Lidl-Trek,Navy,navy,no
+men,2024,movistar,Movistar,Navy,navy,no
+men,2024,ineos-grenadiers,Ineos Grenadiers,Orange,orange,yes
+men,2024,ef-education-easypost,EF Education-EasyPost,Pink,pink,yes
+men,2024,cofidis,Cofidis,Red,red,no
+men,2024,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2024,bahrain-victorious,Bahrain Victorious,White,white,yes
+men,2024,soudal-quick-step,Soudal Quick-Step,White,white,no
+men,2024,uae-team-emirates-xrg,UAE Team Emirates-XRG,White,white,yes
+men,2024,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,no
+men,2025,decathlon-cma-cgm,Decathlon CMA CGM,Blue,blue,no
+men,2025,groupama-fdj-united,Groupama-FDJ United,Blue,blue,no
+men,2025,alpecin-premier-tech,Alpecin-Premier Tech,Silver,grey,yes
+men,2025,lidl-trek,Lidl-Trek,Navy,navy,no
+men,2025,red-bull-bora-hansgrohe,Red Bull-Bora-Hansgrohe,Navy,navy,yes
+men,2025,soudal-quick-step,Soudal Quick-Step,Navy,navy,yes
+men,2025,ef-education-easypost,EF Education-EasyPost,Pink,pink,yes
+men,2025,picnic-postnl,Picnic PostNL,Purple,purple,yes
+men,2025,cofidis,Cofidis,Red,red,no
+men,2025,intermarch-wanty,Intermarché-Wanty,Red,red,yes
+men,2025,lotto-intermarch,Lotto Intermarché,Red,red,no
+men,2025,movistar,Movistar,White,white,yes
+men,2025,uae-team-emirates-xrg,UAE Team Emirates-XRG,White,white,yes
+men,2025,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,no
+men,2026,decathlon-cma-cgm,Decathlon CMA CGM,Blue,blue,no
+men,2026,groupama-fdj-united,Groupama-FDJ United,Blue,blue,yes
+men,2026,nsn-cycling-team,NSN Cycling Team,Light blue,blue,yes
+men,2026,caja-rural-seguros-rga,Caja Rural-Seguros RGA,Green,green,yes
+men,2026,lidl-trek,Lidl-Trek,Navy,navy,yes
+men,2026,ineos-grenadiers,Ineos Grenadiers,Orange,orange,yes
+men,2026,ef-education-easypost,EF Education-EasyPost,Pink,pink,yes
+men,2026,picnic-postnl,Picnic PostNL,Purple,purple,yes
+men,2026,cofidis,Cofidis,Red,red,no
+men,2026,movistar,Movistar,White,white,yes
+men,2026,red-bull-bora-hansgrohe,Red Bull-Bora-Hansgrohe,White,white,yes
+men,2026,uae-team-emirates-xrg,UAE Team Emirates-XRG,White,white,yes
+men,2026,visma-lease-a-bike,Visma-Lease a Bike,Yellow,yellow,yes
+women,2016,canyon-sram-zondacrypto,Canyon//SRAM zondacrypto,Black,black,yes
+women,2016,sd-worx-protime,SD Worx-Protime,Orange,orange,no
+women,2017,liv-alula-jayco,Liv AlUla Jayco,Navy,navy,no
+women,2017,sd-worx-protime,SD Worx-Protime,Navy,navy,yes
+women,2017,canyon-sram-zondacrypto,Canyon//SRAM zondacrypto,Purple,purple,no
+women,2018,liv-alula-jayco,Liv AlUla Jayco,Black,black,yes
+women,2018,movistar-women,Movistar women,Navy,navy,no
+women,2018,sd-worx-protime,SD Worx-Protime,Orange,orange,yes
+women,2018,canyon-sram-zondacrypto,Canyon//SRAM zondacrypto,Purple,purple,no
+women,2019,liv-alula-jayco,Liv AlUla Jayco,Black,black,no
+women,2019,lidl-trek-women,Lidl-Trek women,Navy,navy,yes
+women,2019,movistar-women,Movistar women,Navy,navy,no
+women,2019,sd-worx-protime,SD Worx-Protime,Orange,orange,yes
+women,2019,canyon-sram-zondacrypto,Canyon//SRAM zondacrypto,Purple,purple,no
+women,2020,liv-alula-jayco,Liv AlUla Jayco,Black,black,no
+women,2020,lidl-trek-women,Lidl-Trek women,Navy,navy,yes
+women,2020,movistar-women,Movistar women,Navy,navy,no
+women,2020,sd-worx-protime,SD Worx-Protime,Orange,orange,yes
+women,2020,canyon-sram-zondacrypto,Canyon//SRAM zondacrypto,Purple,purple,no
+women,2021,lidl-trek-women,Lidl-Trek women,Blue,blue,no
+women,2021,canyon-sram-zondacrypto,Canyon//SRAM zondacrypto,Navy,navy,yes
+women,2021,movistar-women,Movistar women,Navy,navy,no
+women,2021,sd-worx-protime,SD Worx-Protime,Purple,purple,yes
+women,2021,fdj-united-suez,FDJ United-SUEZ,White,white,yes
+women,2021,visma-lease-a-bike-women,Visma-Lease a Bike women,Yellow,yellow,no
+women,2022,fdj-united-suez,FDJ United-SUEZ,Navy,navy,yes
+women,2022,movistar-women,Movistar women,Navy,navy,yes
+women,2022,human-powered-health,Human Powered Health,Orange,orange,yes
+women,2022,canyon-sram-zondacrypto,Canyon//SRAM zondacrypto,Pink,pink,yes
+women,2022,sd-worx-protime,SD Worx-Protime,Pink,pink,yes
+women,2022,uae-team-adq,UAE Team ADQ,Pink,pink,yes
+women,2022,liv-alula-jayco,Liv AlUla Jayco,Purple,purple,yes
+women,2022,uno-x-mobility-women,Uno-X Mobility women,Red,red,no
+women,2022,visma-lease-a-bike-women,Visma-Lease a Bike women,Yellow,yellow,no
+women,2023,fdj-united-suez,FDJ United-SUEZ,Blue,blue,no
+women,2023,fenix-premier-tech,Fenix-Premier Tech,Blue,blue,yes
+women,2023,movistar-women,Movistar women,Navy,navy,no
+women,2023,human-powered-health,Human Powered Health,Orange,orange,no
+women,2023,uae-team-adq,UAE Team ADQ,Pink,pink,no
+women,2023,uno-x-mobility-women,Uno-X Mobility women,Red,red,no
+women,2023,liv-alula-jayco,Liv AlUla Jayco,White,white,yes
+women,2023,visma-lease-a-bike-women,Visma-Lease a Bike women,Yellow,yellow,no
+women,2024,fdj-united-suez,FDJ United-SUEZ,Blue,blue,no
+women,2024,picnic-postnl-women,Picnic PostNL women,Light blue,blue,yes
+women,2024,ag-insurance-soudal,AG Insurance-Soudal,Navy,navy,no
+women,2024,lidl-trek-women,Lidl-Trek women,Navy,navy,no
+women,2024,movistar-women,Movistar women,Navy,navy,no
+women,2024,fenix-premier-tech,Fenix-Premier Tech,Orange,orange,yes
+women,2024,human-powered-health,Human Powered Health,Orange,orange,no
+women,2024,ef-education-oatly,EF Education-Oatly,Pink,pink,no
+women,2024,uae-team-adq,UAE Team ADQ,Pink,pink,no
+women,2024,liv-alula-jayco,Liv AlUla Jayco,Purple,purple,yes
+women,2024,uno-x-mobility-women,Uno-X Mobility women,Red,red,no
+women,2024,visma-lease-a-bike-women,Visma-Lease a Bike women,Yellow,yellow,no
+women,2025,fdj-united-suez,FDJ United-SUEZ,Blue,blue,no
+women,2025,ag-insurance-soudal,AG Insurance-Soudal,Navy,navy,yes
+women,2025,lidl-trek-women,Lidl-Trek women,Navy,navy,no
+women,2025,fenix-premier-tech,Fenix-Premier Tech,Orange,orange,no
+women,2025,human-powered-health,Human Powered Health,Orange,orange,yes
+women,2025,ef-education-oatly,EF Education-Oatly,Pink,pink,yes
+women,2025,liv-alula-jayco,Liv AlUla Jayco,Purple,purple,no
+women,2025,picnic-postnl-women,Picnic PostNL women,Purple,purple,yes
+women,2025,uno-x-mobility-women,Uno-X Mobility women,Red,red,no
+women,2025,movistar-women,Movistar women,White,white,yes
+women,2025,visma-lease-a-bike-women,Visma-Lease a Bike women,Yellow,yellow,yes
+women,2026,fdj-united-suez,FDJ United-SUEZ,Blue,blue,no
+women,2026,lidl-trek-women,Lidl-Trek women,Navy,navy,no
+women,2026,fenix-premier-tech,Fenix-Premier Tech,Orange,orange,yes
+women,2026,ef-education-oatly,EF Education-Oatly,Pink,pink,yes
+women,2026,liv-alula-jayco,Liv AlUla Jayco,Purple,purple,no
+women,2026,picnic-postnl-women,Picnic PostNL women,Purple,purple,yes
+women,2026,uno-x-mobility-women,Uno-X Mobility women,Red,red,no
+women,2026,movistar-women,Movistar women,White,white,yes
+women,2026,visma-lease-a-bike-women,Visma-Lease a Bike women,Yellow,yellow,yes

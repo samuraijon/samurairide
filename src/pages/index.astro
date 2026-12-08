@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { editions, summary } from '../lib/tour';
+import { branches } from '../lib/branches';
 import { linear, linePath } from '../lib/svg';
 
 const rows = editions;
@@ -202,6 +203,36 @@ const fastest = summary.fastest;
 
   <section class="section">
     <div class="wrap">
+      <div class="section-head">
+        <h2>Eight branches, one handbook</h2>
+        <p>
+          Racing is where the data started. These are the topics the handbook is built to hold —
+          each one showing what is held in it, not what is planned.
+        </p>
+      </div>
+      <div class="branch-strip">
+        {branches.map((branch) => (
+          <a class="branch-chip" href={`/branches/${branch.slug}/`}>
+            <span class="branch-num">{String(branch.number).padStart(2, '0')}</span>
+            <span class="branch-name">{branch.name}</span>
+            <span class={`branch-status status-${branch.status}`}>
+              {branch.charts.length > 0
+                ? `${branch.charts.length} charts`
+                : branch.held.length > 0
+                  ? `${branch.held.length} held, no chart`
+                  : 'nothing held'}
+            </span>
+          </a>
+        ))}
+      </div>
+      <p class="annotation-muted branch-link">
+        <a href="/branches/">The eight branches, and what is held in each →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
       <div class="stats">
         <div>
           <p class="k">Slowest winning speed</p>
@@ -255,3 +286,47 @@ const fastest = summary.fastest;
     </div>
   </section>
 </Base>
+
+<style>
+  .branch-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1px;
+    background: var(--line-soft);
+    border: 1px solid var(--line-soft);
+  }
+  .branch-chip {
+    background: var(--bg);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .branch-chip:hover {
+    background: var(--panel);
+  }
+  .branch-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+  }
+  .branch-name {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+  }
+  .branch-status {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .branch-status.status-charts {
+    color: var(--accent);
+  }
+  .branch-link {
+    margin-top: 16px;
+  }
+</style>

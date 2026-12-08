@@ -11,7 +11,8 @@ Checks:
 2. Every page that draws a route names a route whose DT-017 row passed the R2
    test, and the deviation numbers printed on the page are the ones in DT-017 —
    not a rounded or invented copy.
-3. Every race page is linked from /races/, and /atlas/ links to /races/.
+3. Every race page is linked from /races/all/ (the A–Z index), /races/ links to
+   /races/all/, and /atlas/ links to /races/.
 
 Exit status is 1 on any failure, so the gate cannot pass on a broken build.
 """
@@ -59,7 +60,10 @@ def main() -> int:
         print("FAIL: dist/races does not exist — build first")
         return 1
 
-    race_pages = sorted(races_root.glob("*/index.html"))
+    # /races/all/ is the A–Z index, not a race page, so it is excluded here.
+    race_pages = sorted(
+        p for p in races_root.glob("*/index.html") if p.parent.name != "all"
+    )
     edition_pages = sorted(races_root.glob("*/*/index.html"))
 
     if len(edition_pages) != edition_rows:
@@ -94,11 +98,21 @@ def main() -> int:
             )
         drawn += 1
 
-    # Every race page linked from the index, and the atlas pointing at the index.
-    index_html = (races_root / "index.html").read_text(encoding="utf-8", errors="replace")
+    # Every race page linked from the A–Z index, the landing pointing at the index,
+    # and the atlas pointing at the landing.
+    all_index = races_root / "all" / "index.html"
+    if not all_index.exists():
+        failures.append("/races/all/index.html missing — the A–Z index did not build")
+        index_html = ""
+    else:
+        index_html = all_index.read_text(encoding="utf-8", errors="replace")
     missing_links = [p.parent.name for p in race_pages if f"/races/{p.parent.name}/" not in index_html]
     if missing_links:
-        failures.append(f"{len(missing_links)} race pages not linked from /races/ (e.g. {missing_links[:3]})")
+        failures.append(f"{len(missing_links)} race pages not linked from /races/all/ (e.g. {missing_links[:3]})")
+
+    landing_html = (races_root / "index.html").read_text(encoding="utf-8", errors="replace")
+    if 'href="/races/all/"' not in landing_html:
+        failures.append("/races/ does not link to /races/all/ — the list would be unreachable from the branch page")
 
     atlas_html = (DIST / "atlas/index.html").read_text(encoding="utf-8", errors="replace")
     if 'href="/races/"' not in atlas_html:
@@ -124,9 +138,11 @@ def main() -> int:
         f"distinct routes drawn  {len(seen_routes)}",
         f"routes failing R2      {len(failing_routes)} (none may be drawn)",
         f"/races/ linked from atlas: {'yes' if 'href=\"/races/\"' in atlas_html else 'no'}",
+        f"/races/all/ linked from /races/: {'yes' if 'href=\"/races/all/\"' in landing_html else 'no'}",
         "",
         "checks: page counts match the registered tables; every drawn route passed the R2 test;",
-        "printed deviations equal DT-017's; race pages linked from /races/; atlas links to /races/.",
+        "printed deviations equal DT-017's; race pages linked from /races/all/; /races/ links to",
+        "/races/all/; atlas links to /races/.",
         "",
     ]
     if failures:

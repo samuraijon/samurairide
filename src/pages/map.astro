@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import 'leaflet/dist/leaflet.css';
 import centroids from '../../data/derived/route-centroids.json';
 import { slugify } from '../lib/corpus';
+import { FAMILIES, raceFamily } from '../lib/race-colours';
 
-// R3's second page family. One dot per route in the deposit — a census, not the
-// 203-route sample the charts use. A dot is the centre of a route's trace, not
-// the route itself; drawing 8,092 aligned traces would be a different page and a
-// different claim.
+// R3's second page family, now on a real basemap. One dot per route in the
+// deposit — a census, not the 203-route sample the charts use. A dot is the
+// centre of a route's trace, not the route itself; the line lives on the
+// route's own edition page.
 
 interface Point {
   id: string;
@@ -17,101 +19,98 @@ interface Point {
   s: string;
 }
 
-const points = centroids as Point[];
+const points = (centroids as Point[]).map((p) => ({
+  ...p,
+  slug: slugify(p.id),
+  f: raceFamily(p.id),
+}));
+
+const counts = new Map<string, number>();
+for (const p of points) counts.set(p.f, (counts.get(p.f) ?? 0) + 1);
+const legend = FAMILIES.map((family) => ({ ...family, n: counts.get(family.key) ?? 0 })).filter(
+  (family) => family.n > 0,
+);
+const coloured = points.length - (counts.get('other') ?? 0);
+
 const lats = points.map((p) => p.lat);
 const lons = points.map((p) => p.lon);
-const minLat = Math.min(...lats);
-const maxLat = Math.max(...lats);
-const minLon = Math.min(...lons);
-const maxLon = Math.max(...lons);
-const midLat = (minLat + maxLat) / 2;
-
-// The deposit is global: the extent is taken from the data rather than cropped to
-// Europe, because dropping 2,121 Asian, American and Australian routes to make a
-// prettier picture would misrepresent the corpus this page claims to census.
-const inEurope = points.filter((p) => p.lon >= -12 && p.lon <= 32 && p.lat >= 34 && p.lat <= 62).length;
-const outsideEurope = points.length - inEurope;
-
-const W = 960;
-const pad = 34;
-const H = 430;
-// Equirectangular with the longitude axis squeezed by cos(latitude), so the dots
-// keep roughly true spacing instead of stretching east–west.
-const lonScale = Math.cos((midLat * Math.PI) / 180);
-const spanX = (maxLon - minLon) * lonScale;
-const spanY = maxLat - minLat;
-const scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
-const xFor = (lon: number) => pad + (lon - minLon) * lonScale * scale + ((W - 2 * pad) - spanX * scale) / 2;
-const yFor = (lat: number) => pad + (maxLat - lat) * scale + ((H - 2 * pad) - spanY * scale) / 2;
-
 const seasons = [...new Set(points.map((p) => p.s))].filter(Boolean).sort();
 const totalKm = Math.round(points.reduce((acc, p) => acc + p.km, 0));
 const longRoutes = points.filter((p) => p.km >= 200).length;
+const inEurope = points.filter(
+  (p) => p.lon >= -12 && p.lon <= 32 && p.lat >= 34 && p.lat <= 62,
+).length;
+const outsideEurope = points.length - inEurope;
 
-// A 0.5-degree graticule, drawn only to make the projection legible.
-const gridLons: number[] = [];
-for (let lon = Math.ceil(minLon / 30) * 30; lon <= maxLon; lon += 30) gridLons.push(lon);
-const gridLats: number[] = [];
-for (let lat = Math.ceil(minLat / 20) * 20; lat <= maxLat; lat += 20) gridLats.push(lat);
+// One copy of the points: 8,092 inlined twice would double the page for nothing.
+const payload = JSON.stringify(points).replace(/</g, '\\u003c');
+const familyPayload = JSON.stringify(FAMILIES).replace(/</g, '\\u003c');
 ---
 
 <Base
   title="Map"
-  description="Every route in the GPX deposit as one point: 8,092 professional race routes, 2017–2023, projected from their trace centroids."
+  description="Every route in the GPX deposit on an OpenStreetMap basemap: 8,092 professional race routes, 2017–2023, drawn at their trace centroids and coloured by race."
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Map · the whole deposit, one point per route</p>
-      <h1>Where the races actually are.</h1>
+      <p class="eyebrow">Map · the whole deposit on a real basemap</p>
+      <h1>Where the races actually are, and how to zoom in.</h1>
       <p class="lede">
-        {points.length.toLocaleString('en-GB')} routes from the deposit, each drawn as a single point
-        at the centre of its trace: {totalKm.toLocaleString('en-GB')} km of racing across{' '}
-        {seasons.length} seasons. This is a census rather than the 203-route sample the charts use,
-        and a dot is a route's middle — not its shape. {inEurope.toLocaleString('en-GB')} of the
-        routes are European and {outsideEurope.toLocaleString('en-GB')} are not: the deposit is a
-        global research dataset, and the map shows that rather than cropping to Belgium.
+        {points.length.toLocaleString('en-GB')} routes from the deposit, each drawn as a single point at the
+        centre of its trace: {totalKm.toLocaleString('en-GB')} km of racing across {seasons.length} seasons,
+        zoned from the world down to a single town. {inEurope.toLocaleString('en-GB')} of the routes are
+        European and {outsideEurope.toLocaleString('en-GB')} are not. Switch the basemap to OpenTopoMap for
+        contour lines and major roads under the dots, and use the colours to find the three grand tours and
+        the five monuments.
       </p>
     </header>
   </div>
 
   <section class="section">
     <div class="wrap">
-      <figure class="chart-frame">
-        <figcaption class="chart-body">
-          <svg
-            class="chart-svg"
-            viewBox={`0 0 ${W} ${H}`}
-            role="img"
-            aria-label={`Map of ${points.length} race routes plotted at their trace centroids across ${maxLon - minLon} degrees of longitude and ${maxLat - minLat} of latitude.`}
-          >
-            {gridLons.map((lon) => (
-              <g>
-                <line class="grid" x1={xFor(lon)} x2={xFor(lon)} y1={pad} y2={H - pad} />
-                <text x={xFor(lon)} y={H - pad + 16} text-anchor="middle">{lon}°E</text>
-              </g>
+      <figure class="chart-frame map-figure">
+        <div
+          id="route-map"
+          class="map-canvas"
+          role="region"
+          aria-label={`Interactive map of ${points.length} professional race routes, plotted at their trace centroids, with the Tour de France, Giro d'Italia, Vuelta a España and the five monuments coloured and every other route in grey.`}
+        ></div>
+        <figcaption class="map-foot">
+          <ul class="legend" aria-label="Race colours">
+            {legend.map((family) => (
+              <li>
+                <span class="swatch" style={`background:${family.hex}`} aria-hidden="true"></span>
+                <b>{family.label}</b>
+                <span class="count">
+                  {family.n.toLocaleString('en-GB')} route{family.n === 1 ? '' : 's'}
+                </span>
+                <span class="note">{family.note}</span>
+              </li>
             ))}
-            {gridLats.map((lat) => (
-              <g>
-                <line class="grid" x1={pad} x2={W - pad} y1={yFor(lat)} y2={yFor(lat)} />
-                <text x={pad - 6} y={yFor(lat) + 4} text-anchor="end">{lat}°N</text>
-              </g>
-            ))}
-
-            {points.map((p) => (
-              <circle id={`r-${slugify(p.id)}`} cx={xFor(p.lon).toFixed(1)} cy={yFor(p.lat).toFixed(1)} r={p.km >= 200 ? 1.8 : 1.1} fill="var(--accent)" opacity={p.km >= 200 ? 0.85 : 0.45}>
-                <title>{`${p.id} · ${p.km} km · ${p.m} m ascent`}</title>
-              </circle>
-            ))}
-          </svg>
+          </ul>
+          <p class="annotation-muted">
+            {coloured.toLocaleString('en-GB')} of {points.length.toLocaleString('en-GB')} dots are coloured;
+            the rest are the muted grey. The colours are editorial labels for eight races — a way to find them
+            among the field — not a data claim about the event.
+          </p>
         </figcaption>
       </figure>
+
       <p class="annotation-muted">
         Source: Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI
-        10.6084/m9.figshare.24566542 (CC BY 4.0). Table: DT-016, one row per route, hash-verified by
-        the release gate. Points are the arithmetic mean of each trace's coordinates: a route that
-        starts and finishes in the same town sits at that town, and a point-to-point stage sits
-        somewhere along its own line.
+        10.6084/m9.figshare.24566542 (CC BY 4.0). Table: DT-016, one row per route, hash-verified by the
+        release gate. Points are the arithmetic mean of each trace's coordinates: a route that starts and
+        finishes in the same town sits at that town, and a point-to-point stage sits somewhere along its own
+        line. Basemap tiles are fetched from OpenStreetMap and OpenTopoMap when the page is viewed; they are
+        not stored with the site.
       </p>
+
+      <noscript>
+        <p class="prose">
+          This map needs JavaScript to draw its tiles and dots. The same corpus is readable as a table on the{' '}
+          <a href="/atlas/">atlas</a>, and every route is listed on the <a href="/races/">race pages</a>.
+        </p>
+      </noscript>
     </div>
   </section>
 
@@ -123,15 +122,19 @@ for (let lat = Math.ceil(minLat / 20) * 20; lat <= maxLat; lat += 20) gridLats.p
       <div class="prose">
         <p>
           It claims coverage: every readable route in the deposit is here, {seasons[0]}–{seasons[seasons.length - 1]},
-          and {longRoutes.toLocaleString('en-GB')} of them are 200 km or longer (drawn slightly
-          larger). It does not claim that the map is the sport: the deposit is a research dataset of
-          professional races, so the empty parts of Europe are empty of <i>sampled races</i>, not of
-          cycling.
+          and {longRoutes.toLocaleString('en-GB')} of them are 200 km or longer (drawn slightly larger). It does
+          not claim that the map is the sport: the deposit is a research dataset of professional races, so the
+          empty parts of Europe are empty of <i>sampled races</i>, not of cycling.
         </p>
         <p>
-          The shapes are deliberately absent. Drawing 8,092 traces on one page would produce a
-          smear, and the R2 tolerance that makes a drawn line trustworthy was measured on a 203-route
-          sample, not on this census. A route's own page would be the place for its line.
+          The dots are route centres, not route shapes — zooming separates dots that overlap at world extent,
+          it does not reveal a course. Drawing 8,092 traces on one page would produce a smear; a route's own
+          edition page carries its measured line and the R2 deviation that line earned.
+        </p>
+        <p>
+          The basemap is not ours: OpenStreetMap and OpenTopoMap draw it, both are attributed under the map,
+          and the contours and roads are theirs rather than a measurement of the course. If a tile service is
+          slow or unavailable, the dots still plot but the ground under them does not.
         </p>
       </div>
     </div>
@@ -144,18 +147,157 @@ for (let lat = Math.ceil(minLat / 20) * 20; lat <= maxLat; lat += 20) gridLats.p
     </div>
   </div>
 
+  <script type="application/json" id="map-points" set:html={payload}></script>
+  <script type="application/json" id="map-families" set:html={familyPayload}></script>
   <script>
-    // Edition pages link here as /map/#r-<route>; mark that dot rather than
-    // making the reader hunt for it among 8,092.
-    const id = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if (id) {
-      const dot = document.getElementById(id) as SVGCircleElement | null;
-      if (dot) {
-        dot.setAttribute('r', '5');
-        dot.setAttribute('fill', 'var(--ink)');
-        dot.setAttribute('opacity', '1');
-        dot.scrollIntoView({ block: 'center' });
+    import L from 'leaflet';
+
+    interface MapPoint {
+      id: string;
+      lat: number;
+      lon: number;
+      km: number;
+      m: number;
+      s: string;
+      slug: string;
+      f: string;
+    }
+    interface MapFamily {
+      key: string;
+      label: string;
+      hex: string;
+      note: string;
+    }
+
+    const read = <T,>(id: string, fallback: T): T => {
+      const node = document.getElementById(id);
+      try {
+        return node?.textContent ? (JSON.parse(node.textContent) as T) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const points = read<MapPoint[]>('map-points', []);
+    const families = read<MapFamily[]>('map-families', []);
+    const colour = new Map(families.map((f) => [f.key, f.hex]));
+
+    const container = document.getElementById('route-map');
+    if (container && points.length) {
+      const map = L.map(container, {
+        minZoom: 2,
+        maxZoom: 13,
+        worldCopyJump: true,
+        scrollWheelZoom: true,
+      }).setView([26, 8], 2);
+
+      const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+      });
+      const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+        maxZoom: 17,
+        attribution:
+          '&copy; OpenStreetMap contributors, SRTM · &copy; <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)',
+      });
+      osm.addTo(map);
+
+      L.control
+        .layers({ OpenStreetMap: osm, 'OpenTopoMap · contours and roads': topo }, {}, { collapsed: true })
+        .addTo(map);
+      L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
+
+      const renderer = L.canvas({ padding: 0.4 });
+      const escape = (text: string) =>
+        text.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch] ?? ch);
+
+      const markers = new Map<string, L.CircleMarker>();
+      for (const p of points) {
+        const marker = L.circleMarker([p.lat, p.lon], {
+          renderer,
+          radius: p.km >= 200 ? 3.2 : 2.1,
+          stroke: false,
+          fillColor: colour.get(p.f) ?? '#7f8b99',
+          fillOpacity: p.f === 'other' ? 0.38 : 0.9,
+        });
+        marker.bindPopup(
+          `<b>${escape(p.id)}</b><br>${p.km.toFixed(1)} km · ${Math.round(p.m).toLocaleString('en-GB')} m ascent<br><span style="opacity:.65">${escape(p.s)}</span>`,
+        );
+        marker.addTo(map);
+        markers.set(p.slug, marker);
+      }
+
+      // Edition pages link here as /map/#r-<route>: zoom to that dot and name it.
+      const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+      const target = markers.get(hash);
+      const point = points.find((p) => p.slug === hash);
+      if (target && point) {
+        map.setView([point.lat, point.lon], 9);
+        target.setRadius(7);
+        target.setStyle({ fillColor: '#ffffff', fillOpacity: 1 });
+        target.bringToFront();
+        target.openPopup();
       }
     }
   </script>
 </Base>
+
+<style>
+  .map-figure {
+    margin: 0;
+  }
+  .map-canvas {
+    width: 100%;
+    height: min(72vh, 640px);
+    min-height: 420px;
+    background: #0b1017;
+    z-index: 0;
+  }
+  .map-foot {
+    border-top: 1px solid var(--line-soft);
+    padding: 16px 20px 18px;
+  }
+  .legend {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 6px 18px;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .legend b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .legend .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+  .legend .count {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .legend .note {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .map-canvas :global(.leaflet-control-attribution) {
+    font-family: var(--mono);
+    font-size: 10px;
+  }
+</style>

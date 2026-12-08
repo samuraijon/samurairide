@@ -2,6 +2,50 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 22 — 2026-12-08
+
+**CH-005 rebuilt on the whole colour record.** The old chart drew six of the thirteen colour names in
+the Kit Index as twelve lines over 7–15 teams; the six came from a `slice(0, 6)` in the page, not from an
+inclusion rule, and the seven it left out included every purple, green, silver and light-blue kit in the
+record. `DT-019` now holds one row per team-season (**284**), mapped to the **twelve families** the Kit
+Index itself publishes, with a `sourced` flag from the span's source key. The page draws a stacked
+composition of every family, men and women in aligned panels; a waffle where one square is one team,
+sourced spans solid and editorial spans outlined; and twelve small multiples with a shared year axis.
+The title is now computed: blue is the most-held family (59 of 284 team-seasons), eleven of the twelve
+families appear, and the largest single share is 40% (blue, 4 of 10 men's teams, 2013). The 13→12
+mapping — light blue and turquoise into blue, silver into grey — is recorded in the recipe and manifest
+because it moves counts.
+
+**`/races/` was 34,442 px long and is now a branch landing.** The full A–Z list of 1,739 titles moved to
+`/races/all/`, where a search box filters it live, A–Z chips jump between letters, and each letter is a
+collapsed group; the landing page carries the counts, the grand tours and the charts that belong to the
+branch. `scripts/verify_race_pages.py` now reads the built `/races/all/` for the 1,739 links and fails if
+`/races/` stops pointing at it, so the page split cannot quietly orphan a race page.
+
+**`/map/` has ground under it.** The dot plot is now a Leaflet map on OpenStreetMap raster tiles, with
+an OpenTopoMap layer for contours and major roads, zoom 2–13, a canvas renderer for all 8,092 points and
+a legend that colours the Tour de France yellow, the Giro pink, the Vuelta red and the five monuments,
+with every other route muted grey. A dot is still a route's centre, not its shape, and the page says so;
+tiles are fetched at view time and attributed under the map. 277,123 bytes gzipped, against the 1.08 MB
+clause.
+
+**The eight branches have pages.** `/branches/` is the handbook's main page: eight cards with held
+datasets, charts and a status word. Each `<branch>` page uses the plan's leaf template — overview, key
+numbers, datasets, where the data fails, what would unblock it — and three of them carry charts (Kit,
+Racing & events, Places); two hold tables with no chart yet (Rider, Economy); three hold nothing and
+name the source that would change that (Machine, Safety, Culture). No branch page fakes a chart.
+
+**A chart page's figure now takes the viewport.** `ChartFrame` bleeds to the screen width above 900 px
+(capped at 1,440 px), so one chart is the page's main picture instead of a panel inside a column; the
+caption and method stay under it, and the /charts/ index now says eleven charts and points at the
+branch grid for the thirty-one catalogue rows still blocked.
+
+**Verified.** Build **9,863 pages**; `qms-check` PASS with `DT-019` hashed and 284 rows, 38 register
+rows and 8,092 routes tolerance-checked; `scripts/verify_race_pages.py` **RESULT: PASS** against
+`/races/all/`; `/races/all/` 47,059 B, `/races/` 2,556 B, `/map/` 277,123 B and `/charts/kit-colours/`
+9,706 B gzipped; the new pages were rendered at 1280 and 375 px and looked at, which is how the map's
+unbundled script and the missing small-multiple axis were caught.
+
 ## rev 21 — 2026-12-08
 
 **The geometry the page clause needed.** R3 says every page must pass the R2 tests, and those tests
