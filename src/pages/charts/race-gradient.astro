@@ -1,0 +1,186 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/gradient-speed.json';
+
+interface Race {
+  title: string;
+  n: number;
+  speed: number;
+  climb: number;
+  share6: number | null;
+  first: number | null;
+  last: number | null;
+}
+
+const races = payload.races as Race[];
+const n = payload.n;
+
+const W = 960;
+const plotL = 84;
+const plotR = W - 210;
+const plotW = plotR - plotL;
+const top = 58;
+const plotH = 400;
+const H = top + plotH + 88;
+
+const xMin = 0;
+const xMax = 30;
+const yMin = 30;
+const yMax = 55;
+const xFor = (v: number) => plotL + ((v - xMin) / (xMax - xMin)) * plotW;
+const yFor = (v: number) => top + plotH * (1 - (v - yMin) / (yMax - yMin));
+
+const radius = (count: number) => 2.6 + Math.sqrt(count) * 0.75;
+
+const steepest = races.reduce((a, b) => (b.climb > a.climb ? b : a));
+const fastest = races.reduce((a, b) => (b.speed > a.speed ? b : a));
+const slowest = races.reduce((a, b) => (b.speed < a.speed ? b : a));
+const fleetest = races.reduce((a, b) => (b.climb < a.climb ? b : a));
+
+// Three labels only: the slowest race is a hard route, not a separate story, and
+// labelling it on top of the steepest one made both unreadable.
+const labelled = [
+  { race: steepest, dx: -16, dy: 22, anchor: 'end' as const },
+  { race: fastest, dx: 14, dy: 4, anchor: 'start' as const },
+];
+
+const yTicks = [30, 35, 40, 45, 50, 55];
+const xTicks = [0, 5, 10, 15, 20, 25, 30];
+
+const values = races.map((r) => ({
+  label: r.title,
+  value: `${r.speed.toFixed(1)} km/h · ${r.climb.toFixed(1)} m/km · ${r.n} editions`,
+}));
+---
+
+<Base
+  title="One race, one gradient, one speed"
+  description="337 professional road races, each plotted once: median winning speed against median climbing per kilometre measured from the route's GPX trace."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-018 · Racing &amp; events</p>
+      <h1>The mountain races are not just slower. They are a different population.</h1>
+      <p class="lede">
+        Every dot is one race, drawn once from its own editions: x is the median climbing per
+        kilometre of its routes, y the median winning speed. The line the dots make is not a trend
+        from one race to another — it is the shape of the calendar. The steepest race here,{' '}
+        {steepest.title}, climbs {steepest.climb.toFixed(1)} m per km and its winner averaged{' '}
+        {steepest.speed.toFixed(1)} km/h; {fleetest.title} climbs {fleetest.climb.toFixed(1)} and runs at{' '}
+        {fleetest.speed.toFixed(1)}.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-018"
+      data-dt="DT-027"
+      data-source-id="SRC-013"
+      data-licence="CC BY 4.0"
+      data-n={races.length}
+      kicker={`${races.length} races with five or more held editions · ${n.toLocaleString('en-GB')} editions behind them`}
+      title="Median winning speed against median climbing, one dot per race"
+      source="Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI 10.6084/m9.figshare.24566542 (CC BY 4.0)"
+      sourceUrl="https://doi.org/10.6084/m9.figshare.24566542"
+      licence="CC BY 4.0"
+      n={races.length}
+      method={`Editions are grouped by race title, with the year and stage suffix removed and apostrophe variants merged, so "Valle d'Aosta" and "Valle dAosta" are one race. A race enters when at least five of its editions have both a winner's time and a measured gradient from the route's own GPX trace. Each dot's position is the median across those editions; its size is the edition count. ${races.length} races qualify, covering ${n.toLocaleString('en-GB')} editions. Races with four or fewer editions are left off rather than drawn as a claim.`}
+      dataDate="2023-11-15"
+      caveat={`<b>The dot size is the caveat.</b> A race with five editions can land anywhere; the largest dots carry twenty or more. Individual time trials sit high for a reason that is not gradient — ${fastest.title} averages ${fastest.speed.toFixed(1)} km/h on ${fastest.climb.toFixed(1)} m/km — so the top-right of the cloud includes event types the road races do not. Gradient is GPS elevation, smoothed, not a survey. The slowest dot, ${slowest.title} at ${slowest.speed.toFixed(1)} km/h, is a one-day classic where the winner sat up rather than a route effect.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Median winning speed against median climbing for ${races.length} races. Steepest is ${steepest.title} at ${steepest.climb} metres per kilometre and ${steepest.speed} km/h.`}
+      >
+        {yTicks.map((v) => (
+          <g>
+            <line class="grid" x1={plotL} x2={plotR} y1={yFor(v)} y2={yFor(v)} />
+            <text x={plotL - 12} y={yFor(v) + 4} text-anchor="end">{v}</text>
+          </g>
+        ))}
+        <text class="axis-title" x={plotL} y={top - 30} text-anchor="start">Median winning speed (km/h)</text>
+
+        {races.map((r) => (
+          <circle
+            cx={xFor(r.climb)}
+            cy={yFor(r.speed)}
+            r={radius(r.n)}
+            fill="var(--accent)"
+            fill-opacity="0.38"
+            stroke="var(--accent)"
+            stroke-width="0.8"
+          >
+            <title>{`${r.title}: ${r.speed.toFixed(1)} km/h, ${r.climb.toFixed(1)} m/km, ${r.n} editions${r.first ? `, ${r.first}–${r.last}` : ''}`}</title>
+          </circle>
+        ))}
+
+        {labelled.map(({ race, dx, dy, anchor }) => (
+          <g>
+            <circle cx={xFor(race.climb)} cy={yFor(race.speed)} r={radius(race.n)} fill="none" stroke="var(--ink)" stroke-width="1.2" />
+            <text
+              class="annotation"
+              x={xFor(race.climb) + dx}
+              y={yFor(race.speed) + dy}
+              text-anchor={anchor}
+            >
+              {race.title.length > 32 ? `${race.title.slice(0, 30)}…` : race.title}
+            </text>
+          </g>
+        ))}
+
+        {xTicks.map((v) => (
+          <text x={xFor(v)} y={top + plotH + 22} text-anchor="middle">{v}</text>
+        ))}
+        <text class="axis-title" x={(plotL + plotR) / 2} y={top + plotH + 52} text-anchor="middle">
+          Median climbing from the GPX trace (m per km)
+        </text>
+
+        <text class="annotation-muted" x={plotL} y={top - 12}>
+          dot area = editions held (5 to 21)
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Why one dot per race changes the reading</h2>
+      </div>
+      <div class="prose">
+        <h3>Editions are not independent</h3>
+        <p>
+          A race that runs a hard route does so every year, so plotting 5,791 editions would count
+          the same parcours twenty times and make the pattern look tighter than it is. One dot per
+          race is the conservative view, and the dot size shows how much evidence is behind it.
+        </p>
+        <h3>What the shape says</h3>
+        <p>
+          There is no single line. Flat one-day races cluster near 44–47 km/h; stage races spread
+          down through 40 and into the mid-30s as climbing rises past 20 m/km. The gap between the
+          steepest and flattest races is about {Math.abs(steepest.speed - fleetest.speed).toFixed(1)}{' '}
+          km/h — larger than the decade-to-decade change in any grand tour.
+        </p>
+        <h3>What would falsify it</h3>
+        <p>
+          If the slope were an artefact of event type, restricting to one class (stage races only, or
+          one-day races only) would flatten it. The page does not claim otherwise: this is a
+          description of the calendar, and the within-class test is named here as open work.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/gradient-speed/">Every edition against its own gradient →</a>
+    </div>
+  </div>
+</Base>

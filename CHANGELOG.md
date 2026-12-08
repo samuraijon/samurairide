@@ -2,6 +2,18 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 27 — 2026-12-08
+
+**The gradient, measured from every GPX file.** `DT-026` walks all 8,092 routes in the deposit and
+measures climbing per km, the share of distance at 4, 6, 8 and 10%, and the steepest 1 km and 5 km
+from each route's own track: 8,080 measured, 12 shorter than 1 km, none imputed. `DT-027` joins
+those routes to the winners' times in `DT-014` — 5,791 of 5,791 edition names matched exactly. The
+fit is speed = 45.48 − 0.363 × (m per km), R² 0.376, rank correlation −0.597. Study C4 moves from
+*blocked* to executed as `CH-017` (one point per edition, density grid with binned medians and the
+fit) and `CH-018` (one dot per race, 337 races, dot area = editions). The catalogue's old claim that
+race distance was not held was wrong, and the row is removed rather than reworded. Method, limits
+and the falsifier: `docs/analysis/gradient-speed.md`.
+
 ## rev 26 — 2026-12-08
 
 **Study A4: the decade view.** `DT-025` turns the two winner tables into 36 race-decades across 285

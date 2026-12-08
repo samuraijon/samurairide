@@ -46,6 +46,14 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
       <div class="branch-grid">
         {branches.map((branch) => (
           <a class={`branch-tile tile-${branch.status}`} href={`/branches/${branch.slug}/`}>
+            <img
+              class="branch-thumb"
+              src={`/images/branches/${branch.slug}.jpg`}
+              alt=""
+              loading="lazy"
+              width="640"
+              height="360"
+            />
             <span class="branch-num">{String(branch.number).padStart(2, '0')}</span>
             <span class="branch-name">{branch.name}</span>
             <span class="branch-question">{branch.question}</span>
@@ -60,6 +68,10 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
           </a>
         ))}
       </div>
+      <p class="annotation-muted" style="margin-top:16px">
+        Branch photographs are free-licensed files from Wikimedia Commons; every one is listed with
+        its licence on <a href="/credits/">Credits</a>.
+      </p>
     </div>
   </section>
 
@@ -110,11 +122,20 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
     border-color: var(--line);
     box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 18px 44px rgba(0,0,0,.09);
   }
+  .branch-thumb {
+    display: block;
+    width: calc(100% + 40px);
+    margin: -22px -20px 16px;
+    height: 118px;
+    object-fit: cover;
+    border-radius: 19px 19px 0 0;
+    filter: saturate(.92);
+  }
   .branch-num { font-size: 11px; letter-spacing: .08em; color: var(--dim); }
   .branch-name { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.025em; margin: 8px 0 6px; }
   .branch-question { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
   .branch-tally { margin-top: auto; padding-top: 18px; font-size: 11.5px; color: var(--dim); }
-  .branch-arrow { position: absolute; right: 18px; top: 18px; color: var(--dim); font-size: 16px; }
+  .branch-arrow { position: absolute; right: 18px; bottom: 16px; color: var(--dim); font-size: 16px; }
   .tile-blocked { background: var(--panel-2); box-shadow: none; border-style: dashed; }
   @media (max-width: 1000px) {
     .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

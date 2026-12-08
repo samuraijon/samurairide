@@ -1,0 +1,27 @@
+{
+  "id": "DT-027",
+  "path": "data/derived/gradient-speed.csv",
+  "recipe": "scripts/gradient_speed.py",
+  "inputs": [
+    {
+      "id": "DT-026",
+      "path": "data/derived/route-gradient.csv"
+    },
+    {
+      "id": "DT-014",
+      "path": "data/derived/course-speed.csv"
+    }
+  ],
+  "output_sha256": "3215f242e45b50dfdcaaf9034b984f8e45712f5811cbaa4e289e450cbad5fb8a",
+  "rows": 5791,
+  "chart_payload": {
+    "path": "data/derived/gradient-speed.json",
+    "sha256": "bff61f8d71b0358ec62e7388a0eadd51e09dd60a3fad37d7500c9c6539cf6bb7"
+  },
+  "rules": [
+    "join key: edition race name == GPX route_id, exact first then whitespace/punctuation-normalised",
+    "a row enters only when both a winner's speed and a measured gradient exist",
+    "no imputation; misses are counted and printed",
+    "gradient is measured from the GPX trace (DT-026), not from the course deposit's vertical gain"
+  ]
+}

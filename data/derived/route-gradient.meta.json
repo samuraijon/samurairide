@@ -1,0 +1,29 @@
+{
+  "id": "DT-026",
+  "path": "data/derived/route-gradient.csv",
+  "recipe": "scripts/route_gradient.py",
+  "inputs": [
+    {
+      "id": "DS-005",
+      "path": "data/raw/ugent/gpx_files.zip"
+    }
+  ],
+  "output_sha256": "50ca4511e3add7c630f2732fdda091e3f9b301b34f86853c463f130eed43018d",
+  "rows": 8092,
+  "measured": 8080,
+  "skipped": {
+    "shorter than 1 km": 12
+  },
+  "medians": {
+    "climb_per_km": 10.0,
+    "share_ge6": 0.0263,
+    "steepest_1km_pct": 6.86
+  },
+  "rules": [
+    "every .gpx member of the archive, sorted, no sample",
+    "elevation smoothed over 5 points before differencing",
+    "share_geN = distance whose 250 m grade window is >= N%, over measured distance",
+    "steepest_1km and steepest_5km are maximum positive gain over a window",
+    "routes under 50% elevation coverage or shorter than 1 km are counted, not imputed"
+  ]
+}

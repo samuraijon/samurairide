@@ -1,0 +1,210 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/gradient-speed.json';
+import { linear } from '../../lib/svg';
+
+interface Bin {
+  lo: number;
+  hi: number;
+  n: number;
+  median: number;
+  p25: number;
+  p75: number;
+}
+interface Cell {
+  0: number;
+  1: number;
+  2: number;
+}
+
+const fit = payload.fit;
+const grid = payload.grid;
+const bins = payload.bins as Bin[];
+const n = payload.n;
+const medians = payload.medians;
+const extremes = payload.extremes;
+const cells = grid.cells as unknown as Cell[];
+
+const W = 960;
+const plotL = 82;
+const plotR = W - 40;
+const plotW = plotR - plotL;
+const top = 58;
+const plotH = 400;
+const H = top + plotH + 84;
+
+const xMin = grid.x0;
+const xMax = grid.x1;
+const yMin = grid.y0;
+const yMax = grid.y1;
+const xFor = (v: number) => plotL + ((v - xMin) / (xMax - xMin)) * plotW;
+const yFor = (v: number) => top + plotH * (1 - (v - yMin) / (yMax - yMin));
+
+const cellW = plotW / grid.cols;
+const cellH = plotH / grid.rows;
+const level = (count: number) => {
+  const t = count / grid.max_count;
+  if (t > 0.55) return 0.92;
+  if (t > 0.3) return 0.66;
+  if (t > 0.15) return 0.44;
+  if (t > 0.05) return 0.28;
+  return 0.16;
+};
+
+const medianPath = bins
+  .map((b, i) => {
+    const x = xFor((b.lo + b.hi) / 2);
+    const y = yFor(b.median);
+    return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+  })
+  .join(' ');
+
+const fitLine = `M${xFor(xMin).toFixed(1)},${yFor(fit.intercept).toFixed(1)} L${xFor(xMax).toFixed(1)},${yFor(
+  fit.intercept + fit.slope * xMax,
+).toFixed(1)}`;
+
+const values = bins.map((b) => ({
+  label: `${b.lo}–${b.hi} m/km`,
+  value: `${b.median.toFixed(1)} km/h median · p25–p75 ${b.p25.toFixed(1)}–${b.p75.toFixed(1)} · ${b.n} editions`,
+}));
+
+const flat = bins[0];
+const steep = bins[bins.length - 1];
+const drop = flat.median - steep.median;
+
+const yTicks = [30, 34, 38, 42, 46, 50, 54];
+const xTicks = [0, 5, 10, 15, 20, 25, 30];
+---
+
+<Base
+  title="What does gradient do to winning speed?"
+  description="Winning speed against climbing measured from the route's own GPX trace, across 5,791 professional road editions, 2017–2023."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-017 · Racing &amp; events</p>
+      <h1>Every extra metre of climbing per kilometre costs about a third of a km/h.</h1>
+      <p class="lede">
+        {n.toLocaleString('en-GB')} editions, each one plotted with a gradient measured from its own
+        GPX file rather than from a published climb total. The flat races sit near {flat.median.toFixed(1)}
+        km/h; the mountain races near {steep.median.toFixed(1)}. Between them the fit loses{' '}
+        {Math.abs(fit.slope).toFixed(2)} km/h for every metre of climbing per kilometre, and the rank
+        correlation is {fit.spearman.toFixed(2)}.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-017"
+      data-dt="DT-027;DT-026"
+      data-source-id="SRC-013"
+      data-licence="CC BY 4.0"
+      data-n={n}
+      kicker={`${n.toLocaleString('en-GB')} editions · 2017–2023 · gradient from the GPX trace`}
+      title="Winning speed against climbing per kilometre"
+      source="Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI 10.6084/m9.figshare.24566542 (CC BY 4.0)"
+      sourceUrl="https://doi.org/10.6084/m9.figshare.24566542"
+      licence="CC BY 4.0"
+      n={n}
+      method={`Each edition is one point: x is the route's ascent divided by its distance, measured from that route's own GPX trace (DT-026, 8,080 of 8,092 routes measured); y is the winner's average speed, distance over finishing time. The darker a cell, the more editions fall in it (${grid.cols} × ${grid.rows} cells, ${grid.out_of_grid} editions outside the drawn window). The solid line joins the median of each 2 m/km bin; the dashed line is the least-squares fit, speed = ${fit.intercept} ${fit.slope < 0 ? '−' : '+'} ${Math.abs(fit.slope)}·(m per km), R² ${fit.r2}, residual sd ${fit.resid_sd} km/h. All 5,791 edition names joined their GPX route exactly; none was imputed.`}
+      dataDate="2023-11-15"
+      caveat={`<b>This is the road, not the rider.</b> A winner's average speed also carries field strength, weather, tactics and the race's own length, so an R² of ${fit.r2} says most of the variation is not gradient. The elevation is GPS, smoothed over five points, not a survey; an organiser's profile will differ. Gradient is stated as metres climbed per kilometre, not as an average percentage, because a route that climbs and descends has no single gradient. The extremes are thin: the fastest reading is ${extremes.fastest?.name} at ${extremes.fastest?.value} km/h, a short stage rather than a road-race record.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Winning speed against climbing per kilometre over ${n} editions. The flat bin's median is ${flat.median} km/h and the steepest bin's is ${steep.median}, a fall of ${drop.toFixed(1)} km/h.`}
+      >
+        {yTicks.map((v) => (
+          <g>
+            <line class="grid" x1={plotL} x2={plotR} y1={yFor(v)} y2={yFor(v)} />
+            <text x={plotL - 12} y={yFor(v) + 4} text-anchor="end">{v}</text>
+          </g>
+        ))}
+        <text class="axis-title" x={plotL} y={top - 30} text-anchor="start">Winning speed (km/h)</text>
+
+        {cells.map((c) => {
+          const i = c[0];
+          const j = c[1];
+          const count = c[2];
+          const x = plotL + i * cellW;
+          const y = top + plotH - (j + 1) * cellH;
+          return (
+            <rect
+              x={x + 0.6}
+              y={y + 0.6}
+              width={cellW - 1.2}
+              height={cellH - 1.2}
+              fill="var(--accent)"
+              fill-opacity={level(count)}
+              rx="1.5"
+            >
+              <title>{`${count} edition${count === 1 ? '' : 's'} at ${(xMin + (i + 0.5) * (xMax - xMin) / grid.cols).toFixed(1)} m/km, ${(yMin + (j + 0.5) * (yMax - yMin) / grid.rows).toFixed(1)} km/h`}</title>
+            </rect>
+          );
+        })}
+
+        <path d={medianPath} fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" />
+        <path d={fitLine} fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="7 5" />
+
+        <circle cx={xFor(medians.climb)} cy={yFor(medians.speed)} r="4.5" fill="var(--ink)" />
+        <text class="annotation-muted" x={xFor(medians.climb) + 9} y={yFor(medians.speed) - 8}>
+          median {medians.climb} m/km · {medians.speed} km/h
+        </text>
+        <text class="annotation-muted" x={plotL} y={top - 12}>
+          solid = binned median · dashed = least-squares fit · darker = more editions
+        </text>
+
+        {xTicks.map((v) => (
+          <text x={xFor(v)} y={top + plotH + 22} text-anchor="middle">{v}</text>
+        ))}
+        <text class="axis-title" x={(plotL + plotR) / 2} y={top + plotH + 52} text-anchor="middle">
+          Climbing measured from the GPX trace (m per km)
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Gravity, measured on the route itself</h2>
+      </div>
+      <div class="prose">
+        <h3>Why measure the gradient from the GPX</h3>
+        <p>
+          A published climb total is an organiser's figure, and it is a different number in every
+          source. The GPX trace is the route as it was ridden, so ascent, distance and the share of
+          distance above 6% come from one object. That makes the x axis and the route drawing on a
+          race page agree by construction.
+        </p>
+        <h3>What the two lines say</h3>
+        <p>
+          The binned median falls steadily from {flat.median.toFixed(1)} km/h in the flattest bin to{' '}
+          {steep.median.toFixed(1)} in the steepest, a fall of {drop.toFixed(1)} km/h. The straight
+          fit is close to it over the middle of the range and bends away at the top, which is why both
+          are drawn: a single slope understates what a mountain stage does.
+        </p>
+        <h3>What would falsify it</h3>
+        <p>
+          If field strength and weather were the real drivers, editions of the same race in similar
+          conditions would show no slope. They do show one, but this is a cross-section of races, not
+          a controlled comparison: the mountain races are also the ones with smaller fields and
+          different tactics. A within-race test needs stage-level times, which this deposit pools.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/race-gradient/">One race, one gradient, one speed →</a>
+    </div>
+  </div>
+</Base>

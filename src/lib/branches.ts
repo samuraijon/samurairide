@@ -209,6 +209,16 @@ export const branches: Branch[] = [
         name: 'Grand-tour speed by decade',
         note: '36 race-decades from 285 editions, 1900s–2020s: p10, p25, median, p75 and p90 of winning speed per race and decade.',
       },
+      {
+        id: 'DT-026',
+        name: 'Route gradient census',
+        note: '8,080 of 8,092 GPX routes measured from their own trace: climbed per km, share of distance at 4/6/8/10%, steepest 1 km and 5 km. A census, not a sample.',
+      },
+      {
+        id: 'DT-027',
+        name: 'Gradient and winning speed',
+        note: '5,791 editions joined to their own route gradient: every edition name matched its GPX file exactly, none imputed.',
+      },
     ],
     charts: [
       { id: 'CH-001', title: 'Winning speed and route length, 1903–2026', href: '/charts/speed/' },
@@ -220,6 +230,8 @@ export const branches: Branch[] = [
       { id: 'CH-010', title: 'Does a longer race mean a slower winner?', href: '/charts/course-speed/' },
       { id: 'CH-015', title: 'Three grand tours, three winning speeds', href: '/charts/grand-tours/' },
       { id: 'CH-016', title: 'Three grand tours, three decades of speed', href: '/charts/decade-speed/' },
+      { id: 'CH-017', title: 'What does gradient do to winning speed?', href: '/charts/gradient-speed/' },
+      { id: 'CH-018', title: 'One race, one gradient, one speed', href: '/charts/race-gradient/' },
     ],
     pages: [
       { label: 'The corpus table (appendix)', href: '/appendix/corpus/' },

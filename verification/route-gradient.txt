@@ -1,0 +1,8 @@
+Route gradient census (DT-026)
+rows 8092 · measured 8080 · skipped 1 kinds
+sha256 50ca4511e3add7c630f2732fdda091e3f9b301b34f86853c463f130eed43018d
+median climb per km 10.0 m/km
+median share of distance at >=6% 0.0263
+median steepest 1 km 6.86%
+skipped: shorter than 1 km=12
+RESULT: PASS

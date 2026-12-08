@@ -2,11 +2,11 @@
 
 > `GR-009`. §23 quotes 43 studies; the tables there name **42** (41 in the branch rows plus
 > aero-per-euro in the prose). The arithmetic is corrected here and in plan rev 18: the catalogue
-> is 42, of which **10 are executed**, **none is executable from data already held**, and 32 are
+> is 42, of which **11 are executed**, **none is executable from data already held**, and 31 are
 > blocked on an acquisition, a season dimension or a human source. No row is marked done without a
 > chart record, a hashed table and a rendered page.
 
-## Executed (10)
+## Executed (11)
 
 | Study | Chart | Evidence |
 |---|---|---|
@@ -20,6 +20,7 @@
 | C5 steepest kilometre | `CH-011` | `DT-015`, page `/charts/route-steepest/`, `docs/analysis/route-steepest.md` |
 | F3 kit colours over time | `CH-005` | `DT-004`, page `/charts/kit-colours/` |
 | A5 Tour/Giro/Vuelta comparison | `CH-015` | `DT-024` (Giro and Vuelta) + `DT-001` (Tour), page `/charts/grand-tours/`, `docs/analysis/grand-tours.md` |
+| C4 gradient vs speed | `CH-017` | `DT-027` (the `DT-014`→`DT-026` join) and `DT-026` (gradient census over 8,092 GPX routes), pages `/charts/gradient-speed/` and `/charts/race-gradient/`, `docs/analysis/gradient-speed.md` |
 
 Three further charts are studies the catalogue does not enumerate: `CH-003` winning span,
 `CH-004` kit-deal survival (K6), `CH-007` home advantage. They are counted in `§27`, not here.
@@ -30,7 +31,7 @@ Both rows that stood here on rev 18 were built on 2026-12-08: **A3** became `CH-
 `DS-004`→`DT-003` join filtered to 5,791 editions) and **C5** became `CH-011` (`DT-015`, the 1 km
 window over the same 203-route sample). Nothing in the catalogue is now waiting only on work.
 
-## Blocked — with the specific missing thing (32)
+## Blocked — with the specific missing thing (31)
 
 ### A. Performance and era
 
@@ -52,7 +53,6 @@ window over the same 203-route sample). Nothing in the catalogue is now waiting 
 |---|---|
 | C2 FPCA taxonomy | a full census of elevation series (8,092 routes, not the 203 sample) and a numeric stack for FPCA |
 | C3 race embedding | same census, plus a stated embedding method and a stability test |
-| C4 gradient vs speed | winning time per edition is held, race distance is not |
 
 ### D. Crossovers
 
