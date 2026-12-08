@@ -28,3 +28,7 @@ __pycache__/
 
 # os / editor
 .DS_Store
+
+# generated refresh reports (the state file is committed; summaries are artifacts)
+qms-refresh-summary.md
+qms-refresh*.log
