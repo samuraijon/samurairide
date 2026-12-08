@@ -1,1 +1,7 @@
 id,run,date,registry,query,hits,new_candidates,accepted,rejected,notes,run_by
+DL-001,2026-12-08-adhoc,2026-12-08,Zenodo,cycling race results,12,0,0,0,API returned unrelated records: the Zenodo search endpoint ignores the domain term. Use DOI lookup instead.,Data Steward
+DL-002,2026-12-08-adhoc,2026-12-08,Figshare,cycling race results dataset,12,0,0,0,"Same: generic result set. The held UGent deposit was found by DOI, which is the reliable route.",Data Steward
+DL-003,2026-12-08-adhoc,2026-12-08,Mendeley,cycling results,10,0,0,0,Public search endpoint is unscoped; mkzht8948x is only findable by DOI.,Data Steward
+DL-004,2026-12-08-adhoc,2026-12-08,web,cycling race results dataset open data 2021-2025 UCI,10,3,0,2,"Surfaced GCRPD, Worlds 1927-2024 and tw-cycling-data; all logged.",Data Steward
+DL-005,2026-12-08-adhoc,2026-12-08,GitHub API,"repos: LeTourDataSet, tw-cycling-data",2,2,1,0,"Licence read from the API rather than the README: MIT for LeTourDataSet, none for tw-cycling-data.",Data Steward
+DL-006,2026-12-08-adhoc,2026-12-08,web + CRAN,Korf newer version; cyclingdata package,8,2,0,0,No Korf V3 exists; the held file already carries 2021. cyclingdata held as permission-required.,Data Steward
