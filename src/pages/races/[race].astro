@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import { races, dates, census, drawableLine, speedKmh, editionSlug, routeAmbiguous } from '../../lib/corpus';
+
+export function getStaticPaths() {
+  return races.map((race) => ({ params: { race: race.slug }, props: { race } }));
+}
+
+const { race } = Astro.props;
+const editions = race.editions.slice().sort((a, b) => {
+  const da = dates.get(a.name)?.first ?? '';
+  const db = dates.get(b.name)?.first ?? '';
+  if (da && db && da !== db) return da < db ? -1 : 1;
+  return a.name.localeCompare(b.name);
+});
+
+const withResults = editions.filter((e) => e.winnerSeconds !== null);
+const seasons = [...new Set(editions.map((e) => e.season))].filter(Boolean).sort();
+const distances = editions.map((e) => e.distanceKm).filter((v): v is number => v !== null).sort((a, b) => a - b);
+const medianKm = distances.length ? distances[Math.floor(distances.length / 2)] : null;
+const drawn = editions.filter((e) => drawableLine(e.name) !== null).length;
+const totalGain = editions.reduce((acc, e) => acc + (e.gainM ?? 0), 0);
+---
+
+<Base
+  title={race.title}
+  description={`${race.title}: ${editions.length} editions in the corpus, with distance, climbing, results coverage and a drawn route where the geometry passed its tolerance test.`}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Race · {seasons[0]}–{seasons[seasons.length - 1]} · <a href="/races/">all races</a></p>
+      <h1>{race.title}</h1>
+      <p class="lede">
+        {editions.length} edition{editions.length === 1 ? '' : 's'} held, {withResults.length} with a
+        winner's time. {medianKm ? `Median distance ${Math.round(medianKm)} km.` : ''}
+        {' '}{drawn} of them have a drawn route that passed the tolerance test.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Editions</h2>
+        <p>Each row links to the edition's own page; the last column is the R2 result for its route.</p>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Result date</th>
+            <th>Edition</th>
+            <th>Distance</th>
+            <th>Climbing</th>
+            <th>Winner's speed</th>
+            <th>Route</th>
+          </tr>
+        </thead>
+        <tbody>
+          {editions.map((e) => {
+            const d = dates.get(e.name);
+            const row = census.get(e.name);
+            const speed = speedKmh(e);
+            return (
+              <tr>
+                <td>{d?.first ? (d.first === d.last ? d.first : `${d.first} – ${d.last}`) : '—'}</td>
+                <td><a href={`/races/${race.slug}/${editionSlug(e)}/`}>{e.name}</a></td>
+                <td>{e.distanceKm ? `${e.distanceKm.toFixed(1)} km` : '—'}</td>
+                <td>{e.gainM !== null ? `${Math.round(e.gainM).toLocaleString('en-GB')} m` : '—'}</td>
+                <td>{speed ? `${speed.toFixed(1)} km/h` : '—'}</td>
+                <td>{routeAmbiguous(e.name) ? 'shared name' : row ? (row.tolerancePass ? 'drawn' : 'failed test') : 'none'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p class="annotation-muted">
+        Source: Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI
+        10.6084/m9.figshare.24566542 (CC BY 4.0). Tables: DT-003 (editions), DT-018 (dates), DT-017
+        (geometry). Total climbing across these editions:{' '}
+        {Math.round(totalGain).toLocaleString('en-GB')} m. A dash means the field is not held, not zero.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next</span>
+      <a href="/races/">All races →</a>
+    </div>
+  </div>
+</Base>

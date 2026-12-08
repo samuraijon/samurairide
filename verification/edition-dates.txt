@@ -1,0 +1,7 @@
+# Edition dates from DS-003
+
+editions with a date   6394 of 6394
+date span              01 April 2017 to 31 October 2022
+result rows covered    769,311
+
+sha256 cce8a9688bbf37f3d0d270ce53d308985bea37e56e87b3b279daeffe392bd2fd  (edition-dates.csv, the registered table)

@@ -1,0 +1,28 @@
+{
+  "id": "DT-017",
+  "path": "data/derived/route-geometry-census.csv",
+  "recipe": "pipeline/routes/geometry_census.py",
+  "inputs": [
+    {
+      "id": "DS-005",
+      "path": "data/raw/ugent/gpx_files.zip"
+    }
+  ],
+  "output_sha256": "e7e73ae1c6a43084fd432913bbe1cf453c14363ecfb1fa5d55fe21914e5626b6",
+  "rows": 8092,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-005)",
+  "chart_payload": {
+    "path": "data/derived/route-polylines.json",
+    "sha256": "e8b3746c516817175cc6b28b8543eb50b9efb3a2cd8ca6b21f5f5b1b543d7eab",
+    "encoding": "base64(varint(zigzag(microdegree deltas))) per line: lat,lon interleaved"
+  },
+  "rules": [
+    "census, not a sample: every readable .gpx member of the deposit (8,092)",
+    "exactly one drawn line per route, and the measured line is the published line",
+    "the R2 limits are earned per route: median <= 0.40 km and max <= 0.71 km",
+    "simplification starts at 0.002 deg and halves until the measured line passes; a vertex budget is not used",
+    "a failing route is recorded as tolerance_pass=no and is never drawn on a page",
+    "drawn vertices: median 86, max 290"
+  ]
+}

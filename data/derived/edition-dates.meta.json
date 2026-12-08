@@ -1,0 +1,21 @@
+{
+  "id": "DT-018",
+  "path": "data/derived/edition-dates.csv",
+  "recipe": "scripts/edition_dates.py",
+  "inputs": [
+    {
+      "id": "DS-003",
+      "path": "data/raw/ugent/race_results_2017_2023.csv"
+    }
+  ],
+  "output_sha256": "cce8a9688bbf37f3d0d270ce53d308985bea37e56e87b3b279daeffe392bd2fd",
+  "rows": 6394,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-003)",
+  "rules": [
+    "one row per race-name in DS-003, which in this deposit is one edition",
+    "first_date/last_date are the minimum and maximum result dates for that name",
+    "result_rows counts result lines, not starters: a DNF rides but does not appear",
+    "the range is not a stage count; a one-day race has first = last"
+  ]
+}

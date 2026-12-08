@@ -2,6 +2,41 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 21 — 2026-12-08
+
+**The geometry the page clause needed.** R3 says every page must pass the R2 tests, and those tests
+are about drawn lines. `DT-012` proved the method on 203 sampled routes; `DT-016` measured no deviation
+at all. `DT-017` is the census that can certify a page: `pipeline/routes/geometry_census.py` simplifies
+every one of the **8,092** routes, measures the deviation of the line it will publish, and tightens the
+tolerance until that line satisfies the R2 limits — **median 0.0384 km and max 0.2226 km**, 0 failures,
+745 s, median 86 vertices. The three geometry tables stay distinct and registered separately.
+
+The first run of that census was wrong in a way worth naming: it measured a 252-vertex line and
+published a 48-point subsample, so a page would have claimed a tolerance for a drawing nobody sees.
+It also failed 13 routes. Both are fixed by making the measured line the drawn line (encoded as a
+base64 varint payload, 4.79 MB) and letting the tolerance, not a vertex budget, decide the shape.
+
+**Race and edition pages published.** `/races/` lists **1,739** race titles; each race page carries its
+editions with result date, distance, climbing, climbing per 100 km and winning speed, and the R2 result
+for its route; each of the **8,094** `DT-003` editions has its own page with the fields the table holds,
+a drawn route measured as drawn, a link back to its race and a link to its dot on `/map/`. 8,088 pages
+draw a route. The four editions that share a name (Gent-Wevelgem 2022/2023 run twice) do not claim the
+one trace the deposit holds for that name, and say so; two editions with no trace say that instead.
+
+**Verified, not asserted.** `scripts/verify_race_pages.py` reads the built HTML: counts against `DT-003`,
+every drawn route against its `DT-017` row, and the printed deviations against the registered ones.
+`verification/r2-pages.txt` reports PASS, and `qms-check` gained rule 14 so a release cannot ship pages
+whose geometry verification is missing or disagrees with the register.
+
+**Laid out by looking at it.** Rendering found real defects: a north–south stage letterboxed into a thin
+strip until the frame aspect followed the route; route maps inherited the mobile 900 px chart width;
+the lede sentence carried spaces before its commas and full stop; and "Date" became "Result date"
+because the deposit dates a whole stage race, not each stage. All fixed and re-rendered at 784 and
+1280 px.
+
+Still open in R3: `/sportives/` and `/gran-fondo/`, which need the layer `NC-004` destroyed, and nothing
+else in the page programme. R4 and R5 still wait on the human layer.
+
 ## rev 20 — 2026-12-08
 
 **R3 started with the thing it was waiting on.** The census is compute, not data: `pipeline/routes/census.py`

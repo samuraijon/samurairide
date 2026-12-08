@@ -1,0 +1,15 @@
+# Douglas-Peucker census — every route, the drawn line measured as drawn
+
+routes                 8092 (0 unreadable)
+tolerance failures     0
+overall median dev     0.0384 km (limit 0.40)
+overall max dev        0.2226 km (limit 0.71)
+drawn vertices         median 86, max 290
+routes published       8090
+payload bytes          4,793,998
+runtime                745 s
+
+sha256 e7e73ae1c6a43084fd432913bbe1cf453c14363ecfb1fa5d55fe21914e5626b6  (route-geometry-census.csv, the registered table)
+sha256 e8b3746c516817175cc6b28b8543eb50b9efb3a2cd8ca6b21f5f5b1b543d7eab  (route-polylines.json, the page payload)
+
+RESULT: PASS — a failing route is never drawn

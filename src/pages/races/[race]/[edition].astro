@@ -1,0 +1,153 @@
+---
+import Base from '../../../layouts/Base.astro';
+import {
+  races,
+  raceBySlug,
+  census,
+  routeMap,
+  speedKmh,
+  winnerTime,
+  climbPer100,
+  dateRange,
+  editionSlug,
+  slugify,
+  routeAmbiguous,
+} from '../../../lib/corpus';
+
+export function getStaticPaths() {
+  return races.flatMap((race) =>
+    race.editions.map((edition) => ({
+      params: { race: race.slug, edition: editionSlug(edition) },
+      props: { raceSlug: race.slug, edition },
+    })),
+  );
+}
+
+const { raceSlug, edition } = Astro.props;
+const race = raceBySlug.get(raceSlug)!;
+const ambiguous = routeAmbiguous(edition.name);
+const row = ambiguous ? undefined : census.get(edition.name);
+const map = ambiguous ? null : routeMap(edition.name);
+const speed = speedKmh(edition);
+const dates = dateRange(edition.name);
+
+const climb = climbPer100(edition.gainM, edition.distanceKm);
+const time = winnerTime(edition.winnerSeconds);
+
+// One string, built here: separate JSX expressions leave the sentence with stray
+// spaces before its commas and full stop.
+const course = `${edition.distanceKm ? `${edition.distanceKm.toFixed(1)} km` : 'Distance not held'}${edition.gainM !== null ? `, ${Math.round(edition.gainM).toLocaleString('en-GB')} m of climbing` : ''}${speed ? `, won at ${speed.toFixed(1)} km/h` : ''}.`;
+const lede = `${dates ? `${dates}. ` : ''}${course} ${edition.isStage ? 'A stage of a longer race.' : 'A one-day race.'}`;
+const fields: [string, string][] = [
+  ['Result date', dates || '—'],
+  ['Distance', edition.distanceKm ? `${edition.distanceKm.toFixed(1)} km` : '—'],
+  ['Climbing', edition.gainM !== null ? `${Math.round(edition.gainM).toLocaleString('en-GB')} m` : '—'],
+  ['Climbing per 100 km', climb !== null ? `${climb.toLocaleString('en-GB')} m` : '—'],
+  ['Highest point', edition.highestM !== null ? `${Math.round(edition.highestM).toLocaleString('en-GB')} m` : '—'],
+  ['Lowest point', edition.lowestM !== null ? `${Math.round(edition.lowestM).toLocaleString('en-GB')} m` : '—'],
+  ['Starters', edition.starters !== null ? edition.starters.toLocaleString('en-GB') : '—'],
+  ['Finishers', edition.finishers !== null ? edition.finishers.toLocaleString('en-GB') : '—'],
+  ["Winner's time", time ?? '—'],
+  ["Winner's average", speed ? `${speed.toFixed(1)} km/h` : '—'],
+  ['Corpus record', edition.name],
+];
+---
+
+<Base
+  title={`${edition.name} — ${race.title}`}
+  description={`${edition.name}: date, distance, climbing${speed ? ', winning speed' : ''} and the drawn route with its R2 tolerance result.`}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">
+        Edition · <a href={`/races/${race.slug}/`}>{race.title}</a> · {edition.season}
+      </p>
+      <h1>{edition.name}</h1>
+      <p class="lede">{lede}</p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap edition-grid">
+      <div>
+        <h2>What is held</h2>
+        <table class="table">
+          <tbody>
+            {fields.map(([label, value]) => (
+              <tr>
+                <th>{label}</th>
+                <td>{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="annotation-muted">
+          Tables: DT-003 (edition and course), DT-018 (date), DT-017 (geometry). A dash is a field the
+          deposit does not carry, not a zero. The date is the date of the result rows — where a deposit
+          lists one date for a whole stage race, its stages carry that date.
+        </p>
+      </div>
+
+      <div>
+        <h2>The route</h2>
+        {map ? (
+          <figure
+            class="chart-frame route-figure"
+            data-route={edition.name}
+            data-r2-tolerance={row?.tolerancePass ? 'pass' : 'none'}
+            data-r2-median={row ? row.medianDevKm : ''}
+            data-r2-max={row ? row.maxDevKm : ''}
+            data-r2-vertices={row ? row.drawnVertices : ''}
+          >
+            <figcaption class="chart-body">
+              <svg
+                class="chart-svg"
+                viewBox={`0 0 ${map.width} ${map.height}`}
+                role="img"
+                aria-label={`Drawn route of ${edition.name}, simplified from the deposited trace.`}
+              >
+                <path d={map.path} fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx={map.start[0]} cy={map.start[1]} r="4" fill="var(--ink)" />
+                <circle cx={map.end[0]} cy={map.end[1]} r="4" fill="none" stroke="var(--ink)" stroke-width="1.6" />
+              </svg>
+            </figcaption>
+          </figure>
+        ) : ambiguous ? (
+          <p class="prose">
+            No drawn route: two editions share this name in the corpus, and the deposit holds a single
+            trace for it. Drawing that line here would claim to know which course this edition used.
+          </p>
+        ) : (
+          <p class="prose">No drawn route for this edition: the deposit has no trace for it.</p>
+        )}
+        {map && row && (
+          <p class="annotation-muted">
+            Drawn from {row.drawnVertices} vertices, simplified at {row.toleranceDeg.toFixed(4)}° of
+            latitude: median deviation {row.medianDevKm.toFixed(4)} km and max {row.maxDevKm.toFixed(4)} km
+            against the deposited trace, inside the R2 limits of 0.40 / 0.71 km. Filled dot: start.
+            Hollow dot: finish. These are the numbers for the line drawn above — measured per route in
+            DT-017, not inherited from the 203-route sample.
+          </p>
+        )}
+        <p class="annotation-muted">
+          <a href={`/map/#r-${slugify(edition.name)}`}>Find this route on the map</a> ·
+          <a href={`/races/${race.slug}/`}>All {race.title} editions</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next</span>
+      <a href={`/races/${race.slug}/`}>{race.title} →</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .edition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 820px) { .edition-grid { grid-template-columns: 1fr; } }
+  .edition-grid h2 { font-size: 20px; margin: 0 0 12px; }
+  .table th { color: var(--muted); font-weight: 400; width: 46%; }
+</style>

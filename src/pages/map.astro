@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import centroids from '../../data/derived/route-centroids.json';
+import { slugify } from '../lib/corpus';
 
 // R3's second page family. One dot per route in the deposit — a census, not the
 // 203-route sample the charts use. A dot is the centre of a route's trace, not
@@ -97,7 +98,7 @@ for (let lat = Math.ceil(minLat / 20) * 20; lat <= maxLat; lat += 20) gridLats.p
             ))}
 
             {points.map((p) => (
-              <circle cx={xFor(p.lon).toFixed(1)} cy={yFor(p.lat).toFixed(1)} r={p.km >= 200 ? 1.8 : 1.1} fill="var(--accent)" opacity={p.km >= 200 ? 0.85 : 0.45}>
+              <circle id={`r-${slugify(p.id)}`} cx={xFor(p.lon).toFixed(1)} cy={yFor(p.lat).toFixed(1)} r={p.km >= 200 ? 1.8 : 1.1} fill="var(--accent)" opacity={p.km >= 200 ? 0.85 : 0.45}>
                 <title>{`${p.id} · ${p.km} km · ${p.m} m ascent`}</title>
               </circle>
             ))}
@@ -142,4 +143,19 @@ for (let lat = Math.ceil(minLat / 20) * 20; lat <= maxLat; lat += 20) gridLats.p
       <a href="/atlas/">The same corpus as a table →</a>
     </div>
   </div>
+
+  <script>
+    // Edition pages link here as /map/#r-<route>; mark that dot rather than
+    // making the reader hunt for it among 8,092.
+    const id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (id) {
+      const dot = document.getElementById(id) as SVGCircleElement | null;
+      if (dot) {
+        dot.setAttribute('r', '5');
+        dot.setAttribute('fill', 'var(--ink)');
+        dot.setAttribute('opacity', '1');
+        dot.scrollIntoView({ block: 'center' });
+      }
+    }
+  </script>
 </Base>

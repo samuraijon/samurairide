@@ -126,6 +126,15 @@ p { margin: 0 0 1em; }
   .chart-body { overflow-x: auto; }
   .chart-body svg { min-width: 900px; }
 }
+/* A route map is one shape with no axis labels, so it can fit the column: the
+   legible-drawing width above is for charts whose type would otherwise shrink
+   below reading size. */
+@media (max-width: 720px) {
+  .route-figure .chart-body { overflow: hidden; }
+  .route-figure .chart-body svg { min-width: 0; }
+}
+.route-figure .chart-body svg { max-height: 340px; }
+
 .chart-caption { border-top: 1px solid var(--line-soft); margin-top: 8px; padding: 16px 26px 20px; color: var(--dim); font-size: 12.5px; line-height: 1.55; }
 .chart-caption p { margin: 0 0 8px; max-width: 92ch; }
 .chart-caption .meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em; }

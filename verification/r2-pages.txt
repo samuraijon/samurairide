@@ -1,0 +1,14 @@
+# R3 page clause — built pages against registered geometry
+
+edition pages          8094 (DT-003 editions: 8094)
+race pages             1739 (race titles: 1739)
+pages drawing a route  8088
+pages without a line   6
+distinct routes drawn  8088
+routes failing R2      0 (none may be drawn)
+/races/ linked from atlas: yes
+
+checks: page counts match the registered tables; every drawn route passed the R2 test;
+printed deviations equal DT-017's; race pages linked from /races/; atlas links to /races/.
+
+RESULT: PASS

@@ -1,0 +1,69 @@
+# R3 — the page families, and what each one rests on
+
+> `GR-013`. R3 orders five families: `/atlas/` → `/map/` → race pages → `/sportives/` → `/gran-fondo/`.
+> Three are built. Two are still missing the layer `NC-004` destroyed, and this file says so rather
+> than leaving "R3 blocked" to cover both cases.
+>
+> Measured on 2026-12-08: `DT-017` covers 8,092 routes with 0 tolerance failures (median 0.0384 km,
+> max 0.2226 km, median 86 drawn vertices, payload 4.79 MB). The build produces 1,739 race pages and
+> 8,094 edition pages, 8,088 of which draw a route; `/races/` gzips to 45,136 bytes and an edition page
+> to about 1.7 KB. `verification/r2-pages.txt` reports PASS.
+
+## What is built
+
+| Family | Page | Rests on | Notes |
+|---|---|---|---|
+| Atlas | `/atlas/` | `DT-003` | Seasons, editions, results coverage, distance, climbing. Reads the table directly. |
+| Map | `/map/` | `DT-016` | One point per route, all 8,092, world extent. Gzip 187,320 bytes against the 1.08 MB ceiling. |
+| Races | `/races/`, `/races/<race>/` | `DT-003`, `DT-018`, `DT-017` | 1,739 titles; each page lists its editions with result date, distance, climbing, winning speed and the R2 result for its route. |
+| Editions | `/races/<race>/<edition>/` | `DT-003`, `DT-018`, `DT-017` | One per corpus row (8,094), each with its held fields, a drawn route where the line passed its own tolerance test, and links back to its race and to its dot on `/map/`. |
+
+## The geometry the R2 clause needed
+
+R2's clause is *"each page passes the R2 tests"*, and the tests are about drawn lines: median
+deviation ≤ 0.40 km and max ≤ 0.71 km from the deposited trace. `DT-012` proved that on 203 sampled
+routes, and `DT-016` deliberately measured no deviation at all. Neither can certify 8,094 pages.
+
+`DT-017` is the dataset that can: a **full census with simplification**, produced by
+`pipeline/routes/geometry_census.py`, which imports the algorithms from `geometry.py` instead of
+copying them. For every readable route it records the coarse DP line, the compact line the pages
+draw, both deviation distributions and a per-route pass flag. A route that fails is written with
+`compact_tolerance_pass=no` and is never published for drawing.
+
+The three geometry datasets are deliberately distinct, and the register says why:
+
+| Table | Coverage | Simplification | What it is for |
+|---|---|---|---|
+| `DT-012` | 203 sampled routes | DP, tolerance measured | the R2 design proof |
+| `DT-016` | all 8,092 routes | none | distance, ascent, bbox, centroid — the census |
+| `DT-017` | all 8,092 routes | DP, tolerance measured per route | the drawn lines the pages may use |
+
+A first version of `DT-017` measured a 252-vertex line and published a 48-point subsample, which is a
+tolerance claim about a drawing nobody sees; it also failed 13 routes. Both were fixed by measuring the
+line that is published and letting the tolerance — not a vertex budget — choose the shape. The two
+editions with no drawn line at all (they have no trace in the deposit) and the four that share a name
+with another edition (the deposit holds one trace for that name) say so on their pages instead of
+guessing.
+
+## How the page clause is checked
+
+`scripts/verify_race_pages.py` runs after the build and reads the **built HTML**:
+
+1. every edition row in `DT-003` has a page, and the edition-page count equals the corpus row count;
+2. every race title has a page, and each is linked from `/races/`;
+3. every page that draws a line names a route whose `DT-017` row passed, and the deviation numbers
+   printed on the page equal the ones in `DT-017` — a page cannot round or invent its own tolerance;
+4. `/atlas/` links to `/races/`, and edition pages link back to their race.
+
+`qms-check` rule 14 fails the release if that verification file is missing, does not report PASS, or
+disagrees with the registered row counts, so the promise cannot rot between builds.
+
+## What is still missing
+
+| Family | Missing prerequisite |
+|---|---|
+| `/sportives/` | the sportive dataset was in the lost build (`NC-004`); it is not in `DS-003`/`DS-004` and not on Figshare `10.6084/m9.figshare.24566542`, which holds professional race data only. |
+| `/gran-fondo/` | the same: the 24-route brochure layer was lost with `NC-004`, and no copy is held. |
+
+Both remain open on data, not on effort. What would close them: re-acquisition of that layer, or an
+owner decision that the two families are out of scope for this release.

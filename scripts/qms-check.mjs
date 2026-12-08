@@ -263,6 +263,30 @@ try {
 }
 
 // ---------------------------------------------------------------------------
+// Rule 14: the race pages exist and every drawn line passed its own R2 test
+// ---------------------------------------------------------------------------
+// DT-017 earns the tolerance per route instead of inheriting it from the sample,
+// and verify_race_pages.py checks the built HTML against it. This rule fails the
+// release if either half is missing, so "the pages build" and "the lines are
+// trustworthy" cannot drift apart.
+try {
+  const census = csvRows('data/derived/route-geometry-census.csv');
+  const failing = census.filter((r) => r.tolerance_pass !== 'yes');
+  if (failing.length) fail('R14', `DT-017: ${failing.length} route(s) fail the R2 test`);
+  const meta = JSON.parse(read('data/derived/route-geometry-census.meta.json'));
+  if (census.length !== meta.rows) fail('R14', `DT-017 row count ${census.length} != manifest ${meta.rows}`);
+
+  const pages = read('verification/r2-pages.txt');
+  if (!/RESULT: PASS/.test(pages)) fail('R14', 'verification/r2-pages.txt does not report PASS');
+  const reported = Number((pages.match(/edition pages\s+(\d+)/) || [])[1]);
+  const editions = csvRows('data/derived/corpus.csv').length;
+  if (reported !== editions) fail('R14', `r2-pages reports ${reported} edition pages, corpus has ${editions}`);
+  note(`R14 ${census.length} routes tolerance-checked; ${reported} edition pages verified against them`);
+} catch (e) {
+  fail('R14', String(e.message || e).split('\n')[0]);
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 aligned\n');
