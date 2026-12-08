@@ -209,6 +209,21 @@ for (const chart of (exists('data/charts.csv') ? csvRows('data/charts.csv') : []
 note('R11 checked editorial labelling');
 
 // ---------------------------------------------------------------------------
+// Rule 12: every registered chart has a card on /charts/
+// ---------------------------------------------------------------------------
+// CH-004 and CH-005 shipped while both the home page and the charts index still
+// said "three charts". A build that exits 0 cannot see that; this can.
+if (exists('src/pages/charts/index.astro') && exists('data/charts.csv')) {
+  const index = read('src/pages/charts/index.astro');
+  for (const chart of csvRows('data/charts.csv')) {
+    if (!index.includes(chart.id)) {
+      fail('R12', `${chart.id} has no card on /charts/ — the index understates what shipped`);
+    }
+  }
+  note('R12 every registered chart is linked from /charts/');
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 aligned\n');
