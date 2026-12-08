@@ -67,3 +67,42 @@ Raw evidence: `data/raw/kit-index/core.json` and `brands.txt`. Parser: `scripts/
 1. Colour spans marked without a source key are **editorial** in the original index and must be drawn dotted, never as measured.
 2. Tag and discipline letters (`PCM`, `rgm`, `XBCD`…) are the index's own codes with no published key; they are stored verbatim, not interpreted.
 3. The shop censuses are **five quantiles per brand**, not raw products. Distribution tests on them are approximations and must say so.
+
+---
+
+## Full inventory: all 13 pages, 22 tables
+
+Second pass covered every section of the artefact — home, maps, brands, profile, stats, peloton, history, owners, fakes, bikes, about, privacy, terms — and pulled the datasets that had not been read yet.
+
+| Table | Rows | Section of origin |
+|---|---|---|
+| `kit-brands.csv` | 298 | Brands A–Z |
+| `kit-team-suppliers.csv` | 40 | Who dresses whom (WorldTeams) |
+| `kit-teams.csv` | 44 | Peloton: ProTeams, development, national, race jerseys |
+| `kit-deals.csv` | 70 | History: men's kit timelines |
+| `kit-women-deals.csv` | 32 | History: women's kit timelines |
+| `kit-team-colours.csv` | 72 | History: colour of the peloton, men |
+| `kit-women-colours.csv` | 49 | History: colour of the peloton, women |
+| `kit-national-deals.csv` | 14 | National teams |
+| `kit-verify.csv` | 54 | About: verification log |
+| `kit-owners.csv` / `kit-listed.csv` | 19 / 7 | Who owns what |
+| `kit-tag-legend.csv` / `kit-discipline-legend.csv` / `kit-regions.csv` | 15 / 8 / 35 | Brands filters |
+| `kit-colour-families.csv` | 12 | Colour classification |
+| `kit-price-pairs.csv` / `kit-santic-prices.csv` | 8 / 19 | Price: premium vs value |
+| `kit-shops.csv` | 14 | Shop snapshot, 15 Nov 2026 |
+| `kit-prices.csv` / `kit-milestones.csv` | 8 / 15 | Price history, fabric and rule history |
+| `kit-brand-sets.csv` / `kit-profile-facets.csv` | 18 / 9 | Stats filters and profile facets |
+
+### What the second pass unlocked
+
+The **tag and discipline legends** turn 298 opaque letter codes into a classification:
+
+- **Pro team supplier 28 · Custom teamwear 27 · Budget 22 · Factory-direct Asia 15 · Hype/drops 13 · Made in Europe 12.**
+- Disciplines overlap freely: **Road 280 of 298**, Gravel 123, MTB 87, Triathlon 65.
+- Of the 44 teams on the peloton page: 16 Men's ProTeam, 16 national teams, 6 race-jersey contracts, 4 development squads, 2 Women's ProTeam.
+
+**Men and women look almost identical on colour churn** — 2.00 distinct dominant colours per team across 21 men's teams against 2.07 across 14 women's teams. Women's jersey colours: Navy 12, Orange 8, Purple 7, Pink 7, White 4.
+
+**Verification is honest about itself**: 54 records, of which 5 are marked *caution* or *provisional* — including one brand flagged as a print-on-demand shop rather than a kit maker, and two closures dated (Kitsbow, Apr 2023; Machines for Freedom, Feb 2023).
+
+**Price pairs are the cleanest comparison in the set**: the premium item costs between 1.6× and 3.9× the value alternative in every category (gilet 3.9×, jersey 2.0×, socks 2.5×).
