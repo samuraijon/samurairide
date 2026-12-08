@@ -67,6 +67,7 @@ const values = all
         aria-label={`Winning span of multiple Tour champions. The longest is ${shown[0].rider} at ${shown[0].span} years.`}
       >
         <line class="axis" x1={M.l} x2={M.l} y1={M.t - 6} y2={H - M.b} />
+        <text class="axis-title" x={M.l - 14} y={M.t - 6} text-anchor="end">Champion, most titles first</text>
 
         {shown.map((c, i) => {
           const b = bar(c, i);

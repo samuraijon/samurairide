@@ -90,11 +90,11 @@ const median = stats.median_m_per_100km;
         role="img"
         aria-label={`Twelve elevation profiles from ${n} sampled routes, on a shared 0 to ${yTop} metre scale. The flattest panel climbs ${shown[0].m_per_100km} metres per 100 kilometres and the hilliest ${shown[shown.length - 1].m_per_100km}. The median across all ${n} routes is ${median} metres per 100 kilometres.`}
       >
-        <text class="annotation-muted" x={padL} y={26}>
-          elevation (m) · shared scale, 0–{yTop.toLocaleString('en-GB')}
+        <text class="axis-title" x={padL} y={26}>
+          Elevation (m) · shared scale, 0–{yTop.toLocaleString('en-GB')}
         </text>
-        <text class="annotation-muted" x={W - padR} y={26} text-anchor="end">
-          left→right: share of route completed · sorted by ascent per 100 km
+        <text class="axis-title" x={W - padR} y={26} text-anchor="end">
+          Share of route completed · sorted by ascent per 100 km
         </text>
 
         {shown.map((p, i) => {

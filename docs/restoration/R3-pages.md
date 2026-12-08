@@ -16,7 +16,7 @@
 | Family | Page | Rests on | Notes |
 |---|---|---|---|
 | Atlas | `/atlas/` | `DT-003` | Seasons, editions, results coverage, distance, climbing. Reads the table directly. |
-| Map | `/map/` | `DT-016` | One point per route, all 8,092, world extent. Gzip 277,123 bytes against the 1.08 MB ceiling. |
+| Map | `/map/` | `DT-016`, `DT-021`, `DT-017` | One point per route, all 8,092; density raster at world zoom, `DT-017` lines from zoom 7. Page HTML gzips to 2,696 bytes against the 1.08 MB ceiling; the 118 KB density raster is a separate fetched asset. |
 | Races | `/races/` (landing), `/races/all/` (A–Z index), `/races/<race>/` | `DT-003`, `DT-018`, `DT-017` | 1,739 titles. The landing gives counts, the grand tours, the charts the corpus supports and a link to the full list; `/races/all/` holds every title with a live search, letter chips and collapsed letter groups; each race page lists its editions with result date, distance, climbing, winning speed and the R2 result for its route. |
 | Editions | `/races/<race>/<edition>/` | `DT-003`, `DT-018`, `DT-017` | One per corpus row (8,094), each with its held fields, a drawn route where the line passed its own tolerance test, and links back to its race and to its dot on `/map/`. |
 

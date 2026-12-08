@@ -2,6 +2,17 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 25 — 2026-12-08
+
+**Truth pass.** The chart registry now records every chain a chart rests on: `CH-015` plots the
+Tour from `DT-001` as well as the Giro and Vuelta from `DT-024`, and its page and registry row say
+so. Both axes of every chart are titled, and rule 16 fails the gate if one is not — seven charts
+had shipped with one label or none. The catalogue's *9 executed, 0 executable, 33 blocked* is read
+from its own rows by rule 15, and the plan's charts-by-branch table is generated from
+`src/lib/branches.ts` and `data/charts.csv`. Corrected copy: `/map/` said routes appear from zoom 6
+while the layer switches at 7, and described its 0.25° raster as 0.05°; the 1912 Giro row now
+carries its team-classification note instead of a blank. `NC-007`.
+
 ## rev 24 — 2026-12-08
 
 **Giro and Vuelta winners, from Wikipedia.** `DT-024` holds 188 editions, 1909–2025: 108 Giro

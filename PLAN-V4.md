@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 20 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
+> **QMS-DOC-001** · rev 25 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -12,6 +12,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 25 | 2026-12-08 | Truth pass: two-chain chart registry (CH-015), axis titles on every chart with gate rule 16, catalogue counts read by rule 15, generated charts-by-branch table, map zoom and raster-bin copy corrected, 1912 Giro note written, stale §23/§27/§28/STATUS figures reconciled | The plan and the shipped pages still described a smaller site than the files held, and a chart with two sources could not record both | NC-007 |
 | 2 | — | Chart-first plan with audit fixes | Initial drafting | — |
 | 3 | — | Branch merge 13 → 8, topic map | Chat only, never committed | — |
 | 4 | 2026-12-07 | Sourcing doctrine, cyclotourism placement, Study template | Source research | — |
@@ -534,7 +535,7 @@ The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/in
 
 ## 23. Analysis catalogue — 42 studies
 
-> **Count corrected in rev 18.** This section said 43 and its tables name 42 (41 in the branch rows plus aero-per-euro in the prose). The per-study state and prerequisite are in [`docs/analysis/catalogue-status.md`](docs/analysis/catalogue-status.md): 5 executed, 4 executable from held data, 33 blocked with the specific missing source named.
+> **Count corrected in rev 18.** This section said 43 and its tables name 42 (41 in the branch rows plus aero-per-euro in the prose). The per-study state and prerequisite are in [`docs/analysis/catalogue-status.md`](docs/analysis/catalogue-status.md): 9 executed, 0 executable from held data, 33 blocked with the specific missing source named. Those three counts are read from the table's own rows by `qms-check` rule 15.
 
 ✅ supportable from a licensed source · 🔁 needs acquisition · ⛔ blocked, published as blocked
 
@@ -656,7 +657,7 @@ Three things about that deposit are in the data doc and belong here too, because
 
 ## 27. Where the project actually is
 
-> **The remote exists; the release gate still has untested bullets.** §15 requires a commit *and a push* every pass, and since 2026-12-08 both happen: `origin` is `github.com/samuraijon/samurairide`, `origin/main` equals `HEAD`, and a fresh clone installed from the lockfile and rebuilt CH-006 with no help from this worktree — which is `NC-004`'s closure test. That closes `GR-001` and R0 of `GR-013`. It does **not** sign a `PG` record: the keyboard, screen-reader and comprehension bullets have not been tested by a person, and the route-geometry tolerance has no table yet. "Gate PASS" in a log still means *`qms-check` passed* — the check implements rules 1–4, 6, 8–13 and asserts nothing about the remote itself.
+> **The remote exists; the release gate still has untested bullets.** §15 requires a commit *and a push* every pass, and since 2026-12-08 both happen: `origin` is `github.com/samuraijon/samurairide` and the handbook publishes to **`handbook/main`** (`e04d4aa`, rev 24); `main` carries a different build owned by another chat of this project. A fresh clone installed from the lockfile and rebuilt CH-006 with no help from this worktree — `NC-004`'s closure test — when the push was `main` = `c9fdcd2`; that closes `GR-001` and R0 of `GR-013`. It does **not** sign a `PG` record: the keyboard, screen-reader, 390 px and comprehension bullets have not been tested by a person. The route-geometry tolerance now has tables (`DT-012` and the 8,092-route `DT-017`), but that is a machine result, not R5. "Gate PASS" in a log still means *`qms-check` passed* — the check implements rules 1–4, 6, 8–16 and asserts nothing about the remote itself.
 
 Every figure below is computed by `scripts/project_figures.py` and compared against this block by `qms-check` rule 10. A hand-typed version of this table claimed 2,355 kit rows when the manifests said 860; the point of generating it is that the same drift cannot recur silently.
 
@@ -682,18 +683,34 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 <!-- FIGURES:JSON {"charts": 15, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 15, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
-Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is eleven charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
+Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is fifteen charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
 
-| Branch | Held | Missing | Charts |
-|---|---|---|---|
-| Tour history | winners, age, speed for every edition | team depth, prize money per rider | 4 |
-| Pro race corpus | editions and courses, 2017–2023 | everything before 2017 | 2 |
-| Race routes | 203 sampled GPX profiles, shared scale | the other 7,889 files, uncensused | 1 |
-| Kit Index | brands, deals, colours, prices, ownership | most brand images; some team suppliers | 0 |
-| Kit colours | one measured hex per jersey, plus a handful of full palettes | the full Commons crawl | 0 |
-| Team finances | filings identified and registered | parsed accounts for all WorldTeams | 0 |
-| Routes | the deposit's GPX files, unopened | bounding boxes, point counts, gradients | 0 |
-| Results before 2017 | winners only | placements | 0 |
+| Branch | Held | Missing |
+|---|---|---|
+| Tour history | winners, age, speed for every edition | team depth, prize money per rider |
+| Pro race corpus | editions and courses, 2017–2023 | everything before 2017 |
+| Race routes | 203 sampled GPX profiles, shared scale | the other 7,889 files, uncensused |
+| Kit Index | brands, deals, colours, prices, ownership | most brand images; some team suppliers |
+| Kit colours | one measured hex per jersey, plus a handful of full palettes | the full Commons crawl |
+| Team finances | filings identified and registered | parsed accounts for all WorldTeams |
+| Routes | the deposit's GPX files, unopened | bounding boxes, point counts, gradients |
+| Results before 2017 | winners only | placements |
+
+Charts by §3 branch, generated from `src/lib/branches.ts` and `data/charts.csv`; the generator fails if a registered chart sits on no branch or a branch names an unregistered chart:
+
+<!-- BRANCHES:BEGIN -->
+| Branch | Charts | Chart IDs |
+|---|---|---|
+| Machine | 0 | — |
+| Kit | 5 | CH-004 · CH-005 · CH-012 · CH-013 · CH-014 |
+| Rider | 0 | — |
+| Racing & events | 8 | CH-001 · CH-002 · CH-003 · CH-006 · CH-007 · CH-008 · CH-010 · CH-015 |
+| Places, routes & touring | 2 | CH-009 · CH-011 |
+| Safety, law & harm | 0 | — |
+| Culture & history | 0 | — |
+| Economy & industry | 0 | — |
+| **Total** | **15** | |
+<!-- BRANCHES:END -->
 
 ---
 
@@ -703,7 +720,7 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 
 | ID | Gap | Closure test | State |
 |---|---|---|---|
-| **GR-001** | No git remote. `PR-007` requires a push; nothing can be pushed. | `git push` succeeds and `origin/main` matches `HEAD`. | blocked | **closed 2026-12-08** — `origin` = `github.com/samuraijon/samurairide`, `origin/main` = `c9fdcd2` = `HEAD`; the previous `main` kept as `archive/trip-briefs`; a fresh clone rebuilt 13 pages including CH-006 (`NC-004`, `CA-004`) |
+| **GR-001** | No git remote. `PR-007` requires a push; nothing can be pushed. | `git push` succeeds and the published branch matches `HEAD`. | blocked | **closed 2026-12-08** — `origin` = `github.com/samuraijon/samurairide`; the fresh-clone test that closed this ran at `main` = `c9fdcd2`, and the handbook now publishes to `handbook/main` = `e04d4aa` = `HEAD` (`main` carries another build); the previous `main` is kept as `archive/trip-briefs` |
 | **GR-002** | Kit image archive holds **6** measured images against 298 brands. | ≥100 images decoded and measured. | open — Wikimedia 429s originals; paced multi-pass required |
 | **GR-003** | **8 of 44** teams have no supplier recorded (Burgos, Kern Pharma, Euskaltel, MBH Bank, Modern Adventure, Polti, Toscana Nippo, Unibet). | Each is either sourced or marked `no supplier found` with a date. | open | **closed 2026-12-07** — 8 teams carry `supplier_status = no supplier found` with a date |
 | **GR-004** | No chart exists from any Kit Index table. | ≥2 charts registered with formula, source, n, caveat. | open | **closed 2026-12-07** — CH-004, CH-005 |
@@ -711,12 +728,12 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-006** | Course geometry starts 2017; nothing before. | Not closable by licence — documented in `docs/data/ugent-corpus.md`. | accepted limit |
 | **GR-007** | Placements before 2010 not held. | UCI 2010–2020 set fetched, hashed, registered. | open | **closed 2026-12-08** — `DS-006` sha256 `9c2e62ff…`, 3,335,389 placements / 9,749 race-years; placements now 2010–2023 |
 | **GR-008** | No predictive model. | Model trained on held data with a stated error and a null baseline. | open | **closed 2026-12-08** — home-win logistic model: train 2010–17, test 2018–20, Brier 0.2004 vs 0.2116 null (5.3% better), AUC 0.625; card in `docs/analysis/home-wins.md` |
-| **GR-009** | 8 of 42 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | open — 8 executed (A1, A2, A3 via CH-010, B1, B2, C1 via CH-009, C5 via CH-011, F3); **0 executable from held data**; 34 blocked with the missing source named row by row in `docs/analysis/catalogue-status.md` |
+| **GR-009** | 8 of 42 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | open — 9 executed (A1, A2, A3 via CH-010, A5 via CH-015, B1, B2, C1 via CH-009, C5 via CH-011, F3); **0 executable from held data**; 33 blocked with the missing source named row by row in `docs/analysis/catalogue-status.md`, and the three counts checked by rule 15 |
 | **GR-010** | Colour spans without a source key are editorial, and nothing enforces how they are drawn. | Chart grammar forbids solid fill without a source key; check enforces it. | open | **closed 2026-12-07** — §11 rule + `qms-check` R11 |
 | **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | open | **closed 2026-12-07** — `team_id` on 5 tables, registry of 72 teams |
 | **GR-012** | No automation for the kit crawl; each pass is manual and partial. | One unattended run of the three Commons categories completes with zero unrecorded skips and writes a manifest row per file. | open |
 
-| **GR-013** | **§21 R0–R5 is absent from this register.** The 840-page restoration — remote, deposit re-acquisition, route pipeline with its 0.40 km median tolerance, page rebuild, curation, gates — has no entry, so "all gaps closed" could read as true with the rebuild untouched. | R0–R5 each have a completion artefact: R0 a push, R2 a route table passing the tolerance, R3 pages that build and pass it. | open — R0 done (push + clone), R1 done (`docs/restoration/R1-deposit.md`, 5 hashes verified), R2 pipeline done (`DT-012`: median 0.0075 km / max 0.0445 km on 203 sampled routes; `DT-017`: median 0.0384 km / max 0.2226 km on all 8,092, 0 failures); R3 three of five families built and inspected — `/atlas/`, `/map/` (gzip 187,320 B) and `/races/` (1,739 race pages, 8,094 edition pages, `verification/r2-pages.txt` PASS), with `/sportives/` and `/gran-fondo/` still needing the layer NC-004 destroyed, family by family in `docs/restoration/STATUS.md` and `docs/restoration/R3-pages.md`; R4 and R5 blocked on the human layer and the §15 human checks |
+| **GR-013** | **§21 R0–R5 is absent from this register.** The 840-page restoration — remote, deposit re-acquisition, route pipeline with its 0.40 km median tolerance, page rebuild, curation, gates — has no entry, so "all gaps closed" could read as true with the rebuild untouched. | R0–R5 each have a completion artefact: R0 a push, R2 a route table passing the tolerance, R3 pages that build and pass it. | open — R0 done (push + clone), R1 done (`docs/restoration/R1-deposit.md`, 5 hashes verified), R2 pipeline done (`DT-012`: median 0.0075 km / max 0.0445 km on 203 sampled routes; `DT-017`: median 0.0384 km / max 0.2226 km on all 8,092, 0 failures); R3 three of five families built and inspected — `/atlas/`, `/map/` (page HTML gzip 2,696 B; the 118 KB density raster is fetched separately) and `/races/` (1,739 race pages, 8,094 edition pages, `verification/r2-pages.txt` PASS), with `/sportives/` and `/gran-fondo/` still needing the layer NC-004 destroyed, family by family in `docs/restoration/STATUS.md` and `docs/restoration/R3-pages.md`; R4 and R5 blocked on the human layer and the §15 human checks |
 | **GR-014** | Raw data has no mirror off this worktree (`§22`, `CA-005`). The original loss was uncommitted work; the mirror is still unbuilt. | A raw file deleted from the worktree is restored from the mirror and its sha256 matches the register. | open |
 | **GR-015** | The PCS licence question (`§19.5`) is untracked, and it now sits underneath a closed gap rather than an open one: `GR-007` is closed for 2010–2020 (`DS-006`), while pre-2010 placements still need either that route or a licence decision. | A recorded decision — licensed, or explicitly out of scope — with a date and a reason. | open | **closed 2026-12-08** — explicitly out of scope: pre-2010 placements stay unheld, with reasons and a revisit trigger in `docs/data/pre-2010-placements.md` |
 | **GR-016** | Page copy and the charts index can lag the chart register: `/` and `/charts/` still said "Three charts" after five existed, and a build that exits 0 cannot see it. | `qms-check` rule 12 fails when a registered chart has no card on `/charts/`. | open | **closed 2026-12-08** — R12 in the gate; `NC-006` logged |

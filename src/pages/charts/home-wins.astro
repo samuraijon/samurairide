@@ -74,6 +74,7 @@ const values = rows.map((r) => ({
         role="img"
         aria-label={`Home-win share by UCI class. It is highest at Class 1 one-day races at ${(rows[rows.length - 1].home_share * 100).toFixed(0)} percent and lowest at the World Championships at ${(rows[0].home_share * 100).toFixed(0)} percent. The overall share is ${(overall * 100).toFixed(0)} percent.`}
       >
+        <text class="axis-title" x={10} y={top - 10}>UCI class</text>
         {[0, 0.25, 0.5, 0.75, 1].map((t) => (
           <g>
             <line class="grid" x1={px(t)} x2={px(t)} y1={top - 8} y2={top + rows.length * rowH} />

@@ -94,7 +94,7 @@ const values = bars.map(([country, n]) => ({
         role="img"
         aria-label={`Brands by country: USA ${top[0][1]}, UK ${top[1][1]}, Italy ${top[2][1]}, and a long tail.`}
       >
-        <text class="annotation-muted" x={left} y={top0 - 16}>brands in the Kit Index</text>
+        <text class="axis-title" x={left} y={top0 - 20}>Country of origin · brands in the Kit Index</text>
         {bars.map(([country, n], i) => {
           const y = top0 + i * rowH;
           const isRest = country === 'Rest of the world';
@@ -115,6 +115,7 @@ const values = bars.map(([country, n]) => ({
           );
         })}
         <line class="axis" x1={left} x2={left} y1={top0 - 4} y2={H - 30} />
+        <text class="axis-title" x={W - 24} y={H - 10} text-anchor="end">Brands (count)</text>
       </svg>
     </ChartFrame>
   </div>

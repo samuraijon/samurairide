@@ -190,6 +190,10 @@ def parse(tour_key: str, year: int) -> dict[str, object] | None:
     winner = clean(fields.get("first", ""))
     if not winner or not distance or not time_h:
         return None
+    if year == 1912 and meta["name"] == "Giro d'Italia":
+        # The 1912 Giro was decided by team classification; `first` holds the team,
+        # so the row must say that rather than passing a team off as a rider.
+        note = "team classification: no individual winner; winner field holds the team"
     return {
         "tour": meta["name"],
         "year": year,

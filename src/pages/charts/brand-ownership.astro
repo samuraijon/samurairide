@@ -95,6 +95,7 @@ const values = [
         role="img"
         aria-label={`${owned} of ${total} brands have a named owner group; the largest, ${groups[0][0]}, holds ${groups[0][1]}.`}
       >
+        <text class="axis-title" x={16} y={top - 34}>Owner group</text>
         <text class="annotation-muted" x={left} y={top - 30}>
           {owned} brands in a named group · {independent} with no group recorded
         </text>
@@ -112,6 +113,7 @@ const values = [
           );
         })}
         <line class="axis" x1={left} x2={left} y1={top - 2} y2={H - 34} />
+        <text class="axis-title" x={W - 24} y={H - 10} text-anchor="end">Brands (count)</text>
       </svg>
     </ChartFrame>
   </div>

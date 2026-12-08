@@ -114,6 +114,7 @@ const values = [
         ))}
         <line class="axis" x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} />
         <text class="axis-title" x={M.l} y={M.t - 12}>Brands founded in the decade</text>
+        <text class="axis-title" x={W - M.r} y={H - M.b + 38} text-anchor="end">Decade of founding</text>
 
         {decades.map((d, i) => {
           const n = decadeCounts.get(d) ?? 0;

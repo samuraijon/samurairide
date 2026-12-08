@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Compute every figure quoted in PLAN §27, from files, and rewrite the block.
+"""Compute every figure quoted in PLAN §27, from files, and rewrite the blocks.
 
 The status section exists to stop the plan overstating what exists. A hand-typed
 table in that section failed exactly that test (it claimed 2,355 kit rows; the
 manifests say 860). So the numbers are now generated and qms-check compares the
 plan against this file.
+
+Two blocks are generated:
+  FIGURES   one row per measured quantity, straight from the files
+  BRANCHES  charts published per §3 branch, joined from src/lib/branches.ts and
+            data/charts.csv; the join fails loudly if a registered chart appears
+            in no branch or a branch names a chart that is not registered.
 """
-import csv, glob, json, re, sys, zipfile
+import csv, json, re, sys, zipfile
+
 
 def rows(p):
     try:
         return sum(1 for _ in open(p, encoding="utf-8")) - 1
     except FileNotFoundError:
         return None
+
 
 f = {}
 f["tour_editions"] = rows("data/derived/tour-winners.csv")
@@ -70,22 +78,68 @@ lines.append("<!-- FIGURES:JSON " + json.dumps(f, sort_keys=True) + " -->")
 lines.append("<!-- FIGURES:END -->")
 block = "\n".join(lines)
 
+# ---------------------------------------------------------------------------
+# Charts by branch. The authority for which chart belongs to which branch is
+# src/lib/branches.ts, because that is what the branch pages render. Joining it
+# to data/charts.csv means a chart cannot be published yet sit on no branch, and
+# a branch cannot name a chart that has no registry row.
+# ---------------------------------------------------------------------------
+chart_ids = [r["id"] for r in csv.DictReader(open("data/charts.csv", encoding="utf-8"))]
+ts = open("src/lib/branches.ts", encoding="utf-8").read()
+branch_blocks = re.findall(r"^  \{\n(.*?)^  \},$", ts, flags=re.S | re.M)
+by_branch = []
+for b in branch_blocks:
+    name = re.search(r"name: '([^']+)'", b)
+    ids = re.findall(r"id: '(CH-\d+)'", b)
+    if name and ids is not None:
+        by_branch.append((name.group(1), ids))
+listed = [cid for _, ids in by_branch for cid in ids]
+if sorted(listed) != sorted(chart_ids):
+    missing = sorted(set(chart_ids) - set(listed))
+    ghost = sorted(set(listed) - set(chart_ids))
+    print(f"branch join failed: {len(listed)} listed vs {len(chart_ids)} registered")
+    if missing:
+        print("  registered but on no branch: " + ", ".join(missing))
+    if ghost:
+        print("  named on a branch but not registered: " + ", ".join(ghost))
+    sys.exit(1)
+
+blines = ["<!-- BRANCHES:BEGIN -->",
+          "| Branch | Charts | Chart IDs |", "|---|---|---|"]
+for name, ids in by_branch:
+    blines.append(f"| {name} | {len(ids)} | {' · '.join(ids) if ids else '—'} |")
+blines.append(f"| **Total** | **{len(listed)}** | |")
+blines.append("<!-- BRANCHES:END -->")
+bblock = "\n".join(blines)
+
 plan = open("PLAN-V4.md", encoding="utf-8").read()
 m = re.search(r"<!-- FIGURES:BEGIN -->.*?<!-- FIGURES:END -->", plan, flags=re.S)
+bm = re.search(r"<!-- BRANCHES:BEGIN -->.*?<!-- BRANCHES:END -->", plan, flags=re.S)
 
 if "--check" in sys.argv:
     if not m:
         print("PLAN has no figures block")
         sys.exit(1)
+    if not bm:
+        print("PLAN has no branches block")
+        sys.exit(1)
     if m.group(0) != block:
         print("PLAN §27 figures are stale; run: python3 scripts/project_figures.py")
         sys.exit(1)
-    print("PLAN §27 figures match the files (%d measures)" % len(f))
+    if bm.group(0) != bblock:
+        print("PLAN §27 branch table is stale; run: python3 scripts/project_figures.py")
+        sys.exit(1)
+    print("PLAN §27 figures (%d measures) and branch table (%d charts) match the files" % (len(f), len(listed)))
     sys.exit(0)
 
 if m:
-    open("PLAN-V4.md", "w", encoding="utf-8").write(plan[:m.start()] + block + plan[m.end():])
-    print("figures block refreshed")
+    plan = plan[:m.start()] + block + plan[m.end():]
+if bm:
+    bm = re.search(r"<!-- BRANCHES:BEGIN -->.*?<!-- BRANCHES:END -->", plan, flags=re.S)
+    plan = plan[:bm.start()] + bblock + plan[bm.end():]
 else:
-    print("no figures block in the plan yet")
-print(json.dumps(f, indent=0))
+    m = re.search(r"<!-- FIGURES:END -->", plan)
+    plan = plan[:m.end()] + "\n\n" + bblock + plan[m.end():]
+open("PLAN-V4.md", "w", encoding="utf-8").write(plan)
+print("figures block refreshed" if m else "no figures block in the plan yet")
+print("branch table refreshed: " + ", ".join(f"{n} {len(i)}" for n, i in by_branch))

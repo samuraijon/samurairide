@@ -136,8 +136,8 @@ const n = all.length;
   <div class="wrap">
     <ChartFrame
       data-chart="CH-015"
-      data-dt="DT-024"
-      data-source-id="SRC-015"
+      data-dt="DT-024;DT-001"
+      data-source-id="SRC-015;SRC-001"
       data-licence="CC BY-SA 4.0"
       data-n={n}
       kicker={`1903–2025 · ${n} editions`}
@@ -187,6 +187,7 @@ const n = all.length;
         {xTicks.map((t) => (
           <text x={x.at(t)} y={420 - M.b + 24} text-anchor="middle">{t}</text>
         ))}
+        <text class="axis-title" x={W - M.r} y={420 - M.b + 40} text-anchor="end">Year</text>
 
         <g transform={`translate(${M.l + 4}, ${M.t + 6})`}>
           {series.map((s, i) => (

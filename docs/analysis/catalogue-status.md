@@ -36,7 +36,7 @@ window over the same 203-route sample). Nothing in the catalogue is now waiting 
 | Study | Missing prerequisite |
 |---|---|
 | A4 decade speed distribution | the second and third races' winner speeds are now held (`DT-024`), so this is a drawing task rather than an acquisition; it is not drawn yet |
-| A6 monuments over a century | pre-2010 results not held — decided out of scope, `GR-015` |
+| A6 monuments over a century | `DT-020` holds 4,868 top-ten placings 1900–2009, but it is contaminated: some rows carry a team name in the rider column and ranks and times are missing. It needs a cleaning rule before it can carry a chart. Placements for the Tour's own editions are not the blocker; the monuments table is |
 
 ### B. Careers
 

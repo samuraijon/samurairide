@@ -65,10 +65,15 @@ if (!exists('data/charts.csv')) {
 
   if (charts.length === 0) fail('R1', 'no chart records');
 
+  const list = (v) => (v || '').split(/[;,]/).map((s) => s.trim()).filter(Boolean);
   for (const chart of charts) {
     const id = chart.id || '(no id)';
-    if (!dtIds.has(chart.dt_id)) fail('R1', `${id}: dt_id ${chart.dt_id} not in register`);
-    if (!srcIds.has(chart.source_id)) fail('R1', `${id}: source_id ${chart.source_id} not in register`);
+    const dts = list(chart.dt_id);
+    const srcs = list(chart.source_id);
+    if (dts.length === 0) fail('R1', `${id}: no dt_id`);
+    if (srcs.length === 0) fail('R1', `${id}: no source_id`);
+    for (const dt of dts) if (!dtIds.has(dt)) fail('R1', `${id}: dt_id ${dt} not in register`);
+    for (const src of srcs) if (!srcIds.has(src)) fail('R1', `${id}: source_id ${src} not in register`);
     const rel = (chart.page || '').replace(/^\//, '').replace(/\/$/, '');
     const candidates = [`src/pages/${rel}.astro`, `src/pages/${rel}/index.astro`];
     const pagePath = candidates.find((p) => exists(p));
@@ -77,6 +82,17 @@ if (!exists('data/charts.csv')) {
     } else {
       const page = read(pagePath);
       if (!page.includes(`data-chart="${id}"`)) fail('R1', `${id}: page does not declare data-chart`);
+      // A chart can rest on more than one chain (CH-015 plots DT-024 plus DT-001).
+      // The page and the registry must name the same chains, in the same order, so
+      // a two-source chart cannot ship with a one-source registry row.
+      const declaredDt = list((page.match(/data-dt="([^"]*)"/) || [])[1]);
+      const declaredSrc = list((page.match(/data-source-id="([^"]*)"/) || [])[1]);
+      if (declaredDt.join(';') !== dts.join(';')) {
+        fail('R1', `${id}: page data-dt ${declaredDt.join(';') || '(none)'} != registry ${dts.join(';')}`);
+      }
+      if (declaredSrc.join(';') !== srcs.join(';')) {
+        fail('R1', `${id}: page data-source-id ${declaredSrc.join(';') || '(none)'} != registry ${srcs.join(';')}`);
+      }
       for (const field of ['data-dt', 'data-source-id', 'data-licence', 'data-n']) {
         if (!page.includes(field)) fail('R4', `${id}: page missing ${field}`);
       }
@@ -285,6 +301,64 @@ try {
 } catch (e) {
   fail('R14', String(e.message || e).split('\n')[0]);
 }
+
+// ---------------------------------------------------------------------------
+// Rule 15: the catalogue's counts match its own rows
+// ---------------------------------------------------------------------------
+// §23 and GR-009 quoted "5 executed, 4 executable, 33 blocked" for two revisions
+// after the rows said otherwise. A count in prose is a claim like any other, so it
+// is read from the tables here instead of being trusted.
+const cataloguePath = 'docs/analysis/catalogue-status.md';
+if (exists(cataloguePath)) {
+  const sections = {};
+  let current = null;
+  for (const line of read(cataloguePath).split(/\r?\n/)) {
+    const head = line.match(/^## (Executed|Executable from data already held|Blocked)[^\d(]*\((\d+)\)/);
+    if (head) { current = head[1]; sections[current] = { heading: Number(head[2]), rows: [] }; continue; }
+    if (/^## /.test(line)) { current = null; continue; }
+    if (!current || !/^\|/.test(line)) continue;
+    const cells = line.split('|').map((s) => s.trim());
+    const first = cells[1] || '';
+    if (!first || /^Study$/i.test(first) || /^:?-{2,}$/.test(first)) continue;
+    sections[current].rows.push({ first, line });
+  }
+  const blocked = sections['Blocked'];
+  const executed = sections['Executed'];
+  const executable = sections['Executable from data already held'];
+  if (!executed || !executable || !blocked) {
+    fail('R15', 'catalogue-status.md is missing one of the three state sections');
+  } else {
+    for (const [name, s] of Object.entries(sections)) {
+      if (s.heading !== s.rows.length) {
+        fail('R15', `catalogue "${name}" heading says ${s.heading}, the table has ${s.rows.length} rows`);
+      }
+    }
+    const total = executed.rows.length + executable.rows.length + blocked.rows.length;
+    if (total !== 42) fail('R15', `catalogue rows total ${total}, not 42`);
+    const chartIds = new Set(csvRows('data/charts.csv').map((c) => c.id));
+    for (const row of executed.rows) {
+      const id = (row.line.match(/CH-\d+/) || [])[0];
+      if (!id) fail('R15', `executed study "${row.first}" names no chart`);
+      else if (!chartIds.has(id)) fail('R15', `executed study "${row.first}" names ${id}, which is not registered`);
+    }
+    note(`R15 catalogue ${executed.rows.length} executed, ${executable.rows.length} executable, ${blocked.rows.length} blocked`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Rule 16: both axes of every chart are labelled
+// ---------------------------------------------------------------------------
+// §11 says "Both axes labelled with units. No exceptions." Seven charts shipped
+// with one axis title or none, which a passing build cannot see. A chart page
+// must carry at least two axis titles: one per axis.
+for (const chart of (exists('data/charts.csv') ? csvRows('data/charts.csv') : [])) {
+  const rel = (chart.page || '').replace(/^\//, '').replace(/\/$/, '');
+  const pagePath = [`src/pages/${rel}.astro`, `src/pages/${rel}/index.astro`].find((p) => exists(p));
+  if (!pagePath) continue;
+  const titles = (read(pagePath).match(/class="axis-title"/g) || []).length;
+  if (titles < 2) fail('R16', `${chart.id}: ${titles} axis title(s); §11 requires both axes labelled`);
+}
+note('R16 both axes labelled on every chart');
 
 // ---------------------------------------------------------------------------
 // Report
