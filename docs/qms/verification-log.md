@@ -308,3 +308,36 @@ was not used to imitate a push.
 shows the 6 December state, `.github/workflows/qms-refresh.yml` has therefore never run, and no CI
 has built this branch. The unblock is a fine-grained `GITHUB_TOKEN` with Contents: read and write,
 saved under Settings → Project settings → Secrets, followed by `bun run qms:push`.
+
+## 2026-12-08 — can the GitHub API publish this tree? measured, not assumed
+
+**The question.** A credential-free publish through the connected GitHub integration was the last
+untried route, so it was measured instead of argued.
+
+**Write permission: granted.** `POST /git/blobs` accepted a probe blob (HTTP 200,
+`c94945467…`), proving the integration holds git-object write access on
+`samuraijon/samuraibike`, and the sandbox itself reaches `https://api.github.com/rate_limit`
+(HTTP 200), so no proxy or allowlist sits between this checkout and GitHub. Neither a 403 nor a
+404 was returned at any point, so the token request is not about scopes.
+
+**Volume: the blocker.** Publishing the branch means creating the objects for the 33 commits after
+`931a789`: **340 changed files, 13.66 MB** of blobs (largest: `.research/epr-posts.xml` 1.06 MB,
+`public/og.png` 704 KB, `.research/cd-bestemming.xml` 470 KB, then 42 images and 32 geometry
+files). Object writes carry their content in the request body, so every byte has to pass through
+the agent's tool channel — roughly 18 MB base64, far beyond what a turn can emit. Git over HTTPS
+does the same work in one command from a machine that can already reach the API.
+
+**The credential path, proved without a real token.** `GITHUB_TOKEN=<deliberately invalid> bun run
+qms:push` reached GitHub and was answered by the server: `remote: Invalid username or token.
+Password authentication is not supported for Git operations.` and
+`fatal: Authentication failed for 'https://github.com/samuraijon/samuraibike.git/'`, exit 1. No
+REG-21 row was written, the working tree stayed clean, no credential helper was configured, and
+the value appears in no file. The mechanism is wired correctly and fails safely; only a valid
+token is missing.
+
+**Still not verified.** `refs/heads/main` remains `931a789`, so the tree `qms:release` validates
+is not the tree the remote holds, and the Actions workflow has still never run. The unblock is one
+secret — fine-grained token, Contents: read and write, saved under Settings → Project settings →
+Secrets as `GITHUB_TOKEN` — followed by `bun run qms:push`, which then publishes all 33 commits in
+one fast-forward (the SHAs are reproduced exactly, since the objects already exist locally) and
+writes the verified REG-21 row itself.

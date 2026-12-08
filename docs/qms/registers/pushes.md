@@ -49,6 +49,7 @@ Kept so the gap is a record rather than a memory. A blocked attempt is never cou
 
 | Date (UTC) | Commit | Blocked by | Evidence |
 |---|---|---|---|
+| 2026-12-08 | `9d31ff2` and the 33 commits after `931a789` | transport, not permission | The integration's git-object writes are **permitted**: a probe blob returned HTTP 200 (`c94945467…`, unreferenced and harmless), and the sandbox reaches `api.github.com` (HTTP 200), so no scope or network rule blocks the write. Publishing from here is blocked by volume: 33 commits / 340 files / **13.66 MB** of blob content would have to travel in API request bodies, i.e. through the agent's tool channel; git over HTTPS moves the same objects in one command. The credential path was proved end to end with a deliberately invalid token: GitHub answered `remote: Invalid username or token. Password authentication is not supported for Git operations.` and `fatal: Authentication failed`, `qms:push` exited 1 and wrote no row, no helper was configured and the value appears in no file. Unblock: a fine-grained `GITHUB_TOKEN` (Contents: read and write) under Settings → Project settings → Secrets |
 | 2026-12-08 | local `main` work after `627d0ad` | no git credential in this environment | `qms:push` → `fatal: could not read Username for 'https://github.com': No such device or address`, exit 1, and no row was written here; `git ls-remote origin` fails the same way; `ssh -T git@github.com` → `Permission denied (publickey)`; no credential helper on `PATH`; `GITHUB_TOKEN` unset. Unblock: add `GITHUB_TOKEN` (Contents: read and write) under Settings → Project settings → Secrets, then run `bun run qms:push` |
 
 ## 5. What this does not prove
@@ -56,3 +57,7 @@ Kept so the gap is a record rather than a memory. A blocked attempt is never cou
 A verified row proves the remote branch carries that commit. It does not prove the site builds or
 deploys: that is `bun run qms:release` and, later, the host's own build. Deployment is P7 and has
 no account yet.
+
+Nor does it say anything about the object API as a credential-free route. On 8 December 2026 its
+writes were accepted (blob probe, HTTP 200) but the branch's 13.66 MB of blob content cannot be
+transported that way from this machine, so the publish path remains git over HTTPS with a token.

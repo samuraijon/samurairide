@@ -13,6 +13,11 @@
  * out of the log. Without it, git falls back to whatever credential helper or SSH key the machine
  * already has.
  *
+ * Publishing is git over HTTPS and nothing else. The GitHub object API can create blobs, trees and
+ * commits, but their content travels in the request body, so a tree this size is published by a
+ * git transfer rather than by API calls (measured 8 December 2026: 340 files, 13.66 MB — REG-21
+ * §4, REG-12).
+ *
  * Usage:
  *   bun run qms:push             # push HEAD, verify it, record it
  *   bun run qms:push --check     # report readiness and exit without pushing
