@@ -50,7 +50,10 @@ airports:
     transferChecked: 2026-12-08
   - name: Barcelona
     code: BCN
-    transfer: 40 min by AVE to Girona.
+    transfer: No direct rail link to Girona. Rodalies R2 Nord runs from the airport to Barcelona Sants, and Renfe's Barcelona–Girona trains continue from Sants; allow a change of train and check bike carriage on both legs.
+    transferSource: https://rodalies.gencat.cat/en/sobre-rodalies/linies-i-estacions/servei_rodalia_barcelona/r2n/index.html
+    transferSource2: https://www.renfe.com/es/es/experiencias/rutas/barcelona-girona
+    transferChecked: 2026-12-08
 dailyCost:
   low: 85
   high: 160

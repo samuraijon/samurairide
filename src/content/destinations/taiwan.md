@@ -63,10 +63,14 @@ airports:
     transferChecked: 2026-12-08
   - name: Taipei Songshan
     code: TSA
-    transfer: 15 min to the city centre; useful for domestic connections to Hualien and Taitung.
+    transfer: 15 min by MRT to Taipei Main Station — Wenhu line from the terminal, change at Zhongxiao Fuxing for the Bannan line. Useful for domestic flights to Hualien and Taitung.
+    transferSource: https://web.metro.taipei/pages/en/ticketroutetimesingle/007
+    transferChecked: 2026-12-08
   - name: Kaohsiung International
     code: KHH
-    transfer: 20 min to the city; best entry point for the south and the east coast.
+    transfer: MRT Red line from R4, with exits onto both terminals and a train every 4–6 min at peak; change at Formosa Boulevard for the Orange line. Best entry point for the south and the east coast.
+    transferSource: https://www.kia.gov.tw/EN/TRANS.html
+    transferChecked: 2026-12-08
 dailyCost:
   low: 55
   high: 110

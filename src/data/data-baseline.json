@@ -79,27 +79,6 @@
       "suits"
     ]
   },
-  "transports": {
-    "calpe:ALC": [
-      "transferSource",
-      "transferChecked"
-    ],
-    "girona:BCN": [
-      "transferSource",
-      "transferChecked"
-    ],
-    "south-east-queensland:OOL": [
-      "transferSource",
-      "transferChecked"
-    ],
-    "taiwan:TSA": [
-      "transferSource",
-      "transferChecked"
-    ],
-    "taiwan:KHH": [
-      "transferSource",
-      "transferChecked"
-    ]
-  },
-  "transportsWhy": "Claims carried over from paraphrase (Wikivoyage and the briefs) that no operator page has been read for yet. The pages render them with an explicit unverified caveat; the gate fails if a new one appears without a source."
+  "transports": {},
+  "transportsWhy": "Empty: all nine airport rows now carry the operator page they were read from and the date. The map exists so that any future unsourced claim must be recorded here deliberately, which is what the gate warns on instead of failing."
 }

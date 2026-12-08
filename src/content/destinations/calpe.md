@@ -63,7 +63,9 @@ bases:
 airports:
   - name: Alicante–Elche Miguel Hernández
     code: ALC
-    transfer: Nearest airport. The TRAM takes about 90 minutes from Alicante with a change at Benidorm; confirm bike carriage with the operator.
+    transfer: Nearest airport. No direct service from Alicante — TRAM line 1 runs from Luceros to Benidorm Intermodal, where line 9 (Benidorm–Dénia) continues to Calp. Allow a change at Benidorm and confirm bike carriage with the operator.
+    transferSource: https://www.tramalacant.es/en/check-stations
+    transferChecked: 2026-12-08
 dailyCost:
   low: 70
   high: 150

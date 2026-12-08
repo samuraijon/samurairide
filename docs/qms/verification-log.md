@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-12 |
-| Version | 1.10 |
+| Version | 1.11 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-06-07 |
@@ -562,6 +562,45 @@ Enforcement lives in `check-data.mjs`: every airport claim needs `transferSource
 `transferChecked`, or an entry in `data-baseline.json`'s `transports` map. The five unverified claims
 render with a visible caveat on the destination and base pages. Result: **4 sourced, 5 unverified, 0
 silently asserted.**
+
+## 2026-12-08 (later) — the last five rows, and what the operator pages actually publish
+
+All five remaining airports were read at the operator or airport authority, and every row is now
+sourced. `data-baseline.json`'s `transports` map is **empty**; the gate reports **9 airport claims
+sourced, 0 marked unverified**, and the unverified caveat still exists for any row that loses its
+source.
+
+| Row | What the operator says | Claim after the pass | Read |
+|---|---|---|---|
+| BCN → Girona | Rodalies R2 Nord connects the airport to Barcelona Sants; Renfe's Barcelona–Girona route runs from Sants | **"No direct rail link to Girona"** — R2 Nord to Sants, then Renfe north | rodalies.gencat.cat R2 Nord; renfe.com Barcelona–Girona |
+| ALC → Calpe | TRAM lists line 1 `Luceros–Benidorm Intermodal` and line 9 `Benidorm–Dénia`, with Calp on line 9 | **"No direct service"** — line 1 to Benidorm, line 9 onward | tramalacant.es check-stations |
+| OOL → Surfers Paradise | Route 777 is a limited-stop service to Burleigh Heads with the G:link connection; 760 goes to Varsity Lakes | 777 + tram at Burleigh Heads; 760 for Brisbane trains | goldcoastairport.com.au transport-options |
+| TSA → Taipei | Metro Taipei's own station-pair table: BR13 Songshan Airport → R10 Taipei Main Station, **15 min** | 15 min, Wenhu line, change at Zhongxiao Fuxing | web.metro.taipei ticketroutetimesingle/007 |
+| KHH → Kaohsiung | Airport authority publishes station R4, exits 2 and 6, and 4–6 min peak frequency — **no journey time** | Rewritten to the service facts; the "20 min" figure is gone | kia.gov.tw/EN/TRANS.html |
+
+**The correction this pass forced:** the plan assumed each bad row needed *one operator page* and
+*one published duration*. Both halves were wrong.
+
+- **Four of the nine journeys need two operators.** Barcelona airport has no train to Girona at all:
+  the old claim, "40 min by AVE to Girona", silently treated the airport station as Sants. Mallorca,
+  Calpe and the Gold Coast have the same shape — a line to a hub, then a second operator. The schema
+  now carries an optional `transferSource2`, because one URL cannot substantiate a two-operator
+  journey.
+- **Most operators publish service, not minutes.** Kaohsiung's airport authority states the station,
+  the exits and the peak frequency, and no journey time; TRAM states lines and termini, not a
+  door-to-door figure. Only Metro Taipei and Rodalies publish the minutes this brief was asserting.
+  Where the operator publishes nothing, the claim now says what the operator does publish — a route
+  and a change — instead of a duration borrowed from somewhere else. The "about 18 minutes" that a
+  government tourism page gives for KHH is deliberately **not** used: it is not the operator.
+- **Two operator pages of the same body disagree.** Gold Coast Airport and Translink's August 2026
+  route 777 timetable say the tram interchange is Burleigh Heads; Translink's still-live
+  `airport-services` page says Broadbeach South. The current timetable and the airport's own page
+  agree, so the row follows them, and the conflict is recorded here rather than resolved silently.
+
+The gate was demonstrated, not asserted: with the baseline emptied it exits 0; injecting a fresh
+airport row with no source into `calpe.md` makes it exit 1 with
+`✗ transfer calpe:VLC: claim is missing transferSource, transferChecked — an unsourced transport
+claim is not a fact (F-09)`; removing the injection returns it to 0.
 
 **F-08: elevation is available; waypoints are the blocker.** A live call to BRouter's public service
 returned `HTTP 200`, 63,324 bytes, **810 points all carrying elevation** (2–178.5 m, SRTM) for a

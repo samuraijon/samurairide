@@ -98,6 +98,8 @@ const destinations = defineCollection({
           transferSource: z.string().url().optional(),
           /** The date the operator page was read. */
           transferChecked: isoDate.optional(),
+          /** A second operator page, for a journey that needs two operators (rail to a hub, then onward rail). */
+          transferSource2: z.string().url().optional(),
         })
       )
       .default([]),

@@ -19,7 +19,23 @@ Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links 
 | R-005 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Saved Markdown plan and first-full-pass audit; S-011 re-sourced to Ecovies de Girona; commit-only iteration rule (no remote) |
 | R-006 | 2026-12-08 | record follows (first full pass) | 108 link-checked | pass — 0 errors, 7 baselined card warnings, 1 known Wuling conflict | pass | 20,336 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Longest single pass since R-002: the data gate is now enforced inside the release gate. Climbs and routes: three profiles withdrawn (mt-coot-tha, rocacorba, els-angels) against the §11.4 tolerance, seven absences recorded with numbers, route↔climb reconciliation added to the schema and the checker (3 pairs compared, 1 known conflict recorded), destination cost blocks checked for all 5 places, events on place pages verified, `robots.txt` added, and the eleven built climb pages read from the generated HTML (REG-12 1.9) |
 
-| R-007 | 2026-12-08 | record follows | 108 link-checked | pass — 0 errors, 13 baselined warnings | pass | 20,335 checked, 0 broken | pass, structural only | Jon | Transport claims sourced or marked unverified (4/9 sourced, 2 corrected against the operator's own page), Calpe elevation confirmed available via BRouter, no browser obtainable in this environment (REG-12 1.10) |
+| R-007 | 2026-12-08 | record follows | 108 link-checked | pass — 0 errors, 13 baselined warnings | pass | 20,335 checked, 0 broken | pass, structural only | Jon | Transport claims sourced or marked unverified (4/9 sourced, 2 corrected against the operator's own page), Calpe elevation confirmed available via BRouter, no browser obtainable in this environment (REG-12 1.10) || R-008 | 2026-12-08 | record follows | 108 link-checked | pass — 0 errors, 13 baselined warnings | pass | 20,336 checked, 0 broken | pass, structural only | Jon | All nine airport rows sourced at the operator and the transport baseline emptied; the gate was shown to fail on an injected unsourced claim; four rows needed two operators and three had no operator-published duration to assert (REG-12 1.11) |
+
+## R-008 detail
+
+**Gate.** 40 controlled documents; 12/19 cards complete with 7 baselined; 4 climb profiles, 7
+withdrawn; 3 route↔climb pairs reconciled; 5 places costed; **9 airport transfer claims sourced, 0
+unverified**, transport baseline empty. `bun run qms:check` exit 0.
+
+**Gate demonstrated.** With a fresh unsourced airport row injected into `calpe.md`,
+`bun scripts/check-data.mjs` exits 1 and names the row (`transfer calpe:VLC`); removing it returns
+exit 0. `transports` in `data-baseline.json` is `{}`, so a new unsourced claim has nowhere to hide.
+
+**Build and release.** `bun run build` exit 0; `bun run qms:release` exit 0 — 20,336 internal links
+across 108 pages, 0 broken, structural a11y clean.
+
+**Not verified.** Still no browser in this environment (REG-12 1.10), so no manual accessibility pass
+and no admin-surface acceptance. The a11y result remains structural only.
 
 ## R-007 detail
 

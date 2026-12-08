@@ -54,7 +54,9 @@ airports:
     transferChecked: 2026-12-08
   - name: Gold Coast
     code: OOL
-    transfer: 30 min to Surfers Paradise; good for the hinterland.
+    transfer: Translink route 777 (limited stops) links the airport with Burleigh Heads, where the G:link tram continues north to Broadbeach and Surfers Paradise; route 760 runs to Varsity Lakes for trains to Brisbane.
+    transferSource: https://www.goldcoastairport.com.au/transport/transport-overview/transport-options
+    transferChecked: 2026-12-08
 dailyCost:
   low: 80
   high: 150
