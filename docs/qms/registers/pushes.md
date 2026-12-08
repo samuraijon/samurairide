@@ -108,3 +108,4 @@ alternative credential for a machine without the key, and the Actions relay is s
 that can force a branch `main` does not descend from, because it archives the incumbent first
 (§1 rule 7). If the key is revoked or a fresh sandbox has not created one, the read fails and the
 command exits 1 quoting the refusal and naming the relay — it never records a push it did not see.
+| 2026-12-08T02:24:43Z | `fd0cc7a` | `git@github.com:samuraijon/samuraibike.git` | `main` | — | **verified — `qms:push`.** Pushed to `origin/main` and read back with git ls-remote: remote tip `fd0cc7a27a5b53106cd15e4b7fb17735a104fdea` = local `git rev-parse HEAD`; commit tree `9d51bba5522d2a8b5f2d7682a682c592b2ec4c27` = local `HEAD^{tree}`. |
