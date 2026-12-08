@@ -1,0 +1,5 @@
+rows: 36 race-decades, 285 editions
+Tour de France: 13 decades, 1900s median 25.48 (n=2) to 2020s median 41.82 (n=7)
+Giro d'Italia: 13 decades, 1900s median 27.26 (n=1) to 2020s median 40.08 (n=6)
+Vuelta a España: 10 decades, 1930s median 28.77 (n=2) to 2020s median 40.75 (n=6)
+excluded: 1912 Giro d'Italia: team classification, no individual winner

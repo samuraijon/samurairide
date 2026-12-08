@@ -1,0 +1,238 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/decade-speed.json';
+import { linear } from '../../lib/svg';
+
+interface Row {
+  tour: string;
+  decade: number;
+  decade_label: string;
+  n: number;
+  p10: number;
+  p25: number;
+  median: number;
+  p75: number;
+  p90: number;
+}
+interface Decade {
+  decade: number;
+  label: string;
+}
+
+const rows = payload.rows as Row[];
+const decades = payload.decades as Decade[];
+const n = payload.n_editions as number;
+
+const COLOURS: Record<string, string> = {
+  'Tour de France': '#1d1d1f',
+  "Giro d'Italia": '#0071e3',
+  'Vuelta a España': '#86868b',
+};
+const TOURS = ['Tour de France', "Giro d'Italia", 'Vuelta a España'];
+
+const W = 960;
+const left = 64;
+const panelW = 268;
+const gap = 32;
+const top = 78;
+const rowH = 25;
+const plotH = decades.length * rowH;
+const H = top + plotH + 74;
+
+const rowY = (decade: number) => {
+  const i = decades.findIndex((d) => d.decade === decade);
+  return top + i * rowH + rowH / 2;
+};
+
+function panelX(i: number) {
+  const x0 = left + i * (panelW + gap);
+  return { x0, scale: linear(20, 46, x0, x0 + panelW) };
+}
+
+const byTour = (tour: string) => rows.filter((r) => r.tour === tour);
+const latest = (tour: string) => {
+  const held = byTour(tour);
+  return held[held.length - 1];
+};
+const previous = (tour: string) => {
+  const held = byTour(tour);
+  return held[held.length - 2];
+};
+
+const latestRows = TOURS.map(latest);
+const previousRows = TOURS.map(previous);
+
+const values = TOURS.flatMap((tour) =>
+  byTour(tour).map((r) => ({
+    label: `${tour} · ${r.decade_label}`,
+    value: `${r.median.toFixed(2)} km/h median · p10–p90 ${r.p10.toFixed(2)}–${r.p90.toFixed(2)} · ${r.n} edition${r.n === 1 ? '' : 's'}`,
+  })),
+);
+
+const tourTitles: Record<string, string> = {
+  'Tour de France': 'Tour de France · 98 editions from 1903',
+  "Giro d'Italia": "Giro d'Italia · 107 editions from 1909",
+  'Vuelta a España': 'Vuelta a España · 80 editions from 1935',
+};
+const editionsByTour: Record<string, number> = {
+  'Tour de France': 98,
+  "Giro d'Italia": 107,
+  'Vuelta a España': 80,
+};
+---
+
+<Base
+  title="Three grand tours, three decades of speed"
+  description="Decade distribution of winning speed at the Tour de France, Giro d'Italia and Vuelta a España, 1900s–2020s, from 285 editions."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-016 · Racing &amp; events</p>
+      <h1>The 2020s are the fastest decade of all three.</h1>
+      <p class="lede">
+        Every grand tour has got quicker, and the last six seasons are the quickest yet at the
+        median: {latestRows[0].median.toFixed(2)} km/h at the Tour, {latestRows[1].median.toFixed(2)}
+        at the Giro and {latestRows[2].median.toFixed(2)} at the Vuelta. The spread inside a decade is
+        usually wider than the gap between decades — route design moves a single edition further than
+        a decade of training does.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-016"
+      data-dt="DT-025"
+      data-source-id="SRC-015;SRC-001"
+      data-licence="CC BY-SA 4.0"
+      data-n={n}
+      kicker={`${n} editions · 1900s–2020s · 36 race-decades`}
+      title="Winning speed by decade, one panel per grand tour"
+      source="Wikipedia edition articles: Giro d'Italia and Vuelta a España (DT-024), Tour de France (DT-001); decade table DT-025"
+      sourceUrl="https://en.wikipedia.org/wiki/Giro_d%27Italia"
+      licence="CC BY-SA 4.0"
+      n={n}
+      method={`Each horizontal mark is one race-decade: the line spans the 10th to 90th percentile of winning speed, the thick bar the 25th to 75th, the dot the median. Percentiles are linear-interpolated order statistics, not a fitted distribution, so a decade with one edition collapses to a single point. ${n} editions in total; the 1912 Giro is excluded because it was decided by team classification and has no individual winner. A decade a race did not run is blank, not zero.`}
+      dataDate="2025-09-14"
+      caveat={`<b>Small samples at the edges.</b> The Tour's 1900s rest on ${byTour('Tour de France')[0].n} editions and the Giro's 1900s on one, so their boxes are points rather than distributions. The 2020s cover 2020–2026, include the COVID-shortened 2020 season, and hold six or seven editions per race. Speed is as-ran distance over the winner's finishing time: it describes the race, not the effort, the field or the climbing.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Winning speed by decade for three grand tours. In the 2020s the medians are ${latestRows[0].median} km/h at the Tour, ${latestRows[1].median} at the Giro and ${latestRows[2].median} at the Vuelta.`}
+      >
+        {TOURS.map((tour, i) => {
+          const { x0, scale } = panelX(i);
+          return (
+            <g>
+              <text class="axis-title" x={x0 + panelW / 2} y={top - 38} text-anchor="middle">
+                {tour}
+              </text>
+              <text class="annotation-muted" x={x0 + panelW / 2} y={top - 22} text-anchor="middle">
+                {editionsByTour[tour]} editions
+              </text>
+
+              {[20, 30, 40].map((v) => (
+                <g>
+                  <line class="grid" x1={scale.at(v)} x2={scale.at(v)} y1={top - 6} y2={top + plotH} />
+                  <text x={scale.at(v)} y={top + plotH + 20} text-anchor="middle">{v}</text>
+                </g>
+              ))}
+              <line class="axis" x1={x0} x2={x0 + panelW} y1={top + plotH} y2={top + plotH} />
+
+              {decades.map((d) => {
+                const r = byTour(tour).find((o) => o.decade === d.decade);
+                const y = rowY(d.decade);
+                if (!r) return null;
+                return (
+                  <g>
+                    <line
+                      x1={scale.at(r.p10)}
+                      x2={scale.at(r.p90)}
+                      y1={y}
+                      y2={y}
+                      stroke={COLOURS[tour]}
+                      stroke-width="1.2"
+                      opacity="0.45"
+                    />
+                    <rect
+                      x={scale.at(r.p25)}
+                      y={y - 5}
+                      width={Math.max(1, scale.at(r.p75) - scale.at(r.p25))}
+                      height="10"
+                      rx="3"
+                      fill={COLOURS[tour]}
+                      opacity="0.28"
+                    />
+                    <circle cx={scale.at(r.median)} cy={y} r="2.8" fill={COLOURS[tour]}>
+                      <title>{`${tour} ${r.decade_label} · median ${r.median.toFixed(2)} km/h · ${r.n} editions`}</title>
+                    </circle>
+                  </g>
+                );
+              })}
+
+              <text class="axis-title" x={x0 + panelW / 2} y={top + plotH + 44} text-anchor="middle">
+                Winning speed (km/h)
+              </text>
+            </g>
+          );
+        })}
+
+        {decades.map((d) => (
+          <text
+            x={left - 12}
+            y={rowY(d.decade) + 4}
+            text-anchor="end"
+            class={byTour('Tour de France').some((r) => r.decade === d.decade) ? 'annotation' : 'annotation-muted'}
+          >
+            {d.label}
+          </text>
+        ))}
+        <text class="axis-title" x={left - 12} y={top - 8} text-anchor="end">Decade</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What the decade view adds</h2>
+      </div>
+      <div class="prose">
+        <h3>The medians moved, and so did the spread</h3>
+        <p>
+          The 2010s medians were {previousRows[0].median.toFixed(2)} km/h at the Tour,
+          {' '}{previousRows[1].median.toFixed(2)} at the Giro and {previousRows[2].median.toFixed(2)} at the Vuelta.
+          The 2020s are {latestRows[0].median.toFixed(2)}, {latestRows[1].median.toFixed(2)} and
+          {' '}{latestRows[2].median.toFixed(2)}. The Tour's 2020s also hold the widest 10–90 range of any
+          recent decade for that race, from {latestRows[0].p10.toFixed(2)} to {latestRows[0].p90.toFixed(2)} km/h,
+          because a flat first week and an alpine third week are different races.
+        </p>
+        <h3>What would change the reading</h3>
+        <p>
+          A climbing control and a route-length control. The three races do not climb the same amount
+          per kilometre, and a decade can be fast because its routes were short and flat rather than
+          because its riders were quicker. Neither control is in this table, so the decade medians
+          describe the races as run.
+        </p>
+        <h3>What this chart cannot tell you</h3>
+        <p>
+          It cannot rank riders across eras, separate equipment from training, or turn a winner's
+          average into a physiological claim. It also cannot fix small samples: where n is one or two,
+          the mark is an anecdote with a percentile drawn around it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/grand-tours/">Three grand tours, three winning speeds →</a>
+    </div>
+  </div>
+</Base>

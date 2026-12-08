@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 25 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
+> **QMS-DOC-001** · rev 26 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -12,6 +12,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 26 | 2026-12-08 | Study A4 executed as CH-016 on a new decade table (DT-025, 36 race-decades from 285 editions), with per-decade p10–p90 and n; catalogue moves to 10 executed / 32 blocked | The Giro and Vuelta speeds that blocked A4 were already held after CH-015; the distribution was the remaining drawing task | CR-015, DT-025 |
 | 25 | 2026-12-08 | Truth pass: two-chain chart registry (CH-015), axis titles on every chart with gate rule 16, catalogue counts read by rule 15, generated charts-by-branch table, map zoom and raster-bin copy corrected, 1912 Giro note written, stale §23/§27/§28/STATUS figures reconciled | The plan and the shipped pages still described a smaller site than the files held, and a chart with two sources could not record both | NC-007 |
 | 2 | — | Chart-first plan with audit fixes | Initial drafting | — |
 | 3 | — | Branch merge 13 → 8, topic map | Chat only, never committed | — |
@@ -535,7 +536,7 @@ The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/in
 
 ## 23. Analysis catalogue — 42 studies
 
-> **Count corrected in rev 18.** This section said 43 and its tables name 42 (41 in the branch rows plus aero-per-euro in the prose). The per-study state and prerequisite are in [`docs/analysis/catalogue-status.md`](docs/analysis/catalogue-status.md): 9 executed, 0 executable from held data, 33 blocked with the specific missing source named. Those three counts are read from the table's own rows by `qms-check` rule 15.
+> **Count corrected in rev 18.** This section said 43 and its tables name 42 (41 in the branch rows plus aero-per-euro in the prose). The per-study state and prerequisite are in [`docs/analysis/catalogue-status.md`](docs/analysis/catalogue-status.md): 10 executed, 0 executable from held data, 32 blocked with the specific missing source named. Those three counts are read from the table's own rows by `qms-check` rule 15.
 
 ✅ supportable from a licensed source · 🔁 needs acquisition · ⛔ blocked, published as blocked
 
@@ -672,7 +673,7 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Measured jersey palettes (one hex each) | **103** | `data/derived/kit-colours.csv` |
 | Kit images archived and measured | **6** | `data/derived/kit-images.csv` |
 | Palette measurements (8 per image) | **48** | `data/derived/kit-palettes.csv` |
-| Charts published | **15** | `data/charts.csv` |
+| Charts published | **16** | `data/charts.csv` |
 | Sources registered | **15** | `data/register.csv` |
 | Statutory filings registered | **2** | `data/register.csv` |
 | Files inside the GPX deposit zip | **8,093** | `data/raw/ugent/gpx_files.zip` |
@@ -680,10 +681,10 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
 | Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
 | …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |
-<!-- FIGURES:JSON {"charts": 15, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 15, "tour_editions": 98} -->
+<!-- FIGURES:JSON {"charts": 16, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 15, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
-Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is fifteen charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
+Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is sixteen charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
 
 | Branch | Held | Missing |
 |---|---|---|
@@ -704,12 +705,12 @@ Charts by §3 branch, generated from `src/lib/branches.ts` and `data/charts.csv`
 | Machine | 0 | — |
 | Kit | 5 | CH-004 · CH-005 · CH-012 · CH-013 · CH-014 |
 | Rider | 0 | — |
-| Racing & events | 8 | CH-001 · CH-002 · CH-003 · CH-006 · CH-007 · CH-008 · CH-010 · CH-015 |
+| Racing & events | 9 | CH-001 · CH-002 · CH-003 · CH-006 · CH-007 · CH-008 · CH-010 · CH-015 · CH-016 |
 | Places, routes & touring | 2 | CH-009 · CH-011 |
 | Safety, law & harm | 0 | — |
 | Culture & history | 0 | — |
 | Economy & industry | 0 | — |
-| **Total** | **15** | |
+| **Total** | **16** | |
 <!-- BRANCHES:END -->
 
 ---
@@ -728,7 +729,7 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-006** | Course geometry starts 2017; nothing before. | Not closable by licence — documented in `docs/data/ugent-corpus.md`. | accepted limit |
 | **GR-007** | Placements before 2010 not held. | UCI 2010–2020 set fetched, hashed, registered. | open | **closed 2026-12-08** — `DS-006` sha256 `9c2e62ff…`, 3,335,389 placements / 9,749 race-years; placements now 2010–2023 |
 | **GR-008** | No predictive model. | Model trained on held data with a stated error and a null baseline. | open | **closed 2026-12-08** — home-win logistic model: train 2010–17, test 2018–20, Brier 0.2004 vs 0.2116 null (5.3% better), AUC 0.625; card in `docs/analysis/home-wins.md` |
-| **GR-009** | 8 of 42 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | open — 9 executed (A1, A2, A3 via CH-010, A5 via CH-015, B1, B2, C1 via CH-009, C5 via CH-011, F3); **0 executable from held data**; 33 blocked with the missing source named row by row in `docs/analysis/catalogue-status.md`, and the three counts checked by rule 15 |
+| **GR-009** | 8 of 42 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | open — 10 executed (A1, A2, A3 via CH-010, A4 via CH-016, A5 via CH-015, B1, B2, C1 via CH-009, C5 via CH-011, F3); **0 executable from held data**; 32 blocked with the missing source named row by row in `docs/analysis/catalogue-status.md`, and the three counts checked by rule 15 |
 | **GR-010** | Colour spans without a source key are editorial, and nothing enforces how they are drawn. | Chart grammar forbids solid fill without a source key; check enforces it. | open | **closed 2026-12-07** — §11 rule + `qms-check` R11 |
 | **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | open | **closed 2026-12-07** — `team_id` on 5 tables, registry of 72 teams |
 | **GR-012** | No automation for the kit crawl; each pass is manual and partial. | One unattended run of the three Commons categories completes with zero unrecorded skips and writes a manifest row per file. | open |

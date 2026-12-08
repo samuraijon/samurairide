@@ -204,6 +204,11 @@ export const branches: Branch[] = [
         name: 'Giro and Vuelta winners',
         note: '188 editions, 1909–2025, with as-ran distance and winning time from Wikipedia: 108 Giro (one decided by team classification) and 80 Vuelta; 187 usable for the speed chart.',
       },
+      {
+        id: 'DT-025',
+        name: 'Grand-tour speed by decade',
+        note: '36 race-decades from 285 editions, 1900s–2020s: p10, p25, median, p75 and p90 of winning speed per race and decade.',
+      },
     ],
     charts: [
       { id: 'CH-001', title: 'Winning speed and route length, 1903–2026', href: '/charts/speed/' },
@@ -214,6 +219,7 @@ export const branches: Branch[] = [
       { id: 'CH-008', title: 'How long does a road career last?', href: '/charts/rider-survival/' },
       { id: 'CH-010', title: 'Does a longer race mean a slower winner?', href: '/charts/course-speed/' },
       { id: 'CH-015', title: 'Three grand tours, three winning speeds', href: '/charts/grand-tours/' },
+      { id: 'CH-016', title: 'Three grand tours, three decades of speed', href: '/charts/decade-speed/' },
     ],
     pages: [
       { label: 'The corpus table (appendix)', href: '/appendix/corpus/' },

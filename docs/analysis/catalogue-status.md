@@ -2,11 +2,11 @@
 
 > `GR-009`. §23 quotes 43 studies; the tables there name **42** (41 in the branch rows plus
 > aero-per-euro in the prose). The arithmetic is corrected here and in plan rev 18: the catalogue
-> is 42, of which **9 are executed**, **none is executable from data already held**, and 33 are
+> is 42, of which **10 are executed**, **none is executable from data already held**, and 32 are
 > blocked on an acquisition, a season dimension or a human source. No row is marked done without a
 > chart record, a hashed table and a rendered page.
 
-## Executed (9)
+## Executed (10)
 
 | Study | Chart | Evidence |
 |---|---|---|
@@ -15,6 +15,7 @@
 | B1 winner age | `CH-002` | `DT-001`, page `/charts/age/` |
 | B2 pro career survival (KM) | `CH-008` | `DT-011`, `rider-survival.json`, page `/charts/rider-survival/` |
 | A3 distance × elevation vs speed | `CH-010` | `DT-014`, page `/charts/course-speed/`, `docs/analysis/course-speed.md` |
+| A4 decade speed distribution | `CH-016` | `DT-025`, page `/charts/decade-speed/`, `docs/analysis/decade-speed.md` |
 | C1 elevation profiles | `CH-009` | `DT-013`, `route-profiles.json`, page `/charts/route-profiles/`, `docs/analysis/route-profiles.md` |
 | C5 steepest kilometre | `CH-011` | `DT-015`, page `/charts/route-steepest/`, `docs/analysis/route-steepest.md` |
 | F3 kit colours over time | `CH-005` | `DT-004`, page `/charts/kit-colours/` |
@@ -29,13 +30,12 @@ Both rows that stood here on rev 18 were built on 2026-12-08: **A3** became `CH-
 `DS-004`→`DT-003` join filtered to 5,791 editions) and **C5** became `CH-011` (`DT-015`, the 1 km
 window over the same 203-route sample). Nothing in the catalogue is now waiting only on work.
 
-## Blocked — with the specific missing thing (33)
+## Blocked — with the specific missing thing (32)
 
 ### A. Performance and era
 
 | Study | Missing prerequisite |
 |---|---|
-| A4 decade speed distribution | the second and third races' winner speeds are now held (`DT-024`), so this is a drawing task rather than an acquisition; it is not drawn yet |
 | A6 monuments over a century | `DT-020` holds 4,868 top-ten placings 1900–2009, but it is contaminated: some rows carry a team name in the rider column and ranks and times are missing. It needs a cleaning rule before it can carry a chart. Placements for the Tour's own editions are not the blocker; the monuments table is |
 
 ### B. Careers

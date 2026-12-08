@@ -2,6 +2,16 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 26 — 2026-12-08
+
+**Study A4: the decade view.** `DT-025` turns the two winner tables into 36 race-decades across 285
+grand-tour editions, with the 10th, 25th, 50th, 75th and 90th percentile of winning speed for each
+race and decade. `CH-016` draws one panel per race. The 2020s are the fastest decade of all three at
+the median — 41.82 km/h at the Tour, 40.08 at the Giro, 40.75 at the Vuelta — on six or seven
+editions each, and the Tour's within-decade spread is wider than its move from the 2010s. The 1912
+Giro is excluded; decades a race did not run are absent, not zero. Method and the small-sample
+limits: `docs/analysis/decade-speed.md`.
+
 ## rev 25 — 2026-12-08
 
 **Truth pass.** The chart registry now records every chain a chart rests on: `CH-015` plots the

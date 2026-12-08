@@ -1,0 +1,29 @@
+{
+  "id": "DT-025",
+  "path": "data/derived/decade-speed.csv",
+  "recipe": "scripts/decade_speed.py",
+  "inputs": [
+    {
+      "id": "DT-001",
+      "path": "data/derived/tour-winners.csv"
+    },
+    {
+      "id": "DT-024",
+      "path": "data/derived/grand-tours.csv"
+    }
+  ],
+  "output_sha256": "f6d3a6174cd7cdc743d52b6172d505a14100692c7200a6e550ed664a98145f23",
+  "rows": 36,
+  "generated": "2026-12-08",
+  "licence": "CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)",
+  "chart_payload": {
+    "path": "data/derived/decade-speed.json",
+    "sha256": "c1c0c2eded593cf1ac934f2f6606807cf9521f4c54cbc9871a3dd7067a64d053"
+  },
+  "rules": [
+    "one row per race and decade that was actually run",
+    "percentiles are linear-interpolated order statistics, not a fitted distribution",
+    "1912 Giro excluded: team classification, no individual winner",
+    "editions not held are absent, not zero; n is printed on every row"
+  ]
+}
