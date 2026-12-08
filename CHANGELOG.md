@@ -2,6 +2,24 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 17 — 2026-12-08
+
+**Repository established.** The project is now cloned from `github.com/samuraijon/samuraibike`,
+with `main` at this branch's head. The repository's earlier `main` (the trip-brief site) is
+preserved intact on the branch `archive/trip-briefs`, and nothing was deleted.
+
+- `GR-001` closed: `origin/main` equals `HEAD`.
+- `NC-004` and `CA-004` closed on their own closure test, not on the existence of a remote: a
+  fresh clone installed from the lockfile and rebuilt all 13 pages, including `CH-006`, with no
+  help from the worktree it came from.
+- `GR-013` R0 recorded as done. R1–R5 of the restoration programme still have no completion
+  artefact, and `GR-017` (a scheduled refresh runner) is unblocked but unbuilt.
+
+**Access note.** The push uses a repository-scoped write deploy key (`freebuff cloud push (chat
+2ae8d69e)`, key id 172461174) because no `GITHUB_TOKEN` was present in the environment. It can be
+removed from the repository's Settings → Deploy keys at any time; doing so breaks only future
+pushes from this chat.
+
 ## rev 16 — 2026-12-08
 
 **Published.** Two more charts, one of them on the first source held under the academic-citation
