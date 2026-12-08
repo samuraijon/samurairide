@@ -2,7 +2,7 @@
 
 | Document | QM-01 |
 |---|---|
-| Version | 1.2 |
+| Version | 1.3 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-12-07 |
@@ -91,7 +91,7 @@ Interfaces between processes: REG-14 §4.
 
 ```bash
 bun run qms:check     # sources, licences, citations both ways, claim lint, refresh due dates
-bun run qms:refresh   # the monthly source worklist by grade (REG-20)
+bun run qms:refresh   # fetch sources, write state, print worklist (REG-20)
 bun run build         # schema, rendering
 bun run check:links --internal-only
 bun run qms:a11y      # structural accessibility

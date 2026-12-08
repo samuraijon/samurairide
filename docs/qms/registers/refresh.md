@@ -3,15 +3,17 @@
 | | |
 |---|---|
 | Document | REG-20 |
-| Version | 1.0 |
+| Version | 1.1 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-06-08 |
 
 The schedule that keeps the corpus current. Every entry in REG-01 carries a data grade; the
 grade fixes how often it must be re-read. The release gate computes the next date from the last
-read date and **fails when an active source is overdue**. `bun run qms:refresh` prints the
-worklist without running a build.
+read date and **fails when an active source is overdue**. `bun run qms:refresh` now **fetches
+every active source**, records the HTTP result and a content fingerprint in
+`docs/qms/registers/source-refresh-state.json`, and prints the worklist without running a
+build.
 
 ## 1. Data grades
 
@@ -48,9 +50,37 @@ slowly. Route catalogues are A because that is where a wrong number changes a re
    reading is a false record; the audit samples this.
 3. A source due within 30 days is listed but does not block a release.
 4. Pending sources are reported but not enforced: no page relies on them yet.
-5. There is no cron in this repository. The schedule is automatic; the fetch is a monthly
-   human task started with `bun run qms:refresh`. If the site later gets a scheduler, it runs
-   that script and the discovery checklist, not an unrecorded crawler.
+5. `qms:refresh` makes one polite GET per active source (redirects followed, 30 s timeout,
+   identifying user agent), then writes status, final URL, content type, size, fingerprint,
+   outcome and duration to the state file. It never writes a fingerprint for a response it did
+   not receive: a blocked source has `fingerprint: null`.
+6. A fingerprint is the SHA-256 of normalised visible text for HTML/XML/text, stable JSON for
+   JSON, and raw bytes for PDFs. A different fingerprint is `changed`; it is a review signal,
+   not an automatic edit.
+7. The scheduler is `.github/workflows/qms-refresh.yml`: GitHub Actions, monthly cron
+   `17 6 1 * *` (06:17 UTC on the first), which runs the probe, the QMS gate, publishes the
+   worklist to the job summary and uploads logs and state. **The repository currently has no
+   git remote, deploy config or CI, so this workflow is dormant until it is pushed to a GitHub
+   host.** No scheduler can run unattended without a host; this file is the scheduler that fits
+   GitHub once the repository has one.
+
+### 3.1 Reported failure classes
+
+These are classifications, not exceptions. The probe keeps going and writes the state.
+
+| Outcome | Meaning | Exit |
+|---|---|---|
+| `dead` | 404/410 — URL no longer resolves | **1** |
+| `error` | DNS, TLS, timeout or transport failure | **1** |
+| `blocked` | 401/403/451, or a 200 anti-bot/interstitial page (detected, never hashed as content) | 0 — warning |
+| `rate-limited` | 429 | 0 — warning |
+| `http-error` | any other 4xx/5xx | 0 — warning |
+| `moved` | final URL differs from the registered URL | 0 — warning |
+| `changed` | fingerprint differs from the stored one | 0 — warning |
+| `baseline` | first fingerprint for this source | 0 |
+
+Overdue reviews still exit 1. A blocked or changed source does not fail the monthly job, but it
+appears in the job summary, the artifact and the state file; a dead or unreachable source does.
 
 ## 4. Discovery sweep
 
@@ -86,10 +116,14 @@ owner and a place in the plan; this table is the holding area, not a second back
 | Q-005 | Which bases have a verified transfer leg suitable for the access schematic? | 2026-12-08 | open | P5, REG-01 |
 | Q-006 | Can the owner export ridden activities from StatsHunters or Strava? | 2026-12-08 | blocked — needs the owner's file | P10 |
 | Q-007 | Which new place meets the minimum-data rule first (3 routes, 2 bases, station, transfer)? | 2026-12-08 | open — first sweep | P10 |
+| Q-008 | S-011 now redirects to `ecoviesdegirona.cat`; should the register and Girona citations move to the new operator URL? | 2026-12-08 | open — probe found the move | P4, S-011 |
+| Q-009 | S-009 returns a 200 anti-bot page to the probe. Is there an accessible official endpoint for the Taiwan route data, or is manual re-reading the only route? | 2026-12-08 | blocked — probe is refused | P6 |
 
 ## 6. Records
 
 - **REG-01** — every entry, its grade and the date it was last read.
+- **`source-refresh-state.json`** — per-source HTTP status, final URL, fingerprint and outcome; committed so the next run can show drift.
 - **Gate output** — next due date, due-soon list and overdue errors.
+- **GitHub Actions artifact** — the monthly summary, probe log and gate log (once a host exists).
 - **This register** — each sweep and each candidate decision, dated.
 - **REG-12** — the verification entry when a refresh changes a published figure.

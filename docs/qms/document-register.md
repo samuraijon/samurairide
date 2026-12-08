@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-04 |
-| Version | 1.2 |
+| Version | 1.3 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-12-07 |
@@ -18,8 +18,8 @@ and the file count differ.
 
 | ID | Document | File | Version | Owner | Last reviewed | Next review | Status |
 |---|---|---|---|---|---|---|---|
-| QM-01 | Quality manual | `docs/qms/README.md` | 1.2 | Jon | 2026-12-08 | 2027-12-07 | active |
-| PR-01 | Source acquisition and control | `docs/qms/PR-01-sources.md` | 1.1 | Jon | 2026-12-08 | 2027-12-07 | active |
+| QM-01 | Quality manual | `docs/qms/README.md` | 1.3 | Jon | 2026-12-08 | 2027-12-07 | active |
+| PR-01 | Source acquisition and control | `docs/qms/PR-01-sources.md` | 1.2 | Jon | 2026-12-08 | 2027-12-07 | active |
 | PR-02 | Verification and traceability | `docs/qms/PR-02-verification.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | PR-03 | Release and rollback | `docs/qms/PR-03-release.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
 | PR-04 | Nonconformity and correction | `docs/qms/PR-04-nonconformity.md` | 1.0 | Jon | 2026-12-07 | 2027-12-07 | active |
@@ -40,8 +40,8 @@ and the file count differ.
 | REG-01 | Source register | `src/data/sources.ts` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-02 | Claims index | page frontmatter | 0.1 | Jon | 2026-12-07 | 2027-03-07 | active |
 | REG-03 | Requirements R1–R24 | `docs/qms/traceability.md` | 1.0 | Jon | 2026-12-07 | 2027-03-07 | active |
-| REG-04 | Document register | `docs/qms/document-register.md` | 1.2 | Jon | 2026-12-08 | 2027-12-07 | active |
-| REG-05 | Risk register | `docs/qms/risks.md` | 1.1 | Jon | 2026-12-08 | 2027-06-07 | active |
+| REG-04 | Document register | `docs/qms/document-register.md` | 1.3 | Jon | 2026-12-08 | 2027-12-07 | active |
+| REG-05 | Risk register | `docs/qms/risks.md` | 1.2 | Jon | 2026-12-08 | 2027-06-07 | active |
 | REG-06 | Nonconformities | `docs/qms/nonconformities.md` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-07 | Releases | `docs/qms/releases.md` | 1.0 | Jon | 2026-12-08 | 2027-06-07 | active |
 | REG-08 | Échappée import manifest | `docs/qms/import-echappee.md` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
@@ -56,7 +56,7 @@ and the file count differ.
 | REG-17 | Reader feedback log | `docs/qms/registers/feedback.md` | 1.0 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-18 | Improvement log | `docs/qms/registers/improvement.md` | 1.3 | Jon | 2026-12-07 | 2027-06-07 | active |
 | REG-19 | Audit programme | `docs/qms/registers/audit-programme.md` | 1.1 | Jon | 2026-12-07 | 2027-03-07 | active |
-| REG-20 | Source refresh and discovery | `docs/qms/registers/refresh.md` | 1.0 | Jon | 2026-12-08 | 2027-06-08 | active |
+| REG-20 | Source refresh and discovery | `docs/qms/registers/refresh.md` | 1.1 | Jon | 2026-12-08 | 2027-06-08 | active |
 
 ## Notes
 

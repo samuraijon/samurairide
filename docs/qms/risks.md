@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | REG-05 |
-| Version | 1.1 |
+| Version | 1.2 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-06-07 |
@@ -16,7 +16,7 @@ paperwork theatre.
 |---|---|---|---|---|---|
 | R-01 | A fabricated or unchecked fact publishes | M | H | Verification (PR-02), S-IDs, gate, quarterly audit | 2026-12-07 |
 | R-02 | Licence breach — photo or route file | M | H | Allowlist in the gate; NC/ND refused; link-only for all-rights-reserved | 2026-12-07 |
-| R-03 | Stale data — fares, closures, seasons, events | H | M | Grade-based review dates enforced by the gate (REG-20); re-read updates `accessed`; `verifiedAt` on sourced pages | 2026-12-08 |
+| R-03 | Stale data — fares, closures, seasons, events | H | M | Grade-based review dates and a monthly probe that writes status, URL and fingerprint (REG-20); changed sources are reviewed, not auto-edited | 2026-12-08 |
 | R-04 | Link rot | H | L | Link audit each release; quarterly sample in the internal audit | 2026-12-07 |
 | R-05 | Tool dependency — BRouter, OSM, NASA POWER, Open-Meteo | M | M | Cache geometry in the repo; document fallbacks (MET Norway); no runtime dependency on a single API | 2026-12-07 |
 | R-06 | Single point of failure — one person, no handover | M | H | Everything in git; procedures written for a stranger; no unrecorded local state | 2026-12-07 |
@@ -31,7 +31,7 @@ paperwork theatre.
 | R-14 | Manual accessibility pass not done | M | M | Static gate covers structure; manual pass deferred to P5, trigger in REG-13 | 2026-12-07 |
 | R-15 | Plan carries historical sections with superseded wording | L | L | Status labels + decision log REG-11; no reader sees the plan | 2026-12-07 |
 | R-16 | DINish is embedded on every page and its web/commercial licence is unconfirmed | M | H | Confirm the licence with the foundry; replace the font before advertising if it does not permit commercial web use (REG-16) | 2026-12-07 |
-| R-17 | A new official catalogue or open dataset is missed, so the site falls behind the sources | M | M | Monthly discovery sweep with a dated candidate log (REG-20 §4); quarterly cohort check; questions queue for leads | 2026-12-08 |
+| R-17 | A new official catalogue or open dataset is missed, so the site falls behind the sources | M | M | Monthly discovery sweep with a dated candidate log (REG-20 §4); the scheduled probe catches dead and moved URLs; quarterly cohort check | 2026-12-08 |
 
 ## Opportunities
 

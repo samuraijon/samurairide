@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | PR-01 |
-| Version | 1.1 |
+| Version | 1.2 |
 | Owner | Jon |
 | Last reviewed | 2026-12-08 |
 | Next review | 2027-12-07 |
@@ -68,12 +68,16 @@ Every source carries a data grade, and the grade sets its review interval: **A**
 **B** quarterly, **C** annually (REG-20 §1). The next date is computed from `accessed` plus the
 cadence; it is not typed into a second table.
 
-- `bun run qms:refresh` prints the worklist: ID, grade, last read, next due, days left.
+- `bun run qms:refresh` fetches every active source, writes `docs/qms/registers/source-refresh-state.json` with its HTTP status, final URL, content fingerprint and outcome, and prints the worklist: ID, grade, last read, next due, days left.
+- It classifies `dead`, `blocked`, `rate-limited`, `http-error`, `error`, `moved`, `changed` and `baseline` without throwing. A blocked response has no fingerprint; the probe never hashes a rejection page as content. Dead or unreachable sources exit 1; blocked, moved and changed sources are warnings in the summary and state.
 - `bun run qms:check` **fails** when an active source is past its due date. The only valid fixes
   are to re-read it and update `accessed`, or to retire it with a reason.
 - A source due within 30 days is reported, not blocking. Pending sources are reported but not
   enforced until a page relies on them.
 - Moving `accessed` without reading the source is a false record and is treated as an NC-A.
+- The monthly scheduler is `.github/workflows/qms-refresh.yml`. It runs the probe and the gate,
+  publishes the worklist, and commits the state file. It is dormant until this repository has a
+  GitHub remote; no host exists today.
 
 ## 8. Discovery
 
@@ -87,4 +91,5 @@ No lead becomes evidence without a publisher re-source.
 
 - REG-01 — every entry, with licence, grade and access date.
 - REG-20 — the schedule, each discovery sweep, candidates and the questions queue.
+- `source-refresh-state.json` — the machine-readable result of the latest probe.
 - Gate output — the check that every cited URL is registered and every source is current.

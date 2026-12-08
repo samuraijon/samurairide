@@ -15,6 +15,7 @@ Format and gate: PR-03. One row per deploy. A hotfix gets its own row and links 
 | R-001 | 2026-12-07 | working tree (pre-deploy) | 101 | pass — 0 errors, 0 warnings | pass | 18,432 checked, 0 broken | pass, 1 redirect stub skipped | Jon | QMS v1.0 + audit closure: 11 active sources, all cited; six cards verified (REG-12) |
 | R-002 | 2026-12-08 | 68d1ebd (record follows) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | P4/P5: Calpe + Girona cards, cost receipt, reach rings, photo gate; render pass repaired six layout defects (REG-12) |
 | R-003 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | Source grades A/B/C, overdue enforcement, REG-20 discovery sweep and question queue; 39 controlled documents |
+| R-004 | 2026-12-08 | working tree (pre-deploy) | 110 | pass — 0 errors, 0 warnings | pass | 20,344 checked, 0 broken | pass, 1 redirect stub skipped | Jon | 14-source fetch probe with state fingerprints, monthly GitHub Actions workflow (dormant: no remote), dead/blocked/moved handling |
 
 ## R-001 detail
 
@@ -82,3 +83,25 @@ reopened. REG-20 records the monthly sweep, candidate log and Q-001–Q-007.
 are still a human monthly run because the repo has no cron or crawler. The first sweep is
 scheduled 2027-01-08 and has not run. Pending sources are not enforced until a page relies on
 them.
+
+## R-004 detail
+
+**Probe.** `qms:refresh` fetched all 14 active sources. Final state: 9 unchanged, 3 moved
+(S-008, S-011, S-016), 2 blocked (S-009 returns a 200 anti-bot page; S-012 returns 403). Both
+blocked entries have `fingerprint: null`; no rejection page was hashed as content. S-011's
+redirect to `ecoviesdegirona.cat` is logged for a human re-source decision (Q-008).
+
+**Dead-URL test.** S-001 was temporarily pointed at a 404; the probe reported `dead`, wrote
+`fingerprint: null`, continued through the other 13 sources and exited 1. After restoring the
+URL, the next run reported unchanged 200 and exited 0.
+
+**Scheduler.** `.github/workflows/qms-refresh.yml` parses as YAML, its cron is
+`17 6 1 * *` (06:17 UTC on the first), and its run blocks pass `bash -n`. It runs the probe
+and gate, publishes the worklist and commits the state. The repository has no git remote, no
+deploy config and no CI, so the workflow is dormant until it is pushed to a GitHub host.
+
+**Gate and build.** `bun run qms:release` exit 0: 110 pages, 20,344 internal links with 0
+broken, structural a11y clean, 39 controlled documents, 0 overdue sources.
+
+**Known limitation at release.** No host means no unattended run yet. Discovery remains a human
+monthly sweep; changed fingerprints are review signals, not automatic edits.

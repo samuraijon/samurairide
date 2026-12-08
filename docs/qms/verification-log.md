@@ -216,3 +216,41 @@ cron, queue or crawler in the repo, so the monthly run stays a human task starte
 `qms:refresh`. The first discovery sweep is scheduled 2027-01-08 and has not run; the Q-queue is
 seeded from known gaps, not from a sweep. A future scheduler must run the recorded script and
 checklist, not an unlogged crawler.
+
+## 2026-12-08 — automated source probe and the monthly scheduler
+
+**What changed.** `bun run qms:refresh` is now a probe, not a due-date printer. It makes one
+GET per active REG-01 entry with a 30 s timeout, follows redirects, and writes
+`docs/qms/registers/source-refresh-state.json` with HTTP status, final URL, content type, bytes,
+duration, outcome and a SHA-256 fingerprint. HTML/XML/text is normalised to visible text before
+hashing; JSON is hashed in stable form; PDFs are hashed as bytes. Blocked responses have
+`fingerprint: null` — no status, content or hash is invented.
+
+**Full-roster run.** 14 active sources were probed twice. The first run recorded 10 baselines,
+3 moved URLs and 1 blocked. The second compared fingerprints and found 9 unchanged, 3 moved, and
+1 changed (S-009). Investigating S-009 showed HTTP 200 with a 418-byte “Request Rejected”
+anti-bot page for the probe user agent. The probe now detects challenge/interstitial pages and
+records `blocked` with no fingerprint; the final state is 9 unchanged, 3 moved, 2 blocked.
+S-012 is the other block: 403 Forbidden, already marked `restricted` in REG-01. S-011 redirects
+to `ecoviesdegirona.cat`; that is a human re-source decision (Q-008), not an automatic URL edit.
+
+**Dead-URL test.** S-001 was temporarily pointed at
+`https://www.openstreetmap.org/copyright-this-page-does-not-exist-2026`. The probe reported
+`S-001 dead: 404 Not Found` with `fingerprint: null` and exited 1 while the other 13 sources
+were still probed and written. The URL and state were restored, the next run reported S-001
+`unchanged` at 200, and the probe exited 0. No partial state was left behind.
+
+**Scheduler.** `.github/workflows/qms-refresh.yml` is GitHub Actions with a monthly cron
+`17 6 1 * *` (06:17 UTC on the first), a manual dispatch, `contents: write`, a 30-minute
+timeout, and steps that run `bun run qms:refresh --summary`, run `bun run qms:check`, publish
+the worklist to `$GITHUB_STEP_SUMMARY`, commit the state file, upload the logs and fail visibly
+if either step failed. The YAML was parsed, the five cron fields and the refresh/gate commands
+were asserted, and every `run:` block passed `bash -n`.
+
+**What is not automated, dated 2026-12-08.** The repository has no git remote, no deploy config
+and no existing CI. The workflow is therefore **dormant**: it cannot run until the repository is
+pushed to GitHub. A host is a user decision, not something to invent. Discovery of new sources
+remains the monthly human sweep in REG-20 §4; the probe checks the sources already registered,
+and a changed fingerprint is a review signal, not an automatic content update. Two sources block
+automated access (S-009 200 bot wall, S-012 403); they are recorded as blocked, never as
+successful fetches.
