@@ -32,7 +32,12 @@ const photo = z.object({
   licence: z.string(),
   licenceUrl: z.string().url(),
   source: z.string().url(),
+  /** official = publisher's media library; open = a free licence; own = the owner's camera. */
+  kind: z.enum(['official', 'open', 'own']).optional(),
 });
+
+/** REG-01 source ids this document cites. Rendered by References.astro; checked by the gate. */
+const references = z.array(z.string().regex(/^S-\d{3}$/, 'reference must look like S-004')).default([]);
 
 /** YAML parses unquoted dates into Date objects; normalise both to YYYY-MM-DD. */
 const isoDate = z
@@ -52,7 +57,20 @@ const destinations = defineCollection({
     country: z.string(),
     region: z.string().optional(),
     summary: z.string(),
+    /** The sentence above the hero: what this page is and what it is for. 25 words or fewer. */
+    standfirst: z.string().max(200).optional(),
     headline: z.string(),
+    /** Section 04: the opening argument, in the page's own voice. */
+    hook: z.string().optional(),
+    /** Section 10: limits, who it is not for, what surprised us. */
+    honest: z.string().optional(),
+    /** Section 11: a decision, not a summary. */
+    verdict: z.string().optional(),
+    /** Three dates, never merged. */
+    publishedAt: isoDate.optional(),
+    checkedAt: isoDate.optional(),
+    riddenAt: isoDate.nullable().optional(),
+    references,
     bestFor: z.array(z.string()).default([]),
     avoidIf: z.array(z.string()).default([]),
     disciplines: z.array(z.enum(DISCIPLINES)).min(1),
@@ -96,6 +114,8 @@ const routes = defineCollection({
     summary: z.string(),
     distanceKm: z.number(),
     ascentM: z.number(),
+    /** Base slug the ride starts from; when absent the page derives the nearest base. */
+    startBase: z.string().optional(),
     surface: z.enum(['road', 'gravel', 'mixed']).default('road'),
     difficulty: z.number().min(1).max(5),
     startPoint: z.string(),
@@ -163,6 +183,10 @@ const bases = defineCollection({
     why: z.string(),
     priceBand: z.string().optional(),
     bikeStorage: z.string().optional(),
+    /** One sentence: what this base is for. */
+    standfirst: z.string().max(220).optional(),
+    checkedAt: isoDate.optional(),
+    references,
     lat: z.number().min(-90).max(90),
     lng: z.number().min(-180).max(180),
     /** Rides exist in this country on the owner's StatsHunters record. */

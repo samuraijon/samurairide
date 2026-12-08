@@ -1,0 +1,72 @@
+---
+interface Props {
+  n: number | string;
+  id: string;
+  title: string;
+  /** Optional line under the heading. */
+  lede?: string;
+  /** A section without a heading, like the dateline. */
+  bare?: boolean;
+}
+
+const { n, id, title, lede, bare = false } = Astro.props;
+---
+
+<section class="dossier-section" id={id} data-dossier-section={id}>
+  <div class="dossier-num" aria-hidden="true">{String(n).padStart(2, '0')}</div>
+  <div class="dossier-body">
+    {
+      !bare && (
+        <header class="dossier-head">
+          <h2>{title}</h2>
+          {lede && <p class="lede">{lede}</p>}
+        </header>
+      )
+    }
+    <slot />
+  </div>
+</section>
+
+<style>
+  .dossier-section {
+    display: grid;
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    gap: 0 1rem;
+    padding: 2.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .dossier-num {
+    padding-top: 0.35rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+  .dossier-head {
+    margin-bottom: 1.4rem;
+  }
+  .dossier-head h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    letter-spacing: -0.02em;
+  }
+  .dossier-head .lede {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  .dossier-body :global(h3) {
+    margin-top: 1.6rem;
+  }
+  @media (max-width: 700px) {
+    .dossier-section {
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: 0 0.5rem;
+      padding: 2rem 0;
+    }
+    .dossier-num {
+      font-size: 0.6rem;
+    }
+  }
+</style>

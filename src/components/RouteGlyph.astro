@@ -1,0 +1,82 @@
+---
+/**
+ * A route card's shape, drawn from committed geometry: line on top, profile beneath.
+ * No tiles, no JavaScript. When there is no geometry it says so instead of faking a shape.
+ */
+interface Props {
+  line: [number, number][];
+  profile: number[];
+  label: string;
+}
+
+const { line, profile, label } = Astro.props;
+
+const W = 300;
+const LINE_H = 92;
+const PROFILE_H = 46;
+const GAP = 6;
+const PAD = 6;
+
+// Geometry lines are [lng, lat]; project equirectangularly. Shape, not survey.
+const pts = line.map(([lng, lat]) => ({ x: lng, y: lat * Math.cos((line[0][1] * Math.PI) / 180) }));
+const xs = pts.map((p) => p.x);
+const ys = pts.map((p) => p.y);
+const minX = Math.min(...xs);
+const maxX = Math.max(...xs);
+const minY = Math.min(...ys);
+const maxY = Math.max(...ys);
+const spanX = maxX - minX || 1e-6;
+const spanY = maxY - minY || 1e-6;
+const scale = Math.min((W - PAD * 2) / spanX, (LINE_H - PAD * 2) / spanY);
+const offsetX = (W - spanX * scale) / 2;
+const offsetY = (LINE_H - spanY * scale) / 2;
+const path = pts
+  .map((p, i) => {
+    const x = (offsetX + (p.x - minX) * scale).toFixed(1);
+    const y = (LINE_H - offsetY - (p.y - minY) * scale).toFixed(1);
+    return `${i === 0 ? 'M' : 'L'}${x},${y}`;
+  })
+  .join(' ');
+
+const pMin = Math.min(...profile);
+const pMax = Math.max(...profile);
+const pSpan = pMax - pMin || 1;
+const profilePath = profile
+  .map((value, i) => {
+    const x = ((i / (profile.length - 1)) * W).toFixed(1);
+    const y = (PROFILE_H - 3 - (value - pMin) / pSpan * (PROFILE_H - 8)).toFixed(1);
+    return `${i === 0 ? 'M' : 'L'}${x},${y}`;
+  })
+  .join(' ');
+const profileArea = `${profilePath} L${W},${PROFILE_H} L0,${PROFILE_H} Z`;
+const fillId = `glyph-${label.replace(/[^a-z0-9]/gi, '').slice(0, 16)}`;
+---
+
+<svg
+  class="route-glyph"
+  viewBox={`0 0 ${W} ${LINE_H + GAP + PROFILE_H}`}
+  role="img"
+  aria-label={`Shape and elevation profile of ${label}, drawn from modelled geometry`}
+>
+  <defs>
+    <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e5f94" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#2e5f94" stop-opacity="0.02" />
+    </linearGradient>
+  </defs>
+  <path d={path} fill="none" stroke="#2e5f94" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+  <g transform={`translate(0 ${LINE_H + GAP})`}>
+    <path d={profileArea} fill={`url(#${fillId})`} />
+    <path d={profilePath} fill="none" stroke="#2e5f94" stroke-width="1.6" stroke-linejoin="round" />
+  </g>
+</svg>
+
+<style>
+  .route-glyph {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    background: var(--paper-2);
+  }
+</style>

@@ -1,0 +1,142 @@
+---
+interface Props {
+  sections: { n: number; id: string; label: string }[];
+  published?: string;
+  checked?: string;
+  ridden?: string | null;
+  words: number;
+}
+
+const { sections, published, checked, ridden, words } = Astro.props;
+const minutes = Math.max(2, Math.round(words / 220));
+---
+
+<div class="dateline">
+  <p class="dateline-dates">
+    {published && <span>Published <time datetime={published}>{published}</time></span>}
+    {checked && <span>Last checked <time datetime={checked}>{checked}</time></span>}
+    {ridden ? (
+      <span>Ridden <time datetime={ridden}>{ridden}</time></span>
+    ) : (
+      <span class="dateline-absent">Not ridden from this desk</span>
+    )}
+    <span>{minutes} min read</span>
+  </p>
+  <nav class="dossier-contents" aria-label="Contents">
+    {sections.map((section) => (
+      <a href={`#${section.id}`}>
+        <span>{String(section.n).padStart(2, '0')}</span>
+        {section.label}
+      </a>
+    ))}
+  </nav>
+</div>
+
+<nav class="dossier-rail" aria-label="Section rail" data-dossier-rail>
+  {
+    sections.map((section) => (
+      <a href={`#${section.id}`} title={section.label} aria-label={`${section.n}. ${section.label}`}>
+        <span />
+      </a>
+    ))
+  }
+</nav>
+
+<script>
+  const rail = document.querySelector<HTMLElement>('[data-dossier-rail]');
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-dossier-section]')];
+  if (rail && sections.length && 'IntersectionObserver' in window) {
+    const links = [...rail.querySelectorAll<HTMLAnchorElement>('a')];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = entry.target.getAttribute('data-dossier-section');
+          links.forEach((link) =>
+            link.classList.toggle('is-current', link.getAttribute('href') === `#${id}`)
+          );
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    sections.forEach((section) => io.observe(section));
+  }
+</script>
+
+<style>
+  .dateline {
+    padding: 1.1rem 0 0.4rem;
+  }
+  .dateline-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.4rem;
+    margin: 0 0 0.9rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .dateline-absent {
+    color: var(--muted);
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .dossier-contents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+  .dossier-contents a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .dossier-contents a:hover {
+    color: var(--ink);
+  }
+  .dossier-contents span {
+    margin-right: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.64rem;
+  }
+  .dossier-rail {
+    position: fixed;
+    top: 50%;
+    right: 1.1rem;
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    gap: 0.55rem;
+    transform: translateY(-50%);
+  }
+  .dossier-rail a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+  }
+  .dossier-rail span {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--line);
+    transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .dossier-rail a:hover span,
+  .dossier-rail a.is-current span {
+    background: var(--accent-strong);
+    transform: scale(1.7);
+  }
+  @media (min-width: 1180px) {
+    .dossier-rail {
+      display: flex;
+    }
+  }
+</style>
