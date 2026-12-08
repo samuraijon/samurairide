@@ -1,0 +1,25 @@
+{
+  "id": "DT-016",
+  "path": "data/derived/route-census.csv",
+  "recipe": "pipeline/routes/census.py",
+  "inputs": [
+    {
+      "id": "DS-005",
+      "path": "data/raw/ugent/gpx_files.zip"
+    }
+  ],
+  "output_sha256": "7364cf3edad7a9d300ad3315f374a935c0cc85f2d49a1812346f33c7c96b32cb",
+  "rows": 8092,
+  "generated": "2026-12-08",
+  "licence": "CC BY 4.0 (inherited from DS-005)",
+  "chart_payload": {
+    "path": "data/derived/route-centroids.json",
+    "sha256": "db14fc99ecab2d54f40ca47ec42f0cc13683739c15c38e2423e12bf49bee3450"
+  },
+  "rules": [
+    "census, not a sample: every readable .gpx member of the deposit",
+    "distance is the haversine sum over the full trace; ascent is the raw sum of positive elevation deltas",
+    "centroid is the arithmetic mean of the trace's lat/lon points, which is a label position and not a route centre of mass",
+    "no simplification and no deviation measurement here: the tolerance-tested polylines remain geometry.py's sample job"
+  ]
+}

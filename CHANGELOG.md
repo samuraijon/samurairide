@@ -2,6 +2,24 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 20 — 2026-12-08
+
+**R3 started with the thing it was waiting on.** The census is compute, not data: `pipeline/routes/census.py`
+parsed every one of the **8,092** GPX routes (0 unreadable, 377 s, 1,082,851 km total, median 144.6 km)
+into `DT-016` — distance, ascent, bounding box and centroid, deliberately without simplification, so
+it cannot be mistaken for the tolerance-tested polyline work.
+
+**Two page families published.** `/atlas/` indexes `DT-003` season by season, with editions, results
+coverage, distance and climbing; `/map/` plots all 8,092 route centroids on a world extent. The first
+map render was wrong — it squeezed a global deposit into a Europe-shaped frame until the European
+cluster was a smear — so the extent now comes from the data, with 5,971 European and 2,121 non-European
+routes stated on the page. `/map/` gzips to 187,320 bytes against the 1.08 MB ceiling in the R2
+clause.
+
+Still open in R3: race pages (6,378 editions, computable but not built, and a drawn line per edition
+needs the per-route Douglas–Peucker census this script does not produce), plus `/sportives/` and
+`/gran-fondo/`, which need the layer `NC-004` destroyed.
+
 ## rev 19 — 2026-12-08
 
 **Remote topology changed, by owner decision.** At 02:11 another chat of this project archived our

@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import centroids from '../../data/derived/route-centroids.json';
+
+// R3's second page family. One dot per route in the deposit — a census, not the
+// 203-route sample the charts use. A dot is the centre of a route's trace, not
+// the route itself; drawing 8,092 aligned traces would be a different page and a
+// different claim.
+
+interface Point {
+  id: string;
+  lat: number;
+  lon: number;
+  km: number;
+  m: number;
+  s: string;
+}
+
+const points = centroids as Point[];
+const lats = points.map((p) => p.lat);
+const lons = points.map((p) => p.lon);
+const minLat = Math.min(...lats);
+const maxLat = Math.max(...lats);
+const minLon = Math.min(...lons);
+const maxLon = Math.max(...lons);
+const midLat = (minLat + maxLat) / 2;
+
+// The deposit is global: the extent is taken from the data rather than cropped to
+// Europe, because dropping 2,121 Asian, American and Australian routes to make a
+// prettier picture would misrepresent the corpus this page claims to census.
+const inEurope = points.filter((p) => p.lon >= -12 && p.lon <= 32 && p.lat >= 34 && p.lat <= 62).length;
+const outsideEurope = points.length - inEurope;
+
+const W = 960;
+const pad = 34;
+const H = 430;
+// Equirectangular with the longitude axis squeezed by cos(latitude), so the dots
+// keep roughly true spacing instead of stretching east–west.
+const lonScale = Math.cos((midLat * Math.PI) / 180);
+const spanX = (maxLon - minLon) * lonScale;
+const spanY = maxLat - minLat;
+const scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+const xFor = (lon: number) => pad + (lon - minLon) * lonScale * scale + ((W - 2 * pad) - spanX * scale) / 2;
+const yFor = (lat: number) => pad + (maxLat - lat) * scale + ((H - 2 * pad) - spanY * scale) / 2;
+
+const seasons = [...new Set(points.map((p) => p.s))].filter(Boolean).sort();
+const totalKm = Math.round(points.reduce((acc, p) => acc + p.km, 0));
+const longRoutes = points.filter((p) => p.km >= 200).length;
+
+// A 0.5-degree graticule, drawn only to make the projection legible.
+const gridLons: number[] = [];
+for (let lon = Math.ceil(minLon / 30) * 30; lon <= maxLon; lon += 30) gridLons.push(lon);
+const gridLats: number[] = [];
+for (let lat = Math.ceil(minLat / 20) * 20; lat <= maxLat; lat += 20) gridLats.push(lat);
+---
+
+<Base
+  title="Map"
+  description="Every route in the GPX deposit as one point: 8,092 professional race routes, 2017–2023, projected from their trace centroids."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Map · the whole deposit, one point per route</p>
+      <h1>Where the races actually are.</h1>
+      <p class="lede">
+        {points.length.toLocaleString('en-GB')} routes from the deposit, each drawn as a single point
+        at the centre of its trace: {totalKm.toLocaleString('en-GB')} km of racing across{' '}
+        {seasons.length} seasons. This is a census rather than the 203-route sample the charts use,
+        and a dot is a route's middle — not its shape. {inEurope.toLocaleString('en-GB')} of the
+        routes are European and {outsideEurope.toLocaleString('en-GB')} are not: the deposit is a
+        global research dataset, and the map shows that rather than cropping to Belgium.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <figure class="chart-frame">
+        <figcaption class="chart-body">
+          <svg
+            class="chart-svg"
+            viewBox={`0 0 ${W} ${H}`}
+            role="img"
+            aria-label={`Map of ${points.length} race routes plotted at their trace centroids across ${maxLon - minLon} degrees of longitude and ${maxLat - minLat} of latitude.`}
+          >
+            {gridLons.map((lon) => (
+              <g>
+                <line class="grid" x1={xFor(lon)} x2={xFor(lon)} y1={pad} y2={H - pad} />
+                <text x={xFor(lon)} y={H - pad + 16} text-anchor="middle">{lon}°E</text>
+              </g>
+            ))}
+            {gridLats.map((lat) => (
+              <g>
+                <line class="grid" x1={pad} x2={W - pad} y1={yFor(lat)} y2={yFor(lat)} />
+                <text x={pad - 6} y={yFor(lat) + 4} text-anchor="end">{lat}°N</text>
+              </g>
+            ))}
+
+            {points.map((p) => (
+              <circle cx={xFor(p.lon).toFixed(1)} cy={yFor(p.lat).toFixed(1)} r={p.km >= 200 ? 1.8 : 1.1} fill="var(--accent)" opacity={p.km >= 200 ? 0.85 : 0.45}>
+                <title>{`${p.id} · ${p.km} km · ${p.m} m ascent`}</title>
+              </circle>
+            ))}
+          </svg>
+        </figcaption>
+      </figure>
+      <p class="annotation-muted">
+        Source: Janssens, Bram (2023), Cycling Analytics Data Sets, Figshare, DOI
+        10.6084/m9.figshare.24566542 (CC BY 4.0). Table: DT-016, one row per route, hash-verified by
+        the release gate. Points are the arithmetic mean of each trace's coordinates: a route that
+        starts and finishes in the same town sits at that town, and a point-to-point stage sits
+        somewhere along its own line.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What this map does and does not claim</h2>
+      </div>
+      <div class="prose">
+        <p>
+          It claims coverage: every readable route in the deposit is here, {seasons[0]}–{seasons[seasons.length - 1]},
+          and {longRoutes.toLocaleString('en-GB')} of them are 200 km or longer (drawn slightly
+          larger). It does not claim that the map is the sport: the deposit is a research dataset of
+          professional races, so the empty parts of Europe are empty of <i>sampled races</i>, not of
+          cycling.
+        </p>
+        <p>
+          The shapes are deliberately absent. Drawing 8,092 traces on one page would produce a
+          smear, and the R2 tolerance that makes a drawn line trustworthy was measured on a 203-route
+          sample, not on this census. A route's own page would be the place for its line.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next</span>
+      <a href="/atlas/">The same corpus as a table →</a>
+    </div>
+  </div>
+</Base>

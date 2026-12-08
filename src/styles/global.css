@@ -224,3 +224,10 @@ details.values summary:hover { color: var(--ink); }
   .next { display: block; }
   .next a { display: block; margin-top: 6px; }
 }
+
+/* Atlas table: the index pages read from a registered table, so the numbers are
+   monospaced and right-aligned where they are compared down a column. */
+.table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+.table th { text-align: left; font-weight: 500; color: var(--muted); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line-soft); color: var(--ink); }
+.table td:nth-child(n + 2), .table th:nth-child(n + 2) { text-align: right; }

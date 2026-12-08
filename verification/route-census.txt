@@ -1,0 +1,10 @@
+# Route census — every GPX member in DS-005
+
+members in zip      8092
+routes written      8092
+unreadable          0
+seasons             2017–2023 (7 seasons)
+distance            median 144.6 km, min 0.5, max 305.8
+total distance      1,082,851 km
+runtime             377 s
+sha256 7364cf3edad7a9d300ad3315f374a935c0cc85f2d49a1812346f33c7c96b32cb  (route-census.csv, the registered table)
