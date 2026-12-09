@@ -1,0 +1,25 @@
+{
+  "id": "DT-030",
+  "path": "data/derived/sportive-field.csv",
+  "recipe": "scripts/sportive_field.py",
+  "inputs": [
+    {
+      "id": "SRC-019",
+      "path": "data/derived/sportive-events.csv"
+    }
+  ],
+  "output_sha256": "0cc9a0fbd5de6554eb2524c40ece1efdc973fac021634e92358cf30ba7f4477e",
+  "rows": 9,
+  "generated": "2026-12-09",
+  "licence": "facts, cited per event",
+  "chart_payload": {
+    "path": "data/derived/sportive-field.json",
+    "sha256": "88bb746177256d10be8e46f580469f9b08eb15da18ddf617e20fe0fc6fbc13a3"
+  },
+  "rules": [
+    "only events with a numeric participant figure are plotted",
+    "basis per event is classified by hand from the source text",
+    "counts mix started riders, finishers, timed finishers and participants and are never summed"
+  ],
+  "retrieved": "2026-12-09"
+}

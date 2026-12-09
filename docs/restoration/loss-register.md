@@ -30,10 +30,10 @@ No branch contains `/sportives/`, `/gran-fondo/`, `/intelligence/`, the 945-trac
 | `LR-001` | The 840-page site itself | `NC-004` | **Not recovered.** The current site is a rebuild to a different design | No page can be restored; only re-made |
 | `LR-002` | 945-trace atlas and the rule that chose those 945 | `NC-004`; `docs/data/ugent-corpus.md` | **Rule unrecoverable.** The subset cannot be reproduced | Replaced by the 8,092-route census; old atlas retired to `/appendix/corpus/` |
 | `LR-003` | First `/map/` | `NC-004` | **Not recovered** | Replaced by a different map design |
-| `LR-004` | `/sportives/` dataset and page | `NC-004`; R3 | **Not recovered.** Not in `DS-003`, `DS-004` or the Figshare deposit | `R3` family missing |
+| `LR-004` | `/sportives/` dataset and page | `NC-004`; R3 | **Partly replaced, not recovered.** The lost dataset is gone. A new 13-event layer (`DT-030`) was built from organiser pages on 2026-12-09. It holds field sizes, not routes, because the GPX files carry no redistribution licence. | `CH-022` built; no sportive geometry |
 | `LR-005` | `/gran-fondo/` 24-event layer: first-party dates, measured profiles | `NC-004`; R4 | **Not recovered.** Only the column names `figures_status`, `figures_source` survive | `R4` blocked |
 | `LR-006` | 24 destination route brochures and month-suitability | catalogue `I3` | **Not recovered** | `I3` blocked |
-| `LR-007` | EuroVelo ODbL route layer and cycleway km | catalogue `I1`, `I2` | **Not recovered** | Two Places studies blocked |
+| `LR-007` | EuroVelo ODbL route layer and cycleway km | catalogue `I1`, `I2` | **Replaced 2026-12-09.** Rebuilt from OpenStreetMap route relations (`SRC-018`, `DT-029`), not from the lost file. Development status (`I1`) is still absent, so this is a new layer, not the old one. | `CH-021` built; `I1` still blocked |
 | `LR-008` | `/intelligence/` | `NC-004` | **Not recovered; content unknown.** No surviving spec names what it held | Cannot be rebuilt on purpose |
 | `LR-009` | Old `pipeline/` scripts and derived tables | `NC-004` | **Not recovered as files.** Any rule the new pipeline does not restate is gone | Reproducibility depends on what was written down since |
 | `LR-010` | PLAN v3 | `PLAN-V4.md` header | **Lost.** Chat only, never committed | Branch merge folded into v4; the rest gone |

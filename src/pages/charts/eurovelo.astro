@@ -1,0 +1,252 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/eurovelo-geometry.json';
+import land from '../../../data/geo/land-110m.json';
+
+interface Route {
+  id: string;
+  name: string;
+  km: number;
+  km_drawn: number;
+  lines: number[][][];
+}
+
+const routes = (payload.routes as Route[]).slice().sort((a, b) => b.km - a.km);
+const total = routes.reduce((s, r) => s + r.km, 0);
+const longest = routes[0];
+const shortest = routes[routes.length - 1];
+const points = payload.routes.reduce((s: number, r: Route) => s + r.lines.reduce((t, l) => t + l.length, 0), 0);
+
+/* ---- bar chart: km per route ---- */
+const W = 960;
+const plotL = 132;
+const plotR = 908;
+const top = 74;
+const rowH = 27;
+const H = top + routes.length * rowH + 88;
+const xMax = Math.ceil(longest.km / 1000) * 1000;
+const xFor = (v: number) => plotL + (v / xMax) * (plotR - plotL);
+const ticks = Array.from({ length: 5 }, (_, i) => (i * xMax) / 4);
+const tickLabel = (t: number) =>
+  t === 0 ? '0' : t % 1000 === 0 ? `${Math.round(t / 1000)}k` : `${(t / 1000).toFixed(1)}k`;
+
+/* ---- map ---- */
+const MAP_W = 960;
+const MAP_H = 700;
+const B = { lon0: -25, lon1: 45, lat0: 34, lat1: 71 };
+const padX = 24;
+const padY = 20;
+const midLat = ((B.lat0 + B.lat1) / 2) * Math.PI / 180;
+const sx = (MAP_W - 2 * padX) / ((B.lon1 - B.lon0) * Math.cos(midLat));
+const sy = (MAP_H - 2 * padY) / (B.lat1 - B.lat0);
+const scale = Math.min(sx, sy);
+const offX = (MAP_W - (B.lon1 - B.lon0) * Math.cos(midLat) * scale) / 2;
+const offY = (MAP_H - (B.lat1 - B.lat0) * scale) / 2;
+const px = (lon: number) => offX + (lon - B.lon0) * Math.cos(midLat) * scale;
+const py = (lat: number) => offY + (B.lat1 - lat) * scale;
+
+const landPath = (land.rings as number[][][])
+  .map((ring) => ring.map(([lon, lat], i) => `${i === 0 ? 'M' : 'L'}${px(lon).toFixed(1)},${py(lat).toFixed(1)}`).join(' ') + 'Z')
+  .join(' ');
+
+const colours = routes.map((_, i) => `hsl(${Math.round((i * 360) / routes.length)} 62% 45%)`);
+const routeIndex = new Map(routes.map((r, i) => [r.id, i]));
+const linePaths = payload.routes.flatMap((r: Route) => {
+  const i = routeIndex.get(r.id) ?? 0;
+  return r.lines.map(
+    (line) => ({
+      id: r.id,
+      d: line.map(([lat, lon], k) => `${k === 0 ? 'M' : 'L'}${px(lon).toFixed(1)},${py(lat).toFixed(1)}`).join(' '),
+      colour: colours[i],
+    }),
+  );
+});
+
+const values = routes.map((r) => ({ label: `${r.id} · ${r.name}`, value: `${r.km.toLocaleString('en-GB')} km` }));
+---
+
+<Base
+  title="Where the EuroVelo routes run"
+  description={`${routes.length} EuroVelo long-distance routes drawn from OpenStreetMap geometry: length per route, total mapped length, and the routes on a map of Europe.`}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-021 · Places, routes &amp; touring</p>
+      <h1>The EuroVelo network is {Math.round(total).toLocaleString('en-GB')} km of route on OpenStreetMap.</h1>
+      <p class="lede">
+        {routes.length} signed EuroVelo routes, measured from the OpenStreetMap relations that carry
+        their geometry: {Math.round(total).toLocaleString('en-GB')} km in total, from
+        {Math.round(shortest.km).toLocaleString('en-GB')} km on {shortest.id} to{' '}
+        {Math.round(longest.km).toLocaleString('en-GB')} km on {longest.id}. The geometry is copied
+        from OSM, not redrawn: every line on the map is the route's own member ways, projected and drawn.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-021"
+      data-dt="DT-029"
+      data-source-id="SRC-018"
+      data-licence="ODbL 1.0"
+      data-n={routes.length}
+      kicker={`${routes.length} routes · ${total.toLocaleString('en-GB')} km measured · ${points.toLocaleString('en-GB')} drawn points`}
+      title="Route length, from the OpenStreetMap geometry"
+      source="OpenStreetMap contributors, EuroVelo route relations (network=icn, ref=EV1–EV19), read 2026-12-09 (ODbL 1.0)"
+      sourceUrl="https://www.openstreetmap.org/"
+      licence="ODbL 1.0"
+      n={routes.length}
+      method={`Route relations are listed with one lightweight Overpass query per route number, taking every relation whose ref is EV1 to EV19 and whose network is icn. Geometry is then read relation by relation from the OSM main API, because Overpass returned HTTP 502 for whole-route geometry under load. Member ways are de-duplicated within a route, then measured with the haversine formula on the full geometry. The drawn copy is simplified to 300 m per way for the page; the measurement uses the unsimplified line, and the difference is stored per route.`}
+      dataDate="2026-12-09"
+      caveat={`<b>This is the mapped network, not the official one.</b> ECF publishes EuroVelo lengths and a development status per section; this page does not hold them, so no line here says how much of a route is built, on-road or still planned. OSM relations include variants, spurs and in places both directions of an out-and-back, so a route's mapped length can exceed the published figure. Where two routes share a road, both are counted, so the total is route length, not unique kilometres. The geometry is ODbL: it is kept as its own share-alike artefact and is never merged into the CC BY race geometry.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Length of the ${routes.length} EuroVelo routes, from ${shortest.km} to ${longest.km} kilometres.`}
+      >
+        <text class="axis-title" x={plotL} y={top - 34} text-anchor="start">Route</text>
+        {ticks.map((t) => (
+          <g>
+            <line class="grid" x1={xFor(t)} x2={xFor(t)} y1={top - 16} y2={top + routes.length * rowH - 10} />
+            <text x={xFor(t)} y={top + routes.length * rowH + 18} text-anchor="middle">
+              {tickLabel(t)}
+            </text>
+          </g>
+        ))}
+        <text class="axis-title" x={(plotL + plotR) / 2} y={top + routes.length * rowH + 56} text-anchor="middle">
+          Route length (km, OSM geometry)
+        </text>
+        {routes.map((r, i) => {
+          const y = top + i * rowH;
+          return (
+            <g>
+              <text x={plotL - 12} y={y + 12} text-anchor="end">{r.id}</text>
+              <rect x={plotL} y={y + 1} width={Math.max(2, xFor(r.km) - plotL)} height="15" fill={colours[i]} rx="2">
+                <title>{`${r.id} ${r.name}: ${r.km} km (drawn ${r.km_drawn} km)`}</title>
+              </rect>
+              <text class="bar-value" x={xFor(r.km) + 8} y={y + 13}>
+                {r.km.toLocaleString('en-GB')}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <div class="wrap">
+    <figure class="chart-frame" style="margin-top:44px">
+      <div class="chart-head">
+        <p class="chart-kicker">The same geometry, drawn</p>
+        <h2>{routes.length} routes across Europe, as mapped</h2>
+      </div>
+      <div class="chart-body">
+        <svg
+          class="chart-svg"
+          viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+          role="img"
+          aria-label={`Map of Europe with ${routes.length} EuroVelo routes drawn from OpenStreetMap geometry.`}
+        >
+          <rect x="0" y="0" width={MAP_W} height={MAP_H} fill="#eef2f5" />
+          <path d={landPath} fill="#e2ded3" stroke="#c9c4b6" stroke-width="0.7" />
+          {linePaths.map((l) => (
+            <path d={l.d} fill="none" stroke={l.colour} stroke-width="1.5" stroke-linecap="round" opacity="0.85">
+              <title>{l.id}</title>
+            </path>
+          ))}
+          <text x={MAP_W - 16} y={MAP_H - 14} text-anchor="end" font-size="10" fill="#7b776c">
+            Coastlines: Natural Earth 1:110m (public domain) · Routes: OpenStreetMap, ODbL
+          </text>
+        </svg>
+        <ul class="ev-legend">
+          {routes.map((r, i) => (
+            <li>
+              <span style={`background:${colours[i]}`} />
+              {r.id}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figcaption class="chart-caption">
+        <p>
+          <b>Source:</b> OpenStreetMap contributors · <b>Licence</b> = ODbL 1.0 ·{' '}
+          <b>Data</b> = 2026-12-09
+        </p>
+        <p class="meta">
+          <b>Method:</b> equirectangular projection over 25° W–45° E, 34°–71° N, with the longitude
+          scale corrected at the mid-latitude. Every line is a member way of a route relation; nothing
+          is smoothed or redrawn. Colour is per route and repeats only where two routes share a road —
+          the later line is drawn on top.
+        </p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A network is a set of lines before it is a statistic</h2>
+      </div>
+      <div class="prose">
+        <h3>What the map shows</h3>
+        <p>
+          The long routes are the ones that cross the continent: EV6 from the Atlantic to the Black
+          Sea, EV1 down the Atlantic coast, EV15 along the Rhine. The short ones are national or
+          regional: EV12 through the North Sea countries, EV13 along the Iron Curtain.
+        </p>
+        <h3>What it cannot show yet</h3>
+        <p>
+          Development status — how much of each route is built, on quiet roads or still a proposal —
+          is published by the European Cyclists' Federation, not by OSM. It is the missing half of
+          this chart, and the next fetch.
+        </p>
+        <h3>Why copy, not replot</h3>
+        <p>
+          OSM is open under ODbL, so the geometry is copied as it is and drawn as it is. This is the
+          opposite rule to the sportive routes: an organiser's GPX is free to download but not to
+          republish, so those stay off the site until each organiser agrees in writing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/wiki-corpus/">What the Wikipedia cycling corpus is made of →</a>
+    </div>
+  </div>
+
+  <style>
+    .bar-value {
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+    .ev-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      font-size: 12px;
+    }
+    .ev-legend li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ev-legend span {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+  </style>
+</Base>

@@ -1,0 +1,26 @@
+{
+  "id": "DT-031",
+  "path": "data/derived/wiki-cycling-census.csv",
+  "recipe": "scripts/wiki_corpus_shape.py",
+  "inputs": [
+    {
+      "id": "SRC-020",
+      "path": "https://en.wikipedia.org/w/api.php"
+    }
+  ],
+  "output_sha256": "13033799baf6fb2f39ea31f59d315fe024d22c20fad5deaf915658fd93e34761",
+  "rows": 1200,
+  "generated": "2026-12-09",
+  "licence": "CC BY-SA 4.0",
+  "chart_payload": {
+    "path": "data/derived/wiki-cycling-shape.json",
+    "sha256": "9a609bfd32fa7081a07be7439b71f491a77f1a48f33412737ffb30781ba33f58"
+  },
+  "rules": [
+    "breadth-first walk from Category:Cycling, three levels deep, 1,200 category cap",
+    "every category count checked against prop=categoryinfo, 0 mismatches",
+    "bytes are wikitext bytes from prop=info; no article text is stored",
+    "page totals are a floor because the category cap was hit"
+  ],
+  "retrieved": "2026-12-09"
+}

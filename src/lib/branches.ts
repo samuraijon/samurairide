@@ -226,6 +226,11 @@ export const branches: Branch[] = [
         name: 'Gradient and winning speed',
         note: '5,791 editions joined to their own route gradient: every edition name matched its GPX file exactly, none imputed.',
       },
+      {
+        id: 'DT-030',
+        name: 'Mass-participation field sizes',
+        note: '13 sportives and gran fondos checked by hand; 9 publish a citable number, from 1,200 to 35,000. Six figures are official, three secondary; the measure differs by event.',
+      },
     ],
     charts: [
       { id: 'CH-001', title: 'Winning speed and route length, 1903–2026', href: '/charts/speed/' },
@@ -239,6 +244,7 @@ export const branches: Branch[] = [
       { id: 'CH-016', title: 'Three grand tours, three decades of speed', href: '/charts/decade-speed/' },
       { id: 'CH-017', title: 'What does gradient do to winning speed?', href: '/charts/gradient-speed/' },
       { id: 'CH-018', title: 'One race, one gradient, one speed', href: '/charts/race-gradient/' },
+      { id: 'CH-022', title: 'How big is a gran fondo field?', href: '/charts/sportive-fields/' },
     ],
     pages: [
       { label: 'The corpus table (appendix)', href: '/appendix/corpus/' },
@@ -249,10 +255,10 @@ export const branches: Branch[] = [
     gaps: [
       'Pre-2010 placements are held at top-ten depth only (DT-020): 4,868 placings from 513 editions, with the field beyond tenth simply absent from the source. The women’s record is 22 editions — enough for a winners list, not a decade trend.',
       'The UCI deposit has no stage or date field and no starters — only finishers are ranked, so a DNF hazard cannot be estimated (B4).',
-      'Mass participation has no data: the sportive layer and the 24-event gran fondo layer were lost with the previous build (NC-004) and no copy is held.',
+      'Mass participation is held as 13 hand-checked events with field sizes, not as a route layer: 6 offer an official GPX, but every one is a free download with no stated redistribution licence, so no sportive geometry is published. Participation by age, sex or home town is not published by any organiser checked.',
     ],
     nextStep:
-      'Re-acquire a sportive / gran fondo layer (or decide those two page families are out of scope for this release), and keep the held results tables as the only source of race claims.',
+      'Ask each organiser for written permission to publish its route file, starting with the six that offer one, and measure the 2% test between the file and the stated distance before any route page is built.',
     absurd:
       'The slowest Tour (1924) averaged 23.97 km/h. The fastest (2026) averaged 43.89 — the 1924 winner covered 55% of the distance per hour that the 2026 winner did.',
   },
@@ -288,19 +294,25 @@ export const branches: Branch[] = [
         name: 'Route census',
         note: '8,092 routes, 2017–2023, the same table the map and the race pages rest on.',
       },
+      {
+        id: 'DT-029',
+        name: 'EuroVelo route geometry',
+        note: '17 routes (EV1–EV15, EV17, EV19) from OpenStreetMap relations: 76,599 km measured on the full geometry, drawn on a map of Europe. ODbL, kept as its own share-alike artefact.',
+      },
     ],
     charts: [
       { id: 'CH-009', title: 'How much does a race route climb?', href: '/charts/route-profiles/' },
       { id: 'CH-011', title: 'What is the steepest kilometre on a race route?', href: '/charts/route-steepest/' },
+      { id: 'CH-021', title: 'Where the EuroVelo routes run', href: '/charts/eurovelo/' },
     ],
     pages: [{ label: 'The route map', href: '/map/' }],
     gaps: [
-      'No EuroVelo data is held: the ODbL network layer was in the lost build, so network km vs development status (I1) and cycleway km (I2) are unbuilt.',
+      'EuroVelo geometry is held, but development status is not: the mapped network is 76,599 km across 17 routes, and no line yet says how much of a route is built, on-road or still planned (I1). Cycleway km (I2) is unbuilt.',
       'The 24 destination route brochures were lost with the previous build; month-suitability (I3) has no rows.',
       'Weather and DEM joins (Open-Meteo, Copernicus DEM) are identified in the register but not fetched, so no climate or terrain overlay exists yet.',
     ],
     nextStep:
-      'Re-acquire EuroVelo GPX under its ODbL terms (kept as its own share-alike artefact) and the destination brochures, then plot network km against development status.',
+      'Fetch the ECF development status per section and join it to the OSM geometry by route and country, then plot mapped km against developed km — the comparison the network map cannot make yet.',
   },
   {
     number: 6,
@@ -325,13 +337,21 @@ export const branches: Branch[] = [
     slug: 'culture-history',
     name: 'Culture & history',
     question: 'How did cycling become this?',
-    status: 'blocked',
+    status: 'charts',
     covers: ['History of the bicycle and of racing', 'Icons, media and fandom', 'Language and art'],
-    held: [],
-    charts: [],
+    held: [
+      {
+        id: 'DT-031',
+        name: 'Wikipedia cycling corpus shape',
+        note: '7,304 English Wikipedia articles in 1,200 categories to depth 3: 76.7 MB of wikitext, median 5,067 bytes, top 10% of pages holding 48.1% of the text. A census of the record, not of the sport.',
+      },
+    ],
+    charts: [
+      { id: 'CH-023', title: 'What the Wikipedia cycling corpus is made of', href: '/charts/wiki-corpus/' },
+    ],
     pages: [],
     gaps: [
-      'No culture dataset is held, and the 42-study catalogue has no culture rows at all — the branch is a scope decision before it is a data task.',
+      'The only culture data held is a census of Wikipedia: it measures how much is written about cycling, not what happened. No history dataset, no media index and no language corpus is held.',
       'Wikipedia pageviews and Google Ngrams are open and identified; neither has been fetched, so no attention or word-adoption series exists.',
       'Smithsonian CC0 and Library of Congress collections are named as sources, not ingested.',
     ],

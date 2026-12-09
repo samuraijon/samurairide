@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/wiki-cycling-shape.json';
+
+const W = 960;
+const M = { l: 76, r: 44, t: 68, b: 86 };
+const H = 470;
+const plotW = W - M.l - M.r;
+const plotH = H - M.t - M.b;
+
+const xFor = (pct: number) => M.l + (pct / 100) * plotW;
+const yFor = (share: number) => M.t + plotH * (1 - share / 100);
+
+const curve = payload.curve as Array<{ pct_pages: number; share: number }>;
+const path = curve.map((p, i) => `${i === 0 ? 'M' : 'L'}${xFor(p.pct_pages).toFixed(1)},${yFor(p.share).toFixed(1)}`).join(' ');
+
+const at10 = curve.find((p) => p.pct_pages === 10)!;
+const at50 = curve.find((p) => p.pct_pages === 50)!;
+const pages = payload.pages as number;
+const bytes = payload.bytes as number;
+const median = payload.median as number;
+const top10 = payload.top10_share as number;
+const lists = payload.lists as number;
+
+const values = curve
+  .filter((p) => p.pct_pages % 10 === 0)
+  .map((p) => ({ label: `Top ${p.pct_pages}% of pages`, value: `${p.share}% of wikitext bytes` }));
+---
+
+<Base
+  title="What the Wikipedia cycling corpus is made of"
+  description="The shape of 7,304 English Wikipedia articles in the cycling categories: the top 10% of pages hold 48% of the text, and half the text sits in 11% of the pages."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-023 · Culture &amp; history</p>
+      <h1>Half the cycling record is written on one page in ten.</h1>
+      <p class="lede">
+        A census of {pages.toLocaleString('en-GB')} English Wikipedia articles reachable from
+        Category:Cycling holds {((bytes as number) / 1e6).toFixed(1)} MB of text. The top 10% of pages
+        hold {top10}% of it. The median article is {median.toLocaleString('en-GB')} bytes — about
+        three paragraphs. This is a map of the record, not of the sport.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-023"
+      data-dt="DT-031"
+      data-source-id="SRC-020"
+      data-licence="CC BY-SA 4.0"
+      data-n={pages}
+      kicker={`${pages.toLocaleString('en-GB')} articles · ${lists} lists · 3 category levels`}
+      title="Cumulative share of wikitext against pages, largest first"
+      source="English Wikipedia, Category:Cycling and subcategories, read 2026-12-09 (CC BY-SA 4.0)"
+      sourceUrl="https://en.wikipedia.org/wiki/Category:Cycling"
+      licence="CC BY-SA 4.0"
+      n={pages}
+      method={`Breadth-first walk from Category:Cycling three levels deep, one API request per category at about 1 request per second, 1,200 categories crawled and each checked against its live member count (0 mismatches). Every article's wikitext byte length came from prop=info. Pages are ranked largest first; the line is the cumulative share of all bytes. No article text is stored or read: the census holds titles, categories and byte counts only.`}
+      dataDate="2026-12-09"
+      caveat={`<b>The corpus is a floor, not the whole.</b> The walk stopped at a 1,200-category cap, so depth 3 is partial and ${pages.toLocaleString('en-GB')} is a minimum. A page counts once, under the first category that lists it, so category totals overlap and must not be summed. "List" is a title rule, so a list with another title is counted as an article. Bytes are wikitext bytes: not rendered size, not reading time, not quality. Media on Commons is not counted at all, and a real illustrated copy of the corpus is tens of gigabytes. Nothing here says how many people read any of it.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Cumulative share of wikitext: the top 10 percent of ${pages} articles hold ${top10} percent of the text.`}
+      >
+        {[0, 20, 40, 60, 80, 100].map((t) => (
+          <g>
+            <line class="grid" x1={M.l} x2={W - M.r} y1={yFor(t)} y2={yFor(t)} />
+            <text x={M.l - 12} y={yFor(t) + 4} text-anchor="end">{t}%</text>
+          </g>
+        ))}
+        {[0, 20, 40, 60, 80, 100].map((t) => (
+          <text x={xFor(t)} y={M.t + plotH + 24} text-anchor="middle">{t}%</text>
+        ))}
+
+        <text class="axis-title" x={M.l} y={M.t - 34} text-anchor="start">
+          Share of wikitext bytes (%)
+        </text>
+        <text class="axis-title" x={(M.l + W - M.r) / 2} y={H - 20} text-anchor="middle">
+          Share of pages, ranked largest first (%)
+        </text>
+
+        <line
+          x1={M.l}
+          y1={M.t + plotH}
+          x2={W - M.r}
+          y2={M.t}
+          stroke="#c9c9c4"
+          stroke-dasharray="5 5"
+          stroke-width="1.4"
+        />
+        <text class="annotation-muted" x={xFor(62)} y={yFor(66)} text-anchor="start">
+          equal size: 1% of pages = 1% of text
+        </text>
+
+        <path d={path} fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" />
+
+        <circle cx={xFor(at10.pct_pages)} cy={yFor(at10.share)} r="4.4" fill="var(--accent)">
+          <title>{`Top 10% of pages: ${at10.share}% of bytes`}</title>
+        </circle>
+        <text class="annotation" x={xFor(at10.pct_pages) + 10} y={yFor(at10.share) - 10}>
+          top 10% of pages → {at10.share}% of text
+        </text>
+
+        <circle cx={xFor(at50.pct_pages)} cy={yFor(at50.share)} r="4.4" fill="var(--accent)">
+          <title>{`Top 50% of pages: ${at50.share}% of bytes`}</title>
+        </circle>
+        <text class="annotation" x={xFor(at50.pct_pages) + 12} y={yFor(at50.share) + 26}>
+          half the pages → {at50.share}%
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Which cycling topics get written, and which get a stub</h2>
+      </div>
+      <div class="prose">
+        <h3>Where the text is</h3>
+        <p>
+          The largest single category is not racing at all: 414 articles on doping cases hold 6.6 MB,
+          more than any other branch. Team stubs (373 pages) and race stubs (311) follow. The corpus
+          is broad, and its weight sits in controversy and in short team entries.
+        </p>
+        <h3>What that does to a chart</h3>
+        <p>
+          Any count of "cycling topics" will be dominated by stubs and by doping history. That is why
+          this page plots the shape of the record rather than a bar chart of topic counts: a bar chart
+          would invite a reader to compare categories that overlap, and the overlap is large.
+        </p>
+        <h3>What would extend it</h3>
+        <p>
+          Pageviews and edit history would measure attention and effort, not size. Both need separate
+          sources and separate care, and neither is held.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/sportive-fields/">How big a gran fondo field is →</a>
+    </div>
+  </div>
+</Base>

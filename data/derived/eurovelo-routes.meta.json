@@ -1,0 +1,26 @@
+{
+  "id": "DT-029",
+  "path": "data/derived/eurovelo-routes.csv",
+  "recipe": "scripts/eurovelo.py",
+  "inputs": [
+    {
+      "id": "SRC-018",
+      "path": "https://overpass-api.de/api/interpreter"
+    }
+  ],
+  "output_sha256": "a2ea1f976447ac6fbc5ce35ca27d9680249a533a817baa0b7bfce1da4ef9ab33",
+  "rows": 17,
+  "generated": "2026-12-09",
+  "licence": "ODbL 1.0 (inherited from SRC-018)",
+  "chart_payload": {
+    "path": "data/derived/eurovelo-geometry.json",
+    "sha256": "620ce2ab3068e8c654392d00c97a3b752af9a365cbc20f6ed8a4286769ec5d33"
+  },
+  "rules": [
+    "every route relation with ref EV1-EV19, network=icn, type=route",
+    "member ways de-duplicated within a route, then measured with haversine on the full geometry",
+    "drawn copy simplified to 300 m per member way; km_drawn is 1-6% shorter and stored per row",
+    "Overpass returned HTTP 502 under load, so geometry came from the OSM main API relation endpoint"
+  ],
+  "retrieved": "2026-12-09"
+}

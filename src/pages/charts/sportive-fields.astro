@@ -1,0 +1,193 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/sportive-field.json';
+
+interface Ev {
+  event: string;
+  country: string;
+  year: string;
+  km: number | null;
+  n: number;
+  basis: string;
+  kind: string;
+  entered: number | null;
+  source: string;
+  url: string;
+  gpx: string;
+  gpx_terms: string;
+}
+
+const SHORT: Record<string, string> = {
+  'Ötztaler Radmarathon': 'Ötztaler Radmarathon',
+  'Maratona dles Dolomites-Enel': 'Maratona dles Dolomites',
+  "L'Etape du Tour de France": "L'Etape du Tour",
+  'La Marmotte Granfondo Alpes': 'La Marmotte',
+  'Mallorca 312 OK Mobility': 'Mallorca 312',
+  'Ibercaja Quebrantahuesos by TotalEnergies': 'Quebrantahuesos',
+  'La Stelvio Santini': 'Stelvio Santini',
+  'Amstel Gold Race Toerversie': 'Amstel Gold Toerversie',
+  'Cape Town Cycle Tour': 'Cape Town Cycle Tour',
+};
+
+const events = (payload.events as Ev[]).slice().sort((a, b) => b.n - a.n);
+const W = 960;
+const plotL = 300;
+const plotR = 916;
+const top = 92;
+const rowH = 46;
+const H = top + events.length * rowH + 104;
+const xMax = 36000;
+const xFor = (v: number) => plotL + (v / xMax) * (plotR - plotL);
+const ticks = [0, 10000, 20000, 30000];
+
+const max = events[0];
+const min = events[events.length - 1];
+const official = events.filter((e) => e.basis === 'official');
+const secondary = events.filter((e) => e.basis === 'secondary');
+
+const values = events.map((e) => ({
+  label: `${SHORT[e.event] ?? e.event} · ${e.country} · ${e.year}`,
+  value: `${e.n.toLocaleString('en-GB')} ${e.kind}${e.entered ? ` of ${e.entered.toLocaleString('en-GB')} entered` : ''} · ${e.basis}`,
+}));
+---
+
+<Base
+  title="How big is a gran fondo field?"
+  description="Participants recorded at nine European gran fondos and sportives, 2026–2027, with the basis of each count and the licence status of each route file."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-022 · Racing &amp; events</p>
+      <h1>The biggest gran fondo field is 29 times the smallest — and the counts are not the same kind of number.</h1>
+      <p class="lede">
+        Nine events with a numeric figure, from {min.n.toLocaleString('en-GB')} at {SHORT[min.event] ?? min.event}
+        to {max.n.toLocaleString('en-GB')} at {SHORT[max.event] ?? max.event}. Six figures come from the
+        organiser or its timing partner; three are a re-index or a press report. Some count participants,
+        some count finishers, one counts started riders. The chart shows what the sources say, not one
+        measurement repeated nine times.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-022"
+      data-dt="DT-030"
+      data-source-id="SRC-019"
+      data-licence="facts, cited per event"
+      data-n={events.length}
+      kicker={`${events.length} of ${payload.events_in_layer} events in the layer · ${payload.with_gpx} with an official GPX`}
+      title="Participants recorded at each event"
+      source="Each event's own site, timing partner or a named secondary index, read 2026-12-09"
+      sourceUrl="https://github.com/samuraijon/samurairide/blob/handbook/main/data/derived/sportive-events.csv"
+      licence="facts, cited per event"
+      n={events.length}
+      method={`One row per event, from data/derived/sportive-events.csv. The bar is the organisers' or timing partner's figure where one exists, otherwise a named secondary index. Blue bars are official, grey bars are secondary. Counts are not normalised: started riders, finishers, timed finishers and "participants" are different measurements, and the caption on each bar names which. Four of the 13 events in the layer have no citable number and are absent, not estimated.`}
+      dataDate="2026-12-09"
+      caveat={`<b>Different measurements, one axis.</b> ${official.length} official figures and ${secondary.length} secondary ones sit side by side, and an event that counts participants will always look larger than one that counts finishers. The Ötztaler is the only event here that publishes both: 4,284 started, 3,978 finished. Cape Town's 35,000 is the organiser's "up to" figure in a UCI announcement, not a finisher count. Nothing on this page is a field size for a race: these are mass-participation events with no ranking across the field.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Participants at nine gran fondos, from ${min.n} at ${min.event} to ${max.n} at ${max.event}.`}
+      >
+        <text class="axis-title" x={plotL} y={top - 40} text-anchor="start">
+          Event (2026 or 2027 edition)
+        </text>
+
+        {ticks.map((t) => (
+          <g>
+            <line class="grid" x1={xFor(t)} x2={xFor(t)} y1={top - 18} y2={top + events.length * rowH - 14} />
+            <text x={xFor(t)} y={top + events.length * rowH + 18} text-anchor="middle">
+              {t === 0 ? '0' : `${t / 1000}k`}
+            </text>
+          </g>
+        ))}
+        <text
+          class="axis-title"
+          x={(plotL + plotR) / 2}
+          y={top + events.length * rowH + 58}
+          text-anchor="middle"
+        >
+          People recorded (see caption for the measure used)
+        </text>
+
+        {events.map((e, i) => {
+          const y = top + i * rowH;
+          const colour = e.basis === 'official' ? 'var(--accent)' : '#9a9a94';
+          return (
+            <g>
+              <text x={plotL - 14} y={y + 17} text-anchor="end">
+                {SHORT[e.event] ?? e.event}
+              </text>
+              <text class="n-label" x={plotL - 14} y={y + 33} text-anchor="end">
+                {e.country} · {e.kind}
+              </text>
+              <rect x={plotL} y={y + 4} width={xFor(e.n) - plotL} height="22" fill={colour} rx="2">
+                <title>{`${e.event}: ${e.n} ${e.kind} (${e.basis}) ${e.entered ? `of ${e.entered} entered` : ''}`}</title>
+              </rect>
+              <text class="bar-value" x={xFor(e.n) + 8} y={y + 19}>
+                {e.n.toLocaleString('en-GB')}
+              </text>
+            </g>
+          );
+        })}
+
+        <g>
+          <rect x={plotL} y={H - 34} width="10" height="10" fill="var(--accent)" />
+          <text x={plotL + 16} y={H - 25}>official figure</text>
+          <rect x={plotL + 130} y={H - 34} width="10" height="10" fill="#9a9a94" />
+          <text x={plotL + 146} y={H - 25}>secondary index or press report</text>
+        </g>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A field size is not a result</h2>
+      </div>
+      <div class="prose">
+        <h3>What the layer can carry</h3>
+        <p>
+          Thirteen events were checked by hand on their own pages. Nine publish a number that can be
+          cited. Four do not, and four say "thousands" or nothing at all — those are written as
+          unknown, not guessed.
+        </p>
+        <h3>What it cannot carry yet</h3>
+        <p>
+          Participation by age, sex or home town is not published by organisers. Two events give a sex
+          split; none gives an age distribution or an entry list. Linking a field size to the
+          population of the host region would be an ecological inference, so this page does not do it.
+        </p>
+        <h3>The route question</h3>
+        <p>
+          {payload.with_gpx} of the nine offer an official GPX, and every one of those is a free
+          download with no stated licence. Downloadable is not redistributable. The geometry stays
+          out of this site until each organiser grants permission, which is a written request per
+          event, not a crawl.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/eurovelo/">Where the EuroVelo routes run →</a>
+    </div>
+  </div>
+
+  <style>
+    .bar-value {
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+  </style>
+</Base>

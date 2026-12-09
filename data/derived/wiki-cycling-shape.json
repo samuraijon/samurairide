@@ -1,0 +1,247 @@
+{
+  "retrieved": "2026-12-09",
+  "licence": "CC BY-SA 4.0",
+  "pages": 7304,
+  "lists": 214,
+  "bytes": 76692214,
+  "median": 5067.0,
+  "mean": 10500,
+  "max": 466621,
+  "top10_share": 48.1,
+  "curve": [
+    {
+      "pct_pages": 0,
+      "share": 0.61
+    },
+    {
+      "pct_pages": 2,
+      "share": 21.24
+    },
+    {
+      "pct_pages": 4,
+      "share": 30.93
+    },
+    {
+      "pct_pages": 6,
+      "share": 37.9
+    },
+    {
+      "pct_pages": 8,
+      "share": 43.49
+    },
+    {
+      "pct_pages": 10,
+      "share": 48.06
+    },
+    {
+      "pct_pages": 12,
+      "share": 52.0
+    },
+    {
+      "pct_pages": 14,
+      "share": 55.47
+    },
+    {
+      "pct_pages": 16,
+      "share": 58.5
+    },
+    {
+      "pct_pages": 18,
+      "share": 61.25
+    },
+    {
+      "pct_pages": 20,
+      "share": 63.75
+    },
+    {
+      "pct_pages": 22,
+      "share": 66.03
+    },
+    {
+      "pct_pages": 24,
+      "share": 68.14
+    },
+    {
+      "pct_pages": 26,
+      "share": 70.09
+    },
+    {
+      "pct_pages": 28,
+      "share": 71.92
+    },
+    {
+      "pct_pages": 30,
+      "share": 73.64
+    },
+    {
+      "pct_pages": 32,
+      "share": 75.23
+    },
+    {
+      "pct_pages": 34,
+      "share": 76.74
+    },
+    {
+      "pct_pages": 36,
+      "share": 78.16
+    },
+    {
+      "pct_pages": 38,
+      "share": 79.51
+    },
+    {
+      "pct_pages": 40,
+      "share": 80.77
+    },
+    {
+      "pct_pages": 42,
+      "share": 81.97
+    },
+    {
+      "pct_pages": 44,
+      "share": 83.12
+    },
+    {
+      "pct_pages": 46,
+      "share": 84.21
+    },
+    {
+      "pct_pages": 48,
+      "share": 85.24
+    },
+    {
+      "pct_pages": 50,
+      "share": 86.22
+    },
+    {
+      "pct_pages": 52,
+      "share": 87.17
+    },
+    {
+      "pct_pages": 54,
+      "share": 88.07
+    },
+    {
+      "pct_pages": 56,
+      "share": 88.93
+    },
+    {
+      "pct_pages": 58,
+      "share": 89.75
+    },
+    {
+      "pct_pages": 60,
+      "share": 90.54
+    },
+    {
+      "pct_pages": 62,
+      "share": 91.3
+    },
+    {
+      "pct_pages": 64,
+      "share": 92.03
+    },
+    {
+      "pct_pages": 66,
+      "share": 92.73
+    },
+    {
+      "pct_pages": 68,
+      "share": 93.4
+    },
+    {
+      "pct_pages": 70,
+      "share": 94.04
+    },
+    {
+      "pct_pages": 72,
+      "share": 94.66
+    },
+    {
+      "pct_pages": 74,
+      "share": 95.25
+    },
+    {
+      "pct_pages": 76,
+      "share": 95.81
+    },
+    {
+      "pct_pages": 78,
+      "share": 96.34
+    },
+    {
+      "pct_pages": 80,
+      "share": 96.84
+    },
+    {
+      "pct_pages": 82,
+      "share": 97.3
+    },
+    {
+      "pct_pages": 84,
+      "share": 97.74
+    },
+    {
+      "pct_pages": 86,
+      "share": 98.14
+    },
+    {
+      "pct_pages": 88,
+      "share": 98.52
+    },
+    {
+      "pct_pages": 90,
+      "share": 98.86
+    },
+    {
+      "pct_pages": 92,
+      "share": 99.19
+    },
+    {
+      "pct_pages": 94,
+      "share": 99.49
+    },
+    {
+      "pct_pages": 96,
+      "share": 99.76
+    },
+    {
+      "pct_pages": 98,
+      "share": 99.96
+    },
+    {
+      "pct_pages": 100,
+      "share": 100.0
+    }
+  ],
+  "hist": [
+    {
+      "bin": "<2k",
+      "pages": 970
+    },
+    {
+      "bin": "2\u20134k",
+      "pages": 1894
+    },
+    {
+      "bin": "4\u20138k",
+      "pages": 2062
+    },
+    {
+      "bin": "8\u201316k",
+      "pages": 1293
+    },
+    {
+      "bin": "16\u201332k",
+      "pages": 637
+    },
+    {
+      "bin": "32\u201364k",
+      "pages": 311
+    },
+    {
+      "bin": "64k+",
+      "pages": 137
+    }
+  ]
+}

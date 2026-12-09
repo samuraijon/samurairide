@@ -2,6 +2,19 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 30 — 2026-12-09
+
+**Three layers that were missing.** `DT-029` rebuilds the EuroVelo network from OpenStreetMap route
+relations (ODbL, its own share-alike artefact): seventeen routes, length measured on the un-simplified
+geometry, every line drawn as its own member ways rather than redrawn. `CH-021` shows the length per
+route and the network on a map of Europe. `DT-030` is a thirteen-event sportive and gran fondo layer,
+checked by hand on organiser pages: nine publish a citable field size, from 1,200 to 35,000, and six
+offer an official GPX — none with a redistribution licence, so no sportive geometry is published.
+`CH-022` draws the field sizes and marks which are official and which are secondary. `DT-031` is a
+census of English Wikipedia's cycling corpus: 7,304 articles in 1,200 categories, 76.7 MB of wikitext,
+with the top 10% of pages holding 48.1%; `CH-023` plots the concentration curve. The loss register is
+updated: `LR-007` is replaced (not recovered) and `LR-004` is partly replaced.
+
 ## rev 29 — 2026-12-08
 
 **Sponsors, counted by season.** `DT-028` reads Wikidata sponsor statements (P859) with their start

@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 29 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
+> **QMS-DOC-001** · rev 30 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -12,6 +12,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 30 | 2026-12-09 | EuroVelo rebuilt from OSM route relations (DT-029, CH-021), 13-event sportive and gran fondo layer with field sizes (DT-030, CH-022), English Wikipedia cycling census (DT-031, CH-023); LR-004 and LR-007 status restated | The owner asked for sportive and gran fondo routes and fields, the EuroVelo network, and every cycling topic on Wikipedia as graphs rather than tables | CR-018, SRC-018–020 |
 | 29 | 2026-12-08 | Team sponsors from Wikidata: DT-028 (122 dated statements, 54 team items), CH-019 sponsors per team and CH-020 arrivals and departures; SRC-017 registered | The owner asked how many sponsors a team carries and how it fluctuates; the structured statements carry dates, so a season needs no guess | CR-017, DT-028 |
 | 28 | 2026-12-08 | Loss register LR-001–LR-011 written after checking the three archive branches; NC-004 closure restated as durability, not recovery | NC-004 closed without anyone recording what was still missing, and the archive branches had never been examined | CR-016 |
 | 27 | 2026-12-08 | Gradient census DT-026 over all 8,092 GPX routes, DT-027 join to winners' times, C4 executed as CH-017 and CH-018; catalogue moves to 11 executed / 31 blocked | The owner asked for the gradient to be measured from the GPX trace rather than a published climb total, and the winners' times were already held | CR-016, DT-026/027 |
@@ -676,15 +677,15 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Measured jersey palettes (one hex each) | **103** | `data/derived/kit-colours.csv` |
 | Kit images archived and measured | **6** | `data/derived/kit-images.csv` |
 | Palette measurements (8 per image) | **48** | `data/derived/kit-palettes.csv` |
-| Charts published | **20** | `data/charts.csv` |
-| Sources registered | **16** | `data/register.csv` |
+| Charts published | **23** | `data/charts.csv` |
+| Sources registered | **19** | `data/register.csv` |
 | Statutory filings registered | **2** | `data/register.csv` |
 | Files inside the GPX deposit zip | **8,093** | `data/raw/ugent/gpx_files.zip` |
 | …of which are GPX | **8,092** | `data/raw/ugent/gpx_files.zip` |
 | Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
 | Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
 | …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |
-<!-- FIGURES:JSON {"charts": 20, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 16, "tour_editions": 98} -->
+<!-- FIGURES:JSON {"charts": 23, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 19, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
 Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is sixteen charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
@@ -708,12 +709,12 @@ Charts by §3 branch, generated from `src/lib/branches.ts` and `data/charts.csv`
 | Machine | 0 | — |
 | Kit | 7 | CH-004 · CH-005 · CH-012 · CH-013 · CH-014 · CH-019 · CH-020 |
 | Rider | 0 | — |
-| Racing & events | 11 | CH-001 · CH-002 · CH-003 · CH-006 · CH-007 · CH-008 · CH-010 · CH-015 · CH-016 · CH-017 · CH-018 |
-| Places, routes & touring | 2 | CH-009 · CH-011 |
+| Racing & events | 12 | CH-001 · CH-002 · CH-003 · CH-006 · CH-007 · CH-008 · CH-010 · CH-015 · CH-016 · CH-017 · CH-018 · CH-022 |
+| Places, routes & touring | 3 | CH-009 · CH-011 · CH-021 |
 | Safety, law & harm | 0 | — |
-| Culture & history | 0 | — |
+| Culture & history | 1 | CH-023 |
 | Economy & industry | 0 | — |
-| **Total** | **20** | |
+| **Total** | **23** | |
 <!-- BRANCHES:END -->
 
 ---

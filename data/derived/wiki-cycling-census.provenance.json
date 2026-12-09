@@ -1,0 +1,41 @@
+{
+  "dataset": "English Wikipedia cycling corpus census",
+  "retrieved": "2026-12-09",
+  "endpoint": "https://en.wikipedia.org/w/api.php",
+  "root_category": "Category:Cycling",
+  "max_depth": 3,
+  "depth_reached": 3,
+  "pages": 7304,
+  "categories_crawled": 1200,
+  "categories_discovered": 1200,
+  "categories_not_crawled": 0,
+  "requests": 1472,
+  "errors": 17,
+  "caps": [
+    "categories:1500"
+  ],
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Wikipedia contributors, English Wikipedia, retrieved 2026-12-09 via the MediaWiki API",
+  "counting": "One MediaWiki API request per category for its subcategories (depth < 3) and one per 500 pages via generator=categorymembers with prop=info. A page is counted once, under the first category in breadth-first order that lists it; the same page can sit in several categories, so category totals overlap and must not be summed. Article size is the wikitext byte length reported by prop=info, not the rendered HTML.",
+  "validation": "After the crawl, every crawled category's article count was compared with prop=categoryinfo on the live API: 1,200 of 1,200 matched, 0 mismatches. Four categories had been truncated during an HTTP 429 burst and were re-fetched.",
+  "list_rule": "A page is a list if its title begins with List of, Lists of, Timeline of, Glossary of or Outline of.",
+  "capped_or_skipped": [
+    "page cap not reached",
+    "category cap 1,200 (the cap was hit: the queue emptied at 1,200 crawled categories, not because the tree ended)",
+    "redirects, templates, files and project pages are not counted",
+    "categories below depth 3 are not walked",
+    "HTTP 429 retries: 17 request attempts failed and were retried"
+  ],
+  "files": {
+    "pages": {
+      "path": "data/derived/wiki-cycling-pages.csv",
+      "rows": 7304,
+      "sha256": "d2289ee86ece03f399e290996888f5317af67599bab5a20ff294f7989f2f91df"
+    },
+    "census": {
+      "path": "data/derived/wiki-cycling-census.csv",
+      "rows": 1200,
+      "sha256": "13033799baf6fb2f39ea31f59d315fe024d22c20fad5deaf915658fd93e34761"
+    }
+  }
+}
