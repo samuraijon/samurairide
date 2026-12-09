@@ -1,0 +1,180 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/team-sponsors.json';
+
+interface Churn {
+  season: number;
+  joined: number;
+  left: number;
+  teams: number;
+}
+
+const all = payload.churn as Churn[];
+const churn = all.filter((c) => c.season >= 2010);
+const n = payload.rows;
+const totals = payload.totals;
+const coverage = payload.coverage;
+
+const joins = churn.reduce((a, c) => a + c.joined, 0);
+const leaves = churn.reduce((a, c) => a + c.left, 0);
+
+const W = 960;
+const plotL = 76;
+const plotR = W - 40;
+const plotW = plotR - plotL;
+const top = 64;
+const plotH = 380;
+const H = top + plotH + 96;
+
+const maxV = Math.max(...churn.map((c) => Math.max(c.joined, c.left)), 1);
+const xFor = (i: number) => plotL + (i + 0.5) * (plotW / churn.length);
+const yFor = (v: number) => top + plotH * (1 - v / maxV);
+const barW = (plotW / churn.length) * 0.34;
+
+const values = churn.map((c) => ({
+  label: `${c.season}`,
+  value: `${c.joined} joined · ${c.left} left · ${c.teams} teams held`,
+}));
+
+const yTicks = [0, 5, 10, 15, 20].filter((v) => v <= maxV);
+const firstChurn = churn[0];
+const lastChurn = churn[churn.length - 1];
+---
+
+<Base
+  title="How often do sponsors join and leave?"
+  description="Sponsor arrivals and departures per season from Wikidata statements, 2010–2026, with the number of teams held each year."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-020 · Kit</p>
+      <h1>Sponsors arrive more often than they leave — but only because the record stops.</h1>
+      <p class="lede">
+        Across the seasons held, {joins} sponsor statements start and {leaves} are recorded as ending.
+        The gap is not churn: {totals.censored} statements have no end date at all, and an open-ended
+        sponsor is not a sponsor that stayed. Every departure counted here is one Wikidata records
+        with an end year.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-020"
+      data-dt="DT-028"
+      data-source-id="SRC-017"
+      data-licence="CC0"
+      data-n={n}
+      kicker={`${joins} arrivals · ${leaves} recorded departures · ${totals.censored} statements still open`}
+      title="Sponsor statements that start and end, by season"
+      source="Wikidata contributors, sponsor (P859), consulted 2026-12-08 (CC0)"
+      sourceUrl="https://www.wikidata.org/wiki/Property:P859"
+      licence="CC0"
+      n={n}
+      method={`Bars are statements, not teams: a parent group plus its brand count twice. An arrival is a start year (P580). A departure is a recorded end year (P582); a statement with no end year is right-censored, is never counted as a departure, and is drawn in the caption rather than the bars. Seasons with neither an arrival nor a departure are absent. ${coverage.sponsor_statements_without_start} statements had no start date and are excluded entirely.`}
+      dataDate="2026-12-08"
+      caveat={`<b>Open-ended is not permanent.</b> ${totals.censored} of ${n} statements carry no end date. Some are genuine long partnerships; some are simply not updated. That makes the arrival bar the only trustworthy series here, and the departure bar a floor rather than a count. The two bars on one axis share a unit — statements per season — and are never summed into a "churn rate", because the denominator would be a count of statements, not of sponsor relationships.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Sponsor statements starting and ending per season from 2010 to 2026: ${joins} arrivals and ${leaves} recorded departures in total.`}
+      >
+        {yTicks.map((v) => (
+          <g>
+            <line class="grid" x1={plotL} x2={plotR} y1={yFor(v)} y2={yFor(v)} />
+            <text x={plotL - 12} y={yFor(v) + 4} text-anchor="end">{v}</text>
+          </g>
+        ))}
+        <text class="axis-title" x={plotL} y={top - 34} text-anchor="start">Sponsor statements</text>
+
+        {churn.map((c, i) => (
+          <g>
+            <rect
+              x={xFor(i) - barW - 1}
+              y={yFor(c.joined)}
+              width={barW}
+              height={top + plotH - yFor(c.joined)}
+              fill="var(--accent)"
+              rx="2"
+            >
+              <title>{`${c.season}: ${c.joined} joined, ${c.left} left, ${c.teams} teams held`}</title>
+            </rect>
+            <rect
+              x={xFor(i) + 1}
+              y={yFor(c.left)}
+              width={barW}
+              height={top + plotH - yFor(c.left)}
+              fill="var(--ink)"
+              fill-opacity="0.55"
+              rx="2"
+            >
+              <title>{`${c.season}: ${c.left} recorded departures`}</title>
+            </rect>
+          </g>
+        ))}
+
+        {churn.map((c, i) =>
+          i % 2 === 0 ? (
+            <text class="n-label" x={xFor(i)} y={top + plotH + 38} text-anchor="middle">n={c.teams}</text>
+          ) : null,
+        )}
+        {churn.map((c, i) => (
+          <text x={xFor(i)} y={top + plotH + 20} text-anchor="middle">{c.season}</text>
+        ))}
+        <text class="axis-title" x={(plotL + plotR) / 2} y={top + plotH + 64} text-anchor="middle">
+          Season
+        </text>
+
+        <g>
+          <rect x={plotR - 150} y={top - 52} width="9" height="9" fill="var(--accent)" rx="1.5" />
+          <text class="annotation-muted" x={plotR - 136} y={top - 44}>joined</text>
+          <rect x={plotR - 74} y={top - 52} width="9" height="9" fill="var(--ink)" fill-opacity="0.55" rx="1.5" />
+          <text class="annotation-muted" x={plotR - 60} y={top - 44}>left</text>
+        </g>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Why the departure bar is a floor</h2>
+      </div>
+      <div class="prose">
+        <h3>Censoring, stated plainly</h3>
+        <p>
+          A sponsor that is still on the jersey in 2026 has no end year yet, and one that left in
+          2019 may never have had its end entered. Counting only recorded ends understates how many
+          partnerships stopped. This is the same trap as a career-survival curve that ignores riders
+          still racing, and it is drawn rather than described.
+        </p>
+        <h3>What the pattern does show</h3>
+        <p>
+          Arrivals track the growth of the record: {firstChurn.joined} statements start in a
+          {firstChurn.teams}-team season in {firstChurn.season}, and {lastChurn.joined} in a
+          {lastChurn.teams}-team season in {lastChurn.season}. Recent seasons carry more statements
+          because more recent team items exist, so the right-hand side of this chart measures
+          coverage as much as activity.
+        </p>
+        <h3>What would falsify it</h3>
+        <p>
+          A fixed panel of the same 45 teams, with a sponsor list read from each season infobox,
+          would remove the coverage effect. Until that panel exists, the page claims only what the
+          record holds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/team-sponsors/">Do teams carry more sponsors than before? →</a>
+    </div>
+  </div>
+</Base>

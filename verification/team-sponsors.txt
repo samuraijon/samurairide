@@ -1,0 +1,6 @@
+Team sponsors from Wikidata (DT-028)
+rows 122 · teams 54 · censored 76 · no start date 91
+seasons held 2000–2026
+mean sponsors per team, last season 1.69
+sha256 191bc54379a454f4df8cdf6277eddf825a909f1a50c3c43c2c9669c0ebd51f77
+RESULT: PASS

@@ -2,6 +2,26 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 29 — 2026-12-08
+
+**Sponsors, counted by season.** `DT-028` reads Wikidata sponsor statements (P859) with their start
+and end qualifiers: 122 dated statements across 54 team items, 2000–2026, of which 76 are
+open-ended. `CH-019` draws the mean sponsors per team, 1.10 in 2010 to 1.69 in 2026, with the median
+staying at one and the number of teams held printed under each year. `CH-020` draws arrivals and
+departures separately, and says that the departure bar is a floor because an unrecorded end looks
+exactly like a partnership that continues. 91 statements had no start date and are excluded rather
+than placed. The Query Service was rate-limiting to one request a minute, so the statements were read
+through the entity API; the Wikipedia infobox harvest for the 45 held teams is deferred to the next
+pass. Method and limits: `docs/analysis/team-sponsors.md`.
+
+## rev 28 — 2026-12-08
+
+**The loss register.** `docs/restoration/loss-register.md` records what the previous build held and
+never recovered, as `LR-001`–`LR-011`, with the unknown losses named as unknown. The three archive
+branches were fetched and their trees listed: none holds `/sportives/`, `/gran-fondo/`,
+`/intelligence/` or the 945-trace atlas, and `archive/trip-briefs` is a different site. The register
+states that `NC-004` closed on a durability test, not on recovery. `CR-016`.
+
 ## rev 27 — 2026-12-08
 
 **The gradient, measured from every GPX file.** `DT-026` walks all 8,092 routes in the deposit and

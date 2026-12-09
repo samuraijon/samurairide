@@ -1,0 +1,27 @@
+{
+  "id": "DT-028",
+  "path": "data/derived/team-sponsors.csv",
+  "recipe": "scripts/team_sponsors.py",
+  "inputs": [
+    {
+      "id": "SRC-017",
+      "path": "https://query.wikidata.org/"
+    }
+  ],
+  "output_sha256": "191bc54379a454f4df8cdf6277eddf825a909f1a50c3c43c2c9669c0ebd51f77",
+  "rows": 122,
+  "chart_payload": {
+    "path": "data/derived/team-sponsors.json",
+    "sha256": "9103a77d66655a42fc6f4f1837cdad77884ef92bf6c367011d2b3d653fda94e9"
+  },
+  "rules": [
+    "sponsor (P859) statements on teams with sport (P641) = road bicycle racing (Q3609)",
+    "active in a year when start <= year and end is empty or >= year",
+    "empty end is right-censored and counted, not filled",
+    "statements without a start date are counted, not guessed"
+  ],
+  "coverage": {
+    "sponsor_statements_without_start": 91,
+    "censored_statements": 76
+  }
+}

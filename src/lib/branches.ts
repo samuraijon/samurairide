@@ -102,6 +102,11 @@ export const branches: Branch[] = [
         name: 'Kit image archive',
         note: '6 archived images with 48 palette measurements — the archive stores the file before measuring it.',
       },
+      {
+        id: 'DT-028',
+        name: 'Team sponsors by season',
+        note: '122 dated sponsor statements across 54 Wikidata team items, 2000–2026. 76 are open-ended; 91 statements had no start date and are excluded.',
+      },
     ],
     charts: [
       { id: 'CH-004', title: 'How long does a kit deal last?', href: '/charts/kit-deals/' },
@@ -109,6 +114,8 @@ export const branches: Branch[] = [
       { id: 'CH-012', title: 'Where kit brands come from', href: '/charts/brand-origins/' },
       { id: 'CH-013', title: 'How old kit brands are', href: '/charts/brand-age/' },
       { id: 'CH-014', title: 'Who owns kit brands', href: '/charts/brand-ownership/' },
+      { id: 'CH-019', title: 'Do teams carry more sponsors than before?', href: '/charts/team-sponsors/' },
+      { id: 'CH-020', title: 'How often do sponsors join and leave?', href: '/charts/sponsor-churn/' },
     ],
     pages: [],
     gaps: [

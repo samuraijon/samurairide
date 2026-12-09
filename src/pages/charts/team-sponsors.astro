@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/team-sponsors.json';
+
+interface Season {
+  season: number;
+  teams: number;
+  sponsors: number;
+  mean: number;
+  median: number;
+  one: number;
+  two: number;
+  three_plus: number;
+}
+
+const all = payload.seasons as Season[];
+const seasons = all.filter((s) => s.season >= 2010);
+const n = payload.rows;
+const first = seasons[0];
+const last = seasons[seasons.length - 1];
+
+const W = 960;
+const plotL = 76;
+const plotR = W - 40;
+const plotW = plotR - plotL;
+const top = 64;
+const plotH = 380;
+const H = top + plotH + 96;
+
+const xFor = (season: number) => plotL + ((season - first.season) / (last.season - first.season)) * plotW;
+const yMin = 1;
+const yMax = 2;
+const yFor = (v: number) => top + plotH * (1 - (v - yMin) / (yMax - yMin));
+
+const line = seasons.map((s, i) => `${i === 0 ? 'M' : 'L'}${xFor(s.season).toFixed(1)},${yFor(s.mean).toFixed(1)}`).join(' ');
+
+const values = seasons.map((s) => ({
+  label: `${s.season}`,
+  value: `${s.mean.toFixed(2)} sponsors per team · median ${s.median} · ${s.teams} teams · ${s.sponsors} statements`,
+}));
+
+const yTicks = [1, 1.2, 1.4, 1.6, 1.8, 2];
+const xTicks = seasons.filter((s) => s.season % 2 === 0).map((s) => s.season);
+const rise = last.mean - first.mean;
+---
+
+<Base
+  title="Do teams carry more sponsors than before?"
+  description="Sponsor statements per road team, 2010–2026, from Wikidata: how many sponsors a team carries, with the number of teams held each season."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-019 · Kit</p>
+      <h1>A team now carries about 1.7 recorded sponsors, against 1.1 in 2010.</h1>
+      <p class="lede">
+        This is a count of sponsor statements on Wikidata team items, not of money. The mean rises
+        from {first.mean.toFixed(2)} per team in {first.season} to {last.mean.toFixed(2)} in{' '}
+        {last.season} — {rise.toFixed(2)} of a sponsor — while the number of teams with any recorded
+        statement grows from {first.teams} to {last.teams}. The median stays at one for most of the
+        period: a few teams carry a list, most carry a name.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-019"
+      data-dt="DT-028"
+      data-source-id="SRC-017"
+      data-licence="CC0"
+      data-n={n}
+      kicker={`${n} dated statements · ${last.teams} teams in ${last.season}`}
+      title="Mean sponsor statements per team, by season"
+      source="Wikidata contributors, sponsor (P859), consulted 2026-12-08 (CC0)"
+      sourceUrl="https://www.wikidata.org/wiki/Property:P859"
+      licence="CC0"
+      n={n}
+      method={`Each sponsor is a Wikidata statement (P859) on a road-cycling team item, with start (P580) and end (P582) qualifiers. A sponsor is active in a season when its start is on or before that season and its end is empty or on or after it. The line is the mean per team-season; the number under each year is how many teams carry any recorded statement that season. 91 statements have no start date and are excluded rather than placed; 76 statements are right-censored, which means they have no end date and are still counted as active.`}
+      dataDate="2026-12-08"
+      caveat={`<b>A statement is not a sponsor deal.</b> This table records what Wikidata states, not what a team's press page lists. Large squads list 20 or more partners; here the mean is ${last.mean.toFixed(2)}, because the infobox-style statement covers naming and main sponsors only. The coverage is uneven: ${last.teams} teams in ${last.season} against 45 held teams, with many small teams absent. A parent group and its brand are two statements. The rise is therefore partly a record-keeping effect, and the page does not claim sponsorship grew by ${rise.toFixed(2)} per team in reality.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Mean sponsor statements per team from ${first.season} to ${last.season}: ${first.mean} rising to ${last.mean}, over between ${first.teams} and ${last.teams} teams.`}
+      >
+        {yTicks.map((v) => (
+          <g>
+            <line class="grid" x1={plotL} x2={plotR} y1={yFor(v)} y2={yFor(v)} />
+            <text x={plotL - 12} y={yFor(v) + 4} text-anchor="end">{v.toFixed(1)}</text>
+          </g>
+        ))}
+        <text class="axis-title" x={plotL} y={top - 34} text-anchor="start">Sponsors per team (mean)</text>
+
+        <path d={line} fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" />
+        {seasons.map((s) => (
+          <circle cx={xFor(s.season)} cy={yFor(s.mean)} r="3.6" fill="var(--accent)">
+            <title>{`${s.season}: ${s.mean} per team, ${s.teams} teams, ${s.sponsors} statements`}</title>
+          </circle>
+        ))}
+        {seasons.map((s, i) =>
+          i % 2 === 0 ? (
+            <text class="n-label" x={xFor(s.season)} y={top + plotH + 38} text-anchor="middle">n={s.teams}</text>
+          ) : null,
+        )}
+
+        {xTicks.map((season) => (
+          <text x={xFor(season)} y={top + plotH + 20} text-anchor="middle">{season}</text>
+        ))}
+        <text class="axis-title" x={(plotL + plotR) / 2} y={top + plotH + 64} text-anchor="middle">
+          Season
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Why the count moves, and what it does not prove</h2>
+      </div>
+      <div class="prose">
+        <h3>Two effects in one line</h3>
+        <p>
+          Part of the rise is real: a title sponsor plus a co-title sponsor is now common, and the
+          team name often carries two brands. Part of it is the record: Wikidata covers recent
+          seasons better than old ones, so a team that had one sponsor in 2011 may simply have one
+          statement, while the same team in 2025 has two or three.
+        </p>
+        <h3>What would separate them</h3>
+        <p>
+          A fixed panel — the same teams, year by year — would remove the coverage effect. The
+          follow-up pass harvests the Wikipedia season infoboxes for the 45 held teams, which gives
+          a stable list per team per season, and then this line can be redrawn on a fixed panel.
+        </p>
+        <h3>What would falsify it</h3>
+        <p>
+          If the mean were flat within a fixed panel, the rise would be record-keeping rather than
+          sponsorship. That test is named here and not yet run.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/sponsor-churn/">How often do sponsors join and leave? →</a>
+    </div>
+  </div>
+</Base>
