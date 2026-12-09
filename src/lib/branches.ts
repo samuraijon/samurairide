@@ -107,6 +107,11 @@ export const branches: Branch[] = [
         name: 'Team sponsors by season',
         note: '122 dated sponsor statements across 54 Wikidata team items, 2000–2026. 76 are open-ended; 91 statements had no start date and are excluded.',
       },
+      {
+        id: 'DT-032',
+        name: 'Team kit atlas',
+        note: '206 team-seasons across 168 teams from free-licensed Commons jersey graphics, joined to six Wikipedias for the manufacturer. 136 dated, 38 with a maker.',
+      },
     ],
     charts: [
       { id: 'CH-004', title: 'How long does a kit deal last?', href: '/charts/kit-deals/' },
@@ -116,11 +121,13 @@ export const branches: Branch[] = [
       { id: 'CH-014', title: 'Who owns kit brands', href: '/charts/brand-ownership/' },
       { id: 'CH-019', title: 'Do teams carry more sponsors than before?', href: '/charts/team-sponsors/' },
       { id: 'CH-020', title: 'How often do sponsors join and leave?', href: '/charts/sponsor-churn/' },
+      { id: 'CH-025', title: 'The kit atlas: 168 teams, 206 kits', href: '/charts/kit-atlas/' },
     ],
     pages: [],
     gaps: [
       'The Kit Index markdown export carried prose and empty tables; K1–K7 rows had to be extracted from the artefact separately, and a structured export is still the clean route (CA-006).',
       'Kit sponsors (F4) needs a dated supplier mapping per season; the held supplier tables are a single-season snapshot.',
+      'The Wikimedia kit atlas (DT-032) is wider in teams but short in seasons: 168 teams, 206 team-seasons, one women\'s team, and a bicycle maker in 38 rows. It cannot stand in for a dated supplier contract.',
       'The image archive holds 6 measured images against 298 brands (GR-002) — Commons rate-limits the crawl.',
     ],
     nextStep:
@@ -297,19 +304,25 @@ export const branches: Branch[] = [
       {
         id: 'DT-029',
         name: 'EuroVelo route geometry',
-        note: '17 routes (EV1–EV15, EV17, EV19) from OpenStreetMap relations: 76,599 km measured on the full geometry, drawn on a map of Europe. ODbL, kept as its own share-alike artefact.',
+        note: '17 routes (EV1–EV15, EV17, EV19) from OpenStreetMap relations: 76,599 km measured on the full geometry, drawn on a map of Europe in five levels of detail. ODbL, kept as its own share-alike artefact.',
+      },
+      {
+        id: 'DT-033',
+        name: 'EuroVelo terrain profile',
+        note: 'Climbing, descent and highest point per route, sampled every 400 m from a free DEM; a stated lower bound.',
       },
     ],
     charts: [
       { id: 'CH-009', title: 'How much does a race route climb?', href: '/charts/route-profiles/' },
       { id: 'CH-011', title: 'What is the steepest kilometre on a race route?', href: '/charts/route-steepest/' },
       { id: 'CH-021', title: 'Where the EuroVelo routes run', href: '/charts/eurovelo/' },
+      { id: 'CH-024', title: 'How much does each EuroVelo route climb?', href: '/charts/eurovelo/' },
     ],
     pages: [{ label: 'The route map', href: '/map/' }],
     gaps: [
       'EuroVelo geometry is held, but development status is not: the mapped network is 76,599 km across 17 routes, and no line yet says how much of a route is built, on-road or still planned (I1). Cycleway km (I2) is unbuilt.',
       'The 24 destination route brochures were lost with the previous build; month-suitability (I3) has no rows.',
-      'Weather and DEM joins (Open-Meteo, Copernicus DEM) are identified in the register but not fetched, so no climate or terrain overlay exists yet.',
+      'A DEM is now joined to the EuroVelo lines only (DT-033); the 8,092 race routes have their own ascent from GPX, and no climate overlay exists.',
     ],
     nextStep:
       'Fetch the ECF development status per section and join it to the OSM geometry by route and country, then plot mapped km against developed km — the comparison the network map cannot make yet.',

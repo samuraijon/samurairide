@@ -1,22 +1,46 @@
 ---
+import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
-import payload from '../../../data/derived/eurovelo-geometry.json';
 import land from '../../../data/geo/land-110m.json';
 
-interface Route {
-  id: string;
+// CH-021, second form. The first drew 461,963 points into one SVG: the page then
+// held half a million coordinates, and scrolling it stuttered on any laptop. The
+// drawing now lives on a canvas outside the document flow, and the geometry arrives
+// in five levels of detail (2 km, 600 m, 200 m, 60 m, 15 m). The browser draws the
+// coarsest level at continental zoom and fetches a finer one only when the view
+// asks for it. CH-024 adds the terrain: climbing per kilometre from a free DEM.
+
+interface RouteRow {
+  route: string;
   name: string;
   km: number;
   km_drawn: number;
-  lines: number[][][];
+  points: number;
 }
 
-const routes = (payload.routes as Route[]).slice().sort((a, b) => b.km - a.km);
+const csv = (path: string) =>
+  fs
+    .readFileSync(path, 'utf8')
+    .trim()
+    .split(/\r?\n/)
+    .slice(1)
+    .map((line) => line.split(','));
+
+const routes: RouteRow[] = csv('data/derived/eurovelo-routes.csv')
+  .map(([route, name, , , points, km, km_drawn]) => ({
+    route,
+    name,
+    points: Number(points),
+    km: Number(km),
+    km_drawn: Number(km_drawn),
+  }))
+  .sort((a, b) => b.km - a.km);
+
 const total = routes.reduce((s, r) => s + r.km, 0);
 const longest = routes[0];
 const shortest = routes[routes.length - 1];
-const points = payload.routes.reduce((s: number, r: Route) => s + r.lines.reduce((t, l) => t + l.length, 0), 0);
+const points = routes.reduce((s, r) => s + r.points, 0);
 
 /* ---- bar chart: km per route ---- */
 const W = 960;
@@ -31,44 +55,18 @@ const ticks = Array.from({ length: 5 }, (_, i) => (i * xMax) / 4);
 const tickLabel = (t: number) =>
   t === 0 ? '0' : t % 1000 === 0 ? `${Math.round(t / 1000)}k` : `${(t / 1000).toFixed(1)}k`;
 
-/* ---- map ---- */
-const MAP_W = 960;
-const MAP_H = 700;
-const B = { lon0: -25, lon1: 45, lat0: 34, lat1: 71 };
-const padX = 24;
-const padY = 20;
-const midLat = ((B.lat0 + B.lat1) / 2) * Math.PI / 180;
-const sx = (MAP_W - 2 * padX) / ((B.lon1 - B.lon0) * Math.cos(midLat));
-const sy = (MAP_H - 2 * padY) / (B.lat1 - B.lat0);
-const scale = Math.min(sx, sy);
-const offX = (MAP_W - (B.lon1 - B.lon0) * Math.cos(midLat) * scale) / 2;
-const offY = (MAP_H - (B.lat1 - B.lat0) * scale) / 2;
-const px = (lon: number) => offX + (lon - B.lon0) * Math.cos(midLat) * scale;
-const py = (lat: number) => offY + (B.lat1 - lat) * scale;
-
-const landPath = (land.rings as number[][][])
-  .map((ring) => ring.map(([lon, lat], i) => `${i === 0 ? 'M' : 'L'}${px(lon).toFixed(1)},${py(lat).toFixed(1)}`).join(' ') + 'Z')
-  .join(' ');
-
 const colours = routes.map((_, i) => `hsl(${Math.round((i * 360) / routes.length)} 62% 45%)`);
-const routeIndex = new Map(routes.map((r, i) => [r.id, i]));
-const linePaths = payload.routes.flatMap((r: Route) => {
-  const i = routeIndex.get(r.id) ?? 0;
-  return r.lines.map(
-    (line) => ({
-      id: r.id,
-      d: line.map(([lat, lon], k) => `${k === 0 ? 'M' : 'L'}${px(lon).toFixed(1)},${py(lat).toFixed(1)}`).join(' '),
-      colour: colours[i],
-    }),
-  );
-});
+const colourOf = new Map(routes.map((r, i) => [r.route, colours[i]]));
+const values = routes.map((r) => ({
+  label: `${r.route} · ${r.name}`,
+  value: `${r.km.toLocaleString('en-GB')} km`,
+}));
 
-const values = routes.map((r) => ({ label: `${r.id} · ${r.name}`, value: `${r.km.toLocaleString('en-GB')} km` }));
 ---
 
 <Base
   title="Where the EuroVelo routes run"
-  description={`${routes.length} EuroVelo long-distance routes drawn from OpenStreetMap geometry: length per route, total mapped length, and the routes on a map of Europe.`}
+  description={`${routes.length} EuroVelo long-distance routes drawn from OpenStreetMap geometry: length per route, climbing per kilometre, total mapped length, and a zoomable map of Europe.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -77,9 +75,10 @@ const values = routes.map((r) => ({ label: `${r.id} · ${r.name}`, value: `${r.k
       <p class="lede">
         {routes.length} signed EuroVelo routes, measured from the OpenStreetMap relations that carry
         their geometry: {Math.round(total).toLocaleString('en-GB')} km in total, from
-        {Math.round(shortest.km).toLocaleString('en-GB')} km on {shortest.id} to{' '}
-        {Math.round(longest.km).toLocaleString('en-GB')} km on {longest.id}. The geometry is copied
-        from OSM, not redrawn: every line on the map is the route's own member ways, projected and drawn.
+        {Math.round(shortest.km).toLocaleString('en-GB')} km on {shortest.route} to{' '}
+        {Math.round(longest.km).toLocaleString('en-GB')} km on {longest.route}. The geometry is copied
+        from OSM, not redrawn. The map below adds detail as you zoom: it starts with the whole network
+        at 2 km per line and ends at 15 m.
       </p>
     </header>
   </div>
@@ -91,13 +90,13 @@ const values = routes.map((r) => ({ label: `${r.id} · ${r.name}`, value: `${r.k
       data-source-id="SRC-018"
       data-licence="ODbL 1.0"
       data-n={routes.length}
-      kicker={`${routes.length} routes · ${total.toLocaleString('en-GB')} km measured · ${points.toLocaleString('en-GB')} drawn points`}
+      kicker={`${routes.length} routes · ${total.toLocaleString('en-GB')} km measured · ${points.toLocaleString('en-GB')} points in the full geometry`}
       title="Route length, from the OpenStreetMap geometry"
       source="OpenStreetMap contributors, EuroVelo route relations (network=icn, ref=EV1–EV19), read 2026-12-09 (ODbL 1.0)"
       sourceUrl="https://www.openstreetmap.org/"
       licence="ODbL 1.0"
       n={routes.length}
-      method={`Route relations are listed with one lightweight Overpass query per route number, taking every relation whose ref is EV1 to EV19 and whose network is icn. Geometry is then read relation by relation from the OSM main API, because Overpass returned HTTP 502 for whole-route geometry under load. Member ways are de-duplicated within a route, then measured with the haversine formula on the full geometry. The drawn copy is simplified to 300 m per way for the page; the measurement uses the unsimplified line, and the difference is stored per route.`}
+      method={`Route relations are listed with one lightweight Overpass query per route number, taking every relation whose ref is EV1 to EV19 and whose network is icn. Geometry is then read relation by relation from the OSM main API, because Overpass returned HTTP 502 for whole-route geometry under load. Member ways are de-duplicated within a route and joined into chains at shared nodes, then measured with the haversine formula on the full geometry. The drawing copy is Douglas-Peucker at five tolerances (2 km, 600 m, 200 m, 60 m, 15 m) and lives outside the page HTML, so the browser fetches only the level it needs. The measurement uses the unsimplified line; km_drawn is stored per route.`}
       dataDate="2026-12-09"
       caveat={`<b>This is the mapped network, not the official one.</b> ECF publishes EuroVelo lengths and a development status per section; this page does not hold them, so no line here says how much of a route is built, on-road or still planned. OSM relations include variants, spurs and in places both directions of an out-and-back, so a route's mapped length can exceed the published figure. Where two routes share a road, both are counted, so the total is route length, not unique kilometres. The geometry is ODbL: it is kept as its own share-alike artefact and is never merged into the CC BY race geometry.`}
       values={values}
@@ -124,9 +123,9 @@ const values = routes.map((r) => ({ label: `${r.id} · ${r.name}`, value: `${r.k
           const y = top + i * rowH;
           return (
             <g>
-              <text x={plotL - 12} y={y + 12} text-anchor="end">{r.id}</text>
+              <text x={plotL - 12} y={y + 12} text-anchor="end">{r.route}</text>
               <rect x={plotL} y={y + 1} width={Math.max(2, xFor(r.km) - plotL)} height="15" fill={colours[i]} rx="2">
-                <title>{`${r.id} ${r.name}: ${r.km} km (drawn ${r.km_drawn} km)`}</title>
+                <title>{`${r.route} ${r.name}: ${r.km} km (drawn copy: ${r.km_drawn} km)`}</title>
               </rect>
               <text class="bar-value" x={xFor(r.km) + 8} y={y + 13}>
                 {r.km.toLocaleString('en-GB')}
@@ -139,34 +138,38 @@ const values = routes.map((r) => ({ label: `${r.id} · ${r.name}`, value: `${r.k
   </div>
 
   <div class="wrap">
-    <figure class="chart-frame" style="margin-top:44px">
+    <figure class="chart-frame map-figure" id="ev-map-figure">
       <div class="chart-head">
         <p class="chart-kicker">The same geometry, drawn</p>
-        <h2>{routes.length} routes across Europe, as mapped</h2>
+        <h2>{routes.length} routes across Europe, at the detail you ask for</h2>
+        <p class="lede map-lede">
+          Drag to pan. Use the buttons, or click the map once and scroll, to zoom. The line gains
+          detail as you go in, and the browser fetches a finer copy only when it is needed.
+        </p>
       </div>
       <div class="chart-body">
-        <svg
-          class="chart-svg"
-          viewBox={`0 0 ${MAP_W} ${MAP_H}`}
-          role="img"
-          aria-label={`Map of Europe with ${routes.length} EuroVelo routes drawn from OpenStreetMap geometry.`}
+        <div
+          class="ev-map"
+          id="ev-map"
+          tabindex="0"
+          role="application"
+          aria-label={`Zoomable map of ${routes.length} EuroVelo routes. Drag to pan, plus and minus to zoom, arrow keys to pan, zero to reset.`}
         >
-          <rect x="0" y="0" width={MAP_W} height={MAP_H} fill="#eef2f5" />
-          <path d={landPath} fill="#e2ded3" stroke="#c9c4b6" stroke-width="0.7" />
-          {linePaths.map((l) => (
-            <path d={l.d} fill="none" stroke={l.colour} stroke-width="1.5" stroke-linecap="round" opacity="0.85">
-              <title>{l.id}</title>
-            </path>
-          ))}
-          <text x={MAP_W - 16} y={MAP_H - 14} text-anchor="end" font-size="10" fill="#7b776c">
-            Coastlines: Natural Earth 1:110m (public domain) · Routes: OpenStreetMap, ODbL
-          </text>
-        </svg>
-        <ul class="ev-legend">
+          <canvas id="ev-canvas" role="img" aria-label={`Map of Europe with ${routes.length} EuroVelo routes drawn from OpenStreetMap geometry.`}></canvas>
+          <script type="application/json" id="ev-land" set:html={JSON.stringify(land)} />
+          <div class="ev-zoom" aria-hidden="true">
+            <button type="button" data-zoom="in" title="Zoom in">+</button>
+            <button type="button" data-zoom="out" title="Zoom out">−</button>
+            <button type="button" data-zoom="reset" title="Whole network">⌂</button>
+          </div>
+          <p class="ev-status" id="ev-status">Loading the routes…</p>
+          <div class="ev-tip" id="ev-tip" hidden></div>
+        </div>
+                  <ul class="ev-legend" id="ev-legend">
           {routes.map((r, i) => (
-            <li>
+            <li data-route={r.route} data-colour={colours[i]}>
               <span style={`background:${colours[i]}`} />
-              {r.id}
+              {r.route}
             </li>
           ))}
         </ul>
@@ -177,13 +180,24 @@ const values = routes.map((r) => ({ label: `${r.id} · ${r.name}`, value: `${r.k
           <b>Data</b> = 2026-12-09
         </p>
         <p class="meta">
-          <b>Method:</b> equirectangular projection over 25° W–45° E, 34°–71° N, with the longitude
-          scale corrected at the mid-latitude. Every line is a member way of a route relation; nothing
-          is smoothed or redrawn. Colour is per route and repeats only where two routes share a road —
-          the later line is drawn on top.
+          <b>Method:</b> Web Mercator. Each member way is copied, not redrawn, and joined to its
+          neighbours at shared nodes. Five drawing levels are prepared once (2 km, 600 m, 200 m, 60 m,
+          15 m); the page loads 2 km first and swaps up as you zoom, so a continental view draws about
+          a tenth of the detail a street view does. Colour is per route and repeats only where two
+          routes share a road. Coastlines: Natural Earth 1:110m (public domain).
         </p>
       </figcaption>
     </figure>
+  </div>
+
+  <div class="wrap">
+    <a class="climb-link" href="/charts/eurovelo-climb/">
+      <span class="num">CH-024</span>
+      <span class="climb-text">
+        <strong>How much does each route climb per kilometre?</strong>
+        <span>Length is not effort. The same routes, measured against a free digital elevation model. →</span>
+      </span>
+    </a>
   </div>
 
   <section class="why">
@@ -197,13 +211,14 @@ const values = routes.map((r) => ({ label: `${r.id} · ${r.name}`, value: `${r.k
         <p>
           The long routes are the ones that cross the continent: EV6 from the Atlantic to the Black
           Sea, EV1 down the Atlantic coast, EV15 along the Rhine. The short ones are national or
-          regional: EV12 through the North Sea countries, EV13 along the Iron Curtain.
+          regional: EV12 through the North Sea countries, EV13 along the Iron Curtain. Zoom in and the
+          line follows one road at a time, because the detail is the road.
         </p>
         <h3>What it cannot show yet</h3>
         <p>
-          Development status — how much of each route is built, on quiet roads or still a proposal —
-          is published by the European Cyclists' Federation, not by OSM. It is the missing half of
-          this chart, and the next fetch.
+          Development status, meaning how much of each route is built, on quiet roads or still a
+          proposal, is published by the European Cyclists' Federation, not by OSM. It is the missing
+          half of this chart.
         </p>
         <h3>Why copy, not replot</h3>
         <p>
@@ -228,6 +243,112 @@ const values = routes.map((r) => ({ label: `${r.id} · ${r.name}`, value: `${r.k
       font-weight: 600;
       fill: var(--ink);
     }
+    .climb-link {
+      display: flex;
+      gap: 16px;
+      align-items: baseline;
+      margin-top: 22px;
+      padding: 18px 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--panel, #fff);
+    }
+    .climb-link:hover {
+      border-color: var(--ink);
+    }
+    .climb-link .num {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+    }
+    .climb-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .climb-text strong {
+      font-size: 17px;
+    }
+    .climb-text span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .map-figure {
+      margin-top: 44px;
+    }
+    .map-lede {
+      margin-top: 10px;
+      font-size: 15px;
+      max-width: 62ch;
+    }
+    .ev-map {
+      position: relative;
+      height: clamp(420px, 66vh, 720px);
+      background: #eef2f5;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+      outline: none;
+    }
+    .ev-map:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--ink);
+    }
+    .ev-map.dragging {
+      cursor: grabbing;
+    }
+    .ev-map canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .ev-zoom {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ev-zoom button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line, #d5d0c4);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .ev-zoom button:hover {
+      background: #fff;
+    }
+    .ev-status {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      margin: 0;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #55524a;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+    .ev-tip {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(29, 29, 31, 0.92);
+      color: #fff;
+      font-size: 12px;
+      pointer-events: none;
+    }
     .ev-legend {
       display: flex;
       flex-wrap: wrap;
@@ -249,4 +370,499 @@ const values = routes.map((r) => ({ label: `${r.id} · ${r.name}`, value: `${r.k
       display: inline-block;
     }
   </style>
+
+  <script>
+    // A canvas map with its own pan/zoom. Five geometry levels, fetched as needed.
+    type Line = {
+      pts: Float32Array; // lon, lat interleaved
+      minLon: number;
+      maxLon: number;
+      minLat: number;
+      maxLat: number;
+    };
+    type Route = {
+      id: string;
+      colour: string;
+      lines: Line[];
+      minLon: number;
+      maxLon: number;
+      minLat: number;
+      maxLat: number;
+    };
+    type Level = { tol: number; routes: Map<string, Route> };
+
+    const wrap = document.getElementById('ev-map') as HTMLElement | null;
+    const canvas = document.getElementById('ev-canvas') as HTMLCanvasElement | null;
+    const statusEl = document.getElementById('ev-status');
+    const tipEl = document.getElementById('ev-tip');
+    if (!wrap || !canvas || !statusEl) throw new Error('map missing');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('no 2d context');
+
+    const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+    const STATIC_LEVELS = [2000, 600, 200];
+    const DETAIL_LEVELS = [60, 15];
+    const legend = document.getElementById('ev-legend');
+    const COLOURS = new Map(
+      Array.from(legend?.querySelectorAll<HTMLElement>('li') ?? []).map((li) => [
+        li.dataset.route ?? '',
+        li.dataset.colour ?? '#555',
+      ]),
+    );
+
+    const levels: (Level | null)[] = [null, null, null, null, null];
+    const detail: Map<string, Route>[] = [new Map(), new Map()];
+    const detailLoading = new Set<string>();
+    const loading: (Promise<void> | null)[] = [null, null, null];
+
+    function decode(buf: ArrayBuffer): Level {
+      const dv = new DataView(buf);
+      if (String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3)) !== 'EVB1') {
+        throw new Error('bad geometry payload');
+      }
+      const tol = dv.getUint16(5, true);
+      const routeCount = dv.getUint16(7, true);
+      let i = 9;
+      const routes = new Map<string, Route>();
+      const zig = (n: number) => (n % 2 === 0 ? n / 2 : -(n + 1) / 2);
+      const read = () => {
+        let shift = 0;
+        let value = 0;
+        for (;;) {
+          const b = dv.getUint8(i++);
+          value += (b & 0x7f) * Math.pow(2, shift);
+          if ((b & 0x80) === 0) break;
+          shift += 7;
+        }
+        return value;
+      };
+      for (let r = 0; r < routeCount; r++) {
+        const idLen = dv.getUint8(i++);
+        let id = '';
+        for (let k = 0; k < idLen; k++) id += String.fromCharCode(dv.getUint8(i++));
+        const lineCount = dv.getUint16(i, true);
+        i += 2;
+        const lines: Line[] = [];
+        let rMinLon = Infinity;
+        let rMaxLon = -Infinity;
+        let rMinLat = Infinity;
+        let rMaxLat = -Infinity;
+        for (let l = 0; l < lineCount; l++) {
+          const count = dv.getUint32(i, true);
+          i += 4;
+          const pts = new Float64Array(count * 2);
+          let lat = 0;
+          let lon = 0;
+          let minLon = Infinity;
+          let maxLon = -Infinity;
+          let minLat = Infinity;
+          let maxLat = -Infinity;
+          for (let p = 0; p < count; p++) {
+            lat += zig(read());
+            lon += zig(read());
+            // Store Web Mercator x/y, the same space the land rings and the view use.
+            const [mx, my] = merc(lat / 1e5, lon / 1e5);
+            pts[p * 2] = mx;
+            pts[p * 2 + 1] = my;
+            if (mx < minLon) minLon = mx;
+            if (mx > maxLon) maxLon = mx;
+            if (my < minLat) minLat = my;
+            if (my > maxLat) maxLat = my;
+          }
+          lines.push({ pts, minLon, maxLon, minLat, maxLat });
+          rMinLon = Math.min(rMinLon, minLon);
+          rMaxLon = Math.max(rMaxLon, maxLon);
+          rMinLat = Math.min(rMinLat, minLat);
+          rMaxLat = Math.max(rMaxLat, maxLat);
+        }
+        routes.set(id, {
+          id,
+          colour: COLOURS.get(id) ?? '#555',
+          lines,
+          minLon: rMinLon,
+          maxLon: rMaxLon,
+          minLat: rMinLat,
+          maxLat: rMaxLat,
+        });
+      }
+      return { tol, routes };
+    }
+
+    async function ensure(level: number) {
+      if (level > 2) return;
+      if (levels[level]) return;
+      if (loading[level]) return loading[level];
+      loading[level] = fetch(`${BASE}/data/eurovelo/routes-l${level}.bin`)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+        .then((buf) => {
+          levels[level] = decode(buf);
+        })
+        .catch(() => {
+          loading[level] = null;
+        });
+      return loading[level] ?? undefined;
+    }
+
+    async function ensureDetail(level: number, id: string) {
+      const bucket = level - 3;
+      if (!detail[bucket]) return;
+      if (detail[bucket].has(id)) return;
+      const key = `${level}:${id}`;
+      if (detailLoading.has(key)) return;
+      detailLoading.add(key);
+      try {
+        const r = await fetch(`${BASE}/data/eurovelo/l${level}/${id}.bin`);
+        if (!r.ok) return;
+        const data = decode(await r.arrayBuffer());
+        const route = data.routes.get(id);
+        if (route) {
+          detail[bucket].set(id, route);
+          requestDraw();
+        }
+      } finally {
+        detailLoading.delete(key);
+      }
+    }
+
+    /* ---- projection and view ---- */
+    const merc = (lat: number, lon: number): [number, number] => {
+      const s = Math.sin((lat * Math.PI) / 180);
+      return [(lon + 180) / 360, 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)];
+    };
+    const latAt = (y: number) => (2 * Math.atan(Math.exp((0.5 - y) * 2 * Math.PI)) - Math.PI / 2) * (180 / Math.PI);
+
+    const view = { z: 4.4, x: 0.5, y: 0.33 };
+    const size = () => ({ w: wrap.clientWidth, h: wrap.clientHeight });
+
+    function fit() {
+      const { w, h } = size();
+      const [x0, y0] = merc(71, -25);
+      const [x1, y1] = merc(34, 45);
+      const zx = Math.log2(w / ((x1 - x0) * 256));
+      const zy = Math.log2(h / ((y1 - y0) * 256));
+      view.z = Math.min(zx, zy) - 0.04;
+      view.x = (x0 + x1) / 2;
+      view.y = (y0 + y1) / 2;
+    }
+
+    /* ---- land, pre-projected ---- */
+    let landRings: { pts: Float32Array; box: [number, number, number, number] }[] = [];
+
+    const landDoc = JSON.parse(
+      document.getElementById('ev-land')?.textContent || '{"rings":[]}',
+    ) as { rings: number[][][] };
+    landRings = landDoc.rings
+      .map((ring) => {
+        const pts = new Float32Array(ring.length * 2);
+        let minX = Infinity;
+        let maxX = -Infinity;
+        let minY = Infinity;
+        let maxY = -Infinity;
+        ring.forEach(([lon, lat], i) => {
+          const [x, y] = merc(lat, lon);
+          pts[i * 2] = x;
+          pts[i * 2 + 1] = y;
+          minX = Math.min(minX, x);
+          maxX = Math.max(maxX, x);
+          minY = Math.min(minY, y);
+          maxY = Math.max(maxY, y);
+        });
+        return { pts, box: [minX, minY, maxX, maxY] as [number, number, number, number] };
+      })
+      .filter((r) => r.pts.length >= 6);
+
+    /* ---- rendering ---- */
+    let frame = 0;
+    let hoverId: string | null = null;
+    let dragging = false;
+
+    function requestDraw() {
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+
+    function levelFor(mpp: number) {
+      if (mpp > 1200) return 0;
+      if (mpp > 400) return 1;
+      if (mpp > 120) return 2;
+      if (mpp > 30) return 3;
+      return 4;
+    }
+
+    function draw() {
+      frame = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const { w, h } = size();
+      if (w === 0 || h === 0) return;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#eef2f5';
+      ctx.fillRect(0, 0, w, h);
+
+      const z = view.z;
+      const world = 256 * Math.pow(2, z);
+      const sx = (x: number) => (x - view.x) * world + w / 2;
+      const sy = (y: number) => (y - view.y) * world + h / 2;
+
+      // land
+      ctx.beginPath();
+      for (const ring of landRings) {
+        const [minX, minY, maxX, maxY] = ring.box;
+        if (sx(maxX) < -8 || sx(minX) > w + 8 || sy(maxY) < -8 || sy(minY) > h + 8) continue;
+        const p = ring.pts;
+        for (let i = 0; i < p.length; i += 2) {
+          const x = (p[i] - view.x) * world + w / 2;
+          const y = (p[i + 1] - view.y) * world + h / 2;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      }
+      ctx.fillStyle = '#e2ded3';
+      ctx.fill();
+      ctx.strokeStyle = '#c9c4b6';
+      ctx.lineWidth = 0.7;
+      ctx.stroke();
+
+      const mpp = (156543.03392 * Math.cos((latAt(view.y) * Math.PI) / 180)) / Math.pow(2, view.z);
+      const target = levelFor(mpp);
+      // While a drag is in flight one coarser level keeps the frame rate up.
+      const levelIndex = Math.min(4, dragging ? Math.max(0, target - 1) : target);
+      if (levelIndex <= 2 && !levels[levelIndex]) void ensure(levelIndex);
+      const base = levels[Math.min(levelIndex, 2)] ?? levels[0];
+      if (!base) {
+        statusEl.textContent = 'Loading the routes…';
+        return;
+      }
+
+      const pad = 30;
+      const inView = (line: Line) =>
+        sx(line.maxLon) > -pad && sx(line.minLon) < w + pad && sy(line.minLat) < h + pad && sy(line.maxLat) > -pad;
+
+      // At street zoom the fine copy of a route arrives per route; until then its
+      // 200 m line stands in, so the map never shows a hole.
+      const detailBucket = levelIndex === 3 ? 0 : levelIndex === 4 ? 1 : -1;
+      const routes = Array.from(base.routes.values());
+      for (const route of routes) {
+        // Only the routes in view are worth a finer download.
+        const onScreen =
+          sx(route.maxLon) > -120 && sx(route.minLon) < w + 120 && sy(route.minLat) < h + 120 && sy(route.maxLat) > -120;
+        if (detailBucket >= 0 && onScreen && !detail[detailBucket].has(route.id)) void ensureDetail(levelIndex, route.id);
+      }
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (const route of routes) {
+        const drawn = detailBucket >= 0 ? detail[detailBucket].get(route.id) ?? route : route;
+        const emphasis = hoverId === route.id;
+        ctx.strokeStyle = route.colour;
+        ctx.globalAlpha = emphasis ? 1 : 0.82;
+        ctx.lineWidth = emphasis ? 3.6 : z > 9 ? 2.6 : z > 6.5 ? 2.1 : 1.7;
+        for (const line of drawn.lines) {
+          if (!inView(line)) continue;
+          const p = line.pts;
+          ctx.beginPath();
+          for (let i = 0; i < p.length; i += 2) {
+            const x = (p[i] - view.x) * world + w / 2;
+            const y = (p[i + 1] - view.y) * world + h / 2;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      const tol = [2000, 600, 200, 60, 15][levelIndex];
+      const tolLabel = tol >= 1000 ? `${tol / 1000} km` : `${tol} m`;
+      const hovered = hoverId ? base.routes.get(hoverId) : null;
+      statusEl.textContent = hovered
+        ? `${hovered.id} · detail ${tolLabel}`
+        : `${routes.length} routes · detail ${tolLabel}`;
+    }
+
+    /* ---- interaction ---- */
+    const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+    function zoomAt(px: number, py: number, dz: number) {
+      const { w, h } = size();
+      const world = 256 * Math.pow(2, view.z);
+      const beforeX = view.x + (px - w / 2) / world;
+      const beforeY = view.y + (py - h / 2) / world;
+      view.z = clamp(view.z + dz, 3.1, 15.5);
+      const after = 256 * Math.pow(2, view.z);
+      view.x = beforeX - (px - w / 2) / after;
+      view.y = beforeY - (py - h / 2) / after;
+      requestDraw();
+    }
+
+    wrap.addEventListener('wheel', (e) => {
+      const active = e.ctrlKey || e.metaKey || document.activeElement === wrap;
+      if (!active) return; // the page keeps its scroll
+      e.preventDefault();
+      const rect = wrap.getBoundingClientRect();
+      zoomAt(e.clientX - rect.left, e.clientY - rect.top, -e.deltaY * 0.0022);
+    }, { passive: false });
+
+    const pointers = new Map<number, { x: number; y: number }>();
+    let pinch: { distance: number; cx: number; cy: number } | null = null;
+
+    wrap.addEventListener('pointerdown', (e) => {
+      wrap.focus({ preventScroll: true });
+      wrap.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      dragging = true;
+      wrap.classList.add('dragging');
+      if (pointers.size === 2) {
+        const [a, b] = Array.from(pointers.values());
+        pinch = {
+          distance: Math.hypot(a.x - b.x, a.y - b.y),
+          cx: (a.x + b.x) / 2,
+          cy: (a.y + b.y) / 2,
+        };
+      }
+      tipEl && (tipEl.hidden = true);
+    });
+
+    wrap.addEventListener('pointermove', (e) => {
+      const prev = pointers.get(e.pointerId);
+      if (!prev) return;
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2 && pinch) {
+        const [a, b] = Array.from(pointers.values());
+        const distance = Math.hypot(a.x - b.x, a.y - b.y);
+        const rect = wrap.getBoundingClientRect();
+        const cx = (a.x + b.x) / 2 - rect.left;
+        const cy = (a.y + b.y) / 2 - rect.top;
+        const world = 256 * Math.pow(2, view.z);
+        view.x -= (cx - (pinch.cx - rect.left)) / world;
+        view.y -= (cy - (pinch.cy - rect.top)) / world;
+        zoomAt(cx, cy, Math.log2(distance / pinch.distance));
+        pinch = { distance, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+        return;
+      }
+      const { w, h } = size();
+      const world = 256 * Math.pow(2, view.z);
+      view.x -= dx / world;
+      view.y -= dy / world;
+      requestDraw();
+    });
+
+    const release = (e: PointerEvent) => {
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) pinch = null;
+      if (pointers.size === 0) {
+        dragging = false;
+        wrap.classList.remove('dragging');
+        requestDraw();
+      }
+    };
+    wrap.addEventListener('pointerup', release);
+    wrap.addEventListener('pointercancel', release);
+
+    wrap.addEventListener('dblclick', (e) => {
+      const rect = wrap.getBoundingClientRect();
+      zoomAt(e.clientX - rect.left, e.clientY - rect.top, 1);
+    });
+
+    wrap.addEventListener('keydown', (e) => {
+      const { w, h } = size();
+      const step = 70;
+      const world = 256 * Math.pow(2, view.z);
+      if (e.key === '+' || e.key === '=') zoomAt(w / 2, h / 2, 0.7);
+      else if (e.key === '-' || e.key === '_') zoomAt(w / 2, h / 2, -0.7);
+      else if (e.key === '0') {
+        fit();
+        requestDraw();
+      } else if (e.key === 'ArrowLeft') view.x -= step / world;
+      else if (e.key === 'ArrowRight') view.x += step / world;
+      else if (e.key === 'ArrowUp') view.y -= step / world;
+      else if (e.key === 'ArrowDown') view.y += step / world;
+      else return;
+      e.preventDefault();
+      requestDraw();
+    });
+
+    wrap.querySelectorAll('[data-zoom]').forEach((button) => {
+      button.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const action = (button as HTMLElement).dataset.zoom;
+        const { w, h } = size();
+        if (action === 'in') zoomAt(w / 2, h / 2, 0.8);
+        else if (action === 'out') zoomAt(w / 2, h / 2, -0.8);
+        else {
+          fit();
+          requestDraw();
+        }
+      });
+    });
+
+    // Hover: nearest line within 7 px, tested every few points, at most 15 times a second.
+    let hoverAt = 0;
+    wrap.addEventListener('pointermove', (e) => {
+      if (dragging) return;
+      const now = performance.now();
+      if (now - hoverAt < 66) return;
+      hoverAt = now;
+      const rect = wrap.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const { w, h } = size();
+      const world = 256 * Math.pow(2, view.z);
+      const mpp = (156543.03392 * Math.cos((latAt(view.y) * Math.PI) / 180)) / Math.pow(2, view.z);
+      const base = levels[Math.min(levelFor(mpp), 2)] ?? levels[0];
+      if (!base) return;
+      let best: string | null = null;
+      let bestD = 7 * 7;
+      for (const route of base.routes.values()) {
+        for (const line of route.lines) {
+          if (mx < (line.minLon - view.x) * world + w / 2 - 8) continue;
+          if (mx > (line.maxLon - view.x) * world + w / 2 + 8) continue;
+          if (my < (line.minLat - view.y) * world + h / 2 - 12) continue;
+          if (my > (line.maxLat - view.y) * world + h / 2 + 12) continue;
+          const p = line.pts;
+          for (let i = 0; i < p.length; i += 6) {
+            const x = (p[i] - view.x) * world + w / 2;
+            const y = (p[i + 1] - view.y) * world + h / 2;
+            const d = (x - mx) * (x - mx) + (y - my) * (y - my);
+            if (d < bestD) {
+              bestD = d;
+              best = route.id;
+            }
+          }
+        }
+      }
+      if (best !== hoverId) {
+        hoverId = best;
+        requestDraw();
+      }
+      if (tipEl) {
+        tipEl.hidden = !best;
+        if (best) tipEl.textContent = best;
+      }
+    });
+
+    wrap.addEventListener('pointerleave', () => {
+      if (hoverId) {
+        hoverId = null;
+        requestDraw();
+      }
+      if (tipEl) tipEl.hidden = true;
+    });
+
+    new ResizeObserver(() => requestDraw()).observe(wrap);
+
+    /* ---- start ---- */
+    fit();
+    requestDraw();
+    ensure(0).then(() => {
+      requestDraw();
+      const idle = (window as any).requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 200));
+      idle(() => ensure(1));
+      idle(() => ensure(2));
+    });
+  </script>
 </Base>

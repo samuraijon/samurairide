@@ -1,0 +1,53 @@
+{
+  "id": "DT-032",
+  "name": "Team kit atlas",
+  "path": "data/derived/kit-atlas.csv",
+  "source_id": "SRC-021",
+  "licence": "CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence",
+  "recipe": "scripts/kit_census.py",
+  "inputs": [
+    {
+      "id": "SRC-021",
+      "path": "https://commons.wikimedia.org/wiki/Category:Cycling_kit_templates"
+    },
+    {
+      "id": "SRC-021",
+      "path": "https://en.wikipedia.org/wiki/Category:UCI_WorldTeams"
+    },
+    {
+      "id": "SRC-021",
+      "path": "https://nl.wikipedia.org/wiki/Categorie:Wielerploeg"
+    },
+    {
+      "id": "SRC-021",
+      "path": "https://de.wikipedia.org/wiki/Kategorie:Radsportteam"
+    },
+    {
+      "id": "SRC-021",
+      "path": "https://fr.wikipedia.org/wiki/Cat%C3%A9gorie:%C3%89quipe_cycliste"
+    },
+    {
+      "id": "SRC-021",
+      "path": "https://it.wikipedia.org/wiki/Categoria:Squadre_ciclistiche"
+    },
+    {
+      "id": "SRC-021",
+      "path": "https://es.wikipedia.org/wiki/Categor%C3%ADa:Equipos_ciclistas"
+    }
+  ],
+  "generated": "2026-12-09",
+  "rules": [
+    "a colour is the largest area of a free-licensed jersey graphic, or a template hex, never both added together",
+    "a manufacturer is recorded only where a team infobox states it, and is left blank otherwise",
+    "naming partners are the words of the team name, not a sponsor statement",
+    "one row per team and season"
+  ],
+  "output_sha256": "4b43536000b41d96b6c8298722b25cae76062c67f5de5a3b1eba1f1ac672cfa6",
+  "rows": 307,
+  "teams": 251,
+  "seasons": 39,
+  "with_manufacturer": 66,
+  "with_season": 165,
+  "retrieved": "2026-12-09",
+  "note": "Colour is the largest area of the free-licensed jersey graphic, measured on the file itself, or the body hex stated by a team infobox; the two are never added together. Team and season come from the file name or the infobox season field. Manufacturer, country and status come from the team infobox and are left blank when no page matched. Name parts are the words of the team name, not a sponsor statement. No colour, maker or sponsor is inferred."
+}

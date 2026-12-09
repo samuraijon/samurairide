@@ -2,6 +2,22 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 31 — 2026-12-09
+
+**The EuroVelo map moves, and the routes get terrain.** `CH-021` no longer puts 461,963 coordinates
+into one SVG: the drawing now lives on a canvas and the geometry arrives in five levels of detail
+(2 km, 600 m, 200 m, 60 m, 15 m). The page loads the 2 km copy first, swaps up as you zoom, and fetches
+the 60 m and 15 m copies one route at a time, only for routes in view. Member ways are joined into
+chains at shared nodes before simplification, which cut the drawing payload from 13 MB to 2.1 MB and
+removed half a million DOM coordinates from a page that stuttered when scrolled. The map has drag,
+wheel zoom at the cursor, pinch, and keys; scroll still belongs to the page until the map is clicked.
+`DT-033` and `CH-024` add the hilliness that length hides: each route is sampled every 400 m against
+the Mapzen terrain tiles (SRTM, GMTED2010 and national models, free with attribution), with a 10 m
+hysteresis, so the figure is a stated lower bound. EV8 climbs 9.5 m per km and EV10 1.1 m per km; the
+network climbs 399,612 m in total. `CH-025` grows from 206 to 307 team-seasons across 251 teams: every
+free-licensed jersey drawing in the Commons kit category, plus the kit each UCI team infobox states as
+template hex, with 66 rows naming a bicycle maker.
+
 ## rev 30 — 2026-12-09
 
 **Three layers that were missing.** `DT-029` rebuilds the EuroVelo network from OpenStreetMap route

@@ -22,5 +22,55 @@
     "drawn copy simplified to 300 m per member way; km_drawn is 1-6% shorter and stored per row",
     "Overpass returned HTTP 502 under load, so geometry came from the OSM main API relation endpoint"
   ],
-  "retrieved": "2026-12-09"
+  "retrieved": "2026-12-09",
+  "draw_levels_m": [
+    2000,
+    600,
+    200,
+    60,
+    15
+  ],
+  "draw_payload": [
+    {
+      "level": 0,
+      "tolerance_m": 2000,
+      "path": "public/data/eurovelo/routes-l0.bin",
+      "bytes": 123422,
+      "sha256": "48bdf99fe99ace0b25ac31f4f2c72213307d36b576576ffcb833c9436b625cf6",
+      "files": 1
+    },
+    {
+      "level": 1,
+      "tolerance_m": 600,
+      "path": "public/data/eurovelo/routes-l1.bin",
+      "bytes": 169147,
+      "sha256": "eab950bfc3edf168a5ed1d1f30ae1448687e4106b7acd3f3608579e3d8b22e46",
+      "files": 1
+    },
+    {
+      "level": 2,
+      "tolerance_m": 200,
+      "path": "public/data/eurovelo/routes-l2.bin",
+      "bytes": 277951,
+      "sha256": "0df431799520203eb503d0585da2d8ad24aeeb9bc75b5a8220a30acb8f45a53c",
+      "files": 1
+    },
+    {
+      "level": 3,
+      "tolerance_m": 60,
+      "path": "public/data/eurovelo/l3/",
+      "bytes": 524774,
+      "sha256": "34bf497b1db04eb2a5153452019896ff21e9384f7ed1dfc167a7307911179c85",
+      "files": 17
+    },
+    {
+      "level": 4,
+      "tolerance_m": 15,
+      "path": "public/data/eurovelo/l4/",
+      "bytes": 1007523,
+      "sha256": "956bff9d403df33f3b035b30df211fce8d8c6d05c15d8bfa12c4f4cf2a648bfc",
+      "files": 17
+    }
+  ],
+  "note": "Full geometry measured; member ways are joined into chains at shared nodes and drawn at five tolerances (2 km, 600 m, 200 m, 60 m, 15 m) for the canvas map. The measurement uses the unsimplified line. Raw Overpass JSON is in data/raw/osm-eurovelo (gitignored)."
 }

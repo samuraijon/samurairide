@@ -1,0 +1,21 @@
+{
+  "id": "DT-033",
+  "name": "EuroVelo terrain profile",
+  "source_id": "SRC-022",
+  "licence": "free use with attribution (SRTM, GMTED2010 and national models, via Mapzen Terrain Tiles)",
+  "retrieved": "2026-12-09",
+  "rows": 17,
+  "recipe": "scripts/eurovelo_terrain.py",
+  "inputs": [
+    "data/raw/osm-eurovelo",
+    "data/derived/eurovelo-routes.csv",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/"
+  ],
+  "output_sha256": "2cc2466878e1f4274b5f6bfebc90715127a63d05f084f29c803ff86df56c4210",
+  "script": "scripts/eurovelo_terrain.py",
+  "note": "Lower bound on climbing: 400 m sampling and 10 m hysteresis both remove small climbs. Coastline and border areas mix DEM sources. Raw tiles are in data/raw/dem-terrarium (gitignored).",
+  "path": "data/derived/eurovelo-terrain.csv",
+  "rules": "R3",
+  "generated": "2026-12-09",
+  "method": "Each route's OSM member ways are joined at shared nodes and sampled every 400 m; elevation is read from Mapzen Terrain Tiles (terrarium, zoom 9, about 180 m per pixel). Ascent and descent use a 10 m hysteresis. Ascent per km divides by the measured OSM length in DT-029."
+}

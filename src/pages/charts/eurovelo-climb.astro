@@ -1,0 +1,167 @@
+---
+import fs from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+
+// CH-024: the hilliness that route length hides. Ascent per kilometre from a free
+// DEM, on the same routes as CH-021. A lower bound, stated as one.
+
+const rows = fs
+  .readFileSync('data/derived/eurovelo-terrain.csv', 'utf8')
+  .trim()
+  .split(/\r?\n/)
+  .slice(1)
+  .map((line) => {
+    const [route, km, , ascent, , , max, perKm] = line.split(',');
+    return { route, km: Number(km), ascent: Number(ascent), max: Number(max), perKm: Number(perKm) };
+  });
+
+const climb = [...rows].sort((a, b) => b.perKm - a.perKm);
+const total = rows.reduce((s, r) => s + r.ascent, 0);
+const flattest = climb[climb.length - 1];
+const hilly = climb[0];
+const highest = [...rows].sort((a, b) => b.max - a.max)[0];
+const longest = [...rows].sort((a, b) => b.km - a.km)[0];
+
+const W = 960;
+const plotL = 132;
+const plotR = 908;
+const top = 74;
+const rowH = 30;
+const H = top + climb.length * rowH + 88;
+const xMax = Math.ceil(hilly.perKm / 100) * 100;
+const xFor = (v: number) => plotL + (v / xMax) * (plotR - plotL);
+const ticks = Array.from({ length: 5 }, (_, i) => (i * xMax) / 4);
+
+// The same colour per route as the map on CH-021.
+const order = [...rows].sort((a, b) => b.km - a.km).map((r) => r.route);
+const colourOf = new Map(order.map((id, i) => [id, `hsl(${Math.round((i * 360) / order.length)} 62% 45%)`]));
+
+const values = climb.map((r) => ({
+  label: `${r.route} · ${r.km.toLocaleString('en-GB')} km`,
+  value: `${r.perKm} m/km (${r.ascent.toLocaleString('en-GB')} m, high point ${r.max} m)`,
+}));
+---
+
+<Base
+  title="How much each EuroVelo route climbs"
+  description="Climbing per kilometre for the 17 EuroVelo routes, measured from the OpenStreetMap lines against a free digital elevation model."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-024 · Places, routes &amp; touring</p>
+      <h1>A flat route and an Alpine route can be the same length.</h1>
+      <p class="lede">
+        The {rows.length} EuroVelo routes climb {total.toLocaleString('en-GB')} m in total, from{' '}
+        {flattest.perKm} m per km on {flattest.route} to {hilly.perKm} m per km on {hilly.route}.
+        The highest sampled ground is {highest.max.toLocaleString('en-GB')} m on {highest.route};
+        the longest route, {longest.route} at {Math.round(longest.km).toLocaleString('en-GB')} km,
+        is not the hilliest.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-024"
+      data-dt="DT-033"
+      data-source-id="SRC-022"
+      data-licence="free use with attribution"
+      data-n={climb.length}
+      kicker={`${climb.length} routes · ${total.toLocaleString('en-GB')} m of climbing in total`}
+      title="Climbing per kilometre, from the terrain"
+      source="Mapzen Terrain Tiles on AWS Open Data, built from SRTM, GMTED2010 and national elevation models, read 2026-12-09"
+      sourceUrl="https://registry.opendata.aws/terrain-tiles/"
+      licence="free use with attribution"
+      n={climb.length}
+      method={`Each route's OpenStreetMap member ways are joined at shared nodes, sampled every 400 m, and the elevation is read from the terrarium tile at that point (zoom 9, about 180 m per pixel). Sea pixels carry bathymetry and are floored at 0 m. Ascent and descent are summed with a 10 m hysteresis: a change smaller than 10 m is treated as noise, so a climb counts once it has gained 10 m above the last turning point. Climbing per kilometre divides total ascent by the measured OSM length in DT-029.`}
+      dataDate="2026-12-09"
+      caveat={`<b>This is a lower bound on climbing.</b> Two choices remove small hills: sampling every 400 m and the 10 m hysteresis. A route with many short rollers reads lower than a bike computer that sums every metre. Elevation pixels are about 180 m wide, and the tiles mix several national models at borders. Highest point is the highest sampled pixel, not a surveyed summit. The routes are the mapped OSM network, not the official EuroVelo line.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Climbing per kilometre of the ${climb.length} EuroVelo routes, from ${flattest.perKm} to ${hilly.perKm} metres per kilometre.`}
+      >
+        <text class="axis-title" x={plotL} y={top - 34} text-anchor="start">Route</text>
+        {ticks.map((t) => (
+          <g>
+            <line class="grid" x1={xFor(t)} x2={xFor(t)} y1={top - 16} y2={top + climb.length * rowH - 10} />
+            <text x={xFor(t)} y={top + climb.length * rowH + 18} text-anchor="middle">
+              {Math.round(t)}
+            </text>
+          </g>
+        ))}
+        <text class="axis-title" x={(plotL + plotR) / 2} y={top + climb.length * rowH + 56} text-anchor="middle">
+          Climbing (m per km, from the terrain)
+        </text>
+        {climb.map((r, i) => {
+          const y = top + i * rowH;
+          return (
+            <g>
+              <text x={plotL - 12} y={y + 13} text-anchor="end">{r.route}</text>
+              <rect
+                x={plotL}
+                y={y + 1}
+                width={Math.max(2, xFor(r.perKm) - plotL)}
+                height="17"
+                fill={colourOf.get(r.route)}
+                rx="2"
+              >
+                <title>{`${r.route}: ${r.perKm} m per km, ${r.ascent} m of climbing, highest point ${r.max} m`}</title>
+              </rect>
+              <text class="bar-value" x={xFor(r.perKm) + 8} y={y + 14}>
+                {r.perKm}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Length is not effort</h2>
+      </div>
+      <div class="prose">
+        <h3>What the chart shows</h3>
+        <p>
+          EV10 along the Baltic coast climbs about {flattest.perKm.toFixed(1)} m per km. EV8 along
+          the Mediterranean climbs about {hilly.perKm.toFixed(1)} m per km, and EV13 along the Iron
+          Curtain is close behind. The order is the terrain, not the distance.
+        </p>
+        <h3>What it cannot show</h3>
+        <p>
+          Surface, traffic, wind and season all matter more to a rider than a mean gradient, and none
+          of them is here. Nor is the official EuroVelo line: this is the mapped OpenStreetMap route,
+          which includes variants and spurs.
+        </p>
+        <h3>How to read it with the map</h3>
+        <p>
+          The colours are the same on both charts. Open the <a href="/charts/eurovelo/">network map</a>{' '}
+          and zoom into a route to see where the climbing sits.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Back</span>
+      <a href="/charts/eurovelo/">The EuroVelo network map →</a>
+    </div>
+  </div>
+
+  <style>
+    .bar-value {
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+  </style>
+</Base>
