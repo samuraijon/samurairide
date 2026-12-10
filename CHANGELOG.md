@@ -2,6 +2,25 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 48 — 2026-12-10
+
+**One spacing scale, and a full-bleed hero.** Margins, paddings and gaps now come from a nine-step
+scale (`--s1`…`--s9`) in `:root`, with one gutter (32 px desktop, 20 px at 620 px) and one column
+(1120 px). Section padding, page heads, cards, chart frames, the why panel and the next strip all use
+it, so the page has one rhythm instead of a dozen hand-set values.
+
+The chart frame keeps its wide drawing, but `--frame-pad` now uses the same gutter and column as the
+text, so the heading, caption and key numbers sit on the page title's line — 188 px at 1512 px wide.
+The key numbers block also got its missing side padding below 900 px.
+
+The home page opens with a full-bleed photograph behind the title, lede and credit: 78 vh tall, two
+shade layers, and the same 10% parallax drift as the branch bands.
+
+Audit finds fixed in this pass: dead `.q-grid` styles removed; `/charts/` no longer says "Release 1
+is deliberately small" with 41 charts built. Open: `rider.jpg` is a byte-identical copy of
+`hero.jpg`, so the Rider branch shows the wrong photograph. The rule and the full audit table are in
+`docs/design/spacing.md`.
+
 ## rev 47 — 2026-12-10
 
 **Key numbers in view, questions out of the page.** Every chart page now carries a visible

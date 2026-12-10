@@ -14,8 +14,17 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
   title="Cycling, measured"
   description="A handbook of cycling in numbers. Eight branches, every figure traceable to a licensed source, a stated sample and a method."
 >
-  <section class="hero">
-    <div class="wrap">
+  <section class="hero-home">
+    <img
+      class="hero-home-img"
+      src="/images/branches/hero.jpg"
+      alt="A road race peloton on a town circuit"
+      data-parallax
+      width="1467"
+      height="1100"
+    />
+    <div class="hero-home-shade" aria-hidden="true"></div>
+    <div class="wrap hero-home-inner">
       <p class="eyebrow">A handbook of cycling, in numbers</p>
       <h1>Cycling,<br /><em>measured.</em></h1>
       <p class="lede">
@@ -24,23 +33,13 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
         the method are on it too. Pick a branch and start reading.
       </p>
       {heroCredit && (
-        <figure class="home-figure">
-          <div class="home-figure-img">
-            <img
-              src="/images/branches/hero.jpg"
-              alt="A road race peloton on a town circuit"
-              data-parallax
-              width="1120"
-              height="540"
-            />
-          </div>
-          <figcaption>
-            <a href={heroCredit[4]}>
-              {heroCredit[1].replace(/^File:/, '').replace(/\.(jpg|jpeg|png)$/i, '')}
-            </a>{' '}
-            · {heroCredit[3]} · Wikimedia Commons
-          </figcaption>
-        </figure>
+        <p class="hero-home-credit">
+          Photograph:{' '}
+          <a href={heroCredit[4]}>
+            {heroCredit[1].replace(/^File:/, '').replace(/\.(jpg|jpeg|png)$/i, '')}
+          </a>{' '}
+          · {heroCredit[3]} · Wikimedia Commons
+        </p>
       )}
     </div>
   </section>
@@ -94,42 +93,79 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
 </Base>
 
 <style>
-  .home-figure { margin: 40px 0 0; }
-  .home-figure-img {
+  /* The hero is a full-bleed photograph behind the title. The shade keeps the
+     white text readable at every crop, and the image is 120% tall so the
+     parallax drift never shows an edge. */
+  .hero-home {
     position: relative;
-    width: 100%;
-    height: clamp(300px, 42vw, 540px);
+    display: flex;
+    min-height: clamp(560px, 78vh, 820px);
     overflow: hidden;
-    border-radius: 24px;
-    background: #2a1550;
+    isolation: isolate;
+    background: #241046;
   }
-  .home-figure-img img {
+  .hero-home-img {
     position: absolute;
     left: 0;
-    top: -18%;
+    top: -10%;
     width: 100%;
-    height: 136%;
+    height: 120%;
     object-fit: cover;
     object-position: center 42%;
     display: block;
   }
-
-  .home-figure figcaption {
-    font-size: 11.5px;
-    color: var(--dim);
-    padding-top: 10px;
+  .hero-home-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(18, 8, 40, 0.55) 0%, rgba(18, 8, 40, 0.18) 34%, rgba(18, 8, 40, 0.78) 100%),
+      linear-gradient(100deg, rgba(122, 44, 240, 0.42) 0%, rgba(230, 0, 143, 0.12) 52%, rgba(0, 184, 217, 0.28) 100%);
   }
+  .hero-home-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-block: var(--s8) var(--s6);
+    color: #fff;
+  }
+  .hero-home .eyebrow {
+    color: #ffd3ee;
+    margin-bottom: var(--s3);
+  }
+  .hero-home h1 {
+    color: #fff;
+    background: none;
+    -webkit-text-fill-color: #fff;
+    font-size: clamp(3rem, 8vw, 6.4rem);
+    letter-spacing: -0.045em;
+    max-width: 14ch;
+    text-shadow: 0 2px 30px rgba(10, 4, 28, 0.35);
+  }
+  .hero-home .lede {
+    margin: var(--s5) 0 0;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 56ch;
+  }
+  .hero-home-credit {
+    margin: var(--s7) 0 0;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .hero-home-credit a { color: rgba(255, 255, 255, 0.92); }
+
   .branch-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: var(--grid-gap);
   }
   .branch-tile {
     position: relative;
     display: flex;
     flex-direction: column;
     min-height: 210px;
-    padding: 22px 20px 20px;
+    padding: var(--s6);
     border: 1px solid var(--line-soft);
     border-radius: 20px;
     background: var(--panel);
@@ -144,8 +180,8 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
   }
   .branch-thumb {
     display: block;
-    width: calc(100% + 40px);
-    margin: -22px -20px 16px;
+    width: calc(100% + 48px);
+    margin: calc(-1 * var(--s6)) calc(-1 * var(--s6)) var(--s4);
     height: 118px;
     object-fit: cover;
     border-radius: 19px 19px 0 0;

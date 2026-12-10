@@ -25,7 +25,11 @@
 
 ## Next — in order
 
-0. **Key numbers, question first.** Every chart page now shows a **Key numbers** block and no
+0. **Space and edges.** A full audit of margins, alignment and clear space is written down in
+   `docs/design/spacing.md`: a nine-step scale in `:root`, one gutter, one column, one vertical
+   rhythm, and the chart frame on the same 188 px line as the page title. The home page now carries
+   a full-bleed hero photograph. One open item: `rider.jpg` duplicates `hero.jpg`.
+0b. **Key numbers, question first.** Every chart page now shows a **Key numbers** block and no
    longer ends with a question bank (rev 47). The questions moved where they belong: to the plan of
    what to build next, `docs/plans/key-numbers-questions.md` — 8 questions per branch, each with the
    number that answers it and a status (`CH-xxx`, *held*, *needs*). The first three builds are
