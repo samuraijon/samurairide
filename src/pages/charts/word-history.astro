@@ -1,0 +1,244 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/ngram-cycling.json';
+import { linear, linePath } from '../../lib/svg';
+
+interface Term {
+  term: string;
+  values: number[];
+  peak: number;
+  peakYear: number;
+}
+
+const terms = payload.terms as string[];
+const years = payload.years as { start: number; end: number; points: number };
+const series = payload.series as Record<string, number[]>;
+const cross = payload.crossovers as {
+  bike_above_bicycle: { first_year_above: number };
+  cyclist_above_bicyclist: { first_year_above: number };
+};
+const n = terms.length;
+const yearList = Array.from({ length: years.points }, (_, i) => years.start + i);
+
+const machine = ['bicycle', 'bike', 'velocipede'];
+const people = ['cycling', 'bicycling', 'cyclist', 'bicyclist'];
+
+const COLOURS: Record<string, string> = {
+  bicycle: '#7a2cf0',
+  bike: '#ff7a1a',
+  velocipede: '#a49bc4',
+  cycling: '#e6008f',
+  bicycling: '#00a7c4',
+  cyclist: '#1e6bff',
+  bicyclist: '#0aa66b',
+};
+
+const rowsOf = (list: string[]): Term[] =>
+  list.map((term) => {
+    const values = series[term];
+    const peak = Math.max(...values);
+    return { term, values, peak, peakYear: years.start + values.indexOf(peak) };
+  });
+
+const machineRows = rowsOf(machine);
+const peopleRows = rowsOf(people);
+
+const W = 1000;
+const top = 96;
+const bottom = 486;
+const leftA = 76;
+const rightA = 452;
+const leftB = 556;
+const rightB = 932;
+
+const xA = linear(years.start, years.end, leftA, rightA);
+const xB = linear(years.start, years.end, leftB, rightB);
+const yA = linear(0, 12, bottom, top);
+const yB = linear(0, 6, bottom, top);
+
+const path = (values: number[], x: (v: number) => number, y: (v: number) => number) =>
+  linePath(values.map((v, i) => [x(yearList[i]), y(v)]));
+
+const final = (term: string) => series[term][series[term].length - 1].toFixed(2);
+const at = (term: string, year: number) => series[term][year - years.start].toFixed(2);
+
+const values = [...machineRows, ...peopleRows].map((r) => ({
+  label: `${r.term} · peak ${r.peak.toFixed(2)} in ${r.peakYear}`,
+  value: `1900 ${at(r.term, 1900)} · peak ${r.peak.toFixed(2)} · 2019 ${final(r.term)} appearances per million words`,
+}));
+const sorted = [...values].sort((a, b) => a.label.localeCompare(b.label));
+---
+
+<Base
+  title="When English switched to bike"
+  description="Seven cycling words in 120 years of printed English: bike passes bicycle in 2003, cyclist passes bicyclist in 1978, and the machine word has fallen since 1900."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-040 · Culture &amp; history</p>
+      <h1>Bike overtook bicycle in 2003. Cyclist overtook bicyclist in 1978.</h1>
+      <p class="lede">
+        Seven words, 120 years of printed English, from the Google Books Ngram corpus. The machine
+        word <em>bicycle</em> has lost share since 1900, when it was at its peak; <em>bike</em> has
+        climbed from 0.22 to 9.80 appearances per million words and passed <em>bicycle</em> in
+        {cross.bike_above_bicycle.first_year_above}. The person moved earlier: <em>cyclist</em> passed
+        <em>bicyclist</em> in {cross.cyclist_above_bicyclist.first_year_above}, and
+        <em>bicyclist</em> has fallen since.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-040"
+      data-dt="DT-048"
+      data-source-id="SRC-033"
+      data-licence="CC BY 3.0"
+      data-n={n * years.points}
+      kicker={`${n} terms · ${years.start}–${years.end} · ${years.points} years each · Google Books`}
+      title="Seven cycling words as a share of all printed words, 1900–2019"
+      source="Google Books Ngram Viewer, English 2019 corpus, case-insensitive, smoothing 0"
+      sourceUrl="https://books.google.com/ngrams/datasets"
+      licence="CC BY 3.0"
+      n={n * years.points}
+      method={`One request for all seven terms, corpus en-2019, 1900–2019, case-insensitive, smoothing 0. Only the API's (All) series is used, which sums the capitalisation variants. The value is the term's share of all words printed in that year, multiplied by one million. The term list was frozen in docs/analysis/ngram-terms.md before the fetch. The left panel uses 0–12 per million; the right panel uses 0–6, so the two panels do not share a scale.`}
+      dataDate="2026-12-10"
+      caveat={`<b>This is a record of books, not of bicycles.</b> The corpus holds scanned books only, so magazines, manuals and the web are missing. Its composition changes across 120 years, and the share of a word moves when the mix of published writing moves. A word must appear in 40 books in a year to register, so rare terms vanish from the record rather than reaching zero. The two panels use different vertical scales; heights are not comparable across them.`}
+      values={sorted}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} 580`}
+        role="img"
+        aria-label={`Appearances per million words. Bike rose from 0.22 in 1900 to 9.80 in 2019 and passed bicycle in ${cross.bike_above_bicycle.first_year_above}. Cyclist passed bicyclist in ${cross.cyclist_above_bicyclist.first_year_above}.`}
+      >
+        <text class="axis-title" x={leftA} y={top - 52}>The machine</text>
+        <text class="axis-title" x={leftB} y={top - 52}>The activity and the person</text>
+
+        {machineRows.map((r, i) => (
+          <g transform={`translate(${leftA + i * 128} ${top - 30})`}>
+            <line x1="0" x2="16" y1="0" y2="0" stroke={COLOURS[r.term]} stroke-width="3" />
+            <text x="22" y="4" class="annotation">{r.term}</text>
+          </g>
+        ))}
+        {peopleRows.map((r, i) => (
+          <g transform={`translate(${leftB + i * 98} ${top - 30})`}>
+            <line x1="0" x2="16" y1="0" y2="0" stroke={COLOURS[r.term]} stroke-width="3" />
+            <text x="22" y="4" class="annotation">{r.term}</text>
+          </g>
+        ))}
+
+        {[0, 3, 6, 9, 12].map((v) => (
+          <g>
+            <line class="grid" x1={leftA} x2={rightA} y1={yA.at(v)} y2={yA.at(v)} />
+            <text x={leftA - 10} y={yA.at(v) + 4} text-anchor="end">{v}</text>
+          </g>
+        ))}
+        {[0, 2, 4, 6].map((v) => (
+          <g>
+            <line class="grid" x1={leftB} x2={rightB} y1={yB.at(v)} y2={yB.at(v)} />
+            <text x={leftB - 10} y={yB.at(v) + 4} text-anchor="end">{v}</text>
+          </g>
+        ))}
+
+        {[1900, 1920, 1940, 1960, 1980, 2000, 2019].map((year) => (
+          <g>
+            <text x={xA.at(year)} y={bottom + 22} text-anchor="middle">{year}</text>
+            <text x={xB.at(year)} y={bottom + 22} text-anchor="middle">{year}</text>
+          </g>
+        ))}
+
+        <line class="axis" x1={leftA} x2={rightA} y1={bottom} y2={bottom} />
+        <line class="axis" x1={leftB} x2={rightB} y1={bottom} y2={bottom} />
+
+        {machineRows.map((r) => (
+          <path d={path(r.values, xA.at, yA.at)} fill="none" stroke={COLOURS[r.term]} stroke-width="2.4" stroke-linejoin="round" />
+        ))}
+        {peopleRows.map((r) => (
+          <path d={path(r.values, xB.at, yB.at)} fill="none" stroke={COLOURS[r.term]} stroke-width="2.4" stroke-linejoin="round" />
+        ))}
+
+        <line
+          x1={xA.at(cross.bike_above_bicycle.first_year_above)}
+          x2={xA.at(cross.bike_above_bicycle.first_year_above)}
+          y1={top}
+          y2={bottom}
+          stroke="var(--ink)"
+          stroke-width="1"
+          stroke-dasharray="3 4"
+          opacity="0.4"
+        />
+        <text class="annotation-muted" x={xA.at(cross.bike_above_bicycle.first_year_above) + 6} y={top + 14}>
+          bike passes bicycle, {cross.bike_above_bicycle.first_year_above}
+        </text>
+        <line
+          x1={xB.at(cross.cyclist_above_bicyclist.first_year_above)}
+          x2={xB.at(cross.cyclist_above_bicyclist.first_year_above)}
+          y1={top}
+          y2={bottom}
+          stroke="var(--ink)"
+          stroke-width="1"
+          stroke-dasharray="3 4"
+          opacity="0.4"
+        />
+        <text class="annotation-muted" x={xB.at(cross.cyclist_above_bicyclist.first_year_above) + 6} y={top + 14}>
+          cyclist passes bicyclist, {cross.cyclist_above_bicyclist.first_year_above}
+        </text>
+
+        <text class="axis-title" x={(leftA + rightA) / 2} y={bottom + 54} text-anchor="middle">
+          Year
+        </text>
+        <text class="axis-title" x={(leftA + rightA) / 2} y={bottom + 86} text-anchor="middle">
+          Appearances per million words
+        </text>
+        <text class="axis-title" x={(leftB + rightB) / 2} y={bottom + 54} text-anchor="middle">
+          Year
+        </text>
+        <text class="axis-title" x={(leftB + rightB) / 2} y={bottom + 86} text-anchor="middle">
+          Appearances per million words (scale 0–6)
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What a word's fall can mean</h2>
+      </div>
+      <div class="prose">
+        <h3>The machine word lost the century</h3>
+        <p>
+          <em>Bicycle</em> sits at {at('bicycle', 1900)} per million words in 1900 — its peak — and at
+          {' '}{final('bicycle')} in 2019. <em>Bike</em> starts the century at {at('bike', 1900)} and
+          ends at {final('bike')}, with a peak of 12.04 in 2014. <em>Velocipede</em> never recovers from
+          1900 and sits at {final('velocipede')} by 2019.
+        </p>
+        <h3>The person changed earlier</h3>
+        <p>
+          <em>Cyclist</em> passes <em>bicyclist</em> in
+          {' '}{cross.cyclist_above_bicyclist.first_year_above}, twenty-five years before
+          <em>bike</em> passes <em>bicycle</em>. <em>Bicyclist</em> peaks at
+          {' '}0.40 in 1977 and ends at {final('bicyclist')}. The activity kept the older word longer:
+          <em>bicycling</em> peaks in 1994 at 0.83 and still runs at {final('bicycling')} in 2019.
+        </p>
+        <h3>What the record cannot say</h3>
+        <p>
+          It cannot say why a word was chosen. A rise in <em>bike</em> may be a change in writers, in
+          the books Google scanned, or in the bicycle's place in daily life. The share of all printed
+          words also falls when the corpus fills with other subjects, so a flat line is not a flat
+          culture. The chart measures the record of language, not the thing named.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/wiki-corpus/">What the Wikipedia cycling corpus is made of →</a>
+    </div>
+  </div>
+</Base>

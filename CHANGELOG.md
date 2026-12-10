@@ -2,6 +2,21 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 45 — 2026-12-10
+
+**Bike overtook bicycle in 2003, and cyclist overtook bicyclist in 1978.** `DT-048` (Google Books
+Ngram, CC BY 3.0) holds seven cycling words across 1900–2019 as a share of all printed words, and
+`CH-040` draws them in two panels. The term list was frozen in `docs/analysis/ngram-terms.md`
+before the fetch, as the plan requires: `velocipede`, `bicycle`, `bike`, `cycling`, `cyclist`,
+`bicycling`, `bicyclist`, one request, corpus `en-2019`, case-insensitive, smoothing 0.
+
+Bicycle is at its peak in 1900 at 7.72 per million words and ends at 4.90; bike rises from 0.22 to
+9.80 and passes it in 2003. Cyclist passes bicyclist in 1978, twenty-five years earlier. Bicycling
+peaks in 1994 at 0.83 and ends at 0.34.
+
+The chart states what the corpus cannot say: books only, a changing mix of published subjects, a
+40-book floor for a term to register, and two different vertical scales.
+
 ## rev 44 — 2026-12-10
 
 **Where the count and the harm disagree.** `DT-047` counts all 14,999 pedal-cycle casualties of

@@ -1,0 +1,18 @@
+DT-048 seven cycling words in Google Books - verification
+generated 2026-12-10
+rows 840
+sha256 bdf0eef33ac6128687626e8f8c609db3f89f21a2386bd55a5ac4c73e16abf842
+corpus en-2019, 1900-2019, smoothing 0, case-insensitive (All)
+terms 7; missing 0
+velocipede   1900    0.24  2019    0.05  peak    0.24 in 1900
+bicycle      1900    7.72  2019    4.90  peak    7.72 in 1900
+bike         1900    0.22  2019    9.80  peak   12.04 in 2014
+cycling      1900    1.11  2019    4.74  peak    5.85 in 2012
+cyclist      1900    0.60  2019    0.56  peak    0.74 in 2017
+bicycling    1900    0.37  2019    0.34  peak    0.83 in 1994
+bicyclist    1900    0.16  2019    0.09  peak    0.40 in 1977
+bike_above_bicycle: {'first_year_above': 2003, 'year': 2019}
+cyclist_above_bicyclist: {'first_year_above': 1978, 'year': 2019}
+bicycle_peak_year: 1900
+bike_peak_year: 2014
+RESULT: PASS

@@ -1,0 +1,27 @@
+{
+  "id": "DT-048",
+  "path": "data/derived/ngram-cycling.csv",
+  "recipe": "scripts/ngram_terms.py",
+  "inputs": [
+    {
+      "id": "SRC-033",
+      "path": "https://books.google.com/ngrams/datasets"
+    }
+  ],
+  "output_sha256": "bdf0eef33ac6128687626e8f8c609db3f89f21a2386bd55a5ac4c73e16abf842",
+  "rows": 840,
+  "licence": "CC BY 3.0 Unported",
+  "generated": "2026-12-10",
+  "rules": [
+    "term list frozen in docs/analysis/ngram-terms.md before the fetch",
+    "case-insensitive query; only the (All) series is used",
+    "corpus en-2019, 1900-2019, smoothing 0",
+    "value is the share of all words in that year, times one million"
+  ],
+  "coverage": {
+    "terms": 7,
+    "terms_missing": 0,
+    "years": 120,
+    "values": 840
+  }
+}

@@ -448,19 +448,25 @@ export const branches: Branch[] = [
         name: 'Monthly pageviews, three grand-tour pages',
         note: '213 rows: 71 months each for the Tour, Giro and Vuelta pages, 2021-01 to 2026-11. Wikimedia API, CC0.',
       },
+      {
+        id: 'DT-048',
+        name: 'Seven cycling words in printed English',
+        note: '840 values: seven terms across 1900–2019 in the Google Books English 2019 corpus, as a share of all words. Bike passes bicycle in 2003; cyclist passes bicyclist in 1978.',
+      },
     ],
     charts: [
       { id: 'CH-023', title: 'What the Wikipedia cycling corpus is made of', href: '/charts/wiki-corpus/' },
       { id: 'CH-031', title: 'What cycling pages people read, and when', href: '/charts/pageviews/' },
+      { id: 'CH-040', title: 'When English switched to bike', href: '/charts/word-history/' },
     ],
     pages: [],
     gaps: [
       'The only culture data held is a census of Wikipedia: it measures how much is written about cycling, not what happened. No history dataset, no media index and no language corpus is held.',
-      'Pageviews are now held for three race pages only (DT-039); Google Ngrams are still identified, not fetched, so no word-adoption series exists.',
+      'Pageviews are held for three race pages only (DT-039). Google Ngrams are now held for seven cycling words (DT-048), but they measure printed books, not speech, magazines or the web, and the corpus composition shifts across 120 years.',
       'Smithsonian CC0 and Library of Congress collections are named as sources, not ingested.',
     ],
     nextStep:
-      'Freeze a term list first (PLAN-GRAPHS §5 requires it before a trend is read), then fetch pageviews and Ngrams and plot adoption with the corpus bias stated.',
+      'Extend the frozen Ngram list to phrases ("cycling lane", "bike lane", "cycle path") and to other languages, so adoption can be compared across countries; keep the term list fixed before each fetch.',
   },
   {
     number: 8,

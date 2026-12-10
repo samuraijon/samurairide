@@ -1,6 +1,6 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-10, after rev 44. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-10, after rev 45. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
@@ -48,7 +48,12 @@
 7. **Safety, culture, machine, economy.** Done to rev 40: STATS19 casualties by age (`CH-034`), by
    other vehicle (`CH-035`) and by posted speed limit (`CH-037`), pageviews (`CH-031`), Bike Book
    geometry and prices (`CH-026`, `CH-027`, `CH-030`), Eurostat manufacturing (`CH-033`). Still open
-   from this line: Ngrams (term list not frozen) and NBB XBRL.
+   from this line: NBB XBRL.
+
+   Ngrams are done to rev 45: `DT-048` holds seven cycling words across 1900–2019 (Google Books,
+   CC BY 3.0) from a term list frozen before the fetch in `docs/analysis/ngram-terms.md`, and `CH-040`
+   draws them. Bike passes bicycle in 2003; cyclist passes bicyclist in 1978. Still open: phrases and
+   other languages.
 
    The junction cut is done to rev 44: `DT-047` places all 14,999 pedal-cycle casualties of 2023 in
    the ten DfT junction types (`junction_detail_historic`, not `junction_detail`), and `CH-039` draws

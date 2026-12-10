@@ -1704,6 +1704,60 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
   },
 
+  '/charts/word-history/': {
+    background:
+      'A word for a machine, a person and an activity can be counted in printed books. Google Books Ngram gives each one as a share of all the words printed in a year, so a rise is a rise in the writing, not only in the number of books.',
+    priorArt:
+      'The Ngram corpus has been used for culturomics since 2010. Public commentary often names the moment a short word replaced a long one, but rarely states the year, the corpus or smoothing.',
+    gap:
+      'Cycling words are usually discussed anecdotally. A frozen list with a stated corpus, case rule and smoothing, drawn with the crossing points named, is missing.',
+    problem:
+      'A term list chosen after looking at the lines can always support a story. The list, corpus and settings must be fixed before the fetch, and the crossings must be read from the numbers.',
+    aim:
+      'Measure when bike replaced bicycle, cyclist replaced bicyclist and velocipede left the record, from one corpus and one request.',
+    objectives: [
+      'Freeze seven terms and the settings in docs/analysis/ngram-terms.md before the fetch.',
+      'Fetch all terms in one request so the corpus total is the same for each.',
+      'Plot the machine words and the person/activity words on separate panels with stated scales.',
+      'Name the crossing years from the series, not from memory.',
+    ],
+    hypothesis:
+      'If the short word replaced the long one in speech first, bike should pass bicycle after cyclist passes bicyclist.',
+    axes:
+      'Vertical: appearances per million words, 0–12 in the machine panel and 0–6 in the person/activity panel. Horizontal: year, 1900–2019.',
+    derivation:
+      'One request to the Ngram JSON endpoint for all seven terms, corpus en-2019, case-insensitive, smoothing 0. The (All) series sums the capitalisation variants; the value is multiplied by one million. A crossing is the first year of the final run above the other series. The table is data/derived/ngram-cycling.csv.',
+    limits:
+      'Books only, and only those Google scanned. The corpus composition changes over 120 years. A term needs 40 books in a year to register. The two panels use different scales. A share can fall while the total count rises.',
+    results: [
+      'Bike rises from 0.22 to 9.80 per million words and passes bicycle in 2003.',
+      'Cyclist passes bicyclist in 1978, twenty-five years earlier.',
+      'Bicycle is at its peak in 1900 (7.72) and ends at 4.90; velocipede ends at 0.05.',
+      'Bicycling peaks in 1994 at 0.83 and ends at 0.34.',
+    ],
+    discussion: [
+      'The person changed before the machine word, which fits a spoken short form reaching print late.',
+      'The corpus cannot say why a writer chose a word, and the mix of published subjects moves every share.',
+      'The crossing years are facts about this corpus, not about the language as a whole.',
+    ],
+    conclusion:
+      'In printed English, cyclist overtook bicyclist in 1978 and bike overtook bicycle in 2003; the long machine word has lost share since 1900.',
+    questions: [
+      'Which year did bike pass bicycle?',
+      'Which year did cyclist pass bicyclist?',
+      'What was bicycle at its peak?',
+      'How large is bike in 2019?',
+      'What happened to velocipede?',
+      'Which corpus is used?',
+      'Is the query case-sensitive?',
+      'What does smoothing 0 mean?',
+      'Do the two panels share a scale?',
+      'Why was the term list fixed before the fetch?',
+      'Can a word lose share while appearing more often?',
+      'Does the corpus include magazines and websites?',
+    ],
+  },
+
   '/charts/cycle-junction/': {
     background:
       'Every STATS19 collision is coded with the kind of junction it happened at. Counting those codes beside the injury outcome separates two questions that are usually mixed: where cyclists are hurt, and how badly.',
