@@ -1,0 +1,30 @@
+{
+  "id": "DT-049",
+  "path": "data/derived/cycling-junction-vehicle.csv",
+  "recipe": "scripts/stats19_junction_vehicle.py",
+  "inputs": [
+    {
+      "id": "SRC-030",
+      "path": "https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data"
+    }
+  ],
+  "output_sha256": "c3233b4c13c7b9b005c4e6922cb862a121b35e97e8f9a30303d5b8f6c935657f",
+  "rows": 70,
+  "licence": "Open Government Licence v3.0",
+  "generated": "2026-12-10",
+  "rules": [
+    "2023 only; junction_detail_historic, the 2011 specification",
+    "the other vehicle is any other vehicle row in the same collision, excluding pedal cycles",
+    "vehicle groups and codes as DT-043; no other row means no motor vehicle",
+    "share_in_junction_pct is the cell divided by all casualties of that junction type",
+    "ksi_pct is (fatal + serious) divided by the cell count"
+  ],
+  "coverage": {
+    "casualties": 14999,
+    "junction_types": 10,
+    "vehicle_groups": 7,
+    "cells": 70,
+    "casualties_without_junction_code": 0,
+    "casualties_without_vehicle_row": 0
+  }
+}

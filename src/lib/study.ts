@@ -1704,6 +1704,59 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
   },
 
+  '/charts/cycle-junction-vehicle/': {
+    background:
+      'Two questions about a hurt cyclist are usually asked apart: where the collision happened, and what it happened with. STATS19 codes both for the same casualty, so the pair can be counted together.',
+    priorArt:
+      'The junction chart (CH-039) counts casualties by junction type; the other-vehicle chart (CH-035) counts them by the vehicle involved. Both use the 2023 casualty and collision tables under the Open Government Licence.',
+    gap:
+      'A vehicle total hides where the vehicle is met. A junction total hides what the cyclist collided with. The cross-tab is the table neither page can show alone.',
+    problem:
+      'A car is the commonest vehicle on every road, so a high car share is expected. The chart has to show the differences between junctions without reading a common vehicle as a dangerous one.',
+    aim:
+      'Count the other vehicle inside each junction type, as shares of that junction type, and state the small cells.',
+    objectives: [
+      'Join each casualty to its collision for the junction type and to the other vehicle rows for the vehicle.',
+      'Group vehicles with the same codes as DT-043, never counting a pedal cycle as the other vehicle.',
+      'Draw a 10 x 7 grid of shares, each row adding to 100%, with the row total printed.',
+    ],
+    hypothesis:
+      'If junction design changes the traffic mix, the heavy-vehicle and motorcycle shares should differ across junction types even where the car share is similar.',
+    axes:
+      'Vertical: the ten DfT junction types, ordered by casualty count. Horizontal: the other vehicle in the collision, in seven groups. Cell values are percent of that junction type.',
+    derivation:
+      'Pedal-cycle casualties (casualty_type 1) are joined to their collision on collision_index for junction_detail_historic, and to vehicle rows on collision_index and vehicle_reference. Other vehicles exclude pedal cycles and the casualty’s own vehicle. Two or more other vehicles are their own group. The table is data/derived/cycling-junction-vehicle.csv.',
+    limits:
+      'No exposure: no traffic count, distance or junction inventory is held, so shares describe casualties, not risk. Small cells: the slip road has 98 casualties. Junction and vehicle are police-coded, and unknown junction holds 318 self-reported casualties.',
+    results: [
+      'Car or taxi is 87.3% at mini-roundabouts, 86.6% at roundabouts and 71.4% away from a junction.',
+      'Van or lorry peaks at 12.6% at junctions of more than four arms.',
+      'No motor vehicle is 9.6% away from a junction and 1.9% at a roundabout.',
+      'All 14,999 casualties carry a junction code and a vehicle row.',
+    ],
+    discussion: [
+      'The car dominates everywhere, so the informative part is the second and third vehicles, not the first.',
+      'The heavy-vehicle peak at multi-arm junctions fits longer turning movements, but the table cannot test that.',
+      'Without exposure, a high car share may be a common vehicle rather than a dangerous one.',
+    ],
+    conclusion:
+      'The car is the other vehicle in seven to nine of every ten hurt cyclists at almost every junction; vans and lorries are most present at junctions of more than four arms.',
+    questions: [
+      'What share of casualties at roundabouts involved a car?',
+      'Where is the van or lorry share highest?',
+      'Where is the no-motor-vehicle share highest?',
+      'How many cells are in the table?',
+      'Why is a pedal cycle never the other vehicle?',
+      'How are two or more other vehicles counted?',
+      'Why is a high car share not a risk finding?',
+      'How small is the slip-road cell?',
+      'Does each row add to 100%?',
+      'Which junction has the lowest car share?',
+      'What exposure data would turn this into a risk table?',
+      'Are unknown junctions included?',
+    ],
+  },
+
   '/charts/word-history/': {
     background:
       'A word for a machine, a person and an activity can be counted in printed books. Google Books Ngram gives each one as a share of all the words printed in a year, so a rise is a rise in the writing, not only in the number of books.',

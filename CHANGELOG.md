@@ -2,6 +2,20 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 46 — 2026-12-10
+
+**What hits a cyclist changes with the junction.** `DT-049` joins the junction rule of `DT-047` to the
+other-vehicle rule of `DT-043` on the same collision: 70 cells over all 14,999 pedal-cycle casualties
+of 2023. `CH-041` draws the shares as a grid, each row adding to 100%.
+
+A car or taxi is the other vehicle for 87.3% of casualties at mini-roundabouts, 86.6% at
+roundabouts and 71.4% away from a junction. The second vehicle is the informative one: van or lorry
+is 12.6% at junctions of more than four arms and 7.8% at mini-roundabouts. No motor vehicle is 9.6%
+away from a junction and 1.9% at a roundabout.
+
+The page keeps the limit the numbers demand: a car is the commonest vehicle on every road, so a high
+car share is not a risk finding, and no exposure denominator is held.
+
 ## rev 45 — 2026-12-10
 
 **Bike overtook bicycle in 2003, and cyclist overtook bicyclist in 1978.** `DT-048` (Google Books

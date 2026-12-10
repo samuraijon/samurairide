@@ -413,6 +413,11 @@ export const branches: Branch[] = [
         name: 'Pedal-cycle casualties by junction detail, 2023',
         note: '14,999 casualties across the ten DfT junction types: 36.5% at a T or staggered junction and 26.4% away from a junction. The killed-or-seriously-injured share runs from 19.6% at a private drive to 34.7% on a slip road.',
       },
+      {
+        id: 'DT-049',
+        name: 'Junction type by other vehicle, 2023',
+        note: '70 cells over 14,999 casualties: each junction type split by what it collided with. A car or taxi is 87% at roundabouts and 71% away from junctions; van or lorry peaks at 12.6% at junctions of more than four arms.',
+      },
     ],
     charts: [
       { id: 'CH-029', title: 'Reported pedal cycle casualties per billion miles', href: '/charts/cycling-harm/' },
@@ -420,6 +425,7 @@ export const branches: Branch[] = [
       { id: 'CH-035', title: 'What hits a cyclist?', href: '/charts/cycle-collisions/' },
       { id: 'CH-037', title: 'Does the speed limit change the injury?', href: '/charts/cycle-speed/' },
       { id: 'CH-039', title: 'Where cyclists are hurt: junction detail', href: '/charts/cycle-junction/' },
+      { id: 'CH-041', title: 'What hits a cyclist at each junction', href: '/charts/cycle-junction-vehicle/' },
     ],
     pages: [],
     gaps: [
@@ -428,7 +434,7 @@ export const branches: Branch[] = [
       'No cause coding, helmet or law variable is used yet (G1, G2): the other-vehicle chart names what was in the collision, not who was at fault, and the speed-limit chart uses the posted limit, not a measured speed. Junction detail is now counted (DT-047), but the count has no exposure: there is no traffic count or junction inventory, so a common junction type cannot be called a dangerous one. Severity reporting changed over the period, so the serious-injury line is not a clean risk series.',
     ],
     nextStep:
-      'Read the age, vehicle and speed patterns inside the junction types, and find an exposure table — pedestrian and cycle counts at junctions — before any junction is called dangerous rather than common.',
+      'Read the age and posted-limit patterns inside the junction types, and find an exposure table — pedestrian and cycle counts at junctions — before any junction is called dangerous rather than common.',
   },
   {
     number: 7,

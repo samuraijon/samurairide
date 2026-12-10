@@ -1,0 +1,240 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import cellsRaw from '../../../data/derived/cycling-junction-vehicle.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const cells = parseCsv(cellsRaw).map((r) => ({
+  code: r.junction_code,
+  junction: r.junction,
+  vehicle: r.other_vehicle,
+  casualties: Number(r.casualties),
+  share: Number(r.share_in_junction_pct),
+  ksiPct: Number(r.ksi_pct),
+}));
+
+const GROUP_ORDER = ['car or taxi', 'van or lorry', 'motorcycle', 'bus or coach', 'other or unknown', 'no motor vehicle', 'two or more vehicles'];
+// Two short lines per column, because a single line collides at this width.
+const HEADER_LINES: Record<string, [string, string]> = {
+  'car or taxi': ['car or', 'taxi'],
+  'van or lorry': ['van or', 'lorry'],
+  motorcycle: ['motor-', 'cycle'],
+  'bus or coach': ['bus or', 'coach'],
+  'other or unknown': ['other or', 'unknown'],
+  'no motor vehicle': ['no motor', 'vehicle'],
+  'two or more vehicles': ['two or', 'more'],
+};
+
+const junctionOrder: string[] = [];
+for (const c of cells) if (!junctionOrder.includes(c.code)) junctionOrder.push(c.code);
+
+const rowOf = (code: string) => cells.filter((c) => c.code === code);
+const value = (code: string, group: string) => cells.find((c) => c.code === code && c.vehicle === group);
+const totalOf = (code: string) => rowOf(code).reduce((s, c) => s + c.casualties, 0);
+
+const all = cells.reduce((s, c) => s + c.casualties, 0);
+const carShare = (code: string) => value(code, 'car or taxi')?.share ?? 0;
+const vanShare = (code: string) => value(code, 'van or lorry')?.share ?? 0;
+const noneShare = (code: string) => value(code, 'no motor vehicle')?.share ?? 0;
+
+const W = 1000;
+const labelW = 286;
+const gridLeft = 296;
+const cellW = 84;
+const gridRight = gridLeft + cellW * GROUP_ORDER.length;
+const top = 148;
+const rowH = 42;
+const cellH = 34;
+const H = top + junctionOrder.length * rowH + 96;
+
+const tone = (share: number) => 0.06 + (Math.min(share, 90) / 90) * 0.9;
+const ink = (share: number) => (share >= 55 ? '#fff' : 'var(--ink)');
+
+const values = junctionOrder.flatMap((code) =>
+  rowOf(code).map((c) => ({
+    label: `${c.junction} · ${c.vehicle}`,
+    value: `${c.casualties.toLocaleString('en-GB')} casualties · ${c.share}% of that junction type · ${c.ksiPct}% killed or seriously injured`,
+  })),
+);
+---
+
+<Base
+  title="What hits a cyclist at each junction"
+  description="Pedal-cycle casualties in Great Britain, 2023: at roundabouts 87% were hit by a car; at junctions of more than four arms 12.6% were hit by a van or lorry."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-041 · Safety, law &amp; harm</p>
+      <h1>Nine in ten cyclists hurt at a roundabout were hit by a car.</h1>
+      <p class="lede">
+        {all.toLocaleString('en-GB')} pedal-cycle casualties in Great Britain in 2023, split by the
+        junction they were at and the other vehicle in the collision. The car or taxi dominates every
+        junction: {carShare('1').toFixed(1)}% at roundabouts, {carShare('2').toFixed(1)}% at
+        mini-roundabouts, {carShare('0').toFixed(1)}% away from a junction. The van and lorry share is
+        highest where the arms are many: {vanShare('7').toFixed(1)}% at junctions of more than four
+        arms. The share with no motor vehicle at all is {noneShare('0').toFixed(1)}% away from a
+        junction and only {noneShare('1').toFixed(1)}% at a roundabout.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-041"
+      data-dt="DT-049"
+      data-source-id="SRC-030"
+      data-licence="Open Government Licence v3.0"
+      data-n={all}
+      kicker={`${all.toLocaleString('en-GB')} casualties · 10 junctions × 7 vehicle groups · 2023`}
+      title="Share of pedal-cycle casualties by junction type and the other vehicle"
+      source="Department for Transport, STATS19 road safety open data, casualty, collision and vehicle tables 2023"
+      sourceUrl="https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data"
+      licence="Open Government Licence v3.0"
+      n={all}
+      method={`Every pedal-cycle casualty in the 2023 casualty table is joined to its collision on collision_index for the junction type (junction_detail_historic, the 2011 specification) and to the other vehicle rows of the same collision on vehicle_reference. A pedal cycle is never counted as "the other vehicle", so a bike-bike collision is no motor vehicle. Vehicle groups follow the DfT vehicle_type codes, as in DT-043. Each cell is a share of that junction type's casualties, so a row adds to 100%. The table is data/derived/cycling-junction-vehicle.csv.`}
+      dataDate="2026-12-10"
+      caveat={`<b>These are shares of casualties, not of miles.</b> No traffic count is held, so the table says what was in the collision, not what is likely to hit a cyclist on any road. A car is the common vehicle everywhere, so a high car share can mean a common vehicle rather than a dangerous one. Cells are small: the slip road has 98 casualties and a single casualty moves its shares by a full point. The junction is police-coded, and "unknown" is 318 self-reported casualties. STATS19 covers Great Britain and is police-reported.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Share of pedal-cycle casualties by junction type and other vehicle. Car or taxi: ${carShare('1').toFixed(1)}% at roundabouts, ${carShare('0').toFixed(1)}% away from a junction. Van or lorry: ${vanShare('7').toFixed(1)}% at junctions of more than four arms.`}
+      >
+        {GROUP_ORDER.map((group, i) => (
+          <g>
+            <text class="annotation" x={gridLeft + i * cellW + cellW / 2} y={top - 38} text-anchor="middle">
+              {HEADER_LINES[group][0]}
+            </text>
+            <text class="annotation" x={gridLeft + i * cellW + cellW / 2} y={top - 24} text-anchor="middle">
+              {HEADER_LINES[group][1]}
+            </text>
+          </g>
+        ))}
+        <text class="annotation-muted" x={gridRight + 18} y={top - 24}>casualties</text>
+
+        {junctionOrder.map((code, row) => {
+          const first = rowOf(code)[0];
+          const y = top + row * rowH;
+          return (
+            <g>
+              <text
+                class={row < 4 ? 'annotation' : 'annotation-muted'}
+                x={labelW}
+                y={y + cellH / 2 + 4}
+                text-anchor="end"
+              >
+                {first.junction.length > 36 ? first.junction.slice(0, 35) + '…' : first.junction}
+              </text>
+              {GROUP_ORDER.map((group, col) => {
+                const cell = value(code, group);
+                return (
+                  <g>
+                    {cell && (
+                      <title>{`${first.junction} · ${group} · ${cell.casualties} casualties · ${cell.share}% · ${cell.ksiPct}% killed or seriously injured`}</title>
+                    )}
+                    <rect
+                      x={gridLeft + col * cellW + 1.5}
+                      y={y}
+                      width={cellW - 3}
+                      height={cellH}
+                      rx="5"
+                      fill={cell ? 'var(--accent)' : 'var(--panel-2)'}
+                      fill-opacity={cell ? tone(cell.share) : 0.5}
+                    />
+                    {cell && (
+                      <text
+                        x={gridLeft + col * cellW + cellW / 2}
+                        y={y + cellH / 2 + 4}
+                        text-anchor="middle"
+                        class="mono"
+                        style={`font-size:11px;fill:${ink(cell.share)}`}
+                      >
+                        {cell.share.toFixed(1)}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+              <text class="annotation-muted" x={gridRight + 18} y={y + cellH / 2 + 4}>
+                {totalOf(code).toLocaleString('en-GB')}
+              </text>
+            </g>
+          );
+        })}
+
+        <text class="axis-title" x={(gridLeft + gridRight) / 2} y={top + junctionOrder.length * rowH + 34} text-anchor="middle">
+          Other vehicle in the collision
+        </text>
+        <text class="axis-title" x={labelW} y={top + junctionOrder.length * rowH + 34} text-anchor="end">
+          Junction type
+        </text>
+        <text class="annotation-muted" x={gridLeft} y={top + junctionOrder.length * rowH + 62}>
+          Each cell is the share of that junction type’s casualties, in percent. Rows add to 100.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>The vehicle changes with the junction</h2>
+      </div>
+      <div class="prose">
+        <h3>Roundabouts are a car story</h3>
+        <p>
+          {carShare('1').toFixed(1)}% of the {totalOf('1').toLocaleString('en-GB')} casualties at a
+          roundabout were in a collision with a car or taxi, and {carShare('2').toFixed(1)}% at a
+          mini-roundabout. Only {noneShare('1').toFixed(1)}% and {noneShare('2').toFixed(1)}% had no
+          motor vehicle involved at all — the lowest shares of any junction.
+        </p>
+        <h3>Heavy vehicles collect at the open, fast junctions</h3>
+        <p>
+          Junctions of more than four arms carry the highest van or lorry share at
+          {' '}{vanShare('7').toFixed(1)}%, and {noneShare('7').toFixed(1)}% of their casualties had no
+          motor vehicle. Away from a junction the figure is {noneShare('0').toFixed(1)}%, and the
+          motorcycle share is {((value('0', 'motorcycle')?.share ?? 0)).toFixed(1)}% — higher than at
+          any junction except the slip road.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say which vehicle is most dangerous per meeting. A car is the commonest vehicle on
+          every road, so a high car share is expected. The cells are small: the slip road has
+          {' '}{totalOf('5')} casualties, and one casualty changes each of its shares by a full point.
+          No traffic count or distance is held, so this is a description of who was hurt, not a risk
+          ranking of junction and vehicle pairs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/cycle-junction/">Where cyclists are hurt: junction detail →</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,71 @@
+junction_code,junction,other_vehicle,fatal,serious,slight,casualties,share_in_junction_pct,ksi,ksi_pct
+3,T or staggered junction,car or taxi,12,956,3425,4393,80.22,968,22.04
+3,T or staggered junction,van or lorry,4,135,374,513,9.37,139,27.1
+3,T or staggered junction,no motor vehicle,4,76,135,215,3.93,80,37.21
+3,T or staggered junction,motorcycle,1,28,101,130,2.37,29,22.31
+3,T or staggered junction,bus or coach,0,25,61,86,1.57,25,29.07
+3,T or staggered junction,two or more vehicles,3,23,49,75,1.37,26,34.67
+3,T or staggered junction,other or unknown,1,19,44,64,1.17,20,31.25
+0,Not at or within 20 m of a junction,car or taxi,17,695,2121,2833,71.41,712,25.13
+0,Not at or within 20 m of a junction,van or lorry,7,130,278,415,10.46,137,33.01
+0,Not at or within 20 m of a junction,no motor vehicle,9,194,179,382,9.63,203,53.14
+0,Not at or within 20 m of a junction,two or more vehicles,3,45,51,99,2.5,48,48.48
+0,Not at or within 20 m of a junction,motorcycle,0,21,64,85,2.14,21,24.71
+0,Not at or within 20 m of a junction,other or unknown,4,31,47,82,2.07,35,42.68
+0,Not at or within 20 m of a junction,bus or coach,1,18,52,71,1.79,19,26.76
+6,Crossroads,car or taxi,3,306,1015,1324,79.33,309,23.34
+6,Crossroads,van or lorry,2,42,117,161,9.65,44,27.33
+6,Crossroads,no motor vehicle,0,26,35,61,3.65,26,42.62
+6,Crossroads,motorcycle,0,8,32,40,2.4,8,20.0
+6,Crossroads,two or more vehicles,1,10,21,32,1.92,11,34.38
+6,Crossroads,bus or coach,0,10,17,27,1.62,10,37.04
+6,Crossroads,other or unknown,1,7,16,24,1.44,8,33.33
+1,Roundabout,car or taxi,4,271,931,1206,86.64,275,22.8
+1,Roundabout,van or lorry,4,25,83,112,8.05,29,25.89
+1,Roundabout,no motor vehicle,1,11,15,27,1.94,12,44.44
+1,Roundabout,bus or coach,0,5,11,16,1.15,5,31.25
+1,Roundabout,motorcycle,0,4,10,14,1.01,4,28.57
+1,Roundabout,two or more vehicles,0,2,10,12,0.86,2,16.67
+1,Roundabout,other or unknown,0,3,2,5,0.36,3,60.0
+9,Other junction,car or taxi,2,173,605,780,79.03,175,22.44
+9,Other junction,van or lorry,0,13,74,87,8.81,13,14.94
+9,Other junction,no motor vehicle,0,12,28,40,4.05,12,30.0
+9,Other junction,motorcycle,0,2,22,24,2.43,2,8.33
+9,Other junction,bus or coach,1,7,13,21,2.13,8,38.1
+9,Other junction,other or unknown,0,5,13,18,1.82,5,27.78
+9,Other junction,two or more vehicles,0,4,13,17,1.72,4,23.53
+8,Private drive or entrance,car or taxi,0,68,300,368,85.98,68,18.48
+8,Private drive or entrance,van or lorry,0,11,24,35,8.18,11,31.43
+8,Private drive or entrance,motorcycle,0,2,6,8,1.87,2,25.0
+8,Private drive or entrance,no motor vehicle,0,1,6,7,1.64,1,14.29
+8,Private drive or entrance,other or unknown,0,1,4,5,1.17,1,20.0
+8,Private drive or entrance,two or more vehicles,0,1,2,3,0.7,1,33.33
+8,Private drive or entrance,bus or coach,0,0,2,2,0.47,0,0.0
+2,Mini-roundabout,car or taxi,0,74,284,358,87.32,74,20.67
+2,Mini-roundabout,van or lorry,0,8,24,32,7.8,8,25.0
+2,Mini-roundabout,no motor vehicle,0,5,5,10,2.44,5,50.0
+2,Mini-roundabout,bus or coach,0,0,4,4,0.98,0,0.0
+2,Mini-roundabout,motorcycle,0,0,3,3,0.73,0,0.0
+2,Mini-roundabout,other or unknown,0,0,2,2,0.49,0,0.0
+2,Mini-roundabout,two or more vehicles,0,0,1,1,0.24,0,0.0
+99,Unknown (self-reported only),car or taxi,0,18,206,224,70.44,18,8.04
+99,Unknown (self-reported only),no motor vehicle,0,8,30,38,11.95,8,21.05
+99,Unknown (self-reported only),van or lorry,0,2,33,35,11.01,2,5.71
+99,Unknown (self-reported only),motorcycle,0,1,10,11,3.46,1,9.09
+99,Unknown (self-reported only),other or unknown,0,0,5,5,1.57,0,0.0
+99,Unknown (self-reported only),two or more vehicles,0,0,3,3,0.94,0,0.0
+99,Unknown (self-reported only),bus or coach,0,0,2,2,0.63,0,0.0
+7,More than four arms,car or taxi,0,43,146,189,74.41,43,22.75
+7,More than four arms,van or lorry,0,11,21,32,12.6,11,34.38
+7,More than four arms,no motor vehicle,0,7,6,13,5.12,7,53.85
+7,More than four arms,motorcycle,0,0,7,7,2.76,0,0.0
+7,More than four arms,two or more vehicles,0,4,2,6,2.36,4,66.67
+7,More than four arms,other or unknown,0,1,3,4,1.57,1,25.0
+7,More than four arms,bus or coach,0,1,2,3,1.18,1,33.33
+5,Slip road,car or taxi,2,21,53,76,77.55,23,30.26
+5,Slip road,van or lorry,0,5,4,9,9.18,5,55.56
+5,Slip road,motorcycle,0,1,2,3,3.06,1,33.33
+5,Slip road,bus or coach,0,1,2,3,3.06,1,33.33
+5,Slip road,no motor vehicle,0,2,1,3,3.06,2,66.67
+5,Slip road,two or more vehicles,0,2,1,3,3.06,2,66.67
+5,Slip road,other or unknown,0,0,1,1,1.02,0,0.0
