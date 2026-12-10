@@ -1,0 +1,261 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import junctionRaw from '../../../data/derived/cycling-junction.csv?raw';
+import { linear } from '../../lib/svg';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(junctionRaw).map((r) => ({
+  code: r.junction_code,
+  label: r.junction,
+  fatal: Number(r.fatal),
+  serious: Number(r.serious),
+  slight: Number(r.slight),
+  casualties: Number(r.casualties),
+  share: Number(r.share_pct),
+  ksi: Number(r.ksi),
+  ksiPct: Number(r.ksi_pct),
+}));
+
+const all = rows.reduce((s, r) => s + r.casualties, 0);
+const ksiAll = rows.reduce((s, r) => s + r.ksi, 0);
+const ksiShare = Math.round((ksiAll / all) * 1000) / 10;
+const by = (code: string) => rows.find((r) => r.code === code)!;
+const tJunction = by('3');
+const away = by('0');
+const slip = by('5');
+const privateDrive = by('8');
+const pct = (n: number, d: number) => Math.round((n / d) * 1000) / 10;
+
+const W = 1000;
+const labels = 292;
+const barLeft = 302;
+const barRight = 652;
+const dotLeft = 712;
+const dotRight = 948;
+const top = 118;
+const rowH = 46;
+const H = top + rows.length * rowH + 86;
+const barH = 22;
+const maxCount = 6000;
+
+const barX = linear(0, maxCount, barLeft, barRight);
+const dotX = linear(0, 40, dotLeft, dotRight);
+
+const values = rows.map((r) => ({
+  label: `${r.label} · ${r.share}% of casualties`,
+  value: `${r.casualties.toLocaleString('en-GB')} casualties · ${r.fatal} killed · ${r.serious.toLocaleString('en-GB')} serious · ${r.slight.toLocaleString('en-GB')} slight · ${r.ksiPct}% killed or seriously injured`,
+}));
+---
+
+<Base
+  title="Where cyclists are hurt: junction detail"
+  description="Pedal-cycle casualties by junction type in Great Britain, 2023: T-junctions hold 36.5% of casualties, but the slip road has the highest share killed or seriously injured at 34.7%."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-039 · Safety, law &amp; harm</p>
+      <h1>The T-junction is where cyclists are hurt. The slip road is where it goes worst.</h1>
+      <p class="lede">
+        Police in Great Britain recorded {all.toLocaleString('en-GB')} pedal-cycle casualties in 2023.
+        {tJunction.casualties.toLocaleString('en-GB')} of them ({tJunction.share}%) were at a T or
+        staggered junction, more than at any other kind of place. But frequency and severity part
+        company: {slip.ksiPct}% of the {slip.casualties} casualties on a slip road were killed or
+        seriously injured, against {tJunction.ksiPct}% at a T-junction and {away.ksiPct}% away from any
+        junction. The overall share is {ksiShare}%.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-039"
+      data-dt="DT-047"
+      data-source-id="SRC-030"
+      data-licence="Open Government Licence v3.0"
+      data-n={all}
+      kicker={`${all.toLocaleString('en-GB')} casualties · ${rows.length} junction types · 2023`}
+      title="Pedal-cycle casualties by junction type, and the share killed or seriously injured"
+      source="Department for Transport, STATS19 road safety open data, casualty and collision tables 2023"
+      sourceUrl="https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data"
+      licence="Open Government Licence v3.0"
+      n={all}
+      method={`Every pedal-cycle casualty in the 2023 casualty table is joined to its collision on collision_index, and the junction type is the collision table's junction_detail_historic field. That field keeps the 2011 specification's ten codes to 2023; the newer junction_detail puts roundabouts, mini-roundabouts and slip roads under "not at a junction", so it is not used. Labels are the DfT data guide's own. Bars are counts of casualties; the dots are (fatal + serious) ÷ casualties for that junction type. The table is data/derived/cycling-junction.csv.`}
+      dataDate="2026-12-10"
+      caveat={`<b>A count is not a risk.</b> The chart has no traffic count, no junction inventory and no distance ridden, so a busy T-junction collects casualties because it is common, not because it is dangerous. The slip road's small base of ${slip.casualties} casualties makes its ${slip.ksiPct}% uncertain by a wide margin. Slight injuries are under-reported, which lowers every share shown. "Not at or within 20 m of a junction" is a large group that hides the road and the speed limit. STATS19 covers Great Britain and is police-reported.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Casualties by junction type: T-junctions ${tJunction.casualties}, away from a junction ${away.casualties}. Share killed or seriously injured: slip road ${slip.ksiPct}%, away from a junction ${away.ksiPct}%, T-junction ${tJunction.ksiPct}%.`}
+      >
+        <g transform={`translate(${barLeft} 26)`}>
+          <rect x="0" y="0" width="12" height="12" rx="2" fill="var(--red)" />
+          <text x="18" y="10" class="annotation">killed</text>
+          <rect x="86" y="0" width="12" height="12" rx="2" fill="var(--orange)" />
+          <text x="104" y="10" class="annotation">serious</text>
+          <rect x="180" y="0" width="12" height="12" rx="2" fill="var(--accent)" />
+          <text x="198" y="10" class="annotation">slight</text>
+        </g>
+        <g transform={`translate(${dotLeft} 26)`}>
+          <line x1={dotX.at(ksiShare) - dotLeft} x2={dotX.at(ksiShare) - dotLeft} y1="0" y2="12" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3" />
+          <text x={dotX.at(ksiShare) - dotLeft + 10} y="10" class="annotation">all casualties · {ksiShare}% killed or seriously injured</text>
+        </g>
+        <line
+          x1={dotX.at(ksiShare)}
+          x2={dotX.at(ksiShare)}
+          y1={top - 18}
+          y2={top + rows.length * rowH - 20}
+          stroke="var(--ink)"
+          stroke-width="1.2"
+          stroke-dasharray="4 4"
+          opacity="0.35"
+        />
+
+        {[0, 2000, 4000, 6000].map((v) => (
+          <g>
+            <line class="grid" x1={barX.at(v)} x2={barX.at(v)} y1={top - 18} y2={top + rows.length * rowH - 20} />
+            <text x={barX.at(v)} y={top - 26} text-anchor="middle">
+              {v === 0 ? '0' : `${v / 1000}k`}
+            </text>
+          </g>
+        ))}
+        {[0, 10, 20, 30, 40].map((v) => (
+          <g>
+            <line class="grid" x1={dotX.at(v)} x2={dotX.at(v)} y1={top - 18} y2={top + rows.length * rowH - 20} />
+            <text x={dotX.at(v)} y={top - 26} text-anchor="middle">{v}%</text>
+          </g>
+        ))}
+
+        {rows.map((r, i) => {
+          const y = top + i * rowH;
+          return (
+            <g>
+              <text x={labels} y={y + barH / 2 + 4} text-anchor="end" class={i < 4 ? 'annotation' : 'annotation-muted'}>
+                {r.label.length > 38 ? r.label.slice(0, 37) + '…' : r.label}
+              </text>
+              <rect
+                x={barX.at(r.fatal + r.serious)}
+                y={y}
+                width={barX.at(r.casualties) - barX.at(r.fatal + r.serious)}
+                height={barH}
+                fill="var(--accent)"
+                fill-opacity="0.85"
+              />
+              <rect
+                x={barX.at(r.fatal)}
+                y={y}
+                width={barX.at(r.fatal + r.serious) - barX.at(r.fatal)}
+                height={barH}
+                fill="var(--orange)"
+              />
+              {/* A killed share under 1% is thinner than a hairline at this scale. It is drawn at
+                  two units, last, so the colour never disappears; the exact count is in the values. */}
+              <rect
+                x={barX.at(0)}
+                y={y}
+                width={Math.max(2, barX.at(r.fatal) - barX.at(0))}
+                height={barH}
+                fill="var(--red)"
+              />
+              <text class="annotation-muted" x={barX.at(r.casualties) + 8} y={y + barH / 2 + 4}>
+                {r.casualties.toLocaleString('en-GB')}
+              </text>
+              <line
+                x1={dotX.at(0)}
+                x2={dotX.at(r.ksiPct)}
+                y1={y + barH / 2}
+                y2={y + barH / 2}
+                stroke="var(--line)"
+                stroke-width="1.5"
+              />
+              <circle cx={dotX.at(r.ksiPct)} cy={y + barH / 2} r="6" fill="var(--pink)">
+                <title>{`${r.label} · ${r.ksiPct}% killed or seriously injured · ${r.casualties} casualties`}</title>
+              </circle>
+              <text class="annotation-muted" x={dotX.at(r.ksiPct) + 11} y={y + barH / 2 + 4}>
+                {r.ksiPct.toFixed(1)}%
+              </text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={barX.at(0)} x2={barRight} y1={top + rows.length * rowH - 20} y2={top + rows.length * rowH - 20} />
+        <line class="axis" x1={dotLeft} x2={dotRight} y1={top + rows.length * rowH - 20} y2={top + rows.length * rowH - 20} />
+
+        <text class="axis-title" x={(barLeft + barRight) / 2} y={top + rows.length * rowH + 26} text-anchor="middle">
+          Pedal-cycle casualties, 2023
+        </text>
+        <text class="axis-title" x={(dotLeft + dotRight) / 2} y={top + rows.length * rowH + 26} text-anchor="middle">
+          Killed or seriously injured (%)
+        </text>
+        <text class="axis-title" x={(barLeft + barRight) / 2} y={H - 22} text-anchor="middle">
+          Junction type at the collision site
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Where the count and the harm disagree</h2>
+      </div>
+      <div class="prose">
+        <h3>The common place is not the worst place</h3>
+        <p>
+          T and staggered junctions hold {tJunction.share}% of the casualties and a
+          {' '}{tJunction.ksiPct}% serious share. Slip roads hold {slip.share}% of the casualties and
+          {' '}{slip.ksiPct}%, the highest of any junction type. Away from a junction, where
+          {' '}{away.share}% of the casualties are recorded, the serious share is {away.ksiPct}% —
+          higher than at every junction except the slip road.
+        </p>
+        <h3>What the two panels add together</h3>
+        <p>
+          A count answers "where do police write cyclists down?" A share answers "when they do, how
+          badly hurt?" The left panel is dominated by the ordinary T-junction; the right panel says
+          the harm is concentrated where speeds and turning traffic meet: slip roads, open road and
+          junctions of more than four arms ({by('7').ksiPct}%). Private drives are the mildest at
+          {' '}{privateDrive.ksiPct}%.
+        </p>
+        <h3>What this chart cannot tell you</h3>
+        <p>
+          It cannot rank junctions by risk. There is no count of how many cyclists pass each kind of
+          junction, so the T-junction's lead may be nothing more than how many T-junctions Britain
+          has. The slip-road figure rests on {slip.casualties} casualties, and one more death would
+          move it by a full point. Slight injuries are the least reported, so every serious share on
+          this page is an upper bound on the true share of slight injuries.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/cycle-speed/">Does the speed limit change the injury? →</a>
+    </div>
+  </div>
+</Base>

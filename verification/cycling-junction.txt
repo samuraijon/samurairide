@@ -1,0 +1,19 @@
+DT-047 pedal-cycle casualties by junction detail - verification
+generated 2026-12-10
+rows 10
+sha256 3c12e5707ca4c741cb9b9f9890c5e8f241e4aadae7fafb5540467917ce201b68
+casualties 14999 of 14999 pedal-cycle casualties
+collisions 14848
+unknown junction code 0
+ksi 3728 (24.85%)
+ 3 T or staggered junction                   5476  23.5%
+ 0 Not at or within 20 m of a junction       3967 29.62%
+ 6 Crossroads                                1669 24.93%
+ 1 Roundabout                                1392 23.71%
+ 9 Other junction                             987 22.19%
+ 8 Private drive or entrance                  428 19.63%
+ 2 Mini-roundabout                            410 21.22%
+99 Unknown (self-reported only)               318  9.12%
+ 7 More than four arms (not a roundabout)     254 26.38%
+ 5 Slip road                                   98 34.69%
+RESULT: PASS

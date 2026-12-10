@@ -1,0 +1,11 @@
+junction_code,junction,fatal,serious,slight,casualties,share_pct,ksi,ksi_pct
+3,T or staggered junction,25,1262,4189,5476,36.51,1287,23.5
+0,Not at or within 20 m of a junction,41,1134,2792,3967,26.45,1175,29.62
+6,Crossroads,7,409,1253,1669,11.13,416,24.93
+1,Roundabout,9,321,1062,1392,9.28,330,23.71
+9,Other junction,3,216,768,987,6.58,219,22.19
+8,Private drive or entrance,0,84,344,428,2.85,84,19.63
+2,Mini-roundabout,0,87,323,410,2.73,87,21.22
+99,Unknown (self-reported only),0,29,289,318,2.12,29,9.12
+7,More than four arms (not a roundabout),0,67,187,254,1.69,67,26.38
+5,Slip road,2,32,64,98,0.65,34,34.69

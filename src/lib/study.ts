@@ -1704,6 +1704,60 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
   },
 
+  '/charts/cycle-junction/': {
+    background:
+      'Every STATS19 collision is coded with the kind of junction it happened at. Counting those codes beside the injury outcome separates two questions that are usually mixed: where cyclists are hurt, and how badly.',
+    priorArt:
+      'The DfT publishes the collision table under the Open Government Licence, and its data guide defines the junction codes. The rOpenSci stats19 package documents that the newer junction_detail field folds roundabouts, mini-roundabouts and slip roads into code 0.',
+    gap:
+      'Junction counts are published as collision totals, not as pedal-cycle casualty counts with a severity split, and the two junction fields are easy to confuse. A chart that uses the wrong field moves about a fifth of the junctions into the non-junction group.',
+    problem:
+      'A junction type can lead on frequency because Britain has many of them, or on severity because of the traffic that uses them. One count cannot separate the two.',
+    aim:
+      'Count pedal-cycle casualties by junction type, show the severity split, and state the share killed or seriously injured for each type without claiming a risk rate.',
+    objectives: [
+      'Join every 2023 pedal-cycle casualty to its collision and read junction_detail_historic.',
+      'Split each junction type into fatal, serious and slight.',
+      'Draw counts and the killed-or-seriously-injured share side by side on one shared label axis.',
+      'State that no exposure denominator is held.',
+    ],
+    hypothesis:
+      'If the junction type shapes the injury, the serious share should differ across types even where the counts are similar. If it only shapes the frequency, the shares should be flat.',
+    axes:
+      'Vertical: the ten DfT junction types, ordered by casualty count. Left panel: number of pedal-cycle casualties, split by severity. Right panel: share killed or seriously injured, in percent, with the overall share marked.',
+    derivation:
+      'Pedal-cycle casualties are casualty_type 1; each is joined to its collision on collision_index. Junction type is junction_detail_historic, which keeps the 2011 codes to 2023. Killed or seriously injured is fatal plus serious, divided by casualties for that type. The table is data/derived/cycling-junction.csv.',
+    limits:
+      'No traffic count, distance ridden or junction inventory is held, so the chart cannot rank risk. The slip road rests on 98 casualties. Slight injuries are the least reported, so every share is high. The non-junction group hides the road class and speed limit.',
+    results: [
+      'T or staggered junctions hold 5,476 casualties (36.5%) with 23.5% killed or seriously injured.',
+      'Away from a junction, 3,967 casualties (26.4%) carry a 29.6% serious share.',
+      'The slip road has the highest serious share at 34.7% on only 98 casualties; private drives are lowest at 19.6%.',
+      'Across all 14,999 casualties the serious share is 24.9%.',
+    ],
+    discussion: [
+      'Frequency and severity disagree, and the disagreement is the finding: the T-junction is common, the slip road and the open road are severe.',
+      'The slip-road result is fragile because its base is small, which is why the value is printed beside the dot.',
+      'Without exposure, the chart describes the record, not the road network.',
+    ],
+    conclusion:
+      'Most hurt cyclists are recorded at T-junctions; the highest share killed or seriously injured is on slip roads and away from junctions, and the chart cannot say which is more dangerous per cyclist.',
+    questions: [
+      'How many pedal-cycle casualties are in the table?',
+      'Which junction type holds the most casualties?',
+      'What share of casualties is at a T-junction?',
+      'Which junction type has the highest serious share?',
+      'How many casualties sit behind the slip-road figure?',
+      'What is the overall serious share?',
+      'Why is junction_detail_historic used instead of junction_detail?',
+      'Does the chart rank junctions by risk?',
+      'What exposure data would make a risk rate possible?',
+      'Why is the non-junction group a limit?',
+      'Are slight injuries under-reported?',
+      'Does the chart cover walking or driving casualties?',
+    ],
+  },
+
   '/charts/race-weather/': {
     background:
       'Weather is the most quoted excuse in cycling and the least measured. A race-day figure needs a date, a place and a source, and the open archive now supplies all three for the one-day races whose result date is known.',

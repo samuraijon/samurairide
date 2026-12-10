@@ -1,0 +1,29 @@
+{
+  "id": "DT-047",
+  "path": "data/derived/cycling-junction.csv",
+  "recipe": "scripts/stats19_junction.py",
+  "inputs": [
+    {
+      "id": "SRC-030",
+      "path": "https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data"
+    }
+  ],
+  "output_sha256": "3c12e5707ca4c741cb9b9f9890c5e8f241e4aadae7fafb5540467917ce201b68",
+  "rows": 10,
+  "licence": "Open Government Licence v3.0",
+  "generated": "2026-12-10",
+  "rules": [
+    "2023 only: junction_detail_historic is complete to that year and -1 from 2024",
+    "pedal-cycle casualties are casualty_type 1; every one is joined to its collision",
+    "junction codes and labels are the DfT data guide's own (2011 specification)",
+    "ksi_pct is (fatal + serious) / casualties for that junction type, not a risk rate"
+  ],
+  "coverage": {
+    "casualties": 14999,
+    "collisions": 14848,
+    "junction_codes": 10,
+    "casualties_without_a_known_code": 0,
+    "ksi_total": 3728,
+    "ksi_share_pct": 24.85
+  }
+}

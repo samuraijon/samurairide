@@ -2,6 +2,22 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 44 — 2026-12-10
+
+**Where the count and the harm disagree.** `DT-047` counts all 14,999 pedal-cycle casualties of
+2023 by junction type, using `junction_detail_historic` and not the newer `junction_detail`, which
+folds roundabouts, mini-roundabouts and slip roads into code 0 and would move about a fifth of the
+junction collisions into the non-junction group. Every casualty is placed; no code is unknown and
+none is imputed.
+
+`CH-039` draws the counts with a severity split and the killed-or-seriously-injured share beside
+them. T and staggered junctions hold 36.5% of the casualties at a 23.5% serious share. Slip roads
+hold 0.7% and a 34.7% serious share on 98 casualties. Away from a junction, 26.4% of casualties
+carry a 29.6% serious share. The overall share is 24.9%.
+
+The page is a count, not a risk rate: no traffic count, junction inventory or distance ridden is
+held, so a common junction type cannot be called a dangerous one.
+
 ## rev 43 — 2026-12-10
 
 **The weather is measured, and it is a small part of the result.** `DT-046` joins 1,655 one-day

@@ -1,6 +1,6 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-10, after rev 43. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-10, after rev 44. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
@@ -48,7 +48,19 @@
 7. **Safety, culture, machine, economy.** Done to rev 40: STATS19 casualties by age (`CH-034`), by
    other vehicle (`CH-035`) and by posted speed limit (`CH-037`), pageviews (`CH-031`), Bike Book
    geometry and prices (`CH-026`, `CH-027`, `CH-030`), Eurostat manufacturing (`CH-033`). Still open
-   from this line: the junction cut of STATS19, Ngrams (term list not frozen), NBB XBRL.
+   from this line: Ngrams (term list not frozen) and NBB XBRL.
+
+   The junction cut is done to rev 44: `DT-047` places all 14,999 pedal-cycle casualties of 2023 in
+   the ten DfT junction types (`junction_detail_historic`, not `junction_detail`), and `CH-039` draws
+   the counts beside the killed-or-seriously-injured share. T-junctions take 36.5% of the casualties
+   at 23.5% serious; slip roads take 0.7% at 34.7%. Still open: an exposure table, and reading age,
+   vehicle and posted limit inside each junction type.
+
+## Backups
+
+- `scripts/backup.sh` tags the current commit `backup-YYYYMMDD-HHMM` and writes a full git bundle to
+  `backups/` (gitignored, about 55 MB). The newest 10 bundles are kept. Run it after every pass, and
+  keep committing each change, so a bad edit or a delete can be undone without a remote.
 
 ## Known limits
 

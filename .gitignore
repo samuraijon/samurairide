@@ -9,3 +9,4 @@ data/raw/
 scripts/__pycache__/
 verification/*.png
 tmp/
+backups/
