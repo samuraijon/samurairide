@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { branches } from '../lib/branches';
 import { resolveStudy } from '../lib/study';
+import { adsClient, adsEnabled } from '../lib/ads';
 import Study from '../components/Study.astro';
 
 interface Props {
@@ -59,6 +60,19 @@ const branchLinks = branches.map((b, i) => ({
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {adsEnabled && (
+      <>
+        {/* AdSense needs this meta tag to verify the site, and the script to serve ads.
+            Both appear only when PUBLIC_ADSENSE_CLIENT is set at build time. */}
+        <meta name="google-adsense-account" content={adsClient} />
+        <script
+          is:inline
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`}
+          crossorigin="anonymous"
+        />
+      </>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

@@ -61,6 +61,23 @@
    at 23.5% serious; slip roads take 0.7% at 34.7%. Still open: an exposure table, and reading age,
    vehicle and posted limit inside each junction type.
 
+## Advertising (in preparation)
+
+- **Plumbing is in place.** `src/lib/ads.ts` reads `PUBLIC_ADSENSE_CLIENT`; when it holds a valid
+  `ca-pub-…` id, `src/layouts/Base.astro` adds the AdSense verification meta tag and the loader
+  script, and `/ads.txt` publishes `google.com, pub-…, DIRECT, f08c47fec0942fa0`. Without the id,
+  no script is loaded, no space is reserved and `ads.txt` holds a comment. Both states were built
+  and checked.
+- **Still needed from the owner:** the publisher id, a contact email and the date for the privacy
+  policy (`docs/legal/privacy-policy-draft.md`), and a decision between Auto ads and manual ad
+  units with slot ids.
+- **Before approval, in the AdSense account:** the site must be live on `samurairide.com`, the site
+  must be added and verified (the meta tag does this), and a consent message must be turned on for
+  EEA, UK and Swiss visitors. Google's consent message lives in the AdSense interface, not the code.
+- **Placement rule:** no ad inside a chart figure, between a chart and its caption, or beside a
+  source line. Ads sit between sections, clearly marked, so a reader can tell the evidence from the
+  advertising.
+
 ## Backups
 
 - `scripts/backup.sh` tags the current commit `backup-YYYYMMDD-HHMM` and writes a full git bundle to
