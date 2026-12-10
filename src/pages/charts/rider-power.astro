@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import powerRaw from '../../../data/derived/rider-power.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const points = parseCsv(powerRaw).map((r) => ({
+  seconds: Number(r.duration_s),
+  label: r.duration_label,
+  athletes: Number(r.athletes),
+  median: Number(r.median_wkg),
+  p10: Number(r.p10_wkg),
+  p90: Number(r.p90_wkg),
+}));
+
+const maxAthletes = Math.max(...points.map((p) => p.athletes));
+const shortest = points[0];
+const longest = points[points.length - 1];
+const ratio = shortest.median / longest.median;
+
+const W = 1000;
+const H = 440;
+const M = { top: 62, bottom: 78, left: 74, right: 40 };
+const plotW = W - M.left - M.right;
+const plotH = H - M.top - M.bottom;
+const yMax = 20;
+const xFor = (s: number) =>
+  M.left + (Math.log10(s / 5) / Math.log10(3600 / 5)) * plotW;
+const yFor = (v: number) => M.top + plotH - (v / yMax) * plotH;
+
+const band =
+  points.map((p) => `${xFor(p.seconds)},${yFor(p.p90)}`).join(' ') +
+  ' ' +
+  [...points].reverse().map((p) => `${xFor(p.seconds)},${yFor(p.p10)}`).join(' ');
+
+const values = points.map((p) => ({
+  label: p.label,
+  value: `${p.median} W/kg median · ${p.p10}–${p.p90} (p10–p90) · ${p.athletes.toLocaleString('en-GB')} athletes`,
+}));
+---
+
+<Base
+  title="How much power can a rider hold?"
+  description="Best watts per kilogram at 5 seconds, 1, 5, 20 and 60 minutes across 626 riders in a 300,448-activity GoldenCheetah OpenData sample (CC0)."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-032 · Rider</p>
+      <h1>A rider holds {ratio.toFixed(1)} times more power for five seconds than for an hour.</h1>
+      <p class="lede">
+        Across {maxAthletes} riders with a recorded best effort, the median peak is
+        {shortest.median} W/kg for five seconds and {longest.median} W/kg for an hour. The line is the
+        median rider; the band runs from the 10th to the 90th percentile, so it shows the spread that a
+        single rider’s curve hides. At five minutes the median is 4.41 W/kg, and at twenty minutes 3.77 —
+        the two durations most often quoted in training.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-032"
+      data-dt="DT-040"
+      data-source-id="SRC-027"
+      data-licence="CC0 (GoldenCheetah OpenData)"
+      data-n={maxAthletes}
+      kicker={`${maxAthletes} riders · 5 durations · 300,448 activities in the sample`}
+      title="Best power per kilogram, by effort duration"
+      source="GoldenCheetah OpenData, activities table, first shard (Hugging Face mirror)"
+      sourceUrl="https://huggingface.co/datasets/GoldenCheetah/opendata-test"
+      licence="CC0 (GoldenCheetah OpenData)"
+      n={maxAthletes}
+      method={`The first parquet shard of the OpenData activities table holds 300,448 activities (about 11.5% of 2.61 M). Bike and virtual-ride rows only. For each rider, the best recorded W/kg at each duration is kept; the chart plots the median rider and the 10th–90th percentile across riders at 5 s, 1 min, 5 min, 20 min and 60 min. Riders with no value at a duration are absent from that point, not filled with zero. The table is data/derived/rider-power.csv.`}
+      dataDate="2026-12-10"
+      caveat={`<b>Self-selected riders, not a population.</b> OpenData comes from people who chose to share GoldenCheetah files; they are more likely to train with a power meter and to race. A best effort inside a ride is not a laboratory test, and a rider who never rode for a full hour has no 60-minute point. The sample is one shard, not the whole deposit, and the per-duration counts differ slightly.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Median best power per kilogram at five durations: ${points.map((p) => `${p.label} ${p.median}`).join(', ')} watts per kilogram, with a p10 to p90 band.`}
+      >
+        <text class="axis-title" x={M.left} y={22}>Best power (watts per kilogram)</text>
+        <text class="axis-title" x={M.left + plotW / 2} y={H - 14} text-anchor="middle">Effort duration (log scale)</text>
+
+        {[0, 4, 8, 12, 16, 20].map((t) => (
+          <g>
+            <line class="grid" x1={M.left} x2={M.left + plotW} y1={yFor(t)} y2={yFor(t)} />
+            <text x={M.left - 10} y={yFor(t) + 4} text-anchor="end">{t}</text>
+          </g>
+        ))}
+        {points.map((p) => (
+          <text x={xFor(p.seconds)} y={M.top + plotH + 22} text-anchor="middle">{p.label}</text>
+        ))}
+        <line class="axis" x1={M.left} x2={M.left + plotW} y1={M.top + plotH} y2={M.top + plotH} />
+        <line class="axis" x1={M.left} x2={M.left} y1={M.top} y2={M.top + plotH} />
+
+        <polygon points={band} fill="var(--accent)" opacity="0.14" />
+        <polyline
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="3"
+          points={points.map((p) => `${xFor(p.seconds)},${yFor(p.median)}`).join(' ')}
+        />
+        {points.map((p) => (
+          <g>
+            <circle cx={xFor(p.seconds)} cy={yFor(p.median)} r="4" fill="var(--accent)" />
+            <text class="annotation" x={xFor(p.seconds)} y={yFor(p.median) - 12} text-anchor="middle">
+              {p.median}
+            </text>
+          </g>
+        ))}
+        <text class="annotation-muted" x={M.left} y={M.top - 18}>
+          Line: median rider. Band: 10th–90th percentile.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

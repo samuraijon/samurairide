@@ -1,0 +1,21 @@
+{
+ "id": "DT-036",
+ "path": "data/derived/eurovelo-status.csv",
+ "recipe": "scripts/eurovelo_status.py",
+ "inputs": [
+  {
+   "id": "SRC-024",
+   "path": "2026-EuroVelo-Route-development-status-report.pdf"
+  }
+ ],
+ "output_sha256": "3a462d834be3e959037896a3a6e647a1a384ecf3b588f3c1572f8d97be298eed",
+ "rows": 17,
+ "generated": "2026-12-10",
+ "licence": "ECF report, facts cited",
+ "rules": [
+  "one row per EuroVelo route, 17 routes",
+  "shares transcribed from pages 10-11, not inferred",
+  "developed share must equal the sum of developed-no-signs, developed-with-signs and certified",
+  "unclassified is 100 minus the sum of the six published shares where positive"
+ ]
+}

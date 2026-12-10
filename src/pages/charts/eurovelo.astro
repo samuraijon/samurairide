@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
-import land from '../../../data/geo/land-110m.json';
+import land from '../../../data/geo/europe-50m.json';
 
 // CH-021, second form. The first drew 461,963 points into one SVG: the page then
 // held half a million coordinates, and scrolling it stuttered on any laptop. The
@@ -55,7 +55,7 @@ const ticks = Array.from({ length: 5 }, (_, i) => (i * xMax) / 4);
 const tickLabel = (t: number) =>
   t === 0 ? '0' : t % 1000 === 0 ? `${Math.round(t / 1000)}k` : `${(t / 1000).toFixed(1)}k`;
 
-const colours = routes.map((_, i) => `hsl(${Math.round((i * 360) / routes.length)} 62% 45%)`);
+const colours = routes.map((_, i) => `hsl(${Math.round((i * 360) / routes.length)} 82% 46%)`);
 const colourOf = new Map(routes.map((r, i) => [r.route, colours[i]]));
 const values = routes.map((r) => ({
   label: `${r.route} · ${r.name}`,
@@ -184,7 +184,7 @@ const values = routes.map((r) => ({
           neighbours at shared nodes. Five drawing levels are prepared once (2 km, 600 m, 200 m, 60 m,
           15 m); the page loads 2 km first and swaps up as you zoom, so a continental view draws about
           a tenth of the detail a street view does. Colour is per route and repeats only where two
-          routes share a road. Coastlines: Natural Earth 1:110m (public domain).
+          routes share a road.         Coastlines and country borders: Natural Earth 1:50m admin-0 countries (public domain).
         </p>
       </figcaption>
     </figure>
@@ -286,7 +286,7 @@ const values = routes.map((r) => ({
     .ev-map {
       position: relative;
       height: clamp(420px, 66vh, 720px);
-      background: #eef2f5;
+      background: #cfe3ff;
       overflow: hidden;
       touch-action: pan-y;
       cursor: grab;
@@ -598,7 +598,7 @@ const values = routes.map((r) => ({
         canvas.height = Math.round(h * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#eef2f5';
+      ctx.fillStyle = '#cfe3ff';
       ctx.fillRect(0, 0, w, h);
 
       const z = view.z;
@@ -619,10 +619,27 @@ const values = routes.map((r) => ({
           else ctx.lineTo(x, y);
         }
       }
-      ctx.fillStyle = '#e2ded3';
+      ctx.fillStyle = '#8fe3b8';
       ctx.fill();
-      ctx.strokeStyle = '#c9c4b6';
-      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = '#2f9e6e';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      // Country borders: the same 1:50m rings, stroked white on the land.
+      ctx.beginPath();
+      for (const ring of landRings) {
+        const [minX, minY, maxX, maxY] = ring.box;
+        if (sx(maxX) < -8 || sx(minX) > w + 8 || sy(maxY) < -8 || sy(minY) > h + 8) continue;
+        const p = ring.pts;
+        for (let i = 0; i < p.length; i += 2) {
+          const x = (p[i] - view.x) * world + w / 2;
+          const y = (p[i + 1] - view.y) * world + h / 2;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      }
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.lineWidth = 1.15;
       ctx.stroke();
 
       const mpp = (156543.03392 * Math.cos((latAt(view.y) * Math.PI) / 180)) / Math.pow(2, view.z);

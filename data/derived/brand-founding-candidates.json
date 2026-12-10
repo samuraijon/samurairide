@@ -1,0 +1,2013 @@
+{
+ "retrieved": "2026-12-10",
+ "endpoint": "https://qlever.cs.uni-freiburg.de/api/wikidata",
+ "note": "Wikidata statements, read through the QLever public Wikidata index because query.wikidata.org returned HTTP 429 on 2026-12-10",
+ "licence": "CC0 1.0",
+ "query": "PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX schema: <http://schema.org/> SELECT ?item ?label ?year ?desc ?country ?ctry ?type WHERE { VALUES ?name { \"<brand>\"@en ... } ?item rdfs:label ?name . ?item wdt:P571 ?year . ?item rdfs:label ?label FILTER(LANG(?label) = \"en\") OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = \"en\") } OPTIONAL { ?item wdt:P17 ?country . ?country rdfs:label ?ctry FILTER(LANG(?ctry) = \"en\") } OPTIONAL { ?item wdt:P31 ?type . ?type rdfs:label ?type FILTER(LANG(?type) = \"en\") } }",
+ "queries": {
+  "100%": [
+   {
+    "qid": "Q307482",
+    "label": "100%",
+    "years": [
+     2012
+    ],
+    "descriptions": [
+     "South Korean boyband"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "2XU": [
+   {
+    "qid": "Q16823650",
+    "label": "2XU",
+    "years": [
+     2005
+    ],
+    "descriptions": [
+     "Australian sports apparel company"
+    ],
+    "countries": [
+     "Australia"
+    ],
+    "types": []
+   }
+  ],
+  "7mesh": [],
+  "ABUS": [
+   {
+    "qid": "Q287612",
+    "label": "ABUS",
+    "years": [
+     1924
+    ],
+    "descriptions": [
+     "Manufacturing company of Germany"
+    ],
+    "countries": [
+     "Germany"
+    ],
+    "types": []
+   }
+  ],
+  "Acelera": [],
+  "Adidas Cycling": [],
+  "AeroTech Designs": [],
+  "AGU": [],
+  "Albion": [
+   {
+    "qid": "Q100400586",
+    "label": "Albion",
+    "years": [
+     1993
+    ],
+    "descriptions": [
+     "Czech hard rock band"
+    ],
+    "countries": [
+     "Czech Republic"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q1131364",
+    "label": "Albion",
+    "years": [
+     1797
+    ],
+    "descriptions": [
+     "borough in Erie County, Pennsylvania"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q119387318",
+    "label": "Albion",
+    "years": [
+     1977
+    ],
+    "descriptions": [
+     "painting by Albert Irvin (1922\u20132015), University of Warwick"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q123626904",
+    "label": "Albion",
+    "years": [
+     1998
+    ],
+    "descriptions": [
+     "weather station in Queensland, Australia from 1998 to 2004"
+    ],
+    "countries": [
+     "Australia"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q139665792",
+    "label": "Albion",
+    "years": [
+     1966
+    ],
+    "descriptions": [
+     "Argentine manufacturer of food processing lines and machinery, founded in 1966"
+    ],
+    "countries": [
+     "Argentina"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q17192252",
+    "label": "Albion",
+    "years": [
+     1956
+    ],
+    "descriptions": [
+     "Japanese cosmetics manufacturer and distributor"
+    ],
+    "countries": [
+     "Japan"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q18935346",
+    "label": "Albion",
+    "years": [
+     1988
+    ],
+    "descriptions": [
+     "street in Haarlem, the Netherlands"
+    ],
+    "countries": [
+     "Netherlands"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q2327553",
+    "label": "Albion",
+    "years": [
+     1835
+    ],
+    "descriptions": [
+     "city in Calhoun County, Michigan"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q24027162",
+    "label": "Albion",
+    "years": [
+     1852
+    ],
+    "descriptions": [
+     "merchant ship"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q2831919",
+    "label": "Albion",
+    "years": [
+     1853
+    ],
+    "descriptions": [
+     "census-designated place in California"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q2831925",
+    "label": "Albion",
+    "years": [
+     1812
+    ],
+    "descriptions": [
+     "village in Orleans County, New York, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q291321",
+    "label": "Albion",
+    "years": [
+     1817
+    ],
+    "descriptions": [
+     "city in and county seat of Edwards County, Illinois, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q42886722",
+    "label": "Albion",
+    "years": [
+     1792
+    ],
+    "descriptions": [
+     "British ship launched at Newcastle upon Tyne in 1792"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q42886725",
+    "label": "Albion",
+    "years": [
+     1762
+    ],
+    "descriptions": [
+     "ship of the British East India Company"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q42886726",
+    "label": "Albion",
+    "years": [
+     1787
+    ],
+    "descriptions": [],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q42896511",
+    "label": "Albion",
+    "years": [
+     1800
+    ],
+    "descriptions": [
+     "ship built in Topsham, Devon"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q4325183",
+    "label": "Albion",
+    "years": [
+     1875
+    ],
+    "descriptions": [
+     "town in Orleans County, New York, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q4712488",
+    "label": "Albion",
+    "years": [
+     1969
+    ],
+    "descriptions": [
+     "history journal"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q55603545",
+    "label": "Albion",
+    "years": [
+     1783
+    ],
+    "descriptions": [
+     "British slave ship 1783\u20131793"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q96371705",
+    "label": "Albion",
+    "years": [
+     1969
+    ],
+    "descriptions": [
+     "gaming magazine"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q97983348",
+    "label": "Albion",
+    "years": [
+     1826
+    ],
+    "descriptions": [
+     "Brigantine built in Aberdeen in 1826"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q97983350",
+    "label": "Albion",
+    "years": [
+     1805
+    ],
+    "descriptions": [
+     "Brigantine built in Aberdeen in 1805"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q97983352",
+    "label": "Albion",
+    "years": [
+     1794
+    ],
+    "descriptions": [
+     "Ship built in Aberdeen in 1794"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q97983354",
+    "label": "Albion",
+    "years": [
+     1792
+    ],
+    "descriptions": [
+     "Brigantine built in Aberdeen in 1792"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Alpina": [
+   {
+    "qid": "Q100165524",
+    "label": "Alpina",
+    "years": [
+     1947
+    ],
+    "descriptions": [
+     "Slovenian shoe manufacturer"
+    ],
+    "countries": [
+     "Slovenia"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q110561626",
+    "label": "Alpina",
+    "years": [
+     1891
+    ],
+    "descriptions": [],
+    "countries": [
+     "Netherlands"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q203550",
+    "label": "Alpina",
+    "years": [
+     1965
+    ],
+    "descriptions": [
+     "German automotive manufacturer"
+    ],
+    "countries": [
+     "Germany"
+    ],
+    "types": []
+   }
+  ],
+  "Altura": [],
+  "ANCH": [],
+  "Angry Pablo": [],
+  "Arden Bike": [],
+  "ashmei": [],
+  "Atika": [],
+  "Atout": [],
+  "Attacus": [],
+  "Austral": [
+   {
+    "qid": "Q2297140",
+    "label": "Austral",
+    "years": [
+     1901
+    ],
+    "descriptions": [
+     "1901-1931 automotive brand manufacturer in France"
+    ],
+    "countries": [
+     "France"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q97983575",
+    "label": "Austral",
+    "years": [
+     1856
+    ],
+    "descriptions": [
+     "Ship built in Aberdeen in 1856"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Babici": [],
+  "BBUC": [],
+  "Belgian Crew": [],
+  "Bell Sports": [
+   {
+    "qid": "Q4883256",
+    "label": "Bell Sports",
+    "years": [
+     1923
+    ],
+    "descriptions": [
+     "American bicycle and motorcycle helmet manufacturer"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   }
+  ],
+  "Bellwether": [],
+  "Belstaff": [
+   {
+    "qid": "Q1628518",
+    "label": "Belstaff",
+    "years": [
+     1924
+    ],
+    "descriptions": [
+     "company"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "types": []
+   }
+  ],
+  "Betty Designs": [],
+  "Bianchi Milano": [],
+  "Bicycle Booth": [],
+  "Bicycle Line": [],
+  "Biemme": [],
+  "BikeBaju": [],
+  "Bioracer": [],
+  "Bizkut": [],
+  "Black Sheep": [
+   {
+    "qid": "Q258120",
+    "label": "Black Sheep",
+    "years": [
+     1989
+    ],
+    "descriptions": [
+     "American hip hop duo from Queens, New York, United States, composed of Andres \"Dres\" Vargas Titus and William \"Mista Lawnge\" McLean"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q76457781",
+    "label": "Black Sheep",
+    "years": [
+     1923
+    ],
+    "descriptions": [
+     "print in the National Gallery of Art (NGA 148135)"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Blackmore": [
+   {
+    "qid": "Q131574989",
+    "label": "Blackmore",
+    "years": [
+     1893
+    ],
+    "descriptions": [
+     "painting by Basil James Nightingale"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Bodhi Cycling": [],
+  "Bont": [],
+  "Bontrager": [],
+  "Boss": [
+   {
+    "qid": "Q92544161",
+    "label": "Boss",
+    "years": [
+     2000
+    ],
+    "descriptions": [
+     "visual artwork by Anish, Aharon"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "BOWY Active": [],
+  "Brandt-Sorenson": [],
+  "Briko": [
+   {
+    "qid": "Q3644770",
+    "label": "Briko",
+    "years": [
+     1985
+    ],
+    "descriptions": [
+     "Italian sports equipment company"
+    ],
+    "countries": [
+     "Italy"
+    ],
+    "types": []
+   }
+  ],
+  "Cadenzia": [],
+  "Caf\u00e9 du Cycliste": [],
+  "Caffeine and Cranks": [],
+  "Canyon Apparel": [],
+  "Capo": [
+   {
+    "qid": "Q136514253",
+    "label": "Capo",
+    "years": [
+     1986
+    ],
+    "descriptions": [
+     "sculpture in the United Kingdom"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "types": []
+   }
+  ],
+  "Champion System": [
+   {
+    "qid": "Q123146634",
+    "label": "Champion System",
+    "years": [
+     2005
+    ],
+    "descriptions": [
+     "custom technical apparel"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q611425",
+    "label": "Champion System",
+    "years": [
+     2010
+    ],
+    "descriptions": [
+     "cycling team (2010-2013)"
+    ],
+    "countries": [
+     "People's Republic of China",
+     "Armenia"
+    ],
+    "types": []
+   }
+  ],
+  "Chaos Cycling Collective": [],
+  "Cheese Cycling": [],
+  "Chef de File": [],
+  "CHPT3": [],
+  "Ciovita": [],
+  "Cobbled Climbs": [],
+  "Corbah": [],
+  "Crivit (Lidl)": [],
+  "Cuore": [
+   {
+    "qid": "Q2756124",
+    "label": "Cuore",
+    "years": [
+     1989
+    ],
+    "descriptions": [
+     "Italian satirical magazine"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q5794815",
+    "label": "Cuore",
+    "years": [
+     2006
+    ],
+    "descriptions": [
+     "Spanish celebrity magazine (2006\u20132020)"
+    ],
+    "countries": [
+     "Spain"
+    ],
+    "types": []
+   }
+  ],
+  "Cutaway USA": [],
+  "Cyclewear Central": [],
+  "Cycology": [],
+  "Danish Endurance": [],
+  "DannyShane": [],
+  "De Marchi": [
+   {
+    "qid": "Q16548913",
+    "label": "De Marchi",
+    "years": [
+     1946
+    ],
+    "descriptions": [
+     "Italian sportswear manufacturer"
+    ],
+    "countries": [
+     "Italy"
+    ],
+    "types": []
+   }
+  ],
+  "DeFeet": [],
+  "dhb": [],
+  "Dharco": [],
+  "DMT": [
+   {
+    "qid": "Q33112043",
+    "label": "DMT",
+    "years": [
+     1990
+    ],
+    "descriptions": [
+     "German engineering and consulting company"
+    ],
+    "countries": [
+     "Germany"
+    ],
+    "types": []
+   }
+  ],
+  "DNA Cycling": [],
+  "Donkey Label": [],
+  "Dotout": [],
+  "Down The Road": [],
+  "Eliel": [],
+  "em3": [],
+  "Endura": [],
+  "Engobe": [],
+  "Enjoy": [
+   {
+    "qid": "Q139505833",
+    "label": "Enjoy",
+    "years": [
+     2010
+    ],
+    "descriptions": [
+     "American Experimental Indie Rock"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q17509296",
+    "label": "Enjoy",
+    "years": [
+     2013
+    ],
+    "descriptions": [
+     "car sharing service"
+    ],
+    "countries": [
+     "Italy"
+    ],
+    "types": []
+   }
+  ],
+  "Enjoy Cycling Club": [],
+  "Ero\u00eb": [],
+  "ES16": [],
+  "Etxeondo": [
+   {
+    "qid": "Q55757984",
+    "label": "Etxeondo",
+    "years": [
+     1976
+    ],
+    "descriptions": [
+     "company"
+    ],
+    "countries": [
+     "Spain"
+    ],
+    "types": []
+   }
+  ],
+  "EVR": [],
+  "Fasthouse": [],
+  "Faster Wear": [],
+  "Finisseur": [],
+  "Fizik": [],
+  "Fox Racing": [
+   {
+    "qid": "Q1440184",
+    "label": "Fox Racing",
+    "years": [
+     1974
+    ],
+    "descriptions": [
+     "American action sports and clothing brand"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   }
+  ],
+  "Funkier": [],
+  "FUSION": [],
+  "Futurum CC": [],
+  "Gaerne": [
+   {
+    "qid": "Q11295893",
+    "label": "Gaerne",
+    "years": [
+     1960
+    ],
+    "descriptions": [],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Garneau": [
+   {
+    "qid": "Q63243196",
+    "label": "Garneau",
+    "years": [
+     1863
+    ],
+    "descriptions": [
+     "township in Quebec, Canada"
+    ],
+    "countries": [
+     "Canada"
+    ],
+    "types": []
+   }
+  ],
+  "GIANT Apparel": [],
+  "Giordana": [],
+  "Giro": [
+   {
+    "qid": "Q1526842",
+    "label": "Giro",
+    "years": [
+     1985
+    ],
+    "descriptions": [
+     "company"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   }
+  ],
+  "Givelo": [],
+  "Global Cycling Gear": [],
+  "Go-Cycle": [],
+  "Gonso": [],
+  "GSG": [],
+  "Rosti": [],
+  "GoPressia": [],
+  "Gore Wear": [],
+  "GRC": [],
+  "GRIN27": [],
+  "GripGrab": [],
+  "Grity": [],
+  "Ground Effect": [],
+  "gSport": [],
+  "Hincapie": [],
+  "howies": [],
+  "HUUB": [],
+  "Inverse": [
+   {
+    "qid": "Q25206369",
+    "label": "Inverse",
+    "years": [
+     2015
+    ],
+    "descriptions": [
+     "American online magazine"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   }
+  ],
+  "ION": [
+   {
+    "qid": "Q772209",
+    "label": "ION",
+    "years": [
+     1930
+    ],
+    "descriptions": [
+     "Greek company, chocolate brand"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "IRIS": [
+   {
+    "qid": "Q110680673",
+    "label": "IRIS",
+    "years": [
+     1996
+    ],
+    "descriptions": [
+     "business"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q132717841",
+    "label": "IRIS",
+    "years": [
+     2017
+    ],
+    "descriptions": [],
+    "countries": [
+     "Greece"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q137734410",
+    "label": "IRIS",
+    "years": [
+     2023
+    ],
+    "descriptions": [
+     "Submarine cable from Ireland to Iceland"
+    ],
+    "countries": [
+     "Iceland",
+     "Ireland"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q22684334",
+    "label": "IRIS",
+    "years": [
+     2004
+    ],
+    "descriptions": [
+     "company in Algeria"
+    ],
+    "countries": [
+     "Algeria"
+    ],
+    "types": []
+   }
+  ],
+  "Isadore": [],
+  "Jakroo": [],
+  "J\u00ebuf": [],
+  "Kalas": [],
+  "Karpos": [],
+  "KASK": [
+   {
+    "qid": "Q6325323",
+    "label": "KASK",
+    "years": [
+     1997
+    ],
+    "descriptions": [
+     "radio station in Fairfield, California"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   }
+  ],
+  "Kitsbow": [],
+  "Kiwami": [],
+  "Kost\u00fcme": [],
+  "La Machine": [],
+  "La Passione": [],
+  "Label Collective": [],
+  "Lake": [
+   {
+    "qid": "Q104626479",
+    "label": "Lake",
+    "years": [
+     1915
+    ],
+    "descriptions": [
+     "painting by Tymon Niesio\u0142owski"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q124172716",
+    "label": "Lake",
+    "years": [
+     1860
+    ],
+    "descriptions": [
+     "painting by Jean-Baptiste-Camille Corot (Himeji)"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q136454857",
+    "label": "Lake",
+    "years": [
+     1937
+    ],
+    "descriptions": [
+     "pond in K\u00fclt\u00fcrpark"
+    ],
+    "countries": [
+     "Turkey"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q18709488",
+    "label": "Lake",
+    "years": [
+     1910
+    ],
+    "descriptions": [
+     "painting by Wassily Kandinsky"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q20862903",
+    "label": "Lake",
+    "years": [
+     1933
+    ],
+    "descriptions": [
+     "painting by Ellen Chisholm Sinclair"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q21716397",
+    "label": "Lake",
+    "years": [
+     1911
+    ],
+    "descriptions": [
+     "painting by Henri Victor Gabriel Le Fauconnier"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q249363",
+    "label": "Lake",
+    "years": [
+     1973
+    ],
+    "descriptions": [
+     "German musical group; rock band"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q2656448",
+    "label": "Lake",
+    "years": [
+     1997
+    ],
+    "descriptions": [
+     "'L' station on the CTA's Red Line"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q27970670",
+    "label": "Lake",
+    "years": [
+     1911
+    ],
+    "descriptions": [
+     "painting by Ferdinand Hodler"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q50661112",
+    "label": "Lake",
+    "years": [
+     1900
+    ],
+    "descriptions": [
+     "painting by Karol Miloslav Lehotsk\u00fd"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q59506534",
+    "label": "Lake",
+    "years": [
+     1913
+    ],
+    "descriptions": [
+     "painting by A.Y. Jackson"
+    ],
+    "countries": [
+     "Canada"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q59506565",
+    "label": "Lake",
+    "years": [
+     1914
+    ],
+    "descriptions": [
+     "painting by Arthur Lismer"
+    ],
+    "countries": [
+     "Canada"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q64686033",
+    "label": "Lake",
+    "years": [
+     1890
+    ],
+    "descriptions": [
+     "painting by Sarah A. Doidge"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q6474645",
+    "label": "Lake",
+    "years": [
+     2005
+    ],
+    "descriptions": [
+     "American indie pop band"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q6474647",
+    "label": "Lake",
+    "years": [
+     2003
+    ],
+    "descriptions": [
+     "rail station in the Los Angeles County Metro Rail system"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q80024803",
+    "label": "Lake",
+    "years": [
+     1955
+    ],
+    "descriptions": [
+     "ceramic by Viktor Schreckengost (American, 1906-2008) (1955.224)"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Lazer": [],
+  "Le Braquet": [],
+  "Le Coffee Ride": [],
+  "Leatt": [],
+  "Lebram": [],
+  "LEVT": [],
+  "L\u00f6ffler": [],
+  "Lusso": [
+   {
+    "qid": "Q6705240",
+    "label": "Lusso",
+    "years": [
+     2005
+    ],
+    "descriptions": [
+     "UK-based luxury lifestyle magazine"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Machines for Freedom": [],
+  "Madison": [
+   {
+    "qid": "Q1020419",
+    "label": "Madison",
+    "years": [
+     1880
+    ],
+    "descriptions": [
+     "city in Lake County, South Dakota, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q10575149",
+    "label": "Madison",
+    "years": [
+     1983
+    ],
+    "descriptions": [
+     "Swedish musical group; heavy metal band (1983\u20131987)"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q1181422",
+    "label": "Madison",
+    "years": [
+     1876
+    ],
+    "descriptions": [
+     "borough in Westmoreland County, Pennsylvania, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q19841207",
+    "label": "Madison",
+    "years": [
+     2010
+    ],
+    "descriptions": [
+     "Rock band from Per\u00fa"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q2430071",
+    "label": "Madison",
+    "years": [
+     1852
+    ],
+    "descriptions": [
+     "town in New Hampshire, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q3461573",
+    "label": "Madison",
+    "years": [
+     1804
+    ],
+    "descriptions": [
+     "town in Somerset County, Maine, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q3472565",
+    "label": "Madison",
+    "years": [
+     1816
+    ],
+    "descriptions": [
+     "village in Madison County, New York, United States of America"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q43788",
+    "label": "Madison",
+    "years": [
+     1836
+    ],
+    "descriptions": [
+     "capital city of the U.S. state of Wisconsin and seat of Dane County"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q580412",
+    "label": "Madison",
+    "years": [
+     1809
+    ],
+    "descriptions": [
+     "city and County Seat of Morgan County, Georgia, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q598553",
+    "label": "Madison",
+    "years": [
+     1826
+    ],
+    "descriptions": [
+     "town in Connecticut, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q6727850",
+    "label": "Madison",
+    "years": [
+     1993
+    ],
+    "descriptions": [
+     "Amtrak train station in Madison, Florida, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q6727855",
+    "label": "Madison",
+    "years": [
+     2001
+    ],
+    "descriptions": [
+     "American rock band from New Jersey during 2001-2006"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q6727859",
+    "label": "Madison",
+    "years": [
+     1846
+    ],
+    "descriptions": [
+     "former town in Dane County, Wisconsin, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q79987",
+    "label": "Madison",
+    "years": [
+     1818
+    ],
+    "descriptions": [
+     "city in Alabama, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q955473",
+    "label": "Madison",
+    "years": [
+     1885
+    ],
+    "descriptions": [
+     "seat of Madison County, Nebraska, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q979251",
+    "label": "Madison",
+    "years": [
+     1988
+    ],
+    "descriptions": [
+     "city in Madison County, Mississippi, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   }
+  ],
+  "Maglia": [],
+  "Maison Poulain": [],
+  "Matchy": [],
+  "Mauro Ribeiro": [],
+  "Mavic": [
+   {
+    "qid": "Q573356",
+    "label": "Mavic",
+    "years": [
+     1889,
+     2020
+    ],
+    "descriptions": [
+     "company"
+    ],
+    "countries": [
+     "France"
+    ],
+    "types": []
+   }
+  ],
+  "MET": [],
+  "Mill Cycling": [],
+  "Milltag": [],
+  "Montella Cycling": [],
+  "Montu": [],
+  "Mumu Apparel": [],
+  "Musette Cycling Club": [],
+  "Nalini": [],
+  "NDLSS": [],
+  "NeoPro Cycling": [],
+  "Nimbl": [],
+  "Nomad Velo": [],
+  "Nopinz": [],
+  "NoRet": [],
+  "Northwave": [
+   {
+    "qid": "Q50828308",
+    "label": "Northwave",
+    "years": [
+     1991
+    ],
+    "descriptions": [
+     "Italiana company"
+    ],
+    "countries": [
+     "Italy"
+    ],
+    "types": []
+   }
+  ],
+  "Oakley": [
+   {
+    "qid": "Q126338481",
+    "label": "Oakley",
+    "years": [
+     1935
+    ],
+    "descriptions": [
+     "former civil parish in Northamptonshire, England"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q1931400",
+    "label": "Oakley",
+    "years": [
+     1884
+    ],
+    "descriptions": [
+     "city in Kansas, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q3039436",
+    "label": "Oakley",
+    "years": [
+     1856
+    ],
+    "descriptions": [
+     "village in Michigan"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q483431",
+    "label": "Oakley",
+    "years": [
+     1868
+    ],
+    "descriptions": [
+     "city in Summit County, Utah, United States of America"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q7074137",
+    "label": "Oakley",
+    "years": [
+     1828
+    ],
+    "descriptions": [
+     "plantation in Virginia"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q950912",
+    "label": "Oakley",
+    "years": [
+     1999
+    ],
+    "descriptions": [
+     "city in Contra Costa County, California, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   }
+  ],
+  "Odlo": [
+   {
+    "qid": "Q689367",
+    "label": "Odlo",
+    "years": [
+     1946
+    ],
+    "descriptions": [
+     "business"
+    ],
+    "countries": [
+     "Switzerland"
+    ],
+    "types": []
+   }
+  ],
+  "Oliver Otto": [],
+  "One4nine": [],
+  "Orca": [
+   {
+    "qid": "Q119434140",
+    "label": "Orca",
+    "years": [
+     1993
+    ],
+    "descriptions": [
+     "painting by Moira Scott (b.1959), Art in Healthcare"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q28034703",
+    "label": "Orca",
+    "years": [
+     1981
+    ],
+    "descriptions": [
+     "painting by Tony Hunt"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q62471084",
+    "label": "Orca",
+    "years": [
+     1968
+    ],
+    "descriptions": [
+     "media artwork in the National Gallery of Art"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q7100158",
+    "label": "Orca",
+    "years": [
+     1993
+    ],
+    "descriptions": [
+     "wetsuit and sports apparel company"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Ornot": [],
+  "Ostroy": [],
+  "OTR Designs": [],
+  "Outpace Two System": [],
+  "owayo": [],
+  "Pacific & Co": [],
+  "Pactimo": [],
+  "Pacto": [],
+  "Panache": [],
+  "Paria": [
+   {
+    "qid": "Q11811270",
+    "label": "Paria",
+    "years": [
+     1859
+    ],
+    "descriptions": [
+     "opera in three acts by Stanis\u0142aw Moniuszko"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q7136991",
+    "label": "Paria",
+    "years": [
+     1870
+    ],
+    "descriptions": [
+     "ghost town in Kane County, Utah, United States"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q7136992",
+    "label": "Paria",
+    "years": [
+     2001
+    ],
+    "descriptions": [
+     "American experimental metal band"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Paul Smith": [
+   {
+    "qid": "Q28052335",
+    "label": "Paul Smith",
+    "years": [
+     1998
+    ],
+    "descriptions": [
+     "painting by James Lloyd"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Pav\u00e9 Sports": [],
+  "Pedal Mafia": [],
+  "Peloton de Paris": [],
+  "Percy Mash": [],
+  "Pippo Amsterdam": [],
+  "POC": [
+   {
+    "qid": "Q131520795",
+    "label": "POC",
+    "years": [
+     2004
+    ],
+    "descriptions": [
+     "Swedish protection brand"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "POLI": [],
+  "Presca": [],
+  "Proviz": [
+   {
+    "qid": "Q66424761",
+    "label": "Proviz",
+    "years": [
+     2008
+    ],
+    "descriptions": [
+     "British sportswear company"
+    ],
+    "countries": [
+     "United Kingdom"
+    ],
+    "types": []
+   }
+  ],
+  "Q36.5": [],
+  "QUOC": [],
+  "RedTed": [],
+  "RedWhite": [],
+  "REINES": [],
+  "RH77": [],
+  "Rivelo": [],
+  "Rocacorba": [],
+  "Rockbros": [],
+  "Rogelli": [],
+  "ROKA": [],
+  "Rudy Project": [],
+  "Rule28": [],
+  "Ryzon": [],
+  "Safetti": [],
+  "Salire": [],
+  "Saviour Cycling": [],
+  "SCOTT Sports": [],
+  "ScudoPro": [],
+  "Search and State": [],
+  "Shimano": [
+   {
+    "qid": "Q11477065",
+    "label": "Shimano",
+    "years": [
+     1909
+    ],
+    "descriptions": [
+     "dissolved municipality in Iwanai district, Hokkaido, Japan"
+    ],
+    "countries": [
+     "Japan"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q20044828",
+    "label": "Shimano",
+    "years": [
+     1889
+    ],
+    "descriptions": [
+     "dissolved municipality in Niwa district, Aichi prefecture, Japan"
+    ],
+    "countries": [
+     "Japan"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q20044829",
+    "label": "Shimano",
+    "years": [
+     1889
+    ],
+    "descriptions": [
+     "dissolved municipality in Aichi district, Aichi prefecture, Japan"
+    ],
+    "countries": [
+     "Japan"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q949610",
+    "label": "Shimano",
+    "years": [
+     1921
+    ],
+    "descriptions": [
+     "Japanese bicycle parts manufacturing company"
+    ],
+    "countries": [
+     "Japan",
+     "Empire of Japan"
+    ],
+    "types": []
+   }
+  ],
+  "Showers Pass": [],
+  "Shredly": [],
+  "Sidi": [],
+  "Sigr": [],
+  "Silvini": [],
+  "Siroko": [
+   {
+    "qid": "Q11949888",
+    "label": "Siroko",
+    "years": [
+     1978
+    ],
+    "descriptions": [
+     "Catalan motorcycle brand"
+    ],
+    "countries": [
+     "Spain"
+    ],
+    "types": []
+   }
+  ],
+  "Skinfit": [],
+  "S\u00f8ciety": [],
+  "Sockeloen": [],
+  "Soomom": [],
+  "Sora Cycling": [],
+  "Souke Cycling": [],
+  "Spatz Wear": [],
+  "Spexcel": [],
+  "Spiuk": [],
+  "STEEP": [],
+  "Stelvio Collection": [],
+  "Stolen Goat": [],
+  "Straede": [],
+  "Sugoi": [
+   {
+    "qid": "Q2196494",
+    "label": "Sugoi",
+    "years": [
+     1987
+    ],
+    "descriptions": [],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Susy Cyclewear": [],
+  "Sweet Protection": [],
+  "Tactic": [
+   {
+    "qid": "Q348201",
+    "label": "Tactic",
+    "years": [
+     1545
+    ],
+    "descriptions": [
+     "municipality of Alta Verapaz Department, Guatemala"
+    ],
+    "countries": [
+     "Guatemala"
+    ],
+    "types": []
+   }
+  ],
+  "Tanline": [],
+  "Team Dream": [],
+  "The Alfonsina": [],
+  "The Black Bibs": [],
+  "Heavy Pedal": [],
+  "The Pack": [
+   {
+    "qid": "Q21175564",
+    "label": "The Pack",
+    "years": [
+     2004
+    ],
+    "descriptions": [
+     "American musical group"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q59539100",
+    "label": "The Pack",
+    "years": [
+     2002
+    ],
+    "descriptions": [
+     "painting by Keith Orkusz"
+    ],
+    "countries": [
+     "Canada"
+    ],
+    "types": []
+   }
+  ],
+  "TIC CC": [],
+  "Tineli": [],
+  "Torm": [],
+  "Trikoterie": [],
+  "Trimtex": [],
+  "Troy Lee Designs": [
+   {
+    "qid": "Q39055023",
+    "label": "Troy Lee Designs",
+    "years": [
+     1981
+    ],
+    "descriptions": [
+     "American sports manufacturer"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   }
+  ],
+  "Tuga Wear": [],
+  "Twenty One": [],
+  "Twin Six": [],
+  "Universal Colours": [],
+  "Van H": [],
+  "Vaude": [],
+  "Vedette": [
+   {
+    "qid": "Q4009201",
+    "label": "Vedette",
+    "years": [
+     1962
+    ],
+    "descriptions": [
+     "Italian record label"
+    ],
+    "countries": [
+     "Italy"
+    ],
+    "types": []
+   }
+  ],
+  "Velocio": [],
+  "Velorosa": [],
+  "VeloToze": [],
+  "VeloVixen": [],
+  "Verge Sport": [],
+  "Vermarc": [
+   {
+    "qid": "Q1951642",
+    "label": "Vermarc",
+    "years": [
+     1977
+    ],
+    "descriptions": [],
+    "countries": [
+     "Belgium"
+    ],
+    "types": []
+   }
+  ],
+  "Victory Chimp": [],
+  "Voler": [],
+  "Wilier Triestina": [
+   {
+    "qid": "Q1133176",
+    "label": "Wilier Triestina",
+    "years": [
+     1906
+    ],
+    "descriptions": [
+     "company"
+    ],
+    "countries": [
+     "Italy"
+    ],
+    "types": []
+   }
+  ],
+  "Wilma": [
+   {
+    "qid": "Q106770256",
+    "label": "Wilma",
+    "years": [
+     1965
+    ],
+    "descriptions": [
+     "painting by Grace Hartigan"
+    ],
+    "countries": [],
+    "types": []
+   },
+   {
+    "qid": "Q11902450",
+    "label": "Wilma",
+    "years": [
+     2000
+    ],
+    "descriptions": [
+     "Finnish learning management service"
+    ],
+    "countries": [
+     "Finland"
+    ],
+    "types": []
+   },
+   {
+    "qid": "Q77577866",
+    "label": "Wilma",
+    "years": [
+     2008
+    ],
+    "descriptions": [
+     "painting by Katy Moran"
+    ],
+    "countries": [],
+    "types": []
+   }
+  ],
+  "Zerorh+": [],
+  "Kukri": [],
+  "Zoot Sports": [
+   {
+    "qid": "Q141983519",
+    "label": "Zoot Sports",
+    "years": [
+     1983
+    ],
+    "descriptions": [
+     "American brand for triathlon, running, cycling, and swimming apparel"
+    ],
+    "countries": [
+     "United States"
+    ],
+    "types": []
+   }
+  ]
+ }
+}

@@ -31,21 +31,28 @@ No founding year, country or owner is inferred. A blank stays blank.
 |---|---|---|
 | Brands | 298 | — |
 | Country | 297 | 99.7% |
-| Founding year | 40 | 13.4% |
+| Founding year (Kit Index) | 40 | 13.4% |
+| Founding year (plus Wikidata, DT-045) | 57 | 19.1% |
 | Owner group | 24 | 8.1% |
 | Price rows | 3 brands | 1.0% |
 | 2026 team contracts | 24 brands · 40 rows | 8.1% |
 
 The country column is effectively complete; the founding-year column is not. Any age claim is a
-claim about the 40 dated brands, and the chart says so.
+claim about the 57 dated brands, and the chart says so.
+
+`DT-045` adds 17 years from an exact-name Wikidata match, with the item number kept per row. It is a
+separate table, so `DT-022` still holds only what the Kit Index records.
 
 ## Headline numbers
 
 - **Origins.** USA 54, UK 41, Italy 32, Germany 18, Spain 18, Australia 16, France 14,
   Netherlands 13, China 13; the remaining 19 countries hold 40 brands between them.
-- **Age.** Dated brands: 1876 Castelli, 1882 Le Coq Sportif, 1950 Pearl Izumi, 1964 Nike,
-  1965 Santini. The largest founding cohort is the 2010s (18 brands), then the 2000s (7).
-  Median age of the dated set: 16.5 years; mean 30.7.
+- **Age.** Dated brands: 1876 Castelli, 1882 Le Coq Sportif, 1889 Mavic, 1906 Wilier,
+  1921 Shimano. The largest founding cohort is the 2010s (18 brands), then the 2000s (7).
+  Median age of the 57 dated brands: 25 years; mean 42.2.
+- **Wikidata match.** 258 undated brands searched, 337 candidates reviewed, 17 accepted on an
+  exact label plus a business description plus an agreeing country. Alpina and Siroko were
+  rejected by hand; 208 brands had no item with the exact name and a founding date.
 - **Ownership.** 18 groups hold 24 brands. MVC Group (Castelli, Sportful, Karpos, Zoot) holds
   four; three groups hold two each; fourteen hold one. 274 brands have no group recorded.
 - **Contracts.** The 2026 team-supplier table has 40 rows covering 24 brands; Castelli, Gobik,
@@ -56,10 +63,11 @@ claim about the 40 dated brands, and the chart says so.
 | Chart | Page | Claim |
 |---|---|---|
 | `CH-012` | `/charts/brand-origins/` | Brands by country of origin, 298 brands, 15 countries + rest |
-| `CH-013` | `/charts/brand-age/` | Founding decades of the 40 dated brands, with the 258 undated stated |
+| `CH-013` | `/charts/brand-age/` | Founding decades of the 57 dated brands, split by source, with the 241 undated stated |
 | `CH-014` | `/charts/brand-ownership/` | Brands per named owner group, 24 of 298 |
 
-All three use `SRC-010` (owner-authored Kit Index extraction) and `DT-020`.
+`CH-012` and `CH-014` use `SRC-010` (owner-authored Kit Index extraction) and `DT-022`. `CH-013`
+also uses `SRC-031` (Wikidata, CC0) and `DT-045`.
 
 ## Rows still to register
 
@@ -81,9 +89,10 @@ The hash must be computed from the committed file, not written here.
 
 ## Gaps this exposed
 
-1. **Founding years are missing for 86.6% of the index.** A bounded enrichment pass (company
-   registers, brand histories, Wikidata with a type filter and country match) would fix some of
-   it; it needs manual review and should not be guessed.
+1. **Founding years are missing for 80.9% of the index.** The bounded Wikidata pass is done
+   (`DT-045`, 17 years added). It cannot go further on exact names: 208 brands have no item with
+   that name and a date. The rest needs company registers or brand histories, and name variants
+   need a decision per brand.
 2. **Ownership is a research note, not a cap table.** Minority stakes and licensing are recorded
    inconsistently, and 274 brands have no row at all.
 3. **The `age_2026` column is not comparable across revived brands.** A name bought in 2015 and

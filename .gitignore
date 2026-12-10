@@ -8,3 +8,4 @@ data/raw/
 .cache/
 scripts/__pycache__/
 verification/*.png
+tmp/

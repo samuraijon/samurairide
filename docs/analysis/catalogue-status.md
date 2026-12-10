@@ -2,11 +2,11 @@
 
 > `GR-009`. §23 quotes 43 studies; the tables there name **42** (41 in the branch rows plus
 > aero-per-euro in the prose). The arithmetic is corrected here and in plan rev 18: the catalogue
-> is 42, of which **11 are executed**, **none is executable from data already held**, and 31 are
+> is 42, of which **15 are executed**, **none is executable from data already held**, and 27 are
 > blocked on an acquisition, a season dimension or a human source. No row is marked done without a
 > chart record, a hashed table and a rendered page.
 
-## Executed (11)
+## Executed (15)
 
 | Study | Chart | Evidence |
 |---|---|---|
@@ -20,6 +20,10 @@
 | C5 steepest kilometre | `CH-011` | `DT-015`, page `/charts/route-steepest/`, `docs/analysis/route-steepest.md` |
 | F3 kit colours over time | `CH-005` | `DT-004`, page `/charts/kit-colours/` |
 | A5 Tour/Giro/Vuelta comparison | `CH-015` | `DT-024` (Giro and Vuelta) + `DT-001` (Tour), page `/charts/grand-tours/`, `docs/analysis/grand-tours.md` |
+| H1 power–duration | `CH-032` | `DT-040`, page `/charts/rider-power/`, from a `SRC-027` shard (GoldenCheetah OpenData, CC0) |
+| G3 casualties per billion miles | `CH-029` | `DT-037`, page `/charts/cycling-harm/`, from `SRC-025` (DfT pedal cycle factsheet 2025, OGL v3) |
+| I1 EuroVelo development status | `CH-028` | `DT-036`, page `/charts/eurovelo-status/`, transcribed from `SRC-024` (ECF 2026 report) |
+| F2 stack–reach | `CH-026` | `DT-034`, page `/charts/bike-fit/`, built from `SRC-023` (Bike Book, CC BY-SA 4.0) |
 | C4 gradient vs speed | `CH-017` | `DT-027` (the `DT-014`→`DT-026` join) and `DT-026` (gradient census over 8,092 GPX routes), pages `/charts/gradient-speed/` and `/charts/race-gradient/`, `docs/analysis/gradient-speed.md` |
 
 Three further charts are studies the catalogue does not enumerate: `CH-003` winning span,
@@ -31,7 +35,7 @@ Both rows that stood here on rev 18 were built on 2026-12-08: **A3** became `CH-
 `DS-004`→`DT-003` join filtered to 5,791 editions) and **C5** became `CH-011` (`DT-015`, the 1 km
 window over the same 203-route sample). Nothing in the catalogue is now waiting only on work.
 
-## Blocked — with the specific missing thing (31)
+## Blocked — with the specific missing thing (27)
 
 ### A. Performance and era
 
@@ -80,7 +84,6 @@ window over the same 203-route sample). Nothing in the catalogue is now waiting 
 | Study | Missing prerequisite |
 |---|---|
 | F1 price vs mass | Kit Index holds prices; no mass column anywhere |
-| F2 stack–reach | a geometry dataset has not been acquired (`dorianprill` or an API licence) |
 | F4 kit sponsors | `DT-004`/`DT-006` map team to supplier for **one season only** — checked 2026-12-08, the tables have no year column, so there is no time dimension to chart. Needs a dated supplier mapping per season |
 | F5 aero per euro | no common wind-tunnel protocol; blocked by the plan itself |
 
@@ -90,13 +93,11 @@ window over the same 203-route sample). Nothing in the catalogue is now waiting 
 |---|---|
 | G1 crashes per race-year | a crash/abandon dataset with an exposure denominator |
 | G2 severity and DNF cause | same, plus cause coding |
-| G3 casualties per billion km | same, plus distance travelled by the population |
 
 ### H. Physiology
 
 | Study | Missing prerequisite |
 |---|---|
-| H1 power–duration | GoldenCheetah OpenData not acquired (multi-GB, HF/OSF) |
 | H2 durability | same |
 | H3 20 km TT pacing | same |
 | H4 respiratory rate | same, plus `SPort DB 2.0` schema and licence |
@@ -105,7 +106,6 @@ window over the same 203-route sample). Nothing in the catalogue is now waiting 
 
 | Study | Missing prerequisite |
 |---|---|
-| I1 EuroVelo development status | the ODbL route data was in the lost build; re-acquisition required |
 | I2 cycleway km | same |
 | I3 destination month-suitability | the 24 route brochures were in the lost build; re-acquisition required |
 

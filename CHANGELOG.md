@@ -2,6 +2,138 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 42 — 2026-12-10
+
+**Seventeen more brands have a birthday.** `CH-013` dated 40 of the 298 Kit Index brands. A bounded
+Wikidata match (`DT-045`, `SRC-031`, CC0) adds 17: Mavic 1889, Wilier 1906, Shimano 1921, ABUS 1924,
+Belstaff 1924, De Marchi 1946, Odlo 1946, Fox Racing 1974, Etxeondo 1976, Troy Lee Designs 1981, Zoot
+1983, Briko 1985, Giro 1985, Northwave 1991, 2XU 2005, Proviz 2008 and Bell Sports 1923. The chart now
+splits each decade by source, so a Wikidata year is never drawn in the same fill as a Kit Index year.
+
+The match is strict on purpose. A brand is accepted only when the item's English label is the exact
+name, its description names a business, and its country agrees; 337 candidates were reviewed and 2
+were rejected by hand (Alpina resolved to a BMW tuning firm, Siroko to a motorcycle maker). 208 of
+the 258 brands searched have no item with that exact name and a date, so those stay undated rather
+than estimated. 57 of 298 brands are dated; 241 are not, and the page says so in the caption.
+
+The Wikidata Query Service and the entity API returned HTTP 429 to every request from this host, so
+the same statements were read through QLever's public Wikidata index. The query is plain SPARQL and
+runs against either endpoint.
+
+## rev 41 — 2026-12-10
+
+**The two missing page families are built.** `/sportives/` publishes the 13-event mass-participation
+layer: field size, what each number counts, whether it is official or secondary, and whether the
+organiser offers a route file. `/gran-fondo/` takes the six events with a confirmed GPX and states
+the position plainly: every file is a free download with no stated redistribution licence, so no
+sportive geometry is drawn. Both pages carry the licence table and the 2% length test that would
+decide whether a route layer is publishable. They are index pages, not the 24-route layer `NC-004`
+destroyed, and both say so. The Racing branch now links them, and the footer gains a Sportives link.
+
+## rev 40 — 2026-12-10
+
+**The speed limit marks the severity.** `CH-037` joins every 2023 pedal-cycle casualty to its
+collision and reads the posted limit: 8,922 (59%) were on 30 mph roads and 4,305 (29%) on 20 mph,
+but the killed-or-seriously-injured share rises from 20% at 20 mph to 44% at 60 mph. The 60 mph
+roads hold 4% of the casualties and 8% of the killed and seriously injured. The page states that a
+posted limit is not a measured speed and that no exposure denominator is held. The table is
+`DT-044`, built by `scripts/stats19_speed_limit.py`; all 14,999 casualties carry one of the six
+limits, so nothing is dropped.
+
+## rev 39 — 2026-12-10
+
+**Does a race reuse its route?** `CH-036` compares consecutive editions of the same race from the
+held GPX deposit, 2017–2023: 3,945 pairs across 3,712 races, each course rasterised onto a 1.1 km
+grid and scored with the Jaccard index. One-day races share a median 54% of their route with the
+previous edition and 37% keep at least 80%; stage races share a median 0% and 75% keep under 20%.
+The two distributions barely meet in the middle, so the chart reads as two kinds of race rather
+than a trend. The table is `DT-023`, built by `scripts/route_reuse.py`; pairs under 10 cells and
+two same-season pairs are dropped, and the page states that the grid measures shared ground, not
+the same ride.
+
+## rev 38 — 2026-12-10
+
+**What the cyclist collided with.** `CH-035` joins the DfT STATS19 casualty table for 2023 to the
+vehicle table on the collision and vehicle reference, so every one of the 14,999 pedal-cycle
+casualties is matched to the vehicles in its own collision. 11,751 (78%) collided with a car or
+taxi, 1,431 (10%) with a van or lorry, 325 (2%) with a motorcycle and 235 (2%) with a bus or
+coach. The 796 casualties (5%) with no motor vehicle involved were the most serious: 45% were
+killed or seriously injured, against 23% for the car group. The page states that the table names
+what was there, not who was at fault, and that a high severity share in a small group can come
+from under-reported slight injuries. The table is `DT-043`, built by
+`scripts/stats19_other_vehicle.py`; 0 casualties were left unmatched.
+
+## rev 37 — 2026-12-10
+
+**A second chart for Safety, and the first look at who is hurt.** `CH-034` reads the DfT STATS19
+casualty table for 2023 (132,977 rows, OGL v3) and keeps the 14,999 pedal-cycle casualties. Counts
+peak at 25–34 with 3,266 people, but the killed-or-seriously-injured share rises from 18% at 0–15 to
+42% at 75 and over. The page states that these are reported casualties with no exposure
+denominator, so it shows who is counted, not who is at risk. 460 records with no stated age are
+excluded and the table says so.
+
+## rev 36 — 2026-12-10
+
+**The last two empty branches get a chart each.** `CH-032` reads one parquet shard of the
+GoldenCheetah OpenData activities table (300,448 rows, CC0) and takes each rider’s best W/kg at five
+durations. Across 626 riders, the median is 12.44 W/kg for five seconds, 6.31 for a minute, 4.41 for
+five minutes, 3.77 for twenty and 3.26 for an hour, with the 10th–90th percentile band drawn behind
+the median. The sample is self-selected and is one shard of 2.61 M activities, and the page says so.
+`CH-033` fetches Eurostat’s bicycle-manufacturing table (NACE 30.92, Eurostat free reuse): the EU-27
+turned over €10.7 bn in 2023 with 38,029 people in 2,440 enterprises, Germany leads on turnover at
+€2.22 bn, and the Netherlands on value per worker at €623k against Romania’s €135k. Every branch now
+has at least one chart.
+
+## rev 35 — 2026-12-10
+
+**Attention leaves a trace.** `CH-031` fetches monthly English Wikipedia pageviews for the Tour, Giro
+and Vuelta pages from the Wikimedia API (CC0, 213 rows, January 2021 to November 2026). The calendar
+is visible in every line: the Tour peaks in July, the Giro in May, the Vuelta in August. The Tour page
+drew 1.53 M views in 2022 and 720,000 in 2025, and its highest month is July 2023 at 449,915. The
+caveats are on the page: a view is a request, not a reader, and 2026 is incomplete. The table is
+`DT-039`, fetched by `scripts/pageviews.py`.
+
+## rev 34 — 2026-12-10
+
+**What a bike costs.** `CH-030` adds the price line the Machine branch was missing. It reads every
+Bike Book model-year priced in USD (26,096 rows, 2010–2026), takes the median per category and year,
+and says plainly that these are original US list prices, not prices paid. The median road model went
+from $1,960 to $4,674, mountain from $1,699 to $3,399, gravel from $1,700 to $3,999, and city from
+$484 to $589. The table is `DT-038`, built by the same `scripts/bikebook_ingest.py` as the geometry
+and tyre tables. Price vs mass stays a named gap: Bike Book carries no complete build mass. The top
+menu is now the eight branches and About, with the old dropdown removed.
+
+## rev 33 — 2026-12-10
+
+**The branches that had no data now have some.** Four charts and four tables are added, each with a
+licence, a sample and a limits paragraph. `CH-026` reads every published road and gravel size in Bike
+Book (CC BY-SA 4.0): 59,919 size rows from 55,618 models, binned to 20 mm of stack and reach on one
+shared scale. The median reach is the same for both at 390 mm; the median stack is 550 mm for road and
+590 mm for gravel. `CH-027` uses the same catalogue for tyre width: the median road model moved from
+23 mm in 2010 to 28 mm in 2026, and gravel from 34 mm to 44 mm. `CH-028` transcribes the ECF 2026
+EuroVelo development table: 59.6% of the 92,560 km in its rows is developed, with EV15 at 100% and EV2
+at 38%. `CH-029` puts the DfT pedal cycle casualty series over its own traffic denominator: 3,994
+reported casualties per billion kilometres in 2004, 2,716 in 2025, while the killed-or-seriously-injured
+rate moved only from 801 to 743. The safety branch is no longer empty, and the Machine branch has two
+charts instead of none. Also in this revision: the hero parallax is now driven by a scroll script rather
+than `background-attachment: fixed`, which the body's overflow clip broke; the study section no longer
+labels its subsections; and the brand wordmark has no gap after the comma.
+
+## rev 32 — 2026-12-10
+
+**Colour, scale and the paper behind every page.** The beige palette is gone: a violet, pink and
+orange display gradient on every heading, a tinted page field, eight branch colours on cards and a
+dark footer. Every page except the cover now carries a hero photograph under the navigation, with a
+fixed-background parallax at desktop width and a branch colour wash. The navigation gains a Branches
+menu with a colour dot per branch. Every chart figure is full-bleed to the viewport instead of sitting
+inside the text column, and the twelve colour-family panels on `CH-005` now share one vertical scale
+(0–{shared max}) with the axis named, so a flat panel means a small family, not a stretched panel.
+The EuroVelo map drops the 1:110m coastline for Natural Earth 1:50m countries, draws the national
+borders as white hair lines, and uses a mint land and a sky sea. Every page also carries a study
+section: background, prior art, gap, problem statement, aims, objectives, hypothesis, methods with the
+axes in words, results, discussion, conclusion, and a 32-question bank. The questions name gaps where
+the record is silent; they do not invent answers.
+
 ## rev 31 — 2026-12-09
 
 **The EuroVelo map moves, and the routes get terrain.** `CH-021` no longer puts 461,963 coordinates

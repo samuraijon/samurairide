@@ -1,0 +1,21 @@
+{
+ "id": "DT-041",
+ "path": "data/derived/bike-industry.csv",
+ "recipe": "scripts/bike_industry.py",
+ "inputs": [
+  {
+   "id": "SRC-028",
+   "path": "Eurostat sbs_ovw_act, NACE C3092"
+  }
+ ],
+ "output_sha256": "0670bf7f6afcdf603f17d5c5849cecd8d9d14cc46117d355f966a5810bd4c141",
+ "rows": 33,
+ "generated": "2026-12-10",
+ "licence": "Eurostat, free reuse with attribution",
+ "rules": [
+  "one row per country and year, 2021-2023",
+  "NACE C30.92 covers bicycles and invalid carriages",
+  "turnover per person is turnover divided by persons employed",
+  "EU27_2020 is Eurostat aggregate, not a sum of countries"
+ ]
+}

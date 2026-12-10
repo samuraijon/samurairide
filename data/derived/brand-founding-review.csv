@@ -1,0 +1,338 @@
+brand,index_country,qid,item_label,description,item_country,years_on_item,country_checked,founded,verdict,reason
+100%,USA,Q307482,100%,South Korean boyband,,2012,yes,2012,reject,description 'south korean boyband' is not a business; country (none) does not match USA
+2XU,Australia,Q16823650,2XU,Australian sports apparel company,Australia,2005,yes,2005,accept,all rules pass
+7mesh,Canada,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+ABUS,Germany,Q287612,ABUS,Manufacturing company of Germany,Germany,1924,yes,1924,accept,all rules pass
+Acelera,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Adidas Cycling,Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+AeroTech Designs,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+AGU,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Albion,UK,Q100400586,Albion,Czech hard rock band,Czech Republic,1993,yes,1993,reject,description 'czech hard rock band' is not a business; country Czech Republic does not match UK
+Albion,UK,Q1131364,Albion,"borough in Erie County, Pennsylvania",United States,1797,yes,1797,reject,"description 'borough in erie county, pennsylvania' is not a business; inception 1797 outside 1800-2026; country United States does not match UK"
+Albion,UK,Q119387318,Albion,"painting by Albert Irvin (1922–2015), University of Warwick",,1977,yes,1977,reject,"description 'painting by albert irvin (1922–2015), university of warwick' is not a business; country (none) does not match UK"
+Albion,UK,Q123626904,Albion,"weather station in Queensland, Australia from 1998 to 2004",Australia,1998,yes,1998,reject,"description 'weather station in queensland, australia from 1998 to 2004' is not a business; country Australia does not match UK"
+Albion,UK,Q139665792,Albion,"Argentine manufacturer of food processing lines and machinery, founded in 1966",Argentina,1966,yes,1966,reject,country Argentina does not match UK
+Albion,UK,Q17192252,Albion,Japanese cosmetics manufacturer and distributor,Japan,1956,yes,1956,reject,country Japan does not match UK
+Albion,UK,Q18935346,Albion,"street in Haarlem, the Netherlands",Netherlands,1988,yes,1988,reject,"description 'street in haarlem, the netherlands' is not a business; country Netherlands does not match UK"
+Albion,UK,Q2327553,Albion,"city in Calhoun County, Michigan",United States,1835,yes,1835,reject,"description 'city in calhoun county, michigan' is not a business; country United States does not match UK"
+Albion,UK,Q24027162,Albion,merchant ship,,1852,yes,1852,reject,description 'merchant ship' is not a business; country (none) does not match UK
+Albion,UK,Q2831919,Albion,census-designated place in California,United States,1853,yes,1853,reject,description 'census-designated place in california' is not a business; country United States does not match UK
+Albion,UK,Q2831925,Albion,"village in Orleans County, New York, United States",United States,1812,yes,1812,reject,"description 'village in orleans county, new york, united states' is not a business; country United States does not match UK"
+Albion,UK,Q291321,Albion,"city in and county seat of Edwards County, Illinois, United States",United States,1817,yes,1817,reject,"description 'city in and county seat of edwards county, illinois, united states' is not a business; country United States does not match UK"
+Albion,UK,Q42886722,Albion,British ship launched at Newcastle upon Tyne in 1792,,1792,yes,1792,reject,description 'british ship launched at newcastle upon tyne in 1792' is not a business; inception 1792 outside 1800-2026; country (none) does not match UK
+Albion,UK,Q42886725,Albion,ship of the British East India Company,,1762,yes,1762,reject,inception 1762 outside 1800-2026; country (none) does not match UK
+Albion,UK,Q42886726,Albion,,,1787,yes,1787,reject,description '(none)' is not a business; inception 1787 outside 1800-2026; country (none) does not match UK
+Albion,UK,Q42896511,Albion,"ship built in Topsham, Devon",,1800,yes,1800,reject,"description 'ship built in topsham, devon' is not a business; country (none) does not match UK"
+Albion,UK,Q4325183,Albion,"town in Orleans County, New York, United States",United States,1875,yes,1875,reject,"description 'town in orleans county, new york, united states' is not a business; country United States does not match UK"
+Albion,UK,Q4712488,Albion,history journal,,1969,yes,1969,reject,description 'history journal' is not a business; country (none) does not match UK
+Albion,UK,Q55603545,Albion,British slave ship 1783–1793,United Kingdom,1783,yes,1783,reject,description 'british slave ship 1783–1793' is not a business; inception 1783 outside 1800-2026
+Albion,UK,Q96371705,Albion,gaming magazine,,1969,yes,1969,reject,description 'gaming magazine' is not a business; country (none) does not match UK
+Albion,UK,Q97983348,Albion,Brigantine built in Aberdeen in 1826,,1826,yes,1826,reject,description 'brigantine built in aberdeen in 1826' is not a business; country (none) does not match UK
+Albion,UK,Q97983350,Albion,Brigantine built in Aberdeen in 1805,,1805,yes,1805,reject,description 'brigantine built in aberdeen in 1805' is not a business; country (none) does not match UK
+Albion,UK,Q97983352,Albion,Ship built in Aberdeen in 1794,,1794,yes,1794,reject,description 'ship built in aberdeen in 1794' is not a business; inception 1794 outside 1800-2026; country (none) does not match UK
+Albion,UK,Q97983354,Albion,Brigantine built in Aberdeen in 1792,,1792,yes,1792,reject,description 'brigantine built in aberdeen in 1792' is not a business; inception 1792 outside 1800-2026; country (none) does not match UK
+Alpina,Germany,Q100165524,Alpina,Slovenian shoe manufacturer,Slovenia,1947,yes,1947,reject,country Slovenia does not match Germany
+Alpina,Germany,Q110561626,Alpina,,Netherlands,1891,yes,1891,reject,description '(none)' is not a business; country Netherlands does not match Germany
+Alpina,Germany,Q203550,Alpina,German automotive manufacturer,Germany,1965,yes,1965,reject,"manual reject: the matched item is the German BMW tuning firm, not the helmet maker the Kit Index lists"
+Altura,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+ANCH,Latvia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Angry Pablo,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Arden Bike,South Korea,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+ashmei,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Atika,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Atout,Poland,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Attacus,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Austral,Spain,Q2297140,Austral,1901-1931 automotive brand manufacturer in France,France,1901,yes,1901,reject,country France does not match Spain
+Austral,Spain,Q97983575,Austral,Ship built in Aberdeen in 1856,,1856,yes,1856,reject,description 'ship built in aberdeen in 1856' is not a business; country (none) does not match Spain
+Babici,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+BBUC,Austria,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Belgian Crew,Belgium,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Bell Sports,USA,Q4883256,Bell Sports,American bicycle and motorcycle helmet manufacturer,United States,1923,yes,1923,accept,all rules pass
+Bellwether,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Belstaff,UK,Q1628518,Belstaff,company,United Kingdom,1924,yes,1924,accept,all rules pass
+Betty Designs,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Bianchi Milano,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Bicycle Booth,Canada,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Bicycle Line,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Biemme,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+BikeBaju,Malaysia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Bioracer,Belgium,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Bizkut,Singapore,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Black Sheep,Australia,Q258120,Black Sheep,"American hip hop duo from Queens, New York, United States, composed of Andres ""Dres"" Vargas Titus and William ""Mista Lawnge"" McLean",,1989,yes,1989,reject,"description 'american hip hop duo from queens, new york, united states, composed of andres ""dres"" vargas titus and william ""mista lawnge"" mclean' is not a business; country (none) does not match Australia"
+Black Sheep,Australia,Q76457781,Black Sheep,print in the National Gallery of Art (NGA 148135),,1923,yes,1923,reject,description 'print in the national gallery of art (nga 148135)' is not a business; country (none) does not match Australia
+Blackmore,UK,Q131574989,Blackmore,painting by Basil James Nightingale,,1893,yes,1893,reject,description 'painting by basil james nightingale' is not a business; country (none) does not match UK
+Bodhi Cycling,Belgium,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Bont,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Bontrager,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Boss,Germany,Q92544161,Boss,"visual artwork by Anish, Aharon",,2000,yes,2000,reject,"description 'visual artwork by anish, aharon' is not a business; country (none) does not match Germany"
+BOWY Active,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Brandt-Sorenson,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Briko,Italy,Q3644770,Briko,Italian sports equipment company,Italy,1985,yes,1985,accept,all rules pass
+Cadenzia,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Caffeine and Cranks,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Café du Cycliste,France,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Canyon Apparel,Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Capo,USA,Q136514253,Capo,sculpture in the United Kingdom,United Kingdom,1986,yes,1986,reject,description 'sculpture in the united kingdom' is not a business; country United Kingdom does not match USA
+Champion System,—,Q123146634,Champion System,custom technical apparel,,2005,no,2005,reject,all rules pass; ambiguous: more than one candidate passed
+Champion System,—,Q611425,Champion System,cycling team (2010-2013),People's Republic of China; Armenia,2010,no,2010,reject,all rules pass; ambiguous: more than one candidate passed
+Chaos Cycling Collective,Switzerland,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Cheese Cycling,South Korea,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Chef de File,France,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+CHPT3,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Ciovita,South Africa,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Cobbled Climbs,India,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Corbah,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Crivit (Lidl),Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Cuore,Switzerland,Q2756124,Cuore,Italian satirical magazine,,1989,yes,1989,reject,description 'italian satirical magazine' is not a business; country (none) does not match Switzerland
+Cuore,Switzerland,Q5794815,Cuore,Spanish celebrity magazine (2006–2020),Spain,2006,yes,2006,reject,description 'spanish celebrity magazine (2006–2020)' is not a business; country Spain does not match Switzerland
+Cutaway USA,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Cyclewear Central,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Cycology,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Danish Endurance,Denmark,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+DannyShane,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+De Marchi,Italy,Q16548913,De Marchi,Italian sportswear manufacturer,Italy,1946,yes,1946,accept,all rules pass
+DeFeet,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Dharco,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+dhb,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+DMT,Italy,Q33112043,DMT,German engineering and consulting company,Germany,1990,yes,1990,reject,country Germany does not match Italy
+DNA Cycling,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Donkey Label,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Dotout,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Down The Road,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Eliel,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+em3,Portugal,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Endura,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Engobe,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Enjoy,South Africa,Q139505833,Enjoy,American Experimental Indie Rock,,2010,yes,2010,reject,description 'american experimental indie rock' is not a business; country (none) does not match South Africa
+Enjoy,South Africa,Q17509296,Enjoy,car sharing service,Italy,2013,yes,2013,reject,description 'car sharing service' is not a business; country Italy does not match South Africa
+Enjoy Cycling Club,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Eroë,Poland,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+ES16,Denmark,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Etxeondo,Spain,Q55757984,Etxeondo,company,Spain,1976,yes,1976,accept,all rules pass
+EVR,China,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Faster Wear,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Fasthouse,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Finisseur,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Fizik,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Fox Racing,USA,Q1440184,Fox Racing,American action sports and clothing brand,United States,1974,yes,1974,accept,all rules pass
+Funkier,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+FUSION,Denmark,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Futurum CC,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Gaerne,Italy,Q11295893,Gaerne,,,1960,yes,1960,reject,description '(none)' is not a business; country (none) does not match Italy
+Garneau,Canada,Q63243196,Garneau,"township in Quebec, Canada",Canada,1863,yes,1863,reject,"description 'township in quebec, canada' is not a business"
+GIANT Apparel,Taiwan,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Giordana,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Giro,USA,Q1526842,Giro,company,United States,1985,yes,1985,accept,all rules pass
+Givelo,Colombia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Global Cycling Gear,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Go-Cycle,South Africa,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Gonso,Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+GoPressia,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Gore Wear,Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+GRC,China,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+GRIN27,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+GripGrab,Denmark,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Grity,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Ground Effect,New Zealand,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+GSG,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+gSport,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Heavy Pedal,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Hincapie,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+howies,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+HUUB,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Inverse,Spain,Q25206369,Inverse,American online magazine,United States,2015,yes,2015,reject,description 'american online magazine' is not a business; country United States does not match Spain
+ION,Germany,Q772209,ION,"Greek company, chocolate brand",,1930,yes,1930,reject,country (none) does not match Germany
+IRIS,Netherlands,Q110680673,IRIS,business,,1996,yes,1996,reject,country (none) does not match Netherlands
+IRIS,Netherlands,Q132717841,IRIS,,Greece,2017,yes,2017,reject,description '(none)' is not a business; country Greece does not match Netherlands
+IRIS,Netherlands,Q137734410,IRIS,Submarine cable from Ireland to Iceland,Iceland; Ireland,2023,yes,2023,reject,description 'submarine cable from ireland to iceland' is not a business; country Iceland; Ireland does not match Netherlands
+IRIS,Netherlands,Q22684334,IRIS,company in Algeria,Algeria,2004,yes,2004,reject,country Algeria does not match Netherlands
+Isadore,Slovakia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Jakroo,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Jëuf,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Kalas,Czech Republic,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Karpos,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+KASK,Italy,Q6325323,KASK,"radio station in Fairfield, California",United States,1997,yes,1997,reject,"description 'radio station in fairfield, california' is not a business; country United States does not match Italy"
+Kitsbow,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Kiwami,France,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Kostüme,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Kukri,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+La Machine,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+La Passione,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Label Collective,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Lake,Netherlands,Q104626479,Lake,painting by Tymon Niesiołowski,,1915,yes,1915,reject,description 'painting by tymon niesiołowski' is not a business; country (none) does not match Netherlands
+Lake,Netherlands,Q124172716,Lake,painting by Jean-Baptiste-Camille Corot (Himeji),,1860,yes,1860,reject,description 'painting by jean-baptiste-camille corot (himeji)' is not a business; country (none) does not match Netherlands
+Lake,Netherlands,Q136454857,Lake,pond in Kültürpark,Turkey,1937,yes,1937,reject,description 'pond in kültürpark' is not a business; country Turkey does not match Netherlands
+Lake,Netherlands,Q18709488,Lake,painting by Wassily Kandinsky,,1910,yes,1910,reject,description 'painting by wassily kandinsky' is not a business; country (none) does not match Netherlands
+Lake,Netherlands,Q20862903,Lake,painting by Ellen Chisholm Sinclair,,1933,yes,1933,reject,description 'painting by ellen chisholm sinclair' is not a business; country (none) does not match Netherlands
+Lake,Netherlands,Q21716397,Lake,painting by Henri Victor Gabriel Le Fauconnier,,1911,yes,1911,reject,description 'painting by henri victor gabriel le fauconnier' is not a business; country (none) does not match Netherlands
+Lake,Netherlands,Q249363,Lake,German musical group; rock band,,1973,yes,1973,reject,description 'german musical group; rock band' is not a business; country (none) does not match Netherlands
+Lake,Netherlands,Q2656448,Lake,'L' station on the CTA's Red Line,United States,1997,yes,1997,reject,description ''l' station on the cta's red line' is not a business; country United States does not match Netherlands
+Lake,Netherlands,Q27970670,Lake,painting by Ferdinand Hodler,,1911,yes,1911,reject,description 'painting by ferdinand hodler' is not a business; country (none) does not match Netherlands
+Lake,Netherlands,Q50661112,Lake,painting by Karol Miloslav Lehotský,,1900,yes,1900,reject,description 'painting by karol miloslav lehotský' is not a business; country (none) does not match Netherlands
+Lake,Netherlands,Q59506534,Lake,painting by A.Y. Jackson,Canada,1913,yes,1913,reject,description 'painting by a.y. jackson' is not a business; country Canada does not match Netherlands
+Lake,Netherlands,Q59506565,Lake,painting by Arthur Lismer,Canada,1914,yes,1914,reject,description 'painting by arthur lismer' is not a business; country Canada does not match Netherlands
+Lake,Netherlands,Q64686033,Lake,painting by Sarah A. Doidge,,1890,yes,1890,reject,description 'painting by sarah a. doidge' is not a business; country (none) does not match Netherlands
+Lake,Netherlands,Q6474645,Lake,American indie pop band,,2005,yes,2005,reject,description 'american indie pop band' is not a business; country (none) does not match Netherlands
+Lake,Netherlands,Q6474647,Lake,rail station in the Los Angeles County Metro Rail system,United States,2003,yes,2003,reject,description 'rail station in the los angeles county metro rail system' is not a business; country United States does not match Netherlands
+Lake,Netherlands,Q80024803,Lake,"ceramic by Viktor Schreckengost (American, 1906-2008) (1955.224)",,1955,yes,1955,reject,"description 'ceramic by viktor schreckengost (american, 1906-2008) (1955.224)' is not a business; country (none) does not match Netherlands"
+Lazer,Belgium,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Le Braquet,Canada,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Le Coffee Ride,Belgium,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Leatt,South Africa,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Lebram,France,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+LEVT,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Lusso,UK,Q6705240,Lusso,UK-based luxury lifestyle magazine,,2005,yes,2005,reject,description 'uk-based luxury lifestyle magazine' is not a business; country (none) does not match UK
+Löffler,Austria,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Machines for Freedom,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Madison,UK,Q1020419,Madison,"city in Lake County, South Dakota, United States",United States,1880,yes,1880,reject,"description 'city in lake county, south dakota, united states' is not a business; country United States does not match UK"
+Madison,UK,Q10575149,Madison,Swedish musical group; heavy metal band (1983–1987),,1983,yes,1983,reject,description 'swedish musical group; heavy metal band (1983–1987)' is not a business; country (none) does not match UK
+Madison,UK,Q1181422,Madison,"borough in Westmoreland County, Pennsylvania, United States",United States,1876,yes,1876,reject,"description 'borough in westmoreland county, pennsylvania, united states' is not a business; country United States does not match UK"
+Madison,UK,Q19841207,Madison,Rock band from Perú,,2010,yes,2010,reject,description 'rock band from perú' is not a business; country (none) does not match UK
+Madison,UK,Q2430071,Madison,"town in New Hampshire, United States",United States,1852,yes,1852,reject,"description 'town in new hampshire, united states' is not a business; country United States does not match UK"
+Madison,UK,Q3461573,Madison,"town in Somerset County, Maine, United States",United States,1804,yes,1804,reject,"description 'town in somerset county, maine, united states' is not a business; country United States does not match UK"
+Madison,UK,Q3472565,Madison,"village in Madison County, New York, United States of America",United States,1816,yes,1816,reject,"description 'village in madison county, new york, united states of america' is not a business; country United States does not match UK"
+Madison,UK,Q43788,Madison,capital city of the U.S. state of Wisconsin and seat of Dane County,United States,1836,yes,1836,reject,description 'capital city of the u.s. state of wisconsin and seat of dane county' is not a business; country United States does not match UK
+Madison,UK,Q580412,Madison,"city and County Seat of Morgan County, Georgia, United States",United States,1809,yes,1809,reject,"description 'city and county seat of morgan county, georgia, united states' is not a business; country United States does not match UK"
+Madison,UK,Q598553,Madison,"town in Connecticut, United States",United States,1826,yes,1826,reject,"description 'town in connecticut, united states' is not a business; country United States does not match UK"
+Madison,UK,Q6727850,Madison,"Amtrak train station in Madison, Florida, United States",United States,1993,yes,1993,reject,"description 'amtrak train station in madison, florida, united states' is not a business; country United States does not match UK"
+Madison,UK,Q6727855,Madison,American rock band from New Jersey during 2001-2006,,2001,yes,2001,reject,description 'american rock band from new jersey during 2001-2006' is not a business; country (none) does not match UK
+Madison,UK,Q6727859,Madison,"former town in Dane County, Wisconsin, United States",United States,1846,yes,1846,reject,"description 'former town in dane county, wisconsin, united states' is not a business; country United States does not match UK"
+Madison,UK,Q79987,Madison,"city in Alabama, United States",United States,1818,yes,1818,reject,"description 'city in alabama, united states' is not a business; country United States does not match UK"
+Madison,UK,Q955473,Madison,"seat of Madison County, Nebraska, United States",United States,1885,yes,1885,reject,"description 'seat of madison county, nebraska, united states' is not a business; country United States does not match UK"
+Madison,UK,Q979251,Madison,"city in Madison County, Mississippi, United States",United States,1988,yes,1988,reject,"description 'city in madison county, mississippi, united states' is not a business; country United States does not match UK"
+Maglia,Malaysia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Maison Poulain,Belgium,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Matchy,France,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Mauro Ribeiro,Brazil,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Mavic,France,Q573356,Mavic,company,France,1889; 2020,yes,1889,accept,all rules pass
+MET,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Mill Cycling,Canada,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Milltag,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Montella Cycling,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Montu,Canada,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Mumu Apparel,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Musette Cycling Club,Switzerland,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Nalini,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+NDLSS,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+NeoPro Cycling,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Nimbl,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Nomad Velo,Hong Kong,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Nopinz,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+NoRet,France,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Northwave,Italy,Q50828308,Northwave,Italiana company,Italy,1991,yes,1991,accept,all rules pass
+Oakley,USA,Q126338481,Oakley,"former civil parish in Northamptonshire, England",United Kingdom,1935,yes,1935,reject,"description 'former civil parish in northamptonshire, england' is not a business; country United Kingdom does not match USA"
+Oakley,USA,Q1931400,Oakley,"city in Kansas, United States",United States,1884,yes,1884,reject,"description 'city in kansas, united states' is not a business"
+Oakley,USA,Q3039436,Oakley,village in Michigan,United States,1856,yes,1856,reject,description 'village in michigan' is not a business
+Oakley,USA,Q483431,Oakley,"city in Summit County, Utah, United States of America",United States,1868,yes,1868,reject,"description 'city in summit county, utah, united states of america' is not a business"
+Oakley,USA,Q7074137,Oakley,plantation in Virginia,United States,1828,yes,1828,reject,description 'plantation in virginia' is not a business
+Oakley,USA,Q950912,Oakley,"city in Contra Costa County, California, United States",United States,1999,yes,1999,reject,"description 'city in contra costa county, california, united states' is not a business"
+Odlo,Switzerland,Q689367,Odlo,business,Switzerland,1946,yes,1946,accept,all rules pass
+Oliver Otto,Mexico,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+One4nine,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Orca,New Zealand,Q119434140,Orca,"painting by Moira Scott (b.1959), Art in Healthcare",,1993,yes,1993,reject,"description 'painting by moira scott (b.1959), art in healthcare' is not a business; country (none) does not match New Zealand"
+Orca,New Zealand,Q28034703,Orca,painting by Tony Hunt,,1981,yes,1981,reject,description 'painting by tony hunt' is not a business; country (none) does not match New Zealand
+Orca,New Zealand,Q62471084,Orca,media artwork in the National Gallery of Art,,1968,yes,1968,reject,description 'media artwork in the national gallery of art' is not a business; country (none) does not match New Zealand
+Orca,New Zealand,Q7100158,Orca,wetsuit and sports apparel company,,1993,yes,1993,reject,country (none) does not match New Zealand
+Ornot,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Ostroy,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+OTR Designs,South Africa,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Outpace Two System,Philippines,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+owayo,Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Pacific & Co,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Pactimo,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Pacto,Portugal,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Panache,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Paria,UK,Q11811270,Paria,opera in three acts by Stanisław Moniuszko,,1859,yes,1859,reject,description 'opera in three acts by stanisław moniuszko' is not a business; country (none) does not match UK
+Paria,UK,Q7136991,Paria,"ghost town in Kane County, Utah, United States",United States,1870,yes,1870,reject,"description 'ghost town in kane county, utah, united states' is not a business; country United States does not match UK"
+Paria,UK,Q7136992,Paria,American experimental metal band,,2001,yes,2001,reject,description 'american experimental metal band' is not a business; country (none) does not match UK
+Paul Smith,UK,Q28052335,Paul Smith,painting by James Lloyd,,1998,yes,1998,reject,description 'painting by james lloyd' is not a business; country (none) does not match UK
+Pavé Sports,South Africa,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Pedal Mafia,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Peloton de Paris,Belgium,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Percy Mash,Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Pippo Amsterdam,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+POC,Sweden,Q131520795,POC,Swedish protection brand,,2004,yes,2004,reject,country (none) does not match Sweden
+POLI,France,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Presca,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Proviz,UK,Q66424761,Proviz,British sportswear company,United Kingdom,2008,yes,2008,accept,all rules pass
+Q36.5,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+QUOC,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+RedTed,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+RedWhite,Singapore,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+REINES,France,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+RH77,Austria,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Rivelo,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Rocacorba,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Rockbros,China,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Rogelli,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+ROKA,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Rosti,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Rudy Project,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Rule28,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Ryzon,Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Safetti,Colombia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Salire,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Saviour Cycling,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+SCOTT Sports,Switzerland,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+ScudoPro,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Search and State,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Shimano,Japan,Q11477065,Shimano,"dissolved municipality in Iwanai district, Hokkaido, Japan",Japan,1909,yes,1909,reject,"description 'dissolved municipality in iwanai district, hokkaido, japan' is not a business"
+Shimano,Japan,Q20044828,Shimano,"dissolved municipality in Niwa district, Aichi prefecture, Japan",Japan,1889,yes,1889,reject,"description 'dissolved municipality in niwa district, aichi prefecture, japan' is not a business"
+Shimano,Japan,Q20044829,Shimano,"dissolved municipality in Aichi district, Aichi prefecture, Japan",Japan,1889,yes,1889,reject,"description 'dissolved municipality in aichi district, aichi prefecture, japan' is not a business"
+Shimano,Japan,Q949610,Shimano,Japanese bicycle parts manufacturing company,Japan; Empire of Japan,1921,yes,1921,accept,all rules pass
+Showers Pass,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Shredly,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Sidi,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Sigr,Sweden,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Silvini,Czech Republic,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Siroko,Spain,Q11949888,Siroko,Catalan motorcycle brand,Spain,1978,yes,1978,reject,"manual reject: the matched item is a Catalan motorcycle manufacturer, not the Spanish cycling clothing brand"
+Skinfit,Austria,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Sockeloen,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Soomom,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Sora Cycling,Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Souke Cycling,China,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Spatz Wear,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Spexcel,China,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Spiuk,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+STEEP,Latvia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Stelvio Collection,Switzerland,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Stolen Goat,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Straede,Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Sugoi,Canada,Q2196494,Sugoi,,,1987,yes,1987,reject,description '(none)' is not a business; country (none) does not match Canada
+Susy Cyclewear,Netherlands,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Sweet Protection,Norway,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Søciety,Australia,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Tactic,Spain,Q348201,Tactic,"municipality of Alta Verapaz Department, Guatemala",Guatemala,1545,yes,1545,reject,"description 'municipality of alta verapaz department, guatemala' is not a business; inception 1545 outside 1800-2026; country Guatemala does not match Spain"
+Tanline,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Team Dream,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+The Alfonsina,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+The Black Bibs,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+The Pack,Singapore,Q21175564,The Pack,American musical group,,2004,yes,2004,reject,description 'american musical group' is not a business; country (none) does not match Singapore
+The Pack,Singapore,Q59539100,The Pack,painting by Keith Orkusz,Canada,2002,yes,2002,reject,description 'painting by keith orkusz' is not a business; country Canada does not match Singapore
+TIC CC,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Tineli,New Zealand,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Torm,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Trikoterie,Austria,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Trimtex,Norway,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Troy Lee Designs,USA,Q39055023,Troy Lee Designs,American sports manufacturer,United States,1981,yes,1981,accept,all rules pass
+Tuga Wear,Portugal,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Twenty One,Spain,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Twin Six,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Universal Colours,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Van H,South Africa,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Vaude,Germany,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Vedette,Portugal,Q4009201,Vedette,Italian record label,Italy,1962,yes,1962,reject,country Italy does not match Portugal
+Velocio,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Velorosa,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+VeloToze,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+VeloVixen,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Verge Sport,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Vermarc,Belgium,Q1951642,Vermarc,,Belgium,1977,yes,1977,reject,description '(none)' is not a business
+Victory Chimp,UK,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Voler,USA,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Wilier Triestina,Italy,Q1133176,Wilier Triestina,company,Italy,1906,yes,1906,accept,all rules pass
+Wilma,France,Q106770256,Wilma,painting by Grace Hartigan,,1965,yes,1965,reject,description 'painting by grace hartigan' is not a business; country (none) does not match France
+Wilma,France,Q11902450,Wilma,Finnish learning management service,Finland,2000,yes,2000,reject,description 'finnish learning management service' is not a business; country Finland does not match France
+Wilma,France,Q77577866,Wilma,painting by Katy Moran,,2008,yes,2008,reject,description 'painting by katy moran' is not a business; country (none) does not match France
+Zerorh+,Italy,,,,,,no,,reject,no Wikidata item with this exact English label and an inception date
+Zoot Sports,USA,Q141983519,Zoot Sports,"American brand for triathlon, running, cycling, and swimming apparel",United States,1983,yes,1983,accept,all rules pass

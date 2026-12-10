@@ -53,6 +53,12 @@ partner (Garmin Connect for the Amstel Toerversie) or the page structure changed
 This is why the table holds 13 rows and not 13 files. Publishing a GPX we did not create needs a
 written permission per event, and none was asked for or granted on 2026-12-09.
 
+## Built 2026-12-10
+
+`/sportives/` and `/gran-fondo/` are live. The first is the event index: 13 rows, field size, measure,
+basis, GPX status and the licence table. The second is the route-file position: the six confirmed
+GPX events, their terms, and the 2% length test. Neither draws a sportive route, and both say why.
+
 ## What can be built now
 
 1. **A measured route layer for the 6 confirmed events.** Fetch each official GPX, measure length,

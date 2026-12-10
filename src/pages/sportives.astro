@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import eventsRaw from '../../data/derived/sportive-events.csv?raw';
+import payload from '../../data/derived/sportive-field.json';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const num = (v: string) => (/^\d+$/.test(v) ? Number(v) : null);
+const events = parseCsv(eventsRaw).map((r) => ({
+  event: r.event,
+  country: r.country,
+  year: r.year,
+  date: r.date,
+  km: num(r.distance_km),
+  field: num(r.finishers),
+  source: r.finishers_source,
+  resultsUrl: r.results_url,
+  gpx: r.gpx_available,
+  gpxTerms: r.gpx_terms,
+  officialUrl: r.official_url,
+}));
+
+const withField = events.filter((e) => e.field !== null);
+const withGpx = events.filter((e) => e.gpx === 'yes');
+const noGpx = events.filter((e) => e.gpx === 'no');
+const unverified = events.filter((e) => e.gpx === 'unverified');
+const sorted = [...withField].sort((a, b) => (b.field ?? 0) - (a.field ?? 0));
+const rest = events.filter((e) => e.field === null);
+const ordered = [...sorted, ...rest];
+
+interface FieldInfo {
+  event: string;
+  basis: string;
+  kind: string;
+}
+const fieldInfo = new Map((payload.events as FieldInfo[]).map((e) => [e.event, e]));
+const basis = (e: (typeof events)[number]) => fieldInfo.get(e.event)?.basis ?? '—';
+const counts = (e: (typeof events)[number]) => fieldInfo.get(e.event)?.kind ?? '—';
+---
+
+<Base
+  title="Sportives and gran fondos"
+  description="Thirteen mass-participation events checked by hand: nine publish a field size, six a route file, and none states a licence that allows republishing it."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Racing &amp; events · Mass participation</p>
+      <h1>Thirteen sportives, checked by hand. Nine publish a field size, six a route file, and none a licence.</h1>
+      <p class="lede">
+        A gran fondo is a mass ride with a timing chip, not a UCI race. The held layer is
+        {events.length} events, each read from its own organiser page or timing partner on 2026-12-09.
+        {withField.length} publish a number we can cite, {withGpx.length} offer a route file, and one
+        offers no route file at all. Every route file is a free download with no stated redistribution
+        licence, so this page holds counts, not geometry.
+      </p>
+      <p class="branch-links">
+        <a class="branch-cta" href="/charts/sportive-fields/">The field-size chart →</a>
+        <a href="/gran-fondo/">The route-file problem</a>
+        <a href="/branches/racing-events/">Racing &amp; events</a>
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The events</h2>
+        <p>
+          Sorted by the field size the source states. A dash means the event publishes no number we
+          could cite, not that the field is empty. The measure differs by event: started riders,
+          finishers, timed finishers and “participants” are not the same count.
+        </p>
+      </div>
+      <div class="table-scroll">
+        <table class="table sportive">
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Country</th>
+              <th>Date</th>
+              <th>km</th>
+              <th>Field</th>
+              <th>Counts</th>
+              <th>Basis</th>
+              <th>Route file</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ordered.map((e) => (
+              <tr>
+                <td><a href={e.officialUrl}>{e.event}</a></td>
+                <td>{e.country}</td>
+                <td>{e.date === 'unknown' ? e.year : e.date}</td>
+                <td>{e.km ?? '—'}</td>
+                <td>{e.field === null ? '—' : e.field.toLocaleString('en-GB')}</td>
+                <td>{counts(e)}</td>
+                <td>{basis(e)}</td>
+                <td>{e.gpx === 'yes' ? 'yes' : e.gpx === 'no' ? 'no' : 'unconfirmed'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="lede" style="margin-top:22px;font-size:15px">
+        {withGpx.length} events offer a GPX, {noGpx.length} offers a route PDF and no track, and
+        {' '}{unverified.length} could not be confirmed either way. The field sizes run from
+        {' '}{sorted[sorted.length - 1].field?.toLocaleString('en-GB')} at
+        {' '}{sorted[sorted.length - 1].event} to {sorted[0].field?.toLocaleString('en-GB')} at
+        {' '}{sorted[0].event}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What may be published</h2>
+        <p>
+          The rule is the same as everywhere else on this site: a fact can be cited, a file cannot be
+          copied without a licence. The organiser’s page is the source; the measurement would be ours.
+        </p>
+      </div>
+      <div class="table-scroll">
+        <table class="table sportive licence">
+          <thead>
+            <tr>
+              <th>What</th>
+              <th>Class</th>
+              <th>Can publish</th>
+              <th>Cannot publish</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Organiser route or GPX page</td>
+              <td>B</td>
+              <td>A length, climb and profile we measure ourselves</td>
+              <td>The organiser’s file as our download, or a bulk mirror</td>
+            </tr>
+            <tr>
+              <td>Organiser results page, Datasport, ChronoRace</td>
+              <td>C</td>
+              <td>A placing, a winner or a field count as a cited fact</td>
+              <td>The results table as a dataset, or a bulk copy</td>
+            </tr>
+            <tr>
+              <td>UCI Gran Fondo World Series calendar</td>
+              <td>B</td>
+              <td>Dates, countries, distances and series membership</td>
+              <td>The series’ own database</td>
+            </tr>
+            <tr>
+              <td>Third-party timing re-index</td>
+              <td>D</td>
+              <td>A count labelled secondary</td>
+              <td>Any row-level data</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lede" style="margin-top:22px;font-size:15px">
+        The layer is a starter set, not a census. The UCI series alone lists 36 qualifiers for 2026,
+        and the national calendars hold hundreds more. The 13 here were chosen because they are
+        large, documented and European, which biases every count on this page upward. The table is
+        {' '}<a href="/data/">DT-030</a>, from <a href="/data/">SRC-019</a>.
+      </p>
+    </div>
+  </section>
+</Base>

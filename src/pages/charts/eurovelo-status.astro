@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import statusRaw from '../../../data/derived/eurovelo-status.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const routes = parseCsv(statusRaw)
+  .map((r) => ({
+    route: Number(r.route),
+    name: r.name,
+    km: Number(r.length_km),
+    developed: Number(r.developed_pct),
+    unclassified: Number(r.unclassified_pct),
+  }))
+  .sort((a, b) => b.developed - a.developed || a.route - b.route);
+
+const totalKm = routes.reduce((sum, r) => sum + r.km, 0);
+const developedKm = routes.reduce((sum, r) => sum + (r.km * r.developed) / 100, 0);
+const developedShare = (developedKm / totalKm) * 100;
+const fully = routes.filter((r) => r.developed >= 75);
+const low = routes.filter((r) => r.developed < 50);
+
+const W = 1000;
+const rowH = 30;
+const top = 74;
+const left = 246;
+const right = 906;
+const H = top + routes.length * rowH + 96;
+const xFor = (pct: number) => left + (pct / 100) * (right - left);
+
+const values = routes.map((r) => ({
+  label: `EV${r.route} · ${r.name}`,
+  value: `${r.developed}% developed · ${r.km.toLocaleString('en-GB')} km${r.unclassified ? ` · ${r.unclassified}% unclassified` : ''}`,
+}));
+---
+
+<Base
+  title="How much of EuroVelo is actually built?"
+  description="Developed share of all 17 EuroVelo routes in the ECF 2026 status report: 59.6% of 92,560 km, route by route."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-028 · Places, routes &amp; touring</p>
+      <h1>Five routes are more than three-quarters built. Five are under half.</h1>
+      <p class="lede">
+        The ECF’s 2026 status report puts the network at 92,558 km. Weighted by the route lengths in
+        its own table, {developedKm.toLocaleString('en-GB', { maximumFractionDigits: 0 })} km —
+        {developedShare.toFixed(1)}% — is developed, which matches the report’s “60%” headline. The
+        spread is the story: EV15 Rhine is fully developed, while EV2 Capitals is at
+        {routes[routes.length - 1].developed}%.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-028"
+      data-dt="DT-036"
+      data-source-id="SRC-024"
+      data-licence="ECF report, facts cited"
+      data-n={routes.length}
+      kicker={`${routes.length} routes · ${totalKm.toLocaleString('en-GB')} km in the table · ${fully.length} above 75%`}
+      title="Share of each route's length that is developed"
+      source="EuroVelo Route Development Status Report 2026, ECF, pages 10–11"
+      sourceUrl="https://pro.eurovelo.com/download/document/2026-EuroVelo-Route-development-status-report.pdf"
+      licence="ECF report, facts cited"
+      n={routes.length}
+      method={`Every value is transcribed from the report's route table, where a route's length is split into partially developed (with and without signs), developed (with and without EuroVelo signs) and certified. The developed share here is the report's own total column; it was recomputed from its parts for every route before writing the table, and the two agree on all 17. The length-weighted total uses the route lengths in the table, not the report's network total.`}
+      dataDate="2026-12-10"
+      caveat={`<b>A developed route is not a finished route.</b> The report's categories mix surface, traffic and signing, and “developed with EuroVelo signs” is a stricter claim than “developed”. Two routes, EV2 and EV4, have a share of their length the table leaves unclassified; it is counted as not developed here and marked in the values list. The route lengths sum to 92,560 km against the report's 92,558 km — a 2 km rounding difference, not a data change.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Developed share of 17 EuroVelo routes. Highest EV15 at ${routes[0].developed} percent, lowest EV${routes[routes.length - 1].route} at ${routes[routes.length - 1].developed} percent.`}
+      >
+        <text class="axis-title" x={left} y={22}>EuroVelo route</text>
+        <text class="axis-title" x={right} y={H - 14} text-anchor="end">Share of route length (%)</text>
+
+        {[0, 20, 40, 60, 80, 100].map((t) => (
+          <g>
+            <line class="grid" x1={xFor(t)} x2={xFor(t)} y1={top - 16} y2={top + routes.length * rowH - 10} />
+            <text x={xFor(t)} y={top + routes.length * rowH + 16} text-anchor="middle">{t}</text>
+          </g>
+        ))}
+
+        {routes.map((r, i) => {
+          const y = top + i * rowH;
+          const h = rowH - 12;
+          return (
+            <g>
+              <text x={left - 12} y={y + h / 2 + 4} text-anchor="end">
+                EV{r.route} · {r.name}
+              </text>
+              <rect x={left} y={y} width={right - left} height={h} rx="3" fill="var(--panel-2)" />
+              <rect
+                x={left}
+                y={y}
+                width={Math.max(1, xFor(r.developed) - left)}
+                height={h}
+                rx="3"
+                fill={r.developed >= 75 ? 'var(--accent)' : r.developed >= 50 ? 'var(--accent-2)' : 'var(--accent-3)'}
+              />
+              <text class="annotation" x={xFor(r.developed) + 8} y={y + h / 2 + 4}>
+                {r.developed}%
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

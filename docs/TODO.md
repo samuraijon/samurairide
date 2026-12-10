@@ -1,6 +1,6 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-08, after rev 23. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-10, after rev 42. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
@@ -27,19 +27,24 @@
 
 1. **Raw-data mirror (`GR-014`).** The 457 MB and 727 MB deposits still live only in the
    worktree. Mirror them outside it before anything else; this is the cause of `NC-004`.
-2. **Sportives and gran fondo.** Re-acquire a 24–35 event layer from the UCI Gran Fondo World
-   Series calendar and event pages (facts only, GPX links where the organiser offers them), then
-   build `/sportives/` and `/gran-fondo/`. Still the two missing R3 families.
+2. **Sportives and gran fondo.** Done to rev 41: `/sportives/` and `/gran-fondo/` are built from
+   the 13-event layer (`DT-030`) as index pages — field sizes, sources, licence terms and the 2%
+   route test. Still open: the 24–35 event layer, and written permission for any route file.
 3. **EuroVelo.** ODbL GPX (17 routes, developed sections), kept as its own share-alike artefact,
    plus network km vs development status. Unblocks I1/I2.
-4. **Race route reuse.** `DT-023`: per-race overlap/Jaccard of edition lines, number of course
-   changes, most-reused corridor. Then a race-page map of all editions and CH-015.
-5. **Kit enrichment.** 258 of 298 brands have no founding year. A bounded Wikidata match
-   (`P571`, `P17`) with a per-row source, manual review for ambiguous names, then redraw CH-013.
+4. **Race route reuse.** Done to rev 39: `DT-023` scores 3,945 consecutive edition pairs on a
+   1.1 km grid, and `CH-036` splits one-day from stage races. Still open: a race-page map of all
+   editions, and a corridor table for the most-reused roads.
+5. **Kit enrichment.** Done to rev 42: `DT-045` (`SRC-031`, CC0) adds 17 founding years from an
+   exact-name Wikidata match; CH-013 is redrawn as a two-source histogram, 57 of 298 dated, 241
+   still undated. 337 candidates were reviewed and 2 rejected by hand. Still open: the 241 brands
+   need company registers or brand histories, and each name variant needs its own decision.
 6. **Weather.** Open-Meteo archive joined to `DT-018` dates and `DT-016` start points (CC BY 4.0);
    wind, rain and temperature against winning speed. Cheap and high value.
-7. **Safety, culture, machine, economy.** STATS19 (OGL), pageviews/Ngrams, Bike Book geometry,
-   NBB XBRL. Each is a branch with no chart today.
+7. **Safety, culture, machine, economy.** Done to rev 40: STATS19 casualties by age (`CH-034`), by
+   other vehicle (`CH-035`) and by posted speed limit (`CH-037`), pageviews (`CH-031`), Bike Book
+   geometry and prices (`CH-026`, `CH-027`, `CH-030`), Eurostat manufacturing (`CH-033`). Still open
+   from this line: the junction cut of STATS19, Ngrams (term list not frozen), NBB XBRL.
 
 ## Known limits
 

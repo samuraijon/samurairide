@@ -1,0 +1,162 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import viewsRaw from '../../../data/derived/pageviews.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(viewsRaw).map((r) => ({
+  month: r.month,
+  article: r.article,
+  views: Number(r.views),
+}));
+const months = [...new Set(rows.map((r) => r.month))].sort();
+const index = new Map(months.map((m, i) => [m, i]));
+
+const series = [
+  { key: 'Tour de France', label: 'Tour de France', colour: 'var(--accent)' },
+  { key: "Giro d'Italia", label: "Giro d'Italia", colour: 'var(--accent-2)' },
+  { key: 'Vuelta a España', label: 'Vuelta a España', colour: 'var(--accent-3)' },
+].map((s) => ({
+  ...s,
+  points: rows.filter((r) => r.article === s.key).sort((a, b) => index.get(a.month)! - index.get(b.month)!),
+}));
+
+const annual = (key: string, year: string) =>
+  rows.filter((r) => r.article === key && r.month.startsWith(year)).reduce((sum, r) => sum + r.views, 0);
+const tour2022 = annual('Tour de France', '2022');
+const tour2025 = annual('Tour de France', '2025');
+const peak = rows.reduce((a, b) => (b.views > a.views ? b : a));
+
+const W = 1000;
+const H = 450;
+const M = { top: 58, bottom: 76, left: 82, right: 160 };
+const plotW = W - M.left - M.right;
+const plotH = H - M.top - M.bottom;
+const yMax = 480000;
+const xFor = (i: number) => M.left + (i / (months.length - 1)) * plotW;
+const yFor = (v: number) => M.top + plotH - (v / yMax) * plotH;
+
+const yearTicks = months
+  .map((m, i) => ({ i, year: m.slice(0, 4), month: m.slice(5) }))
+  .filter((d) => d.month === '01');
+
+// End labels are stacked so the Giro and Vuelta labels cannot sit on top of
+// each other at the right edge.
+const labelRows = series
+  .map((s) => ({ key: s.key, y: yFor(s.points[s.points.length - 1].views) }))
+  .sort((a, b) => a.y - b.y);
+for (let i = 1; i < labelRows.length; i++) {
+  if (labelRows[i].y - labelRows[i - 1].y < 15) labelRows[i].y = labelRows[i - 1].y + 15;
+}
+const labelY = new Map(labelRows.map((r) => [r.key, r.y]));
+
+const values = series.map((s) => ({
+  label: `${s.label} · 2021–2025`,
+  value: `${[2021, 2022, 2023, 2024, 2025].map((y) => `${y}: ${annual(s.key, String(y)).toLocaleString('en-GB')}`).join(' · ')}`,
+}));
+---
+
+<Base
+  title="What cycling pages people read, and when"
+  description="Monthly English Wikipedia views for the Tour de France, Giro d'Italia and Vuelta a España, January 2021 to November 2026, from the Wikimedia pageviews API (CC0)."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-031 · Culture &amp; history</p>
+      <h1>Attention follows the race calendar. The Tour’s share is falling.</h1>
+      <p class="lede">
+        The Tour de France page drew {tour2022.toLocaleString('en-GB')} views in 2022 and
+        {tour2025.toLocaleString('en-GB')} in 2025, a fall of
+        {' '}{Math.round((1 - tour2025 / tour2022) * 100)}% in three years. Its July spikes still dwarf
+        the Giro in May and the Vuelta in August, but the floor between races is lower each year. The
+        highest month in the record is {peak.month} with {peak.views.toLocaleString('en-GB')} views.
+        These are readers of an encyclopedia, not viewers of a broadcast.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-031"
+      data-dt="DT-039"
+      data-source-id="SRC-026"
+      data-licence="CC0 (Wikimedia pageview data)"
+      data-n={rows.length}
+      kicker={`${months.length} months · 3 race pages · user agents only`}
+      title="Monthly English Wikipedia views for the three grand tours"
+      source="Wikimedia REST pageviews API, per-article, all-access, user"
+      sourceUrl="https://wikimedia.org/api/rest_v1/"
+      licence="CC0 (Wikimedia pageview data)"
+      n={rows.length}
+      method={`One request per article for monthly, all-access, user-agent views from January 2021 to November 2026. Values are copied from the API response with no smoothing, scaling or seasonal adjustment. The table is data/derived/pageviews.csv, fetched by scripts/pageviews.py.`}
+      dataDate="2026-12-10"
+      caveat={`<b>Pageviews are not audience.</b> A view is a page request, not a person; apps, mirrors and search previews are outside the count, and 2026 is incomplete (11 months). The three pages are not the three races: the Tour page carries the whole history, while the Giro and Vuelta pages are shorter and older in their English coverage. A fall here can mean less interest, better answers in search results, or a change in how readers arrive.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Monthly Wikipedia views for three grand-tour pages, 2021 to 2026. The Tour de France has the highest peak at ${peak.views} views in ${peak.month}, and its annual total fell from ${tour2022} in 2022 to ${tour2025} in 2025.`}
+      >
+        <text class="axis-title" x={M.left} y={22}>Monthly pageviews (user agents, all access)</text>
+        <text class="axis-title" x={M.left + plotW / 2} y={H - 14} text-anchor="middle">Month</text>
+
+        {[0, 100000, 200000, 300000, 400000].map((t) => (
+          <g>
+            <line class="grid" x1={M.left} x2={M.left + plotW} y1={yFor(t)} y2={yFor(t)} />
+            <text x={M.left - 10} y={yFor(t) + 4} text-anchor="end">{t === 0 ? '0' : `${t / 1000}k`}</text>
+          </g>
+        ))}
+        {yearTicks.map((d) => (
+          <text x={xFor(d.i)} y={M.top + plotH + 22} text-anchor="middle">{d.year}</text>
+        ))}
+        <line class="axis" x1={M.left} x2={M.left + plotW} y1={M.top + plotH} y2={M.top + plotH} />
+        <line class="axis" x1={M.left} x2={M.left} y1={M.top} y2={M.top + plotH} />
+
+        {series.map((s) => (
+          <g>
+            <polyline
+              fill="none"
+              stroke={s.colour}
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              points={s.points.map((p) => `${xFor(index.get(p.month)!)},${yFor(p.views)}`).join(' ')}
+            />
+            <text
+              class="annotation"
+              x={M.left + plotW + 10}
+              y={(labelY.get(s.key) ?? 0) + 4}
+              fill={s.colour}
+            >
+              {s.label}
+            </text>
+          </g>
+        ))}
+        <text class="annotation-muted" x={M.left} y={M.top - 16}>
+          July peaks for the Tour, May for the Giro, August for the Vuelta
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

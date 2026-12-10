@@ -1,0 +1,21 @@
+{
+ "id": "DT-042",
+ "path": "data/derived/cycling-casualties.csv",
+ "recipe": "scripts/stats19_cyclists.py",
+ "inputs": [
+  {
+   "id": "SRC-029",
+   "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+  }
+ ],
+ "output_sha256": "1047ed6f7b35392f8df45d43fc50a376b3aecbb57807dd5a8c7d2fa42635be2f",
+ "rows": 8,
+ "generated": "2026-12-10",
+ "licence": "Open Government Licence v3.0",
+ "rules": [
+  "one row per age band, eight bands",
+  "pedal cycle only (casualty_type 1)",
+  "casualties with unknown age excluded (460)",
+  "KSI is fatal plus serious, computed by the page"
+ ]
+}

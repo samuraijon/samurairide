@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import casRaw from '../../../data/derived/cycling-casualties.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(casRaw).map((r) => ({
+  band: r.age_band,
+  fatal: Number(r.fatal),
+  serious: Number(r.serious),
+  slight: Number(r.slight),
+  total: Number(r.total),
+  ksi: Number(r.fatal) + Number(r.serious),
+}));
+
+const all = rows.reduce((s, r) => s + r.total, 0);
+const ksiAll = rows.reduce((s, r) => s + r.ksi, 0);
+const peak = rows.reduce((a, b) => (b.total > a.total ? b : a));
+const oldest = rows[rows.length - 1];
+const youngest = rows[0];
+const pct = (n: number, d: number) => Math.round((n / d) * 100);
+
+const W = 1000;
+const rowH = 46;
+const top = 92;
+const left = 120;
+const right = 790;
+const H = top + rows.length * rowH + 92;
+const max = 3500;
+const xFor = (v: number) => left + (v / max) * (right - left);
+
+const values = rows.map((r) => ({
+  label: `${r.band} · 2023`,
+  value: `${r.total.toLocaleString('en-GB')} casualties · ${r.fatal} killed · ${r.serious.toLocaleString('en-GB')} serious · ${r.slight.toLocaleString('en-GB')} slight · ${pct(r.ksi, r.total)}% killed or seriously injured`,
+}));
+---
+
+<Base
+  title="Who gets hurt on a bicycle?"
+  description="Pedal-cycle casualties by age band in Great Britain, 2023: 14,999 people, from DfT STATS19. Injuries peak at 25–34 and turn more serious with age."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-034 · Safety, law &amp; harm</p>
+      <h1>Most cyclists hurt in Britain are 25 to 34. The injuries get worse with age.</h1>
+      <p class="lede">
+        Police in Great Britain recorded {all.toLocaleString('en-GB')} pedal-cycle casualties in 2023.
+        Numbers peak at {peak.band}, where {peak.total.toLocaleString('en-GB')} riders were hurt. But
+        severity moves the other way: {pct(youngest.ksi, youngest.total)}% of casualties aged
+        {youngest.band} were killed or seriously injured, against
+        {' '}{pct(oldest.ksi, oldest.total)}% at {oldest.band}. Across all ages the figure is
+        {' '}{pct(ksiAll, all)}%.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-034"
+      data-dt="DT-042"
+      data-source-id="SRC-029"
+      data-licence="Open Government Licence v3.0"
+      data-n={all}
+      kicker={`${all.toLocaleString('en-GB')} with a stated age · ${pct(ksiAll, all)}% killed or seriously injured · 2023`}
+      title="Pedal-cycle casualties by age band, 2023"
+      source="Department for Transport, STATS19 road safety open data, casualty table 2023"
+      sourceUrl="https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data"
+      licence="Open Government Licence v3.0"
+      n={all}
+      method={`The DfT casualty table for 2023, filtered to casualty_type 1 (pedal cycle). Age comes from age_of_casualty and is grouped into the eight bands shown; ${(14999 - all).toLocaleString('en-GB')} casualties with an unknown age are excluded. Severity is the police-reported casualty_severity: fatal, serious or slight. "Killed or seriously injured" is fatal plus serious. The table is data/derived/cycling-casualties.csv.`}
+      dataDate="2026-12-10"
+      caveat={`<b>Reported casualties, not risk.</b> These are injuries the police recorded; slight injuries are under-reported and no exposure per age is held here, so a long bar means more people hurt, not a more dangerous age. STATS19 covers Great Britain, not the United Kingdom, and severity is adjusted by DfT for non-injury-based reporting in some forces. No rider distance or trip count is used.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Pedal-cycle casualties by age band, 2023: ${rows.map((r) => `${r.band} ${r.total}`).join(', ')}.`}
+      >
+        <text class="axis-title" x={left} y={24}>Age band</text>
+        <text class="axis-title" x={right} y={H - 14} text-anchor="end">Casualties (people, 2023)</text>
+
+        <g>
+          <rect x={right - 300} y={44} width={12} height={12} rx="2" fill="#f3c6d8" />
+          <text x={right - 282} y={54}>slight</text>
+          <rect x={right - 220} y={44} width={12} height={12} rx="2" fill="#d24b73" />
+          <text x={right - 202} y={54}>serious</text>
+          <rect x={right - 138} y={44} width={12} height={12} rx="2" fill="#4d0f22" />
+          <text x={right - 120} y={54}>killed</text>
+        </g>
+
+        {[0, 500, 1000, 1500, 2000, 2500, 3000, 3500].map((t) => (
+          <g>
+            <line class="grid" x1={xFor(t)} x2={xFor(t)} y1={top - 14} y2={top + rows.length * rowH - 12} />
+            <text x={xFor(t)} y={top + rows.length * rowH + 16} text-anchor="middle">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+
+        {rows.map((r, i) => {
+          const y = top + i * rowH;
+          const wSlight = xFor(r.slight) - left;
+          const wSerious = xFor(r.serious) - left;
+          const wFatal = Math.max(2, xFor(r.fatal) - left);
+          return (
+            <g>
+              <text x={left - 12} y={y + 21} text-anchor="end">{r.band}</text>
+              <rect x={left} y={y + 5} width={Math.max(2, wSlight)} height={22} rx="3" fill="#f3c6d8" />
+              <rect x={left + wSlight} y={y + 5} width={Math.max(2, wSerious)} height={22} rx="3" fill="#d24b73" />
+              <rect x={left + wSlight + wSerious} y={y + 5} width={wFatal} height={22} rx="2" fill="#4d0f22" />
+              <text class="annotation" x={xFor(r.total) + 10} y={y + 21}>
+                {r.total.toLocaleString('en-GB')} · {pct(r.ksi, r.total)}% KSI
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

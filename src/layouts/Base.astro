@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import { branches } from '../lib/branches';
+import { resolveStudy } from '../lib/study';
+import Study from '../components/Study.astro';
 
 interface Props {
   title: string;
@@ -8,17 +11,38 @@ interface Props {
 
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
-const nav = [
-  { href: '/branches/machine/', label: 'Machine' },
-  { href: '/branches/kit/', label: 'Kit' },
-  { href: '/branches/rider/', label: 'Rider' },
-  { href: '/branches/racing-events/', label: 'Racing' },
-  { href: '/branches/places-routes-touring/', label: 'Places' },
-  { href: '/branches/safety-law-harm/', label: 'Safety' },
-  { href: '/branches/culture-history/', label: 'Culture' },
-  { href: '/branches/economy-industry/', label: 'Economy' },
-];
 const canonical = new URL(path, Astro.site ?? 'https://cyclingmeasured.com');
+
+const branchFor = (p: string) => {
+  const found = branches.find(
+    (b) => b.charts.some((c) => c.href === p) || b.pages.some((x) => x.href === p),
+  );
+  if (found) return found;
+  if (p.startsWith('/races')) return branches[3];
+  if (p.startsWith('/map') || p.startsWith('/atlas')) return branches[4];
+  if (p.startsWith('/appendix')) return branches[6];
+  if (p.startsWith('/branches/')) {
+    const slug = p.split('/')[2] ?? '';
+    return branches.find((b) => b.slug === slug);
+  }
+  return undefined;
+};
+const branch = branchFor(path);
+const isCover = path === '/' || path === '/404/' || path === '/404';
+const heroImage = `/images/branches/${branch?.slug ?? 'hero'}.jpg`;
+const heroKicker = branch
+  ? `${branch.name} · Branch ${String(branch.number).padStart(2, '0')}`
+  : 'Cycling, measured.';
+const study = resolveStudy(path, branch?.slug ?? 'culture-history');
+
+// The top bar is the eight branches and About. Charts, the map, races, data and
+// method are reached from inside a branch and from the footer.
+const branchLinks = branches.map((b, i) => ({
+  href: `/branches/${b.slug}/`,
+  label: b.name,
+  colour: `var(--c${i + 1})`,
+  current: branch?.slug === b.slug,
+}));
 ---
 
 <!doctype html>
@@ -28,7 +52,7 @@ const canonical = new URL(path, Astro.site ?? 'https://cyclingmeasured.com');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title.includes('Cycling, measured') ? 'Cycling, measured' : `${title} · Cycling, measured`}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fbfbfd" />
+    <meta name="theme-color" content="#7a2cf0" />
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={`${title} · Cycling, Measured`} />
     <meta property="og:description" content={description} />
@@ -41,27 +65,78 @@ const canonical = new URL(path, Astro.site ?? 'https://cyclingmeasured.com');
 
     <header class="site-head">
       <div class="wrap nav">
-        <a class="brand" href="/">Cycling,<span> </span>measured.</a>
-        <nav class="nav-links" aria-label="The eight branches">
-          {nav.map((item) => (
-            <a
-              href={item.href}
-              aria-current={path.startsWith(item.href) ? 'page' : undefined}
-            >{item.label}</a>
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-words"><b>Cycling,</b> <span>measured.</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Main">
+          {branchLinks.map((item) => (
+            <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+              <i style={`background:${item.colour}`} aria-hidden="true"></i>
+              {item.label}
+            </a>
           ))}
+          <a class="nav-about" href="/about/" aria-current={path.startsWith('/about/') ? 'page' : undefined}>
+            About
+          </a>
         </nav>
       </div>
     </header>
 
+    {!isCover && (
+      <div class="hero-band" aria-hidden="true">
+        <img class="hero-band-img" src={heroImage} alt="" data-parallax />
+        <div class="wrap hero-band-inner">
+          <span class="hero-band-kicker">{heroKicker}</span>
+          <a class="hero-band-credit" href="/credits/">Photographs: Wikimedia Commons · free licences</a>
+        </div>
+      </div>
+    )}
+
     <main id="main">
       <slot />
     </main>
+
+    {!isCover && <Study study={study} branchName={branch?.name ?? 'The handbook'} title={title} />}
+
+    <script>
+      // Small scroll drift for the hero band and the home photograph. This
+      // replaces background-attachment: fixed, which the body's overflow clip
+      // breaks. The image is 18-24% taller than its frame, so the shift never
+      // shows an edge.
+      const layers = Array.from(document.querySelectorAll('img[data-parallax]'));
+      if (layers.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let queued = 0;
+        const update = () => {
+          queued = 0;
+          const vh = window.innerHeight;
+          for (const img of layers) {
+            const frame = img.parentElement;
+            if (!frame) continue;
+            const rect = frame.getBoundingClientRect();
+            if (rect.bottom < -240 || rect.top > vh + 240) continue;
+            const progress = Math.max(
+              -1,
+              Math.min(1, (rect.top + rect.height / 2 - vh / 2) / ((vh + rect.height) / 2)),
+            );
+            img.style.transform = `translate3d(0, ${(progress * 10).toFixed(2)}%, 0)`;
+          }
+        };
+        const queue = () => {
+          if (!queued) queued = requestAnimationFrame(update);
+        };
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        update();
+      }
+    </script>
 
     <footer class="foot">
       <div class="wrap">
         <p><b>Cycling, measured.</b> — a handbook of cycling in numbers. Every figure carries its source, licence, sample and method.</p>
         <nav class="foot-links" aria-label="More pages">
           <a href="/races/">Races</a>
+          <a href="/sportives/">Sportives</a>
           <a href="/map/">Map</a>
           <a href="/charts/">Charts</a>
           <a href="/data/">Data</a>

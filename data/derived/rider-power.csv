@@ -1,0 +1,6 @@
+duration_s,duration_label,athletes,median_wkg,p10_wkg,p90_wkg,source_url,licence
+5,5 s,626,12.44,7.2,19.22,https://huggingface.co/datasets/GoldenCheetah/opendata-test,CC0 (GoldenCheetah OpenData)
+60,1 min,626,6.31,4.28,9.26,https://huggingface.co/datasets/GoldenCheetah/opendata-test,CC0 (GoldenCheetah OpenData)
+300,5 min,625,4.41,3.1,6.19,https://huggingface.co/datasets/GoldenCheetah/opendata-test,CC0 (GoldenCheetah OpenData)
+1200,20 min,622,3.77,2.57,5.22,https://huggingface.co/datasets/GoldenCheetah/opendata-test,CC0 (GoldenCheetah OpenData)
+3600,60 min,612,3.26,2.23,4.42,https://huggingface.co/datasets/GoldenCheetah/opendata-test,CC0 (GoldenCheetah OpenData)

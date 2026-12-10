@@ -1,0 +1,92 @@
+---
+import type { ChartStudy } from '../lib/study';
+
+interface Props {
+  study: ChartStudy;
+  branchName: string;
+  title: string;
+}
+
+const { study, branchName, title } = Astro.props;
+const stages = [
+  ['introduction', 'Introduction'],
+  ['methods', 'Methods'],
+  ['results', 'Results'],
+  ['discussion', 'Discussion'],
+  ['conclusion', 'Conclusion'],
+  ['questions', `Questions (${study.questions.length})`],
+];
+const half = Math.ceil(study.questions.length / 2);
+const questionColumns = [study.questions.slice(0, half), study.questions.slice(half)];
+---
+
+<section class="study" id="study" aria-labelledby="study-title">
+  <div class="wrap">
+    <div class="study-head">
+      <p class="eyebrow">{branchName} · The study behind this page</p>
+      <h2 id="study-title">The study behind this page</h2>
+    </div>
+
+    <div class="study-grid">
+      <nav class="study-rail" aria-label="Study sections">
+        <ol>
+          {stages.map(([id, label]) => (
+            <li><a href={`#${id}`}>{label}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div>
+        <section class="stage" id="introduction">
+          <p class="stage-label">01 · Introduction</p>
+          <p>{study.background}</p>
+          <p>{study.priorArt}</p>
+          <p>{study.gap}</p>
+          <p>{study.problem}</p>
+          <p>{study.aim}</p>
+          <ul>
+            {study.objectives.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="hypothesis">{study.hypothesis}</p>
+        </section>
+
+        <section class="stage" id="methods">
+          <p class="stage-label">02 · Methods</p>
+          <p>{study.axes}</p>
+          <p>{study.derivation}</p>
+          <p>{study.limits}</p>
+        </section>
+
+        <section class="stage" id="results">
+          <p class="stage-label">03 · Results</p>
+          <ul>
+            {study.results.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section class="stage" id="discussion">
+          <p class="stage-label">04 · Discussion</p>
+          <ul>
+            {study.discussion.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section class="stage" id="conclusion">
+          <p class="stage-label">05 · Conclusion</p>
+          <p>{study.conclusion}</p>
+        </section>
+
+        <section class="stage" id="questions">
+          <p class="stage-label">06 · Questions</p>
+          <p class="annotation-muted">
+            {study.questions.length} questions this page raises. The limits above say which ones the
+            held data can answer.
+          </p>
+          <ol class="q-grid">
+            {questionColumns.flat().map((q) => <li>{q}</li>)}
+          </ol>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>

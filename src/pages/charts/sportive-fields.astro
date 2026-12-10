@@ -117,7 +117,7 @@ const values = events.map((e) => ({
 
         {events.map((e, i) => {
           const y = top + i * rowH;
-          const colour = e.basis === 'official' ? 'var(--accent)' : '#9a9a94';
+          const colour = e.basis === 'official' ? 'var(--accent)' : '#c08cff';
           return (
             <g>
               <text x={plotL - 14} y={y + 17} text-anchor="end">
@@ -139,7 +139,7 @@ const values = events.map((e) => ({
         <g>
           <rect x={plotL} y={H - 34} width="10" height="10" fill="var(--accent)" />
           <text x={plotL + 16} y={H - 25}>official figure</text>
-          <rect x={plotL + 130} y={H - 34} width="10" height="10" fill="#9a9a94" />
+          <rect x={plotL + 130} y={H - 34} width="10" height="10" fill="#c08cff" />
           <text x={plotL + 146} y={H - 25}>secondary index or press report</text>
         </g>
       </svg>

@@ -1,0 +1,30 @@
+{
+ "id": "DT-043",
+ "path": "data/derived/cycling-other-vehicle.csv",
+ "recipe": "scripts/stats19_other_vehicle.py",
+ "inputs": [
+  {
+   "id": "SRC-030",
+   "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+  },
+  {
+   "id": "SRC-030",
+   "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv"
+  },
+  {
+   "id": "SRC-030",
+   "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2023.csv"
+  }
+ ],
+ "output_sha256": "e7fc57cc42c6cbc1ad5fd193a629fa89bc882fefa5ba0c8b99ff60655a5736d6",
+ "rows": 7,
+ "generated": "2026-12-10",
+ "licence": "Open Government Licence v3.0",
+ "rules": [
+  "one row per other-vehicle group, seven groups",
+  "casualty joined to its own vehicle row on collision_index and vehicle_reference",
+  "other pedal cycles are not counted, so a solo fall or bike-bike crash is 'no motor vehicle'",
+  "two or more motor vehicles is its own group",
+  "KSI is fatal plus serious, stored in the table"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "DT-034",
+ "path": "data/derived/bike-fit.csv",
+ "recipe": "scripts/bikebook_ingest.py",
+ "inputs": [
+  {
+   "id": "SRC-023",
+   "path": "vehicle_models/*/*/*.json"
+  }
+ ],
+ "output_sha256": "5acc07d38ee0c9b93ee0d462caf9b767199f45b6a51e505f7c23726d5309e64e",
+ "rows": 139,
+ "generated": "2026-12-10",
+ "licence": "CC BY-SA 4.0 (Bike Book)",
+ "rules": [
+  "one row per 20 mm reach x 20 mm stack cell, per category",
+  "only foot-pedal bikes with a numeric stack and reach are counted",
+  "a size missing stack or reach is dropped, never estimated",
+  "road = road-biking/endurance/aero/climbing/all-road/triathlon/time-trial",
+  "gravel = atb-gravel, atb-cyclocross, touring and randonneuring"
+ ]
+}

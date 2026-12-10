@@ -1,0 +1,26 @@
+{
+ "id": "DT-044",
+ "path": "data/derived/cycling-speed-limit.csv",
+ "recipe": "scripts/stats19_speed_limit.py",
+ "inputs": [
+  {
+   "id": "SRC-030",
+   "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+  },
+  {
+   "id": "SRC-030",
+   "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv"
+  }
+ ],
+ "output_sha256": "c316e7e517677fa6e46ea3509310931365b0f41a384776ceb2d6390907c4f634",
+ "rows": 6,
+ "generated": "2026-12-10",
+ "licence": "Open Government Licence v3.0",
+ "rules": [
+  "one row per posted speed limit, six limits",
+  "casualty joined to its collision on collision_index",
+  "speed_limit is the posted limit at the site, not a measured speed",
+  "all 14,999 casualties carry one of the six limits; none dropped",
+  "KSI is fatal plus serious, stored in the table"
+ ]
+}

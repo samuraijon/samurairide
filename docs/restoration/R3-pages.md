@@ -62,13 +62,13 @@ disagrees with the registered row counts, so the promise cannot rot between buil
 
 ## What is still missing
 
-| Family | Missing prerequisite |
+| Family | State |
 |---|---|
-| `/sportives/` | the sportive dataset was in the lost build (`NC-004`); it is not in `DS-003`/`DS-004` and not on Figshare `10.6084/m9.figshare.24566542`, which holds professional race data only. |
-| `/gran-fondo/` | the same: the 24-route brochure layer was lost with `NC-004`, and no copy is held. |
+| `/sportives/` | **built 2026-12-10.** The 13-event layer `DT-030` is published as an index: field size, measure, basis, GPX status and the licence table. It is not the lost dataset; no sportive geometry is held. |
+| `/gran-fondo/` | **built 2026-12-10.** The six events with a confirmed GPX, their terms, and the 2% length test that would decide whether a route layer is publishable. No geometry is drawn. |
 
-Both remain open on data, not on effort. What would close them: re-acquisition of that layer, or an
-owner decision that the two families are out of scope for this release.
+Both pages state that the 24-route layer `NC-004` destroyed is still not recovered. What would
+upgrade them from an index to a route layer: written permission per event, then the 2% test.
 
 ## Update 2026-12-08 (rev 23)
 

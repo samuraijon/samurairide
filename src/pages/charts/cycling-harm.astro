@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import harmRaw from '../../../data/derived/cycling-harm.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const years = parseCsv(harmRaw).map((r) => ({
+  year: Number(r.year),
+  killed: Number(r.killed),
+  serious: Number(r.serious),
+  slight: Number(r.slight),
+  all: Number(r.all_casualties),
+  traffic: Number(r.traffic_bn_vehicle_miles),
+  rate: Number(r.casualties_per_bn_km),
+  ksiRate: Number(r.ksi_per_bn_km),
+}));
+
+const first = years[0];
+const last = years[years.length - 1];
+const peak = years.reduce((a, b) => (b.rate > a.rate ? b : a));
+const low = years.reduce((a, b) => (b.rate < a.rate ? b : a));
+const change = ((last.rate - first.rate) / first.rate) * 100;
+const ksiChange = ((last.ksiRate - first.ksiRate) / first.ksiRate) * 100;
+
+const W = 1000;
+const H = 470;
+const M = { top: 60, bottom: 76, left: 74, right: 180 };
+const plotW = W - M.left - M.right;
+const plotH = H - M.top - M.bottom;
+const xFor = (year: number) => M.left + ((year - first.year) / (last.year - first.year)) * plotW;
+const yMax = 4500;
+const yFor = (v: number) => M.top + plotH - (v / yMax) * plotH;
+
+const values = years.map((y) => ({
+  label: `${y.year} · traffic ${y.traffic} bn vehicle miles`,
+  value: `${y.rate.toLocaleString('en-GB')} casualties per bn km · ${y.ksiRate.toLocaleString('en-GB')} KSI · ${y.all.toLocaleString('en-GB')} casualties (${y.killed} killed)`,
+}));
+---
+
+<Base
+  title="How dangerous is cycling per kilometre?"
+  description="Reported pedal cycle casualties per billion kilometres in Great Britain, 2004–2025, from DfT casualty and traffic tables, OGL v3."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-029 · Safety, law &amp; harm</p>
+      <h1>Fatal and serious injuries per kilometre barely moved in 22 years.</h1>
+      <p class="lede">
+        In {first.year} there were {first.rate.toLocaleString('en-GB')} reported pedal cycle casualties for
+        every billion kilometres cycled; in {last.year} there were {last.rate.toLocaleString('en-GB')},
+        {' '}{Math.abs(change).toFixed(0)}% fewer. The killed-or-seriously-injured rate moved from
+        {first.ksiRate.toLocaleString('en-GB')} to {last.ksiRate.toLocaleString('en-GB')} —
+        {' '}{Math.abs(ksiChange).toFixed(0)}% lower over the whole period, and higher in 2025 than in
+        2019. The fall in all casualties is not a fall in harm.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-029"
+      data-dt="DT-037"
+      data-source-id="SRC-025"
+      data-licence="OGL v3 (DfT)"
+      data-n={years.length}
+      kicker={`${years.length} years · ${first.year}–${last.year} · denominator: pedal cycle traffic`}
+      title="Reported pedal cycle casualties per billion kilometres"
+      source="DfT, Reported road casualties Great Britain: pedal cycle factsheet 2025, Table 1"
+      sourceUrl="https://www.gov.uk/government/statistics/reported-road-casualties-great-britain-vulnerable-road-user-factsheets/reported-road-casualties-great-britain-pedal-cycle-factsheet-2025"
+      licence="OGL v3 (DfT)"
+      n={years.length}
+      method={`The DfT table gives reported pedal cycle casualties by severity and pedal cycle traffic in billion vehicle miles for every year. Both rates are the count divided by that traffic, converted to kilometres at 1.609344 km per mile: all casualties, and killed plus seriously injured (KSI). Neither series is modelled or smoothed. The table is data/derived/cycling-harm.csv.`}
+      dataDate="2026-12-10"
+      caveat={`<b>Reported casualties, not all injuries.</b> A fall in the rate can mean fewer crashes or fewer reports. DfT has changed severity reporting over the period, and the 2025 rise in serious injuries follows an expansion of injury-based reporting, not a proven change on the road. The denominator counts traffic on public highways and adjacent paths only, so traffic-free paths sit outside both series. 2020 is a pandemic year with unusually low traffic and is not a trend point.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Reported pedal cycle casualties per billion kilometres, ${first.year} to ${last.year}: all casualties fell from ${first.rate} to ${last.rate}, killed or seriously injured from ${first.ksiRate} to ${last.ksiRate}.`}
+      >
+        <text class="axis-title" x={M.left} y={22}>Reported casualties per billion kilometres</text>
+        <text class="axis-title" x={M.left + plotW / 2} y={H - 14} text-anchor="middle">Year</text>
+
+        {[0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500].map((t) => (
+          <g>
+            <line class="grid" x1={M.left} x2={M.left + plotW} y1={yFor(t)} y2={yFor(t)} />
+            <text x={M.left - 10} y={yFor(t) + 4} text-anchor="end">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+        {[2004, 2008, 2012, 2016, 2020, 2025].map((t) => (
+          <text x={xFor(t)} y={M.top + plotH + 22} text-anchor="middle">{t}</text>
+        ))}
+        <line class="axis" x1={M.left} x2={M.left + plotW} y1={M.top + plotH} y2={M.top + plotH} />
+        <line class="axis" x1={M.left} x2={M.left} y1={M.top} y2={M.top + plotH} />
+
+        <polyline
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="3"
+          points={years.map((y) => `${xFor(y.year)},${yFor(y.rate)}`).join(' ')}
+        />
+        <polyline
+          fill="none"
+          stroke="var(--accent-3)"
+          stroke-width="3"
+          points={years.map((y) => `${xFor(y.year)},${yFor(y.ksiRate)}`).join(' ')}
+        />
+        {years.map((y) => (
+          <g>
+            <circle cx={xFor(y.year)} cy={yFor(y.rate)} r="3.2" fill="var(--accent)" />
+            <circle cx={xFor(y.year)} cy={yFor(y.ksiRate)} r="3.2" fill="var(--accent-3)" />
+          </g>
+        ))}
+
+        <text class="annotation" x={M.left + plotW + 12} y={yFor(years[3].rate)} fill="var(--accent)">
+          All reported casualties
+        </text>
+        <text class="annotation" x={M.left + plotW + 12} y={yFor(years[3].ksiRate)} fill="var(--accent-3)">
+          Killed or seriously injured
+        </text>
+        <text class="annotation-muted" x={M.left} y={M.top - 16}>
+          Peak {peak.rate.toLocaleString('en-GB')} in {peak.year}; low {low.rate.toLocaleString('en-GB')} in {low.year}
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

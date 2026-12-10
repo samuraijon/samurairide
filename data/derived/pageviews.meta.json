@@ -1,0 +1,20 @@
+{
+ "id": "DT-039",
+ "path": "data/derived/pageviews.csv",
+ "recipe": "scripts/pageviews.py",
+ "inputs": [
+  {
+   "id": "SRC-026",
+   "path": "Wikimedia REST pageviews API, 3 articles"
+  }
+ ],
+ "output_sha256": "2302ff41989dad9b17fcc8d9fabf0470c7555d73d19fdbc214ea70fa88fdc277",
+ "rows": 213,
+ "generated": "2026-12-10",
+ "licence": "CC0 (Wikimedia pageview data)",
+ "rules": [
+  "three articles only: Tour de France, Giro d'Italia, Vuelta a Espa\u00f1a",
+  "monthly, all-access, user-agent views, January 2021 to November 2026",
+  "values copied from the API with no smoothing or scaling"
+ ]
+}

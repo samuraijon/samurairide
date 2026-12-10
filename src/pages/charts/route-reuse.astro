@@ -1,0 +1,158 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import reuseRaw from '../../../data/derived/route-reuse.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(reuseRaw).map((r) => ({
+  race: r.race,
+  from: Number(r.season_from),
+  to: Number(r.season_to),
+  jaccard: Number(r.jaccard),
+  stage: r.stage === '1',
+}));
+
+const oneDay = rows.filter((r) => !r.stage);
+const stage = rows.filter((r) => r.stage);
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const share = (xs: number[], test: (v: number) => boolean) => xs.filter(test).length / xs.length;
+
+const bands = [0, 0.2, 0.4, 0.6, 0.8, 1.0001];
+const bandLabels = ['0–20%', '20–40%', '40–60%', '60–80%', '80–100%'];
+const groups = [
+  { label: 'one-day', colour: '#7a2cf0', rows: oneDay },
+  { label: 'stage', colour: '#ff7a1a', rows: stage },
+];
+const counts = groups.map((g) =>
+  bands.slice(0, 5).map((lo, i) => g.rows.filter((r) => r.jaccard >= lo && r.jaccard < bands[i + 1]).length),
+);
+const pct = (n: number, d: number) => Math.round((n / d) * 100);
+
+const W = 1000;
+const H = 560;
+const left = 90;
+const right = 960;
+const top = 118;
+const bottom = 440;
+const bandW = (right - left) / 5;
+const barW = 56;
+const gap = 8;
+const yMax = 80;
+const yFor = (v: number) => bottom - (v / yMax) * (bottom - top);
+
+const values = groups.flatMap((g, gi) =>
+  bandLabels.map((label, bi) => ({
+    label: `${g.label} · ${label} shared`,
+    value: `${counts[gi][bi].toLocaleString('en-GB')} of ${g.rows.length.toLocaleString('en-GB')} pairs (${pct(counts[gi][bi], g.rows.length)}%)`,
+  })),
+);
+---
+
+<Base
+  title="Does a race reuse its route?"
+  description="Route overlap between consecutive editions of the same race, 2017–2023: one-day races keep a median 54% of their route, stage races keep 0%."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-036 · Racing &amp; events</p>
+      <h1>One-day races keep their roads. Stage races redraw them every year.</h1>
+      <p class="lede">
+        Across {rows.length.toLocaleString('en-GB')} consecutive edition pairs from 2017 to 2023, a
+        one-day race shared a median {Math.round(median(oneDay.map((r) => r.jaccard)) * 100)}% of its
+        route with the previous edition. A stage shared a median
+        {' '}{Math.round(median(stage.map((r) => r.jaccard)) * 100)}%. {pct(share(oneDay.map((r) => r.jaccard), (v) => v >= 0.8) * oneDay.length, oneDay.length)}%
+        of one-day pairs kept at least 80% of the route, against
+        {' '}{pct(share(stage.map((r) => r.jaccard), (v) => v >= 0.8) * stage.length, stage.length)}%
+        of stage pairs. The pattern is not a trend: it is two different kinds of race.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-036"
+      data-dt="DT-023"
+      data-source-id="SRC-013"
+      data-licence="CC BY 4.0"
+      data-n={rows.length}
+      kicker={`${rows.length.toLocaleString('en-GB')} consecutive edition pairs · ${oneDay.length.toLocaleString('en-GB')} one-day, ${stage.length.toLocaleString('en-GB')} stage · 2017–2023`}
+      title="How much of the route comes back the next edition"
+      source="Janssens (2023), Cycling Analytics Data Sets, Figshare; GPX routes and race results"
+      sourceUrl="https://doi.org/10.6084/m9.figshare.24566542"
+      licence="CC BY 4.0"
+      n={rows.length}
+      method={`Each held course is rasterised onto a 0.01 degree grid (about 1.1 km north-south) by walking every segment of its drawn line. Two editions of the same race are compared with the Jaccard index: shared cells divided by all cells either edition touches. 1.0 is the same roads, 0 is no shared cell. Consecutive means the next held edition, which may be one or more seasons later. Pairs where either route covers fewer than 10 cells, and two same-season pairs, are dropped. The stage flag comes from DT-003. The table is data/derived/route-reuse.csv.`}
+      dataDate="2026-12-10"
+      caveat={`<b>Shared ground, not the same ride.</b> The grid measures which 1.1 km squares a route touches, so a reversed course or a small shift still counts as shared, while a new road beside the old one does not. The GPX files are community traces, and a change of provider can look like a change of route. The deposit covers 2017–2023 only, so a race that alternates courses over a longer cycle is read from a short window. Stage names must match across seasons to be paired; a renamed stage is absent, not zero.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Share of consecutive edition pairs by how much route they share, one-day and stage races: ${groups.map((g, gi) => `${g.label} ${bandLabels.map((b, bi) => `${b} ${pct(counts[gi][bi], g.rows.length)}%`).join(', ')}`).join('; ')}.`}
+      >
+        <text class="axis-title" x={left} y={top - 34}>Share of pairs (%)</text>
+        <text class="axis-title" x={right} y={H - 14} text-anchor="end">Shared route (Jaccard index)</text>
+
+        <g>
+          <rect x={right - 250} y={44} width={12} height={12} rx="2" fill="#7a2cf0" />
+          <text x={right - 232} y={54}>one-day</text>
+          <rect x={right - 150} y={44} width={12} height={12} rx="2" fill="#ff7a1a" />
+          <text x={right - 132} y={54}>stage</text>
+        </g>
+
+        {[0, 20, 40, 60, 80].map((t) => (
+          <g>
+            <line class="grid" x1={left} x2={right} y1={yFor(t)} y2={yFor(t)} />
+            <text x={left - 12} y={yFor(t) + 4} text-anchor="end">{t}%</text>
+          </g>
+        ))}
+
+        {bandLabels.map((label, bi) => {
+          const cx = left + bi * bandW + bandW / 2;
+          return (
+            <g>
+              <text x={cx} y={bottom + 26} text-anchor="middle">{label}</text>
+              {groups.map((g, gi) => {
+                const value = pct(counts[gi][bi], g.rows.length);
+                const x = cx - barW - gap / 2 + gi * (barW + gap);
+                const h = Math.max(2, bottom - yFor(value));
+                return (
+                  <g>
+                    <rect x={x} y={yFor(value)} width={barW} height={h} rx="3" fill={g.colour} />
+                    <text class="annotation" x={x + barW / 2} y={yFor(value) - 8} text-anchor="middle">{value}%</text>
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })}
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

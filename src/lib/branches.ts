@@ -47,23 +47,43 @@ export const branches: Branch[] = [
     slug: 'machine',
     name: 'Machine',
     question: 'What are we actually riding, and does the machine fit the rider?',
-    status: 'blocked',
+    status: 'charts',
     covers: [
       'Bicycle types, frames and materials',
       'Components, wheels and tyres, gearing, brakes',
       'Geometry and fit',
       'Maintenance and e-bikes',
     ],
-    held: [],
-    charts: [],
+    held: [
+      {
+        id: 'DT-034',
+        name: 'Bike fit density by category',
+        note: '139 cells of 20 mm stack and reach; 59,919 published road and gravel sizes from 55,618 models. Bike Book, CC BY-SA 4.0.',
+      },
+      {
+        id: 'DT-035',
+        name: 'Widest factory tyre by model year',
+        note: '144 year-category rows, 1993–2026, from 41,410 models. Median, p25 and p75 of the widest tyre on each model. Bike Book, CC BY-SA 4.0.',
+      },
+      {
+        id: 'DT-038',
+        name: 'Median US list price by model year',
+        note: '92 year-category rows, 2010–2026, from 26,096 priced model-years in USD. Median, p25 and p75. Bike Book, CC BY-SA 4.0.',
+      },
+    ],
+    charts: [
+      { id: 'CH-026', title: 'Stack and reach by category', href: '/charts/bike-fit/' },
+      { id: 'CH-027', title: 'Widest factory tyre by model year', href: '/charts/tyre-width/' },
+      { id: 'CH-030', title: 'What does a bike cost?', href: '/charts/bike-prices/' },
+    ],
     pages: [],
     gaps: [
-      'No geometry dataset is held: stack–reach (study F2) needs a bounded harvest or an API licence.',
-      'Bike Book (CC BY-SA, ~67,360 bikes) has been identified but not ingested, so price and mass cannot be plotted.',
-      'Price vs mass (F1) is blocked by the same missing table — the Kit Index holds prices, nothing holds mass.',
+      'Price vs mass (F1) is still blocked: Bike Book carries prices, but no complete build mass, so no mass axis can be drawn.',
+      'No e-bike table: e-bikes are excluded from both charts by requiring foot-pedal propulsion only.',
+      'No rider or sales data: the catalogue says what was published, not what was bought.',
     ],
     nextStep:
-      'Acquire one geometry source under a stated cap (2,000 models, numeric facts only, one source URL per row), then draw stack–reach by category before attempting any market claim (§7.4).',
+      'Add a complete build-mass source before attempting price vs mass; keep the geometry and tyre tables to published facts only.',
   },
   {
     number: 2,
@@ -91,6 +111,11 @@ export const branches: Branch[] = [
         id: 'DT-022',
         name: 'Brand profiles',
         note: '298 brands with country, founding year, owner group and team-seasons supplied. 297 have a country, 40 a founding year, 24 an owner group.',
+      },
+      {
+        id: 'DT-045',
+        name: 'Founding years matched to Wikidata',
+        note: '17 of the 258 undated brands dated from an exact-name Wikidata inception statement; 337 candidates reviewed and 2 rejected by hand.',
       },
       {
         id: 'DT-002',
@@ -138,7 +163,7 @@ export const branches: Branch[] = [
     slug: 'rider',
     name: 'Rider',
     question: 'What does a rider’s body and career actually do?',
-    status: 'datasets',
+    status: 'charts',
     covers: [
       'Physiology, training and nutrition',
       'Psychology and ageing',
@@ -150,16 +175,23 @@ export const branches: Branch[] = [
         name: 'Rider careers',
         note: '51,861 riders identified by (name, country), 3,335,367 road results 2010–2020. A career table, not a physiology one.',
       },
+      {
+        id: 'DT-040',
+        name: 'Rider power profile by duration',
+        note: '5 durations, 612–626 riders per point, from a 300,448-activity shard of GoldenCheetah OpenData. Median and p10–p90 of each rider’s best W/kg. CC0.',
+      },
     ],
-    charts: [],
+    charts: [
+      { id: 'CH-032', title: 'How much power can a rider hold?', href: '/charts/rider-power/' },
+    ],
     pages: [],
     gaps: [
-      'No physiology dataset is held: GoldenCheetah OpenData (CC0, 6,613 athletes, 2.6 M activities, no GPS) has been identified, not acquired — it blocks H1 power–duration, H2 durability and H3 TT pacing.',
-      'SPort DB 2.0 (respiratory rate, H4) needs its schema and licence verified before ingest.',
-      'MMASH is small-n and daily-scale; it cannot carry a population claim.',
+      'The power curve is self-selected riders from one activity shard, not a population; no laboratory test, body mass or training history is held.',
+      'Durability (H2) and TT pacing (H3) need per-second time series, not per-activity peaks; only the summary table is held.',
+      'SPort DB 2.0 (respiratory rate, H4) needs its schema and licence verified before ingest, and women are under-represented in the OpenData sample.',
     ],
     nextStep:
-      'Acquire GoldenCheetah OpenData and draw the power–duration curve with a stated CP/W′ fit and percentile bands. Until that file is held, this branch has a career table and no physiology chart.',
+      'Process a second OpenData shard to test whether the median curve moves, then add the W′ balance from the same rows before claiming anything about fatigue.',
   },
   {
     number: 4,
@@ -234,6 +266,11 @@ export const branches: Branch[] = [
         note: '5,791 editions joined to their own route gradient: every edition name matched its GPX file exactly, none imputed.',
       },
       {
+        id: 'DT-023',
+        name: 'Route reuse between editions',
+        note: '3,945 consecutive edition pairs across 3,712 races, 2017–2023: the share of a route that comes back the next year, measured on a 1.1 km grid. One-day races keep a median 54%; stage races keep 0%.',
+      },
+      {
         id: 'DT-030',
         name: 'Mass-participation field sizes',
         note: '13 sportives and gran fondos checked by hand; 9 publish a citable number, from 1,200 to 35,000. Six figures are official, three secondary; the measure differs by event.',
@@ -252,17 +289,21 @@ export const branches: Branch[] = [
       { id: 'CH-017', title: 'What does gradient do to winning speed?', href: '/charts/gradient-speed/' },
       { id: 'CH-018', title: 'One race, one gradient, one speed', href: '/charts/race-gradient/' },
       { id: 'CH-022', title: 'How big is a gran fondo field?', href: '/charts/sportive-fields/' },
+      { id: 'CH-036', title: 'Does a race reuse its route?', href: '/charts/route-reuse/' },
     ],
     pages: [
+      { label: 'Every race title and edition', href: '/races/' },
+      { label: 'Sportives and gran fondos', href: '/sportives/' },
+      { label: 'The gran fondo route file', href: '/gran-fondo/' },
       { label: 'The corpus table (appendix)', href: '/appendix/corpus/' },
       { label: 'Pre-2010 coverage', href: '/appendix/pre-2010/' },
-      { label: 'Every race title and edition', href: '/races/' },
       { label: 'Where the routes are', href: '/map/' },
     ],
     gaps: [
       'Pre-2010 placements are held at top-ten depth only (DT-020): 4,868 placings from 513 editions, with the field beyond tenth simply absent from the source. The women’s record is 22 editions — enough for a winners list, not a decade trend.',
       'The UCI deposit has no stage or date field and no starters — only finishers are ranked, so a DNF hazard cannot be estimated (B4).',
       'Mass participation is held as 13 hand-checked events with field sizes, not as a route layer: 6 offer an official GPX, but every one is a free download with no stated redistribution licence, so no sportive geometry is published. Participation by age, sex or home town is not published by any organiser checked.',
+      'Route reuse is measured on the drawn line at 1.1 km cells, so a reversed or slightly shifted course reads as shared and a new road beside the old one does not. Direction, surface and exact road are not compared, and the deposit covers 2017–2023 only.',
     ],
     nextStep:
       'Ask each organiser for written permission to publish its route file, starting with the six that offer one, and measure the 2% test between the file and the stated distance before any route page is built.',
@@ -311,39 +352,71 @@ export const branches: Branch[] = [
         name: 'EuroVelo terrain profile',
         note: 'Climbing, descent and highest point per route, sampled every 400 m from a free DEM; a stated lower bound.',
       },
+      {
+        id: 'DT-036',
+        name: 'EuroVelo development status',
+        note: 'All 17 routes from the ECF 2026 report: length and the developed, signed and certified shares, 92,560 km in the table.',
+      },
     ],
     charts: [
       { id: 'CH-009', title: 'How much does a race route climb?', href: '/charts/route-profiles/' },
       { id: 'CH-011', title: 'What is the steepest kilometre on a race route?', href: '/charts/route-steepest/' },
       { id: 'CH-021', title: 'Where the EuroVelo routes run', href: '/charts/eurovelo/' },
       { id: 'CH-024', title: 'How much does each EuroVelo route climb?', href: '/charts/eurovelo/' },
+      { id: 'CH-028', title: 'How much of each EuroVelo route is built?', href: '/charts/eurovelo-status/' },
     ],
     pages: [{ label: 'The route map', href: '/map/' }],
     gaps: [
-      'EuroVelo geometry is held, but development status is not: the mapped network is 76,599 km across 17 routes, and no line yet says how much of a route is built, on-road or still planned (I1). Cycleway km (I2) is unbuilt.',
+      'EuroVelo development status is now held per route (DT-036), but not per section or country: the report does not give a km figure for each national section, so mapped km cannot yet be joined to developed km. Cycleway km (I2) is unbuilt.',
       'The 24 destination route brochures were lost with the previous build; month-suitability (I3) has no rows.',
       'A DEM is now joined to the EuroVelo lines only (DT-033); the 8,092 race routes have their own ascent from GPX, and no climate overlay exists.',
     ],
     nextStep:
-      'Fetch the ECF development status per section and join it to the OSM geometry by route and country, then plot mapped km against developed km — the comparison the network map cannot make yet.',
+      'Ask ECF for the section-level GIS table, then join the developed km to the OSM geometry by route and country — the comparison neither the map nor the route table can make alone.',
   },
   {
     number: 6,
     slug: 'safety-law-harm',
     name: 'Safety, law & harm',
     question: 'How dangerous is cycling, and who bears the harm?',
-    status: 'blocked',
+    status: 'charts',
     covers: ['Crashes and injuries', 'Helmet law, access and liability', 'Race safety, sanctions and governance'],
-    held: [],
-    charts: [],
+    held: [
+      {
+        id: 'DT-037',
+        name: 'Pedal cycle casualties and traffic',
+        note: '22 years, 2004–2025: killed, serious and slight casualties in Great Britain, with pedal cycle traffic in billion vehicle miles. DfT, OGL v3.',
+      },
+      {
+        id: 'DT-042',
+        name: 'Pedal-cycle casualties by age band, 2023',
+        note: '14,999 recorded casualties in eight age bands, split fatal, serious and slight. DfT STATS19, OGL v3. 460 casualties with no stated age are excluded.',
+      },
+      {
+        id: 'DT-043',
+        name: 'Other vehicle in pedal-cycle casualties, 2023',
+        note: '14,999 casualties in seven groups: 78% with a car or taxi, 10% with a van or lorry, 5% with no motor vehicle. DfT STATS19 casualty, collision and vehicle tables, OGL v3.',
+      },
+      {
+        id: 'DT-044',
+        name: 'Pedal-cycle casualties by posted speed limit, 2023',
+        note: '14,999 casualties across six limits: 59% on 30 mph roads, 29% on 20 mph. The killed-or-seriously-injured share rises from 20% at 20 mph to 44% at 60 mph. DfT STATS19, OGL v3.',
+      },
+    ],
+    charts: [
+      { id: 'CH-029', title: 'Reported pedal cycle casualties per billion miles', href: '/charts/cycling-harm/' },
+      { id: 'CH-034', title: 'Who gets hurt on a bicycle?', href: '/charts/cycle-casualties/' },
+      { id: 'CH-035', title: 'What hits a cyclist?', href: '/charts/cycle-collisions/' },
+      { id: 'CH-037', title: 'Does the speed limit change the injury?', href: '/charts/cycle-speed/' },
+    ],
     pages: [],
     gaps: [
-      'No casualty dataset is held: STATS19 (OGL), FARS, CARE, IRTAD and NEISS are registered as targets, not acquisitions.',
-      'Casualties per billion km (G3) needs both a casualty count and distance travelled by the population — neither is held.',
-      'Crash typology and DNF cause (G2) need cause coding that neither the results deposit nor the UCI tables carry.',
+      'The rate covers reported road casualties only: cycling on traffic-free paths sits outside both the count and the DfT denominator, and non-injury crashes are absent.',
+      'The age table has no exposure denominator, so it shows who is counted, not who is at risk. Cycling distance by age is not held.',
+      'No cause coding, junction detail or helmet/law variable is used yet (G1, G2): the other-vehicle chart names what was in the collision, not who was at fault, and the speed-limit chart uses the posted limit, not a measured speed. Severity reporting changed over the period, so the serious-injury line is not a clean risk series.',
     ],
     nextStep:
-      'Acquire one national casualty dataset with an exposure denominator (STATS19 is the cleanest) and publish the denominator beside the count before drawing any comparison.',
+      'Join the collision table’s junction detail to the casualty table, then read the age, vehicle and speed patterns by junction type instead of one at a time.',
   },
   {
     number: 7,
@@ -358,14 +431,20 @@ export const branches: Branch[] = [
         name: 'Wikipedia cycling corpus shape',
         note: '7,304 English Wikipedia articles in 1,200 categories to depth 3: 76.7 MB of wikitext, median 5,067 bytes, top 10% of pages holding 48.1% of the text. A census of the record, not of the sport.',
       },
+      {
+        id: 'DT-039',
+        name: 'Monthly pageviews, three grand-tour pages',
+        note: '213 rows: 71 months each for the Tour, Giro and Vuelta pages, 2021-01 to 2026-11. Wikimedia API, CC0.',
+      },
     ],
     charts: [
       { id: 'CH-023', title: 'What the Wikipedia cycling corpus is made of', href: '/charts/wiki-corpus/' },
+      { id: 'CH-031', title: 'What cycling pages people read, and when', href: '/charts/pageviews/' },
     ],
     pages: [],
     gaps: [
       'The only culture data held is a census of Wikipedia: it measures how much is written about cycling, not what happened. No history dataset, no media index and no language corpus is held.',
-      'Wikipedia pageviews and Google Ngrams are open and identified; neither has been fetched, so no attention or word-adoption series exists.',
+      'Pageviews are now held for three race pages only (DT-039); Google Ngrams are still identified, not fetched, so no word-adoption series exists.',
       'Smithsonian CC0 and Library of Congress collections are named as sources, not ingested.',
     ],
     nextStep:
@@ -376,7 +455,7 @@ export const branches: Branch[] = [
     slug: 'economy-industry',
     name: 'Economy & industry',
     question: 'Where does the money in cycling actually go?',
-    status: 'datasets',
+    status: 'charts',
     covers: ['Market size, trade and manufacturing', 'Team budgets and sponsorship', 'Tourism value'],
     held: [
       {
@@ -384,16 +463,23 @@ export const branches: Branch[] = [
         name: 'Tour Racing Ltd (Ineos Grenadiers) FY2025 accounts',
         note: 'Companies House filing: £47.47 M turnover, 35 staff, unqualified audit. One team-year, not a market.',
       },
+      {
+        id: 'DT-041',
+        name: 'Bicycle manufacturing by country',
+        note: '33 country-year rows, 2021–2023: turnover, value added, employment and enterprises for NACE 30.92. Eurostat, free reuse with attribution.',
+      },
     ],
-    charts: [],
+    charts: [
+      { id: 'CH-033', title: 'Where Europe’s bicycles are made', href: '/charts/bike-industry/' },
+    ],
     pages: [],
     gaps: [
+      'Manufacturing is held, but the market is not: retail prices, imports and exports, and sales volumes are outside the table, and NACE 30.92 includes invalid carriages.',
       'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison.',
-      'Prize schedules (E1–E3) are published as PDFs per race and are not held for either field.',
-      'UN Comtrade, Eurostat and OEC trade data are named in the register by branch but not fetched, and team filings for UAE-, Bahrain- and China-registered teams are invisible — any average would be biased toward European structures.',
+      'Prize schedules (E1–E3) are published as PDFs per race and are not held for either field; tourism value has no source at all.',
     ],
     nextStep:
-      'Parse the Belgian NBB filings for the teams registered there and join them to a season-level entity map; report coverage per team rather than averaging over it.',
+      'Fetch Eurostat Comext trade rows for CN 8712 and join them to the manufacturing table, so production and trade are read together instead of one standing for the market.',
   },
 ];
 

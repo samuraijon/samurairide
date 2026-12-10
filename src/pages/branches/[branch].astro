@@ -45,20 +45,16 @@ const statusWord =
       </p>
       <h1>{branch.name}</h1>
       <p class="lede">{branch.question}</p>
+      <p class="annotation-muted" style="margin-top:10px">
+        Photograph above: <a href={credit?.source ?? '/credits/'}>{credit?.file ?? 'Wikimedia Commons'}</a>{credit ? ` · ${credit.licence}` : ''} · free licence.
+      </p>
       <p class="branch-status">
         <span class={`status status-${branch.status}`}>{statusWord}</span>
         <span class="branch-tally">
           {branch.held.length} held · {branch.charts.length} chart{branch.charts.length === 1 ? '' : 's'}
         </span>
       </p>
-      {hasImage && credit && (
-        <figure class="branch-figure">
-          <img src={imagePath} alt={`Photograph illustrating the ${branch.name} branch`} loading="lazy" />
-          <figcaption>
-            <a href={credit.source}>{credit.file}</a> · {credit.licence} · Wikimedia Commons
-          </figcaption>
-        </figure>
-      )}
+
     </header>
   </div>
 

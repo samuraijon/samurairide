@@ -1,0 +1,21 @@
+{
+ "id": "DT-035",
+ "path": "data/derived/bike-tyres.csv",
+ "recipe": "scripts/bikebook_ingest.py",
+ "inputs": [
+  {
+   "id": "SRC-023",
+   "path": "vehicle_models/*/*/*.json"
+  }
+ ],
+ "output_sha256": "bb9ce34f9d04a604be69d8ae07647643ba629f2fbb0fa64ebfafbb4c74f8545a",
+ "rows": 144,
+ "generated": "2026-12-10",
+ "licence": "CC BY-SA 4.0 (Bike Book)",
+ "rules": [
+  "one row per model year x category with at least 5 models",
+  "tyre value is the widest tire_width on the model's wheels, not clearance",
+  "e-bikes excluded by foot-pedal-only propulsion",
+  "median, p25 and p75 are of models, not of riders"
+ ]
+}

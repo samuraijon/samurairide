@@ -1,0 +1,206 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import fitRaw from '../../../data/derived/bike-fit.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(fitRaw).map((r) => ({
+  category: r.category,
+  reach: Number(r.reach_bin_mm),
+  stack: Number(r.stack_bin_mm),
+  n: Number(r.size_rows),
+  models: Number(r.models),
+}));
+
+const panelFor = (category: string) => rows.filter((r) => r.category === category);
+const road = panelFor('road');
+const gravel = panelFor('gravel');
+const total = (list: typeof rows) => list.reduce((sum, r) => sum + r.n, 0);
+const modelsOf = (list: typeof rows) => list.reduce((sum, r) => sum + r.models, 0);
+const maxN = Math.max(...rows.map((r) => r.n));
+
+function weightedMedian(list: typeof rows, field: 'reach' | 'stack') {
+  const values: number[] = [];
+  for (const r of list) values.push(...Array(r.n).fill(r[field] + 10));
+  values.sort((a, b) => a - b);
+  return values[Math.floor(values.length / 2)];
+}
+
+const med = {
+  road: { reach: weightedMedian(road, 'reach'), stack: weightedMedian(road, 'stack') },
+  gravel: { reach: weightedMedian(gravel, 'reach'), stack: weightedMedian(gravel, 'stack') },
+};
+
+const topBin = (list: typeof rows) => [...list].sort((a, b) => b.n - a.n)[0];
+
+const W = 1000;
+const H = 470;
+const M = { top: 58, bottom: 76, left: 62, right: 20 };
+const gap = 46;
+const panelW = (W - M.left - M.right - gap) / 2;
+const plotH = H - M.top - M.bottom;
+const xMin = 340;
+const xMax = 460;
+const yMin = 480;
+const yMax = 720;
+const xFor = (reach: number) => M.left + ((reach - xMin) / (xMax - xMin)) * panelW;
+const yFor = (stack: number) => M.top + plotH - ((stack - yMin) / (yMax - yMin)) * plotH;
+const cellW = (20 / (xMax - xMin)) * panelW;
+const cellH = (20 / (yMax - yMin)) * plotH;
+
+const panels = [
+  { key: 'road', label: 'Road bikes', list: road, x: M.left, colour: 'var(--accent)' },
+  {
+    key: 'gravel',
+    label: 'Gravel and cyclocross bikes',
+    list: gravel,
+    x: M.left + panelW + gap,
+    colour: 'var(--accent-3)',
+  },
+];
+
+const values = [
+  ...panels.flatMap((p) => {
+    const top = topBin(p.list);
+    return [
+      {
+        label: `${p.label} · median fit`,
+        value: `${med[p.key as 'road' | 'gravel'].stack} mm stack, ${med[p.key as 'road' | 'gravel'].reach} mm reach`,
+      },
+      {
+        label: `${p.label} · fullest 20 mm cell`,
+        value: `${top.stack}–${top.stack + 20} mm stack, ${top.reach}–${top.reach + 20} mm reach · ${top.n.toLocaleString('en-GB')} sizes`,
+      },
+      { label: `${p.label} · sizes and models`, value: `${total(p.list).toLocaleString('en-GB')} sizes · ${modelsOf(p.list).toLocaleString('en-GB')} models` },
+    ];
+  }),
+];
+---
+
+<Base
+  title="Stack and reach: gravel is not a road bike with fat tyres"
+  description="The fit of 59,919 road, gravel and cyclocross size rows from Bike Book: gravel frames carry 40 mm more stack at the same reach, on a shared scale."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-026 · Machine</p>
+      <h1>Gravel keeps the reach and adds 40 mm of stack.</h1>
+      <p class="lede">
+        Two riders can share a reach and still sit in very different places: reach fixes how far the
+        hands are from the bottom bracket, stack fixes how high they are. Across
+        {total(road).toLocaleString('en-GB')} road sizes and {total(gravel).toLocaleString('en-GB')} gravel
+        and cyclocross sizes, the median reach is the same at {med.road.reach} mm, but the median stack
+        rises from {med.road.stack} mm to {med.gravel.stack} mm. The two panels use one scale, so the
+        distance between the clouds is a real difference, not a drawing choice.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-026"
+      data-dt="DT-034"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={total(road) + total(gravel)}
+      kicker={`${(total(road) + total(gravel)).toLocaleString('en-GB')} size rows · ${(modelsOf(road) + modelsOf(gravel)).toLocaleString('en-GB')} models`}
+      title="Where road and gravel sizes sit, on one stack–reach grid"
+      source="Bike Book model files (bikeindex/bikebook), aggregated 2026-12-10"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={total(road) + total(gravel)}
+      method={`Every Bike Book model file whose propulsion is foot-pedal only is read once. Each named size with a numeric stack and reach is counted into a 20 mm × 20 mm cell; a size missing either value is dropped, not estimated (${68245} sizes had no pair). Cells are drawn with opacity in proportion to the number of size rows, separately for road and for gravel/cyclocross, on one shared 340–460 mm reach and 480–720 mm stack scale. The medians are weighted by the size rows in each cell.`}
+      dataDate="2026-12-10"
+      caveat={`<b>This is the catalogue, not the road.</b> Bike Book records what manufacturers published, and a manufacturer publishes more sizes for some models than others. A brand with a deep size run therefore weighs more than a brand with three sizes. Bins hold every published size, including sizes that never sold. The medians describe the published range, not the bikes people bought.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Stack against reach for ${total(road)} road sizes and ${total(gravel)} gravel sizes. Median road fit ${med.road.stack} mm stack and ${med.road.reach} mm reach; median gravel fit ${med.gravel.stack} mm stack and ${med.gravel.reach} mm reach.`}
+      >
+        <text class="axis-title" x={M.left} y={22}>Stack (mm, bottom bracket to top of head tube)</text>
+        <text class="axis-title" x={W - M.right} y={H - 12} text-anchor="end">Reach (mm, bottom bracket to top of head tube)</text>
+
+        {panels.map((panel) => (
+          <g>
+            <text class="annotation" x={panel.x + panelW / 2} y={M.top - 18} text-anchor="middle">{panel.label}</text>
+            {[480, 520, 560, 600, 640, 680, 720].map((t) => (
+              <g>
+                <line class="grid" x1={panel.x} x2={panel.x + panelW} y1={yFor(t)} y2={yFor(t)} />
+                <text x={panel.x - 10} y={yFor(t) + 4} text-anchor="end">{t}</text>
+              </g>
+            ))}
+            {[340, 360, 380, 400, 420, 440, 460].map((t) => (
+              <text x={xFor(t)} y={M.top + plotH + 20} text-anchor="middle">{t}</text>
+            ))}
+            <line class="axis" x1={panel.x} x2={panel.x + panelW} y1={M.top + plotH} y2={M.top + plotH} />
+            <line class="axis" x1={panel.x} x2={panel.x} y1={M.top} y2={M.top + plotH} />
+            {panel.list.map((cell) => (
+              <rect
+                x={xFor(cell.reach)}
+                y={yFor(cell.stack + 20)}
+                width={cellW + 0.5}
+                height={cellH + 0.5}
+                fill={panel.colour}
+                opacity={Math.max(0.12, Math.sqrt(cell.n / maxN))}
+              />
+            ))}
+            <line
+              x1={panel.x}
+              x2={panel.x + panelW}
+              y1={yFor(med[panel.key as 'road' | 'gravel'].stack + 10)}
+              y2={yFor(med[panel.key as 'road' | 'gravel'].stack + 10)}
+              stroke="var(--ink)"
+              stroke-width="1.3"
+              stroke-dasharray="5 5"
+              opacity="0.55"
+            />
+            <line
+              x1={xFor(med[panel.key as 'road' | 'gravel'].reach + 10)}
+              x2={xFor(med[panel.key as 'road' | 'gravel'].reach + 10)}
+              y1={M.top}
+              y2={M.top + plotH}
+              stroke="var(--ink)"
+              stroke-width="1.3"
+              stroke-dasharray="5 5"
+              opacity="0.55"
+            />
+            <text
+              class="annotation"
+              x={panel.x + 8}
+              y={M.top + plotH - 8}
+              fill="var(--ink)"
+              stroke="#fff"
+              stroke-width="4"
+              paint-order="stroke"
+            >
+              median {med[panel.key as 'road' | 'gravel'].stack} / {med[panel.key as 'road' | 'gravel'].reach}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

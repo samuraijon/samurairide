@@ -1,0 +1,31 @@
+{
+ "id": "DT-023",
+ "path": "data/derived/route-reuse.csv",
+ "recipe": "scripts/route_reuse.py",
+ "inputs": [
+  {
+   "id": "SRC-013",
+   "path": "data/derived/route-polylines.json"
+  },
+  {
+   "id": "SRC-013",
+   "path": "data/derived/route-census.csv"
+  },
+  {
+   "id": "SRC-013",
+   "path": "data/derived/corpus.csv"
+  }
+ ],
+ "output_sha256": "fe9a4b7db2c69d94e57bd7a85d5365f5c9dea0bfeaa086ff3be2eb09f7e1b9eb",
+ "rows": 3945,
+ "generated": "2026-12-10",
+ "licence": "CC BY 4.0 (inherited from SRC-013)",
+ "rules": [
+  "one row per consecutive pair of held editions of the same race",
+  "0.01 degree grid, about 1.1 km north-south; segments sampled every 0.002 degrees",
+  "Jaccard = shared cells / all cells either edition touches",
+  "pairs with fewer than 10 cells on either route dropped",
+  "two same-season pairs dropped",
+  "stage flag joined from DT-003 on route id and season"
+ ]
+}

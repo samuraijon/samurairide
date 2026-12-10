@@ -1,0 +1,33 @@
+{
+  "id": "DT-045",
+  "path": "data/derived/brand-founding.csv",
+  "recipe": "scripts/brand_founding_wikidata.py",
+  "inputs": [
+    {
+      "id": "SRC-010",
+      "path": "data/derived/kit-brands.csv"
+    },
+    {
+      "id": "SRC-031",
+      "path": "https://www.wikidata.org/wiki/Property:P571"
+    }
+  ],
+  "output_sha256": "7cd0d6a6a0d197c6e4d518f90de56715e85391af0e4916060cbdb5d5ad3b67ba",
+  "rows": 17,
+  "licence": "CC0 1.0 (Wikidata statements)",
+  "generated": "2026-12-10",
+  "rules": [
+    "English labels matched exactly, batch of 40 brands per SPARQL query",
+    "accepted only when the item description names a business",
+    "accepted only when the item's country (P17) agrees with the index country, unless the index has none",
+    "earliest inception year used where an item carries several",
+    "every candidate and every rejection is written to brand-founding-review.csv"
+  ],
+  "coverage": {
+    "brands_undated_in_index": 258,
+    "candidates_reviewed": 337,
+    "accepted": 17,
+    "rejected": 320,
+    "manual_overrides": 2
+  }
+}

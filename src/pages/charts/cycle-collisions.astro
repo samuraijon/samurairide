@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import otherRaw from '../../../data/derived/cycling-other-vehicle.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(otherRaw).map((r) => ({
+  label: r.other_vehicle,
+  fatal: Number(r.fatal),
+  serious: Number(r.serious),
+  slight: Number(r.slight),
+  total: Number(r.total),
+  ksi: Number(r.ksi),
+}));
+
+const all = rows.reduce((s, r) => s + r.total, 0);
+const ksiAll = rows.reduce((s, r) => s + r.ksi, 0);
+const by = (name: string) => rows.find((r) => r.label === name)!;
+const car = by('car or taxi');
+const van = by('van or lorry');
+const none = by('no motor vehicle');
+const pct = (n: number, d: number) => Math.round((n / d) * 100);
+
+const W = 1000;
+const rowH = 56;
+const top = 92;
+const left = 214;
+const right = 800;
+const H = top + rows.length * rowH + 92;
+const max = 12000;
+const xFor = (v: number) => left + (v / max) * (right - left);
+
+const values = rows.map((r) => ({
+  label: `${r.label} · 2023`,
+  value: `${r.total.toLocaleString('en-GB')} casualties · ${r.fatal} killed · ${r.serious.toLocaleString('en-GB')} serious · ${r.slight.toLocaleString('en-GB')} slight · ${pct(r.ksi, r.total)}% killed or seriously injured`,
+}));
+---
+
+<Base
+  title="What hits a cyclist?"
+  description="What the other vehicle was in 14,999 pedal-cycle casualties in Great Britain, 2023: 78% involved a car or taxi, and crashes with no motor vehicle had the highest share of serious injury."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-035 · Safety, law &amp; harm</p>
+      <h1>Four in five cyclists hurt in Britain were in a crash with a car. The crashes without one were the most serious.</h1>
+      <p class="lede">
+        Police in Great Britain recorded {all.toLocaleString('en-GB')} pedal-cycle casualties in 2023.
+        {car.total.toLocaleString('en-GB')} of them ({pct(car.total, all)}%) were in a collision with a
+        car or taxi, and {van.total.toLocaleString('en-GB')} ({pct(van.total, all)}%) with a van or lorry.
+        Only {none.total.toLocaleString('en-GB')} ({pct(none.total, all)}%) had no motor vehicle involved,
+        yet {pct(none.ksi, none.total)}% of that group was killed or seriously injured, against
+        {' '}{pct(car.ksi, car.total)}% for the car group. Across all {all.toLocaleString('en-GB')}
+        casualties the figure is {pct(ksiAll, all)}%.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-035"
+      data-dt="DT-043"
+      data-source-id="SRC-030"
+      data-licence="Open Government Licence v3.0"
+      data-n={all}
+      kicker={`${all.toLocaleString('en-GB')} casualties · every record matched to its collision and vehicle rows · 2023`}
+      title="Pedal-cycle casualties by other vehicle, 2023"
+      source="Department for Transport, STATS19 road safety open data, casualty, collision and vehicle tables 2023"
+      sourceUrl="https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data"
+      licence="Open Government Licence v3.0"
+      n={all}
+      method={`The 14,999 pedal-cycle casualty rows for 2023 are joined to the vehicle table on collision_index and vehicle_reference, which names the cyclist's own vehicle. Every other vehicle row in the same collision is counted as the other vehicle; other pedal cycles are not, so a solo fall and a bike-bike crash both sit under "no motor vehicle". Vehicle types are grouped from the DfT vehicle_type code: car or taxi (8, 9), van or lorry (19, 20, 21, 98), motorcycle (2-5, 97), bus or coach (11), and other or unknown for the rest. Two or more motor vehicles is its own group. The table is data/derived/cycling-other-vehicle.csv.`}
+      dataDate="2026-12-10"
+      caveat={`<b>The row is not the fault.</b> The vehicle table records what was in the collision, not who caused it. A police record with no other vehicle can be a solo fall, a bike-bike crash, or a driver who left the scene, and slight injuries are under-reported, so the high severity share of that small group may be inflated. Severity is police-reported and adjusted by DfT in some forces. STATS19 covers Great Britain. No distance, traffic or ridership denominator is used, so this shows what cyclists were hurt with, not the risk of each vehicle type.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Pedal-cycle casualties by other vehicle, 2023: ${rows.map((r) => `${r.label} ${r.total}`).join(', ')}.`}
+      >
+        <text class="axis-title" x={left} y={24}>Other vehicle</text>
+        <text class="axis-title" x={right} y={H - 14} text-anchor="end">Casualties (people, 2023)</text>
+
+        <g>
+          <rect x={right - 300} y={44} width={12} height={12} rx="2" fill="#f3c6d8" />
+          <text x={right - 282} y={54}>slight</text>
+          <rect x={right - 220} y={44} width={12} height={12} rx="2" fill="#d24b73" />
+          <text x={right - 202} y={54}>serious</text>
+          <rect x={right - 138} y={44} width={12} height={12} rx="2" fill="#4d0f22" />
+          <text x={right - 120} y={54}>killed</text>
+        </g>
+
+        {[0, 2000, 4000, 6000, 8000, 10000, 12000].map((t) => (
+          <g>
+            <line class="grid" x1={xFor(t)} x2={xFor(t)} y1={top - 14} y2={top + rows.length * rowH - 12} />
+            <text x={xFor(t)} y={top + rows.length * rowH + 16} text-anchor="middle">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+
+        {rows.map((r, i) => {
+          const y = top + i * rowH;
+          const wSlight = xFor(r.slight) - left;
+          const wSerious = xFor(r.serious) - left;
+          const wFatal = Math.max(2, xFor(r.fatal) - left);
+          return (
+            <g>
+              <text x={left - 12} y={y + 25} text-anchor="end">{r.label}</text>
+              <rect x={left} y={y + 8} width={Math.max(2, wSlight)} height={26} rx="3" fill="#f3c6d8" />
+              <rect x={left + wSlight} y={y + 8} width={Math.max(2, wSerious)} height={26} rx="3" fill="#d24b73" />
+              <rect x={left + wSlight + wSerious} y={y + 8} width={wFatal} height={26} rx="2" fill="#4d0f22" />
+              <text class="annotation" x={xFor(r.total) + 10} y={y + 25}>
+                {r.total.toLocaleString('en-GB')} · {pct(r.ksi, r.total)}% KSI
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

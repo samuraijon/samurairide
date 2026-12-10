@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import eventsRaw from '../../data/derived/sportive-events.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const num = (v: string) => (/^\d+$/.test(v) ? Number(v) : null);
+const events = parseCsv(eventsRaw).map((r) => ({
+  event: r.event,
+  country: r.country,
+  km: num(r.distance_km),
+  field: num(r.finishers),
+  gpx: r.gpx_available,
+  gpxTerms: r.gpx_terms,
+  officialUrl: r.official_url,
+}));
+
+const withGpx = events.filter((e) => e.gpx === 'yes');
+const noGpx = events.filter((e) => e.gpx === 'no');
+const unverified = events.filter((e) => e.gpx === 'unverified');
+---
+
+<Base
+  title="The gran fondo route file"
+  description="Six of thirteen gran fondos publish a route file. Every one is a free download with no stated licence, so no sportive geometry is published here."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Racing &amp; events · Mass participation</p>
+      <h1>Six gran fondos publish a route file. Not one says you may republish it.</h1>
+      <p class="lede">
+        A route file is the one thing a sportive page needs and the one thing an organiser rarely
+        licenses. Of {events.length} events checked, {withGpx.length} offer a GPX on their own site,
+        {' '}{noGpx.length} offers a route PDF and no track, and {unverified.length} could not be
+        confirmed. In every confirmed case the file is free to download and silent on redistribution,
+        so this site publishes no sportive geometry.
+      </p>
+      <p class="branch-links">
+        <a class="branch-cta" href="/sportives/">The event layer →</a>
+        <a href="/charts/sportive-fields/">The field-size chart</a>
+        <a href="/charts/eurovelo/">How licensed geometry looks</a>
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The six with a route file</h2>
+        <p>
+          Each row links to the organiser’s own route page. The terms column is the organiser’s
+          position as read on 2026-12-09, not a licence we hold.
+        </p>
+      </div>
+      <div class="table-scroll">
+        <table class="table sportive">
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Country</th>
+              <th>km</th>
+              <th>Field</th>
+              <th>Route file terms</th>
+            </tr>
+          </thead>
+          <tbody>
+            {withGpx.map((e) => (
+              <tr>
+                <td><a href={e.officialUrl}>{e.event}</a></td>
+                <td>{e.country}</td>
+                <td>{e.km ?? '—'}</td>
+                <td>{e.field === null ? '—' : e.field.toLocaleString('en-GB')}</td>
+                <td>{e.gpxTerms}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The test that would settle it</h2>
+      </div>
+      <p class="lede" style="font-size:16px">
+        Free to download is not free to redistribute. A file on an organiser’s page is offered to
+        riders for their own use; copying it into a public dataset needs written permission, and none
+        was asked for or granted. The same rule already applies to the race pages: the measurement is
+        ours, the route is theirs.
+      </p>
+      <p class="lede" style="font-size:16px">
+        If permission arrives, the first check is cheap and can fail. Measure the file’s length and
+        compare it with the distance the organiser states. A difference above 2% means the file is not
+        the route as run, and the row must say so before any profile is drawn. Until then the honest
+        position is a table of events with their field sizes and a link to each organiser, which is
+        what <a href="/sportives/">the event layer</a> holds.
+      </p>
+      <p class="lede" style="font-size:16px">
+        The contrast is worth stating. EuroVelo publishes its routes under ODbL, so
+        {' '}<a href="/charts/eurovelo/">the whole network is drawn from its own geometry</a>. A
+        sportive route is the same kind of object under a different permission, and the difference is
+        a licence, not a file format.
+      </p>
+    </div>
+  </section>
+</Base>

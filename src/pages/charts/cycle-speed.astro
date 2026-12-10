@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import speedRaw from '../../../data/derived/cycling-speed-limit.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(speedRaw).map((r) => ({
+  limit: Number(r.speed_limit_mph),
+  fatal: Number(r.fatal),
+  serious: Number(r.serious),
+  slight: Number(r.slight),
+  total: Number(r.total),
+  ksi: Number(r.ksi),
+}));
+
+const all = rows.reduce((s, r) => s + r.total, 0);
+const ksiAll = rows.reduce((s, r) => s + r.ksi, 0);
+const by = (limit: number) => rows.find((r) => r.limit === limit)!;
+const urban = by(20);
+const thirty = by(30);
+const sixty = by(60);
+const pct = (n: number, d: number) => Math.round((n / d) * 100);
+
+const W = 1000;
+const rowH = 52;
+const top = 92;
+const left = 150;
+const right = 800;
+const H = top + rows.length * rowH + 92;
+const max = 9000;
+const xFor = (v: number) => left + (v / max) * (right - left);
+
+const values = rows.map((r) => ({
+  label: `${r.limit} mph · 2023`,
+  value: `${r.total.toLocaleString('en-GB')} casualties · ${r.fatal} killed · ${r.serious.toLocaleString('en-GB')} serious · ${r.slight.toLocaleString('en-GB')} slight · ${pct(r.ksi, r.total)}% killed or seriously injured`,
+}));
+---
+
+<Base
+  title="Does the speed limit change the injury?"
+  description="Pedal-cycle casualties by posted speed limit in Great Britain, 2023: 59% are on 30 mph roads, but the share killed or seriously injured rises from 20% at 20 mph to 44% at 60 mph."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-037 · Safety, law &amp; harm</p>
+      <h1>The faster the road, the worse the injury. On a 60 mph road, two in five hurt cyclists are killed or seriously injured.</h1>
+      <p class="lede">
+        Police in Great Britain recorded {all.toLocaleString('en-GB')} pedal-cycle casualties in 2023.
+        {thirty.total.toLocaleString('en-GB')} of them ({pct(thirty.total, all)}%) were on a 30 mph road
+        and {urban.total.toLocaleString('en-GB')} ({pct(urban.total, all)}%) on a 20 mph road. But the
+        share killed or seriously injured rises with the posted limit: {pct(urban.ksi, urban.total)}% at
+        20 mph, {pct(thirty.ksi, thirty.total)}% at 30, and {pct(sixty.ksi, sixty.total)}% at 60. The
+        60 mph roads hold {pct(sixty.total, all)}% of the casualties and {pct(sixty.ksi, ksiAll)}% of
+        the killed and seriously injured.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-037"
+      data-dt="DT-044"
+      data-source-id="SRC-030"
+      data-licence="Open Government Licence v3.0"
+      data-n={all}
+      kicker={`${all.toLocaleString('en-GB')} casualties · posted limit at the collision site · 2023`}
+      title="Pedal-cycle casualties by posted speed limit, 2023"
+      source="Department for Transport, STATS19 road safety open data, casualty and collision tables 2023"
+      sourceUrl="https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data"
+      licence="Open Government Licence v3.0"
+      n={all}
+      method={`Every pedal-cycle casualty in the 2023 casualty table is joined to its collision on collision_index. The posted limit is the collision table's speed_limit field, which records the limit at the site, not the speed of any vehicle. All 14,999 casualties carry one of the six limits shown, so nothing is dropped or grouped. Severity is the police-reported casualty_severity; killed or seriously injured is fatal plus serious. The table is data/derived/cycling-speed-limit.csv.`}
+      dataDate="2026-12-10"
+      caveat={`<b>A limit is not a speed.</b> The chart uses the posted limit, not the speed of the car or the cyclist, and no traffic count or distance is held, so it cannot say how risky each kind of road is per mile ridden. 20 mph roads are mostly urban and often newer schemes, and 60 mph roads are rural, so the limit also stands in for the place. Slight injuries are under-reported, which flatters the low-speed roads. STATS19 covers Great Britain, and severity is police-reported.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Pedal-cycle casualties by posted speed limit, 2023: ${rows.map((r) => `${r.limit} mph ${r.total}`).join(', ')}.`}
+      >
+        <text class="axis-title" x={left} y={24}>Posted speed limit</text>
+        <text class="axis-title" x={right} y={H - 14} text-anchor="end">Casualties (people, 2023)</text>
+
+        <g>
+          <rect x={right - 300} y={44} width={12} height={12} rx="2" fill="#f3c6d8" />
+          <text x={right - 282} y={54}>slight</text>
+          <rect x={right - 220} y={44} width={12} height={12} rx="2" fill="#d24b73" />
+          <text x={right - 202} y={54}>serious</text>
+          <rect x={right - 138} y={44} width={12} height={12} rx="2" fill="#4d0f22" />
+          <text x={right - 120} y={54}>killed</text>
+        </g>
+
+        {[0, 1500, 3000, 4500, 6000, 7500, 9000].map((t) => (
+          <g>
+            <line class="grid" x1={xFor(t)} x2={xFor(t)} y1={top - 14} y2={top + rows.length * rowH - 12} />
+            <text x={xFor(t)} y={top + rows.length * rowH + 16} text-anchor="middle">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+
+        {rows.map((r, i) => {
+          const y = top + i * rowH;
+          const wSlight = xFor(r.slight) - left;
+          const wSerious = xFor(r.serious) - left;
+          const wFatal = Math.max(2, xFor(r.fatal) - left);
+          return (
+            <g>
+              <text x={left - 12} y={y + 23} text-anchor="end">{r.limit} mph</text>
+              <rect x={left} y={y + 7} width={Math.max(2, wSlight)} height={24} rx="3" fill="#f3c6d8" />
+              <rect x={left + wSlight} y={y + 7} width={Math.max(2, wSerious)} height={24} rx="3" fill="#d24b73" />
+              <rect x={left + wSlight + wSerious} y={y + 7} width={wFatal} height={24} rx="2" fill="#4d0f22" />
+              <text class="annotation" x={xFor(r.total) + 10} y={y + 23}>
+                {r.total.toLocaleString('en-GB')} · {pct(r.ksi, r.total)}% KSI
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

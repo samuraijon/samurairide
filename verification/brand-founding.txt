@@ -1,0 +1,5 @@
+Brand founding years from Wikidata (DT-045)
+undated brands searched 258 · candidates reviewed 337 · accepted 17
+manual overrides 2
+sha256 7cd0d6a6a0d197c6e4d518f90de56715e85391af0e4916060cbdb5d5ad3b67ba
+RESULT: PASS

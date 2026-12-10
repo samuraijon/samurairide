@@ -1,0 +1,21 @@
+{
+ "id": "DT-038",
+ "path": "data/derived/bike-prices.csv",
+ "recipe": "scripts/bikebook_ingest.py",
+ "inputs": [
+  {
+   "id": "SRC-023",
+   "path": "vehicle_models/*/*/*.json"
+  }
+ ],
+ "output_sha256": "15a5fe0044e54967b5aca3e2a0bf4bcaf33a0028868b02410591ae6c6d9e5935",
+ "rows": 92,
+ "generated": "2026-12-10",
+ "licence": "CC BY-SA 4.0 (Bike Book)",
+ "rules": [
+  "USD only; no currency conversion",
+  "amount divided by 100 because Bike Book stores cents",
+  "one median per year and category, minimum 10 models",
+  "2026 is a model year, not a sales year"
+ ]
+}

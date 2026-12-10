@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import tyresRaw from '../../../data/derived/bike-tyres.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(tyresRaw)
+  .map((r) => ({
+    year: Number(r.year),
+    category: r.category,
+    models: Number(r.models),
+    median: Number(r.median_tyre_mm),
+    p25: Number(r.p25_tyre_mm),
+    p75: Number(r.p75_tyre_mm),
+  }))
+  .filter((r) => r.year >= 2010 && r.year <= 2026 && r.models >= 5);
+
+const series = [
+  { key: 'road', label: 'Road', colour: 'var(--accent)' },
+  { key: 'gravel', label: 'Gravel and cyclocross', colour: 'var(--accent-3)' },
+  { key: 'mountain', label: 'Mountain', colour: 'var(--accent-2)' },
+].map((s) => ({ ...s, points: all.filter((r) => r.category === s.key).sort((a, b) => a.year - b.year) }));
+
+const firstYear = 2010;
+const lastYear = 2026;
+const W = 1000;
+const H = 440;
+const M = { top: 54, bottom: 74, left: 62, right: 150 };
+const plotW = W - M.left - M.right;
+const plotH = H - M.top - M.bottom;
+const yMin = 20;
+const yMax = 65;
+const xFor = (year: number) => M.left + ((year - firstYear) / (lastYear - firstYear)) * plotW;
+const yFor = (value: number) => M.top + plotH - ((value - yMin) / (yMax - yMin)) * plotH;
+
+const roadFirst = series[0].points[0];
+const roadLast = series[0].points[series[0].points.length - 1];
+const gravelFirst = series[1].points[0];
+const gravelLast = series[1].points[series[1].points.length - 1];
+const mountainLast = series[2].points[series[2].points.length - 1];
+
+const values = series.flatMap((s) =>
+  s.points.map((p) => ({
+    label: `${s.label} · ${p.year}`,
+    value: `${p.median} mm median of widest factory tyre · ${p.models.toLocaleString('en-GB')} models`,
+  })),
+);
+---
+
+<Base
+  title="Road tyres went from 23 mm to 28 mm"
+  description="Median widest factory tyre by model year for road, gravel and mountain bikes, from 41,410 Bike Book models, 2010–2026."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-027 · Machine</p>
+      <h1>The road bike now ships on the tyre that used to be the gravel tyre.</h1>
+      <p class="lede">
+        The widest tyre a frame accepts is a fact in the catalogue, not a rider's preference. Between
+        {roadFirst.year} and {roadLast.year} the median road bike's widest factory tyre moved from
+        {roadFirst.median} mm to {roadLast.median} mm. Gravel moved from {gravelFirst.median} mm to
+        {gravelLast.median} mm in the same period, and mountain bikes sit at {mountainLast.median} mm.
+        The gap closed, but it did not disappear.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-027"
+      data-dt="DT-035"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={all.reduce((sum, r) => sum + r.models, 0)}
+      kicker={`${all.reduce((sum, r) => sum + r.models, 0).toLocaleString('en-GB')} models · ${series.length} categories · 2010–2026`}
+      title="Median widest factory tyre, by model year"
+      source="Bike Book model files (bikeindex/bikebook), aggregated 2026-12-10"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={all.reduce((sum, r) => sum + r.models, 0)}
+      method={`One value per model: the widest tyre_width recorded across its wheels, taken once per model-year at the model's final year. Models are grouped by Bike Book activity (road; gravel and cyclocross; mountain) and by model year, and the median is taken only for year-category groups with at least 5 models. E-bikes are excluded by requiring foot-pedal propulsion only. The table is data/derived/bike-tyres.csv.`}
+      dataDate="2026-12-10"
+      caveat={`<b>The catalogue is not the market, and the early years are thin.</b> In 2010 the gravel group has ${gravelFirst.models} models and the road group ${roadFirst.models}, so those dots are less stable than the 2026 ones. Bike Book records the widest tyre the model was listed with, not the tyre most riders used; a bike sold with 25 mm tyres but clearance for 32 mm is counted at 25. A model-year with fewer than 5 models is left out rather than drawn as a point.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Median widest factory tyre by year: road ${roadFirst.median} mm in ${roadFirst.year} and ${roadLast.median} mm in ${roadLast.year}; gravel ${gravelFirst.median} mm in ${gravelFirst.year} and ${gravelLast.median} mm in ${gravelLast.year}; mountain ${mountainLast.median} mm in ${mountainLast.year}.`}
+      >
+        <text class="axis-title" x={M.left} y={22}>Widest factory tyre (mm, median of models)</text>
+        <text class="axis-title" x={M.left + plotW / 2} y={H - 14} text-anchor="middle">Model year</text>
+
+        {[20, 30, 40, 50, 60].map((t) => (
+          <g>
+            <line class="grid" x1={M.left} x2={M.left + plotW} y1={yFor(t)} y2={yFor(t)} />
+            <text x={M.left - 10} y={yFor(t) + 4} text-anchor="end">{t}</text>
+          </g>
+        ))}
+        {[2010, 2014, 2018, 2022, 2026].map((t) => (
+          <text x={xFor(t)} y={M.top + plotH + 22} text-anchor="middle">{t}</text>
+        ))}
+        <line class="axis" x1={M.left} x2={M.left + plotW} y1={M.top + plotH} y2={M.top + plotH} />
+        <line class="axis" x1={M.left} x2={M.left} y1={M.top} y2={M.top + plotH} />
+
+        {series.map((s) => (
+          <g>
+            <polyline
+              fill="none"
+              stroke={s.colour}
+              stroke-width="3"
+              stroke-linejoin="round"
+              points={s.points.map((p) => `${xFor(p.year)},${yFor(p.median)}`).join(' ')}
+            />
+            {s.points.map((p) => (
+              <circle cx={xFor(p.year)} cy={yFor(p.median)} r="3.6" fill={s.colour} />
+            ))}
+            <text
+              class="annotation"
+              x={M.left + plotW + 14}
+              y={yFor(s.points[s.points.length - 1].median) + 4}
+              fill={s.colour}
+            >
+              {s.label}
+            </text>
+          </g>
+        ))}
+        <text class="annotation-muted" x={M.left} y={M.top - 16}>
+          Each line is one category; the dot is the median model, not the tyre on the road
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

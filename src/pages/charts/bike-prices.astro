@@ -1,0 +1,152 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import pricesRaw from '../../../data/derived/bike-prices.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(pricesRaw).map((r) => ({
+  year: Number(r.year),
+  category: r.category,
+  models: Number(r.models),
+  median: Number(r.median_usd),
+  p25: Number(r.p25_usd),
+  p75: Number(r.p75_usd),
+}));
+
+const series = [
+  { key: 'road', label: 'Road', colour: 'var(--accent)' },
+  { key: 'gravel', label: 'Gravel and cyclocross', colour: 'var(--accent-3)' },
+  { key: 'mountain', label: 'Mountain', colour: 'var(--accent-2)' },
+  { key: 'city', label: 'City and commuting', colour: 'var(--cyan)' },
+].map((s) => ({ ...s, points: all.filter((r) => r.category === s.key).sort((a, b) => a.year - b.year) }));
+
+const firstYear = 2010;
+const lastYear = 2026;
+const W = 1000;
+const H = 450;
+const M = { top: 58, bottom: 74, left: 74, right: 190 };
+const plotW = W - M.left - M.right;
+const plotH = H - M.top - M.bottom;
+const yMax = 5000;
+const xFor = (year: number) => M.left + ((year - firstYear) / (lastYear - firstYear)) * plotW;
+const yFor = (v: number) => M.top + plotH - (v / yMax) * plotH;
+
+const first = (key: string) => series.find((s) => s.key === key)!.points[0];
+const last = (key: string) => series.find((s) => s.key === key)!.points.slice(-1)[0];
+const roadMultiple = last('road').median / first('road').median;
+
+const values = series.flatMap((s) =>
+  s.points.map((p) => ({
+    label: `${s.label} · ${p.year}`,
+    value: `$${p.median.toLocaleString('en-GB')} median · $${p.p25.toLocaleString('en-GB')}–$${p.p75.toLocaleString('en-GB')} · ${p.models.toLocaleString('en-GB')} models`,
+  })),
+);
+---
+
+<Base
+  title="What does a bike cost?"
+  description="Median original US list price by model year for road, gravel, mountain and city bikes, 2010–2026, from 27,468 Bike Book model-years in USD."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-030 · Machine</p>
+      <h1>The median road bike costs {roadMultiple.toFixed(1)} times what it did in 2010.</h1>
+      <p class="lede">
+        In {first('road').year} the median road model listed at ${first('road').median.toLocaleString('en-GB')};
+        by {last('road').year} it was ${last('road').median.toLocaleString('en-GB')}. Mountain bikes moved from
+        ${first('mountain').median.toLocaleString('en-GB')} to ${last('mountain').median.toLocaleString('en-GB')},
+        and gravel settled just under the road median at ${last('gravel').median.toLocaleString('en-GB')}.
+        City bikes did not follow: ${first('city').median.toLocaleString('en-GB')} in {first('city').year} and
+        ${last('city').median.toLocaleString('en-GB')} in {last('city').year}. All four lines are US dollar
+        list prices from the catalogue, not what anyone paid.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-030"
+      data-dt="DT-038"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={all.reduce((sum, r) => sum + r.models, 0)}
+      kicker={`${all.reduce((sum, r) => sum + r.models, 0).toLocaleString('en-GB')} model-years · USD only · 2010–2026`}
+      title="Median original US list price by model year"
+      source="Bike Book model files (bikeindex/bikebook), aggregated 2026-12-10"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={all.reduce((sum, r) => sum + r.models, 0)}
+      method={`Each model-year's original_msrp is read where the recorded currency is USD, divided by 100 (Bike Book stores cents), grouped by Bike Book activity and model year, and the median taken where the group has at least 10 models. Non-USD prices are excluded rather than converted. The table is data/derived/bike-prices.csv, built by scripts/bikebook_ingest.py.`}
+      dataDate="2026-12-10"
+      caveat={`<b>List prices, not prices paid.</b> Bike Book records the original US MSRP where a model file carries one; discounts, import taxes and 2026 clearance prices are outside it. The mix of models behind each year changes, so part of any rise is a richer catalogue rather than a dearer bike: 2026 has ${last('road').models.toLocaleString('en-GB')} road models priced against ${first('road').models} in 2010. 2026 is a model year, not a completed sales year.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Median US list price by year: road $${first('road').median} in 2010 and $${last('road').median} in 2026; mountain $${first('mountain').median} and $${last('mountain').median}; city $${first('city').median} and $${last('city').median}.`}
+      >
+        <text class="axis-title" x={M.left} y={22}>Median original list price (US dollars)</text>
+        <text class="axis-title" x={M.left + plotW / 2} y={H - 14} text-anchor="middle">Model year</text>
+
+        {[0, 1000, 2000, 3000, 4000, 5000].map((t) => (
+          <g>
+            <line class="grid" x1={M.left} x2={M.left + plotW} y1={yFor(t)} y2={yFor(t)} />
+            <text x={M.left - 10} y={yFor(t) + 4} text-anchor="end">${t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+        {[2010, 2014, 2018, 2022, 2026].map((t) => (
+          <text x={xFor(t)} y={M.top + plotH + 22} text-anchor="middle">{t}</text>
+        ))}
+        <line class="axis" x1={M.left} x2={M.left + plotW} y1={M.top + plotH} y2={M.top + plotH} />
+        <line class="axis" x1={M.left} x2={M.left} y1={M.top} y2={M.top + plotH} />
+
+        {series.map((s) => (
+          <g>
+            <polyline
+              fill="none"
+              stroke={s.colour}
+              stroke-width="3"
+              points={s.points.map((p) => `${xFor(p.year)},${yFor(p.median)}`).join(' ')}
+            />
+            {s.points.map((p) => (
+              <circle cx={xFor(p.year)} cy={yFor(p.median)} r="3.4" fill={s.colour} />
+            ))}
+            <text
+              class="annotation"
+              x={M.left + plotW + 12}
+              y={yFor(s.points[s.points.length - 1].median) + 4}
+              fill={s.colour}
+            >
+              {s.label}
+            </text>
+          </g>
+        ))}
+        <text class="annotation-muted" x={M.left} y={M.top - 16}>
+          Median of each year’s priced models; no sales weighting
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

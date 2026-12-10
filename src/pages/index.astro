@@ -25,7 +25,15 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
       </p>
       {heroCredit && (
         <figure class="home-figure">
-          <img src="/images/branches/hero.jpg" alt="A road race peloton on a town circuit" />
+          <div class="home-figure-img">
+            <img
+              src="/images/branches/hero.jpg"
+              alt="A road race peloton on a town circuit"
+              data-parallax
+              width="1120"
+              height="540"
+            />
+          </div>
           <figcaption>
             <a href={heroCredit[4]}>
               {heroCredit[1].replace(/^File:/, '').replace(/\.(jpg|jpeg|png)$/i, '')}
@@ -87,13 +95,25 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
 
 <style>
   .home-figure { margin: 40px 0 0; }
-  .home-figure img {
+  .home-figure-img {
+    position: relative;
     width: 100%;
-    max-height: 520px;
-    object-fit: cover;
-    display: block;
+    height: clamp(300px, 42vw, 540px);
+    overflow: hidden;
     border-radius: 24px;
+    background: #2a1550;
   }
+  .home-figure-img img {
+    position: absolute;
+    left: 0;
+    top: -18%;
+    width: 100%;
+    height: 136%;
+    object-fit: cover;
+    object-position: center 42%;
+    display: block;
+  }
+
   .home-figure figcaption {
     font-size: 11.5px;
     color: var(--dim);

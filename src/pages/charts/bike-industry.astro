@@ -1,0 +1,137 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import industryRaw from '../../../data/derived/bike-industry.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(industryRaw).map((r) => ({
+  geo: r.geo,
+  year: r.year,
+  turnover: Number(r.turnover_meur),
+  employed: Number(r.employed),
+  enterprises: Number(r.enterprises || 0),
+  perPerson: Number(r.turnover_per_employed_eur),
+}));
+
+const eu = all.find((r) => r.geo === 'EU27_2020' && r.year === '2023')!;
+const countries = all
+  .filter((r) => r.year === '2023' && r.geo !== 'EU27_2020')
+  .sort((a, b) => b.turnover - a.turnover);
+const sum = countries.reduce((s, r) => s + r.turnover, 0);
+
+const NAMES: Record<string, string> = {
+  DE: 'Germany', NL: 'Netherlands', IT: 'Italy', PT: 'Portugal', PL: 'Poland',
+  ES: 'Spain', RO: 'Romania', CZ: 'Czechia', FR: 'France', BE: 'Belgium',
+};
+
+const W = 1000;
+const rowH = 42;
+const top = 78;
+const left = 190;
+const right = 850;
+const H = top + countries.length * rowH + 90;
+const max = countries[0].turnover;
+const xFor = (v: number) => left + (v / max) * (right - left);
+
+const values = countries.map((r) => ({
+  label: `${NAMES[r.geo] ?? r.geo} · 2023`,
+  value: `€${(r.turnover / 1000).toFixed(2)} bn turnover · ${r.employed.toLocaleString('en-GB')} employed · €${r.perPerson.toLocaleString('en-GB')} per person · ${r.enterprises} enterprises`,
+}));
+---
+
+<Base
+  title="Where Europe's bicycles are made"
+  description="Turnover and employment in bicycle manufacturing (NACE 30.92) by EU country, 2023, from Eurostat: €10.7 bn and 38,029 people across the EU-27."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-033 · Economy &amp; industry</p>
+      <h1>Germany makes the most bicycles by value. The Netherlands makes the most per person.</h1>
+      <p class="lede">
+        The EU-27 bicycle-manufacturing sector turned over €{eu.turnover.toLocaleString('en-GB')} m in
+        {' '}{eu.year} and employed {eu.employed.toLocaleString('en-GB')} people in
+        {eu.enterprises.toLocaleString('en-GB')} enterprises. Germany leads on turnover at
+        €{(countries[0].turnover / 1000).toFixed(2)} bn, but the Netherlands turns over
+        €{countries[1].perPerson.toLocaleString('en-GB')} per person against Germany’s
+        €{countries[0].perPerson.toLocaleString('en-GB')}. Romania makes €{countries[countries.length - 2].perPerson.toLocaleString('en-GB')}
+        per person. The same product carries very different value per worker.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-033"
+      data-dt="DT-041"
+      data-source-id="SRC-028"
+      data-licence="Eurostat, free reuse with attribution"
+      data-n={countries.length}
+      kicker={`${countries.length} countries · €${(sum / 1000).toFixed(1)} bn of the EU total · 2023`}
+      title="Turnover in bicycle manufacturing, 2023"
+      source="Eurostat, sbs_ovw_act, NACE C30.92 (bicycles and invalid carriages)"
+      sourceUrl="https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=en"
+      licence="Eurostat, free reuse with attribution"
+      n={countries.length}
+      method={`Eurostat's structural business statistics for NACE C30.92, indicators NETTUR_MEUR (turnover) and EMP_NR (persons employed), read through the Eurostat API for 2023. Turnover per person is turnover divided by employment. The ten countries shown are the largest of the eleven fetched; the EU-27 row is Eurostat's own aggregate, not a sum of these ten. The table is data/derived/bike-industry.csv.`}
+      dataDate="2026-12-10"
+      caveat={`<b>One industry code, not the whole market.</b> NACE 30.92 covers bicycles and invalid carriages, so a small part of every bar is not bicycles. The series runs from 2021 only, which is why no trend is drawn. Eurostat publishes national totals that may include parts and accessories in turnover, and the ten countries here are €${(sum / 1000).toFixed(1)} bn of the €${(eu.turnover / 1000).toFixed(1)} bn EU total, so the bars are a map of the largest producers, not the complete union.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Turnover in bicycle manufacturing by country, 2023: Germany €${countries[0].turnover} m, Netherlands €${countries[1].turnover} m, Italy €${countries[2].turnover} m, down to Belgium.`}
+      >
+        <text class="axis-title" x={left} y={22}>Country</text>
+        <text class="axis-title" x={right} y={H - 14} text-anchor="end">Turnover (€ million, 2023)</text>
+
+        {[0, 500, 1000, 1500, 2000, 2500].map((t) => (
+          <g>
+            <line class="grid" x1={xFor(t)} x2={xFor(t)} y1={top - 14} y2={top + countries.length * rowH - 10} />
+            <text x={xFor(t)} y={top + countries.length * rowH + 16} text-anchor="middle">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+
+        {countries.map((r, i) => {
+          const y = top + i * rowH;
+          return (
+            <g>
+              <text x={left - 12} y={y + 20} text-anchor="end">{NAMES[r.geo] ?? r.geo}</text>
+              <rect x={left} y={y + 4} width={Math.max(2, xFor(r.turnover) - left)} height={22} rx="4" fill="var(--accent)" opacity={1 - i * 0.055} />
+              {xFor(r.turnover) > right - 220 ? (
+                <text class="annotation" x={xFor(r.turnover) - 8} y={y + 20} text-anchor="end" fill="#fff">
+                  €{r.turnover.toLocaleString('en-GB')} m · €{Math.round(r.perPerson / 1000)}k/person
+                </text>
+              ) : (
+                <text class="annotation" x={xFor(r.turnover) + 8} y={y + 20}>
+                  €{r.turnover.toLocaleString('en-GB')} m · €{Math.round(r.perPerson / 1000)}k/person
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </ChartFrame>
+  </div>
+</Base>

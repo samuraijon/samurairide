@@ -1,0 +1,21 @@
+{
+ "id": "DT-037",
+ "path": "data/derived/cycling-harm.csv",
+ "recipe": "scripts/cycling_harm.py",
+ "inputs": [
+  {
+   "id": "SRC-025",
+   "path": "DfT pedal cycle factsheet 2025, Table 1"
+  }
+ ],
+ "output_sha256": "360812fa10dc33054af9dbafa82e563e189a62068f59fa27da3577e8ee506723",
+ "rows": 22,
+ "generated": "2026-12-10",
+ "licence": "OGL v3 (DfT)",
+ "rules": [
+  "one row per year, 2004-2025",
+  "casualties and traffic transcribed from DfT Table 1, never estimated",
+  "all_casualties must equal killed + serious + slight",
+  "both rates divide the count by pedal cycle billion vehicle miles"
+ ]
+}

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
 import brandsRaw from '../../../data/derived/brand-profiles.csv?raw';
+import foundingRaw from '../../../data/derived/brand-founding.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
   const rows: string[][] = [];
@@ -26,21 +27,40 @@ function parseCsv(text: string): Record<string, string>[] {
 
 const rows = parseCsv(brandsRaw);
 const total = rows.length;
-const dated = rows
-  .filter((r) => r.founded && r.founded.trim() !== '')
-  .map((r) => ({ brand: r.brand, founded: Number(r.founded), age: Number(r.age_2026) }));
+
+// Kit Index years first, then the Wikidata match for brands the index cannot date.
+const wikidata = new Map<string, string>();
+for (const r of parseCsv(foundingRaw)) {
+  if (r.brand && r.founded) wikidata.set(r.brand, r.founded);
+}
+
+type Dated = { brand: string; founded: number; source: 'index' | 'wikidata' };
+const dated: Dated[] = [];
+for (const r of rows) {
+  const indexYear = (r.founded ?? '').trim();
+  if (indexYear) {
+    dated.push({ brand: r.brand, founded: Number(indexYear), source: 'index' });
+  } else if (wikidata.has(r.brand)) {
+    dated.push({ brand: r.brand, founded: Number(wikidata.get(r.brand)), source: 'wikidata' });
+  }
+}
 const undated = total - dated.length;
+const fromIndex = dated.filter((d) => d.source === 'index').length;
+const fromWikidata = dated.filter((d) => d.source === 'wikidata').length;
 const oldest = [...dated].sort((a, b) => a.founded - b.founded).slice(0, 5);
 const youngest = [...dated].sort((a, b) => b.founded - a.founded).slice(0, 3);
 
-const decadeCounts = new Map<number, number>();
+const indexCounts = new Map<number, number>();
+const wikiCounts = new Map<number, number>();
 for (const b of dated) {
   const decade = Math.floor(b.founded / 10) * 10;
-  decadeCounts.set(decade, (decadeCounts.get(decade) ?? 0) + 1);
+  const target = b.source === 'index' ? indexCounts : wikiCounts;
+  target.set(decade, (target.get(decade) ?? 0) + 1);
 }
 const decades: number[] = [];
 for (let d = 1870; d <= 2020; d += 10) decades.push(d);
-const max = Math.max(...decades.map((d) => decadeCounts.get(d) ?? 0));
+const totals = decades.map((d) => (indexCounts.get(d) ?? 0) + (wikiCounts.get(d) ?? 0));
+const max = Math.max(...totals);
 
 const W = 960;
 const M = { l: 58, r: 24, t: 34, b: 52 };
@@ -49,16 +69,18 @@ const plotW = W - M.l - M.r;
 const slot = plotW / decades.length;
 const barW = slot * 0.58;
 const y = (n: number) => H - M.b - (n / max) * (H - M.b - M.t);
-const sortedAges = [...dated].sort((a, b) => a.age - b.age).map((b) => b.age);
+const sortedAges = dated.map((b) => 2026 - b.founded).sort((a, b) => a - b);
 const mid = Math.floor(sortedAges.length / 2);
 const medianAge =
   sortedAges.length % 2 === 0 ? (sortedAges[mid - 1] + sortedAges[mid]) / 2 : sortedAges[mid];
-const meanAge = dated.reduce((acc, b) => acc + b.age, 0) / dated.length;
+const meanAge = sortedAges.reduce((acc, a) => acc + a, 0) / sortedAges.length;
 
 const values = [
   { label: 'Brands in the index', value: `${total}` },
-  { label: 'With a founding year', value: `${dated.length} · ${((dated.length / total) * 100).toFixed(1)}%` },
-  { label: 'Undated', value: `${undated}` },
+  { label: 'Dated by the Kit Index', value: `${fromIndex}` },
+  { label: 'Dated from Wikidata', value: `${fromWikidata}` },
+  { label: 'Dated in total', value: `${dated.length} · ${((dated.length / total) * 100).toFixed(1)}%` },
+  { label: 'Undated', value: `${undated} · ${((undated / total) * 100).toFixed(1)}%` },
   { label: 'Median age of dated brands', value: `${medianAge} years` },
   { label: 'Oldest', value: `${oldest[0].brand} · ${oldest[0].founded}` },
   { label: 'Newest', value: `${youngest[0].brand} · ${youngest[0].founded}` },
@@ -67,17 +89,17 @@ const values = [
 
 <Base
   title="How old cycling kit brands are"
-  description="Founding decades of the 40 Kit Index brands with a recorded founding year, and the 258 the index cannot date."
+  description={`Founding decades of the ${dated.length} Kit Index brands that can be dated — ${fromIndex} from the index, ${fromWikidata} from Wikidata — and the ${undated} that cannot.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-013 · Kit</p>
-      <h1>Two brands from before 1890. Most of the index has no birthday.</h1>
+      <h1>Castelli is {2026 - oldest[0].founded}. Four brands in five have no birthday.</h1>
       <p class="lede">
-        The Kit Index holds a founding year for {dated.length} of its {total} brands — {((dated.length / total) * 100).toFixed(0)}%.
-        That is enough to see the shape of the old houses: Castelli and Le Coq Sportif predate the
-        safety bicycle, and the biggest cohort is the 2010s. It is not enough to say how old the
-        average kit brand is, because {undated} brands have no date at all.
+        The record now dates {dated.length} of the index's {total} brands — {((dated.length / total) * 100).toFixed(0)}%.
+        {fromIndex} carry a founding year in the Kit Index. A bounded Wikidata match added {fromWikidata} more,
+        accepted only where the item carried the exact brand name, described a business and named the same
+        country. {undated} brands still have no date at all, and they are counted, not estimated.
       </p>
     </header>
   </div>
@@ -85,28 +107,32 @@ const values = [
   <div class="wrap">
     <ChartFrame
       data-chart="CH-013"
-      data-dt="DT-022"
-      data-source-id="SRC-010"
-      data-licence="owner-authored (SRC-010)"
+      data-dt="DT-022;DT-045"
+      data-source-id="SRC-010;SRC-031"
+      data-licence="owner-authored (SRC-010) + CC0 (SRC-031)"
       data-n={dated.length}
-      kicker={`${dated.length} dated brands · ${undated} undated`}
-      title="Founding decade of the brands the index can date"
-      source="Kit Index brand table, extracted from the owner-built encyclopedia"
-      sourceUrl="https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU"
-      licence="owner-authored (SRC-010)"
+      kicker={`${dated.length} dated brands · ${fromIndex} Kit Index · ${fromWikidata} Wikidata · ${undated} undated`}
+      title="Founding decade of the brands that can be dated"
+      source="Kit Index brand table, plus Wikidata inception statements"
+      sourceUrl="https://www.wikidata.org/wiki/Property:P571"
+      licence="owner-authored (SRC-010) + CC0 (SRC-031)"
       n={dated.length}
-      method={`Founding year read from the Kit Index brand table where present; age = ${2026} − founding year. No year is inferred, and no brand is dropped from the index for lacking one. The histogram counts only the ${dated.length} dated brands, which is why the empty decades are empty: they are decades with no dated brand, not decades with no brands.`}
-      dataDate="2026-12-08"
-      caveat={`<b>Do not read this as the age distribution of cycling kit.</b> ${undated} of ${total} brands (${((undated / total) * 100).toFixed(0)}%) carry no founding year, and undated brands are more likely to be small or young. The median age of ${medianAge} years describes the dated subset only.`}
+      method={`Founding year from the Kit Index where recorded, otherwise from a Wikidata inception (P571) statement on an item whose English label is the exact brand name, whose description names a business, and whose country agrees with the index. 337 candidates were reviewed and 2 were rejected by hand (Alpina, Siroko — different companies). Age = ${2026} − founding year. The histogram counts only the ${dated.length} dated brands, which is why the empty decades are empty: they are decades with no dated brand, not decades with no brands.`}
+      dataDate="2026-12-10"
+      caveat={`<b>Do not read this as the age distribution of cycling kit.</b> ${undated} of ${total} brands (${((undated / total) * 100).toFixed(0)}%) carry no founding year, and undated brands are more likely to be small or young. A Wikidata year is that item's claim, not a company register. The median age of ${medianAge} years describes the dated subset only.`}
       values={values}
     >
+      <div style="display:flex;gap:22px;justify-content:flex-end;padding:0 26px 4px;font-size:13px;letter-spacing:.02em">
+        <span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--accent);margin-right:7px"></span>Kit Index year</span>
+        <span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--pink);margin-right:7px"></span>Wikidata year</span>
+      </div>
       <svg
         class="chart-svg"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Founding decades of ${dated.length} dated brands, peaking at ${max} in the 2010s, with ${undated} brands undated.`}
+        aria-label={`Founding decades of ${dated.length} dated brands: ${fromIndex} dated by the Kit Index and ${fromWikidata} by Wikidata, peaking at ${max} in one decade, with ${undated} brands undated.`}
       >
-        {Array.from({ length: Math.ceil(max / 5) + 1 }, (_, i) => i * 5).map((t) => (
+        {Array.from({ length: Math.floor(max / 5) + 1 }, (_, i) => i * 5).map((t) => (
           <g>
             <line class="grid" x1={M.l} x2={W - M.r} y1={y(t)} y2={y(t)} />
             <text x={M.l - 10} y={y(t) + 4} text-anchor="end">{t}</text>
@@ -117,16 +143,34 @@ const values = [
         <text class="axis-title" x={W - M.r} y={H - M.b + 38} text-anchor="end">Decade of founding</text>
 
         {decades.map((d, i) => {
-          const n = decadeCounts.get(d) ?? 0;
+          const nIndex = indexCounts.get(d) ?? 0;
+          const nWiki = wikiCounts.get(d) ?? 0;
+          const n = nIndex + nWiki;
           const x = M.l + i * slot + (slot - barW) / 2;
-          const h = H - M.b - y(n);
+          const hIndex = H - M.b - y(nIndex);
+          const hWiki = H - M.b - y(n);
           return (
             <g>
+              {nIndex > 0 && (
+                <rect x={x} y={y(nIndex)} width={barW} height={Math.max(2, hIndex)} rx="4" fill="var(--accent)" opacity="0.9">
+                  <title>{`${d}s · ${nIndex} from the Kit Index`}</title>
+                </rect>
+              )}
+              {nWiki > 0 && (
+                <rect
+                  x={x}
+                  y={y(n)}
+                  width={barW}
+                  height={Math.max(2, hWiki - hIndex)}
+                  rx="4"
+                  fill="var(--pink)"
+                  opacity="0.9"
+                >
+                  <title>{`${d}s · ${nWiki} from Wikidata`}</title>
+                </rect>
+              )}
               {n > 0 && (
-                <>
-                  <rect x={x} y={y(n)} width={barW} height={Math.max(2, h)} rx="5" fill="var(--accent)" opacity="0.9" />
-                  <text class="annotation-muted" x={x + barW / 2} y={y(n) - 7} text-anchor="middle">{n}</text>
-                </>
+                <text class="annotation-muted" x={x + barW / 2} y={y(n) - 7} text-anchor="middle">{n}</text>
               )}
               {d % 20 === 0 && (
                 <text x={x + barW / 2} y={H - M.b + 22} text-anchor="middle">{d}s</text>
@@ -135,7 +179,7 @@ const values = [
           );
         })}
 
-        <text class="annotation" x={W - M.r} y={M.t + 4} text-anchor="end">
+        <text class="annotation" x={M.l + 8} y={M.t + 18} text-anchor="start">
           {undated} brands have no founding year
         </text>
       </svg>
@@ -146,28 +190,32 @@ const values = [
     <div class="wrap why-grid">
       <div>
         <p class="eyebrow">Why</p>
-        <h2>The gaps are the story.</h2>
+        <h2>The gaps are still the story.</h2>
       </div>
       <div class="prose">
-        <h3>A young index, with old roots</h3>
+        <h3>Two sources, one histogram</h3>
         <p>
-          The dated brands have a median age of {medianAge} years and a mean of {meanAge.toFixed(1)}.
-          The 2010s cohort is the largest: {decadeCounts.get(2010) ?? 0} brands founded in ten years,
-          against {decadeCounts.get(2000) ?? 0} in the 2000s. That matches what the sport looks like —
-          a wave of direct-to-consumer kit — but only among the brands someone bothered to date.
+          The dated set now runs from Castelli in {oldest[0].founded} to {youngest[0].brand} in
+          {' '}{youngest[0].founded}, with a median age of {medianAge} years and a mean of {meanAge.toFixed(1)}.
+          {' '}{fromWikidata} of the years come from an exact-name Wikidata match — Mavic in 1889, Shimano in
+          1921, Giro and Briko in 1985 — and each row keeps its item number, so any year can be checked
+          against its own statement.
         </p>
-        <h3>{undated} missing birthdays</h3>
+        <h3>What an exact match cannot do</h3>
         <p>
-          Every brand without a year is a row where the index knows the name, the country and often
-          the supplier, but not the date. That is a fixable gap: company registers, brand histories
-          and Wikidata can fill some of it. Until then, any "average brand age" claim would be a
-          claim about the {dated.length} dated rows, not about the {total}.
+          208 of the {undated + fromWikidata} brands searched had no Wikidata item with the exact English
+          label and an inception date. Those brands are mostly small direct-to-consumer labels with no item
+          at all. A near label — “Oakley, Inc.” for “Oakley” — is reported in the review file and not
+          accepted, because accepting it would mean deciding for the reader that two entities are one.
+          Two candidates that did pass every test were rejected by hand: Alpina resolved to a BMW tuning
+          firm, Siroko to a motorcycle maker.
         </p>
         <h3>What would change the chart</h3>
         <p>
-          Dating the missing brands would move the median, most likely down. A founding year is
-          also not the same as a brand's current form: a name can be bought, revived or relaunched,
-          and the index records the original date where it has one.
+          Dating the remaining {undated} brands needs company registers or brand histories, not another
+          Wikidata pass: the exact-name route is exhausted. Dating them would move the median, most likely
+          down. A founding year is also not the same as a brand's current form: a name can be bought,
+          revived or relaunched, and the record keeps the original date where it has one.
         </p>
       </div>
     </div>

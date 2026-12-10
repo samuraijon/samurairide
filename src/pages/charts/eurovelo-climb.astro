@@ -35,7 +35,7 @@ const ticks = Array.from({ length: 5 }, (_, i) => (i * xMax) / 4);
 
 // The same colour per route as the map on CH-021.
 const order = [...rows].sort((a, b) => b.km - a.km).map((r) => r.route);
-const colourOf = new Map(order.map((id, i) => [id, `hsl(${Math.round((i * 360) / order.length)} 62% 45%)`]));
+const colourOf = new Map(order.map((id, i) => [id, `hsl(${Math.round((i * 360) / order.length)} 82% 46%)`]));
 
 const values = climb.map((r) => ({
   label: `${r.route} · ${r.km.toLocaleString('en-GB')} km`,

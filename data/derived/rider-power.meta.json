@@ -1,0 +1,21 @@
+{
+ "id": "DT-040",
+ "path": "data/derived/rider-power.csv",
+ "recipe": "scripts/riders_power.py",
+ "inputs": [
+  {
+   "id": "SRC-027",
+   "path": "GoldenCheetah OpenData activities parquet shard 0000"
+  }
+ ],
+ "output_sha256": "4453b03cbfc50b81a8abe5f33d43dfcca8431ecc8b14afcffe38b3eef0fa7184",
+ "rows": 5,
+ "generated": "2026-12-10",
+ "licence": "CC0 (GoldenCheetah OpenData)",
+ "rules": [
+  "one row per duration: 5 s, 1 min, 5 min, 20 min, 60 min",
+  "best W/kg per rider across bike and virtual-ride activities",
+  "median and p10/p90 across riders",
+  "riders with no value at a duration are absent from that point"
+ ]
+}
