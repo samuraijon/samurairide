@@ -288,12 +288,20 @@ img[data-parallax] { will-change: transform; }
 /* Chart figure */
 .chart-frame { margin: 0; border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
 
-/* Every chart figure takes the screen's width (up to 1440 px) instead of the text column. */
+/* Every chart figure takes the screen's width (up to 1440 px) instead of the text column.
+   The drawing runs edge to edge, but the heading, caption and values keep the text
+   column's left edge, so a reader's eye does not jump between two alignments. */
 @media (min-width: 900px) {
-  .chart-frame { margin-inline: calc(50% - 50vw); border-inline: 0; border-radius: 0; }
-  .chart-frame .chart-head { padding: 34px 28px 0; }
+  .chart-frame {
+    --frame-pad: max(28px, calc((100% - var(--max)) / 2));
+    margin-inline: calc(50% - 50vw);
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .chart-frame .chart-head { padding: 34px var(--frame-pad) 0; }
   .chart-frame .chart-body { padding: 18px 20px 0; }
-  .chart-frame .chart-caption { padding: 18px 28px 22px; }
+  .chart-frame .chart-caption { padding: 18px var(--frame-pad) 22px; }
+  .chart-frame .values-wrap { padding: 0 var(--frame-pad) 20px !important; }
 }
 @media (min-width: 1520px) {
   .chart-frame { margin-inline: calc(50% - 750px); border-inline: 1px solid var(--line-soft); border-radius: var(--radius); }

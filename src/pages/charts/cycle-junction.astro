@@ -121,7 +121,9 @@ const values = rows.map((r) => ({
         </g>
         <g transform={`translate(${dotLeft} 26)`}>
           <line x1={dotX.at(ksiShare) - dotLeft} x2={dotX.at(ksiShare) - dotLeft} y1="0" y2="12" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3" />
-          <text x={dotX.at(ksiShare) - dotLeft + 10} y="10" class="annotation">all casualties · {ksiShare}% killed or seriously injured</text>
+          <text x={dotX.at(ksiShare) - dotLeft - 10} y="10" text-anchor="end" class="annotation">
+            all casualties · {ksiShare}%
+          </text>
         </g>
         <line
           x1={dotX.at(ksiShare)}
