@@ -4,10 +4,13 @@
 # lost worktree or a bad reset can be restored from it without a remote.
 #
 #   scripts/backup.sh              tag and bundle now
-#   scripts/backup.sh --list       list the bundles held
+#   scripts/backup.sh --raw        also archive the 1.4 GB of raw deposits
+#   scripts/backup.sh --list       list the backups held
 #
 # Bundles go to backups/ (gitignored) and are named by the minute. The newest 10
-# are kept; older ones are removed, because a bundle is about 55 MB.
+# are kept; older ones are removed, because a bundle is about 55 MB. The raw
+# deposits are gitignored and live in one place, so --raw writes a tarball; the
+# newest 2 are kept.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -20,6 +23,9 @@ if [[ "${1:-}" == "--list" ]]; then
   exit 0
 fi
 
+WITH_RAW=0
+[[ "${1:-}" == "--raw" ]] && WITH_RAW=1
+
 mkdir -p "$DIR"
 STAMP="$(date +%Y%m%d-%H%M)"
 TAG="backup-$STAMP"
@@ -29,6 +35,16 @@ git bundle create "$DIR/$STAMP-all.bundle" --all >/dev/null
 
 echo "tag    $TAG -> $(git rev-parse --short HEAD)"
 echo "bundle $DIR/$STAMP-all.bundle ($(du -h "$DIR/$STAMP-all.bundle" | cut -f1))"
+
+if [[ "$WITH_RAW" == 1 ]]; then
+  RAW="$DIR/raw-$STAMP.tar.gz"
+  tar -czf "$RAW" -C . data/raw
+  echo "raw    $RAW ($(du -h "$RAW" | cut -f1))"
+  ls -1t "$DIR"/raw-*.tar.gz 2>/dev/null | tail -n +3 | while read -r old; do
+    rm -f "$old"
+    echo "removed old raw archive $old"
+  done
+fi
 
 # Keep the newest KEEP bundles.
 ls -1t "$DIR"/*-all.bundle 2>/dev/null | tail -n +$((KEEP + 1)) | while read -r old; do
