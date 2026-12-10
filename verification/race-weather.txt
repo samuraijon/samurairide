@@ -1,0 +1,15 @@
+DT-046 race-day weather - verification
+generated 2026-12-10
+rows 1655
+sha256 6aafc4afe52dfe42407b8137c121240cb44e44e03c72b9805fb99146c7fccaf1
+unique point-days 1651
+race groups with >=5 editions 67
+network failures 0
+reject stage_race 5594
+reject no_route 2
+reject no_date_row 811
+reject bad_date 0
+reject no_time 24
+reject no_centroid 0
+reject impossible_speed 8
+RESULT: PASS

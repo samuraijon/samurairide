@@ -1703,6 +1703,60 @@ export const chartStudies: Record<string, ChartStudy> = {
       'Why is a rider survey needed to read preference?',
     ],
   },
+
+  '/charts/race-weather/': {
+    background:
+      'Weather is the most quoted excuse in cycling and the least measured. A race-day figure needs a date, a place and a source, and the open archive now supplies all three for the one-day races whose result date is known.',
+    priorArt:
+      'Open-Meteo re-publishes the ERA5 reanalysis as a free archive under CC BY 4.0. The pro race corpus holds 8,094 editions with a winning time, and the route census holds a centroid for 8,092 routes.',
+    gap:
+      'Race reports describe the weather in words. A joined table that puts a wind speed, a rain total and a temperature beside every winning time across seven seasons is rare, and the within-race comparison has not been drawn.',
+    problem:
+      'A raw speed-against-weather scatter mixes flat races in wind with hilly races in sun. The weather effect is small, so the design has to compare each edition with the same race before any slope is read.',
+    aim:
+      'Measure whether the day’s wind and rain move an edition away from its own race’s median winning speed, and state the size of that move against the ordinary year-to-year spread.',
+    objectives: [
+      'Join every one-day edition with a date, a route centroid and a winner time to the archive for that point and day.',
+      'Compare each edition with the median speed of the same race name across its editions.',
+      'Draw 67 races with five or more editions, splitting wet from dry days and cutting the wind into fifths.',
+      'Report the correlation, the median absolute change and the limits of one grid point on one day.',
+    ],
+    hypothesis:
+      'If wind and rain decide races, the windier and wetter fifths should sit clearly below the race median, and the correlation should be well away from zero.',
+    axes:
+      'Vertical: the edition’s winning speed minus its race’s median, as a share of that median, in percent. Horizontal: the daily maximum wind speed at the route centroid in km/h. Wet days are drawn in cyan, dry days in purple.',
+    derivation:
+      'One request per edition to the Open-Meteo archive: the DT-016 route centroid, the DT-018 result date, UTC. Speed is as-ran distance over winner time; the race median is taken over that race’s published editions; the change is (speed − median) ÷ median. Wind fifths are cut at 10.1, 14.1, 18.2 and 23.4 km/h. The table is data/derived/race-weather.csv, built by scripts/race_weather.py.',
+    limits:
+      'The weather is one reanalysis grid cell of roughly 9–25 km for a whole calendar day, not the race hour and not the course. Wet is 1 mm or more on that cell. Stage races are excluded, the field changes every year, and 8 rows with an impossible winning average (outside 20–60 km/h) are rejected rather than clipped.',
+    results: [
+      '377 editions of 67 races are drawn from a table of 1,655 one-day editions, 2017–2023.',
+      'The calm fifth of days sits at 0.0% against the race median; the windiest fifth sits at −0.4%.',
+      'Wet days (131 editions) sit at −0.2%, dry days (246) at 0.0%. The wind correlation is −0.145.',
+      'Half of the editions finish within 1.85% of their race median, and one in ten is more than 6.24% away.',
+    ],
+    discussion: [
+      'The within-race spread is the finding: the weather moves the median by about one percentage point, while an ordinary edition sits about two percent away.',
+      'A small negative correlation is consistent with wind costing time, but one grid point and one daily maximum cannot separate a headwind from a crosswind or a wet descent from a wet sprint.',
+      'The design cannot rule out that a wet edition was also ridden more cautiously, which is a behaviour and not a weather effect.',
+    ],
+    conclusion:
+      'Rain and wind are visible in the record and small: the windiest days cost the winner about half a percent, less than the normal spread between editions of the same race.',
+    questions: [
+      'How many editions and races are drawn?',
+      'What does the vertical axis measure?',
+      'Why compare a race with itself?',
+      'What is the median change on the windiest fifth of days?',
+      'What is the difference between wet and dry days?',
+      'How strong is the wind correlation?',
+      'Where is the weather measured?',
+      'Is the daily maximum the race-hour wind?',
+      'Why are stage races excluded?',
+      'Why are eight rows rejected?',
+      'How big is an ordinary year-to-year change?',
+      'What would a headwind analysis need that this table does not hold?',
+    ],
+  },
 };
 
 export interface BranchNote {

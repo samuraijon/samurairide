@@ -2,6 +2,29 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 43 — 2026-12-10
+
+**The weather is measured, and it is a small part of the result.** `DT-046` joins 1,655 one-day
+editions (2017–2023) to the Open-Meteo archive: temperature, rain and maximum wind at the route
+centroid on the day of the result, with one request per edition and every response cached. Of those,
+377 editions belong to 67 races with five or more editions, and each is compared with the median
+speed of the same race, so the route stays roughly fixed. `CH-038` draws the result.
+
+The finding is a null with a size. The calm fifth of days sits at 0.0% against the race median and
+the windiest fifth at −0.4%; wet days sit at −0.2% against 0.0% on dry days. Half of the editions
+finish within 1.85% of their race median and one in ten is more than 6.24% away, so the ordinary
+year-to-year spread is about twice the weather effect. The wind correlation is −0.145.
+
+The join drops more than it keeps, and the page says so: 5,594 stage races (one result date, many
+stage days), 811 races with no date row, 24 with no winner time and 8 rows whose winning average is
+outside 20–60 km/h — a source error, rejected rather than clipped. The archive is a reanalysis grid
+of 9–25 km for a whole day, not the race hour or the course, so the page does not claim a wind
+effect it cannot see.
+
+The scroll faults are fixed in the same pass: the chart figure is 100vw wide and 100vw counts the
+scrollbar, which made the page scroll 8 px sideways, and the body repainted three fixed gradients on
+every scroll frame. The wash is now one fixed layer and the overhang is clipped.
+
 ## rev 42 — 2026-12-10
 
 **Seventeen more brands have a birthday.** `CH-013` dated 40 of the 298 Kit Index brands. A bounded

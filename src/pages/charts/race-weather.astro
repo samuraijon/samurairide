@@ -1,0 +1,222 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import payload from '../../../data/derived/race-weather.json';
+import { linear, linePath } from '../../lib/svg';
+
+interface Edition {
+  race: string;
+  season: number;
+  wind: number;
+  delta: number;
+  rain: number;
+  temp: number;
+}
+interface Bin {
+  bin: number;
+  lo: number | null;
+  hi: number | null;
+  n: number;
+  median_delta_pct: number;
+  median_wind_kmh: number;
+}
+
+const rows = payload.editions as Edition[];
+const bins = payload.wind_bins as Bin[];
+const n = payload.n_paired as number;
+const dry = payload.dry as { n: number; median_delta_pct: number };
+const wet = payload.wet as { n: number; median_delta_pct: number };
+const wetShare = Math.round((wet.n / n) * 1000) / 10;
+
+const windiest = bins[bins.length - 1];
+const calmest = bins[0];
+
+const W = 960;
+const left = 78;
+const right = 928;
+const top = 64;
+const bottom = 452;
+
+const x = linear(0, 45, left, right);
+const y = linear(-20, 20, bottom, top);
+
+const dots = rows.map((r) => ({ ...r, cx: x.at(r.wind), cy: y.at(r.delta), wet: r.rain >= 1 }));
+const binMarks = bins.map((b) => ({ ...b, cx: x.at(b.median_wind_kmh), cy: y.at(b.median_delta_pct) }));
+
+const windBand = (b: Bin) =>
+  (b.lo === null
+    ? 'under ' + b.hi + ' km/h'
+    : b.hi === null
+      ? b.lo + ' km/h and above'
+      : b.lo + ' to ' + b.hi + ' km/h') +
+  ' · median ' + b.median_wind_kmh + ' km/h';
+
+const signed = (v: number) => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+
+const values = [
+  ...bins.map((b) => ({
+    label: windBand(b),
+    value: signed(b.median_delta_pct) + ' · ' + b.n + ' editions',
+  })),
+  { label: 'Dry day · under 1 mm of rain', value: signed(dry.median_delta_pct) + ' · ' + dry.n + ' editions' },
+  { label: 'Wet day · 1 mm or more', value: signed(wet.median_delta_pct) + ' · ' + wet.n + ' editions' },
+];
+---
+
+<Base
+  title="Rain, wind and the winning speed"
+  description="377 editions of 67 one-day races, 2017–2023, each compared with the median speed of the same race and joined to the weather at its route centroid."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-038 · Places, routes &amp; touring</p>
+      <h1>Rain and wind move the winner by less than one percent.</h1>
+      <p class="lede">
+        {n} editions of {payload.n_races} one-day races, 2017–2023. Each edition is compared with the
+        median winning speed of the <em>same race</em> in the other years, so the route type stays
+        roughly fixed and the weather on the day is the change. Rain and wind do push the winner
+        down — the calm fifth of days sits 1.0 percentage points above the windiest fifth — but the
+        year-to-year spread of a race is about twice that.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-038"
+      data-dt="DT-046"
+      data-source-id="SRC-032"
+      data-licence="CC BY 4.0"
+      data-n={n}
+      kicker={`${n} editions · ${payload.n_races} races · ${payload.year_min}–${payload.year_max}`}
+      title="Same race, different weather: winning speed against wind and rain"
+      source="Open-Meteo historical weather archive (ERA5 reanalysis, CC BY 4.0); race results and dates from the pro race corpus (DT-003), route centroids from the route census (DT-016) and edition dates from DT-018"
+      sourceUrl="https://open-meteo.com/en/docs/historical-weather-api"
+      licence="CC BY 4.0"
+      n={n}
+      method={`One point and one date per edition: the route centroid from DT-016 on the result date from DT-018, UTC. The weather is the daily maximum wind speed, the daily rain sum and the daily mean temperature. The vertical axis is the edition's winning speed minus the median winning speed of the same race, as a share of that median. Only races with five or more editions are drawn, which gives ${payload.n_races} races; the full table holds ${payload.n_published} one-day editions. Wind fifths are cut at 10.1, 14.1, 18.2 and 23.4 km/h.`}
+      dataDate="2026-12-10"
+      caveat={`<b>The weather is at one point, for one day.</b> The archive is a reanalysis grid of about 9–25 km, not a station at the finish line, and a daily maximum is not the wind at race hour. Wet means 1 mm of rain or more on that grid cell, which is not rain on the whole course. The field, the route and the tactics change between editions of the same race, and none of them is controlled here.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} 520`}
+        role="img"
+        aria-label={`Winning speed against each race's own median, plotted against the day's maximum wind. The calm fifth of days sits at ${calmest.median_delta_pct}% and the windiest fifth at ${windiest.median_delta_pct}%.`}
+      >
+        {[-20, -10, 0, 10, 20].map((v) => (
+          <g>
+            <line
+              class={v === 0 ? 'axis' : 'grid'}
+              x1={left}
+              x2={right}
+              y1={y.at(v)}
+              y2={y.at(v)}
+            />
+            <text x={left - 12} y={y.at(v) + 4} text-anchor="end">
+              {v > 0 ? `+${v}` : v}
+            </text>
+          </g>
+        ))}
+
+        {[0, 10, 20, 30, 40].map((v) => (
+          <g>
+            <line class="tick" x1={x.at(v)} x2={x.at(v)} y1={top} y2={bottom} />
+            <text x={x.at(v)} y={bottom + 22} text-anchor="middle">{v}</text>
+          </g>
+        ))}
+
+        {dots.map((d) => (
+          <circle
+            cx={d.cx}
+            cy={d.cy}
+            r={d.wet ? 3.4 : 3}
+            fill={d.wet ? 'var(--cyan)' : 'var(--accent)'}
+            fill-opacity={d.wet ? 0.85 : 0.45}
+          >
+            <title>{d.race + ' ' + d.season + ' · wind ' + d.wind + ' km/h · rain ' + d.rain + ' mm · ' + (d.delta > 0 ? '+' : '') + d.delta + '%'}</title>
+          </circle>
+        ))}
+
+        <path
+          d={linePath(binMarks.map((b) => [b.cx, b.cy]))}
+          fill="none"
+          stroke="var(--pink)"
+          stroke-width="3.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        {binMarks.map((b) => (
+          <g>
+            <circle cx={b.cx} cy={b.cy} r="6.5" fill="var(--pink)" stroke="#fff" stroke-width="2" />
+            <text class="annotation" x={b.cx} y={b.cy - 14} text-anchor="middle">
+              {b.median_delta_pct > 0 ? `+${b.median_delta_pct.toFixed(1)}%` : `${b.median_delta_pct.toFixed(1)}%`}
+            </text>
+          </g>
+        ))}
+
+        <text class="annotation-muted" x={left + 8} y={top - 24}>
+          pink line: median of each wind fifth · dots: one edition each
+        </text>
+        <g transform={`translate(${right - 214} ${top - 34})`}>
+          <circle cx="0" cy="0" r="3" fill="var(--accent)" fill-opacity="0.5" />
+          <text x="10" y="4" class="annotation">dry day · {dry.n} editions</text>
+          <circle cx="0" cy="18" r="3.4" fill="var(--cyan)" fill-opacity="0.9" />
+          <text x="10" y="22" class="annotation">wet day · {wet.n} editions</text>
+        </g>
+
+        <text class="axis-title" x={(left + right) / 2} y={bottom + 62} text-anchor="middle">
+          Daily maximum wind speed at the route centroid (km/h)
+        </text>
+        <text
+          class="axis-title"
+          transform={`translate(22 ${(top + bottom) / 2}) rotate(-90)`}
+          text-anchor="middle"
+        >
+          Winning speed against the race’s own median (%)
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What the weather does not explain</h2>
+      </div>
+      <div class="prose">
+        <h3>The spread inside a race is the bigger number</h3>
+        <p>
+          Half of these editions finish within {payload.median_abs_delta_pct}% of their race’s median
+          speed, and one in ten sits more than {payload.p90_abs_delta_pct}% away. Moving from the
+          calmest fifth of days to the windiest changes the median by one percentage point — less
+          than the ordinary change from one year to the next.
+        </p>
+        <h3>Rain is the same story</h3>
+        <p>
+          {wet.n} of the {n} editions had at least 1 mm of rain on the grid cell: {wetShare}% of the
+          days. Their median sits {wet.median_delta_pct >= 0 ? '+' : ''}{wet.median_delta_pct.toFixed(1)}%
+          from the race median, against {dry.median_delta_pct >= 0 ? '+' : ''}{dry.median_delta_pct.toFixed(1)}%
+          on dry days. The wind correlation is {payload.r_wind}; the temperature correlation is
+          {' '}{payload.r_temp}. Both are small and neither is a controlled effect.
+        </p>
+        <h3>What this chart cannot tell you</h3>
+        <p>
+          It cannot separate a wet race from a cautious one, a headwind from a tailwind, or the wind
+          on the climb from the wind at the start. A race with a five-edition group is noisier than
+          one with seven, and the field is different people every year. The finding is a floor: the
+          weather on the day is not where the missing seconds are.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/route-reuse/">Does a race reuse its route? →</a>
+    </div>
+  </div>
+</Base>

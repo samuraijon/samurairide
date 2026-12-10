@@ -1,0 +1,51 @@
+{
+  "id": "DT-046",
+  "path": "data/derived/race-weather.csv",
+  "recipe": "scripts/race_weather.py",
+  "inputs": [
+    {
+      "id": "DT-003",
+      "path": "data/derived/corpus.csv"
+    },
+    {
+      "id": "DT-016",
+      "path": "data/derived/route-census.csv"
+    },
+    {
+      "id": "DT-018",
+      "path": "data/derived/edition-dates.csv"
+    },
+    {
+      "id": "SRC-032",
+      "path": "https://archive-api.open-meteo.com/v1/archive"
+    }
+  ],
+  "output_sha256": "6aafc4afe52dfe42407b8137c121240cb44e44e03c72b9805fb99146c7fccaf1",
+  "rows": 1655,
+  "licence": "CC BY 4.0 (Open-Meteo; race and route tables as their own rows)",
+  "generated": "2026-12-10",
+  "rules": [
+    "one-day races only: a stage race has one result date but many stage days",
+    "a winning average outside 20-60 km/h is treated as a source error and rejected, not clipped",
+    "one request per edition: the route centroid (DT-016), the result date (DT-018), UTC",
+    "daily mean temperature, daily rain sum, daily maximum wind speed and dominant wind direction",
+    "speed_delta_pct compares an edition with the median speed of the same race name across its editions",
+    "every rejected corpus row is counted by kind in coverage.rejects"
+  ],
+  "coverage": {
+    "one_day_editions_published": 1655,
+    "unique_point_days": 1651,
+    "race_groups_with_5_or_more_editions": 67,
+    "editions_in_those_groups": 377,
+    "network_failures": 0,
+    "rejects": {
+      "stage_race": 5594,
+      "no_route": 2,
+      "no_date_row": 811,
+      "bad_date": 0,
+      "no_time": 24,
+      "no_centroid": 0,
+      "impossible_speed": 8
+    }
+  }
+}

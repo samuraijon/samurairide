@@ -1,0 +1,3082 @@
+{
+  "id": "DT-046",
+  "n_published": 1655,
+  "n_paired": 377,
+  "n_races": 67,
+  "year_min": 2017,
+  "year_max": 2023,
+  "r_wind": -0.145,
+  "r_temp": -0.045,
+  "median_abs_delta_pct": 1.85,
+  "p90_abs_delta_pct": 6.24,
+  "wind_bins": [
+    {
+      "bin": 0,
+      "lo": null,
+      "hi": 10.1,
+      "n": 78,
+      "median_delta_pct": 0.0,
+      "median_wind_kmh": 8.25
+    },
+    {
+      "bin": 1,
+      "lo": 10.1,
+      "hi": 14.1,
+      "n": 73,
+      "median_delta_pct": 0.32,
+      "median_wind_kmh": 12.6
+    },
+    {
+      "bin": 2,
+      "lo": 14.1,
+      "hi": 18.2,
+      "n": 76,
+      "median_delta_pct": 0.0,
+      "median_wind_kmh": 16.3
+    },
+    {
+      "bin": 3,
+      "lo": 18.2,
+      "hi": 23.4,
+      "n": 76,
+      "median_delta_pct": -0.68,
+      "median_wind_kmh": 20.2
+    },
+    {
+      "bin": 4,
+      "lo": 23.4,
+      "hi": null,
+      "n": 74,
+      "median_delta_pct": -0.42,
+      "median_wind_kmh": 26.5
+    }
+  ],
+  "wet": {
+    "n": 131,
+    "median_delta_pct": -0.2,
+    "median_rain_mm": 4.1
+  },
+  "dry": {
+    "n": 246,
+    "median_delta_pct": 0.0,
+    "median_rain_mm": 0.0
+  },
+  "editions": [
+    {
+      "race": "New Zealand Road National Championships - ITT",
+      "season": 2017,
+      "wind": 23.9,
+      "delta": -2.21,
+      "rain": 0.0,
+      "temp": 17.7
+    },
+    {
+      "race": "Grand Prix Cycliste la Marseillaise",
+      "season": 2017,
+      "wind": 9.5,
+      "delta": 0.73,
+      "rain": 0.0,
+      "temp": 8.9
+    },
+    {
+      "race": "Trofeo Laigueglia",
+      "season": 2017,
+      "wind": 18.5,
+      "delta": 0.08,
+      "rain": 2.1,
+      "temp": 7.8
+    },
+    {
+      "race": "Royal Bernard Drome Classic",
+      "season": 2017,
+      "wind": 11.6,
+      "delta": 0.42,
+      "rain": 0.0,
+      "temp": 6.3
+    },
+    {
+      "race": "Le Samyn",
+      "season": 2017,
+      "wind": 32.2,
+      "delta": -4.3,
+      "rain": 6.1,
+      "temp": 7.1
+    },
+    {
+      "race": "Le Samyn des Dames",
+      "season": 2017,
+      "wind": 33.7,
+      "delta": 0.0,
+      "rain": 6.3,
+      "temp": 6.7
+    },
+    {
+      "race": "Strade Bianche",
+      "season": 2017,
+      "wind": 30.8,
+      "delta": -2.94,
+      "rain": 2.4,
+      "temp": 9.7
+    },
+    {
+      "race": "GP Industria & Artigianato",
+      "season": 2017,
+      "wind": 18.6,
+      "delta": -5.3,
+      "rain": 10.3,
+      "temp": 9.5
+    },
+    {
+      "race": "Classic Loire Atlantique",
+      "season": 2017,
+      "wind": 25.8,
+      "delta": 0.39,
+      "rain": 0.0,
+      "temp": 10.1
+    },
+    {
+      "race": "Trofeo Alfredo Binda - Comune di Cittiglio",
+      "season": 2017,
+      "wind": 9.0,
+      "delta": 0.58,
+      "rain": 0.0,
+      "temp": 14.4
+    },
+    {
+      "race": "Gran Premio Miguel Indurain",
+      "season": 2017,
+      "wind": 22.8,
+      "delta": 0.7,
+      "rain": 3.3,
+      "temp": 7.5
+    },
+    {
+      "race": "Volta Limburg Classic",
+      "season": 2017,
+      "wind": 15.6,
+      "delta": 5.37,
+      "rain": 2.7,
+      "temp": 11.6
+    },
+    {
+      "race": "Scheldeprijs",
+      "season": 2017,
+      "wind": 20.1,
+      "delta": -6.24,
+      "rain": 0.0,
+      "temp": 8.8
+    },
+    {
+      "race": "Giro dell'Appennino",
+      "season": 2017,
+      "wind": 9.3,
+      "delta": -0.03,
+      "rain": 0.0,
+      "temp": 15.1
+    },
+    {
+      "race": "Tour du Finistere",
+      "season": 2017,
+      "wind": 18.0,
+      "delta": -0.12,
+      "rain": 2.3,
+      "temp": 10.1
+    },
+    {
+      "race": "Amstel Gold Race",
+      "season": 2017,
+      "wind": 23.1,
+      "delta": -3.02,
+      "rain": 3.2,
+      "temp": 7.5
+    },
+    {
+      "race": "La Fleche Wallonne",
+      "season": 2017,
+      "wind": 21.9,
+      "delta": -6.5,
+      "rain": 0.0,
+      "temp": 3.0
+    },
+    {
+      "race": "Liege - Bastogne - Liege Femmes",
+      "season": 2017,
+      "wind": 13.5,
+      "delta": -0.05,
+      "rain": 0.0,
+      "temp": 5.2
+    },
+    {
+      "race": "Tour de Romandie Prologue",
+      "season": 2017,
+      "wind": 7.9,
+      "delta": 4.5,
+      "rain": 12.3,
+      "temp": 10.5
+    },
+    {
+      "race": "La Classique Morbihan",
+      "season": 2017,
+      "wind": 16.2,
+      "delta": -2.25,
+      "rain": 0.4,
+      "temp": 21.0
+    },
+    {
+      "race": "Boucles de l'Aulne - Chateaulin",
+      "season": 2017,
+      "wind": 16.6,
+      "delta": -2.53,
+      "rain": 19.3,
+      "temp": 17.1
+    },
+    {
+      "race": "Ronde van Limburg",
+      "season": 2017,
+      "wind": 16.9,
+      "delta": -1.78,
+      "rain": 1.6,
+      "temp": 21.6
+    },
+    {
+      "race": "Rund um Koln",
+      "season": 2017,
+      "wind": 19.1,
+      "delta": -0.56,
+      "rain": 0.8,
+      "temp": 21.1
+    },
+    {
+      "race": "SPAR Flanders Diamond Tour",
+      "season": 2017,
+      "wind": 19.7,
+      "delta": 0.8,
+      "rain": 0.2,
+      "temp": 21.0
+    },
+    {
+      "race": "British Road National Championships - ITT",
+      "season": 2017,
+      "wind": 21.8,
+      "delta": -5.22,
+      "rain": 1.1,
+      "temp": 13.6
+    },
+    {
+      "race": "Belgian Road National Championships",
+      "season": 2017,
+      "wind": 26.4,
+      "delta": -3.36,
+      "rain": 0.8,
+      "temp": 19.0
+    },
+    {
+      "race": "British Road National Championships",
+      "season": 2017,
+      "wind": 18.4,
+      "delta": -3.35,
+      "rain": 0.3,
+      "temp": 11.4
+    },
+    {
+      "race": "Trofeo Matteotti",
+      "season": 2017,
+      "wind": 23.8,
+      "delta": -0.63,
+      "rain": 0.0,
+      "temp": 23.4
+    },
+    {
+      "race": "La Course by Le Tour de France",
+      "season": 2017,
+      "wind": 10.3,
+      "delta": -12.91,
+      "rain": 0.0,
+      "temp": 15.4
+    },
+    {
+      "race": "Druivenkoers - Overijse",
+      "season": 2017,
+      "wind": 21.7,
+      "delta": -7.12,
+      "rain": 0.2,
+      "temp": 20.7
+    },
+    {
+      "race": "Brussels Cycling Classic",
+      "season": 2017,
+      "wind": 17.5,
+      "delta": 0.0,
+      "rain": 0.4,
+      "temp": 13.8
+    },
+    {
+      "race": "Lotto Belgium Tour Prologue",
+      "season": 2017,
+      "wind": 24.4,
+      "delta": -1.34,
+      "rain": 1.6,
+      "temp": 18.5
+    },
+    {
+      "race": "Grand Prix Cycliste de Quebec",
+      "season": 2017,
+      "wind": 12.3,
+      "delta": 0.0,
+      "rain": 1.6,
+      "temp": 14.5
+    },
+    {
+      "race": "Grand Prix Cycliste de Montreal",
+      "season": 2017,
+      "wind": 13.4,
+      "delta": 4.78,
+      "rain": 0.0,
+      "temp": 13.1
+    },
+    {
+      "race": "Tour du Doubs",
+      "season": 2017,
+      "wind": 15.7,
+      "delta": 6.98,
+      "rain": 0.5,
+      "temp": 8.6
+    },
+    {
+      "race": "Coppa Agostoni - Giro delle Brianze",
+      "season": 2017,
+      "wind": 6.0,
+      "delta": 0.16,
+      "rain": 0.3,
+      "temp": 16.7
+    },
+    {
+      "race": "Grand Prix de Wallonie",
+      "season": 2017,
+      "wind": 43.6,
+      "delta": -6.85,
+      "rain": 5.7,
+      "temp": 13.5
+    },
+    {
+      "race": "Kampioenschap van Vlaanderen",
+      "season": 2017,
+      "wind": 17.1,
+      "delta": -0.58,
+      "rain": 0.8,
+      "temp": 11.4
+    },
+    {
+      "race": "Grand Prix d'Isbergues - Pas de Calais",
+      "season": 2017,
+      "wind": 9.4,
+      "delta": -2.68,
+      "rain": 2.4,
+      "temp": 11.2
+    },
+    {
+      "race": "Giro dell'Emilia",
+      "season": 2017,
+      "wind": 11.0,
+      "delta": 0.32,
+      "rain": 0.0,
+      "temp": 16.2
+    },
+    {
+      "race": "Giro dell'Emilia Internazionale Donne Elite",
+      "season": 2017,
+      "wind": 14.3,
+      "delta": -0.74,
+      "rain": 0.0,
+      "temp": 16.7
+    },
+    {
+      "race": "Tour de Vendee",
+      "season": 2017,
+      "wind": 18.9,
+      "delta": -3.25,
+      "rain": 8.1,
+      "temp": 17.0
+    },
+    {
+      "race": "Tre Valli Varesine",
+      "season": 2017,
+      "wind": 5.8,
+      "delta": -2.25,
+      "rain": 0.0,
+      "temp": 14.4
+    },
+    {
+      "race": "Milano - Torino",
+      "season": 2017,
+      "wind": 13.0,
+      "delta": -5.26,
+      "rain": 0.0,
+      "temp": 17.1
+    },
+    {
+      "race": "Paris - Bourges",
+      "season": 2017,
+      "wind": 21.0,
+      "delta": -5.57,
+      "rain": 0.5,
+      "temp": 13.6
+    },
+    {
+      "race": "Il Lombardia",
+      "season": 2017,
+      "wind": 14.5,
+      "delta": -1.82,
+      "rain": 0.0,
+      "temp": 13.7
+    },
+    {
+      "race": "Chrono des Nations",
+      "season": 2017,
+      "wind": 22.1,
+      "delta": -3.42,
+      "rain": 0.0,
+      "temp": 19.0
+    },
+    {
+      "race": "New Zealand Road National Championships - ITT",
+      "season": 2018,
+      "wind": 38.3,
+      "delta": -0.15,
+      "rain": 8.0,
+      "temp": 19.0
+    },
+    {
+      "race": "Grand Prix Cycliste la Marseillaise",
+      "season": 2018,
+      "wind": 7.3,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 9.3
+    },
+    {
+      "race": "Trofeo Laigueglia",
+      "season": 2018,
+      "wind": 10.5,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 4.3
+    },
+    {
+      "race": "Grand Prix Alanya",
+      "season": 2018,
+      "wind": 23.7,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 13.1
+    },
+    {
+      "race": "Royal Bernard Drome Classic",
+      "season": 2018,
+      "wind": 31.1,
+      "delta": 0.0,
+      "rain": 0.1,
+      "temp": 2.4
+    },
+    {
+      "race": "Le Samyn",
+      "season": 2018,
+      "wind": 26.6,
+      "delta": -4.23,
+      "rain": 0.0,
+      "temp": -4.0
+    },
+    {
+      "race": "Le Samyn des Dames",
+      "season": 2018,
+      "wind": 26.6,
+      "delta": -9.05,
+      "rain": 0.0,
+      "temp": -4.5
+    },
+    {
+      "race": "Trofej Umag - Umag Trophy",
+      "season": 2018,
+      "wind": 23.3,
+      "delta": -2.49,
+      "rain": 0.0,
+      "temp": -2.2
+    },
+    {
+      "race": "Strade Bianche",
+      "season": 2018,
+      "wind": 15.2,
+      "delta": -5.21,
+      "rain": 17.2,
+      "temp": 6.9
+    },
+    {
+      "race": "Trofej Porec - Porec Trophy",
+      "season": 2018,
+      "wind": 13.4,
+      "delta": -0.74,
+      "rain": 7.4,
+      "temp": 4.8
+    },
+    {
+      "race": "GP Industria & Artigianato",
+      "season": 2018,
+      "wind": 8.2,
+      "delta": 0.0,
+      "rain": 0.4,
+      "temp": 6.5
+    },
+    {
+      "race": "Classica da Arrabida - Cyclin'Portugal",
+      "season": 2018,
+      "wind": 40.0,
+      "delta": 15.24,
+      "rain": 2.3,
+      "temp": 12.4
+    },
+    {
+      "race": "Paris - Troyes",
+      "season": 2018,
+      "wind": 19.0,
+      "delta": -5.75,
+      "rain": 6.0,
+      "temp": 12.4
+    },
+    {
+      "race": "Grand Prix de Denain - Porte du Hainaut",
+      "season": 2018,
+      "wind": 24.5,
+      "delta": 2.48,
+      "rain": 0.4,
+      "temp": -0.4
+    },
+    {
+      "race": "Trofeo Alfredo Binda - Comune di Cittiglio",
+      "season": 2018,
+      "wind": 5.7,
+      "delta": -2.94,
+      "rain": 9.5,
+      "temp": 5.8
+    },
+    {
+      "race": "Classic Loire Atlantique",
+      "season": 2018,
+      "wind": 22.5,
+      "delta": 2.42,
+      "rain": 1.5,
+      "temp": 9.0
+    },
+    {
+      "race": "Gran Premio Miguel Indurain",
+      "season": 2018,
+      "wind": 29.8,
+      "delta": 1.33,
+      "rain": 1.6,
+      "temp": 6.2
+    },
+    {
+      "race": "Volta Limburg Classic",
+      "season": 2018,
+      "wind": 16.8,
+      "delta": 5.37,
+      "rain": 0.6,
+      "temp": 7.3
+    },
+    {
+      "race": "Scheldeprijs",
+      "season": 2018,
+      "wind": 31.1,
+      "delta": -1.64,
+      "rain": 3.0,
+      "temp": 10.2
+    },
+    {
+      "race": "Tour du Finistere",
+      "season": 2018,
+      "wind": 18.3,
+      "delta": 0.12,
+      "rain": 0.8,
+      "temp": 10.5
+    },
+    {
+      "race": "Amstel Gold Race",
+      "season": 2018,
+      "wind": 16.5,
+      "delta": -3.87,
+      "rain": 2.6,
+      "temp": 13.6
+    },
+    {
+      "race": "La Fleche Wallonne",
+      "season": 2018,
+      "wind": 11.8,
+      "delta": -2.47,
+      "rain": 0.0,
+      "temp": 15.1
+    },
+    {
+      "race": "Giro dell'Appennino",
+      "season": 2018,
+      "wind": 15.0,
+      "delta": 0.03,
+      "rain": 0.0,
+      "temp": 16.8
+    },
+    {
+      "race": "Tour de Romandie Prologue",
+      "season": 2018,
+      "wind": 10.1,
+      "delta": -10.11,
+      "rain": 0.0,
+      "temp": 14.1
+    },
+    {
+      "race": "Eschborn-Frankfurt",
+      "season": 2018,
+      "wind": 24.5,
+      "delta": -3.0,
+      "rain": 0.0,
+      "temp": 8.4
+    },
+    {
+      "race": "La Classique Morbihan",
+      "season": 2018,
+      "wind": 18.4,
+      "delta": 0.0,
+      "rain": 8.9,
+      "temp": 15.9
+    },
+    {
+      "race": "Boucles de l'Aulne - Chateaulin",
+      "season": 2018,
+      "wind": 15.0,
+      "delta": -3.39,
+      "rain": 3.7,
+      "temp": 16.1
+    },
+    {
+      "race": "Ronde van Limburg",
+      "season": 2018,
+      "wind": 12.8,
+      "delta": -0.53,
+      "rain": 3.8,
+      "temp": 19.6
+    },
+    {
+      "race": "Rund um Koln",
+      "season": 2018,
+      "wind": 10.9,
+      "delta": 0.0,
+      "rain": 8.2,
+      "temp": 19.6
+    },
+    {
+      "race": "SPAR Flanders Diamond Tour",
+      "season": 2018,
+      "wind": 16.3,
+      "delta": -2.78,
+      "rain": 0.1,
+      "temp": 19.9
+    },
+    {
+      "race": "Swedish Road National Championships - ITT",
+      "season": 2018,
+      "wind": 39.6,
+      "delta": 0.0,
+      "rain": 5.9,
+      "temp": 16.4
+    },
+    {
+      "race": "Belgian Road National Championships",
+      "season": 2018,
+      "wind": 18.5,
+      "delta": -1.41,
+      "rain": 0.0,
+      "temp": 14.4
+    },
+    {
+      "race": "British Road National Championships - ITT",
+      "season": 2018,
+      "wind": 10.4,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 16.6
+    },
+    {
+      "race": "British Road National Championships",
+      "season": 2018,
+      "wind": 19.1,
+      "delta": -3.67,
+      "rain": 0.0,
+      "temp": 16.5
+    },
+    {
+      "race": "Giro del Medio Brenta",
+      "season": 2018,
+      "wind": 15.7,
+      "delta": -2.36,
+      "rain": 7.2,
+      "temp": 23.2
+    },
+    {
+      "race": "La Course by Le Tour de France",
+      "season": 2018,
+      "wind": 7.9,
+      "delta": -9.68,
+      "rain": 2.2,
+      "temp": 15.2
+    },
+    {
+      "race": "Grand Prix de la ville de Perenchies",
+      "season": 2018,
+      "wind": 15.1,
+      "delta": 0.0,
+      "rain": 0.5,
+      "temp": 20.7
+    },
+    {
+      "race": "GP Kranj",
+      "season": 2018,
+      "wind": 7.5,
+      "delta": 0.4,
+      "rain": 0.0,
+      "temp": 23.9
+    },
+    {
+      "race": "Gp Capodarco Comunita Di Capodarco",
+      "season": 2018,
+      "wind": 13.0,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 23.9
+    },
+    {
+      "race": "Druivenkoers - Overijse",
+      "season": 2018,
+      "wind": 20.7,
+      "delta": -2.27,
+      "rain": 7.1,
+      "temp": 16.8
+    },
+    {
+      "race": "Brussels Cycling Classic",
+      "season": 2018,
+      "wind": 11.5,
+      "delta": 0.16,
+      "rain": 0.0,
+      "temp": 14.6
+    },
+    {
+      "race": "Lillehammer GP",
+      "season": 2018,
+      "wind": 8.3,
+      "delta": 17.27,
+      "rain": 0.0,
+      "temp": 13.1
+    },
+    {
+      "race": "Gylne Gutuer",
+      "season": 2018,
+      "wind": 12.1,
+      "delta": 2.23,
+      "rain": 0.0,
+      "temp": 14.9
+    },
+    {
+      "race": "Lotto Belgium Tour Prologue",
+      "season": 2018,
+      "wind": 23.0,
+      "delta": 0.0,
+      "rain": 3.9,
+      "temp": 18.6
+    },
+    {
+      "race": "Grand Prix Cycliste de Quebec",
+      "season": 2018,
+      "wind": 17.4,
+      "delta": -1.23,
+      "rain": 0.0,
+      "temp": 15.6
+    },
+    {
+      "race": "Grand Prix Cycliste de Montreal",
+      "season": 2018,
+      "wind": 13.1,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 11.3
+    },
+    {
+      "race": "Tour du Doubs",
+      "season": 2018,
+      "wind": 8.8,
+      "delta": 1.25,
+      "rain": 0.0,
+      "temp": 15.1
+    },
+    {
+      "race": "Grand Prix de Wallonie",
+      "season": 2018,
+      "wind": 19.6,
+      "delta": -4.7,
+      "rain": 0.1,
+      "temp": 16.7
+    },
+    {
+      "race": "Kampioenschap van Vlaanderen",
+      "season": 2018,
+      "wind": 16.5,
+      "delta": -1.99,
+      "rain": 0.0,
+      "temp": 13.0
+    },
+    {
+      "race": "Coppa Agostoni - Giro delle Brianze",
+      "season": 2018,
+      "wind": 11.2,
+      "delta": -0.16,
+      "rain": 8.2,
+      "temp": 20.1
+    },
+    {
+      "race": "Memorial Marco Pantani",
+      "season": 2018,
+      "wind": 16.1,
+      "delta": -4.18,
+      "rain": 0.0,
+      "temp": 23.8
+    },
+    {
+      "race": "Gooikse Pijl",
+      "season": 2018,
+      "wind": 20.3,
+      "delta": -4.69,
+      "rain": 21.4,
+      "temp": 11.1
+    },
+    {
+      "race": "Grand Prix d'Isbergues - Pas de Calais",
+      "season": 2018,
+      "wind": 25.3,
+      "delta": 8.68,
+      "rain": 18.4,
+      "temp": 11.0
+    },
+    {
+      "race": "Trofeo Matteotti",
+      "season": 2018,
+      "wind": 12.6,
+      "delta": 0.63,
+      "rain": 0.0,
+      "temp": 23.3
+    },
+    {
+      "race": "Paris - Bourges",
+      "season": 2018,
+      "wind": 13.6,
+      "delta": 0.03,
+      "rain": 0.0,
+      "temp": 13.6
+    },
+    {
+      "race": "Giro dell'Emilia",
+      "season": 2018,
+      "wind": 11.2,
+      "delta": 0.45,
+      "rain": 5.2,
+      "temp": 14.8
+    },
+    {
+      "race": "Giro dell'Emilia Internazionale Donne Elite",
+      "season": 2018,
+      "wind": 12.5,
+      "delta": 8.56,
+      "rain": 4.1,
+      "temp": 15.9
+    },
+    {
+      "race": "Tour de Vendee",
+      "season": 2018,
+      "wind": 31.8,
+      "delta": -5.36,
+      "rain": 5.5,
+      "temp": 15.1
+    },
+    {
+      "race": "Paris - Tours Espoirs",
+      "season": 2018,
+      "wind": 25.3,
+      "delta": 0.0,
+      "rain": 4.6,
+      "temp": 14.3
+    },
+    {
+      "race": "Tre Valli Varesine",
+      "season": 2018,
+      "wind": 7.9,
+      "delta": -1.48,
+      "rain": 0.6,
+      "temp": 16.3
+    },
+    {
+      "race": "Milano - Torino",
+      "season": 2018,
+      "wind": 16.8,
+      "delta": -4.58,
+      "rain": 5.0,
+      "temp": 17.1
+    },
+    {
+      "race": "Gran Piemonte",
+      "season": 2018,
+      "wind": 20.5,
+      "delta": -1.69,
+      "rain": 54.4,
+      "temp": 14.8
+    },
+    {
+      "race": "Il Lombardia",
+      "season": 2018,
+      "wind": 8.2,
+      "delta": 1.37,
+      "rain": 0.0,
+      "temp": 16.8
+    },
+    {
+      "race": "Chrono des Nations",
+      "season": 2018,
+      "wind": 28.9,
+      "delta": -0.67,
+      "rain": 3.6,
+      "temp": 18.5
+    },
+    {
+      "race": "Oita Urban Classic",
+      "season": 2018,
+      "wind": 6.5,
+      "delta": -0.96,
+      "rain": 0.1,
+      "temp": 17.9
+    },
+    {
+      "race": "New Zealand Road National Championships - ITT",
+      "season": 2019,
+      "wind": 26.2,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 19.0
+    },
+    {
+      "race": "Grand Prix Cycliste la Marseillaise",
+      "season": 2019,
+      "wind": 39.0,
+      "delta": -0.73,
+      "rain": 0.0,
+      "temp": 4.7
+    },
+    {
+      "race": "Grand Prix Alanya",
+      "season": 2019,
+      "wind": 10.1,
+      "delta": 13.83,
+      "rain": 1.5,
+      "temp": 7.8
+    },
+    {
+      "race": "Trofeo Laigueglia",
+      "season": 2019,
+      "wind": 6.9,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 8.5
+    },
+    {
+      "race": "Royal Bernard Drome Classic",
+      "season": 2019,
+      "wind": 10.1,
+      "delta": -2.22,
+      "rain": 0.0,
+      "temp": 9.7
+    },
+    {
+      "race": "Le Samyn",
+      "season": 2019,
+      "wind": 25.0,
+      "delta": 0.0,
+      "rain": 4.4,
+      "temp": 7.2
+    },
+    {
+      "race": "Trofej Umag - Umag Trophy",
+      "season": 2019,
+      "wind": 25.0,
+      "delta": -0.93,
+      "rain": 0.0,
+      "temp": 9.9
+    },
+    {
+      "race": "Strade Bianche",
+      "season": 2019,
+      "wind": 18.2,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 10.3
+    },
+    {
+      "race": "Trofej Porec - Porec Trophy",
+      "season": 2019,
+      "wind": 17.3,
+      "delta": 1.58,
+      "rain": 0.0,
+      "temp": 10.6
+    },
+    {
+      "race": "Classica da Arrabida - Cyclin'Portugal",
+      "season": 2019,
+      "wind": 22.5,
+      "delta": -2.07,
+      "rain": 0.0,
+      "temp": 12.9
+    },
+    {
+      "race": "Paris - Troyes",
+      "season": 2019,
+      "wind": 30.4,
+      "delta": -6.74,
+      "rain": 6.0,
+      "temp": 6.8
+    },
+    {
+      "race": "Grand Prix de Denain - Porte du Hainaut",
+      "season": 2019,
+      "wind": 16.3,
+      "delta": 5.3,
+      "rain": 0.1,
+      "temp": 7.4
+    },
+    {
+      "race": "Trofeo Alfredo Binda - Comune di Cittiglio",
+      "season": 2019,
+      "wind": 9.0,
+      "delta": -0.24,
+      "rain": 0.0,
+      "temp": 12.3
+    },
+    {
+      "race": "Classic Loire Atlantique",
+      "season": 2019,
+      "wind": 18.1,
+      "delta": -0.39,
+      "rain": 0.0,
+      "temp": 11.6
+    },
+    {
+      "race": "Gran Premio Miguel Indurain",
+      "season": 2019,
+      "wind": 25.2,
+      "delta": 2.14,
+      "rain": 0.3,
+      "temp": 7.0
+    },
+    {
+      "race": "Volta Limburg Classic",
+      "season": 2019,
+      "wind": 14.1,
+      "delta": 0.0,
+      "rain": 0.2,
+      "temp": 10.2
+    },
+    {
+      "race": "Scheldeprijs",
+      "season": 2019,
+      "wind": 25.7,
+      "delta": -1.25,
+      "rain": 0.0,
+      "temp": 7.4
+    },
+    {
+      "race": "Tour du Finistere",
+      "season": 2019,
+      "wind": 20.2,
+      "delta": -1.84,
+      "rain": 0.0,
+      "temp": 15.9
+    },
+    {
+      "race": "Amstel Gold Race",
+      "season": 2019,
+      "wind": 13.4,
+      "delta": -0.3,
+      "rain": 0.0,
+      "temp": 15.3
+    },
+    {
+      "race": "La Fleche Wallonne",
+      "season": 2019,
+      "wind": 30.4,
+      "delta": -4.67,
+      "rain": 3.9,
+      "temp": 14.9
+    },
+    {
+      "race": "Giro dell'Appennino",
+      "season": 2019,
+      "wind": 16.2,
+      "delta": 6.99,
+      "rain": 0.0,
+      "temp": 9.5
+    },
+    {
+      "race": "Tour de Romandie Prologue",
+      "season": 2019,
+      "wind": 16.4,
+      "delta": -4.5,
+      "rain": 0.0,
+      "temp": 9.6
+    },
+    {
+      "race": "Eschborn-Frankfurt",
+      "season": 2019,
+      "wind": 12.1,
+      "delta": 2.33,
+      "rain": 0.0,
+      "temp": 13.5
+    },
+    {
+      "race": "Visegrad 4 Bicycle Race - GP Slovakia",
+      "season": 2019,
+      "wind": 28.0,
+      "delta": 0.0,
+      "rain": 3.0,
+      "temp": 11.7
+    },
+    {
+      "race": "La Classique Morbihan",
+      "season": 2019,
+      "wind": 9.4,
+      "delta": -0.11,
+      "rain": 0.0,
+      "temp": 16.5
+    },
+    {
+      "race": "Boucles de l'Aulne - Chateaulin",
+      "season": 2019,
+      "wind": 18.4,
+      "delta": 0.0,
+      "rain": 5.1,
+      "temp": 15.4
+    },
+    {
+      "race": "Rund um Koln",
+      "season": 2019,
+      "wind": 18.8,
+      "delta": -0.68,
+      "rain": 0.0,
+      "temp": 22.1
+    },
+    {
+      "race": "Ronde van Limburg",
+      "season": 2019,
+      "wind": 12.6,
+      "delta": 1.36,
+      "rain": 9.8,
+      "temp": 16.7
+    },
+    {
+      "race": "SPAR Flanders Diamond Tour",
+      "season": 2019,
+      "wind": 19.3,
+      "delta": 2.23,
+      "rain": 0.8,
+      "temp": 17.0
+    },
+    {
+      "race": "Belgian Road National Championships",
+      "season": 2019,
+      "wind": 19.7,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 21.9
+    },
+    {
+      "race": "British Road National Championships",
+      "season": 2019,
+      "wind": 24.5,
+      "delta": 2.9,
+      "rain": 0.0,
+      "temp": 19.3
+    },
+    {
+      "race": "Giro del Medio Brenta",
+      "season": 2019,
+      "wind": 9.9,
+      "delta": 0.21,
+      "rain": 0.0,
+      "temp": 21.2
+    },
+    {
+      "race": "La Course by Le Tour de France",
+      "season": 2019,
+      "wind": 10.6,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 21.9
+    },
+    {
+      "race": "Grand Prix de la ville de Perenchies",
+      "season": 2019,
+      "wind": 23.1,
+      "delta": 1.05,
+      "rain": 0.0,
+      "temp": 17.7
+    },
+    {
+      "race": "GP Kranj",
+      "season": 2019,
+      "wind": 8.3,
+      "delta": -0.6,
+      "rain": 0.1,
+      "temp": 18.5
+    },
+    {
+      "race": "Oita Urban Classic",
+      "season": 2019,
+      "wind": 20.3,
+      "delta": -2.65,
+      "rain": 0.4,
+      "temp": 27.7
+    },
+    {
+      "race": "Swedish Road National Championships - ITT",
+      "season": 2019,
+      "wind": 22.7,
+      "delta": -11.53,
+      "rain": 0.2,
+      "temp": 12.6
+    },
+    {
+      "race": "Gp Capodarco Comunita Di Capodarco",
+      "season": 2019,
+      "wind": 14.8,
+      "delta": -0.24,
+      "rain": 0.0,
+      "temp": 22.8
+    },
+    {
+      "race": "Druivenkoers - Overijse",
+      "season": 2019,
+      "wind": 15.0,
+      "delta": 0.0,
+      "rain": 4.3,
+      "temp": 23.6
+    },
+    {
+      "race": "Brussels Cycling Classic",
+      "season": 2019,
+      "wind": 23.4,
+      "delta": -1.75,
+      "rain": 7.0,
+      "temp": 13.6
+    },
+    {
+      "race": "Lillehammer GP",
+      "season": 2019,
+      "wind": 17.0,
+      "delta": 14.15,
+      "rain": 2.0,
+      "temp": 10.8
+    },
+    {
+      "race": "Gylne Gutuer",
+      "season": 2019,
+      "wind": 7.7,
+      "delta": -1.45,
+      "rain": 0.0,
+      "temp": 11.1
+    },
+    {
+      "race": "Lotto Belgium Tour Prologue",
+      "season": 2019,
+      "wind": 9.4,
+      "delta": -1.69,
+      "rain": 0.0,
+      "temp": 13.7
+    },
+    {
+      "race": "Grand Prix Cycliste de Quebec",
+      "season": 2019,
+      "wind": 12.5,
+      "delta": -3.99,
+      "rain": 0.0,
+      "temp": 11.7
+    },
+    {
+      "race": "Coppa Agostoni - Giro delle Brianze",
+      "season": 2019,
+      "wind": 5.9,
+      "delta": -1.11,
+      "rain": 0.0,
+      "temp": 20.7
+    },
+    {
+      "race": "Grand Prix Cycliste de Montreal",
+      "season": 2019,
+      "wind": 21.7,
+      "delta": -4.25,
+      "rain": 1.0,
+      "temp": 15.1
+    },
+    {
+      "race": "Tour du Doubs",
+      "season": 2019,
+      "wind": 9.8,
+      "delta": -3.25,
+      "rain": 0.0,
+      "temp": 18.1
+    },
+    {
+      "race": "Grand Prix de Wallonie",
+      "season": 2019,
+      "wind": 17.9,
+      "delta": 0.7,
+      "rain": 0.0,
+      "temp": 11.0
+    },
+    {
+      "race": "Kampioenschap van Vlaanderen",
+      "season": 2019,
+      "wind": 19.4,
+      "delta": 0.58,
+      "rain": 0.0,
+      "temp": 14.0
+    },
+    {
+      "race": "Memorial Marco Pantani",
+      "season": 2019,
+      "wind": 9.6,
+      "delta": 0.02,
+      "rain": 0.0,
+      "temp": 15.2
+    },
+    {
+      "race": "Gooikse Pijl",
+      "season": 2019,
+      "wind": 24.0,
+      "delta": 2.23,
+      "rain": 4.7,
+      "temp": 19.5
+    },
+    {
+      "race": "Grand Prix d'Isbergues - Pas de Calais",
+      "season": 2019,
+      "wind": 24.2,
+      "delta": -3.64,
+      "rain": 5.5,
+      "temp": 18.1
+    },
+    {
+      "race": "Trofeo Matteotti",
+      "season": 2019,
+      "wind": 13.7,
+      "delta": -0.65,
+      "rain": 6.7,
+      "temp": 19.4
+    },
+    {
+      "race": "Giro dell'Emilia",
+      "season": 2019,
+      "wind": 8.0,
+      "delta": 0.94,
+      "rain": 0.0,
+      "temp": 15.1
+    },
+    {
+      "race": "Giro dell'Emilia Internazionale Donne Elite",
+      "season": 2019,
+      "wind": 7.4,
+      "delta": 0.74,
+      "rain": 0.0,
+      "temp": 15.6
+    },
+    {
+      "race": "Tour de Vendee",
+      "season": 2019,
+      "wind": 24.6,
+      "delta": 3.43,
+      "rain": 1.5,
+      "temp": 15.3
+    },
+    {
+      "race": "Tre Valli Varesine",
+      "season": 2019,
+      "wind": 6.8,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 13.3
+    },
+    {
+      "race": "Milano - Torino",
+      "season": 2019,
+      "wind": 7.9,
+      "delta": -0.84,
+      "rain": 2.3,
+      "temp": 13.4
+    },
+    {
+      "race": "Gran Piemonte",
+      "season": 2019,
+      "wind": 9.3,
+      "delta": -5.96,
+      "rain": 0.0,
+      "temp": 12.8
+    },
+    {
+      "race": "Paris - Bourges",
+      "season": 2019,
+      "wind": 22.6,
+      "delta": -7.47,
+      "rain": 0.5,
+      "temp": 13.1
+    },
+    {
+      "race": "Il Lombardia",
+      "season": 2019,
+      "wind": 6.2,
+      "delta": 2.76,
+      "rain": 0.0,
+      "temp": 14.5
+    },
+    {
+      "race": "Paris - Tours Espoirs",
+      "season": 2019,
+      "wind": 33.9,
+      "delta": -16.57,
+      "rain": 0.3,
+      "temp": 18.7
+    },
+    {
+      "race": "Chrono des Nations",
+      "season": 2019,
+      "wind": 19.3,
+      "delta": -2.16,
+      "rain": 9.6,
+      "temp": 11.6
+    },
+    {
+      "race": "Grand Prix Cycliste la Marseillaise",
+      "season": 2020,
+      "wind": 17.8,
+      "delta": -2.91,
+      "rain": 0.4,
+      "temp": 12.3
+    },
+    {
+      "race": "Grand Prix Alanya",
+      "season": 2020,
+      "wind": 8.2,
+      "delta": 18.57,
+      "rain": 8.3,
+      "temp": 10.9
+    },
+    {
+      "race": "New Zealand Road National Championships - ITT",
+      "season": 2020,
+      "wind": 25.5,
+      "delta": 4.03,
+      "rain": 0.0,
+      "temp": 21.7
+    },
+    {
+      "race": "Trofeo Laigueglia",
+      "season": 2020,
+      "wind": 8.9,
+      "delta": -0.36,
+      "rain": 0.5,
+      "temp": 7.9
+    },
+    {
+      "race": "Royal Bernard Drome Classic",
+      "season": 2020,
+      "wind": 23.4,
+      "delta": -5.65,
+      "rain": 2.4,
+      "temp": 9.6
+    },
+    {
+      "race": "Le Samyn",
+      "season": 2020,
+      "wind": 20.9,
+      "delta": -1.25,
+      "rain": 2.7,
+      "temp": 4.1
+    },
+    {
+      "race": "Le Samyn des Dames",
+      "season": 2020,
+      "wind": 21.4,
+      "delta": -3.02,
+      "rain": 3.0,
+      "temp": 3.9
+    },
+    {
+      "race": "Trofej Umag - Umag Trophy",
+      "season": 2020,
+      "wind": 24.6,
+      "delta": 0.93,
+      "rain": 1.3,
+      "temp": 8.3
+    },
+    {
+      "race": "Trofej Porec - Porec Trophy",
+      "season": 2020,
+      "wind": 18.0,
+      "delta": -3.11,
+      "rain": 0.0,
+      "temp": 6.8
+    },
+    {
+      "race": "Swedish Road National Championships - ITT",
+      "season": 2020,
+      "wind": 18.6,
+      "delta": 1.57,
+      "rain": 0.0,
+      "temp": 14.2
+    },
+    {
+      "race": "GP Kranj",
+      "season": 2020,
+      "wind": 7.3,
+      "delta": -0.34,
+      "rain": 0.1,
+      "temp": 20.3
+    },
+    {
+      "race": "Strade Bianche",
+      "season": 2020,
+      "wind": 17.6,
+      "delta": -3.91,
+      "rain": 0.0,
+      "temp": 30.3
+    },
+    {
+      "race": "Milano - Torino",
+      "season": 2020,
+      "wind": 11.2,
+      "delta": 5.21,
+      "rain": 0.0,
+      "temp": 22.3
+    },
+    {
+      "race": "Gran Piemonte",
+      "season": 2020,
+      "wind": 13.8,
+      "delta": -10.03,
+      "rain": 1.1,
+      "temp": 26.8
+    },
+    {
+      "race": "Il Lombardia",
+      "season": 2020,
+      "wind": 7.0,
+      "delta": 3.56,
+      "rain": 0.0,
+      "temp": 24.7
+    },
+    {
+      "race": "Giro dell'Emilia",
+      "season": 2020,
+      "wind": 11.9,
+      "delta": -0.82,
+      "rain": 1.8,
+      "temp": 23.8
+    },
+    {
+      "race": "Giro dell'Emilia Internazionale Donne Elite",
+      "season": 2020,
+      "wind": 15.6,
+      "delta": -0.86,
+      "rain": 2.3,
+      "temp": 25.1
+    },
+    {
+      "race": "Druivenkoers - Overijse",
+      "season": 2020,
+      "wind": 17.8,
+      "delta": -0.68,
+      "rain": 1.1,
+      "temp": 14.7
+    },
+    {
+      "race": "La Course by Le Tour de France",
+      "season": 2020,
+      "wind": 9.4,
+      "delta": 8.82,
+      "rain": 0.1,
+      "temp": 21.4
+    },
+    {
+      "race": "Trofeo Matteotti",
+      "season": 2020,
+      "wind": 23.5,
+      "delta": -4.55,
+      "rain": 0.0,
+      "temp": 29.5
+    },
+    {
+      "race": "Brussels Cycling Classic",
+      "season": 2020,
+      "wind": 26.3,
+      "delta": -2.6,
+      "rain": 2.9,
+      "temp": 14.4
+    },
+    {
+      "race": "Memorial Marco Pantani",
+      "season": 2020,
+      "wind": 29.1,
+      "delta": -4.88,
+      "rain": 5.8,
+      "temp": 24.6
+    },
+    {
+      "race": "Gylne Gutuer",
+      "season": 2020,
+      "wind": 14.8,
+      "delta": 3.88,
+      "rain": 0.1,
+      "temp": 11.6
+    },
+    {
+      "race": "Giro dell'Appennino",
+      "season": 2020,
+      "wind": 10.1,
+      "delta": 4.63,
+      "rain": 0.0,
+      "temp": 17.4
+    },
+    {
+      "race": "Gooikse Pijl",
+      "season": 2020,
+      "wind": 13.1,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 18.5
+    },
+    {
+      "race": "Grand Prix d'Isbergues - Pas de Calais",
+      "season": 2020,
+      "wind": 15.1,
+      "delta": 0.95,
+      "rain": 1.0,
+      "temp": 18.2
+    },
+    {
+      "race": "Belgian Road National Championships",
+      "season": 2020,
+      "wind": 8.4,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 15.7
+    },
+    {
+      "race": "La Fleche Wallonne",
+      "season": 2020,
+      "wind": 16.8,
+      "delta": 0.0,
+      "rain": 0.5,
+      "temp": 14.7
+    },
+    {
+      "race": "Liege - Bastogne - Liege Femmes",
+      "season": 2020,
+      "wind": 33.8,
+      "delta": 5.11,
+      "rain": 6.1,
+      "temp": 8.8
+    },
+    {
+      "race": "Visegrad 4 Bicycle Race - GP Slovakia",
+      "season": 2020,
+      "wind": 23.7,
+      "delta": 6.45,
+      "rain": 2.6,
+      "temp": 14.0
+    },
+    {
+      "race": "Scheldeprijs",
+      "season": 2020,
+      "wind": 17.4,
+      "delta": 6.48,
+      "rain": 0.0,
+      "temp": 9.0
+    },
+    {
+      "race": "Grand Prix Cycliste la Marseillaise",
+      "season": 2021,
+      "wind": 25.0,
+      "delta": 0.34,
+      "rain": 0.0,
+      "temp": 9.3
+    },
+    {
+      "race": "Grand Prix Alanya",
+      "season": 2021,
+      "wind": 5.5,
+      "delta": -10.49,
+      "rain": 0.0,
+      "temp": 12.3
+    },
+    {
+      "race": "New Zealand Road National Championships - ITT",
+      "season": 2021,
+      "wind": 19.7,
+      "delta": 2.55,
+      "rain": 0.0,
+      "temp": 16.5
+    },
+    {
+      "race": "Royal Bernard Drome Classic",
+      "season": 2021,
+      "wind": 15.5,
+      "delta": 0.57,
+      "rain": 0.0,
+      "temp": 8.4
+    },
+    {
+      "race": "Le Samyn",
+      "season": 2021,
+      "wind": 9.5,
+      "delta": 4.3,
+      "rain": 0.0,
+      "temp": 8.0
+    },
+    {
+      "race": "Trofej Umag - Umag Trophy",
+      "season": 2021,
+      "wind": 8.5,
+      "delta": 2.61,
+      "rain": 0.0,
+      "temp": 7.6
+    },
+    {
+      "race": "Trofeo Laigueglia",
+      "season": 2021,
+      "wind": 7.5,
+      "delta": 4.13,
+      "rain": 0.0,
+      "temp": 9.0
+    },
+    {
+      "race": "Strade Bianche",
+      "season": 2021,
+      "wind": 21.3,
+      "delta": 2.42,
+      "rain": 0.6,
+      "temp": 8.1
+    },
+    {
+      "race": "GP Industria & Artigianato",
+      "season": 2021,
+      "wind": 14.1,
+      "delta": 1.1,
+      "rain": 0.0,
+      "temp": 7.8
+    },
+    {
+      "race": "Trofej Porec - Porec Trophy",
+      "season": 2021,
+      "wind": 11.1,
+      "delta": 1.08,
+      "rain": 0.0,
+      "temp": 3.3
+    },
+    {
+      "race": "Paris - Troyes",
+      "season": 2021,
+      "wind": 32.4,
+      "delta": 0.0,
+      "rain": 1.9,
+      "temp": 5.1
+    },
+    {
+      "race": "Trofeo Alfredo Binda - Comune di Cittiglio",
+      "season": 2021,
+      "wind": 15.0,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 5.0
+    },
+    {
+      "race": "Gran Premio Miguel Indurain",
+      "season": 2021,
+      "wind": 23.1,
+      "delta": -1.01,
+      "rain": 0.0,
+      "temp": 10.9
+    },
+    {
+      "race": "Scheldeprijs",
+      "season": 2021,
+      "wind": 30.4,
+      "delta": 2.86,
+      "rain": 7.5,
+      "temp": 3.3
+    },
+    {
+      "race": "Amstel Gold Race",
+      "season": 2021,
+      "wind": 10.1,
+      "delta": 3.58,
+      "rain": 0.0,
+      "temp": 8.8
+    },
+    {
+      "race": "La Fleche Wallonne",
+      "season": 2021,
+      "wind": 19.2,
+      "delta": 0.89,
+      "rain": 0.0,
+      "temp": 9.9
+    },
+    {
+      "race": "Liege - Bastogne - Liege Femmes",
+      "season": 2021,
+      "wind": 19.3,
+      "delta": -1.88,
+      "rain": 0.0,
+      "temp": 5.0
+    },
+    {
+      "race": "Tour de Romandie Prologue",
+      "season": 2021,
+      "wind": 12.5,
+      "delta": -8.78,
+      "rain": 0.0,
+      "temp": 12.1
+    },
+    {
+      "race": "Classica da Arrabida - Cyclin'Portugal",
+      "season": 2021,
+      "wind": 22.9,
+      "delta": -1.79,
+      "rain": 0.0,
+      "temp": 13.6
+    },
+    {
+      "race": "Tour du Finistere",
+      "season": 2021,
+      "wind": 24.2,
+      "delta": -3.7,
+      "rain": 7.5,
+      "temp": 9.9
+    },
+    {
+      "race": "SPAR Flanders Diamond Tour",
+      "season": 2021,
+      "wind": 9.7,
+      "delta": 1.89,
+      "rain": 0.0,
+      "temp": 17.7
+    },
+    {
+      "race": "Belgian Road National Championships",
+      "season": 2021,
+      "wind": 18.3,
+      "delta": 1.86,
+      "rain": 4.8,
+      "temp": 18.3
+    },
+    {
+      "race": "Lotto Belgium Tour Prologue",
+      "season": 2021,
+      "wind": 24.8,
+      "delta": 5.39,
+      "rain": 28.9,
+      "temp": 13.1
+    },
+    {
+      "race": "Giro dell'Appennino",
+      "season": 2021,
+      "wind": 23.9,
+      "delta": -0.68,
+      "rain": 0.0,
+      "temp": 18.2
+    },
+    {
+      "race": "La Course by Le Tour de France",
+      "season": 2021,
+      "wind": 16.1,
+      "delta": 1.86,
+      "rain": 4.8,
+      "temp": 12.5
+    },
+    {
+      "race": "Giro del Medio Brenta",
+      "season": 2021,
+      "wind": 7.4,
+      "delta": 0.14,
+      "rain": 17.0,
+      "temp": 20.6
+    },
+    {
+      "race": "Visegrad 4 Bicycle Race - GP Slovakia",
+      "season": 2021,
+      "wind": 11.7,
+      "delta": 3.44,
+      "rain": 13.8,
+      "temp": 20.5
+    },
+    {
+      "race": "GP Kranj",
+      "season": 2021,
+      "wind": 16.7,
+      "delta": 1.15,
+      "rain": 0.8,
+      "temp": 22.8
+    },
+    {
+      "race": "Grand Prix de la ville de Perenchies",
+      "season": 2021,
+      "wind": 17.0,
+      "delta": -0.75,
+      "rain": 9.7,
+      "temp": 18.5
+    },
+    {
+      "race": "Swedish Road National Championships - ITT",
+      "season": 2021,
+      "wind": 13.2,
+      "delta": 1.12,
+      "rain": 0.1,
+      "temp": 15.8
+    },
+    {
+      "race": "Gp Capodarco Comunita Di Capodarco",
+      "season": 2021,
+      "wind": 17.5,
+      "delta": -2.47,
+      "rain": 0.0,
+      "temp": 29.9
+    },
+    {
+      "race": "Druivenkoers - Overijse",
+      "season": 2021,
+      "wind": 20.6,
+      "delta": 5.55,
+      "rain": 1.9,
+      "temp": 15.5
+    },
+    {
+      "race": "Brussels Cycling Classic",
+      "season": 2021,
+      "wind": 19.4,
+      "delta": 5.24,
+      "rain": 0.7,
+      "temp": 15.8
+    },
+    {
+      "race": "Tour du Doubs",
+      "season": 2021,
+      "wind": 10.0,
+      "delta": -1.25,
+      "rain": 1.5,
+      "temp": 16.1
+    },
+    {
+      "race": "Grand Prix de Wallonie",
+      "season": 2021,
+      "wind": 17.1,
+      "delta": 1.53,
+      "rain": 10.4,
+      "temp": 17.3
+    },
+    {
+      "race": "Kampioenschap van Vlaanderen",
+      "season": 2021,
+      "wind": 10.5,
+      "delta": 3.61,
+      "rain": 0.2,
+      "temp": 16.0
+    },
+    {
+      "race": "Memorial Marco Pantani",
+      "season": 2021,
+      "wind": 10.1,
+      "delta": 0.0,
+      "rain": 4.9,
+      "temp": 21.3
+    },
+    {
+      "race": "Eschborn-Frankfurt",
+      "season": 2021,
+      "wind": 14.2,
+      "delta": 0.1,
+      "rain": 0.0,
+      "temp": 14.0
+    },
+    {
+      "race": "Gooikse Pijl",
+      "season": 2021,
+      "wind": 10.8,
+      "delta": 3.35,
+      "rain": 0.3,
+      "temp": 16.6
+    },
+    {
+      "race": "Grand Prix d'Isbergues - Pas de Calais",
+      "season": 2021,
+      "wind": 8.5,
+      "delta": 2.82,
+      "rain": 0.7,
+      "temp": 16.6
+    },
+    {
+      "race": "Trofeo Matteotti",
+      "season": 2021,
+      "wind": 26.2,
+      "delta": 1.54,
+      "rain": 0.0,
+      "temp": 23.2
+    },
+    {
+      "race": "Grand Prix de Denain - Porte du Hainaut",
+      "season": 2021,
+      "wind": 14.3,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 12.9
+    },
+    {
+      "race": "Classic Loire Atlantique",
+      "season": 2021,
+      "wind": 42.6,
+      "delta": -2.4,
+      "rain": 53.0,
+      "temp": 15.8
+    },
+    {
+      "race": "Giro dell'Emilia",
+      "season": 2021,
+      "wind": 11.1,
+      "delta": -2.08,
+      "rain": 0.0,
+      "temp": 15.8
+    },
+    {
+      "race": "Giro dell'Emilia Internazionale Donne Elite",
+      "season": 2021,
+      "wind": 13.4,
+      "delta": -3.67,
+      "rain": 0.0,
+      "temp": 17.7
+    },
+    {
+      "race": "Lillehammer GP",
+      "season": 2021,
+      "wind": 14.4,
+      "delta": -2.06,
+      "rain": 11.3,
+      "temp": 8.0
+    },
+    {
+      "race": "Gylne Gutuer",
+      "season": 2021,
+      "wind": 23.3,
+      "delta": -10.96,
+      "rain": 22.1,
+      "temp": 11.2
+    },
+    {
+      "race": "Milano - Torino",
+      "season": 2021,
+      "wind": 12.8,
+      "delta": 0.27,
+      "rain": 0.0,
+      "temp": 14.1
+    },
+    {
+      "race": "Gran Piemonte",
+      "season": 2021,
+      "wind": 8.1,
+      "delta": 4.51,
+      "rain": 0.0,
+      "temp": 13.6
+    },
+    {
+      "race": "Paris - Bourges",
+      "season": 2021,
+      "wind": 12.5,
+      "delta": 2.05,
+      "rain": 0.3,
+      "temp": 10.4
+    },
+    {
+      "race": "Il Lombardia",
+      "season": 2021,
+      "wind": 6.2,
+      "delta": -1.37,
+      "rain": 0.7,
+      "temp": 11.4
+    },
+    {
+      "race": "Tour de Vendee",
+      "season": 2021,
+      "wind": 17.9,
+      "delta": -0.55,
+      "rain": 0.0,
+      "temp": 13.9
+    },
+    {
+      "race": "Oita Urban Classic",
+      "season": 2021,
+      "wind": 15.8,
+      "delta": 0.0,
+      "rain": 1.3,
+      "temp": 24.7
+    },
+    {
+      "race": "Paris - Tours Espoirs",
+      "season": 2021,
+      "wind": 14.1,
+      "delta": 1.07,
+      "rain": 0.0,
+      "temp": 11.8
+    },
+    {
+      "race": "Coppa Agostoni - Giro delle Brianze",
+      "season": 2021,
+      "wind": 6.3,
+      "delta": 2.17,
+      "rain": 0.0,
+      "temp": 11.4
+    },
+    {
+      "race": "British Road National Championships - ITT",
+      "season": 2021,
+      "wind": 26.6,
+      "delta": -2.31,
+      "rain": 0.0,
+      "temp": 12.0
+    },
+    {
+      "race": "La Classique Morbihan",
+      "season": 2021,
+      "wind": 10.7,
+      "delta": 6.12,
+      "rain": 0.0,
+      "temp": 11.3
+    },
+    {
+      "race": "Boucles de l'Aulne - Chateaulin",
+      "season": 2021,
+      "wind": 15.8,
+      "delta": 1.16,
+      "rain": 0.0,
+      "temp": 13.5
+    },
+    {
+      "race": "British Road National Championships",
+      "season": 2021,
+      "wind": 20.9,
+      "delta": 0.0,
+      "rain": 0.9,
+      "temp": 13.0
+    },
+    {
+      "race": "Chrono des Nations",
+      "season": 2021,
+      "wind": 12.6,
+      "delta": 0.67,
+      "rain": 0.0,
+      "temp": 12.7
+    },
+    {
+      "race": "Grand Prix Alanya",
+      "season": 2022,
+      "wind": 14.0,
+      "delta": -7.26,
+      "rain": 0.0,
+      "temp": 7.1
+    },
+    {
+      "race": "Le Samyn",
+      "season": 2022,
+      "wind": 10.8,
+      "delta": 0.19,
+      "rain": 0.4,
+      "temp": 5.3
+    },
+    {
+      "race": "Le Samyn des Dames",
+      "season": 2022,
+      "wind": 14.4,
+      "delta": 2.59,
+      "rain": 0.7,
+      "temp": 5.3
+    },
+    {
+      "race": "Trofej Umag - Umag Trophy",
+      "season": 2022,
+      "wind": 9.6,
+      "delta": 5.62,
+      "rain": 0.0,
+      "temp": 4.3
+    },
+    {
+      "race": "Trofeo Laigueglia",
+      "season": 2022,
+      "wind": 14.1,
+      "delta": 2.3,
+      "rain": 0.0,
+      "temp": 5.3
+    },
+    {
+      "race": "Strade Bianche",
+      "season": 2022,
+      "wind": 25.0,
+      "delta": 0.13,
+      "rain": 0.0,
+      "temp": 3.6
+    },
+    {
+      "race": "Trofej Porec - Porec Trophy",
+      "season": 2022,
+      "wind": 20.4,
+      "delta": -2.97,
+      "rain": 0.0,
+      "temp": 3.9
+    },
+    {
+      "race": "Classica da Arrabida - Cyclin'Portugal",
+      "season": 2022,
+      "wind": 15.3,
+      "delta": 4.83,
+      "rain": 1.1,
+      "temp": 11.8
+    },
+    {
+      "race": "Milano - Torino",
+      "season": 2022,
+      "wind": 8.7,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 10.6
+    },
+    {
+      "race": "Grand Prix de Denain - Porte du Hainaut",
+      "season": 2022,
+      "wind": 20.2,
+      "delta": -0.82,
+      "rain": 0.2,
+      "temp": 8.2
+    },
+    {
+      "race": "Classic Loire Atlantique",
+      "season": 2022,
+      "wind": 23.0,
+      "delta": 2.66,
+      "rain": 0.1,
+      "temp": 11.7
+    },
+    {
+      "race": "Trofeo Alfredo Binda - Comune di Cittiglio",
+      "season": 2022,
+      "wind": 6.4,
+      "delta": 3.22,
+      "rain": 0.0,
+      "temp": 7.6
+    },
+    {
+      "race": "GP Industria & Artigianato",
+      "season": 2022,
+      "wind": 18.7,
+      "delta": -0.68,
+      "rain": 0.0,
+      "temp": 14.8
+    },
+    {
+      "race": "Gran Premio Miguel Indurain",
+      "season": 2022,
+      "wind": 23.6,
+      "delta": -2.36,
+      "rain": 1.1,
+      "temp": 3.3
+    },
+    {
+      "race": "Volta Limburg Classic",
+      "season": 2022,
+      "wind": 26.3,
+      "delta": -3.17,
+      "rain": 1.8,
+      "temp": 1.6
+    },
+    {
+      "race": "Scheldeprijs",
+      "season": 2022,
+      "wind": 35.7,
+      "delta": 4.43,
+      "rain": 2.2,
+      "temp": 9.7
+    },
+    {
+      "race": "Amstel Gold Race",
+      "season": 2022,
+      "wind": 9.7,
+      "delta": 0.3,
+      "rain": 0.0,
+      "temp": 5.5
+    },
+    {
+      "race": "La Fleche Wallonne",
+      "season": 2022,
+      "wind": 18.7,
+      "delta": 3.99,
+      "rain": 0.0,
+      "temp": 10.7
+    },
+    {
+      "race": "Liege - Bastogne - Liege Femmes",
+      "season": 2022,
+      "wind": 18.4,
+      "delta": 0.0,
+      "rain": 0.9,
+      "temp": 10.2
+    },
+    {
+      "race": "Tour de Romandie Prologue",
+      "season": 2022,
+      "wind": 14.4,
+      "delta": 8.49,
+      "rain": 2.5,
+      "temp": 9.3
+    },
+    {
+      "race": "Eschborn-Frankfurt",
+      "season": 2022,
+      "wind": 12.4,
+      "delta": -1.43,
+      "rain": 0.7,
+      "temp": 11.5
+    },
+    {
+      "race": "La Classique Morbihan",
+      "season": 2022,
+      "wind": 14.7,
+      "delta": 5.62,
+      "rain": 0.0,
+      "temp": 13.3
+    },
+    {
+      "race": "Tour du Finistere",
+      "season": 2022,
+      "wind": 13.5,
+      "delta": 4.27,
+      "rain": 0.0,
+      "temp": 15.5
+    },
+    {
+      "race": "Boucles de l'Aulne - Chateaulin",
+      "season": 2022,
+      "wind": 15.4,
+      "delta": 3.24,
+      "rain": 2.1,
+      "temp": 16.5
+    },
+    {
+      "race": "Rund um Koln",
+      "season": 2022,
+      "wind": 17.9,
+      "delta": 3.95,
+      "rain": 0.0,
+      "temp": 16.3
+    },
+    {
+      "race": "Giro dell'Appennino",
+      "season": 2022,
+      "wind": 13.2,
+      "delta": -2.65,
+      "rain": 0.0,
+      "temp": 18.9
+    },
+    {
+      "race": "Brussels Cycling Classic",
+      "season": 2022,
+      "wind": 18.0,
+      "delta": -1.36,
+      "rain": 13.3,
+      "temp": 17.4
+    },
+    {
+      "race": "Paris - Troyes",
+      "season": 2022,
+      "wind": 19.3,
+      "delta": 2.36,
+      "rain": 0.4,
+      "temp": 16.5
+    },
+    {
+      "race": "Ronde van Limburg",
+      "season": 2022,
+      "wind": 25.3,
+      "delta": 0.0,
+      "rain": 0.2,
+      "temp": 15.7
+    },
+    {
+      "race": "SPAR Flanders Diamond Tour",
+      "season": 2022,
+      "wind": 18.6,
+      "delta": -2.55,
+      "rain": 0.0,
+      "temp": 15.8
+    },
+    {
+      "race": "British Road National Championships - ITT",
+      "season": 2022,
+      "wind": 14.0,
+      "delta": 6.83,
+      "rain": 1.9,
+      "temp": 17.1
+    },
+    {
+      "race": "Swedish Road National Championships - ITT",
+      "season": 2022,
+      "wind": 17.2,
+      "delta": -10.14,
+      "rain": 0.8,
+      "temp": 19.6
+    },
+    {
+      "race": "British Road National Championships",
+      "season": 2022,
+      "wind": 40.3,
+      "delta": 0.04,
+      "rain": 15.3,
+      "temp": 12.3
+    },
+    {
+      "race": "Lotto Belgium Tour Prologue",
+      "season": 2022,
+      "wind": 10.3,
+      "delta": 5.79,
+      "rain": 0.0,
+      "temp": 17.1
+    },
+    {
+      "race": "Giro del Medio Brenta",
+      "season": 2022,
+      "wind": 8.3,
+      "delta": -5.66,
+      "rain": 0.2,
+      "temp": 26.8
+    },
+    {
+      "race": "GP Kranj",
+      "season": 2022,
+      "wind": 11.6,
+      "delta": 0.34,
+      "rain": 2.2,
+      "temp": 25.6
+    },
+    {
+      "race": "Grand Prix de la ville de Perenchies",
+      "season": 2022,
+      "wind": 18.6,
+      "delta": -1.76,
+      "rain": 0.0,
+      "temp": 22.3
+    },
+    {
+      "race": "Visegrad 4 Bicycle Race - GP Slovakia",
+      "season": 2022,
+      "wind": 16.6,
+      "delta": -12.41,
+      "rain": 0.0,
+      "temp": 22.6
+    },
+    {
+      "race": "Gp Capodarco Comunita Di Capodarco",
+      "season": 2022,
+      "wind": 14.0,
+      "delta": 1.82,
+      "rain": 0.0,
+      "temp": 25.8
+    },
+    {
+      "race": "Druivenkoers - Overijse",
+      "season": 2022,
+      "wind": 9.4,
+      "delta": 2.09,
+      "rain": 0.0,
+      "temp": 24.1
+    },
+    {
+      "race": "Lillehammer GP",
+      "season": 2022,
+      "wind": 9.5,
+      "delta": -1.32,
+      "rain": 2.1,
+      "temp": 10.0
+    },
+    {
+      "race": "Gylne Gutuer",
+      "season": 2022,
+      "wind": 12.1,
+      "delta": -5.09,
+      "rain": 2.0,
+      "temp": 11.7
+    },
+    {
+      "race": "Tour du Doubs",
+      "season": 2022,
+      "wind": 13.4,
+      "delta": 1.27,
+      "rain": 1.7,
+      "temp": 17.6
+    },
+    {
+      "race": "Grand Prix Cycliste de Quebec",
+      "season": 2022,
+      "wind": 10.8,
+      "delta": 4.09,
+      "rain": 0.0,
+      "temp": 18.4
+    },
+    {
+      "race": "Grand Prix Cycliste de Montreal",
+      "season": 2022,
+      "wind": 9.7,
+      "delta": -0.29,
+      "rain": 0.0,
+      "temp": 21.0
+    },
+    {
+      "race": "Grand Prix de Wallonie",
+      "season": 2022,
+      "wind": 14.2,
+      "delta": -0.7,
+      "rain": 15.1,
+      "temp": 16.8
+    },
+    {
+      "race": "Kampioenschap van Vlaanderen",
+      "season": 2022,
+      "wind": 27.5,
+      "delta": -0.91,
+      "rain": 4.5,
+      "temp": 12.5
+    },
+    {
+      "race": "Gooikse Pijl",
+      "season": 2022,
+      "wind": 27.4,
+      "delta": -2.78,
+      "rain": 2.5,
+      "temp": 12.3
+    },
+    {
+      "race": "Grand Prix d'Isbergues - Pas de Calais",
+      "season": 2022,
+      "wind": 24.1,
+      "delta": -0.95,
+      "rain": 0.0,
+      "temp": 12.4
+    },
+    {
+      "race": "Coppa Agostoni - Giro delle Brianze",
+      "season": 2022,
+      "wind": 9.1,
+      "delta": -4.27,
+      "rain": 10.5,
+      "temp": 13.3
+    },
+    {
+      "race": "Giro dell'Emilia",
+      "season": 2022,
+      "wind": 13.0,
+      "delta": -0.32,
+      "rain": 0.1,
+      "temp": 16.7
+    },
+    {
+      "race": "Giro dell'Emilia Internazionale Donne Elite",
+      "season": 2022,
+      "wind": 13.1,
+      "delta": 2.09,
+      "rain": 0.1,
+      "temp": 16.8
+    },
+    {
+      "race": "Oita Urban Classic",
+      "season": 2022,
+      "wind": 14.1,
+      "delta": 1.31,
+      "rain": 0.0,
+      "temp": 22.0
+    },
+    {
+      "race": "Tour de Vendee",
+      "season": 2022,
+      "wind": 27.2,
+      "delta": 0.92,
+      "rain": 3.3,
+      "temp": 17.3
+    },
+    {
+      "race": "Tre Valli Varesine",
+      "season": 2022,
+      "wind": 6.6,
+      "delta": 0.31,
+      "rain": 0.0,
+      "temp": 17.1
+    },
+    {
+      "race": "Gran Piemonte",
+      "season": 2022,
+      "wind": 7.2,
+      "delta": 1.69,
+      "rain": 0.0,
+      "temp": 17.6
+    },
+    {
+      "race": "Paris - Bourges",
+      "season": 2022,
+      "wind": 13.7,
+      "delta": 2.16,
+      "rain": 0.1,
+      "temp": 12.8
+    },
+    {
+      "race": "Il Lombardia",
+      "season": 2022,
+      "wind": 8.1,
+      "delta": -0.82,
+      "rain": 0.4,
+      "temp": 15.3
+    },
+    {
+      "race": "Paris - Tours Espoirs",
+      "season": 2022,
+      "wind": 16.4,
+      "delta": -2.23,
+      "rain": 0.0,
+      "temp": 12.8
+    },
+    {
+      "race": "Chrono des Nations",
+      "season": 2022,
+      "wind": 22.1,
+      "delta": 1.18,
+      "rain": 3.4,
+      "temp": 17.3
+    },
+    {
+      "race": "Le Samyn",
+      "season": 2023,
+      "wind": 22.9,
+      "delta": 0.28,
+      "rain": 0.0,
+      "temp": 0.4
+    },
+    {
+      "race": "Le Samyn des Dames",
+      "season": 2023,
+      "wind": 23.2,
+      "delta": 0.37,
+      "rain": 0.0,
+      "temp": 0.2
+    },
+    {
+      "race": "Trofej Umag - Umag Trophy",
+      "season": 2023,
+      "wind": 38.8,
+      "delta": -4.22,
+      "rain": 1.8,
+      "temp": 6.3
+    },
+    {
+      "race": "Trofeo Laigueglia",
+      "season": 2023,
+      "wind": 32.2,
+      "delta": -0.2,
+      "rain": 9.9,
+      "temp": 6.0
+    },
+    {
+      "race": "Strade Bianche",
+      "season": 2023,
+      "wind": 13.3,
+      "delta": 5.94,
+      "rain": 0.0,
+      "temp": 7.4
+    },
+    {
+      "race": "Trofej Porec - Porec Trophy",
+      "season": 2023,
+      "wind": 14.8,
+      "delta": 0.74,
+      "rain": 0.0,
+      "temp": 6.9
+    },
+    {
+      "race": "Milano - Torino",
+      "season": 2023,
+      "wind": 14.1,
+      "delta": 10.79,
+      "rain": 0.0,
+      "temp": 8.4
+    },
+    {
+      "race": "Grand Prix de Denain - Porte du Hainaut",
+      "season": 2023,
+      "wind": 26.1,
+      "delta": -1.08,
+      "rain": 0.8,
+      "temp": 9.2
+    },
+    {
+      "race": "Classic Loire Atlantique",
+      "season": 2023,
+      "wind": 28.6,
+      "delta": -1.63,
+      "rain": 8.1,
+      "temp": 11.0
+    },
+    {
+      "race": "Classica da Arrabida - Cyclin'Portugal",
+      "season": 2023,
+      "wind": 17.7,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 13.5
+    },
+    {
+      "race": "GP Industria & Artigianato",
+      "season": 2023,
+      "wind": 20.7,
+      "delta": 3.38,
+      "rain": 8.7,
+      "temp": 13.5
+    },
+    {
+      "race": "Gran Premio Miguel Indurain",
+      "season": 2023,
+      "wind": 29.0,
+      "delta": -0.7,
+      "rain": 5.1,
+      "temp": 10.0
+    },
+    {
+      "race": "Volta Limburg Classic",
+      "season": 2023,
+      "wind": 29.8,
+      "delta": -1.89,
+      "rain": 9.6,
+      "temp": 8.7
+    },
+    {
+      "race": "Scheldeprijs",
+      "season": 2023,
+      "wind": 9.4,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 5.4
+    },
+    {
+      "race": "Amstel Gold Race",
+      "season": 2023,
+      "wind": 16.3,
+      "delta": 1.15,
+      "rain": 2.6,
+      "temp": 8.1
+    },
+    {
+      "race": "Tour du Doubs",
+      "season": 2023,
+      "wind": 13.0,
+      "delta": -1.85,
+      "rain": 3.0,
+      "temp": 2.4
+    },
+    {
+      "race": "La Fleche Wallonne",
+      "season": 2023,
+      "wind": 24.2,
+      "delta": 4.86,
+      "rain": 0.0,
+      "temp": 9.2
+    },
+    {
+      "race": "Liege - Bastogne - Liege Femmes",
+      "season": 2023,
+      "wind": 34.4,
+      "delta": 1.47,
+      "rain": 2.9,
+      "temp": 10.4
+    },
+    {
+      "race": "Tour de Romandie Prologue",
+      "season": 2023,
+      "wind": 5.8,
+      "delta": 13.05,
+      "rain": 22.7,
+      "temp": 7.6
+    },
+    {
+      "race": "Eschborn-Frankfurt",
+      "season": 2023,
+      "wind": 15.4,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 12.3
+    },
+    {
+      "race": "Tour du Finistere",
+      "season": 2023,
+      "wind": 17.9,
+      "delta": 0.77,
+      "rain": 0.1,
+      "temp": 13.2
+    },
+    {
+      "race": "Rund um Koln",
+      "season": 2023,
+      "wind": 14.5,
+      "delta": 6.33,
+      "rain": 0.1,
+      "temp": 17.5
+    },
+    {
+      "race": "Paris - Troyes",
+      "season": 2023,
+      "wind": 20.0,
+      "delta": 3.07,
+      "rain": 0.0,
+      "temp": 18.8
+    },
+    {
+      "race": "Ronde van Limburg",
+      "season": 2023,
+      "wind": 19.7,
+      "delta": 1.25,
+      "rain": 0.0,
+      "temp": 14.6
+    },
+    {
+      "race": "Brussels Cycling Classic",
+      "season": 2023,
+      "wind": 18.9,
+      "delta": 1.36,
+      "rain": 0.0,
+      "temp": 17.1
+    },
+    {
+      "race": "SPAR Flanders Diamond Tour",
+      "season": 2023,
+      "wind": 15.5,
+      "delta": -0.8,
+      "rain": 0.0,
+      "temp": 25.6
+    },
+    {
+      "race": "British Road National Championships - ITT",
+      "season": 2023,
+      "wind": 23.5,
+      "delta": 4.48,
+      "rain": 0.0,
+      "temp": 17.8
+    },
+    {
+      "race": "Belgian Road National Championships",
+      "season": 2023,
+      "wind": 19.6,
+      "delta": 3.23,
+      "rain": 0.0,
+      "temp": 23.4
+    },
+    {
+      "race": "Giro del Medio Brenta",
+      "season": 2023,
+      "wind": 7.7,
+      "delta": 0.0,
+      "rain": 2.2,
+      "temp": 22.7
+    },
+    {
+      "race": "Visegrad 4 Bicycle Race - GP Slovakia",
+      "season": 2023,
+      "wind": 11.5,
+      "delta": -12.01,
+      "rain": 0.0,
+      "temp": 23.5
+    },
+    {
+      "race": "GP Kranj",
+      "season": 2023,
+      "wind": 6.9,
+      "delta": -0.54,
+      "rain": 1.3,
+      "temp": 20.2
+    },
+    {
+      "race": "Grand Prix de la ville de Perenchies",
+      "season": 2023,
+      "wind": 29.6,
+      "delta": 1.14,
+      "rain": 8.6,
+      "temp": 18.3
+    },
+    {
+      "race": "Gp Capodarco Comunita Di Capodarco",
+      "season": 2023,
+      "wind": 17.6,
+      "delta": 0.29,
+      "rain": 0.0,
+      "temp": 25.4
+    },
+    {
+      "race": "Druivenkoers - Overijse",
+      "season": 2023,
+      "wind": 19.5,
+      "delta": 5.41,
+      "rain": 0.0,
+      "temp": 23.4
+    },
+    {
+      "race": "Lillehammer GP",
+      "season": 2023,
+      "wind": 11.0,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 12.7
+    },
+    {
+      "race": "Gylne Gutuer",
+      "season": 2023,
+      "wind": 8.1,
+      "delta": 1.45,
+      "rain": 1.0,
+      "temp": 13.0
+    },
+    {
+      "race": "Grand Prix Cycliste de Quebec",
+      "season": 2023,
+      "wind": 15.0,
+      "delta": 3.85,
+      "rain": 10.8,
+      "temp": 21.6
+    },
+    {
+      "race": "Grand Prix Cycliste de Montreal",
+      "season": 2023,
+      "wind": 19.1,
+      "delta": 1.28,
+      "rain": 23.2,
+      "temp": 16.3
+    },
+    {
+      "race": "Grand Prix de Wallonie",
+      "season": 2023,
+      "wind": 21.0,
+      "delta": 3.97,
+      "rain": 1.6,
+      "temp": 16.3
+    },
+    {
+      "race": "Kampioenschap van Vlaanderen",
+      "season": 2023,
+      "wind": 13.7,
+      "delta": 2.72,
+      "rain": 0.0,
+      "temp": 18.5
+    },
+    {
+      "race": "Memorial Marco Pantani",
+      "season": 2023,
+      "wind": 16.2,
+      "delta": 7.43,
+      "rain": 0.1,
+      "temp": 21.2
+    },
+    {
+      "race": "Trofeo Matteotti",
+      "season": 2023,
+      "wind": 13.5,
+      "delta": 3.29,
+      "rain": 0.0,
+      "temp": 23.1
+    },
+    {
+      "race": "Coppa Agostoni - Giro delle Brianze",
+      "season": 2023,
+      "wind": 10.0,
+      "delta": 2.04,
+      "rain": 0.0,
+      "temp": 19.2
+    },
+    {
+      "race": "Oita Urban Classic",
+      "season": 2023,
+      "wind": 21.0,
+      "delta": 5.45,
+      "rain": 0.0,
+      "temp": 22.4
+    },
+    {
+      "race": "Tour de Vendee",
+      "season": 2023,
+      "wind": 10.8,
+      "delta": 0.55,
+      "rain": 0.0,
+      "temp": 20.1
+    },
+    {
+      "race": "Tre Valli Varesine",
+      "season": 2023,
+      "wind": 5.5,
+      "delta": 0.72,
+      "rain": 0.0,
+      "temp": 19.7
+    },
+    {
+      "race": "Gran Piemonte",
+      "season": 2023,
+      "wind": 5.0,
+      "delta": 2.07,
+      "rain": 0.0,
+      "temp": 18.3
+    },
+    {
+      "race": "Paris - Bourges",
+      "season": 2023,
+      "wind": 9.9,
+      "delta": -0.03,
+      "rain": 0.0,
+      "temp": 13.1
+    },
+    {
+      "race": "Il Lombardia",
+      "season": 2023,
+      "wind": 6.3,
+      "delta": 0.0,
+      "rain": 0.0,
+      "temp": 16.5
+    },
+    {
+      "race": "Paris - Tours Espoirs",
+      "season": 2023,
+      "wind": 11.3,
+      "delta": 2.96,
+      "rain": 0.0,
+      "temp": 16.9
+    },
+    {
+      "race": "Chrono des Nations",
+      "season": 2023,
+      "wind": 17.2,
+      "delta": 2.12,
+      "rain": 0.0,
+      "temp": 11.6
+    }
+  ]
+}

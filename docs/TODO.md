@@ -1,6 +1,6 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-10, after rev 42. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-10, after rev 43. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
@@ -39,8 +39,12 @@
    exact-name Wikidata match; CH-013 is redrawn as a two-source histogram, 57 of 298 dated, 241
    still undated. 337 candidates were reviewed and 2 rejected by hand. Still open: the 241 brands
    need company registers or brand histories, and each name variant needs its own decision.
-6. **Weather.** Open-Meteo archive joined to `DT-018` dates and `DT-016` start points (CC BY 4.0);
-   wind, rain and temperature against winning speed. Cheap and high value.
+6. **Weather.** Done to rev 43: `DT-046` (`SRC-032`, CC BY 4.0) joins 1,655 one-day editions to the
+   Open-Meteo archive at the route centroid on the result date, and `CH-038` draws the 377 editions of
+   67 races against their own race median. The finding is a measured null: the windiest fifth of days
+   sits 0.4% below the race median, the calm fifth level with it, against an ordinary spread of 1.85%
+   and a wind correlation of −0.145. Still open: hourly weather along the route and a route bearing,
+   so a headwind component replaces a daily maximum.
 7. **Safety, culture, machine, economy.** Done to rev 40: STATS19 casualties by age (`CH-034`), by
    other vehicle (`CH-035`) and by posted speed limit (`CH-037`), pageviews (`CH-031`), Bike Book
    geometry and prices (`CH-026`, `CH-027`, `CH-030`), Eurostat manufacturing (`CH-033`). Still open

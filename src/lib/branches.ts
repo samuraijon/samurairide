@@ -357,6 +357,11 @@ export const branches: Branch[] = [
         name: 'EuroVelo development status',
         note: 'All 17 routes from the ECF 2026 report: length and the developed, signed and certified shares, 92,560 km in the table.',
       },
+      {
+        id: 'DT-046',
+        name: 'Race-day weather',
+        note: '1,655 one-day editions, 2017–2023, joined to the Open-Meteo archive at the route centroid: temperature, rain and maximum wind for the day of the result. 377 of them belong to 67 races with five or more editions.',
+      },
     ],
     charts: [
       { id: 'CH-009', title: 'How much does a race route climb?', href: '/charts/route-profiles/' },
@@ -364,15 +369,16 @@ export const branches: Branch[] = [
       { id: 'CH-021', title: 'Where the EuroVelo routes run', href: '/charts/eurovelo/' },
       { id: 'CH-024', title: 'How much does each EuroVelo route climb?', href: '/charts/eurovelo/' },
       { id: 'CH-028', title: 'How much of each EuroVelo route is built?', href: '/charts/eurovelo-status/' },
+      { id: 'CH-038', title: 'Rain, wind and the winning speed', href: '/charts/race-weather/' },
     ],
     pages: [{ label: 'The route map', href: '/map/' }],
     gaps: [
       'EuroVelo development status is now held per route (DT-036), but not per section or country: the report does not give a km figure for each national section, so mapped km cannot yet be joined to developed km. Cycleway km (I2) is unbuilt.',
       'The 24 destination route brochures were lost with the previous build; month-suitability (I3) has no rows.',
-      'A DEM is now joined to the EuroVelo lines only (DT-033); the 8,092 race routes have their own ascent from GPX, and no climate overlay exists.',
+      'Race-day weather (DT-046) is held for 1,655 one-day editions only, at one grid point and for the calendar day. Stage races, race-hour wind, wind direction along the course and air quality are not held.',
     ],
     nextStep:
-      'Ask ECF for the section-level GIS table, then join the developed km to the OSM geometry by route and country — the comparison neither the map nor the route table can make alone.',
+      'Ask ECF for the section-level GIS table, then join the developed km to the OSM geometry by route and country — the comparison neither the map nor the route table can make alone. Weather should move to hourly values along the route before it is read as a wind effect.',
   },
   {
     number: 6,
