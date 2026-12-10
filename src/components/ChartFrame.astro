@@ -28,6 +28,10 @@ const {
   caveat,
   ...rest
 } = Astro.props;
+
+// The first eight numbers stay in view; a long edition list folds away.
+const shown = values.slice(0, 8);
+const restValues = values.slice(8);
 ---
 
 <figure class="chart-frame chart-hero" {...rest}>
@@ -51,18 +55,29 @@ const {
   </figcaption>
 
   {values.length > 0 && (
-    <div class="values-wrap" style="padding:0 26px 20px">
-      <details class="values">
-        <summary>Values ({values.length})</summary>
-        <ul class="value-list">
-          {values.map((v) => (
-            <li>
-              <span>{v.label}</span>
-              <b>{v.value}</b>
-            </li>
-          ))}
-        </ul>
-      </details>
-    </div>
+    <section class="key-numbers" style="padding:0 var(--frame-pad) 20px" aria-label="Key numbers">
+      <p class="key-numbers-head">Key numbers<span>{values.length}</span></p>
+      <ul class="value-list">
+        {shown.map((v) => (
+          <li>
+            <span>{v.label}</span>
+            <b>{v.value}</b>
+          </li>
+        ))}
+      </ul>
+      {restValues.length > 0 && (
+        <details class="more-values">
+          <summary>All {values.length} numbers</summary>
+          <ul class="value-list">
+            {restValues.map((v) => (
+              <li>
+                <span>{v.label}</span>
+                <b>{v.value}</b>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
   )}
 </figure>

@@ -3,7 +3,7 @@
  *
  * Every page carries the same structure: introduction (background, prior art,
  * gap, problem, aims, objectives, hypothesis), methods, results, discussion,
- * conclusion and a question bank. Chart entries state the axes in words, because
+ * conclusion. Chart entries state the axes in words, because
  * a reader should not have to guess what the vertical axis measures.
  */
 
@@ -21,23 +21,8 @@ export interface ChartStudy {
   results: string[];
   discussion: string[];
   conclusion: string;
-  questions: string[];
 }
 
-export const methodQuestions = [
-  'What is the sample size, and where does the sample come from?',
-  'Which years and which countries does the record cover?',
-  'Which rows are missing, and how would they move the answer?',
-  'Is the vertical axis a count, a share, a rate or a time?',
-  'Is the horizontal axis a year, a distance, a category or a rank?',
-  'Are the panels on the same scale, or does each panel have its own?',
-  'What uncertainty is shown, and what uncertainty is hidden?',
-  'What would falsify the finding on this page?',
-  'Which single choice in the method could move the number most?',
-  'Is the pattern a change in the sport, or a change in the record?',
-  'Can this figure be rebuilt from the published table and script?',
-  'Which number here is a lower bound, an upper bound or an estimate?',
-];
 
 export const chartStudies: Record<string, ChartStudy> = {
   '/charts/speed/': {
@@ -74,16 +59,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Winning speed has risen while the race has become shorter. The chart supports a performance reading, not a route-only one.',
-    questions: [
-      'What was the winning speed of the first Tour in 1903?',
-      'Which edition has the highest winning speed?',
-      'Which edition has the lowest winning speed?',
-      'How much shorter is a modern Tour than a 1920s Tour?',
-      'Did speed rise in every decade?',
-      'What does the 1990–2026 fit say per year?',
-      'How wide is the spread around the trend line?',
-      'Is the fastest edition also the shortest?',
-    ],
   },
   '/charts/age/': {
     background:
@@ -119,16 +94,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'The age at which the Tour is won has barely moved since 1903, while almost everything around it has.',
-    questions: [
-      'Who is the youngest Tour winner?',
-      'Who is the oldest Tour winner?',
-      'What is the mean winner age?',
-      'What is the median winner age?',
-      'Has the median moved since 1903?',
-      'Did the spread of ages change?',
-      'Are recent winners younger than the century average?',
-      'Does a flat winner age mean riders peak at 28?',
-    ],
   },
   '/charts/winners/': {
     background:
@@ -163,16 +128,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'The Tour has been won repeatedly by a small group, and their spans are long.',
-    questions: [
-      'How many riders have won the Tour more than once?',
-      'Who has the longest span between first and last title?',
-      'What share of editions do repeat winners hold?',
-      'Did any rider win in non-consecutive years?',
-      'How many riders won exactly once?',
-      'Is a long span proof of dominance?',
-      'Which decade has the most repeat winners?',
-      'Does the chart include second places?',
-    ],
   },
   '/charts/kit-deals/': {
     background:
@@ -207,16 +162,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Recorded kit deals have a median of about three years; the open contracts make that a survival estimate, not a simple average.',
-    questions: [
-      'What is the median kit deal length?',
-      'How many deals are still open?',
-      'Why not take a simple average?',
-      'What does right-censoring mean here?',
-      'How wide is the 95% band?',
-      'When does the number at risk become small?',
-      'Do longer deals cluster in one era?',
-      'Does the chart cover every professional team?',
-    ],
   },
   '/charts/kit-colours/': {
     background:
@@ -253,16 +198,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Blue leads the recorded peloton, but the durable finding is at team level: most teams hold one colour family across their recorded seasons.',
-    questions: [
-      'Which colour family is most common?',
-      'What is the largest share any family has held?',
-      'How many teams does the record cover?',
-      'Does the women’s record start in 2010?',
-      'How many teams change colour family?',
-      'Which team changes most often?',
-      'Are the family panels on the same scale?',
-      'Does a colour change follow a new sponsor?',
-    ],
   },
 
   '/charts/speed-era/': {
@@ -299,16 +234,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'The published level shift holds for the editions since 2008: the Tour has run above the 40.26 km/h plateau.',
-    questions: [
-      'What speed did the 2010 study call the plateau?',
-      'Which years define the post-1993 period?',
-      'What is the median Tour speed since 2008?',
-      'How many editions since 2008 are above the plateau?',
-      'Does the chart refit the published model?',
-      'Are the era means from this data or from the paper?',
-      'Did the pre-1993 editions sit below the plateau?',
-      'What could cause the shift?',
-    ],
   },
 
   '/charts/home-wins/': {
@@ -345,16 +270,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Home wins are common in lower classes and rare at WorldTour one-days, and class carries real predictive signal.',
-    questions: [
-      'What share of races are won by a local rider?',
-      'Which class has the highest home-win rate?',
-      'Which class has the lowest?',
-      'Are national championships included?',
-      'What interval is drawn?',
-      'How does the model perform on unseen years?',
-      'Does the chart use region or country?',
-      'Could a strong national calendar explain the pattern?',
-    ],
   },
 
   '/charts/rider-survival/': {
@@ -390,16 +305,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'In the 2010–2020 record, half of riders appear for two seasons or fewer; censoring keeps the active riders from being read as retirements.',
-    questions: [
-      'What is the median observed career?',
-      'How many riders are in the table?',
-      'How many are still active at 2020?',
-      'What does right-censoring change?',
-      'Why is left truncation a limit?',
-      'How are riders identified?',
-      'Does the curve cover riders before 2010?',
-      'Is two seasons a physiological limit?',
-    ],
   },
 
   '/charts/route-profiles/': {
@@ -436,16 +341,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Sampled race routes climb about a kilometre per 100 km at the median, with a long tail of much hillier routes.',
-    questions: [
-      'How many routes are sampled?',
-      'What is the median climbing per 100 km?',
-      'How hilly is the flattest tenth?',
-      'What share climbs more than 1,500 m per 100 km?',
-      'How is the profile resampled?',
-      'Are the bands 10–90th percentile?',
-      'Does the sample agree with the census?',
-      'Why can two routes with the same total look different?',
-    ],
   },
 
   '/charts/route-steepest/': {
@@ -481,16 +376,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'The median sampled route has a kilometre at 7.1%, and one route in ten has a kilometre above 11.1%.',
-    questions: [
-      'What is the median steepest kilometre?',
-      'What is the 90th percentile?',
-      'What is the steepest kilometre in the sample?',
-      'Why ignore descents?',
-      'How wide is the window?',
-      'How is elevation smoothed?',
-      'Is the distribution skewed?',
-      'Would a shorter window give a higher maximum?',
-    ],
   },
 
   '/charts/course-speed/': {
@@ -527,16 +412,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Climbing per kilometre predicts winning speed much better than race distance does.',
-    questions: [
-      'Does a longer race mean a slower winner?',
-      'How much speed does 10 m/km of climbing cost?',
-      'What are the climbing tercile cuts?',
-      'How many editions are in the fit?',
-      'Which editions are excluded?',
-      'What is the R²?',
-      'Is distance or climbing the better predictor?',
-      'Could weather explain the residual?',
-    ],
   },
 
   '/charts/grand-tours/': {
@@ -573,16 +448,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'The Tour leads the other two grand tours now, but the order reverses in the mid-century decades.',
-    questions: [
-      'Which grand tour is fastest since 2000?',
-      'Which was fastest in 1950–1979?',
-      'How many editions are drawn?',
-      'Why is the 1912 Giro excluded?',
-      'How is the median line built?',
-      'Is the gap proof that the Tour is harder?',
-      'Are the race distances comparable?',
-      'What does one km/h across three weeks mean?',
-    ],
   },
 
   '/charts/gradient-speed/': {
@@ -618,16 +483,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Measured gradient is a strong, monotonic predictor of winning speed: about 0.36 km/h per m/km.',
-    questions: [
-      'What does one m/km of climbing cost in speed?',
-      'Is the relationship linear?',
-      'How many editions are joined?',
-      'How is gradient measured?',
-      'What does the density grid add?',
-      'Were any editions imputed?',
-      'Is the slope a physical law?',
-      'Which part of the gradient range is thin?',
-    ],
   },
 
   '/charts/race-gradient/': {
@@ -663,16 +518,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Across races, a hillier profile goes with a slower winning speed, and the gap is large.',
-    questions: [
-      'How many races are drawn?',
-      'What is the speed gap between the flattest and steepest race?',
-      'How many editions must a race have?',
-      'What does dot area mean?',
-      'Are race names merged?',
-      'Is the relationship controlled for field strength?',
-      'Why use medians rather than means?',
-      'Is the spread larger than the era effect?',
-    ],
   },
 
   '/charts/decade-speed/': {
@@ -708,16 +553,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'All three grand tours are at their fastest in the 2020s, on a small number of editions.',
-    questions: [
-      'Which decade is fastest for each race?',
-      'What is the Tour’s 2020s median?',
-      'Do the panels share a y-axis?',
-      'What do the boxes and whiskers mean?',
-      'How many editions are in the 2020s?',
-      'Why are early boxes wider?',
-      'Is the 2020s median reliable?',
-      'Does the chart include the 1912 Giro?',
-    ],
   },
 
   '/charts/team-sponsors/': {
@@ -753,16 +588,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'The mean sponsor count has risen while the median has not, so the growth is in the tail of multi-sponsor teams.',
-    questions: [
-      'How many sponsors does a team carry in 2026?',
-      'Did the mean rise or fall?',
-      'Did the median move?',
-      'How many statements are open-ended?',
-      'How many statements lack a start date?',
-      'Is the rise a real change or a record effect?',
-      'How many teams are held per season?',
-      'Does a parent group and its brand count twice?',
-    ],
   },
 
   '/charts/sponsor-churn/': {
@@ -798,16 +623,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Recorded departures are rarer than arrivals, but the open statements mean the leaving side is a lower bound.',
-    questions: [
-      'How many statements are open?',
-      'Are departures undercounted?',
-      'What counts as an arrival?',
-      'Do bars count teams or statements?',
-      'Why are some seasons absent?',
-      'Is a parent group one statement or two?',
-      'Which season has the most arrivals?',
-      'Can churn be estimated from this table?',
-    ],
   },
 
   '/charts/brand-origins/': {
@@ -843,16 +658,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Recorded kit brands cluster in the USA, the UK and Italy, with one brand unplaced.',
-    questions: [
-      'Which country has the most kit brands?',
-      'What share do the top three hold?',
-      'How many brands have no country?',
-      'Is country the same as manufacturing country?',
-      'How many countries are in the table?',
-      'Why are only 15 plotted?',
-      'Does the count include in-house team kit?',
-      'Which country is the largest in Europe?',
-    ],
   },
 
   '/charts/brand-age/': {
@@ -889,16 +694,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Most kit brands cannot be dated from this record, and the 57 that can are not a representative sample.',
-    questions: [
-      'How many brands have a founding year?',
-      'Which brand is oldest?',
-      'What share of brands is undated?',
-      'Why not estimate the missing years?',
-      'Which decade has the most foundings?',
-      'Is the dated set representative?',
-      'Does age mean the brand still exists?',
-      'Could a brand be older than its recorded year?',
-    ],
   },
 
   '/charts/brand-ownership/': {
@@ -934,16 +729,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Recorded ownership is concentrated in a few groups, but most brands in the index have no recorded parent at all.',
-    questions: [
-      'How many groups own brands in the index?',
-      'Which group holds the most brands?',
-      'How many brands have no recorded owner?',
-      'Is a missing owner the same as independence?',
-      'Are owner groups counted across countries?',
-      'Does the chart show market share?',
-      'How many brands are in the largest group?',
-      'Could a group own brands outside the index?',
-    ],
   },
 
   '/charts/kit-atlas/': {
@@ -980,16 +765,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Free-licensed jersey graphics support a broad colour atlas, but not yet a complete record of makers or women’s teams.',
-    questions: [
-      'How many team-seasons are in the atlas?',
-      'How many teams?',
-      'How many rows carry a maker?',
-      'How many rows are dated?',
-      'How many rows are women’s teams?',
-      'Is the colour measured or stated?',
-      'Can the two colour sources be averaged?',
-      'Which teams are missing, and why?',
-    ],
   },
 
   '/charts/sportive-fields/': {
@@ -1026,16 +801,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Sportive fields span more than an order of magnitude, and even the basic count is measured in different ways.',
-    questions: [
-      'How many events were checked?',
-      'How many have a citable field size?',
-      'What is the smallest field?',
-      'What is the largest field?',
-      'Which figures are official?',
-      'Why are four events absent?',
-      'Are finishers the same as starters?',
-      'Can the bars be read as one series?',
-    ],
   },
 
   '/charts/wiki-corpus/': {
@@ -1072,16 +837,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'The cycling corpus is large but concentrated: half its text sits in a tenth of the pages.',
-    questions: [
-      'How many articles are in the corpus?',
-      'How much text does it hold?',
-      'What share is in the top 10% of pages?',
-      'Why can category totals not be summed?',
-      'How deep was the crawl?',
-      'Is this all cycling writing?',
-      'Do the category counts match the live site?',
-      'Does a long article mean a good one?',
-    ],
   },
 
   '/charts/eurovelo/': {
@@ -1118,16 +873,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'The mapped EuroVelo network is 76,599 km across 17 routes, and it can be drawn at street detail without shipping the whole geometry at once.',
-    questions: [
-      'How many EuroVelo routes are drawn?',
-      'What is the total mapped length?',
-      'Which route is longest?',
-      'Is this the official EuroVelo line?',
-      'Why is development status missing?',
-      'What licence covers the geometry?',
-      'How many drawing levels are there?',
-      'Why does the map load detail only on zoom?',
-    ],
   },
 
   '/charts/eurovelo-climb/': {
@@ -1164,16 +909,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'EuroVelo routes differ by almost a factor of nine in climbing per kilometre, and every figure here is a stated lower bound.',
-    questions: [
-      'How much do the routes climb in total?',
-      'Which route is hilliest per km?',
-      'Which route is flattest?',
-      'What is the highest sampled point?',
-      'Why is this a lower bound?',
-      'How often is the route sampled?',
-      'What is the 10 m hysteresis?',
-      'Is the highest pixel a summit?',
-    ],
   },
   '/charts/cycle-casualties/': {
     background:
@@ -1212,22 +947,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'In 2023 the most cyclists were hurt at 25–34, while the injuries were most severe at 75 and over. Both facts come from one open police table, and neither is a measure of risk.',
-    questions: [
-      'How many pedal-cycle casualties were recorded in 2023?',
-      'Which age band has the most casualties?',
-      'How many were killed?',
-      'What share of all casualties were killed or seriously injured?',
-      'Which band has the highest killed-or-seriously-injured share?',
-      'How does that share change from 0–15 to 75+?',
-      'How many casualties were aged 25–34?',
-      'How many were 75 or over?',
-      'How many records were dropped for an unknown age?',
-      'What share of casualties aged 55 and over were killed or seriously injured?',
-      'Does the table measure risk per kilometre?',
-      'Which country does the table cover?',
-      'Why can the 25–34 peak not be called the most dangerous age?',
-      'Are slight injuries fully counted?',
-    ],
   },
   '/charts/cycle-speed/': {
     background:
@@ -1266,22 +985,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'In 2023 the share of hurt cyclists killed or seriously injured rose from one in five on 20 mph roads to two in five on 60 mph roads, while most casualties were counted on 30 mph roads. The limit marks the severity, not the risk per mile.',
-    questions: [
-      'How many casualties were on 30 mph roads?',
-      'How many were on 20 mph roads?',
-      'What share of casualties were killed or seriously injured at 20 mph?',
-      'What share at 60 mph?',
-      'Which limit has the most casualties?',
-      'Which limit has the highest severity share?',
-      'How many casualties were on 70 mph roads?',
-      'Why is the 70 mph share lower than 60?',
-      'Is the posted limit a measured speed?',
-      'Does the chart measure risk per mile?',
-      'Why do 20 mph roads hold so many casualties?',
-      'How many casualties were killed or seriously injured in total?',
-      'Were any casualties dropped for an unknown limit?',
-      'Which country does the table cover?',
-    ],
   },
 
   '/charts/route-reuse/': {
@@ -1322,22 +1025,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'In the held record, one-day races reuse about half their route from one edition to the next and stage races almost none. The route file is a stable object for a classic and a new object for a stage.',
-    questions: [
-      'How many edition pairs are compared?',
-      'What share of a one-day route comes back at the median?',
-      'What share of a stage route comes back at the median?',
-      'How many one-day pairs keep at least 80% of the route?',
-      'How many stage pairs keep under 20%?',
-      'Which races return the same course every year?',
-      'Which races change the most?',
-      'What grid size is used?',
-      'Does a reversed course count as shared?',
-      'Why can a change of GPX provider look like a route change?',
-      'Which years does the deposit cover?',
-      'Are short and long routes weighted equally?',
-      'Why is a renamed stage absent rather than zero?',
-      'What would a race-page map of all editions add?',
-    ],
   },
 
   '/charts/cycle-collisions/': {
@@ -1378,22 +1065,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'In 2023, four in five cyclists hurt in Great Britain were in a collision with a car or taxi, and the small group with no motor vehicle involved carried the highest share of serious injury. Neither number is a risk per kilometre.',
-    questions: [
-      'How many pedal-cycle casualties were recorded in 2023?',
-      'What share involved a car or taxi?',
-      'How many casualties involved a van or lorry?',
-      'How many had no motor vehicle involved?',
-      'Which group has the highest killed-or-seriously-injured share?',
-      'What is that share?',
-      'What is the share for the car group?',
-      'Which group is least severe?',
-      'How many casualties were killed or seriously injured in total?',
-      'Does this chart show who caused the crash?',
-      'Why can a solo fall appear as no motor vehicle?',
-      'Why might the no-motor-vehicle share be inflated?',
-      'How were the vehicle types grouped?',
-      'Does the table measure risk per kilometre?',
-    ],
   },
 
   '/charts/rider-power/': {
@@ -1432,20 +1103,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Across 626 riders, the median holds 3.3 W/kg for an hour and 12.4 for five seconds. That is a description of a self-selected open dataset, not a benchmark for the sport.',
-    questions: [
-      'What is the median 5-second power in W/kg?',
-      'What is the median 60-minute power?',
-      'By what factor do the two differ?',
-      'What is the median 20-minute power?',
-      'How many riders sit behind the 60-minute point?',
-      'How many riders sit behind the 5-second point?',
-      'Which end of the curve has the wider percentile band?',
-      'Why does the 60-minute point have fewer riders?',
-      'Is a best effort the same as a laboratory test?',
-      'Does the table include running activities?',
-      'What share of the full OpenData deposit is held?',
-      'Why can the page not separate fitness from pacing?',
-    ],
   },
   '/charts/bike-industry/': {
     background:
@@ -1483,20 +1140,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Europe’s bicycle manufacturing is concentrated in a few countries and very unequal in value per worker, from €135k to €623k. The official table supports that, and nothing about retail or trade.',
-    questions: [
-      'What was EU bicycle-manufacturing turnover in 2023?',
-      'How many people did the sector employ?',
-      'Which country has the largest turnover?',
-      'Which country has the highest turnover per person?',
-      'What is Romania’s turnover per person?',
-      'How many enterprises are in the EU total?',
-      'Do the ten countries sum to the EU total?',
-      'Which years does the table cover?',
-      'Does NACE 30.92 include only bicycles?',
-      'Is employment counted in full-time equivalents?',
-      'What market facts are missing?',
-      'Why is the EU row not a sum of the bars?',
-    ],
   },
   '/charts/pageviews/': {
     background:
@@ -1534,20 +1177,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Attention still follows the race calendar, but the Tour page drew about half as many views in 2025 as in 2022. That is a reading of one encyclopedia, not a broadcast audience.',
-    questions: [
-      'How many views did the Tour page get in 2022?',
-      'How many views did it get in 2025?',
-      'Which month has the highest count, and for which page?',
-      'Which month does the Tour page peak in each year?',
-      'Which month does the Giro peak in?',
-      'Which month does the Vuelta peak in?',
-      'How many months are in the table?',
-      'Is 2026 a complete year?',
-      'Are the three series on one vertical scale?',
-      'Does a pageview count a person or a request?',
-      'What does the API exclude?',
-      'Why can a fall mean better search answers rather than less interest?',
-    ],
   },
   '/charts/bike-prices/': {
     background:
@@ -1586,20 +1215,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'In US list prices, the median road, gravel and mountain model roughly doubled or more since 2010, while the median city bike stayed near $500. That is a catalogue fact, not a market fact.',
-    questions: [
-      'What is the median road list price in 2010?',
-      'What is the median road list price in 2026?',
-      'By what factor did the road median rise?',
-      'What is the median mountain price in 2026?',
-      'What is the median gravel price in 2026?',
-      'What is the median city price in 2010 and 2026?',
-      'How many road models are behind the 2026 point?',
-      'How many models are behind the 2010 road point?',
-      'Which currency is used, and which currencies were excluded?',
-      'Does the chart show list price or price paid?',
-      'Why can a rising median be a change in the catalogue?',
-      'Why is a mass axis still missing?',
-    ],
   },
   '/charts/bike-fit/': {
     background:
@@ -1637,20 +1252,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'On the published record, gravel keeps road reach and adds about 40 mm of stack. The fit difference is real in the catalogue and unmeasured on the road.',
-    questions: [
-      'How many road size rows does the table hold?',
-      'How many gravel and cyclocross size rows does it hold?',
-      'What is the median road stack and reach?',
-      'What is the median gravel stack and reach?',
-      'How many millimetres of stack separate the two medians?',
-      'Which 20 mm cell holds the most road sizes?',
-      'Which 20 mm cell holds the most gravel sizes?',
-      'Do the two panels share one scale?',
-      'Which category has more models behind it?',
-      'How many sizes were dropped for missing stack or reach?',
-      'Does the table include mountain bikes?',
-      'Why can this table not say what riders bought?',
-    ],
   },
   '/charts/tyre-width/': {
     background:
@@ -1688,20 +1289,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Road bikes now ship on 28 mm, a tyre that was gravel-width in 2010. Gravel moved further, to 44 mm, so the categories remain distinct in the catalogue.',
-    questions: [
-      'What was the median road tyre in 2010?',
-      'What is the median road tyre in 2026?',
-      'What was the median gravel tyre in 2010?',
-      'What is the median gravel tyre in 2026?',
-      'Which category has the widest median in 2026?',
-      'How many road models sit behind the 2026 point?',
-      'How many gravel models sit behind the 2010 point?',
-      'Which year-category groups are suppressed, and why?',
-      'Is the value a fitted tyre or a clearance figure?',
-      'Does the table include e-bikes?',
-      'What do p25 and p75 add to the median?',
-      'Why is a rider survey needed to read preference?',
-    ],
   },
 
   '/charts/cycle-junction-vehicle/': {
@@ -1741,20 +1328,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'The car is the other vehicle in seven to nine of every ten hurt cyclists at almost every junction; vans and lorries are most present at junctions of more than four arms.',
-    questions: [
-      'What share of casualties at roundabouts involved a car?',
-      'Where is the van or lorry share highest?',
-      'Where is the no-motor-vehicle share highest?',
-      'How many cells are in the table?',
-      'Why is a pedal cycle never the other vehicle?',
-      'How are two or more other vehicles counted?',
-      'Why is a high car share not a risk finding?',
-      'How small is the slip-road cell?',
-      'Does each row add to 100%?',
-      'Which junction has the lowest car share?',
-      'What exposure data would turn this into a risk table?',
-      'Are unknown junctions included?',
-    ],
   },
 
   '/charts/word-history/': {
@@ -1795,20 +1368,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'In printed English, cyclist overtook bicyclist in 1978 and bike overtook bicycle in 2003; the long machine word has lost share since 1900.',
-    questions: [
-      'Which year did bike pass bicycle?',
-      'Which year did cyclist pass bicyclist?',
-      'What was bicycle at its peak?',
-      'How large is bike in 2019?',
-      'What happened to velocipede?',
-      'Which corpus is used?',
-      'Is the query case-sensitive?',
-      'What does smoothing 0 mean?',
-      'Do the two panels share a scale?',
-      'Why was the term list fixed before the fetch?',
-      'Can a word lose share while appearing more often?',
-      'Does the corpus include magazines and websites?',
-    ],
   },
 
   '/charts/cycle-junction/': {
@@ -1849,20 +1408,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Most hurt cyclists are recorded at T-junctions; the highest share killed or seriously injured is on slip roads and away from junctions, and the chart cannot say which is more dangerous per cyclist.',
-    questions: [
-      'How many pedal-cycle casualties are in the table?',
-      'Which junction type holds the most casualties?',
-      'What share of casualties is at a T-junction?',
-      'Which junction type has the highest serious share?',
-      'How many casualties sit behind the slip-road figure?',
-      'What is the overall serious share?',
-      'Why is junction_detail_historic used instead of junction_detail?',
-      'Does the chart rank junctions by risk?',
-      'What exposure data would make a risk rate possible?',
-      'Why is the non-junction group a limit?',
-      'Are slight injuries under-reported?',
-      'Does the chart cover walking or driving casualties?',
-    ],
   },
 
   '/charts/race-weather/': {
@@ -1903,20 +1448,6 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion:
       'Rain and wind are visible in the record and small: the windiest days cost the winner about half a percent, less than the normal spread between editions of the same race.',
-    questions: [
-      'How many editions and races are drawn?',
-      'What does the vertical axis measure?',
-      'Why compare a race with itself?',
-      'What is the median change on the windiest fifth of days?',
-      'What is the difference between wet and dry days?',
-      'How strong is the wind correlation?',
-      'Where is the weather measured?',
-      'Is the daily maximum the race-hour wind?',
-      'Why are stage races excluded?',
-      'Why are eight rows rejected?',
-      'How big is an ordinary year-to-year change?',
-      'What would a headwind analysis need that this table does not hold?',
-    ],
   },
 };
 
@@ -1924,7 +1455,6 @@ export interface BranchNote {
   background: string;
   priorArt: string;
   gap: string;
-  questions: string[];
 }
 
 export const branchNotes: Record<string, BranchNote> = {
@@ -1932,175 +1462,47 @@ export const branchNotes: Record<string, BranchNote> = {
     background: 'The machine is the part of cycling that can be measured directly: mass, geometry, tyre width and price. This branch asks what is ridden and whether it fits.',
     priorArt: 'Bike geometries are published by makers, and Bike Book holds a large CC BY-SA set of models. Price and mass are published per model, not in one open table.',
     gap: 'No geometry dataset is held. Stack and reach, price and mass cannot be plotted until one source is acquired under a stated cap.',
-    questions: [
-      'What is stack and reach, and why do they matter?',
-      'How has frame material changed over time?',
-      'Is there a relationship between price and mass?',
-      'How wide are tyres on road bikes now?',
-      'Do e-bikes weigh much more than acoustic bikes?',
-      'Which bike categories have the most models?',
-      'Has geometry become more aggressive?',
-      'What is the difference between endurance and race fit?',
-      'How many gears does a modern road bike have?',
-      'Does a lighter bike make a faster rider?',
-      'What data would answer the fit question?',
-      'Which source could unblock this branch?',
-    ],
   },
   kit: {
     background: 'Kit is the visible edge of a team: colour, maker and sponsor names. It is also a contract market with dates, which makes it countable.',
     priorArt: 'The Kit Index records brands, colours, suppliers and deals. Wikidata records team sponsors. Wikimedia Commons holds free-licensed jersey graphics.',
     gap: 'Kit data is fragmented: colour, maker, sponsor and contract live in different tables with different coverage.',
-    questions: [
-      'Which jersey colour is most common?',
-      'How long does a kit deal last?',
-      'Which makers supply the most teams?',
-      'How often do teams change colour?',
-      'Do teams carry more sponsors than before?',
-      'Where are kit brands registered?',
-      'How many kit brands are dated?',
-      'Who owns the kit brands?',
-      'How many women’s teams are in the kit record?',
-      'Is a jersey colour measured or stated?',
-      'What share of teams have a recorded maker?',
-      'What would a full kit record need?',
-    ],
   },
   rider: {
     background: 'A rider is a body and a career. The career can be counted from results; the body needs physiology data that is not held.',
     priorArt: 'The UCI results deposit gives 51,861 riders and 3.3 million results for 2010–2020. GoldenCheetah OpenData offers power files under CC0.',
     gap: 'No physiology dataset is held, so power–duration, durability and pacing cannot be drawn. The branch holds a career table only.',
-    questions: [
-      'How long does a professional career last?',
-      'How many riders are still active?',
-      'What is a power–duration curve?',
-      'Do riders peak at a fixed age?',
-      'How many seasons does a neo-pro get?',
-      'What is durability in cycling?',
-      'Can career length be predicted from results?',
-      'How many women are in the results table?',
-      'What does left truncation mean here?',
-      'Which physiology source is missing?',
-      'What is CP and W prime?',
-      'What would falsify a peak-age claim?',
-    ],
   },
   'racing-events': {
     background: 'Racing produces a result for every edition: a winner, a time and a route. That makes it the densest part of the handbook.',
     priorArt: 'The pro race corpus holds 8,094 editions, the UCI deposit 9,749 race-years, and 8,092 GPX routes carry their own geometry.',
     gap: 'Pre-2010 results are held at top-ten depth only, and stage-level results are not open across all eras.',
-    questions: [
-      'Who wins, and how fast?',
-      'Does a longer race mean a slower winner?',
-      'Do local riders win local races?',
-      'How much does a route climb?',
-      'What is the steepest kilometre?',
-      'Which grand tour is fastest?',
-      'Has winning speed plateaued?',
-      'How big is a gran fondo field?',
-      'How old is a Tour winner?',
-      'How long do winners keep winning?',
-      'What is missing before 2010?',
-      'Can stage results be added without a licence?',
-    ],
   },
   'places-routes-touring': {
     background: 'Cycling happens somewhere. Route geometry, terrain and long-distance networks describe the ground under the ride.',
     priorArt: 'OpenStreetMap holds EuroVelo relations under ODbL. The route census holds 8,092 race GPX traces. Free elevation tiles cover Europe.',
     gap: 'Development status for EuroVelo is not open, and the destination brochures from the earlier build were lost. Month suitability has no rows.',
-    questions: [
-      'Where do the EuroVelo routes run?',
-      'How much does each route climb?',
-      'How long is the mapped network?',
-      'Which route is hilliest?',
-      'How much of EuroVelo is built?',
-      'What is the highest point on the network?',
-      'How hilly is a race route?',
-      'What is the steepest kilometre?',
-      'Can route geometry be republished?',
-      'Which months suit a route?',
-      'How detailed is the map?',
-      'What does ODbL require?',
-    ],
   },
   'safety-law-harm': {
     background: 'Harm is the part of cycling that policy cares about most, and the part with the weakest open denominators.',
     priorArt: 'National casualty files such as STATS19 (OGL) and FARS are registered as targets. None is held.',
     gap: 'No casualty dataset is held, and casualties per billion km needs both a count and distance travelled. Neither is present.',
-    questions: [
-      'How dangerous is cycling per kilometre?',
-      'Who bears the harm?',
-      'Are helmet laws effective?',
-      'How many cyclists are injured each year?',
-      'What is the exposure denominator?',
-      'Do race crashes differ from road crashes?',
-      'Which country has the safest roads?',
-      'How are crash causes coded?',
-      'What is a near miss?',
-      'Does infrastructure change the rate?',
-      'Which dataset would unblock this branch?',
-      'Why is a count without exposure misleading?',
-    ],
   },
   'culture-history': {
     background: 'Cycling has a written record: articles, books, films and language. Its size and shape can be counted even when its meaning cannot.',
     priorArt: 'The Wikipedia cycling corpus census measures 7,304 articles and 76.7 MB of text. Pageviews and Ngrams are identified, not fetched.',
     gap: 'The only culture data held is a census of Wikipedia. It measures how much is written, not what happened or who read it.',
-    questions: [
-      'How much is written about cycling?',
-      'Is the coverage concentrated?',
-      'When did the bicycle become popular?',
-      'How did racing spread across countries?',
-      'Which terms entered the language first?',
-      'How many people read cycling articles?',
-      'What is missing from the corpus?',
-      'Does article length mean importance?',
-      'Which categories overlap?',
-      'How did women’s cycling appear in the record?',
-      'What would a pageview series add?',
-      'Why freeze a term list before a trend?',
-    ],
   },
   'economy-industry': {
     background: 'Money in cycling is mostly private: team budgets, supplier contracts and race fees. Only fragments are public.',
     priorArt: 'Company filings are public in some countries. One team-year is held: Ineos Grenadiers FY2025, with 47.47 million pounds of turnover and 35 staff.',
     gap: 'One team-year is not a market. Prize schedules, team budgets and trade data are named or partially held, not joined.',
-    questions: [
-      'How much does a team spend?',
-      'Where does sponsorship money go?',
-      'How big is the bicycle market?',
-      'What is a grand-tour prize purse?',
-      'Do men and women earn the same?',
-      'How many staff does a team employ?',
-      'Is cycling tourism measurable?',
-      'Which teams file public accounts?',
-      'How concentrated is the industry?',
-      'What is missing from team filings?',
-      'Can budgets be compared across countries?',
-      'What would a market estimate need?',
-    ],
   },
 };
 
 export function resolveStudy(path: string, branchSlug: string): ChartStudy {
   const note = branchNotes[branchSlug] ?? branchNotes.kit;
   const specific = chartStudies[path];
-  const pageQuestions = [
-    'What does this page hold, and what does it not hold?',
-    'Which source and licence does each number rest on?',
-    'What is the sample size here?',
-    'Which rows are missing, and why?',
-    'What would make this page wrong?',
-    'What should a reader check before reusing a figure?',
-    'Which source would fill the largest gap?',
-    'Which claim here is a statement of absence?',
-  ];
-  const questions = [
-    ...(specific?.questions ?? []),
-    ...note.questions,
-    ...(specific ? [] : pageQuestions),
-    ...methodQuestions,
-  ].filter((q, i, all) => all.indexOf(q) === i);
   return {
     background: specific?.background ?? note.background,
     priorArt: specific?.priorArt ?? note.priorArt,
@@ -2135,6 +1537,5 @@ export function resolveStudy(path: string, branchSlug: string): ChartStudy {
     conclusion:
       specific?.conclusion ??
       'The page states the evidence and the limits together, so the reader can judge what the record supports.',
-    questions: questions.slice(0, 34),
   };
 }

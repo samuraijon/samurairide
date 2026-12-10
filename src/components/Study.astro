@@ -14,10 +14,7 @@ const stages = [
   ['results', 'Results'],
   ['discussion', 'Discussion'],
   ['conclusion', 'Conclusion'],
-  ['questions', `Questions (${study.questions.length})`],
 ];
-const half = Math.ceil(study.questions.length / 2);
-const questionColumns = [study.questions.slice(0, half), study.questions.slice(half)];
 ---
 
 <section class="study" id="study" aria-labelledby="study-title">
@@ -76,16 +73,6 @@ const questionColumns = [study.questions.slice(0, half), study.questions.slice(h
           <p>{study.conclusion}</p>
         </section>
 
-        <section class="stage" id="questions">
-          <p class="stage-label">06 · Questions</p>
-          <p class="annotation-muted">
-            {study.questions.length} questions this page raises. The limits above say which ones the
-            held data can answer.
-          </p>
-          <ol class="q-grid">
-            {questionColumns.flat().map((q) => <li>{q}</li>)}
-          </ol>
-        </section>
       </div>
     </div>
   </div>

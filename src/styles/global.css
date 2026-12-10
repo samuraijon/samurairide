@@ -371,10 +371,15 @@ img[data-parallax] { will-change: transform; }
 /* Caveat and values */
 .caveat { border-left: 3px solid var(--red); background: linear-gradient(90deg, rgba(255, 47, 109, .07), transparent 70%); padding: 10px 0 10px 16px; color: var(--muted); font-size: 14px; max-width: 78ch; }
 .caveat b { color: var(--ink); }
-details.values { border-top: 1px solid var(--line-soft); margin-top: 28px; padding-top: 14px; }
-details.values summary { cursor: pointer; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
-details.values summary:hover { color: var(--ink); }
-.value-list { list-style: none; padding: 0; margin: 16px 0 0; columns: 2; column-gap: 34px; font-family: var(--mono); font-size: 12px; }
+.key-numbers { border-top: 1px solid var(--line-soft); margin-top: 30px; padding-top: 18px; }
+.key-numbers-head { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.key-numbers-head span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+.key-numbers-head span::before { content: "·"; margin-right: 9px; color: var(--line-soft); }
+details.more-values { margin-top: 14px; }
+details.more-values summary { cursor: pointer; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+details.more-values summary:hover { color: var(--accent); }
+details.more-values .value-list { margin-top: 12px; }
+.value-list { list-style: none; padding: 0; margin: 14px 0 0; columns: 2; column-gap: 34px; font-family: var(--mono); font-size: 12px; }
 .value-list li { break-inside: avoid; display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line-soft); color: var(--muted); }
 .value-list b { color: var(--ink); font-weight: 500; }
 

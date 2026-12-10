@@ -2,6 +2,19 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 47 — 2026-12-10
+
+**Key numbers in view, questions out of the page.** Every chart page now carries a visible
+**Key numbers** block at the foot of the figure, aligned to the page text column: the first eight
+numbers stay open, and a long edition list folds behind "All n numbers". The question bank that used
+to close each study is gone, from the page, the rail and the data.
+
+The questions were not dropped. They moved to the place where they do work:
+`docs/plans/key-numbers-questions.md` asks eight questions per branch and names the number that
+would answer each one, with a status of *answered* (chart id), *held* (dataset id) or *needs* (the
+named source). The first builds are hour of day, rural/urban and month, all from the STATS19 files
+already held.
+
 ## rev 46 — 2026-12-10
 
 **What hits a cyclist changes with the junction.** `DT-049` joins the junction rule of `DT-047` to the
