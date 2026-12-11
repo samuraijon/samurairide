@@ -2,6 +2,22 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 60 — 2026-12-11
+
+**La Vuelta Femenina joins the women's side.** ASO hosts the 2025 Vuelta Femenina
+regulations at `storage-aso.lequipe.fr/ASO/cycling_lvf/reglamento-2025.pdf`. The prize
+table prints a final total of 131,020; the recipe rebuilds it from seven stage columns
+and nine classification columns and stops on a mismatch.
+
+`DT-074`/`CH-066` sets both ASO women's funds against the men's of the same year:
+
+- Tour: 259,430 against 2,305,250, 11.3%
+- Vuelta: 131,020 against 1,115,775, 11.7%
+
+The two shares sit within half a point of each other. Per racing day the women earn
+28,826 against 109,774 (Tour) and 18,717 against 53,132 (Vuelta). The Giro Women
+remains open: no official prize PDF was found, so no figure is stated.
+
 ## rev 59 — 2026-12-11
 
 **The Giro gets a second point, from its 2014 regulation.** The 2014 RCS regulation is hosted by

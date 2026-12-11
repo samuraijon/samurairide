@@ -1,0 +1,191 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/women-share.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw).map((r) => ({
+  race: r.race,
+  edition: r.edition,
+  men: Number(r.men_eur),
+  women: Number(r.women_eur),
+  share: Number(r.women_share_pct),
+  gap: Number(r.gap_eur),
+}));
+
+const tour = all.find((r) => r.race === 'Tour de France')!;
+const vuelta = all.find((r) => r.race === 'Vuelta a España')!;
+const eur = (n: number) => `€${n.toLocaleString('en-GB')}`;
+const mil = (n: number) => `€${(n / 1e6).toFixed(2)} m`;
+const perDay = (n: number, days: number) => Math.round(n / days);
+
+const W = 1000;
+const left = 236;
+const right = W - 168;
+const top0 = 92;
+const barH = 38;
+const barGap = 10;
+const groupGap = 56;
+const groupH = barH * 2 + barGap + groupGap;
+const H = top0 + all.length * groupH + 74;
+const max = 2500000;
+const x = (v: number) => left + (v / max) * (right - left);
+const ticks = [0, 500000, 1000000, 1500000, 2000000, 2500000];
+
+const values = [
+  { label: 'Tour de France Femmes', value: `${eur(tour.women)} · ${tour.share.toFixed(1)}% of the men’s ${mil(tour.men)}` },
+  { label: 'La Vuelta Femenina', value: `${eur(vuelta.women)} · ${vuelta.share.toFixed(1)}% of the men’s ${mil(vuelta.men)}` },
+  { label: 'Missing money, Tour', value: eur(tour.gap) },
+  { label: 'Missing money, Vuelta', value: eur(vuelta.gap) },
+  { label: 'Per racing day, women', value: `${eur(perDay(tour.women, 9))} (Tour) · ${eur(perDay(vuelta.women, 7))} (Vuelta)` },
+  { label: 'Per racing day, men', value: `${eur(perDay(tour.men, 21))} (Tour) · ${eur(perDay(vuelta.men, 21))} (Vuelta)` },
+];
+---
+
+<Base
+  title="What the women's races pay"
+  description="The 2025 Tour de France Femmes pays €259,430 against €2,305,250 for the men, and La Vuelta Femenina pays €131,020 against €1,115,775: 11.3% and 11.7%, from the two ASO regulations."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-066 · Economy &amp; industry</p>
+      <h1>Both ASO women’s races pay about a ninth of the men’s fund.</h1>
+      <p class="lede">
+        The 2025 Tour de France Femmes pays {eur(tour.women)}, {tour.share.toFixed(1)}% of the
+        {' '}{eur(tour.men)} men’s fund. La Vuelta Femenina pays {eur(vuelta.women)},
+        {' '}{vuelta.share.toFixed(1)}% of the {eur(vuelta.men)} men’s fund. The two shares sit
+        within half a point of each other, in two races of different length.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-066"
+      data-dt="DT-074"
+      data-source-id="SRC-038"
+      data-licence="ASO copyright; official facts"
+      data-n={all.length}
+      kicker={`2 organisers’ races · 2025 · 2 women’s regulations`}
+      title="Men’s and women’s prize funds for the Tour and the Vuelta, 2025"
+      source="ASO, Règlement du Tour de France 2025 and Tour de France Femmes 2025; ASO, Reglamento de La Vuelta 2025 and La Vuelta Femenina 2025"
+      sourceUrl="https://storage-aso.lequipe.fr/ASO/cycling_lvf/reglamento-2025.pdf"
+      licence="ASO copyright; figures cited, PDFs not republished"
+      n={all.length}
+      method="Two rows, one per organiser. Men's totals come from DT-071, read from the 2025 Tour and Vuelta regulations. Women's Tour total comes from DT-073, which checks its seven lines and the 1.82% tax. Vuelta Femenina total is rebuilt here from 7 stage columns at 6,360 and nine classification columns (71,000 general, 4,500 points, 4,500 mountain, 4,500 teams, 500 young, 500 Spanish, 500 combative, 500 Cima), and must equal the printed TOTAL FINAL of 131,020. The recipe stops on any mismatch. The derived table is data/derived/women-share.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>A share, not a rate.</b> Both women’s races are shorter: nine days for the Tour, seven for the Vuelta, against 21 for the men. Per racing day the gap narrows to about a quarter for the Tour and a third for the Vuelta, but it does not close. Figures are before tax and team shares. The Giro Women is not here: no official RCS prize PDF was found, so its fund is not stated.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Prize funds: Tour de France ${tour.men} for men and ${tour.women} for women; Vuelta ${vuelta.men} for men and ${vuelta.women} for women.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top0 - 24} y2={H - 58} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={H - 36} text-anchor="middle">
+              {t === 0 ? '0' : `€${(t / 1e6).toFixed(1)} m`}
+            </text>
+          </g>
+        ))}
+
+        {all.map((r, i) => {
+          const y0 = top0 + i * groupH;
+          return (
+            <g>
+              <text x={left - 14} y={y0 + 26} text-anchor="end" class="annotation">{r.race}</text>
+              <text x={left - 14} y={y0 + 45} text-anchor="end" class="annotation-muted">{r.edition}</text>
+
+              <rect x={left} y={y0 + 6} width={Math.max(3, x(r.men) - left)} height={barH} rx="4" fill="var(--accent)" opacity="0.8">
+                <title>{`${r.race}: men ${eur(r.men)}`}</title>
+              </rect>
+              <text x={x(r.men) + 10} y={y0 + 31} class="annotation-muted">men {mil(r.men)}</text>
+
+              <rect x={left} y={y0 + 6 + barH + barGap} width={Math.max(3, x(r.women) - left)} height={barH} rx="4" fill="var(--pink)" opacity="0.92">
+                <title>{`${r.race}: women ${eur(r.women)}`}</title>
+              </rect>
+              <text x={x(r.women) + 10} y={y0 + 6 + barH + barGap + 25} class="annotation">
+                women {eur(r.women)} · {r.share.toFixed(1)}%
+              </text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={left} y1={top0 - 30} y2={H - 58} />
+        <line class="axis" x1={left} x2={right} y1={H - 58} y2={H - 58} />
+        <text class="axis-title" x={(left + right) / 2} y={H - 10} text-anchor="middle">
+          Prize fund, euro (2025 regulations)
+        </text>
+        <text class="axis-title" x={left} y={top0 - 46}>Race</text>
+
+        <g transform={`translate(${left},22)`}>
+          <rect x="0" y="-10" width="12" height="12" rx="2" fill="var(--accent)" opacity="0.8" />
+          <text class="annotation-muted" x="18" y="1">men’s fund</text>
+          <rect x="112" y="-10" width="12" height="12" rx="2" fill="var(--pink)" opacity="0.92" />
+          <text class="annotation-muted" x="130" y="1">women’s fund</text>
+        </g>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Two races, one share</h2>
+      </div>
+      <div class="prose">
+        <h3>The same one-ninth in both races</h3>
+        <p>
+          The women’s Tour takes 11.3% of the men’s fund and La Vuelta Femenina 11.7%. The two
+          organisers publish separate regulations with separate prize tables, yet the ratio lands in
+          the same place. That looks like a budget rule, not a race-by-race decision.
+        </p>
+        <h3>The day count explains part of the gap</h3>
+        <p>
+          The women’s Tour runs nine days and pays {eur(perDay(tour.women, 9))} a day; the men’s
+          race runs 21 and pays {eur(perDay(tour.men, 21))}. The Vuelta pairs
+          {' '}{eur(perDay(vuelta.women, 7))} with {eur(perDay(vuelta.men, 21))}. Shorter races need
+          smaller funds, so the per-day comparison is fairer than the total. Even so, the women’s
+          Tour pays about a quarter of the men’s rate per day, and the Vuelta about a third.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say what a rider keeps: teams share prizes and tax applies. It cannot show a
+          trend, because only the 2025 editions are read. And it leaves out the Giro Women, whose
+          organiser publishes no prize PDF that this project could verify.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/femmes-prizes/">Where the women’s Tour money goes →</a>
+    </div>
+  </div>
+</Base>

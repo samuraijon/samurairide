@@ -1,13 +1,14 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 59. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 60. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
 
 - **Women's Tour fund, from the ASO PDF.** DT-073/CH-065: €259,430 plus €4,722 tax, 11.3% of
-  the men's fund; the winner takes €50,000 against €500,000. The Giro Women and Vuelta Femenina
-  are still missing.
+  the men's fund; the winner takes €50,000 against €500,000. La Vuelta Femenina is now held
+  (DT-074/CH-066, 131,020 = 11.7% of the men's). The Giro Women is still missing: no official
+  RCS prize PDF was found, and press figures are not used.
 - **Prize series, 2014–2025.** Seven official regulations: Tour 2019/2021/2025, Vuelta
   2019/2025, Giro 2014/2025. DT-072/CH-064: Tour +0.6%, Vuelta −0.4%, Giro +18.7%. The Giro
   2019/2021 gap is open because no official PDF was found.

@@ -637,6 +637,7 @@ export const branches: Branch[] = [
       { id: 'CH-063', title: 'What each grand tour pays', href: '/charts/grand-tour-prizes/' },
       { id: 'CH-064', title: 'Have grand tour prizes grown?', href: '/charts/prize-series/' },
       { id: 'CH-065', title: 'Where the women’s Tour prize money goes', href: '/charts/femmes-prizes/' },
+      { id: 'CH-066', title: 'What the women’s races pay', href: '/charts/women-share/' },
       { id: 'CH-059', title: 'Does Europe make its own bikes?', href: '/charts/bike-trade/' },
       { id: 'CH-060', title: 'How much bicycle arrives per person', href: '/charts/bike-imports/' },
     ],
@@ -644,7 +645,7 @@ export const branches: Branch[] = [
     gaps: [
       'Manufacturing and trade are now both held (DT-041, DT-067, DT-068), but retail prices and sales volumes are not: a trade balance is not a market, and NACE 30.92 includes invalid carriages.',
       'The trade figures are a small UN Comtrade extract, cited as official facts; the raw records are not published, so a reader cannot re-tally them without a Comtrade account.',
-      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. The series now runs 2019–2025 for the Tour and the Vuelta, the Giro has 2025 only, and the women’s Tour fund is held for 2025.',
+      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. The series runs 2014–2025, with the Giro at 2014 and 2025 only. Both ASO women’s funds are held for 2025 and charted against the men’s; the Giro Women prize table is still missing.',
     ],
     nextStep:
       'Find the Giro 2019 and 2021 regulations on an official RCS host, then add the Giro Women and Vuelta Femenina funds, so the series covers both sexes and all three races.',

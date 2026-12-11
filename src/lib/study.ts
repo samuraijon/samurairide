@@ -44,7 +44,7 @@ export const chartStudies: Record<string, ChartStudy> = {
     derivation:
       'Seven lines from the 2025 ASO regulation; femmes-prizes.csv (DT-073) from scripts/femmes_prizes.py, which stops unless the lines, summary and tax agree.',
     limits:
-      'One edition, one race, before tax and team shares. The Giro Women and Vuelta Femenina are not held. Nine stages against 21 for the men.',
+      'One edition, one race, before tax and team shares. The Giro Women is not held; the Vuelta Femenina is charted in CH-066. Nine stages against 21 for the men.',
     results: [
       'The fund is €259,430, or 11.3% of the men\'s €2,305,250.',
       'The general classification takes €118,300, 45.6%; stage placings €90,000, 34.7%.',
@@ -55,6 +55,37 @@ export const chartStudies: Record<string, ChartStudy> = {
       'Per racing day the gap narrows but stays wide: about €28,800 against €109,774.',
     ],
     conclusion: 'The women\'s Tour pays a tenth of the men\'s fund, with the same shape inside it.',
+  },
+  '/charts/women-share/': {
+    background:
+      'ASO runs the Tour and the Vuelta, and it prints a prize table for the men and the women in separate regulations. Reading both for 2025 shows what the women’s races pay against the men’s.',
+    priorArt:
+      'The women’s Tour fund was charted by category (CH-065). The Vuelta Femenina regulation was held as a PDF (DS-014) and was not yet parsed.',
+    gap:
+      'One women’s race gave one ratio. A second organiser’s race tests whether the one-ninth share is a rule or a coincidence.',
+    problem: 'What share of the men’s prize fund do the two ASO women’s races pay in 2025?',
+    aim: 'Read the Vuelta Femenina prize table and compare both women’s funds with the men’s funds of the same organiser and year.',
+    objectives: [
+      'Rebuild the Vuelta Femenina total from its stage and classification columns.',
+      'Check it against the printed total of 131,020.',
+      'Compare both women’s funds with DT-071 and state the per-day rate.',
+    ],
+    hypothesis: 'The two women’s funds will sit at a similar small share of the men’s, and shorter races will explain part but not all of the gap.',
+    axes: 'Category axis: race. Value axis: prize fund in euro, men’s bar above women’s bar.',
+    derivation:
+      'Men’s totals from DT-071, women’s Tour from DT-073, Vuelta Femenina rebuilt by scripts/women_share.py from its 7 stage columns and 9 classification columns; women-share.csv (DT-074).',
+    limits:
+      'Two races, one year, before tax and team shares. The Giro Women is absent because no official prize PDF was found. Stage counts differ, so the per-day figures are the fairer comparison.',
+    results: [
+      'The women’s Tour takes 259,430, 11.3% of 2,305,250; La Vuelta Femenina takes 131,020, 11.7% of 1,115,775.',
+      'Per racing day the women earn about 28,800 against 109,774 in the Tour, and 18,717 against 53,132 in the Vuelta.',
+      'The gap is 2,045,820 in the Tour and 984,755 in the Vuelta.',
+    ],
+    discussion: [
+      'Two independent budgets landing within half a point suggests a share rule rather than a per-race negotiation.',
+      'The shorter race explains part of the gap; the per-day rate still shows a wide difference.',
+    ],
+    conclusion: 'Both ASO women’s races pay about a ninth of the men’s fund, and a shorter calendar explains only part of it.',
   },
   '/charts/prize-series/': {
     background:

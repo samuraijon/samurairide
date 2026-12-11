@@ -1,0 +1,46 @@
+{
+  "id": "DT-074",
+  "path": "data/derived/women-share.csv",
+  "recipe": "scripts/women_share.py",
+  "inputs": [
+    {
+      "id": "DS-014",
+      "path": "data/raw/regulations/lvf25-reglamento.pdf"
+    },
+    {
+      "id": "DS-013",
+      "path": "data/raw/regulations/tdff25-reglement-en.pdf"
+    },
+    {
+      "id": "DT-071",
+      "path": "data/derived/grand-tour-prizes.csv"
+    },
+    {
+      "id": "DT-073",
+      "path": "data/derived/femmes-prizes.csv"
+    }
+  ],
+  "output_sha256": "60bfe1f6aee7e0f045f6785f7eadd1835b76a885967a413958a6c34b60fcf2bd",
+  "rows": 2,
+  "licence": "ASO copyright; derived figures from official facts",
+  "generated": "2026-12-11",
+  "rules": [
+    "women's totals from the 2025 ASO regulations",
+    "Vuelta Femenina total rebuilt from 7 stage columns and 9 classification columns, checked against the printed 131,020",
+    "men's totals from DT-071, the same 2025 season"
+  ],
+  "coverage": {
+    "vuelta_femenina_parts": {
+      "stages": 44520,
+      "gc": 71000,
+      "points": 4500,
+      "mountain": 4500,
+      "teams": 4500,
+      "young": 500,
+      "spanish": 500,
+      "combative": 500,
+      "cima": 500
+    },
+    "vuelta_femenina_sha256": "33de5392414273cc6c0714e83d18d9e3f4a7615e835c7947cd0269bcdf59ab84"
+  }
+}
