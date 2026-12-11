@@ -679,14 +679,14 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Kit images archived and measured | **6** | `data/derived/kit-images.csv` |
 | Palette measurements (8 per image) | **48** | `data/derived/kit-palettes.csv` |
 | Charts published | **74** | `data/charts.csv` |
-| Sources registered | **44** | `data/register.csv` |
+| Sources registered | **45** | `data/register.csv` |
 | Statutory filings registered | **2** | `data/register.csv` |
 | Files inside the GPX deposit zip | **8,093** | `data/derived/gpx-deposit.json` |
 | …of which are GPX | **8,092** | `data/derived/gpx-deposit.json` |
 | Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
 | Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
 | …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |
-<!-- FIGURES:JSON {"charts": 74, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 44, "tour_editions": 98} -->
+<!-- FIGURES:JSON {"charts": 74, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 45, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
 Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is 74 charts, and every one of the 42 catalogued studies is either charted (25) or carries a written disposition (17)**. The plan has been describing intent; this table describes assets.

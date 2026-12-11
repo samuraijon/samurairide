@@ -45,8 +45,9 @@ const noJoin = tables.filter((t) => !t.join_keys);
       <p class="eyebrow">Data · release 03</p>
       <h1>What the corpus holds, and what it does not.</h1>
       <p class="lede">
-        {tables.length} derived tables, {totalRows.toLocaleString('en-GB')} rows in all, covering
-        {yearMin}–{yearMax} where a table carries a year. The table below is generated from
+        {tables.length} committed data tables, {totalRows.toLocaleString('en-GB')} rows in all,
+        covering {yearMin}–{yearMax} where a table carries a year. {derived.length} of them carry a
+        register row; the rest are working tables that feed one. The table below is generated from
         <code>data/descriptives.csv</code>, which is generated from the variable audit. No count on
         this page is typed by hand.
       </p>
@@ -57,7 +58,7 @@ const noJoin = tables.filter((t) => !t.join_keys);
     <div class="wrap">
       <div class="stat-row">
         <div><b>{sources.length}</b><span>sources</span></div>
-        <div><b>{derived.length}</b><span>derived tables</span></div>
+        <div><b>{derived.length}</b><span>in the register</span></div>
         <div><b>{tables.length}</b><span>tables described</span></div>
         <div><b>{thin.length}</b><span>under 20 rows</span></div>
         <div><b>{noJoin.length}</b><span>with no join key</span></div>
@@ -80,6 +81,14 @@ const noJoin = tables.filter((t) => !t.join_keys);
           table; it is not a statement that the table is complete for the years it covers. A blank is
           a blank, never a zero. The coverage column on <a href="/data/">/data/</a> gives the
           source-level statement; this page gives the table-level one.
+        </p>
+
+        <h2>Registered tables and working tables</h2>
+        <p>
+          A chart reads a table with a register row: an ID, a licence, a recipe, its inputs and the
+          sha256 of its output. The other committed tables are intermediate builds — a palette, a
+          review sheet, a join that feeds a registered table. They are audited here because they are
+          in the repository, but they cannot be cited as a source until they gain a register row.
         </p>
 
         <h2>Joins are declared</h2>

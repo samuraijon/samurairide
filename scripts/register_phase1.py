@@ -46,7 +46,7 @@ def main() -> int:
     r2_due = "2027-03-13"
 
     add({
-        "id": "SRC-043", "kind": "source",
+        "id": "SRC-046", "kind": "source",
         "name": "LeTourDataSet - every Tour de France rider and stage (Camminady)",
         "url": "https://github.com/thomascamminady/LeTourDataSet",
         "licence": "MIT", "class": "A", "retrieved": day, "sha256": "",
