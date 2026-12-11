@@ -34,14 +34,9 @@
   --uci-black: #000000;
   --uci-yellow: #fae100;
   --uci-green: #32b432;
-  --uci-stripes: linear-gradient(180deg,
-    var(--uci-blue) 0 2px,
-    var(--uci-red) 2px 4px,
-    var(--uci-black) 4px 6px,
-    var(--uci-yellow) 6px 8px,
-    var(--uci-green) 8px 10px);
   /* One rainbow spread across the whole width: each of the five colours takes a
-     fifth of the page, so the rule reads left to right instead of repeating. */
+     fifth of the page, so the rule reads left to right instead of repeating.
+     This is the only rainbow definition on the site. */
   --uci-stripes-across: linear-gradient(90deg,
     var(--uci-blue) 0 20%,
     var(--uci-red) 20% 40%,
@@ -138,8 +133,14 @@ p { margin: 0 0 1em; }
 .site-head::after {
   content: "";
   display: block;
+  width: 100%;
   height: 10px;
-  background: var(--uci-stripes-across);
+  /* One image, stretched to the exact size of the rule. No repeat and no
+     fixed width, so a narrow viewport cannot tile or clip it. */
+  background-image: var(--uci-stripes-across);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 100% 100%;
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
 .nav-links { min-width: 0; }
@@ -459,7 +460,18 @@ details.more-values .value-list { margin-top: 12px; }
 .hypothesis { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: #fff; padding: 14px 16px; margin: 12px 0 0; color: var(--ink); font-size: 15px; }
 
 /* Footer */
-.foot { padding: 54px 0 56px; color: #cfc6ea; font-size: 12.5px; background: #170f2e var(--uci-stripes-across) no-repeat top / 100% 10px; }
+.foot {
+  padding: 54px 0 56px;
+  color: #cfc6ea;
+  font-size: 12.5px;
+  width: 100%;
+  /* The same single band, pinned to the top edge and sized to the footer. */
+  background-color: #170f2e;
+  background-image: var(--uci-stripes-across);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 100% 10px;
+}
 .foot p { margin: 0 0 8px; max-width: 95ch; }
 .foot b { color: #fff; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 18px; font-size: 12.5px; }

@@ -31,7 +31,10 @@ Charts 69 → 74. Catalogue: 25 executed, 0 executable, 17 dispositions, 0 block
 
 The UCI rainbow rule under the header and above the footer is now one band that runs across the
 whole page: the five jersey colours in order, each taking a fifth of the width. It is not tiled or
-repeated, and it is not a set of thin stripes along the edge.
+repeated, and it is not a set of thin stripes along the edge. Both bands set `background-repeat:
+no-repeat` and a size of `100%` of the element, so no viewport width can tile, clip or stretch them
+into a second copy. Checked at 320, 360, 768, 1568 and 1920 px; the old vertical rainbow variable is
+gone, so there is one rainbow definition on the site.
 
 # Changelog
 
