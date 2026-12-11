@@ -31,7 +31,7 @@ It is the wider, slower look; `node scripts/qms-check.mjs` stays the release gat
 | Images | 0 without alt text |
 | Trust pages | 9 present: about, imprint, privacy, terms, disclaimer, corrections, accessibility, advertising, method |
 | Table hashes | 0 mismatched |
-| Chart prose | median 300–600 words; none under 300 without a reason |
+| Chart prose | story text only (paragraphs and limits; not the chart frame, beginner/nerd boxes, branch study, chrome or data lists): every page 300–600 words, or a recorded reason. Definition and evidence: `qms/records/audits/AUD-008.md` |
 | Page size | none over 500 KB without a recorded reason |
 | Small samples | every n < 100 has a written note on the page |
 | Owner placeholders | listed in `STATUS.md`, still marked |

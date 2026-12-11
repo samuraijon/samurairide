@@ -190,6 +190,11 @@ def main() -> None:
         f"Median {median_words} words, lowest {low_words}, highest {high_words}; {len(in_range)} of {len(charts)} pages inside 300–600.",
         "CA-109 asked for every chart page inside the guide, and it is verified closed by these numbers.",
         "",
+        "The 1,089 words in AUD-006 counted whole-page text, including the appended branch study and the",
+        "chart frame. At the pre-trim commit 51f1128 the story measure gave the same median, 371 words,",
+        "with seven pages outside the guide and a range of 190–644. The seven were fixed, not the measure.",
+        "The comparison is in `qms/records/audits/AUD-008.md`.",
+        "",
         "## Findings",
         "",
     ]

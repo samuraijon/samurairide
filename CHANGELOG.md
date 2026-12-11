@@ -1,3 +1,21 @@
+## rev 76 — 2026-12-11
+
+**Correction: the 1,089-word figure in AUD-006 counted the whole page, not the story.**
+
+`scripts/audit_site.py` used to count all page text: the chart caption and method, the key numbers, the
+appended branch study and site chrome. That is why it read 1,089 words. Measured as the story layer —
+paragraphs and limits, without the caption apparatus, the beginner and nerd boxes, the study or chrome —
+the same build at `51f1128` gives a median of 371 words, range 190–644, with seven pages outside the
+guide.
+
+The brief evidence in the repo points at the story: "Visual first, light on text" (brief extract); "story
+first, layered depth" and "a 400-word story" (§8.1, as quoted in AUD-005 and rev 74); and no gate rule
+counts page words. So the measure was corrected, the finding was re-scoped, and the seven pages were
+fixed for real: four lost a limits paragraph that repeated the caption, three gained the explanation
+their lede states. `qms/records/audits/AUD-008.md` holds the comparison and both measurements.
+
+CA-109 stays closed, now on a measure that matches the brief: 74 of 74 pages inside 300–600, median 371.
+
 ## rev 75 — 2026-12-11
 
 **CA-109 is closed: every chart page now sits inside the brief's 300–600-word story guide.**
