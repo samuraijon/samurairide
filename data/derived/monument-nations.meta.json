@@ -1,0 +1,24 @@
+{
+  "id": "DT-079",
+  "path": "data/derived/monument-nations.csv",
+  "recipe": "scripts/monument_nations.py",
+  "inputs": [
+    {
+      "id": "DT-020",
+      "path": "data/derived/pre2010-top10.csv"
+    }
+  ],
+  "output_sha256": "16cf44c55426f7106737f9fc473c113ee326661d9b87a4630c760445835e1746",
+  "rows": 11,
+  "generated": "2026-12-11",
+  "licence": "CC BY-SA 4.0 (inherited from SRC-014)",
+  "chart_payload": null,
+  "rules": [
+    "the five men's monuments only; women's races and the World Championships are excluded",
+    "a race-year is kept when its source table holds at least 5 ranked placings",
+    "ranks 1-10 only; a row with no rider is dropped",
+    "a row with no nationality is excluded from the shares, not guessed",
+    "each kept edition must still have exactly one rank-1 row",
+    "group shares are percentages of placings with a recorded nationality, rounded to 0.1"
+  ]
+}

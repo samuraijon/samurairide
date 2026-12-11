@@ -1,0 +1,15 @@
+editions kept: 478 of 491 (13 below 5 placings)
+placings kept: 4607 of 4649 monument rows
+placings with a nationality: 4043
+decades: 11, 1900s to 2000s
+1900s: 18 editions, n=117, BEL 23.1% ITA 0.9% FRA 71.8% NED 0.0% SUI 0.9% other 3.4%, 5 nations
+1910s: 29 editions, n=135, BEL 65.2% ITA 0.0% FRA 31.1% NED 0.7% SUI 1.5% other 1.5%, 6 nations
+1920s: 50 editions, n=290, BEL 79.0% ITA 3.8% FRA 13.4% NED 0.0% SUI 2.4% other 1.4%, 5 nations
+1930s: 50 editions, n=301, BEL 80.4% ITA 7.0% FRA 9.3% NED 1.3% SUI 0.7% other 1.3%, 7 nations
+1940s: 39 editions, n=325, BEL 54.2% ITA 29.2% FRA 14.8% NED 0.9% SUI 0.6% other 0.3%, 6 nations
+1950s: 49 editions, n=482, BEL 45.6% ITA 27.4% FRA 20.1% NED 1.5% SUI 2.9% other 2.5%, 9 nations
+1960s: 47 editions, n=464, BEL 49.6% ITA 23.3% FRA 11.0% NED 10.3% SUI 0.2% other 5.6%, 8 nations
+1970s: 48 editions, n=470, BEL 57.0% ITA 21.1% FRA 8.7% NED 8.9% SUI 0.0% other 4.3%, 10 nations
+1980s: 49 editions, n=474, BEL 31.4% ITA 17.9% FRA 12.2% NED 14.8% SUI 6.3% other 17.3%, 20 nations
+1990s: 49 editions, n=486, BEL 18.1% ITA 34.8% FRA 10.9% NED 5.8% SUI 7.0% other 23.5%, 26 nations
+2000s: 50 editions, n=499, BEL 14.0% ITA 32.7% FRA 2.4% NED 8.0% SUI 4.2% other 38.7%, 28 nations

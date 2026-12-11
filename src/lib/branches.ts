@@ -318,6 +318,11 @@ export const branches: Branch[] = [
         note: '4,868 placings across 513 editions, 1900–2009: the five monuments plus 22 women’s editions. Top-ten ceiling, not a full field.',
       },
       {
+        id: 'DT-079',
+        name: 'Monument top-ten placings by nationality and decade',
+        note: 'The five men’s monuments cleaned to 478 editions and 4,043 placings with a nationality: Belgium 44.2%, Italy 21.9%, France 13.7% overall. Belgium falls from 80.4% in the 1930s to 14.0% in the 2000s as the placings spread across 28 nations.',
+      },
+      {
         id: 'DT-024',
         name: 'Giro and Vuelta winners',
         note: '188 editions, 1909–2025, with as-ran distance and winning time from Wikipedia: 108 Giro (one decided by team classification) and 80 Vuelta; 187 usable for the speed chart.',
@@ -374,6 +379,7 @@ export const branches: Branch[] = [
       { id: 'CH-036', title: 'Does a race reuse its route?', href: '/charts/route-reuse/' },
       { id: 'CH-055', title: 'Which country wins the most road races', href: '/charts/wins-by-nation/' },
       { id: 'CH-056', title: 'How many race editions a season holds', href: '/charts/race-days/' },
+      { id: 'CH-069', title: 'Who takes the monument top-ten places', href: '/charts/monument-nations/' },
     ],
     pages: [
       { label: 'Every race title and edition', href: '/races/' },
@@ -384,7 +390,7 @@ export const branches: Branch[] = [
       { label: 'Where the routes are', href: '/map/' },
     ],
     gaps: [
-      'Pre-2010 placements are held at top-ten depth only (DT-020): 4,868 placings from 513 editions, with the field beyond tenth simply absent from the source. The women’s record is 22 editions — enough for a winners list, not a decade trend.',
+      'Pre-2010 placements are held at top-ten depth only (DT-020): 4,868 placings from 513 editions, with the field beyond tenth simply absent from the source. The women’s record is 22 editions — enough for a winners list, not a decade trend. The monuments now carry a nationality series (DT-079, CH-069) after a written cleaning rule; the top-ten ceiling, not the ranks, is what still limits that chart.',
       'The UCI deposit has no stage or date field and no starters — only finishers are ranked, so a DNF hazard cannot be estimated (B4).',
       'Mass participation is held as 13 hand-checked events with field sizes, not as a route layer: 6 offer an official GPX, but every one is a free download with no stated redistribution licence, so no sportive geometry is published. Participation by age, sex or home town is not published by any organiser checked.',
       'Route reuse is measured on the drawn line at 1.1 km cells, so a reversed or slightly shifted course reads as shared and a new road beside the old one does not. Direction, surface and exact road are not compared, and the deposit covers 2017–2023 only.',

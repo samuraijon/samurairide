@@ -2,11 +2,11 @@
 
 > `GR-009`. §23 quotes 43 studies; the tables there name **42** (41 in the branch rows plus
 > aero-per-euro in the prose). The arithmetic is corrected here and in plan rev 18: the catalogue
-> is 42, of which **16 are executed**, **none is executable from data already held**, and 26 are
+> is 42, of which **17 are executed**, **none is executable from data already held**, and 25 are
 > blocked on an acquisition, a season dimension or a human source. No row is marked done without a
 > chart record, a hashed table and a rendered page.
 
-## Executed (16)
+## Executed (17)
 
 | Study | Chart | Evidence |
 |---|---|---|
@@ -26,6 +26,7 @@
 | F2 stack–reach | `CH-026` | `DT-034`, page `/charts/bike-fit/`, built from `SRC-023` (Bike Book, CC BY-SA 4.0) |
 | C4 gradient vs speed | `CH-017` | `DT-027` (the `DT-014`→`DT-026` join) and `DT-026` (gradient census over 8,092 GPX routes), pages `/charts/gradient-speed/` and `/charts/race-gradient/`, `docs/analysis/gradient-speed.md` |
 | E3 prize €/km | `CH-068` | `DT-078` (seven regulations joined to each edition's route), page `/charts/prize-per-km/`, `docs/analysis/prize-per-km.md` |
+| A6 monuments over a century | `CH-069` | `DT-079` (DT-020 cleaned by a written rule), page `/charts/monument-nations/`, `docs/analysis/monuments.md` |
 
 Three further charts are studies the catalogue does not enumerate: `CH-003` winning span,
 `CH-004` kit-deal survival (K6), `CH-007` home advantage. They are counted in `§27`, not here.
@@ -36,13 +37,7 @@ Both rows that stood here on rev 18 were built on 2026-12-08: **A3** became `CH-
 `DS-004`→`DT-003` join filtered to 5,791 editions) and **C5** became `CH-011` (`DT-015`, the 1 km
 window over the same 203-route sample). Nothing in the catalogue is now waiting only on work.
 
-## Blocked — with the specific missing thing (26)
-
-### A. Performance and era
-
-| Study | Missing prerequisite |
-|---|---|
-| A6 monuments over a century | `DT-020` holds 4,868 top-ten placings 1900–2009, but it is contaminated: some rows carry a team name in the rider column and ranks and times are missing. It needs a cleaning rule before it can carry a chart. Placements for the Tour's own editions are not the blocker; the monuments table is |
+## Blocked — with the specific missing thing (25)
 
 ### B. Careers
 

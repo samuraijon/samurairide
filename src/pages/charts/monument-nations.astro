@@ -1,0 +1,226 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/monument-nations.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  decade: r.decade_label,
+  editions: Number(r.editions),
+  placings: Number(r.placings),
+  known: Number(r.with_nationality),
+  nations: Number(r.nations),
+  shares: {
+    Belgium: Number(r.be_pct),
+    Italy: Number(r.it_pct),
+    France: Number(r.fr_pct),
+    Netherlands: Number(r.nl_pct),
+    Switzerland: Number(r.ch_pct),
+    Other: Number(r.other_pct),
+  },
+}));
+
+const GROUPS = ['Belgium', 'Italy', 'France', 'Netherlands', 'Switzerland', 'Other'] as const;
+const COLOURS: Record<string, string> = {
+  Belgium: '#1b3a8a',
+  Italy: '#e6008f',
+  France: '#7a2cf0',
+  Netherlands: '#ff6a00',
+  Switzerland: '#0aa66b',
+  Other: '#9aa4b2',
+};
+
+const totalKnown = rows.reduce((s, r) => s + r.known, 0);
+const totalPlacings = rows.reduce((s, r) => s + r.placings, 0);
+const editions = rows.reduce((s, r) => s + r.editions, 0);
+const overall = Object.fromEntries(
+  GROUPS.map((g) => [g, rows.reduce((s, r) => s + (r.shares[g as keyof typeof r.shares] * r.known) / 100, 0)]),
+) as Record<string, number>;
+const overallShare = (g: string) => (100 * overall[g]) / totalKnown;
+
+const first = rows[0];
+const last = rows[rows.length - 1];
+const peakBelgium = rows.reduce((a, b) => (b.shares.Belgium > a.shares.Belgium ? b : a));
+const peakItaly = rows.reduce((a, b) => (b.shares.Italy > a.shares.Italy ? b : a));
+
+const W = 980;
+const left = 66;
+const right = W - 26;
+const top = 92;
+const plotH = 360;
+const bottom = top + plotH;
+const H = bottom + 92;
+const colW = (right - left) / rows.length;
+const barW = Math.min(56, colW * 0.66);
+const y = (pct: number) => bottom - (pct / 100) * plotH;
+
+const values = [
+  ...rows.map((r) => ({
+    label: `${r.decade} · ${r.editions} editions`,
+    value: `${GROUPS.map((g) => `${g} ${r.shares[g].toFixed(1)}%`).join(' · ')} — ${r.known} of ${r.placings} placings with a nationality, ${r.nations} nations`,
+  })),
+  { label: '1900s to 2000s', value: `Belgium ${overallShare('Belgium').toFixed(1)}% · Italy ${overallShare('Italy').toFixed(1)}% · France ${overallShare('France').toFixed(1)}% of ${totalKnown.toLocaleString('en-GB')} placed riders with a nationality` },
+];
+---
+
+<Base
+  title="Who takes the monument top-ten places"
+  description="Nationality of the top-ten finishers at the five men's monuments, by decade, 1900s to 2000s, from 478 editions and 4,043 placings with a recorded nationality."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-069 · Racing &amp; events</p>
+      <h1>Belgium and Italy hold two-thirds of the monument places.</h1>
+      <p class="lede">
+        Across {editions} editions of the five men's monuments, {overallShare('Belgium').toFixed(0)}% of
+        top-ten places with a recorded nationality went to Belgians and
+        {' '}{overallShare('Italy').toFixed(0)}% to Italians. The record is not steady: Belgium held
+        {' '}{peakBelgium.shares.Belgium.toFixed(0)}% in the {peakBelgium.decade}, and {last.shares.Belgium.toFixed(0)}%
+        in the {last.decade} as the placings spread across {last.nations} nations.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-069"
+      data-dt="DT-079"
+      data-source-id="SRC-014"
+      data-licence="CC BY-SA 4.0"
+      data-n={totalKnown}
+      kicker={`${editions} editions · 1900s–2000s · ${totalKnown.toLocaleString('en-GB')} placings with a nationality`}
+      title="Nationality of the monument top ten, by decade"
+      source="Wikipedia edition articles for Milan–San Remo, the Tour of Flanders, Paris–Roubaix, Liège–Bastogne–Liège and the Giro di Lombardia (DT-020), cleaned into DT-079"
+      sourceUrl="https://en.wikipedia.org/wiki/Paris%E2%80%93Roubaix"
+      licence="CC BY-SA 4.0"
+      n={totalKnown}
+      method={`One bar per decade; each segment is that nation's share of the decade's top-ten placings that carry a recorded nationality. The five men's monuments only. A race-year is kept when its source table lists at least five ranked places; 13 editions with fewer are excluded. Ranks 1–10 only. A placing with a blank nationality is excluded from the shares, not guessed: it is ${(totalPlacings - totalKnown).toLocaleString('en-GB')} of ${totalPlacings.toLocaleString('en-GB')} rows, and the 1900s lose the largest part of it. The table is a top-ten ceiling, not a full finishing order.`}
+      dataDate="2026-12-11"
+      caveat={`<b>A share of a top ten, not of the field.</b> The source carries the first ten places of each edition, so a nation with a deep field but no stars looks smaller here than it was. Blank nationalities are uneven across decades, and the 1900s rest on 117 of 167 placings. The chart describes the record Wikipedia holds, not every finisher.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Share of monument top-ten placings by nationality and decade. Belgium is ${overallShare('Belgium').toFixed(0)} percent overall and Italy ${overallShare('Italy').toFixed(0)} percent; in the ${last.decade} Belgium falls to ${last.shares.Belgium} percent while ${last.nations} nations appear.`}
+      >
+        {[0, 25, 50, 75, 100].map((t) => (
+          <g>
+            <line class="grid" x1={left} x2={right} y1={y(t)} y2={y(t)} />
+            <text class="annotation-muted" x={left - 12} y={y(t) + 4} text-anchor="end">{t}%</text>
+          </g>
+        ))}
+
+        {rows.map((r, i) => {
+          const x0 = left + i * colW + (colW - barW) / 2;
+          let acc = 0;
+          return (
+            <g>
+              {GROUPS.map((g) => {
+                const v = r.shares[g];
+                const y0 = y(acc + v);
+                const height = y(acc) - y0;
+                acc += v;
+                if (v === 0) return null;
+                return (
+                  <g>
+                    <rect x={x0} y={y0} width={barW} height={height} fill={COLOURS[g]}>
+                      <title>{`${r.decade} · ${g}: ${v.toFixed(1)}% of ${r.known} placings with a nationality`}</title>
+                    </rect>
+                    {v >= 9 && (
+                      <text x={x0 + barW / 2} y={y0 + height / 2 + 4} text-anchor="middle" font-size="11" fill="#fff">
+                        {v.toFixed(0)}%
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+              <text class="annotation-muted" x={x0 + barW / 2} y={bottom + 22} text-anchor="middle">{r.decade}</text>
+              <text class="annotation-muted" x={x0 + barW / 2} y={bottom + 40} text-anchor="middle">{r.editions} ed.</text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={right} y1={bottom} y2={bottom} />
+        <line class="axis" x1={left} x2={left} y1={top} y2={bottom} />
+
+        <text class="axis-title" transform={`rotate(-90 22 ${(top + bottom) / 2})`} x="22" y={(top + bottom) / 2} text-anchor="middle">
+          Share of top-ten placings (%)
+        </text>
+        <text class="axis-title" x={(left + right) / 2} y={H - 16} text-anchor="middle">Decade</text>
+
+        <g transform={`translate(${left},34)`}>
+          {GROUPS.map((g, i) => (
+            <g transform={`translate(${i * 150}, 0)`}>
+              <rect x="0" y="-9" width="14" height="14" rx="3" fill={COLOURS[g]} />
+              <text class="annotation-muted" x="22" y="4">{g}</text>
+            </g>
+          ))}
+        </g>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>One country's record, then a wider field</h2>
+      </div>
+      <div class="prose">
+        <h3>Belgium's long hold</h3>
+        <p>
+          Belgium took {peakBelgium.shares.Belgium.toFixed(0)}% of the recorded top-ten places in the
+          {peakBelgium.decade} and stayed above 45% into the 1970s. Those are the decades of the
+          Flemish classics, and the record reflects the races as much as the riders: four of the five
+          monuments are Belgian, Dutch or northern French.
+        </p>
+        <h3>Italy's shift upward</h3>
+        <p>
+          Italy's share peaked at {peakItaly.shares.Italy.toFixed(0)}% in the {peakItaly.decade} and
+          held {last.shares.Italy.toFixed(0)}% in the {last.decade}. Belgium fell to
+          {' '}{last.shares.Belgium.toFixed(0)}% over the same span, and France from
+          {' '}{first.shares.France.toFixed(0)}% in the {first.decade} to {last.shares.France.toFixed(0)}%.
+          The 'Other' group grows because the recorded field does: {first.nations} nations in the
+          {first.decade}, {last.nations} in the {last.decade}.
+        </p>
+        <h3>What this chart cannot say</h3>
+        <p>
+          It cannot rank the monuments by difficulty or prestige, and it cannot compare riders across
+          eras. It describes who filled the first ten places in the editions Wikipedia holds, with a
+          top-ten ceiling and {((100 * (totalPlacings - totalKnown)) / totalPlacings).toFixed(0)}% of
+          placings carrying no nationality at all. A decade with a small sample is printed with its n
+          in the values list, not smoothed away.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/home-wins/">Do locals win local races? →</a>
+    </div>
+  </div>
+</Base>

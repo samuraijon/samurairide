@@ -1,9 +1,16 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 64. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 65. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
+
+- **The monuments, after a written cleaning rule (A6).** The catalogue called DT-020 contaminated.
+  It was not: all 4,868 rows carry a numeric rank and a rider. What it lacked was a rule. DT-079
+  keeps the five men's monuments, race-years with at least five ranked places (478 of 491), ranks
+  1–10, and excludes blank nationalities from the shares instead of guessing them. CH-069 draws
+  the result: Belgium holds 44.2% of 4,043 recorded top-ten places and Italy 21.9%. Belgium was
+  at 80.4% in the 1930s and 14.0% in the 2000s, as the decades widen from 5 nations to 28.
 
 - **Prize money per kilometre, the blocked E3 row.** The catalogue said E3 needed "race distance"
   and that the distances were already held; that was true, so the block was a join, not a

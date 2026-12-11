@@ -2,6 +2,24 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 65 — 2026-12-11
+
+**The monuments get a cleaning rule, and study A6 ships.** The catalogue said `DT-020` was
+contaminated, with team names in the rider column and missing ranks. Checked: all 4,868 rows carry
+a numeric rank and a rider. The missing thing was a rule, so `DT-079` writes one and stops if it
+stops holding: the five men's monuments only, race-years with at least five ranked places (478 of
+491), ranks 1–10, blank nationalities excluded from the shares rather than guessed.
+
+`CH-069` draws nationality by decade for 4,043 placings. Belgium holds 44.2% of the record and
+Italy 21.9%. Belgium peaked at 80.4% in the 1930s and fell to 14.0% in the 2000s; Italy peaked at
+34.8% in the 1990s. The number of nations in a decade rises from 5 to 28, and the page says that
+part of the rise is a wider field and part is a better record.
+
+The page states the top-ten ceiling and the uneven blanks: 12.2% of kept placings carry no
+nationality, and the 1900s lose 30% of theirs.
+
+Catalogue: 17 executed, 0 executable, 25 blocked.
+
 ## rev 64 — 2026-12-11
 
 **The blocked E3 row is charted, because its missing input was already held.** The catalogue said
