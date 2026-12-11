@@ -1,0 +1,81 @@
+{
+  "id": "DT-066",
+  "path": "data/derived/riders-per-million.csv",
+  "recipe": "scripts/riders_per_million.py",
+  "inputs": [
+    {
+      "id": "DS-006",
+      "path": "data/raw/uci/results_2021_10_08.csv"
+    },
+    {
+      "id": "DS-008",
+      "path": "data/raw/worldbank/population.json"
+    }
+  ],
+  "output_sha256": "20a680c9c3d30c9c8e86a3f997b210a6d14de09979ce12f1a65c2a9f5a974504",
+  "rows": 108,
+  "licence": "CC BY 4.0 (inherited: UCI deposit + World Bank)",
+  "generated": "2026-12-11",
+  "rules": [
+    "rider = distinct (fullname, country) with a road row in 2019; no stage, no rank filter beyond the deposit",
+    "population = World Bank SP.POP.TOTL, 2019 total, same country",
+    "IOC code -> ISO3 is an explicit map; a code with no map or no population is excluded and counted",
+    "riders_window is every 2010-2020 rider seen, written as a robustness column, not the chart numerator"
+  ],
+  "coverage": {
+    "rows_read": 4466832,
+    "road_rows_2019": 388773,
+    "countries_with_riders": 155,
+    "countries_charted": 108,
+    "unmapped_codes": {
+      "TPE": 153,
+      "CMR": 14,
+      "HON": 14,
+      "IRQ": 12,
+      "SEN": 12,
+      "BRN": 10,
+      "COD": 10,
+      "KEN": 9,
+      "NGR": 9,
+      "BEN": 9,
+      "GHA": 8,
+      "OMA": 7,
+      "GAB": 6,
+      "MLI": 6,
+      "LBA": 5,
+      "BOT": 5,
+      "GUI": 5,
+      "BAR": 5,
+      "CAM": 5,
+      "SEY": 5,
+      "TOG": 5,
+      "HAI": 5,
+      "LAO": 4,
+      "IND": 4,
+      "GAM": 4,
+      "AIA": 3,
+      "TJK": 3,
+      "TKM": 3,
+      "BDI": 3,
+      "ANT": 3,
+      "VIN": 3,
+      "MTN": 3,
+      "JAM": 3,
+      "AND": 2,
+      "IVB": 2,
+      "ARU": 2,
+      "JOR": 2,
+      "LCA": 2,
+      "LES": 1,
+      "AFG": 1,
+      "MLT": 1,
+      "SAM": 1,
+      "DMA": 1,
+      "MON": 1,
+      "BRU": 1,
+      "CGO": 1,
+      "NIG": 1
+    },
+    "world_rider_total_2019": 14971
+  }
+}

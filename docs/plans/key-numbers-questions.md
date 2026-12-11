@@ -48,7 +48,7 @@ A row marked *held* is a build task, not a research task. Start there.
 | R2 | At what age do riders win? | median winner age, by race class | CH-002 |
 | R3 | How long does a pro career last? | median career length, seasons | CH-008 |
 | R4 | How many riders ever win a race? | share of riders with at least one win | CH-052 |
-| R5 | Which nations produce the most pros? | riders per country, per million people | held: `DT-011` plus population |
+| R5 | Which nations produce the most pros? | riders per country, per million people | CH-058 |
 | R6 | Is the peloton getting older? | median rider age by season | CH-053 |
 | R7 | Does an early win predict a long career? | career length, winners against non-winners | CH-054 |
 | R8 | What share of the peloton is women? | women's share of registered riders | needs: only one women's team is in `DT-032` |
@@ -113,9 +113,9 @@ A row marked *held* is a build task, not a research task. Start there.
 | N1 | Where are bicycles still made in Europe? | production and value added by country | CH-033 |
 | N2 | How fast have bike prices risen? | median price by year, in 2015 money | CH-030 |
 | N3 | What does a WorldTour team spend? | budget, one season, by team | SRC-005, one year only |
-| N4 | Does Europe make or buy its bikes? | trade balance in bicycles, € and units | needs: Eurostat Comext |
-| N5 | How many bikes arrive per person? | imports per 1,000 people, by country | needs: Comext plus population |
-| N6 | What is a kilogram of bicycle worth? | export value per kg, by country | needs: Comext |
+| N4 | Does Europe make or buy its bikes? | trade balance in bicycles, USD and weight | CH-059 |
+| N5 | How many bikes arrive per person? | imports per 1,000 people, by country | CH-060 (weight, not a bike count) |
+| N6 | What is a kilogram of bicycle worth? | export value per kg, by country | held: `DT-067` |
 | N7 | How much prize money is there per kilometre? | € per km, by race class | needs: race schedules and prize tables |
 | N8 | How many firms build bikes in Europe? | firms and employees, by country | needs: Eurostat structural business statistics |
 

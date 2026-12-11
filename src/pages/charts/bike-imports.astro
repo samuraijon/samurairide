@@ -1,0 +1,171 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/bike-imports.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw).map((r) => ({
+  iso3: r.iso3,
+  country: r.country,
+  population: Number(r.population),
+  kg: Number(r.imports_kg),
+  perThousand: Number(r.kg_per_1000_people),
+  perPerson: Number(r.usd_per_person),
+}));
+
+const top = all.slice(0, 15);
+const belgium = all.find((r) => r.iso3 === 'BEL')!;
+const netherlands = all.find((r) => r.iso3 === 'NLD')!;
+const germany = all.find((r) => r.iso3 === 'DEU')!;
+const max = top[0].perThousand;
+
+const W = 1000;
+const rowH = 44;
+const top0 = 74;
+const H = top0 + top.length * rowH + 56;
+const left = 190;
+const right = W - 150;
+const x = (v: number) => left + (v / max) * (right - left);
+const xTicks = [0, 500, 1000, 1500, 2000];
+
+const values = [
+  { label: 'Belgium', value: `${belgium.perThousand.toLocaleString('en-GB')} kg per 1,000 people` },
+  { label: 'Luxembourg', value: `${all[1].perThousand.toLocaleString('en-GB')} kg` },
+  { label: 'Netherlands', value: `${netherlands.perThousand.toLocaleString('en-GB')} kg` },
+  { label: 'Germany', value: `${germany.perThousand.toLocaleString('en-GB')} kg` },
+  { label: 'Countries with import weight', value: `${all.length}` },
+  { label: 'Belgium imports, tonnes', value: `${(belgium.kg / 1e3).toFixed(0)} t` },
+];
+---
+
+<Base
+  title="How much bicycle arrives per person"
+  description="Bicycle import weight per 1,000 people in 2023: Belgium 1,838 kg, Luxembourg 1,834 kg, the Netherlands 1,436 kg. UN Comtrade and World Bank population."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-060 · Economy &amp; industry</p>
+      <h1>Belgium takes in 1,838 kg of bicycles for every 1,000 people.</h1>
+      <p class="lede">
+        Imported bicycle weight in 2023, divided by population. {belgium.country} leads at
+        {' '}{belgium.perThousand.toLocaleString('en-GB')} kg per 1,000 people, and
+        {' '}{all[1].country} is second at {all[1].perThousand.toLocaleString('en-GB')} kg. The
+        Netherlands is third. These are the ports and warehouses of Europe, so the weight that
+        arrives is not the weight that stays.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-060"
+      data-dt="DT-068"
+      data-source-id="SRC-034"
+      data-licence="UN Comtrade (official facts) + World Bank"
+      data-n={all.length}
+      kicker={`${all.length} countries · imports, HS 8712 · 2023 · kg per 1,000 people`}
+      title="Imported bicycle weight per 1,000 people, 2023"
+      source="UN Comtrade, HS 8712 net weight; World Bank population"
+      sourceUrl="https://comtradeplus.un.org/"
+      licence="UN Comtrade copyright; figures cited, raw extract not published"
+      n={all.length}
+      method="Import net weight of HS 8712 in kilograms, as reported to UN Comtrade for 2023 with the world as partner, divided by the World Bank's 2023 population and multiplied by 1,000. A reporter with no net weight is absent from the table, not set to zero. Taiwan has trade data but no World Bank population series, so it is absent. The derived table is data/derived/bike-imports.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>Weight is not bicycles.</b> HS 8712 covers complete bicycles and other non-motorised cycles, and the weight includes packaging where the reporter includes it. A country that imports through a port and re-exports inland records the flow once, so Belgium, Luxembourg and the Netherlands lead because they are entry points, not because their riders buy the most. The measure cannot count bikes: a 7 kg road frame and a 20 kg city bike weigh differently.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Imported bicycle weight per 1,000 people: Belgium ${belgium.perThousand}, Luxembourg ${all[1].perThousand}, Netherlands ${netherlands.perThousand}, Germany ${germany.perThousand}.`}
+      >
+        {xTicks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top0 - 12} y2={H - 46} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={H - 26} text-anchor="middle">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+
+        {top.map((r, i) => {
+          const y = top0 + i * rowH;
+          return (
+            <g>
+              <text x={left - 14} y={y + 18} text-anchor="end" class="annotation">{r.country}</text>
+              <rect x={left} y={y + 3} width={Math.max(3, x(r.perThousand) - left)} height="24" rx="5" fill="var(--accent)" opacity={i === 0 ? 0.95 : 0.72}>
+                <title>{`${r.country}: ${r.kg.toLocaleString('en-GB')} kg imported, ${r.perThousand} kg per 1,000 people, $${r.perPerson} per person`}</title>
+              </rect>
+              <text x={x(r.perThousand) + 10} y={y + 20} class="annotation-muted">
+                {r.perThousand.toLocaleString('en-GB')} kg
+              </text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={left} y1={top0 - 18} y2={H - 46} />
+        <line class="axis" x1={left} x2={right} y1={H - 46} y2={H - 46} />
+        <text class="axis-title" x={(left + right) / 2} y={H - 6} text-anchor="middle">
+          Imported bicycle weight, kg per 1,000 people (2023)
+        </text>
+        <text class="axis-title" x={left} y={top0 - 30}>Importing country</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>The map of bicycles follows the map of ports</h2>
+      </div>
+      <div class="prose">
+        <h3>Three small countries lead by a wide margin</h3>
+        <p>
+          Belgium, Luxembourg and the Netherlands import 1.8, 1.8 and 1.4 tonnes of bicycles per
+          1,000 people. Germany, with the largest absolute import weight in Europe, sits at
+          {' '}{germany.perThousand.toLocaleString('en-GB')} kg per 1,000. A big market and a big
+          entry point are different things.
+        </p>
+        <h3>Cambodia is an importer and a maker</h3>
+        <p>
+          Cambodia appears at {all.find((r) => r.iso3 === 'KHM')!.perThousand.toLocaleString('en-GB')} kg per
+          1,000 people and also runs a surplus on the trade page. The two facts fit: it imports
+          parts and components and exports finished bicycles.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say how many bicycles arrive, who buys them, or what they cost at the shop. It
+          also cannot remove the re-export that a port records, so it ranks entry points, not
+          riders.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/bike-trade/">Does Europe make its own bikes? →</a>
+    </div>
+  </div>
+</Base>

@@ -1,9 +1,17 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 52. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 53. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
+
+- **Alternative sources, not crawls.** World Bank population (CC BY 4.0) and UN Comtrade HS 8712
+  (official facts, small extract) unblock three questions: riders per million (CH-058, DT-066),
+  bicycle trade balance (CH-059, DT-067) and import weight per person (CH-060, DT-068). The search
+  record is `docs/data/alternative-sources.md`, including what was refused: Comext is bulk-only,
+  OEC has no licence check, and PCS, FirstCycling and 99spokes stay refused.
+- **K3 is still the one held row not built.** The UCI deposit gives 864 team-name strings but the
+  kit deal table has 70 teams; a name join would be a guess, so it waits for a team-win table.
 
 - **The held work list, built.** Nine charts from data already in hand: STATS19 hour, month and
   rural/urban (CH-049–051, DT-057–059); rider win share, peloton age and early-win careers

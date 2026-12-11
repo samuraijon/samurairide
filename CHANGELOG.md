@@ -2,6 +2,32 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 53 — 2026-12-11
+
+**Two new licensed sources, three more charts.** The blocked questions needed a denominator and a
+trade table. Neither was scraped from a closed database: one came from the World Bank, the other
+from UN Comtrade's public preview.
+
+`SRC-033`/`DS-008`, World Bank population (CC BY 4.0), and `SRC-034`/`DS-009`, UN Comtrade HS 8712
+(official facts, small extract). The Comtrade raw JSON stays in gitignored `data/raw/comtrade/`;
+only derived country summaries are published, cited as “UN Comtrade”.
+
+`DT-066`/`CH-058`: ranked road riders per million people in 2019, over 388,773 rows and 108
+countries. Luxembourg 143.6, Belgium 71.5, Estonia 66.3, Norway 52.9, Denmark 51.3, Eritrea 47.2
+and the Netherlands 43.8. 66 countries have 50 or more riders.
+
+`DT-067`/`CH-059`: the 2023 bicycle trade balance for 37 reporters. China +$2.37 bn, Taiwan
++$1.36 bn, Cambodia +$397 m, Portugal +$314 m (Europe's largest net seller), Italy +$148 m; the
+United States −$1.11 bn, Japan −$508 m and the United Kingdom −$253 m.
+
+`DT-068`/`CH-060`: imported bicycle weight per 1,000 people, 2023. Belgium 1,838 kg, Luxembourg
+1,834, the Netherlands 1,436 and Germany 428. The page says plainly that these are entry ports, so
+the weight that arrives is not the weight that stays.
+
+The source search is recorded in `docs/data/alternative-sources.md`, including what was refused:
+Eurostat Comext is bulk-only in practice, OEC's licence is unread, and ProCyclingStats,
+FirstCycling and 99spokes stay refused because their terms forbid a crawl.
+
 ## rev 52 — 2026-12-11
 
 **Every held question the work list named, built.** Nine charts from data already in hand, and the

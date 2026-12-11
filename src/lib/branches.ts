@@ -243,12 +243,18 @@ export const branches: Branch[] = [
         name: 'Career length by age at first win',
         note: '51,861 riders in the 2010–2020 window: first win at 23 or younger (4,757), at 24 or older (2,759), never (44,327). Median career 5, 7 and 1 seasons.',
       },
+      {
+        id: 'DT-066',
+        name: 'Road riders per million people',
+        note: '108 countries from 388,773 ranked 2019 road rows, over World Bank population: Luxembourg 143.6 per million, Belgium 71.5, Estonia 66.3, Eritrea 47.2.',
+      },
     ],
     charts: [
       { id: 'CH-032', title: 'How much power can a rider hold?', href: '/charts/rider-power/' },
       { id: 'CH-052', title: 'How many ranked riders win a race', href: '/charts/race-wins/' },
       { id: 'CH-053', title: 'Is the peloton getting older?', href: '/charts/peloton-age/' },
       { id: 'CH-054', title: 'Does an early win predict a long career?', href: '/charts/early-win/' },
+      { id: 'CH-058', title: 'How many road riders each country has', href: '/charts/riders-per-million/' },
     ],
     pages: [],
     gaps: [
@@ -588,18 +594,30 @@ export const branches: Branch[] = [
         name: 'Bicycle manufacturing by country',
         note: '33 country-year rows, 2021–2023: turnover, value added, employment and enterprises for NACE 30.92. Eurostat, free reuse with attribution.',
       },
+      {
+        id: 'DT-067',
+        name: 'Bicycle trade balance by country',
+        note: '37 reporters, HS 8712, 2023: China +$2.37 bn, Taiwan +$1.36 bn, Portugal +$314 m; the United States −$1.11 bn. UN Comtrade, derived figures only.',
+      },
+      {
+        id: 'DT-068',
+        name: 'Bicycle import weight per person',
+        note: '36 countries, HS 8712 net weight 2023 over World Bank population: Belgium 1,838 kg per 1,000 people, Luxembourg 1,834, the Netherlands 1,436.',
+      },
     ],
     charts: [
       { id: 'CH-033', title: 'Where Europe’s bicycles are made', href: '/charts/bike-industry/' },
+      { id: 'CH-059', title: 'Does Europe make its own bikes?', href: '/charts/bike-trade/' },
+      { id: 'CH-060', title: 'How much bicycle arrives per person', href: '/charts/bike-imports/' },
     ],
     pages: [],
     gaps: [
-      'Manufacturing is held, but the market is not: retail prices, imports and exports, and sales volumes are outside the table, and NACE 30.92 includes invalid carriages.',
-      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison.',
-      'Prize schedules (E1–E3) are published as PDFs per race and are not held for either field; tourism value has no source at all.',
+      'Manufacturing and trade are now both held (DT-041, DT-067, DT-068), but retail prices and sales volumes are not: a trade balance is not a market, and NACE 30.92 includes invalid carriages.',
+      'The trade figures are a small UN Comtrade extract, cited as official facts; the raw records are not published, so a reader cannot re-tally them without a Comtrade account.',
+      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. Prize schedules (E1–E3) are published as PDFs per race and are not held for either field.',
     ],
     nextStep:
-      'Fetch Eurostat Comext trade rows for CN 8712 and join them to the manufacturing table, so production and trade are read together instead of one standing for the market.',
+      'Join the trade table to the manufacturing table by country and year, so production and trade are read together, then add the prize schedule for one race as the first money series.',
   },
 ];
 

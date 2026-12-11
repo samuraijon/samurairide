@@ -25,6 +25,96 @@ export interface ChartStudy {
 
 
 export const chartStudies: Record<string, ChartStudy> = {
+  '/charts/riders-per-million/': {
+    background:
+      'A rider’s country is a field on every result row, and population is a public denominator. Dividing one by the other turns a count into a rate.',
+    priorArt:
+      'The UCI deposit gives 388,773 ranked road rows in 2019. The World Bank publishes a population total for the same year, under CC BY 4.0.',
+    gap:
+      'The record had no denominator, so a large country and a small cycling culture could not be compared on the same scale.',
+    problem: 'Does a country produce riders in proportion to its size, or do a few small cycling cultures dominate?',
+    aim: 'Measure ranked road riders per million people in 2019.',
+    objectives: [
+      'Count distinct riders by country from the 2019 road rows.',
+      'Divide by World Bank population for the same year, through an explicit IOC-to-ISO3 map.',
+      'Draw the highest rates among countries with at least 50 riders and name the exclusions.',
+    ],
+    hypothesis: 'Small cycling cultures will lead the rate, and large countries will rank lower.',
+    axes: 'Category axis: country code of the rider. Value axis: ranked road riders per million people (2019).',
+    derivation:
+      'Distinct (fullname, country) with a 2019 road row, divided by World Bank SP.POP.TOTL 2019; riders-per-million.csv (DT-066).',
+    limits:
+      'Finishers only. Nationality is the result-row field, not a passport check. Taiwan has no World Bank series. Countries with fewer than 50 riders are not drawn.',
+    results: [
+      'Luxembourg leads with 143.6 riders per million, on 89 riders and 0.62 m people.',
+      'Belgium is second at 71.5, Estonia third at 66.3.',
+      'Eritrea, at 47.2, is above the Netherlands at 43.8.',
+    ],
+    discussion: [
+      'Luxembourg and Belgium are dense cycling cultures with a small base, which the rate rewards.',
+      'A licence count would be a better denominator for development; the deposit holds results, not licences.',
+    ],
+    conclusion: 'Belgium and Luxembourg have the most ranked riders per person, and Eritrea is close behind.',
+  },
+  '/charts/bike-trade/': {
+    background:
+      'Bicycles cross borders as goods. The balance of exports and imports shows which countries make them and which buy them.',
+    priorArt:
+      'UN Comtrade publishes HS 8712 trade by reporter and partner. The project already holds manufacturing data for Europe.',
+    gap:
+      'Manufacturing alone cannot say whether a country makes more bikes than it uses, and the trade rows were never joined to it.',
+    problem: 'Does Europe make its own bicycles, or does it buy them from Asia?',
+    aim: 'Draw the 2023 trade balance in bicycles for 37 reporters.',
+    objectives: [
+      'Fetch exports and imports of HS 8712 for 2023 with the world as partner.',
+      'Compute exports minus imports in USD for each reporter.',
+      'Name the largest surplus and deficit and the limits of a balance.',
+    ],
+    hypothesis: 'Asian manufacturers will hold large surpluses; European countries will be mixed, with a few net sellers.',
+    axes: 'Category axis: country. Value axis: trade balance, USD million (exports − imports).',
+    derivation:
+      'HS 8712, flows X and M, partner 0, 2023, from the UN Comtrade preview API; balance = exports − imports; bike-trade.csv (DT-067).',
+    limits:
+      'A value balance, not a count or a market. Entry ports record goods that leave again. A reporter that does not file is absent. The raw extract is not published.',
+    results: [
+      'China is +$2.37 bn and Taiwan +$1.36 bn; Cambodia is +$397 m.',
+      'Portugal is Europe’s largest net seller at +$314 m; Italy is +$148 m.',
+      'The United States is −$1.11 bn, Japan −$508 m and the United Kingdom −$253 m.',
+    ],
+    discussion: [
+      'The pattern is assembly in Asia and consumption in Europe and North America.',
+      'Germany imports and exports large values and runs a deficit; a balance hides that two-way flow.',
+    ],
+    conclusion: 'Asia makes the bicycles, Europe and America buy them, and Portugal is the European exception.',
+  },
+  '/charts/bike-imports/': {
+    background:
+      'Import weight is the closest open measure to how many bicycles arrive in a country, because HS 8712 gives kilograms rather than units.',
+    priorArt: 'The trade table (DT-067) holds the same flows; the World Bank gives the population to divide by.',
+    gap: 'A total import figure favours large countries, and no per-person measure was held.',
+    problem: 'How much bicycle arrives for each person, and where does it land?',
+    aim: 'Measure imported bicycle weight per 1,000 people in 2023.',
+    objectives: [
+      'Take HS 8712 net weight for 2023 and divide by World Bank population.',
+      'Draw the highest 15 countries and label the weight.',
+      'Name the entry-port effect and the missing Taiwan series.',
+    ],
+    hypothesis: 'The countries with the largest ports will lead, not the countries with the most riders.',
+    axes: 'Category axis: importing country. Value axis: imported bicycle weight, kg per 1,000 people (2023).',
+    derivation: 'HS 8712 import net weight / (population / 1,000); bike-imports.csv (DT-068).',
+    limits:
+      'Weight is not units. Packaging may be included. A hub records goods that leave again. Taiwan has no population series and is absent.',
+    results: [
+      'Belgium takes 1,838 kg per 1,000 people, Luxembourg 1,834 and the Netherlands 1,436.',
+      'Germany, the largest European importer by weight, is 428 kg per 1,000.',
+      'Cambodia appears at 529 kg while also running a trade surplus.',
+    ],
+    discussion: [
+      'Belgium, Luxembourg and the Netherlands are entry points for the European market, so their weight is not their consumption.',
+      'Cambodia imports parts and exports bicycles, which is why it appears on both pages.',
+    ],
+    conclusion: 'The map of bicycle imports follows the map of ports, not the map of riders.',
+  },
   '/charts/casualty-hour/': {
     background:
       'Cycling harm has a clock. The commute, the school run and the night out put riders on the road at different hours, and STATS19 records the hour of every collision.',

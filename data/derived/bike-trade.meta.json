@@ -1,0 +1,31 @@
+{
+  "id": "DT-067",
+  "path": "data/derived/bike-trade.csv",
+  "recipe": "scripts/trade_bikes.py",
+  "inputs": [
+    {
+      "id": "DS-009",
+      "path": "data/raw/comtrade/bicycles-2023.json"
+    },
+    {
+      "id": "DS-008",
+      "path": "data/raw/worldbank/population.json"
+    }
+  ],
+  "output_sha256": "68d480c39531c1d4939904c14bd32382c66026180f73a1281204bd5d1e7a7fe7",
+  "rows": 37,
+  "licence": "UN Comtrade copyright; official-facts, derived figures only",
+  "generated": "2026-12-11",
+  "rules": [
+    "HS 8712, partner = world (0), flows M and X, 2023, reporters fixed before the fetch",
+    "values are USD as reported; net weight in kg where the reporter supplies it",
+    "a reporter with no 8712 flow is absent, never set to zero",
+    "population = World Bank SP.POP.TOTL 2023, same country"
+  ],
+  "coverage": {
+    "reporters_requested": 38,
+    "reporters_with_data": 37,
+    "records": 73,
+    "note": "exports, imports and balance in USD"
+  }
+}

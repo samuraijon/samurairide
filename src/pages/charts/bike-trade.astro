@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/bike-trade.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  iso3: r.iso3,
+  country: r.country,
+  exports: Number(r.exports_usd),
+  imports: Number(r.imports_usd),
+  balance: Number(r.balance_usd),
+}));
+
+const totalExports = rows.reduce((s, r) => s + r.exports, 0);
+const totalImports = rows.reduce((s, r) => s + r.imports, 0);
+const surplus = rows.filter((r) => r.balance > 0);
+const deficit = rows.filter((r) => r.balance < 0);
+const china = rows.find((r) => r.iso3 === 'CHN')!;
+const usa = rows.find((r) => r.iso3 === 'USA')!;
+const portugal = rows.find((r) => r.iso3 === 'PRT')!;
+const maxAbs = Math.max(...rows.map((r) => Math.abs(r.balance)));
+const shown = [...rows.slice(0, 12), ...rows.slice(-12)];
+const omitted = rows.slice(12, -12);
+const omittedBalance = omitted.reduce((s, r) => s + r.balance, 0);
+
+const W = 1000;
+const rowH = 25;
+const top0 = 86;
+const H = top0 + shown.length * rowH + 54;
+const mid = 600;
+const half = 320;
+const x = (v: number) => mid + (v / maxAbs) * half;
+const fmt = (v: number) => `${v < 0 ? '−' : ''}${Math.abs(v / 1e6).toFixed(0)}`;
+
+const values = [
+  { label: 'Countries reporting HS 8712 for 2023', value: `${rows.length}` },
+  { label: 'China', value: `+$${(china.balance / 1e9).toFixed(2)} bn balance` },
+  { label: 'Taiwan', value: `+$${(rows.find((r) => r.iso3 === 'TWN')!.balance / 1e9).toFixed(2)} bn` },
+  { label: 'Portugal', value: `+$${(portugal.balance / 1e6).toFixed(0)} m` },
+  { label: 'United States', value: `−$${Math.abs(usa.balance / 1e9).toFixed(2)} bn` },
+  { label: 'Countries in surplus', value: `${surplus.length} of ${rows.length}` },
+  { label: 'Countries in deficit', value: `${deficit.length} of ${rows.length}` },
+  { label: `Omitted: the ${omitted.length} closest to zero`, value: `together ${omittedBalance >= 0 ? '+' : '−'}$${Math.abs(omittedBalance / 1e6).toFixed(0)} m` },
+  { label: 'Exports, all reporters', value: `$${(totalExports / 1e9).toFixed(2)} bn` },
+  { label: 'Imports, all reporters', value: `$${(totalImports / 1e9).toFixed(2)} bn` },
+];
+---
+
+<Base
+  title="Does Europe make its own bikes?"
+  description="Bicycle trade in 2023: China holds a 2.4 billion dollar surplus and Taiwan 1.4 billion, while the United States runs a 1.1 billion dollar deficit. UN Comtrade, HS 8712."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-059 · Economy &amp; industry</p>
+      <h1>Asia makes the bikes. Europe and America buy them.</h1>
+      <p class="lede">
+        In 2023, {rows.length} countries reported trade in bicycles (HS 8712). China sold
+        ${(china.exports / 1e9).toFixed(2)} bn more than it bought, and Taiwan
+        {' '}${(rows.find((r) => r.iso3 === 'TWN')!.balance / 1e9).toFixed(2)} bn more. The United
+        States bought ${(Math.abs(usa.balance) / 1e9).toFixed(2)} bn more than it sold, and Japan
+        {' '}${(Math.abs(rows.find((r) => r.iso3 === 'JPN')!.balance) / 1e6).toFixed(0)} m more.
+        Portugal is the largest European net seller.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-059"
+      data-dt="DT-067"
+      data-source-id="SRC-034"
+      data-licence="UN Comtrade (official facts)"
+      data-n={rows.length}
+      kicker={`${rows.length} reporters · HS 8712 · 2023 · USD`}
+      title="Bicycle trade balance by country, 2023"
+      source="UN Comtrade, HS 8712, partner = world"
+      sourceUrl="https://comtradeplus.un.org/"
+      licence="UN Comtrade copyright; figures cited, raw extract not published"
+      n={rows.length}
+      method="Exports minus imports of HS 8712 (bicycles and other cycles, not motorised) in 2023, as reported to UN Comtrade with the world as partner. Values are the reporters' own USD totals. The reporter set was fixed before the fetch: the EU-27 plus the European neighbours, the United States, and the main Asian manufacturers. A reporter with no 8712 flow is absent, not zero. The derived table is data/derived/bike-trade.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>Twelve largest surpluses and twelve largest deficits are drawn; the ${omitted.length} countries closest to zero are omitted, and together they sum to ${omittedBalance >= 0 ? '+' : '−'}$${Math.abs(omittedBalance / 1e6).toFixed(0)} m.</b> A trade balance is not a market. A country can import parts and export finished bikes, and the two flows net out here. A distribution hub such as the Netherlands or Belgium shows large imports that leave again for other countries, so its balance understates its role. China includes parts and complete bikes within HS 8712 only; batteries and frames in other codes are excluded. Values are as reported, and a reporter that does not file is missing. The row for Taiwan is reported separately, with no World Bank population on the next page.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Bicycle trade balance 2023: China plus ${(china.balance / 1e9).toFixed(2)} billion dollars, Taiwan plus ${(rows.find((r) => r.iso3 === 'TWN')!.balance / 1e9).toFixed(2)}, United States minus ${(Math.abs(usa.balance) / 1e9).toFixed(2)}.`}
+      >
+        <line x1={mid} x2={mid} y1={top0 - 10} y2={H - 40} stroke="var(--line)" stroke-width="1" />
+        <text class="annotation-muted" x={mid} y={top0 - 24} text-anchor="middle">0</text>
+        <text class="annotation-muted" x={mid - 10} y={top0 - 40} text-anchor="end">surplus →</text>
+        <text class="annotation-muted" x={mid + 10} y={top0 - 40} text-anchor="start">← deficit</text>
+
+        {shown.map((r, i) => {
+          const y = top0 + i * rowH;
+          const w = Math.abs(x(r.balance) - mid);
+          const positive = r.balance >= 0;
+          return (
+            <g>
+              <text x={mid - 230} y={y + 16} text-anchor="end" class="annotation">{r.country}</text>
+              <rect
+                x={positive ? mid : mid - w}
+                y={y + 2}
+                width={Math.max(1, w)}
+                height="18"
+                rx="3"
+                fill={positive ? 'var(--green)' : 'var(--orange)'}
+                opacity="0.85"
+              >
+                <title>{`${r.country}: exports $${(r.exports / 1e6).toFixed(0)} m, imports $${(r.imports / 1e6).toFixed(0)} m, balance $${(r.balance / 1e6).toFixed(0)} m`}</title>
+              </rect>
+              <text
+                x={positive ? mid + w + 8 : mid - w - 8}
+                y={y + 16}
+                text-anchor={positive ? 'start' : 'end'}
+                class="annotation-muted"
+              >
+                {fmt(r.balance)}
+              </text>
+            </g>
+          );
+        })}
+
+        <text class="axis-title" x={mid} y={H - 8} text-anchor="middle">
+          Trade balance, USD million (exports − imports), 2023
+        </text>
+        <text class="annotation-muted" x={mid} y={top0 + shown.length * rowH + 20} text-anchor="middle">
+          Sorted by balance. The {omitted.length} countries between the two groups are omitted.
+        </text>
+        <text class="axis-title" transform={`rotate(-90 24 ${(top0 + H - 40) / 2})`} x="24" y={(top0 + H - 40) / 2} text-anchor="middle">
+          Reporting country
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Two makers, many buyers</h2>
+      </div>
+      <div class="prose">
+        <h3>China and Taiwan send more than they take</h3>
+        <p>
+          China's surplus is ${(china.balance / 1e9).toFixed(2)} bn and Taiwan's
+          {' '}${(rows.find((r) => r.iso3 === 'TWN')!.balance / 1e9).toFixed(2)} bn. Cambodia is
+          third at ${(rows.find((r) => r.iso3 === 'KHM')!.balance / 1e6).toFixed(0)} m, which fits
+          the assembly plants that moved there.
+        </p>
+        <h3>Europe has one clear net seller</h3>
+        <p>
+          Portugal sells ${(portugal.exports / 1e6).toFixed(0)} m and buys
+          {' '}${(portugal.imports / 1e6).toFixed(0)} m, a surplus of
+          {' '}${(portugal.balance / 1e6).toFixed(0)} m. Italy is also in surplus, at
+          {' '}${(rows.find((r) => r.iso3 === 'ITA')!.balance / 1e6).toFixed(0)} m. Germany, the
+          largest European importer, runs a deficit.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say how many bicycles cross a border. HS 8712 is a value and a weight, not a
+          count, and a high-value e-bike and a child's bike sit in the same code. Import and export
+          flows also pass through hubs, so the country that records a flow is not always the country
+          that uses the bike.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/bike-imports/">How much bike arrives per person →</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,31 @@
+{
+  "id": "DT-068",
+  "path": "data/derived/bike-imports.csv",
+  "recipe": "scripts/trade_bikes.py",
+  "inputs": [
+    {
+      "id": "DS-009",
+      "path": "data/raw/comtrade/bicycles-2023.json"
+    },
+    {
+      "id": "DS-008",
+      "path": "data/raw/worldbank/population.json"
+    }
+  ],
+  "output_sha256": "80caddeb5a07c4856b56c5a6b8da91497ad836e29c8662569b790f43c52511e5",
+  "rows": 36,
+  "licence": "UN Comtrade copyright; official-facts, derived figures only",
+  "generated": "2026-12-11",
+  "rules": [
+    "HS 8712, partner = world (0), flows M and X, 2023, reporters fixed before the fetch",
+    "values are USD as reported; net weight in kg where the reporter supplies it",
+    "a reporter with no 8712 flow is absent, never set to zero",
+    "population = World Bank SP.POP.TOTL 2023, same country"
+  ],
+  "coverage": {
+    "reporters_requested": 38,
+    "reporters_with_data": 37,
+    "records": 73,
+    "note": "import mass per 1,000 people"
+  }
+}

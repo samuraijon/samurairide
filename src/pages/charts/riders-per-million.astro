@@ -1,0 +1,171 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/riders-per-million.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw).map((r) => ({
+  code: r.country_code,
+  iso3: r.iso3,
+  riders: Number(r.riders_2019),
+  population: Number(r.population),
+  rate: Number(r.riders_per_million),
+}));
+
+const MIN = 50;
+const held = all.filter((r) => r.riders >= MIN).sort((a, b) => b.rate - a.rate);
+const top = held.slice(0, 15);
+const worldRiders = all.reduce((s, r) => s + r.riders, 0);
+const at = (code: string) => all.find((r) => r.code === code)!;
+const max = top[0].rate;
+
+const W = 1000;
+const rowH = 44;
+const top0 = 74;
+const H = top0 + top.length * rowH + 56;
+const left = 190;
+const right = W - 120;
+const x = (v: number) => left + (v / max) * (right - left);
+const xTicks = [0, 40, 80, 120, 160];
+
+const values = [
+  { label: 'Luxembourg', value: `${at('LUX').rate.toFixed(1)} per million · ${at('LUX').riders} riders` },
+  { label: 'Belgium', value: `${at('BEL').rate.toFixed(1)} per million · ${at('BEL').riders} riders` },
+  { label: 'Estonia', value: `${at('EST').rate.toFixed(1)} per million · ${at('EST').riders} riders` },
+  { label: 'Netherlands', value: `${at('NED').rate.toFixed(1)} per million · ${at('NED').riders} riders` },
+  { label: 'Eritrea', value: `${at('ERI').rate.toFixed(1)} per million · ${at('ERI').riders} riders` },
+  { label: 'Countries with 50 or more riders', value: `${held.length} of ${all.length} charted` },
+  { label: 'World total of ranked riders, 2019', value: worldRiders.toLocaleString('en-GB') },
+];
+---
+
+<Base
+  title="How many road riders each country has"
+  description="Road riders with a ranked finish in 2019, per million people: Luxembourg 144, Belgium 71, Estonia 66. UCI results and World Bank population."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-058 · Rider</p>
+      <h1>Belgium has 71 road riders per million people. Luxembourg has 144.</h1>
+      <p class="lede">
+        {worldRiders.toLocaleString('en-GB')} riders took a ranked road finish in 2019. Divided by
+        the population of the country they ride for, the rate runs from Luxembourg's
+        {' '}{at('LUX').rate.toFixed(1)} per million to countries with one rider in millions. Belgium,
+        Estonia and Norway follow, and Eritrea is the highest non-European country.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-058"
+      data-dt="DT-066"
+      data-source-id="SRC-012"
+      data-licence="CC BY 4.0 (UCI deposit + World Bank)"
+      data-n={held.length}
+      kicker={`${held.length} countries with 50+ riders · 2019 · riders per million people`}
+      title="Road riders per million people, 2019"
+      source="Korf, UCI race results (Mendeley Data V2), and World Bank population (SP.POP.TOTL)"
+      sourceUrl="https://doi.org/10.17632/mkzht8948x.2"
+      licence="CC BY 4.0 (UCI deposit + World Bank population)"
+      n={held.length}
+      method="A rider is a (fullname, country) pair in the UCI deposit with a road row in 2019. Duplicate rows for one rider count once. Population is the World Bank's 2019 total for the country. The two figures describe the same year. Country codes in the deposit are IOC codes, mapped to ISO3 by an explicit table; a code with no map or no population is excluded and counted. Countries with fewer than 50 riders are left out of the bars, because a rate on ten riders is not a rate. The table is data/derived/riders-per-million.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>This is the UCI record, not every licence holder.</b> A rider counts when the deposit lists a ranked finish in 2019, so a rider with a licence but no result is absent. Nationality is the country on the rider's result rows, not a passport check. Taiwan is absent because the World Bank has no series for it, and 47 small codes are unmapped. Countries with fewer than 50 riders are not drawn: Luxembourg tops the rate on 89 riders, and a smaller base can move further.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Riders per million people: Luxembourg ${at('LUX').rate.toFixed(1)}, Belgium ${at('BEL').rate.toFixed(1)}, Estonia ${at('EST').rate.toFixed(1)}, Netherlands ${at('NED').rate.toFixed(1)}.`}
+      >
+        {xTicks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top0 - 12} y2={H - 46} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={H - 26} text-anchor="middle">{t}</text>
+          </g>
+        ))}
+
+        {top.map((r, i) => {
+          const y = top0 + i * rowH;
+          return (
+            <g>
+              <text x={left - 14} y={y + 18} text-anchor="end" class="annotation">{r.code}</text>
+              <rect x={left} y={y + 3} width={Math.max(3, x(r.rate) - left)} height="24" rx="5" fill="var(--accent)" opacity={i === 0 ? 0.95 : 0.72}>
+                <title>{`${r.code}: ${r.riders} riders, ${r.population.toLocaleString('en-GB')} people, ${r.rate} per million`}</title>
+              </rect>
+              <text x={x(r.rate) + 10} y={y + 20} class="annotation-muted">
+                {r.rate.toFixed(1)} · {r.riders} riders
+              </text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={left} y1={top0 - 18} y2={H - 46} />
+        <line class="axis" x1={left} x2={right} y1={H - 46} y2={H - 46} />
+        <text class="axis-title" x={(left + right) / 2} y={H - 6} text-anchor="middle">
+          Ranked road riders per million people (2019)
+        </text>
+        <text class="axis-title" x={left} y={top0 - 30}>Country code of the rider</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A small country can lead, and one African country is close</h2>
+      </div>
+      <div class="prose">
+        <h3>The rate rewards a cycling culture, not a big population</h3>
+        <p>
+          Luxembourg has {at('LUX').riders} ranked riders for 620,000 people, and Belgium has
+          {' '}{at('BEL').riders} for 11.5 million. Both are dense cycling cultures with a small
+          base. A country with a large population needs many more riders to match the rate.
+        </p>
+        <h3>Eritrea is the exception outside Europe</h3>
+        <p>
+          Eritrea has {at('ERI').riders} ranked riders for 3.2 million people, a rate of
+          {' '}{at('ERI').rate.toFixed(1)}. That is above the Netherlands at
+          {' '}{at('NED').rate.toFixed(1)}. The deposit records the results; it does not say how the
+          riders were developed.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say how many people hold a racing licence. It counts only riders who finished a
+          race in the UCI record, so a national federation with many licensed riders but few
+          international results will look small.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/peloton-age/">Is the peloton getting older? →</a>
+    </div>
+  </div>
+</Base>
