@@ -1,0 +1,36 @@
+{
+  "id": "DT-054",
+  "path": "data/derived/bike-price-index.csv",
+  "recipe": "scripts/bikebook_price_index.py",
+  "inputs": [
+    {
+      "id": "SRC-023",
+      "path": "https://github.com/bikeindex/bikebook"
+    }
+  ],
+  "output_sha256": "cc680e8df7431771b6400eac696b9460451c798213875649bcd69a37748d3c3a",
+  "rows": 17,
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "generated": "2026-12-11",
+  "rules": [
+    "type=bike, propulsion exactly ['foot-pedal'], model_configuration='complete'",
+    "a group is model_group, or model when model_group is empty",
+    "USD list price only, 2010-2026, 100-30000 after cents / 100",
+    "a group-year price is the median across that group's models in the year",
+    "a group stays only with a priced year in 4 or more distinct years",
+    "the index is chained: each year's median change is taken only across groups priced in that year and the year before",
+    "2010 is the base, set to 100"
+  ],
+  "coverage": {
+    "files": 80413,
+    "complete_pedal_models": 55260,
+    "model_years_with_usd_price": 23677,
+    "groups_kept": 761,
+    "groups_dropped_under_4_years": 4332,
+    "group_years_used": 4828,
+    "links_with_data": 17,
+    "years": 17,
+    "median_link_change_pct": 0.0,
+    "share_of_groups_rising_pct": 73.7
+  }
+}

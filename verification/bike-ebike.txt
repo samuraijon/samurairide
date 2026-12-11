@@ -1,0 +1,24 @@
+DT-055 e-bike share of the Bike Book catalogue, 2012-2026 - verification
+generated 2026-12-11
+rows 105
+sha256 ec846b35f2fd59c49f959eaecb118574dedea4e727e892061c7b8277fd9433da
+pedal models 62075; e-bike models 13896; model-years 88777
+unmapped models 136; models without propulsion 0
+share 2012 1.22%; 2019 17.27%; 2025 32.98%
+2025 e-bike models in the year 2212
+2012 models   2697 ebikes     33 share   1.2%
+2013 models   3256 ebikes     20 share   0.6%
+2014 models   3460 ebikes     33 share   1.0%
+2015 models   2446 ebikes     60 share   2.5%
+2016 models   2616 ebikes     71 share   2.7%
+2017 models   3282 ebikes    282 share   8.6%
+2018 models   4073 ebikes    557 share  13.7%
+2019 models   5229 ebikes    903 share  17.3%
+2020 models   4806 ebikes    837 share  17.4%
+2021 models   5624 ebikes   1301 share  23.1%
+2022 models   5382 ebikes   1535 share  28.5%
+2023 models   5742 ebikes   1925 share  33.5%
+2024 models   5955 ebikes   1842 share  30.9%
+2025 models   6708 ebikes   2212 share  33.0%
+2026 models  27501 ebikes   7880 share  28.7%
+RESULT: PASS

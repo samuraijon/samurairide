@@ -1,0 +1,33 @@
+{
+  "id": "DT-055",
+  "path": "data/derived/bike-ebike.csv",
+  "recipe": "scripts/bikebook_ebike.py",
+  "inputs": [
+    {
+      "id": "SRC-023",
+      "path": "https://github.com/bikeindex/bikebook"
+    }
+  ],
+  "output_sha256": "ec846b35f2fd59c49f959eaecb118574dedea4e727e892061c7b8277fd9433da",
+  "rows": 105,
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "generated": "2026-12-11",
+  "rules": [
+    "type=bike only; years 2012-2026",
+    "e-bike = propulsion contains pedal-assist, with or without throttle",
+    "pedal bike = propulsion exactly ['foot-pedal']",
+    "activities mapped to six categories as scripts/bikebook_ingest.py does",
+    "a model counts in every year key it lists",
+    "share_pct = e-bike model-years divided by all model-years in the cell"
+  ],
+  "coverage": {
+    "files": 80413,
+    "pedal_models": 62075,
+    "ebike_models": 13896,
+    "models_without_mapped_category": 136,
+    "models_without_propulsion": 0,
+    "model_years": 88777,
+    "years": 15,
+    "rows": 105
+  }
+}

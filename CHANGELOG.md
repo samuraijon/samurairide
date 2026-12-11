@@ -2,6 +2,19 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 50 — 2026-12-11
+
+**One model's price, and the e-bike's rise.** Two more charts from the full Bike Book catalogue.
+
+`DT-054` / `CH-046` chains a same-model price index: 761 model groups priced in four or more years,
+4,828 group-years, each link using only groups priced in both years. The index is 127.2 in 2025
+against 100 in 2010. Almost all of the rise is in two links, +6.38% in 2021 and +9.76% in 2022; the
+median group then held its price. 73.7% of groups are dearer at their last price than at their first.
+
+`DT-055` / `CH-047` counts propulsion by year and category over 88,777 model-years: 62,075 pedal
+models and 13,896 e-bike models. The all-bike e-bike share rose from 1.2% in 2012 to 17.3% in 2019
+and 33.0% in 2025. City leads at 49.2%; road is 10.4%, BMX 2.3% and track zero.
+
 ## rev 49 — 2026-12-11
 
 **The whole Bike Book, in four charts.** The full catalogue is now read rather than described: 80,413

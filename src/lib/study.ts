@@ -1453,6 +1453,91 @@ export const chartStudies: Record<string, ChartStudy> = {
       'Between 2012 and 2025 the catalogue moved to disc brakes and 12-speed gears, but not to carbon frames or one wheel size; the modern bike changed in parts, not as a whole.',
   },
 
+  '/charts/price-index/': {
+    background:
+      'A price median by year mixes the models on sale: the figure can rise because cheap bikes left the catalogue, not because any bike got dearer. Holding the model fixed separates the two.',
+    priorArt:
+      'CH-030 prices bikes by model year and category, and CH-043 prices groupset series. Neither follows the same model over time, so neither can rule out a change in the mix.',
+    gap:
+      'No page follows one model group from its first list price to its last. Without that, a rise in the catalogue median cannot be called a price rise.',
+    problem:
+      'A model group gains and loses models, changes its spec, and can change its name. Each of those can move a price without the bike changing, so the index has to state which groups enter each link.',
+    aim:
+      'Chain a same-model price index from 2010 to 2026, using only groups priced in both years of each link, and state the matched count and the groups dropped.',
+    objectives: [
+      'Read every complete pedal bike with a USD list price from 2010 to 2026.',
+      'Group models by model_group, falling back to model when the group is empty.',
+      'Keep a group only with a priced year in four or more distinct years.',
+      'Chain each year’s median matched price change into an index based at 100 in 2010.',
+      'State the matched count, the dropped groups and the flat years.',
+    ],
+    hypothesis:
+      'If list prices rose with costs, the chained index should rise across most links. If the catalogue only changed its mix, the chained index should stay near 100.',
+    axes:
+      'Vertical: price index, 2010 = 100, from 95 to 135. Horizontal: model year, 2010–2026. Dot size is the number of groups priced in both years of that link.',
+    derivation:
+      'Every Bike Book model with type bike, propulsion exactly foot-pedal and model_configuration complete is read. A group is its model_group, or its model when model_group is empty. For each group and year the median USD list price is taken, after cents are divided by 100, for 2010–2026 and $100–30,000. A group stays only if it has a priced year in four or more distinct years. For each pair of consecutive years, the median price change is taken across the groups priced in both years, and that change is carried into the index. 2010 is 100. The table is data/derived/bike-price-index.csv.',
+    limits:
+      'A group is a marketing family, not one bike: a renamed model starts a new group, and a group can gain or lose models between years. Only groups priced in both years enter a link, so the matched count moves (51 in 2010, 337 in 2020, 148 in 2025). Prices are USD list prices: no discount, tax or exchange rate. E-bikes and framesets are excluded. 2026 is partial. The median link change is 0.0% because many groups hold a price, so the line is flat after 2022.',
+    results: [
+      'The index is 127.2 in 2025, a rise of 27.2% on 2010.',
+      'The rise is almost all in two links: +6.38% in 2021 and +9.76% in 2022.',
+      'The index does not move after 2022: the median change in each later link is 0.0%.',
+      'The only median fall is 2015 at −0.80%.',
+      '73.7% of the 761 groups are dearer at their last price than at their first.',
+    ],
+    discussion: [
+      'The jump in 2021 and 2022 fits a known period of list-price rises, and it survives holding the model fixed.',
+      'The flat years are not a price cut: they say the median group held its price while the catalogue changed around it.',
+      'The matched count falls after 2020, so later links rest on fewer groups and carry less weight.',
+    ],
+    conclusion:
+      'The same model costs about 27% more in 2025 than in 2010, and almost all of that rise came in 2021 and 2022; after that the median group held its price.',
+  },
+
+  '/charts/ebike-share/': {
+    background:
+      'Bike Book lists a propulsion field for each model, so the catalogue can say how many models are pedal-driven and how many are electrically assisted. It also records the primary activity, so the change can be split by kind of bike.',
+    priorArt:
+      'Trade coverage of e-bikes usually reports sales or one launch. The site already charts brakes, gears, materials and wheels (CH-045) but leaves propulsion out, so the catalogue has had no e-bike page.',
+    gap:
+      'A single e-bike share for the whole catalogue hides where the change happened. The category split is the table a total cannot show.',
+    problem:
+      'The catalogue is not the market, and a model stays listed for several years. A share can rise because makers add e-bike models, because they drop pedal models, or because the category mix changed. The page must state its denominator and must not read as sales.',
+    aim:
+      'Count the e-bike share of model-years in every category from 2012 to 2026, and name the category that leads.',
+    objectives: [
+      'Read every Bike Book model with type bike and a stated propulsion.',
+      'Define an e-bike as a model whose propulsion contains pedal-assist, and a pedal bike as exactly foot-pedal.',
+      'Count a model once in every year key it lists and map its activity to one of six categories.',
+      'Draw one line per category plus an all-bikes line, with 0–100 percent fixed and both axes titled.',
+      'Print the 2012, 2019 and 2025 shares and the 2025 e-bike count.',
+    ],
+    hypothesis:
+      'If the motor answers a short trip or a load, city should lead and road should stay low. If it is a general replacement, every category should rise together.',
+    axes:
+      'Vertical: share of model-years that are e-bikes, in percent, 0–100. Horizontal: model year, 2012–2026. One line per category and a heavier line for all bikes.',
+    derivation:
+      'Every Bike Book model with type bike is read. An e-bike is a model whose propulsion list contains pedal-assist, with or without throttle; a pedal bike is exactly foot-pedal. Activities are mapped to six categories as scripts/bikebook_ingest.py does. A model counts once in every year key it lists, 2012–2026. Each share is e-bike model-years divided by all model-years in that year and category. The table is data/derived/bike-ebike.csv.',
+    limits:
+      'The catalogue is what Bike Book recorded, not sales. A model-year is not a launch date, and a long-running model counts in many years. Propulsion is a catalogue field; a blank is excluded, not counted as pedal. The category comes from the maker primary activity. 2026 is partial and carries a different mix. No power, battery, range or price is used.',
+    results: [
+      'The all-bike share rose from 1.2% in 2012 to 17.3% in 2019 and 33.0% in 2025.',
+      'City leads at 49.2% in 2025, against 33.0% for mountain, 30.7% for gravel and 10.4% for road.',
+      'BMX is 2.3% and track is zero in 2025.',
+      '2,212 e-bike models were listed in 2025.',
+      '2026 is partial at 28.7%, so the prose stops at 2025.',
+    ],
+    discussion: [
+      'The city lead fits the short trip, the load and the hill that a motor removes.',
+      'Road and BMX stay pedal-driven, so the catalogue did not become electric as a whole.',
+      'Gravel and mountain sit near the average, which hides two different uses.',
+      'Without sales, the chart describes what makers offer, not what riders buy.',
+    ],
+    conclusion:
+      'One in three bicycle models listed in 2025 was an e-bike, but the change is concentrated in city bikes; road, BMX and track remain pedal-driven.',
+  },
+
   '/charts/cycle-junction-vehicle/': {
     background:
       'Two questions about a hurt cyclist are usually asked apart: where the collision happened, and what it happened with. STATS19 codes both for the same casualty, so the pair can be counted together.',

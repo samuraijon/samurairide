@@ -1,0 +1,27 @@
+DT-054 same-model chained bike price index - verification
+generated 2026-12-11
+rows 17
+sha256 cc680e8df7431771b6400eac696b9460451c798213875649bcd69a37748d3c3a
+groups 761; group-years 4828
+models 55260; model-years with a USD price 23677
+groups dropped under 4 priced years 4332
+links with data 17
+median link change 0.0%; groups rising 73.7%
+2010 matched= 51 change= index=100.0
+2011 matched= 39 change=0.0 index=100.0
+2012 matched=102 change=5.73 index=105.7
+2013 matched=164 change=0.41 index=106.2
+2014 matched=222 change=0.0 index=106.2
+2015 matched=144 change=-0.8 index=105.3
+2016 matched=150 change=0.95 index=106.3
+2017 matched=195 change=0.0 index=106.3
+2018 matched=258 change=0.0 index=106.3
+2019 matched=317 change=2.5 index=109.0
+2020 matched=337 change=0.0 index=109.0
+2021 matched=303 change=6.38 index=115.9
+2022 matched=260 change=9.76 index=127.2
+2023 matched=213 change=0.0 index=127.2
+2024 matched=173 change=0.0 index=127.2
+2025 matched=148 change=0.0 index=127.2
+2026 matched=182 change=0.0 index=127.2
+RESULT: PASS

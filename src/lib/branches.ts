@@ -90,6 +90,16 @@ export const branches: Branch[] = [
         name: 'How the modern bike changed, 2012–2026',
         note: '15 year rows, 69,456 pedal-bike model-years: brake, material, gear and wheel shares, each on its own recorded denominator. Bike Book, CC BY-SA 4.0.',
       },
+      {
+        id: 'DT-054',
+        name: 'Same-model bike price index',
+        note: '761 model groups with a price in four or more years; 4,828 group-years. Chained so only groups priced in both years of a link enter it. 2010 = 100, 127.2 in 2025. Bike Book, CC BY-SA 4.0.',
+      },
+      {
+        id: 'DT-055',
+        name: 'E-bike share of model-years',
+        note: '105 rows over 88,777 model-years, 2012–2026: 62,075 pedal and 13,896 e-bike models. The all-bike share rose from 1.2% to 33.0% by 2025. Bike Book, CC BY-SA 4.0.',
+      },
     ],
     charts: [
       { id: 'CH-026', title: 'Stack and reach by category', href: '/charts/bike-fit/' },
@@ -99,6 +109,8 @@ export const branches: Branch[] = [
       { id: 'CH-043', title: 'What a groupset costs', href: '/charts/groupset-price/' },
       { id: 'CH-044', title: 'What a bike weighs against its price', href: '/charts/bike-weight/' },
       { id: 'CH-045', title: 'How the modern bike changed', href: '/charts/bike-change/' },
+      { id: 'CH-046', title: 'What one model costs over time', href: '/charts/price-index/' },
+      { id: 'CH-047', title: 'The rise of the e-bike', href: '/charts/ebike-share/' },
     ],
     pages: [],
     gaps: [

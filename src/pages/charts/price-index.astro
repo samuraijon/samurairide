@@ -1,0 +1,190 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import indexRaw from '../../../data/derived/bike-price-index.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(indexRaw).map((r) => ({
+  year: Number(r.year),
+  matched: Number(r.matched_groups),
+  change: r.median_change_pct === '' ? null : Number(r.median_change_pct),
+  index: Number(r.index),
+}));
+
+const last = rows[rows.length - 1];
+const y2025 = rows.find((r) => r.year === 2025) ?? last;
+const rise = y2025.index - 100;
+const biggestJump = rows.reduce((a, b) => (b.change !== null && (a.change === null || b.change > a.change) ? b : a), rows[0]);
+const biggestFall = rows.reduce((a, b) => (b.change !== null && (a.change === null || b.change < a.change) ? b : a), rows[0]);
+
+const GROUP_TOTAL = 761;
+const GROUP_YEARS = 4828;
+const DROPPED = 4332;
+const MEDIAN_LINK = 0.0;
+const RISING = 73.7;
+
+const W = 1000;
+const H = 640;
+const left = 80;
+const right = 930;
+const top = 96;
+const bottom = 486;
+const Y_MIN = 95;
+const Y_MAX = 135;
+
+const x = (year: number) => left + ((year - 2010) / (2026 - 2010)) * (right - left);
+const y = (v: number) => bottom - ((v - Y_MIN) / (Y_MAX - Y_MIN)) * (bottom - top);
+
+const yTicks = [100, 110, 120, 130];
+const xTicks = [2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026];
+const linePath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${x(r.year)},${y(r.index)}`).join(' ');
+const radius = (n: number) => 3 + Math.min(4, Math.sqrt(n) / 10);
+
+const values = [
+  { label: '2025 index, 2010 = 100', value: y2025.index.toFixed(1) },
+  { label: 'Rise since 2010', value: `+${rise.toFixed(1)}%` },
+  { label: 'Models dearer at their last price', value: `${RISING}% of ${GROUP_TOTAL} groups` },
+  { label: 'Same-model groups kept', value: GROUP_TOTAL.toLocaleString('en-GB') },
+  { label: 'Group-years in the table', value: GROUP_YEARS.toLocaleString('en-GB') },
+  { label: 'Median year-to-year change', value: `${MEDIAN_LINK.toFixed(1)}%` },
+  { label: 'Biggest median jump', value: `${biggestJump.year}: +${(biggestJump.change ?? 0).toFixed(2)}%` },
+  { label: 'Only median fall', value: `${biggestFall.year}: ${(biggestFall.change ?? 0).toFixed(2)}%` },
+  { label: `Groups matched in the 2025 link`, value: `${y2025.matched}` },
+  { label: 'Groups dropped, under 4 priced years', value: DROPPED.toLocaleString('en-GB') },
+  { label: '2026 index, partial year', value: last.index.toFixed(1) },
+];
+---
+
+<Base
+  title="The same bike, twenty years on"
+  description="A chained same-model price index from 55,260 complete pedal bikes: the median model is 27% dearer in 2025 than in 2010."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-046 · Machine</p>
+      <h1>A model costs about a quarter more than in 2010.</h1>
+      <p class="lede">
+        {GROUP_TOTAL.toLocaleString('en-GB')} model groups, each compared only with itself. The index
+        starts at 100 in 2010 and reaches {y2025.index.toFixed(1)} in 2025, so the same model asks
+        {' '}{rise.toFixed(1)}% more. Almost all of the rise came in two years: +6.4% in 2021 and
+        +9.8% in 2022. Since then the median group has held its price, and {RISING}% of groups are
+        dearer at their last price than at their first.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-046"
+      data-dt="DT-054"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={GROUP_YEARS}
+      kicker={`${GROUP_TOTAL.toLocaleString('en-GB')} model groups · ${GROUP_YEARS.toLocaleString('en-GB')} group-years · USD list price · 2010–2026`}
+      title="Same-model price index, 2010 = 100"
+      source="Bike Book (Bike Index) bicycle model catalogue"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={GROUP_YEARS}
+      method={`Every Bike Book model with type bike, propulsion exactly foot-pedal and model_configuration complete is read. A group is its model_group, or its model name when model_group is empty. For each group and year the median USD list price is taken, after the stored cents are divided by 100, for 2010–2026 and $100–30,000. A group stays only if it has a priced year in four or more distinct years. The index is chained: for each pair of consecutive years, the median price change is taken across the groups priced in both years, and that change is carried into the index. A group missing from either year is absent from that link. 2010 is the base, set to 100. The table is data/derived/bike-price-index.csv.`}
+      dataDate="2026-12-11"
+      caveat={`<b>A group is a marketing family, not one bike.</b> A model that changes its name starts a new group. Only groups priced in both years enter a link, so the matched count moves: ${y2025.matched} groups in the 2025 link. These are USD list prices: no discount, tax or exchange rate is applied. E-bikes and framesets are excluded. The median year-to-year change is ${MEDIAN_LINK.toFixed(1)}% because many groups hold one price for a year or more; the line is flat after 2022 for that reason. 2026 is a partial year.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Chained same-model price index. 100 in 2010, ${y2025.index.toFixed(1)} in 2025: a rise of ${rise.toFixed(1)}%.`}
+      >
+        {yTicks.map((t) => (
+          <g>
+            <line x1={left} x2={right} y1={y(t)} y2={y(t)} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={left - 14} y={y(t) + 4} text-anchor="end">{t}</text>
+          </g>
+        ))}
+        {xTicks.map((t) => (
+          <text class="annotation-muted" x={x(t)} y={bottom + 26} text-anchor="middle">{t}</text>
+        ))}
+
+        <line x1={left} x2={right} y1={y(100)} y2={y(100)} stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 5" opacity="0.4" />
+        <text class="annotation-muted" x={right} y={y(100) - 8} text-anchor="end">2010 = 100</text>
+
+        <path d={linePath} fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" />
+
+        {rows.map((r) => (
+          <g>
+            <title>{`${r.year} · index ${r.index.toFixed(1)} · ${r.matched} matched groups${r.change === null ? '' : ` · median change ${r.change.toFixed(2)}%`}`}</title>
+            <circle cx={x(r.year)} cy={y(r.index)} r={radius(r.matched)} fill={r.year === 2022 ? 'var(--accent-2)' : 'var(--accent)'} stroke="#fff" stroke-width="1.5" />
+          </g>
+        ))}
+
+        <text class="mono" x={x(2022) + 12} y={y(127.2) - 14} style="font-size:12px;fill:var(--accent-2)">{`+9.8% in 2022`}</text>
+        <text class="mono" x={x(2025) + 12} y={y(y2025.index) + 20} style="font-size:12px;fill:var(--ink)">{y2025.index.toFixed(1)}</text>
+
+        <text class="axis-title" x={(left + right) / 2} y={H - 58} text-anchor="middle">Model year</text>
+        <text class="axis-title" transform={`rotate(-90 ${left - 52} ${(top + bottom) / 2})`} x={left - 52} y={(top + bottom) / 2} text-anchor="middle">Price index, 2010 = 100</text>
+        <text class="annotation-muted" x={left} y={H - 26}>Dot size: groups priced in both years of that link. The line is chained from those matched changes. 2026 is partial.</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Hold the model, then look at the price</h2>
+      </div>
+      <div class="prose">
+        <h3>A plain median mixes the models</h3>
+        <p>
+          A price median by year moves when the catalogue adds cheap bikes or drops dear ones. This
+          page removes that: each group is compared only with itself, and only groups priced in both
+          years enter a link. A group that starts at $3,000 and ends at $3,600 counts exactly as much
+          as a group that starts at $900 and ends at $1,080.
+        </p>
+        <h3>Two years carried the rise</h3>
+        <p>
+          The index is flat near 106 for a decade, then jumps {biggestJump.change?.toFixed(1)}% in
+          {biggestJump.year} after +6.4% in 2021. It reaches {y2025.index.toFixed(1)} in 2025 and
+          does not move after 2022, because the median group held its price in every later link. The
+          only median fall is {biggestFall.year}, at {(biggestFall.change ?? 0).toFixed(2)}%.
+        </p>
+        <h3>What the index cannot say</h3>
+        <p>
+          It cannot say what one bicycle cost to build, or what a rider paid. A renamed model starts
+          again as a new group, and a group that skips a year misses that link. The early links rest
+          on 39 to 222 groups; the later ones on 148 to 337. The table is a catalogue record in USD
+          list prices, and 2026 is partial.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/bike-prices/">What does a bike cost? Median list price by year →</a>
+    </div>
+  </div>
+</Base>

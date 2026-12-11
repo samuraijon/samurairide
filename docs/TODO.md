@@ -1,9 +1,13 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 49. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 50. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
+
+- **Bike Book, second pass.** CH-046 is a chained same-model price index (DT-054): 761 groups,
+  4,828 group-years, 127.2 in 2025 against 100 in 2010, with +6.38% in 2021 and +9.76% in 2022.
+  CH-047 is the e-bike share (DT-055): 1.2% of models in 2012, 33.0% in 2025, city at 49.2%.
 
 - **Bike Book.** The full catalogue is read: 80,413 files, 62,208 pedal bikes, 244,239 sizes. Four
   charts: CH-042 every-bike geometry (DT-050, 338 bins), CH-043 groupset price ladder (DT-051, 32

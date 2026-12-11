@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/bike-ebike.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  year: Number(r.year),
+  category: r.category,
+  models: Number(r.models),
+  ebikes: Number(r.ebike_models),
+  share: Number(r.share_pct),
+}));
+
+const FIRST = 2012;
+const LAST = 2026;
+const ALL_YEARS = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i);
+const MODEL_YEARS = rows.filter((r) => r.category === 'all').reduce((s, r) => s + r.models, 0);
+
+interface Series {
+  key: string;
+  label: string;
+  colour: string;
+  width: number;
+}
+const SERIES: Series[] = [
+  { key: 'all', label: 'All bikes', colour: '#1b1338', width: 3.6 },
+  { key: 'city', label: 'City', colour: '#ff7a1a', width: 2 },
+  { key: 'mountain', label: 'Mountain', colour: '#0aa66b', width: 2 },
+  { key: 'road', label: 'Road', colour: '#1e6bff', width: 2 },
+  { key: 'gravel', label: 'Gravel', colour: '#7a2cf0', width: 2 },
+  { key: 'bmx', label: 'BMX', colour: '#ff4fa3', width: 2 },
+  { key: 'track', label: 'Track', colour: '#00a7c4', width: 2 },
+];
+
+const pointAt = (key: string, year: number) => rows.find((r) => r.category === key && r.year === year);
+const seriesRows = (key: string) =>
+  rows.filter((r) => r.category === key).sort((a, b) => a.year - b.year);
+const shareAt = (key: string, year: number) => pointAt(key, year)?.share ?? 0;
+const ebikesAt = (year: number) => pointAt('all', year)?.ebikes ?? 0;
+
+const W = 1000;
+const H = 560;
+const left = 66;
+const right = 30;
+const top = 92;
+const bottom = 64;
+
+const x = (year: number) => left + ((year - FIRST) / (LAST - FIRST)) * (W - left - right);
+const y = (share: number) => top + (1 - Math.min(share, 100) / 100) * (H - top - bottom);
+
+const yTicks = [0, 25, 50, 75, 100];
+const xTicks = ALL_YEARS.filter((year) => year % 2 === 0);
+
+const values = [
+  { label: 'All bikes, 2012', value: `${shareAt('all', 2012).toFixed(1)}%` },
+  { label: 'All bikes, 2019', value: `${shareAt('all', 2019).toFixed(1)}%` },
+  { label: 'All bikes, 2025', value: `${shareAt('all', 2025).toFixed(1)}%` },
+  { label: 'City, 2025', value: `${shareAt('city', 2025).toFixed(1)}%` },
+  { label: 'Mountain, 2025', value: `${shareAt('mountain', 2025).toFixed(1)}%` },
+  { label: 'Gravel, 2025', value: `${shareAt('gravel', 2025).toFixed(1)}%` },
+  { label: 'Road, 2025', value: `${shareAt('road', 2025).toFixed(1)}%` },
+  { label: 'BMX, 2025', value: `${shareAt('bmx', 2025).toFixed(1)}%` },
+  { label: 'E-bike models listed, 2025', value: ebikesAt(2025).toLocaleString('en-GB') },
+  { label: 'Model-years, 2012–2026', value: MODEL_YEARS.toLocaleString('en-GB') },
+];
+---
+
+<Base
+  title="The e-bike share of the catalogue"
+  description="One in three bicycle models listed in 2025 was an e-bike. In the city category it is one in two. Bike Book catalogue, 2012–2026."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-047 · Machine</p>
+      <h1>One in three new bikes is now an e-bike.</h1>
+      <p class="lede">
+        {MODEL_YEARS.toLocaleString('en-GB')} model-years in the Bike Book catalogue, 2012–2026.
+        The e-bike share rose from {shareAt('all', 2012).toFixed(1)}% in 2012 to
+        {' '}{shareAt('all', 2019).toFixed(1)}% in 2019 and {shareAt('all', 2025).toFixed(1)}% in 2025.
+        It did not rise everywhere: {shareAt('city', 2025).toFixed(1)}% of city models are e-bikes,
+        against {shareAt('road', 2025).toFixed(1)}% of road models.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-047"
+      data-dt="DT-055"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={MODEL_YEARS}
+      kicker={`${MODEL_YEARS.toLocaleString('en-GB')} model-years · 6 categories · 2012–2026`}
+      title="Share of bicycle models that are e-bikes, by category and year"
+      source="Bike Book (Bike Index) bicycle model catalogue"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={MODEL_YEARS}
+      method="Every Bike Book model with type bike and a stated propulsion is read. An e-bike is a model whose propulsion list contains pedal-assist, with or without throttle; a pedal bike is exactly foot-pedal. Activities are mapped to six categories as scripts/bikebook_ingest.py does. A model counts once in every year key it lists. The share is e-bike model-years divided by all model-years in that year and category. The table is data/derived/bike-ebike.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>This is the catalogue, not sales.</b> A model-year is not a launch date, and a model that stays on sale for five years counts in five years. Propulsion is a catalogue field; a blank is excluded, not counted as a pedal bike. The category comes from the maker's primary activity name. 2026 is a partial year with a different mix, so the prose stops at 2025.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`E-bike share of bicycle models: ${shareAt('all', 2012).toFixed(1)}% in 2012, ${shareAt('all', 2019).toFixed(1)}% in 2019, ${shareAt('all', 2025).toFixed(1)}% in 2025. City is highest at ${shareAt('city', 2025).toFixed(1)}% in 2025.`}
+      >
+        {yTicks.map((t) => (
+          <g>
+            <line x1={left} x2={W - right} y1={y(t)} y2={y(t)} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={left - 10} y={y(t) + 4} text-anchor="end">{t}%</text>
+          </g>
+        ))}
+
+        {xTicks.map((year) => (
+          <g>
+            <line x1={x(year)} x2={x(year)} y1={top} y2={H - bottom} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(year)} y={H - bottom + 22} text-anchor="middle">{year}</text>
+          </g>
+        ))}
+
+        {SERIES.map((s, i) => {
+          const col = i % 4;
+          const row = Math.floor(i / 4);
+          const lx = left + col * 220;
+          const ly = 26 + row * 24;
+          return (
+            <g>
+              <line x1={lx} x2={lx + 18} y1={ly - 4} y2={ly - 4} stroke={s.colour} stroke-width={s.width} stroke-linecap="round" />
+              <text class="annotation-muted" x={lx + 24} y={ly}>{s.label}</text>
+            </g>
+          );
+        })}
+
+        {SERIES.map((s) => {
+          const pts = seriesRows(s.key);
+          const line = pts.map((p) => `${x(p.year)},${y(p.share)}`).join(' ');
+          return (
+            <g>
+              <polyline points={line} fill="none" stroke={s.colour} stroke-width={s.width} stroke-linejoin="round" stroke-linecap="round" />
+              {pts.map((p) => (
+                <g>
+                  <title>{`${s.label} · ${p.year} · ${p.share.toFixed(1)}% · ${p.ebikes.toLocaleString('en-GB')} of ${p.models.toLocaleString('en-GB')} models`}</title>
+                  <circle cx={x(p.year)} cy={y(p.share)} r={s.key === 'all' ? 3 : 2} fill={s.colour} />
+                </g>
+              ))}
+            </g>
+          );
+        })}
+
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 16} text-anchor="middle">
+          Model year
+        </text>
+        <text class="axis-title" x="16" y={(top + H - bottom) / 2} text-anchor="middle" transform={`rotate(-90 16 ${(top + H - bottom) / 2})`}>
+          Share of model-years that are e-bikes (%)
+        </text>
+        <text class="annotation-muted" x={left} y={H - 2}>
+          Each line is a share of the model-years in that category and year. 2026 is a partial year.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>The change is in the city, not on the road</h2>
+      </div>
+      <div class="prose">
+        <h3>City bikes went electric first</h3>
+        <p>
+          {shareAt('city', 2025).toFixed(1)}% of the city models listed in 2025 are e-bikes, against
+          {' '}{shareAt('all', 2025).toFixed(1)}% of all models. The city line leaves every other
+          category behind after 2016, which fits the short trip, the load and the hill that a motor
+          removes.
+        </p>
+        <h3>Road and BMX stay pedal-driven</h3>
+        <p>
+          Road is {shareAt('road', 2025).toFixed(1)}% and BMX is {shareAt('bmx', 2025).toFixed(1)}% in
+          2025; track is zero. Gravel and mountain sit near the average, at
+          {' '}{shareAt('gravel', 2025).toFixed(1)}% and {shareAt('mountain', 2025).toFixed(1)}%. A
+          single e-bike total would hide that split.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say what riders bought. A catalogue lists what a maker offers, and a model stays
+          in it for several years. It also cannot say how much the motor helps: the propulsion field
+          records pedal-assist, not power, battery or range.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/bike-change/">How the modern bike changed: brakes, gears, materials →</a>
+    </div>
+  </div>
+</Base>
