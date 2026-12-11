@@ -610,9 +610,15 @@ export const branches: Branch[] = [
         name: 'Bicycle import weight per person',
         note: '36 countries, HS 8712 net weight 2023 over World Bank population: Belgium 1,838 kg per 1,000 people, Luxembourg 1,834, the Netherlands 1,436.',
       },
+      {
+        id: 'DT-070',
+        name: 'Tour de France prize money by category',
+        note: 'Eight prize lines from the 2025 ASO regulation, summing to €2,305,250: general classification 49.4%, stage placings 26.1%, teams 7.8%. The 11.82% tax (€272,481) is separate.',
+      },
     ],
     charts: [
       { id: 'CH-033', title: 'Where Europe’s bicycles are made', href: '/charts/bike-industry/' },
+      { id: 'CH-062', title: 'Where the Tour’s prize money goes', href: '/charts/tour-prizes/' },
       { id: 'CH-059', title: 'Does Europe make its own bikes?', href: '/charts/bike-trade/' },
       { id: 'CH-060', title: 'How much bicycle arrives per person', href: '/charts/bike-imports/' },
     ],
@@ -620,10 +626,10 @@ export const branches: Branch[] = [
     gaps: [
       'Manufacturing and trade are now both held (DT-041, DT-067, DT-068), but retail prices and sales volumes are not: a trade balance is not a market, and NACE 30.92 includes invalid carriages.',
       'The trade figures are a small UN Comtrade extract, cited as official facts; the raw records are not published, so a reader cannot re-tally them without a Comtrade account.',
-      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. Prize schedules (E1–E3) are published as PDFs per race and are not held for either field.',
+      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. The 2025 prize regulations of the Tour, Giro and Vuelta are now held as PDFs, but only the Tour is charted: the Giro lists its special prizes in a separate article and the Vuelta has no such pot, so the three totals are not built the same way.',
     ],
     nextStep:
-      'Join the trade table to the manufacturing table by country and year, so production and trade are read together, then add the prize schedule for one race as the first money series.',
+      'Add the Giro and Vuelta prize lines with their special pots separated, then repeat the Tour table for an earlier edition, so a prize series exists and not one year.',
   },
 ];
 

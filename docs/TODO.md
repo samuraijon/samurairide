@@ -1,10 +1,14 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 54. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 55. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
 
+- **Prize PDFs, downloaded and parsed.** ASO/RCS 2025 regulations for the Tour, Giro
+  and Vuelta are in the gitignored raw folder, hashed in DS-011. CH-062/DT-070 reads the
+  Tour summary: €2,305,250, half to the final GC, and the recipe stops if the eight lines
+  do not sum to the printed total. The Giro and Vuelta are held, not charted.
 - **Wikipedia list, checked and used once.** `List of bicycle-sharing systems` gives 898
   rows with a launch year and a closure marker: CH-061/DT-069, 572 systems, 63 starts in
   2013, 109 marked closed. The search around it is in `docs/data/alternative-sources.md`:

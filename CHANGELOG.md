@@ -2,6 +2,24 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 55 — 2026-12-11
+
+**The prize PDFs downloaded, and the first prize chart.** ASO and RCS publish the
+regulations before each race. The 2025 Tour (30 pages), Giro (21) and Vuelta (21) are
+now in `data/raw/regulations/`, hashed in `DS-011` and kept out of the repository because
+the organisers hold the copyright.
+
+`DT-070`/`CH-062` reads the Tour's general summary: eight prize lines, and a recipe that
+refuses to write the table unless the lines sum to the printed total. The 2025 pot is
+€2,305,250. The final general classification takes 49.4% (€1,138,800), stage placings
+26.1% (€601,650) and the team classification 7.8% (€178,800). The winner takes €500,000,
+a fifth of the pot. ASO adds €272,481 in conversion and union tax, so the regulation's
+total cost is €2,577,731.
+
+The Giro and Vuelta figures are held but not charted: the Giro splits regular prizes
+(€867,510) from a special pot, and the Vuelta has no special pot, so a three-race total
+would compare three different things.
+
 ## rev 54 — 2026-12-11
 
 **A search for the same data elsewhere, and one list that worked.** Wikipedia, Wikidata,

@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/tour-prizes.csv?raw';
+import meta from '../../../data/derived/tour-prizes.meta.json';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw).map((r) => ({
+  category: r.category,
+  eur: Number(r.eur),
+  share: Number(r.share),
+}));
+
+const total = meta.coverage.total_eur;
+const tax = meta.coverage.tax_eur ?? 0;
+const grand = meta.coverage.grand_total_eur ?? 0;
+const gc = all.find((r) => r.category === 'Final general classification')!;
+const stages = all.find((r) => r.category === 'Stage classifications')!;
+const teams = all.find((r) => r.category === 'Team classification')!;
+
+const W = 1000;
+const rowH = 54;
+const top0 = 70;
+const H = top0 + all.length * rowH + 66;
+const left = 250;
+const right = W - 130;
+const max = all[0].eur;
+const x = (v: number) => left + (v / max) * (right - left);
+const ticks = [0, 250000, 500000, 750000, 1000000];
+
+const eur = (n: number) => `€${n.toLocaleString('en-GB')}`;
+const euro = (n: number) => `€${(n / 1e6).toFixed(2)} m`;
+
+const values = [
+  { label: 'Prize money', value: eur(total) },
+  { label: 'Final general classification', value: `${eur(gc.eur)} · ${gc.share}%` },
+  { label: 'Stage classifications', value: `${eur(stages.eur)} · ${stages.share}%` },
+  { label: 'The winner, before team share', value: '€500,000' },
+  { label: 'Team classification', value: eur(teams.eur) },
+  { label: 'Conversion and union tax', value: `${eur(tax)} · total cost ${euro(grand)}` },
+];
+---
+
+<Base
+  title="Where the Tour's prize money goes"
+  description="The 2025 Tour de France pays €2,305,250 in prizes: 49.4% to the final general classification, 26.1% to stage placings. Read from the ASO regulation."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-062 · Economy &amp; industry</p>
+      <h1>The Tour pays €2,305,250. Half of it waits for Paris.</h1>
+      <p class="lede">
+        The 2025 Tour de France regulation sets out eight prize lines. The final general
+        classification takes {gc.share}% of the pot, {eur(gc.eur)}. Stage placings take
+        {' '}{stages.share}%, {eur(stages.eur)}. The winner's share of the general classification
+        is €500,000, and ASO adds a conversion and union tax of {eur(tax)} on top.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-062"
+      data-dt="DT-070"
+      data-source-id="SRC-036"
+      data-licence="ASO copyright; official facts"
+      data-n={all.length}
+      kicker={`8 prize lines · 2025 · ${eur(total)}`}
+      title="Prize money in the 2025 Tour de France, by category"
+      source="ASO, Règlement du Tour de France 2025"
+      sourceUrl="https://storage-aso.lequipe.fr/ASO/cycling_tdf/tdf25-reglement-fr-en.pdf"
+      licence="ASO copyright; figures cited, PDF not republished"
+      n={all.length}
+      method="Amounts read from the general summary in the 2025 ASO regulation, page 15: eight lines that must sum to the printed total of €2,305,250. The recipe stops if the sum does not match. Prize money only: the 11.82% conversion and union tax (€272,481) is reported, not charted. The derived table is data/derived/tour-prizes.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>Prize money is not take-home pay.</b> Teams share the money with riders and staff under their own rules, and the state taxes it. The figures are one edition, 2025, and only the road race: the women's Tour sets its own, much smaller fund. The tax line is a cost to the organiser, not a prize.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Prize money by category: general classification ${gc.eur} euro, stage classifications ${stages.eur}, team classification ${teams.eur}, total ${total}.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top0 - 14} y2={H - 52} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={H - 30} text-anchor="middle">
+              {t === 0 ? '0' : `€${(t / 1e6).toFixed(2)} m`}
+            </text>
+          </g>
+        ))}
+
+        {all.map((r, i) => {
+          const y0 = top0 + i * rowH;
+          return (
+            <g>
+              <text x={left - 14} y={y0 + 22} text-anchor="end" class="annotation">{r.category}</text>
+              <rect x={left} y={y0 + 4} width={Math.max(3, x(r.eur) - left)} height="26" rx="5" fill="var(--accent)" opacity={i === 0 ? 0.95 : 0.7}>
+                <title>{`${r.category}: ${eur(r.eur)}, ${r.share}% of the prize money`}</title>
+              </rect>
+              <text x={x(r.eur) + 10} y={y0 + 22} class="annotation-muted">
+                {eur(r.eur)} · {r.share}%
+              </text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={left} y1={top0 - 20} y2={H - 52} />
+        <line class="axis" x1={left} x2={right} y1={H - 52} y2={H - 52} />
+        <text class="axis-title" x={(left + right) / 2} y={H - 6} text-anchor="middle">
+          Prize money, euro (total €2,305,250)
+        </text>
+        <text class="axis-title" x={left} y={top0 - 34}>Prize category</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>The pot is a pyramid, not a flat pool</h2>
+      </div>
+      <div class="prose">
+        <h3>Half the money is a final ranking</h3>
+        <p>
+          {eur(gc.eur)} of {eur(total)} is paid on the final general classification, from
+          €500,000 for the winner down to €1,000 for every rider from 20th to the last finisher.
+          The winner alone takes 21.7% of the whole pot.
+        </p>
+        <h3>A stage win is worth more than most GC places</h3>
+        <p>
+          A stage pays €11,000 to the winner and €28,650 in total, so 21 stages make
+          {' '}{eur(stages.eur)}. Seventh on the general classification pays €11,500: close to a
+          stage win, and far below the €50,000 for fifth.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say what a rider keeps. Teams share prizes with staff, and the tax and social
+          charges come out before pay. It also cannot compare across races: the Giro lists its
+          special prizes in a separate article, and the Vuelta has no such pot, so the three totals
+          are not built the same way.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/bike-trade/">Does Europe make its own bikes? →</a>
+    </div>
+  </div>
+</Base>

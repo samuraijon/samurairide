@@ -80,3 +80,24 @@ drop out. K3 stays held. The full coverage is not a reason to guess the rest.
 
 **Result:** the only new free table that survived the check is the Wikipedia
 bike-share list. It is used for CH-061 and credited CC BY-SA 4.0.
+
+## Race regulations, downloaded 2026-12-11
+
+The prize schedule is not a database. It is a PDF that each organiser publishes
+before the race. Three were downloaded, and the hashes are in `DS-011`:
+
+| Race | File | Pages | Holds |
+|---|---|---|---|
+| Tour de France 2025 (ASO) | `tdf25-reglement-fr-en.pdf` | 30 | eight prize lines, total €2,305,250; tax €272,481 |
+| Giro d'Italia 2025 (RCS) | `giro25-regolamento.pdf` | 21 | regular prizes €867,510; special prizes in art. 30 |
+| Vuelta a España 2025 (ASO) | `12-lv25-reglamento-ingles-tecnico-v6.pdf` | 21 | prize summary, total €1,115,775 |
+
+The PDFs stay in `data/raw/regulations/`, which is gitignored: ASO and RCS hold the
+copyright, so the site publishes the figures as official facts and links the file,
+never a copy. `scripts/tour_prizes.py` reads the Tour summary and stops if the eight
+lines do not sum to the printed total.
+
+**Still open:** the Giro's special prizes are a second layer (€303,500 for the
+general classification alone), and the Vuelta has no such layer. A three-race total
+would compare three different pots, so only the Tour is charted. A prize series
+across years needs the regulation of each edition, and ASO keeps old files.

@@ -25,6 +25,37 @@ export interface ChartStudy {
 
 
 export const chartStudies: Record<string, ChartStudy> = {
+  '/charts/tour-prizes/': {
+    background:
+      'A grand tour pays prize money to the first riders of every stage and of the final classifications. The organiser publishes the schedule in its race regulation, a PDF that every team receives before the start.',
+    priorArt:
+      'ASO prints a general summary of the 2025 prize money in the Tour regulation. The project had no prize table at all, because earlier passes called the PDFs closed and stopped.',
+    gap:
+      'The money question (E1–E3) had no rows. The schedule was public the whole time, in a file that a machine can read once the download is made.',
+    problem: 'How is the Tour de France prize money split between the classifications, and how much reaches the winner?',
+    aim: 'Read the eight prize lines from the 2025 ASO regulation and show their share of the pot.',
+    objectives: [
+      'Download the 2025 regulation and keep its hash.',
+      'Read the eight summary lines and the printed total.',
+      'Refuse to write the table unless the lines sum to the printed total.',
+    ],
+    hypothesis: 'The final general classification will take about half the money, and stage placings will take a quarter.',
+    axes: 'Category axis: prize category. Value axis: prize money in euro.',
+    derivation:
+      'Eight lines from the general summary of the 2025 ASO regulation; tour-prizes.csv (DT-070) from scripts/tour_prizes.py, which stops if the sum differs from €2,305,250.',
+    limits:
+      'One edition, one race, before tax and team sharing. The Giro and Vuelta regulations are held but not charted, because their pots are built differently.',
+    results: [
+      'The final general classification takes €1,138,800, 49.4% of €2,305,250.',
+      'Stage placings take €601,650, 26.1%; the team classification takes €178,800, 7.8%.',
+      'The winner takes €500,000, 21.7% of the pot. ASO adds €272,481 in tax, so the regulation totals €2,577,731.',
+    ],
+    discussion: [
+      'The pot is a pyramid: a final ranking pays half, and a stage win (€11,000) beats every GC place below seventh.',
+      'A prize table is not pay. Teams share the money and the state taxes it, so the table cannot say what a rider keeps.',
+    ],
+    conclusion: 'Half the Tour prize money is decided in Paris, and the winner alone takes a fifth of the pot.',
+  },
   '/charts/bike-share/': {
     background:
       'A bicycle-sharing system is a city fleet that a rider borrows for a short trip. The first modern schemes ran in the 1990s; the idea spread worldwide after 2005.',
