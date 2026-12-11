@@ -1,0 +1,13 @@
+step,n,of,share,note
+race items returned,41480,0,,P31/P279* cycle race
+race items with a label,41480,41480,100.0%,label in one of eleven languages
+race items with a country,39014,41480,94.1%,
+race items with an inception year,1478,41480,3.6%,
+corpus race names (distinct),1659,0,,normalised from DT-003
+corpus names matched exactly,508,1659,30.6%,normalised equality
+corpus names matched by tokens,1064,1659,64.1%,every label token inside the name
+team items returned,304,0,,P31/P279* cycling team
+team items with a country,155,304,51.0%,
+registry teams (distinct),72,0,,DT-031
+registry teams matched exactly,0,72,0.0%,normalised equality
+registry teams matched by tokens,6,72,8.3%,token containment

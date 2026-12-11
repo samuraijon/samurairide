@@ -1,0 +1,37 @@
+{
+ "id": "DT-086",
+ "path": "data/derived/letour-editions.csv",
+ "recipe": "scripts/letour_ingest.py",
+ "inputs": [
+  {
+   "id": "DS-020",
+   "path": "data/raw/letour/men_riders.csv",
+   "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/men/TDF_Riders_History.csv"
+  },
+  {
+   "id": "DS-020",
+   "path": "data/raw/letour/men_stages.csv",
+   "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/men/TDF_Stages_History.csv"
+  },
+  {
+   "id": "DS-020",
+   "path": "data/raw/letour/women_riders.csv",
+   "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/women/TDFF_Riders_History.csv"
+  },
+  {
+   "id": "DS-020",
+   "path": "data/raw/letour/women_stages.csv",
+   "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/women/TDFF_Stages_History.csv"
+  }
+ ],
+ "output_sha256": "d27fa8c4ea16e0d797ff28d32ebc4cee27a3b53ef7daa723cb76f7e3a71b0aba",
+ "rows": 118,
+ "generated": "2026-12-11",
+ "licence": "MIT",
+ "rules": [
+  "one row per edition, men 1903-2026 and women 2022-2026",
+  "finishers counts classified riders in the riders file",
+  "speed only where the result type is time and the time is positive",
+  "source is an independent compile; DT-001 remains the published winners table"
+ ]
+}

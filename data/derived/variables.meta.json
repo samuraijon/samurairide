@@ -1,0 +1,509 @@
+{
+ "id": "DT-091",
+ "path": "data/variables.csv",
+ "recipe": "scripts/variables_audit.py",
+ "inputs": [
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-change.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-ebike.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-fit.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-geometry-all.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-groupset-price.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-imports.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-industry.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-price-gap.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-price-index.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-prices.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-share-launches.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-trade.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-tyres.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-weight-price.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/brand-founding-review.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/brand-founding.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/brand-profiles.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/career-reverse.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/colour-share.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/colour-teams.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/corpus.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/course-speed.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/cycling-casualties.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/cycling-harm.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/cycling-hour.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/cycling-junction-vehicle.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/cycling-junction.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/cycling-month.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/cycling-other-vehicle.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/cycling-rural.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/cycling-speed-limit.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/deal-survival.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/decade-speed.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/early-win.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/edition-dates.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/eurovelo-routes.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/eurovelo-status.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/eurovelo-terrain.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/femmes-prizes.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/giro-women-prizes-2024.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/giro-women-prizes.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/gradient-speed.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/grand-tour-prizes.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/grand-tours.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/home-wins-by-class.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/image-credits.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-atlas.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-brand-sets.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-brands.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-census-raw.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-colour-families.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-colours-national.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-colours.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-deals.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-discipline-legend.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-images.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-index-manifest-2.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-index-manifest.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-listed.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-milestones.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-national-deals.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-owners.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-palettes.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-price-pairs.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-prices.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-profile-facets.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-regions.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-santic-prices.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-shops.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-supplier-country.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-tag-legend.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-team-colours.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-team-suppliers.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-teams.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-verify.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-women-colours.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/kit-women-deals.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/letour-editions.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/letour-validation.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/monument-nations.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/ngram-cycling.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/pageviews.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/peloton-age.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/pre2010-top10.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/prize-per-km.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/prize-series.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/race-days.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/race-embedding.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/race-weather.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/refresh-queue.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/rider-careers.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/rider-power.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/rider-wins.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/riders-per-million.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/route-census.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/route-density.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/route-elevation-profiles.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/route-geometry-census.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/route-geometry.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/route-gradient.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/route-profile-pcs.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/route-profiles.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/route-reuse.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/route-steepest.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/soup.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/sportive-events.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/sportive-field.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/team-budgets.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/team-registry.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/team-sponsors.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/tour-prizes.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/tour-speed-era.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/tour-winners.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/uci-road-coverage.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/uci-road-race-years.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/wiki-cycling-census.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/wiki-cycling-pages.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/wiki-kit-images.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/wikidata-races.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/wikidata-teams.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/wins-by-nation.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/women-series.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/women-share.csv"
+  }
+ ],
+ "output_sha256": "931da187265d9ba845eb6df184d8681a2f1f50f9a37ec6d5a6b70d82fddfa624",
+ "rows": 1093,
+ "generated": "2026-12-11",
+ "licence": "Mixed; the licence column repeats each table's own licence",
+ "rules": [
+  "one row per column in every committed derived table",
+  "role is key, outcome or descriptive; only outcomes carry banned predictors",
+  "a banned predictor is a definitional partner, not a statistical test",
+  "empty and missing are counted, never imputed"
+ ]
+}

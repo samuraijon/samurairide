@@ -1,0 +1,34 @@
+{
+ "id": "DT-089",
+ "path": "data/derived/wikidata-coverage.csv",
+ "recipe": "scripts/wikidata_cycling.py",
+ "inputs": [
+  {
+   "id": "DS-021",
+   "path": "data/raw/wikidata/racing.json",
+   "url": "https://query.wikidata.org/"
+  },
+  {
+   "id": "DS-021",
+   "path": "data/raw/wikidata/teams.json",
+   "url": "https://query.wikidata.org/"
+  },
+  {
+   "id": "DT-003",
+   "path": "data/derived/corpus.csv"
+  },
+  {
+   "id": "DT-031",
+   "path": "data/derived/team-registry.csv"
+  }
+ ],
+ "output_sha256": "dd6c26acafc9068e76e094ae16044d35a0d147564365bbde95d8b0b398373e20",
+ "rows": 12,
+ "generated": "2026-12-11",
+ "licence": "CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)",
+ "rules": [
+  "every funnel step carries n, of and share",
+  "exact and token matches are reported separately",
+  "no unmatched name is guessed into a match"
+ ]
+}

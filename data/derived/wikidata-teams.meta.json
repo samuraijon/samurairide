@@ -1,0 +1,25 @@
+{
+ "id": "DT-092",
+ "path": "data/derived/wikidata-teams.csv",
+ "recipe": "scripts/wikidata_cycling.py",
+ "inputs": [
+  {
+   "id": "DS-021",
+   "path": "data/raw/wikidata/racing.json",
+   "url": "https://query.wikidata.org/"
+  },
+  {
+   "id": "DS-021",
+   "path": "data/raw/wikidata/teams.json",
+   "url": "https://query.wikidata.org/"
+  }
+ ],
+ "output_sha256": "7b3ec38da030515255bf00a08c15582940bbbeb355259eb75a9aff270171d78c",
+ "rows": 304,
+ "generated": "2026-12-11",
+ "licence": "CC0 1.0",
+ "rules": [
+  "P31/P279* Q1785271",
+  "label, country and inception year kept"
+ ]
+}

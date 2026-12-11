@@ -1,0 +1,119 @@
+gender,label,year,finishers,distance_km,stages,result_type,winner,winner_team,winner_seconds,runner_up,runner_up_seconds,margin_seconds,speed_kmh,source_id,licence
+men,Men's Tour de France,1903,21,2428,6,time,Maurice Garin,TDF 1903 ***,340394,Lucien Pothier,351155,10761,25.68,DS-020,MIT
+men,Men's Tour de France,1904,15,2428,6,time,Henri Cornet (Geboren Jardy),TDF 1904 ***,345955,Jean-Baptiste Dortignacq,354129,8174,25.27,DS-020,MIT
+men,Men's Tour de France,1905,24,2994,11,no-results,Louis Trousselier,TDF 1905 ***,0,Hippolyte Aucouturier,0,0,,DS-020,MIT
+men,Men's Tour de France,1906,14,4637,14,no-results,René Pottier,TDF 1906 ***,0,Georges Passerieu,0,0,,DS-020,MIT
+men,Men's Tour de France,1907,33,4488,14,points,Lucien Mazan Dit Petit-Breton,TDF 1907 ***,0,Gustave Garrigou,0,0,,DS-020,MIT
+men,Men's Tour de France,1908,36,4488,15,no-results,Lucien Mazan Dit Petit-Breton,TDF 1908 ***,0,François Faber,0,0,,DS-020,MIT
+men,Men's Tour de France,1909,54,4497,14,points,François Faber,ALCYON,0,Gustave Garrigou,0,0,,DS-020,MIT
+men,Men's Tour de France,1910,41,4734,15,points,Octave Lapize,ALCYON,0,François Faber,0,0,,DS-020,MIT
+men,Men's Tour de France,1911,28,5343,15,points,Gustave Garrigou,ALCYON,0,Paul Duboc,0,0,,DS-020,MIT
+men,Men's Tour de France,1912,41,5289,15,points,Odiel Defraeye,ALCYON,0,Eugène Christophe,0,0,,DS-020,MIT
+men,Men's Tour de France,1913,25,5287,15,time,Philippe Thys,PEUGEOT,712440,Gustave Garrigou,712957,517,26.72,DS-020,MIT
+men,Men's Tour de France,1914,53,5380,15,time,Philippe Thys,PEUGEOT-WOLBER,721728,Henri Pelissier,721838,110,26.84,DS-020,MIT
+men,Men's Tour de France,1919,10,5560,15,time,Firmin Lambot,TDF 1919 ***,832035,Jean Alavoine,838209,6174,24.06,DS-020,MIT
+men,Men's Tour de France,1920,22,5503,15,time,Philippe Thys,TDF 1920 ***,822973,Hector Heusghem,826414,3441,24.07,DS-020,MIT
+men,Men's Tour de France,1921,37,5485,15,time,Léon Scieur,TDF 1921 ***,798626,Hector Heusghem,799742,1116,24.72,DS-020,MIT
+men,Men's Tour de France,1922,38,5375,15,time,Firmin Lambot,TDF 1922 ***,799686,Jean Alavoine,802161,2475,24.20,DS-020,MIT
+men,Men's Tour de France,1923,29,5386,15,time,Henri Pelissier,TDF 1923 ***,800130,Ottavio Bottecchia,801971,1841,24.23,DS-020,MIT
+men,Men's Tour de France,1924,60,5425,16,time,Ottavio Bottecchia,PREMIERE CLASSE,814701,Nicolas Frantz,816837,2136,23.97,DS-020,MIT
+men,Men's Tour de France,1925,49,5440,18,time,Ottavio Bottecchia,AUTOMOTO-HUTCHINSON,789018,Lucien Buysse,792278,3260,24.82,DS-020,MIT
+men,Men's Tour de France,1926,40,5745,17,time,Lucien Buysse,AUTOMOTO-HUTCHINSON,859465,Nicolas Frantz,864410,4945,24.06,DS-020,MIT
+men,Men's Tour de France,1927,39,5398,24,time,Nicolas Frantz,ALCYON-DUNLOP,713802,Maurice De Waele,720303,6501,27.22,DS-020,MIT
+men,Men's Tour de France,1928,40,5476,22,time,Nicolas Frantz,ALCYON-DUNLOP,694138,André Leducq,697145,3007,28.40,DS-020,MIT
+men,Men's Tour de France,1929,59,5286,22,time,Maurice De Waele,AS,671955,Giuseppe Pancera,674618,2663,28.32,DS-020,MIT
+men,Men's Tour de France,1930,58,4822,21,time,André Leducq,FRANCE,619936,Learco Guerra,620789,853,28.00,DS-020,MIT
+men,Men's Tour de France,1931,35,5091,24,time,Antonin Magne,FRANCE,637803,Jef Demuysere,638579,776,28.74,DS-020,MIT
+men,Men's Tour de France,1932,57,4479,21,time,André Leducq,FRANCE,555109,Kurt Stoepel,556552,1443,29.05,DS-020,MIT
+men,Men's Tour de France,1933,40,4395,23,time,Georges Speicher,FRANCE,532297,Learco Guerra,532538,241,29.72,DS-020,MIT
+men,Men's Tour de France,1934,39,4470,25,time,Antonin Magne,FRANCE,530038,Giuseppe Martano,531689,1651,30.36,DS-020,MIT
+men,Men's Tour de France,1935,46,4338,27,time,Romain Maes,BELGIQUE,509520,Ambrogio Morelli,510592,1072,30.65,DS-020,MIT
+men,Men's Tour de France,1936,43,4442,27,time,Sylvère Maes,BELGIQUE,514052,Antonin Magne,515667,1615,31.11,DS-020,MIT
+men,Men's Tour de France,1937,46,4415,32,time,Roger Lapebie,FRANCE,500311,Mario Vicini,500748,437,31.77,DS-020,MIT
+men,Men's Tour de France,1938,55,4694,30,time,Gino Bartali,ITALIE,534552,Félicien Vervaecke,535659,1107,31.61,DS-020,MIT
+men,Men's Tour de France,1939,49,4224,28,time,Sylvère Maes,BELGIQUE,475397,René Vietto,477235,1838,31.99,DS-020,MIT
+men,Men's Tour de France,1947,52,4642,21,time,Jean Robic,OUEST,533485,Edouard Fachleitner,533723,238,31.32,DS-020,MIT
+men,Men's Tour de France,1948,43,4922,21,time,Gino Bartali,ITALIE,529836,Brik Schotte,531448,1612,33.44,DS-020,MIT
+men,Men's Tour de France,1949,54,4808,21,time,Fausto Coppi,ITALIE,538849,Gino Bartali,539504,655,32.12,DS-020,MIT
+men,Men's Tour de France,1950,50,4773,22,time,Ferdi Kubler,SUISSE,524216,Stan Ockers,524786,570,32.78,DS-020,MIT
+men,Men's Tour de France,1951,66,4690,24,time,Hugo Koblet,SUISSE,512414,Raphaël Geminiani,513734,1320,32.95,DS-020,MIT
+men,Men's Tour de France,1952,78,4898,23,time,Fausto Coppi,ITALIE,547040,Stan Ockers,548737,1697,32.23,DS-020,MIT
+men,Men's Tour de France,1953,76,4476,22,time,Louison Bobet,FRANCE,465805,Jean Mallejac,466663,858,34.59,DS-020,MIT
+men,Men's Tour de France,1954,69,4656,25,time,Louison Bobet,FRANCE,504365,Ferdi Kubler,505314,949,33.23,DS-020,MIT
+men,Men's Tour de France,1955,69,4495,23,time,Louison Bobet,FRANCE,469766,Jean Brankart,470059,293,34.45,DS-020,MIT
+men,Men's Tour de France,1956,88,4498,23,time,Roger Walkowiak,NORD EST-CENTRE,446476,Gilbert Bauvin,446561,85,36.27,DS-020,MIT
+men,Men's Tour de France,1957,55,4669,24,time,Jacques Anquetil,France,488682,Marcel Janssens,489578,896,34.40,DS-020,MIT
+men,Men's Tour de France,1958,78,4319,24,time,Charly Gaul,PAYS BAS-LUXEMBOURG,421145,Vito Favero,421335,190,36.92,DS-020,MIT
+men,Men's Tour de France,1959,65,4358,22,time,Federico Bahamontes,ESPAGNE,445605,Henri Anglade,445846,241,35.21,DS-020,MIT
+men,Men's Tour de France,1960,81,4173,22,time,Gastone Nencini,ITALIE,403722,Graziano Battistini,404024,302,37.21,DS-020,MIT
+men,Men's Tour de France,1961,72,4397,22,time,Jacques Anquetil,FRANCE,439293,Guido Carlesi,440027,734,36.03,DS-020,MIT
+men,Men's Tour de France,1962,93,4274,24,time,Jacques Anquetil,ACBB-SAINT RAPHAEL-HELYETT-HUTCHINSON,412314,Joseph Planckaert,412613,299,37.32,DS-020,MIT
+men,Men's Tour de France,1963,75,4138,23,time,Jacques Anquetil,V.C. XII-SAINT RAPHAEL-GITANE-DUNLOP,408605,Federico Bahamontes,408820,215,36.46,DS-020,MIT
+men,Men's Tour de France,1964,80,4504,25,time,Jacques Anquetil,V.C. XII-SAINT RAPHAEL-GITANE-CAMPAGNOLO,457784,Raymond Poulidor,457839,55,35.42,DS-020,MIT
+men,Men's Tour de France,1965,96,4188,24,time,Felice Gimondi,SALVARANI,420126,Raymond Poulidor,420286,160,35.89,DS-020,MIT
+men,Men's Tour de France,1966,3,4329,25,time,Lucien Aimar,FORD-FRANCE-HUTCHINSON,423261,Jan Janssen,423328,67,36.82,DS-020,MIT
+men,Men's Tour de France,1967,87,4779,25,time,Roger Pingeon,FRANCE,492830,Julio Jimenez,493050,220,34.91,DS-020,MIT
+men,Men's Tour de France,1968,63,4492,26,time,Jan Janssen,NEDERLAND,481782,Herman Vanspringel,481820,38,33.57,DS-020,MIT
+men,Men's Tour de France,1969,86,4117,26,time,Eddy Merckx,FAEMA,418562,Roger Pingeon,419636,1074,35.41,DS-020,MIT
+men,Men's Tour de France,1970,99,4254,29,time,Eddy Merckx,FAEMA-FAEMINO,430309,Joop Zoetemelk,431070,761,35.59,DS-020,MIT
+men,Men's Tour de France,1971,94,3608,25,time,Eddy Merckx,MOLTENI,348314,Joop Zoetemelk,348905,591,37.29,DS-020,MIT
+men,Men's Tour de France,1972,88,3846,25,time,Eddy Merckx,MOLTENI,389838,Felice Gimondi,390479,641,35.52,DS-020,MIT
+men,Men's Tour de France,1973,87,4090,27,time,Luis Ocana,BIC,440734,Bernard Thevenet,441685,951,33.41,DS-020,MIT
+men,Men's Tour de France,1974,105,4098,27,time,Eddy Merckx,MOLTENI,418618,Raymond Poulidor,419102,484,35.24,DS-020,MIT
+men,Men's Tour de France,1975,84,4000,25,time,Bernard Thevenet,PEUGEOT-BP,412531,Eddy Merckx,412698,167,34.91,DS-020,MIT
+men,Men's Tour de France,1976,87,4017,27,time,Lucien Van Impe,GITANE-CAMPAGNOLO,418943,Joop Zoetemelk,419197,254,34.52,DS-020,MIT
+men,Men's Tour de France,1977,53,4096,28,time,Bernard Thevenet,PEUGEOT-ESSO-MICHELIN,416310,Hennie Kuiper,416358,48,35.42,DS-020,MIT
+men,Men's Tour de France,1978,78,3908,25,time,Bernard Hinault,RENAULT-GITANE,389880,Joop Zoetemelk,390116,236,36.08,DS-020,MIT
+men,Men's Tour de France,1979,89,3765,25,time,Bernard Hinault,RENAULT-GITANE,371210,Joop Zoetemelk,371997,787,36.51,DS-020,MIT
+men,Men's Tour de France,1980,84,3842,25,time,Joop Zoetemelk,TI-RALEIGH-CREDA,393554,Hennie Kuiper,393969,415,35.14,DS-020,MIT
+men,Men's Tour de France,1981,121,3753,25,time,Bernard Hinault,RENAULT-GITANE,329654,Lucien Van Impe,330528,874,40.98,DS-020,MIT
+men,Men's Tour de France,1982,125,3507,23,time,Bernard Hinault,RENAULT-GITANE,331726,Joop Zoetemelk,332107,381,38.06,DS-020,MIT
+men,Men's Tour de France,1983,88,3809,23,time,Laurent Fignon,RENAULT-ELF-GITANE,378472,Angel Arroyo,378716,244,36.23,DS-020,MIT
+men,Men's Tour de France,1984,122,4021,24,time,Laurent Fignon,RENAULT-ELF,403420,Bernard Hinault,404052,632,35.88,DS-020,MIT
+men,Men's Tour de France,1985,140,4109,24,time,Bernard Hinault,LA VIE CLAIRE-WONDER-RADAR,408263,Greg Lemond,408365,102,36.23,DS-020,MIT
+men,Men's Tour de France,1986,130,4094,24,time,Greg Lemond,LA VIE CLAIRE-WONDER-RADAR,398119,Bernard Hinault,398309,190,37.02,DS-020,MIT
+men,Men's Tour de France,1987,134,4231,26,time,Stephen Roche,CARRERA JEANS,415662,Pedro Delgado,415702,40,36.64,DS-020,MIT
+men,Men's Tour de France,1988,149,3286,23,time,Pedro Delgado,REYNOLDS,304073,Steven Rooks,304506,433,38.90,DS-020,MIT
+men,Men's Tour de France,1989,135,3285,22,time,Greg Lemond,ADR-AGRIGEL-BOTTECCHIA,315515,Laurent Fignon,315523,8,37.48,DS-020,MIT
+men,Men's Tour de France,1990,156,3504,22,time,Greg Lemond,Z-PEUGEOT,326600,Claudio Chiappucci,326736,136,38.62,DS-020,MIT
+men,Men's Tour de France,1991,156,3914,23,time,Miguel Indurain,BANESTO,363680,Gianni Bugno,363896,216,38.74,DS-020,MIT
+men,Men's Tour de France,1992,130,3983,22,time,Miguel Indurain,BANESTO,362970,Claudio Chiappucci,363245,275,39.50,DS-020,MIT
+men,Men's Tour de France,1993,135,3714,21,time,Miguel Indurain,BANESTO,345429,Tony Rominger,345728,299,38.71,DS-020,MIT
+men,Men's Tour de France,1994,116,3978,22,time,Miguel Indurain,BANESTO,373118,Piotr Ugrumov,373457,339,38.38,DS-020,MIT
+men,Men's Tour de France,1995,114,3635,21,time,Miguel Indurain,BANESTO,333899,Alex Zulle,334174,275,39.19,DS-020,MIT
+men,Men's Tour de France,1996,129,3765,22,time,Bjarne Riis,TEAM DEUTSCHE TELEKOM,345436,Jan Ullrich,345537,101,39.24,DS-020,MIT
+men,Men's Tour de France,1997,139,3950,22,time,Jan Ullrich,TEAM DEUTSCHE TELEKOM,361835,Richard Virenque,362384,549,39.30,DS-020,MIT
+men,Men's Tour de France,1998,96,3875,22,time,Marco Pantani,MERCATONE UNO - BIANCHI,334186,Jan Ullrich,334387,201,41.74,DS-020,MIT
+men,Men's Tour de France,1999,140,,0,,,,,Alex Zulle,329993,,,DS-020,MIT
+men,Men's Tour de France,2000,127,,0,,,,,Jan Ullrich,333550,,,DS-020,MIT
+men,Men's Tour de France,2001,143,,0,,,,,Jan Ullrich,311052,,,DS-020,MIT
+men,Men's Tour de France,2002,151,,0,,,,,Joseba Beloki,295949,,,DS-020,MIT
+men,Men's Tour de France,2003,146,,0,,,,,Jan Ullrich,301333,,,DS-020,MIT
+men,Men's Tour de France,2004,143,,0,,,,,Andreas Klöden,301341,,,DS-020,MIT
+men,Men's Tour de France,2005,152,,0,,,,,Ivan Basso,310782,,,DS-020,MIT
+men,Men's Tour de France,2006,135,3657,21,time,Oscar Pereiro Sio,CAISSE D'EPARGNE-ILLES BALEARS,322827,Andreas Klöden,322859,32,40.78,DS-020,MIT
+men,Men's Tour de France,2007,140,3570,21,time,Alberto Contador,DISCOVERY CHANNEL TEAM,327626,Cadel Evans,327649,23,39.23,DS-020,MIT
+men,Men's Tour de France,2008,144,3559,21,time,Carlos Sastre,TEAM CSC SAXO BANK,316372,Cadel Evans,316430,58,40.50,DS-020,MIT
+men,Men's Tour de France,2009,151,3460,21,time,Alberto Contador,ASTANA,308915,Andy Schleck,309166,251,40.32,DS-020,MIT
+men,Men's Tour de France,2010,166,3642,21,time,Andy Schleck,TEAM SAXO BANK,331167,Samuel Sanchez,331348,181,39.59,DS-020,MIT
+men,Men's Tour de France,2011,165,3630,21,time,Cadel Evans,BMC RACING TEAM,310342,Andy Schleck,310436,94,42.11,DS-020,MIT
+men,Men's Tour de France,2012,151,3497,21,time,Bradley Wiggins,SKY PROCYCLING,315287,Chris Froome,315488,201,39.93,DS-020,MIT
+men,Men's Tour de France,2013,169,3404,21,time,Chris Froome,SKY PROCYCLING,302200,Nairo Quintana,302460,260,40.55,DS-020,MIT
+men,Men's Tour de France,2014,164,3659,21,time,Vincenzo Nibali,ASTANA PRO TEAM,323946,Jean-Christophe Péraud,324403,457,40.66,DS-020,MIT
+men,Men's Tour de France,2015,160,3354,21,time,Chris Froome,TEAM SKY,305174,Nairo Quintana,305246,72,39.57,DS-020,MIT
+men,Men's Tour de France,2016,174,3525,21,time,Chris Froome,TEAM SKY,320688,Romain Bardet,320933,245,39.57,DS-020,MIT
+men,Men's Tour de France,2017,167,3540,21,time,Chris Froome,TEAM SKY,310855,Rigoberto Uran,310909,54,41.00,DS-020,MIT
+men,Men's Tour de France,2018,145,3349,21,time,Geraint Thomas,TEAM SKY,299833,Tom Dumoulin,299944,111,40.21,DS-020,MIT
+men,Men's Tour de France,2019,155,3366,21,time,Egan Bernal Gomez,TEAM INEOS,298620,Geraint Thomas,298691,71,40.58,DS-020,MIT
+men,Men's Tour de France,2020,146,3483,21,time,Tadej Pogacar,UAE TEAM EMIRATES,314405,Primoz Roglic,314464,59,39.88,DS-020,MIT
+men,Men's Tour de France,2021,141,3383,21,time,Tadej Pogacar,UAE TEAM EMIRATES,298596,Jonas Vingegaard Hansen,298916,320,40.79,DS-020,MIT
+men,Men's Tour de France,2022,135,3328,24,time,Jonas Vingegaard Hansen,JUMBO - VISMA,286400,Tadej Pogacar,286563,163,41.83,DS-020,MIT
+men,Men's Tour de France,2023,150,3404,21,time,Jonas Vingegaard Hansen,JUMBO-VISMA,295542,Tadej Pogacar,295991,449,41.46,DS-020,MIT
+men,Men's Tour de France,2024,141,3492,21,time,Tadej Pogacar,UAE TEAM EMIRATES,301136,Jonas Vingegaard Hansen,301513,377,41.75,DS-020,MIT
+men,Men's Tour de France,2025,160,3323,21,time,Tadej Pogacar,UAE TEAM EMIRATES XRG,273632,Jonas Vingegaard Hansen,273896,264,43.72,DS-020,MIT
+men,Men's Tour de France,2026,158,3333,21,time,Tadej Pogacar,UAE TEAM EMIRATES XRG,266186,Remco Evenepoel,266572,386,45.08,DS-020,MIT
+women,Tour de France Femmes,2022,109,1029,8,time,Annemiek Van Vleuten,MOVISTAR TEAM WOMEN,96944,Demi Vollering,97172,228,38.21,DS-020,MIT
+women,Tour de France Femmes,2023,123,956,8,time,Demi Vollering,TEAM SD WORX,91055,Lotte Kopecky,91238,183,37.80,DS-020,MIT
+women,Tour de France Femmes,2024,110,946,8,time,Katarzyna Niewiadoma-Phinney,CANYON//SRAM RACING,88567,Demi Vollering,88571,4,38.45,DS-020,MIT
+women,Tour de France Femmes,2025,124,1169,9,time,Pauline Ferrand Prevot,TEAM VISMA | LEASE A BIKE,107664,Demi Vollering,107886,222,39.09,DS-020,MIT
+women,Tour de France Femmes,2026,115,1175,9,time,Demi Vollering,FDJ UNITED-SUEZ,111291,Katarzyna Niewiadoma-Phinney,111369,78,38.01,DS-020,MIT

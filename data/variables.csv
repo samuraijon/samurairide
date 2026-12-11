@@ -1,0 +1,1094 @@
+table,dataset_id,variable,role,type,rows,non_null,missing_pct,distinct,min,max,join_key,banned_predictors,licence
+bike-change.csv,DT-053,year,key,int,15,15,0.0,15,2012,2026,year,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,models,descriptive,int,15,15,0.0,15,2388,19695,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,model_years,descriptive,int,15,15,0.0,15,2388,19695,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,brake_models,descriptive,int,15,15,0.0,15,1912,15095,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,disc_hydraulic,descriptive,int,15,15,0.0,15,752,8801,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,disc_mechanical,descriptive,int,15,15,0.0,14,169,1225,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,rim,descriptive,int,15,15,0.0,15,683,3055,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,brake_other,descriptive,int,15,15,0.0,15,124,2014,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,disc_hydraulic_pct,outcome,float,15,15,0.0,15,32.9,64.8,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,disc_mechanical_pct,outcome,float,15,15,0.0,12,7.7,11.4,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,rim_pct,outcome,float,15,15,0.0,15,19.8,50.2,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,material_models,descriptive,int,15,15,0.0,15,2388,19695,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,carbon,descriptive,int,15,15,0.0,15,523,5096,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,aluminum,descriptive,int,15,15,0.0,15,1015,6938,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,steel,descriptive,int,15,15,0.0,15,497,5190,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,material_other,descriptive,int,15,15,0.0,15,135,2471,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,carbon_pct,outcome,float,15,15,0.0,15,19.7,35.5,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,aluminum_pct,outcome,float,15,15,0.0,15,35.2,55,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,steel_pct,outcome,float,15,15,0.0,14,15.9,26.4,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,gear_models,descriptive,int,15,15,0.0,15,1943,13802,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,twelve_speed,outcome,int,15,15,0.0,14,0,5495,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,eleven_plus,descriptive,int,15,15,0.0,15,3,7120,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,twelve_speed_pct,outcome,float,15,15,0.0,13,0,46.9,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,eleven_plus_pct,outcome,float,15,15,0.0,15,0.1,54.8,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,wheel_models,descriptive,int,15,15,0.0,15,2139,18139,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,wheel_700,descriptive,int,15,15,0.0,15,1134,12630,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,wheel_650b,descriptive,int,15,15,0.0,15,18,3064,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,wheel_700_pct,outcome,float,15,15,0.0,15,53,69.6,,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,wheel_650b_pct,outcome,float,15,15,0.0,14,0.7,25.1,,,CC BY-SA 4.0 (Bike Book)
+bike-ebike.csv,DT-055,year,key,int,105,105,0.0,15,2012,2026,year,,CC BY-SA 4.0 (Bike Book)
+bike-ebike.csv,DT-055,category,descriptive,text,105,105,0.0,7,,,,,CC BY-SA 4.0 (Bike Book)
+bike-ebike.csv,DT-055,models,descriptive,int,105,105,0.0,98,18,27501,,,CC BY-SA 4.0 (Bike Book)
+bike-ebike.csv,DT-055,ebike_models,descriptive,int,105,105,0.0,64,0,7880,,,CC BY-SA 4.0 (Bike Book)
+bike-ebike.csv,DT-055,share_pct,outcome,float,105,105,0.0,73,0,50.61,,total;all_rows;n,CC BY-SA 4.0 (Bike Book)
+bike-ebike.csv,DT-055,licence,descriptive,text,105,105,0.0,1,,,,,CC BY-SA 4.0 (Bike Book)
+bike-fit.csv,DT-034,category,descriptive,text,139,139,0.0,2,,,,,CC BY-SA 4.0 (Bike Book)
+bike-fit.csv,DT-034,reach_bin_mm,descriptive,int,139,139,0.0,8,340,480,,,CC BY-SA 4.0 (Bike Book)
+bike-fit.csv,DT-034,stack_bin_mm,descriptive,int,139,139,0.0,13,480,720,,,CC BY-SA 4.0 (Bike Book)
+bike-fit.csv,DT-034,size_rows,descriptive,int,139,139,0.0,98,1,3641,,,CC BY-SA 4.0 (Bike Book)
+bike-fit.csv,DT-034,models,descriptive,int,139,139,0.0,97,1,3450,,,CC BY-SA 4.0 (Bike Book)
+bike-fit.csv,DT-034,licence,descriptive,text,139,139,0.0,1,,,,,CC BY-SA 4.0 (Bike Book)
+bike-geometry-all.csv,DT-050,category,descriptive,text,338,338,0.0,6,,,,,CC BY-SA 4.0 (Bike Book)
+bike-geometry-all.csv,DT-050,reach_bin_mm,descriptive,int,338,338,0.0,7,340,460,,,CC BY-SA 4.0 (Bike Book)
+bike-geometry-all.csv,DT-050,stack_bin_mm,descriptive,int,338,338,0.0,12,480,700,,,CC BY-SA 4.0 (Bike Book)
+bike-geometry-all.csv,DT-050,size_rows,descriptive,int,338,338,0.0,182,1,4504,,,CC BY-SA 4.0 (Bike Book)
+bike-geometry-all.csv,DT-050,models,descriptive,int,338,338,0.0,173,1,4187,,,CC BY-SA 4.0 (Bike Book)
+bike-geometry-all.csv,DT-050,licence,descriptive,text,338,338,0.0,1,,,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,brand,descriptive,text,32,32,0.0,3,,,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,series,descriptive,text,32,30,6.2,30,,,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,label,descriptive,text,32,32,0.0,32,,,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,models,descriptive,int,32,32,0.0,31,84,955,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,model_years,descriptive,int,32,32,0.0,32,112,1134,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,median_usd,outcome,int,32,32,0.0,31,499,10348,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,p25_usd,descriptive,int,32,32,0.0,29,396,8199,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,p75_usd,descriptive,int,32,32,0.0,32,600,12699,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,min_usd,descriptive,int,32,32,0.0,29,180,5200,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,max_usd,descriptive,int,32,32,0.0,32,1340,25000,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,first_year,descriptive,int,32,32,0.0,5,2015,2025,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,last_year,descriptive,int,32,32,0.0,1,2026,2026,,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,licence,descriptive,text,32,32,0.0,1,,,,,CC BY-SA 4.0 (Bike Book)
+bike-imports.csv,DT-068,iso3,descriptive,text,36,36,0.0,36,,,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-imports.csv,DT-068,country,key,text,36,36,0.0,36,,,ISO country,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-imports.csv,DT-068,population,descriptive,int,36,36,0.0,36,552747,1438069596,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-imports.csv,DT-068,imports_usd,descriptive,int,36,36,0.0,36,3367727,1251063386,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-imports.csv,DT-068,imports_kg,descriptive,int,36,36,0.0,33,0,35625623,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-imports.csv,DT-068,kg_per_1000_people,descriptive,float,36,36,0.0,33,0,1838,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-imports.csv,DT-068,usd_per_person,descriptive,float,36,36,0.0,36,0.01,43.52,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-industry.csv,DT-041,geo,descriptive,text,33,33,0.0,11,,,,,"Eurostat, free reuse with attribution"
+bike-industry.csv,DT-041,year,key,int,33,33,0.0,3,2021,2023,year,,"Eurostat, free reuse with attribution"
+bike-industry.csv,DT-041,turnover_meur,outcome,float,33,33,0.0,33,105.2,1.1e+04,,,"Eurostat, free reuse with attribution"
+bike-industry.csv,DT-041,value_added_meur,outcome,float,33,31,6.1,31,21.19,2600,,,"Eurostat, free reuse with attribution"
+bike-industry.csv,DT-041,employed,descriptive,int,33,33,0.0,33,270,40000,,,"Eurostat, free reuse with attribution"
+bike-industry.csv,DT-041,enterprises,descriptive,int,33,33,0.0,30,32,2440,,,"Eurostat, free reuse with attribution"
+bike-industry.csv,DT-041,turnover_per_employed_eur,outcome,int,33,33,0.0,33,124721,746222,,,"Eurostat, free reuse with attribution"
+bike-industry.csv,DT-041,source_url,descriptive,text,33,33,0.0,1,,,,,"Eurostat, free reuse with attribution"
+bike-industry.csv,DT-041,licence,descriptive,text,33,33,0.0,1,,,,,"Eurostat, free reuse with attribution"
+bike-price-gap.csv,DT-056,feature,descriptive,text,5,5,0.0,5,,,,,CC BY-SA 4.0 (Bike Book)
+bike-price-gap.csv,DT-056,has_label,descriptive,text,5,5,0.0,5,,,,,CC BY-SA 4.0 (Bike Book)
+bike-price-gap.csv,DT-056,base_label,descriptive,text,5,5,0.0,5,,,,,CC BY-SA 4.0 (Bike Book)
+bike-price-gap.csv,DT-056,cells,descriptive,int,5,5,0.0,5,28,63,,,CC BY-SA 4.0 (Bike Book)
+bike-price-gap.csv,DT-056,has_models,descriptive,int,5,5,0.0,5,2815,10988,,,CC BY-SA 4.0 (Bike Book)
+bike-price-gap.csv,DT-056,base_models,descriptive,int,5,5,0.0,5,2653,10183,,,CC BY-SA 4.0 (Bike Book)
+bike-price-gap.csv,DT-056,median_ratio_pct,outcome,float,5,5,0.0,5,110.2,345.5,,,CC BY-SA 4.0 (Bike Book)
+bike-price-gap.csv,DT-056,p25_ratio_pct,outcome,float,5,5,0.0,5,90.5,281.6,,,CC BY-SA 4.0 (Bike Book)
+bike-price-gap.csv,DT-056,p75_ratio_pct,outcome,float,5,5,0.0,5,166.7,916.9,,,CC BY-SA 4.0 (Bike Book)
+bike-price-index.csv,DT-054,year,key,int,17,17,0.0,17,2010,2026,year,,CC BY-SA 4.0 (Bike Book)
+bike-price-index.csv,DT-054,matched_groups,descriptive,int,17,17,0.0,17,39,337,,,CC BY-SA 4.0 (Bike Book)
+bike-price-index.csv,DT-054,median_change_pct,outcome,float,17,16,5.9,8,-0.8,9.76,,,CC BY-SA 4.0 (Bike Book)
+bike-price-index.csv,DT-054,index,descriptive,float,17,17,0.0,8,100,127.2,,,CC BY-SA 4.0 (Bike Book)
+bike-prices.csv,DT-038,year,key,int,92,92,0.0,17,2010,2026,year,,CC BY-SA 4.0 (Bike Book)
+bike-prices.csv,DT-038,category,descriptive,text,92,92,0.0,6,,,,,CC BY-SA 4.0 (Bike Book)
+bike-prices.csv,DT-038,models,descriptive,int,92,92,0.0,85,11,2619,,,CC BY-SA 4.0 (Bike Book)
+bike-prices.csv,DT-038,median_usd,outcome,int,92,92,0.0,71,329,5500,,,CC BY-SA 4.0 (Bike Book)
+bike-prices.csv,DT-038,p25_usd,descriptive,int,92,92,0.0,70,100,3300,,,CC BY-SA 4.0 (Bike Book)
+bike-prices.csv,DT-038,p75_usd,descriptive,int,92,92,0.0,71,435,8199,,,CC BY-SA 4.0 (Bike Book)
+bike-prices.csv,DT-038,licence,descriptive,text,92,92,0.0,1,,,,,CC BY-SA 4.0 (Bike Book)
+bike-share-launches.csv,DT-069,year,key,int,60,60,0.0,60,1966,2025,year,,CC BY-SA 4.0 (Wikipedia contributors)
+bike-share-launches.csv,DT-069,launched,descriptive,int,60,60,0.0,21,0,63,,,CC BY-SA 4.0 (Wikipedia contributors)
+bike-share-launches.csv,DT-069,closed,descriptive,int,60,60,0.0,10,0,22,,,CC BY-SA 4.0 (Wikipedia contributors)
+bike-share-launches.csv,DT-069,running,descriptive,int,60,60,0.0,22,0,58,,,CC BY-SA 4.0 (Wikipedia contributors)
+bike-share-launches.csv,DT-069,countries,outcome,int,60,60,0.0,17,0,20,,,CC BY-SA 4.0 (Wikipedia contributors)
+bike-trade.csv,DT-067,iso3,descriptive,text,37,37,0.0,37,,,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-trade.csv,DT-067,country,key,text,37,37,0.0,37,,,ISO country,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-trade.csv,DT-067,exports_usd,descriptive,int,37,37,0.0,37,0,2599500152,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-trade.csv,DT-067,imports_usd,descriptive,int,37,37,0.0,37,3367727,1251063386,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-trade.csv,DT-067,balance_usd,descriptive,int,37,37,0.0,37,-1108117772,2371881911,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-trade.csv,DT-067,exports_kg,descriptive,int,37,37,0.0,33,0,484285294,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-trade.csv,DT-067,imports_kg,descriptive,int,37,37,0.0,34,0,35625623,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-trade.csv,DT-067,export_usd_per_kg,descriptive,float,37,32,13.5,32,4.37,82.23,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-trade.csv,DT-067,import_usd_per_kg,descriptive,float,37,33,10.8,32,2.16,83.97,,,"UN Comtrade copyright; official-facts, derived figures only"
+bike-tyres.csv,DT-035,year,key,int,144,144,0.0,27,2000,2026,year,,CC BY-SA 4.0 (Bike Book)
+bike-tyres.csv,DT-035,category,descriptive,text,144,144,0.0,6,,,,,CC BY-SA 4.0 (Bike Book)
+bike-tyres.csv,DT-035,models,descriptive,int,144,144,0.0,123,5,3816,,,CC BY-SA 4.0 (Bike Book)
+bike-tyres.csv,DT-035,median_tyre_mm,outcome,float,144,144,0.0,29,23,61,,,CC BY-SA 4.0 (Bike Book)
+bike-tyres.csv,DT-035,p25_tyre_mm,descriptive,int,144,144,0.0,18,23,57,,,CC BY-SA 4.0 (Bike Book)
+bike-tyres.csv,DT-035,p75_tyre_mm,descriptive,int,144,144,0.0,26,23,64,,,CC BY-SA 4.0 (Bike Book)
+bike-tyres.csv,DT-035,licence,descriptive,text,144,144,0.0,1,,,,,CC BY-SA 4.0 (Bike Book)
+bike-weight-price.csv,DT-052,category,descriptive,text,86,86,0.0,6,,,,,CC BY-SA 4.0 (Bike Book)
+bike-weight-price.csv,DT-052,price_low_usd,outcome,int,86,86,0.0,25,0,12000,,weight;mass,CC BY-SA 4.0 (Bike Book)
+bike-weight-price.csv,DT-052,price_high_usd,outcome,int,86,84,2.3,24,500,12000,,weight;mass,CC BY-SA 4.0 (Bike Book)
+bike-weight-price.csv,DT-052,models,descriptive,int,86,86,0.0,65,3,784,,,CC BY-SA 4.0 (Bike Book)
+bike-weight-price.csv,DT-052,median_weight_kg,outcome,float,86,86,0.0,53,6.6,14.8,,,CC BY-SA 4.0 (Bike Book)
+bike-weight-price.csv,DT-052,p25_weight_kg,outcome,float,86,86,0.0,51,6.3,13.2,,,CC BY-SA 4.0 (Bike Book)
+bike-weight-price.csv,DT-052,p75_weight_kg,outcome,float,86,86,0.0,55,6.9,18.3,,,CC BY-SA 4.0 (Bike Book)
+brand-founding-review.csv,,brand,descriptive,text,337,337,0.0,258,,,,,
+brand-founding-review.csv,,index_country,outcome,text,337,337,0.0,35,,,,,
+brand-founding-review.csv,,qid,descriptive,text,337,129,61.7,129,,,,,
+brand-founding-review.csv,,item_label,descriptive,text,337,129,61.7,50,,,,,
+brand-founding-review.csv,,description,descriptive,text,337,123,63.5,118,,,,,
+brand-founding-review.csv,,item_country,outcome,text,337,78,76.9,23,,,,,
+brand-founding-review.csv,,years_on_item,descriptive,int,337,129,61.7,97,1545,2023,,,
+brand-founding-review.csv,,country_checked,outcome,text,337,337,0.0,2,,,,,
+brand-founding-review.csv,,founded,descriptive,int,337,129,61.7,96,1545,2023,,,
+brand-founding-review.csv,,verdict,descriptive,text,337,337,0.0,2,,,,,
+brand-founding-review.csv,,reason,descriptive,text,337,337,0.0,113,,,,,
+brand-founding.csv,DT-045,brand,descriptive,text,17,17,0.0,17,,,,,CC0 1.0 (Wikidata statements)
+brand-founding.csv,DT-045,founded,descriptive,int,17,17,0.0,14,1889,2008,,,CC0 1.0 (Wikidata statements)
+brand-founding.csv,DT-045,age_2026,descriptive,int,17,17,0.0,14,18,137,,,CC0 1.0 (Wikidata statements)
+brand-founding.csv,DT-045,qid,descriptive,text,17,17,0.0,17,,,,,CC0 1.0 (Wikidata statements)
+brand-founding.csv,DT-045,item_label,descriptive,text,17,17,0.0,17,,,,,CC0 1.0 (Wikidata statements)
+brand-founding.csv,DT-045,source_url,descriptive,text,17,17,0.0,17,,,,,CC0 1.0 (Wikidata statements)
+brand-founding.csv,DT-045,matched_on,descriptive,text,17,17,0.0,1,,,,,CC0 1.0 (Wikidata statements)
+brand-founding.csv,DT-045,index_country,outcome,text,17,17,0.0,9,,,,,CC0 1.0 (Wikidata statements)
+brand-founding.csv,DT-045,country_checked,outcome,text,17,17,0.0,1,,,,,CC0 1.0 (Wikidata statements)
+brand-founding.csv,DT-045,checked,descriptive,text,17,17,0.0,1,,,,,CC0 1.0 (Wikidata statements)
+brand-profiles.csv,DT-022,brand,descriptive,text,298,298,0.0,298,,,,,owner-authored (SRC-010)
+brand-profiles.csv,DT-022,country,key,text,298,297,0.3,35,,,ISO country,,owner-authored (SRC-010)
+brand-profiles.csv,DT-022,founded,descriptive,int,298,40,86.6,29,1876,2024,,,owner-authored (SRC-010)
+brand-profiles.csv,DT-022,age_2026,descriptive,int,298,40,86.6,29,2,150,,,owner-authored (SRC-010)
+brand-profiles.csv,DT-022,owner_group,descriptive,text,298,24,91.9,18,,,,,owner-authored (SRC-010)
+brand-profiles.csv,DT-022,disciplines,descriptive,text,298,297,0.3,23,,,,,owner-authored (SRC-010)
+brand-profiles.csv,DT-022,price_rows,outcome,int,298,298,0.0,3,0,4,,weight;mass,owner-authored (SRC-010)
+brand-profiles.csv,DT-022,team_contracts,descriptive,int,298,298,0.0,4,0,4,,,owner-authored (SRC-010)
+brand-profiles.csv,DT-022,source,descriptive,text,298,298,0.0,1,,,,,owner-authored (SRC-010)
+career-reverse.csv,DT-080,t,descriptive,int,11,11,0.0,11,1,11,,,CC BY 4.0 (inherited from DS-006)
+career-reverse.csv,DT-080,forward_s,descriptive,float,11,11,0.0,10,0.05746,0.5857,,,CC BY 4.0 (inherited from DS-006)
+career-reverse.csv,DT-080,forward_lo,descriptive,float,11,11,0.0,10,0.05472,0.5814,,,CC BY 4.0 (inherited from DS-006)
+career-reverse.csv,DT-080,forward_hi,descriptive,float,11,11,0.0,10,0.0602,0.5899,,,CC BY 4.0 (inherited from DS-006)
+career-reverse.csv,DT-080,forward_at_risk,descriptive,int,11,11,0.0,11,981,51861,,,CC BY 4.0 (inherited from DS-006)
+career-reverse.csv,DT-080,forward_events,descriptive,int,11,11,0.0,11,0,21487,,,CC BY 4.0 (inherited from DS-006)
+career-reverse.csv,DT-080,reverse_s,descriptive,float,11,11,0.0,10,0.08809,0.605,,,CC BY 4.0 (inherited from DS-006)
+career-reverse.csv,DT-080,reverse_lo,descriptive,float,11,11,0.0,10,0.08474,0.6008,,,CC BY 4.0 (inherited from DS-006)
+career-reverse.csv,DT-080,reverse_hi,descriptive,float,11,11,0.0,10,0.09144,0.6092,,,CC BY 4.0 (inherited from DS-006)
+career-reverse.csv,DT-080,reverse_at_risk,descriptive,int,11,11,0.0,11,981,51861,,,CC BY 4.0 (inherited from DS-006)
+career-reverse.csv,DT-080,reverse_events,descriptive,int,11,11,0.0,11,0,20486,,,CC BY 4.0 (inherited from DS-006)
+colour-share.csv,,sex,descriptive,text,194,194,0.0,2,,,,,
+colour-share.csv,,season,key,int,194,194,0.0,17,2010,2026,season,,
+colour-share.csv,,colour,descriptive,text,194,194,0.0,13,,,,,
+colour-share.csv,,teams,descriptive,int,194,194,0.0,4,1,4,,,
+colour-share.csv,,teams_total,descriptive,int,194,194,0.0,14,2,15,,,
+colour-share.csv,,share,outcome,float,194,194,0.0,25,0.0667,0.6667,,total;all_rows;n,
+colour-share.csv,,sourced_teams,descriptive,int,194,194,0.0,4,0,3,,,
+colour-teams.csv,DT-019,sex,descriptive,text,284,284,0.0,2,,,,,owner-authored (SRC-010)
+colour-teams.csv,DT-019,season,key,int,284,284,0.0,17,2010,2026,season,,owner-authored (SRC-010)
+colour-teams.csv,DT-019,team_id,key,text,284,284,0.0,35,,,team id,,owner-authored (SRC-010)
+colour-teams.csv,DT-019,team,key,text,284,284,0.0,35,,,,,owner-authored (SRC-010)
+colour-teams.csv,DT-019,colour,descriptive,text,284,284,0.0,13,,,,,owner-authored (SRC-010)
+colour-teams.csv,DT-019,family,descriptive,text,284,284,0.0,11,,,,,owner-authored (SRC-010)
+colour-teams.csv,DT-019,sourced,descriptive,text,284,284,0.0,2,,,,,owner-authored (SRC-010)
+corpus.csv,DT-003,race_name,key,text,8094,8094,0.0,5000,,,race name (normalised),,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,season,key,int,8094,8094,0.0,7,2017,2023,season,,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,is_stage,descriptive,int,8094,8094,0.0,2,0,1,,,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,distance_km,descriptive,float,8094,8091,0.0,5000,0.423,299,,,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,vertical_gain_m,descriptive,float,8094,8062,0.4,526,10,9070,,,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,lowest_m,descriptive,float,8094,7585,6.3,1021,-145,3196,,,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,highest_m,descriptive,float,8094,8086,0.1,1869,-1,4114,,,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,pct_paved,outcome,float,8094,6379,21.2,751,0,100,,total;all_rows;n,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,pct_unpaved,outcome,float,8094,6379,21.2,151,0,50,,total;all_rows;n,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,pct_cobbles,outcome,float,8094,6379,21.2,108,0,51.3,,total;all_rows;n,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,pct_unknown,outcome,float,8094,6379,21.2,422,0,100,,total;all_rows;n,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,starters,outcome,int,8094,6378,21.2,198,3,200,,,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,finishers,outcome,int,8094,6378,21.2,198,3,200,,starters;ranked_rows,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,winner_time_s,outcome,int,8094,6282,22.4,5000,63,26323,,distance_km;speed_kmh;average_speed,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,geometry_source,descriptive,text,8094,8094,0.0,1,,,,,CC BY 4.0 (inherited from DS-003/DS-004)
+corpus.csv,DT-003,source_id,key,text,8094,8094,0.0,1,,,,,CC BY 4.0 (inherited from DS-003/DS-004)
+course-speed.csv,DT-014,race_name,key,text,5791,5791,0.0,5000,,,race name (normalised),,CC BY 4.0 (inherited from DS-003/DS-004)
+course-speed.csv,DT-014,season,key,int,5791,5791,0.0,7,2017,2023,season,,CC BY 4.0 (inherited from DS-003/DS-004)
+course-speed.csv,DT-014,distance_km,descriptive,float,5791,5791,0.0,4205,40.01,299,,,CC BY 4.0 (inherited from DS-003/DS-004)
+course-speed.csv,DT-014,vertical_gain_m,descriptive,int,5791,5791,0.0,514,10,8410,,,CC BY 4.0 (inherited from DS-003/DS-004)
+course-speed.csv,DT-014,climb_m_per_km,descriptive,float,5791,5791,0.0,2175,0.08,64.2,,,CC BY 4.0 (inherited from DS-003/DS-004)
+course-speed.csv,DT-014,speed_kmh,outcome,float,5791,5791,0.0,1607,22.14,58.71,,distance_km;time_s;winner_time_s;total_seconds,CC BY 4.0 (inherited from DS-003/DS-004)
+course-speed.csv,DT-014,climb_class,descriptive,text,5791,5791,0.0,3,,,,,CC BY 4.0 (inherited from DS-003/DS-004)
+course-speed.csv,DT-014,distance_band,descriptive,text,5791,5791,0.0,8,,,,,CC BY 4.0 (inherited from DS-003/DS-004)
+cycling-casualties.csv,DT-042,age_band,descriptive,text,8,8,0.0,8,,,,,Open Government Licence v3.0
+cycling-casualties.csv,DT-042,fatal,descriptive,int,8,8,0.0,6,6,17,,,Open Government Licence v3.0
+cycling-casualties.csv,DT-042,serious,descriptive,int,8,8,0.0,8,84,667,,,Open Government Licence v3.0
+cycling-casualties.csv,DT-042,slight,descriptive,int,8,8,0.0,8,124,2608,,,Open Government Licence v3.0
+cycling-casualties.csv,DT-042,total,descriptive,int,8,8,0.0,8,215,3266,,,Open Government Licence v3.0
+cycling-casualties.csv,DT-042,male,descriptive,int,8,8,0.0,8,186,2464,,,Open Government Licence v3.0
+cycling-casualties.csv,DT-042,female,descriptive,int,8,8,0.0,8,29,750,,,Open Government Licence v3.0
+cycling-harm.csv,DT-037,year,key,int,22,22,0.0,22,2004,2025,year,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,killed,descriptive,int,22,22,0.0,20,79,148,,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,serious,descriptive,int,22,22,0.0,22,3206,4782,,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,slight,descriptive,int,22,22,0.0,22,10714,16392,,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,all_casualties,outcome,int,22,22,0.0,22,14549,21287,,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,traffic_bn_vehicle_miles,descriptive,float,22,22,0.0,21,2.59,5.3,,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,casualties_per_bn_miles,outcome,float,22,22,0.0,22,3074,6428,,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,ksi_per_bn_miles,descriptive,float,22,22,0.0,22,810,1382,,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,casualties_per_bn_km,outcome,float,22,22,0.0,22,1910,3994,,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,ksi_per_bn_km,descriptive,float,22,22,0.0,22,503.3,858.8,,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,source_url,descriptive,text,22,22,0.0,1,,,,,OGL v3 (DfT)
+cycling-harm.csv,DT-037,licence,descriptive,text,22,22,0.0,1,,,,,OGL v3 (DfT)
+cycling-hour.csv,DT-057,bucket,descriptive,int,24,24,0.0,24,0,23,,,Open Government Licence v3.0
+cycling-hour.csv,DT-057,fatal,descriptive,int,24,24,0.0,9,0,9,,,Open Government Licence v3.0
+cycling-hour.csv,DT-057,serious,descriptive,int,24,24,0.0,23,10,330,,,Open Government Licence v3.0
+cycling-hour.csv,DT-057,slight,descriptive,int,24,24,0.0,24,23,1130,,,Open Government Licence v3.0
+cycling-hour.csv,DT-057,casualties,outcome,int,24,24,0.0,23,38,1421,,,Open Government Licence v3.0
+cycling-hour.csv,DT-057,ksi,descriptive,int,24,24,0.0,23,10,336,,,Open Government Licence v3.0
+cycling-hour.csv,DT-057,ksi_pct,outcome,float,24,24,0.0,24,20.2,41.03,,,Open Government Licence v3.0
+cycling-hour.csv,DT-057,share_pct,outcome,float,24,24,0.0,23,0.25,9.47,,total;all_rows;n,Open Government Licence v3.0
+cycling-junction-vehicle.csv,DT-049,junction_code,descriptive,int,70,70,0.0,10,0,99,,,Open Government Licence v3.0
+cycling-junction-vehicle.csv,DT-049,junction,descriptive,text,70,70,0.0,10,,,,,Open Government Licence v3.0
+cycling-junction-vehicle.csv,DT-049,other_vehicle,descriptive,text,70,70,0.0,7,,,,,Open Government Licence v3.0
+cycling-junction-vehicle.csv,DT-049,fatal,descriptive,int,70,70,0.0,9,0,17,,,Open Government Licence v3.0
+cycling-junction-vehicle.csv,DT-049,serious,descriptive,int,70,70,0.0,34,0,956,,,Open Government Licence v3.0
+cycling-junction-vehicle.csv,DT-049,slight,descriptive,int,70,70,0.0,46,1,3425,,,Open Government Licence v3.0
+cycling-junction-vehicle.csv,DT-049,casualties,outcome,int,70,70,0.0,50,1,4393,,,Open Government Licence v3.0
+cycling-junction-vehicle.csv,DT-049,share_in_junction_pct,outcome,float,70,70,0.0,64,0.24,87.32,,total;all_rows;n,Open Government Licence v3.0
+cycling-junction-vehicle.csv,DT-049,ksi,descriptive,int,70,70,0.0,35,0,968,,,Open Government Licence v3.0
+cycling-junction-vehicle.csv,DT-049,ksi_pct,outcome,float,70,70,0.0,50,0,66.67,,,Open Government Licence v3.0
+cycling-junction.csv,DT-047,junction_code,descriptive,int,10,10,0.0,10,0,99,,,Open Government Licence v3.0
+cycling-junction.csv,DT-047,junction,descriptive,text,10,10,0.0,10,,,,,Open Government Licence v3.0
+cycling-junction.csv,DT-047,fatal,descriptive,int,10,10,0.0,7,0,41,,,Open Government Licence v3.0
+cycling-junction.csv,DT-047,serious,descriptive,int,10,10,0.0,10,29,1262,,,Open Government Licence v3.0
+cycling-junction.csv,DT-047,slight,descriptive,int,10,10,0.0,10,64,4189,,,Open Government Licence v3.0
+cycling-junction.csv,DT-047,casualties,outcome,int,10,10,0.0,10,98,5476,,,Open Government Licence v3.0
+cycling-junction.csv,DT-047,share_pct,outcome,float,10,10,0.0,10,0.65,36.51,,total;all_rows;n,Open Government Licence v3.0
+cycling-junction.csv,DT-047,ksi,descriptive,int,10,10,0.0,10,29,1287,,,Open Government Licence v3.0
+cycling-junction.csv,DT-047,ksi_pct,outcome,float,10,10,0.0,10,9.12,34.69,,,Open Government Licence v3.0
+cycling-month.csv,DT-058,bucket,descriptive,int,12,12,0.0,12,1,12,,,Open Government Licence v3.0
+cycling-month.csv,DT-058,month_name,descriptive,text,12,12,0.0,12,,,,,Open Government Licence v3.0
+cycling-month.csv,DT-058,fatal,descriptive,int,12,12,0.0,8,3,14,,,Open Government Licence v3.0
+cycling-month.csv,DT-058,serious,descriptive,int,12,12,0.0,11,195,401,,,Open Government Licence v3.0
+cycling-month.csv,DT-058,slight,descriptive,int,12,12,0.0,12,695,1302,,,Open Government Licence v3.0
+cycling-month.csv,DT-058,casualties,outcome,int,12,12,0.0,12,897,1711,,,Open Government Licence v3.0
+cycling-month.csv,DT-058,ksi,descriptive,int,12,12,0.0,12,202,409,,,Open Government Licence v3.0
+cycling-month.csv,DT-058,ksi_pct,outcome,float,12,12,0.0,12,21.24,29.08,,,Open Government Licence v3.0
+cycling-month.csv,DT-058,share_pct,outcome,float,12,12,0.0,12,5.98,11.41,,total;all_rows;n,Open Government Licence v3.0
+cycling-other-vehicle.csv,DT-043,other_vehicle,descriptive,text,7,7,0.0,7,,,,,Open Government Licence v3.0
+cycling-other-vehicle.csv,DT-043,fatal,descriptive,int,7,7,0.0,7,1,40,,,Open Government Licence v3.0
+cycling-other-vehicle.csv,DT-043,serious,descriptive,int,7,7,0.0,5,67,2625,,,Open Government Licence v3.0
+cycling-other-vehicle.csv,DT-043,slight,descriptive,int,7,7,0.0,7,137,9086,,,Open Government Licence v3.0
+cycling-other-vehicle.csv,DT-043,total,descriptive,int,7,7,0.0,7,210,11751,,,Open Government Licence v3.0
+cycling-other-vehicle.csv,DT-043,ksi,descriptive,int,7,7,0.0,7,68,2665,,,Open Government Licence v3.0
+cycling-rural.csv,DT-059,bucket,descriptive,text,3,3,0.0,3,,,,,Open Government Licence v3.0
+cycling-rural.csv,DT-059,fatal,descriptive,int,3,3,0.0,3,0,50,,,Open Government Licence v3.0
+cycling-rural.csv,DT-059,serious,descriptive,int,3,3,0.0,3,0,2753,,,Open Government Licence v3.0
+cycling-rural.csv,DT-059,slight,descriptive,int,3,3,0.0,3,0,9722,,,Open Government Licence v3.0
+cycling-rural.csv,DT-059,casualties,outcome,int,3,3,0.0,3,0,12512,,,Open Government Licence v3.0
+cycling-rural.csv,DT-059,ksi,descriptive,int,3,3,0.0,3,0,2790,,,Open Government Licence v3.0
+cycling-rural.csv,DT-059,ksi_pct,outcome,float,3,3,0.0,3,0,37.72,,,Open Government Licence v3.0
+cycling-rural.csv,DT-059,share_pct,outcome,float,3,3,0.0,3,0,83.42,,total;all_rows;n,Open Government Licence v3.0
+cycling-speed-limit.csv,DT-044,speed_limit_mph,outcome,int,6,6,0.0,6,20,70,,distance_km;time_s;winner_time_s;total_seconds,Open Government Licence v3.0
+cycling-speed-limit.csv,DT-044,fatal,descriptive,int,6,6,0.0,5,2,32,,,Open Government Licence v3.0
+cycling-speed-limit.csv,DT-044,serious,descriptive,int,6,6,0.0,6,19,2144,,,Open Government Licence v3.0
+cycling-speed-limit.csv,DT-044,slight,descriptive,int,6,6,0.0,6,30,6746,,,Open Government Licence v3.0
+cycling-speed-limit.csv,DT-044,total,descriptive,int,6,6,0.0,6,51,8922,,,Open Government Licence v3.0
+cycling-speed-limit.csv,DT-044,ksi,descriptive,int,6,6,0.0,6,21,2176,,,Open Government Licence v3.0
+deal-survival.csv,,years_running,descriptive,float,15,15,0.0,15,0,18,,,
+deal-survival.csv,,at_risk,descriptive,int,15,15,0.0,14,2,102,,,
+deal-survival.csv,,events,descriptive,int,15,15,0.0,7,0,22,,,
+deal-survival.csv,,censored,descriptive,int,15,15,0.0,7,0,11,,,
+deal-survival.csv,,survival,outcome,float,15,15,0.0,15,0.0532,1,,,
+deal-survival.csv,,ci_low,descriptive,float,15,15,0.0,15,0,1,,,
+deal-survival.csv,,ci_high,descriptive,float,15,15,0.0,15,0.1419,1,,,
+decade-speed.csv,DT-025,tour,descriptive,text,36,36,0.0,3,,,,,CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)
+decade-speed.csv,DT-025,decade,descriptive,int,36,36,0.0,13,1900,2020,,,CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)
+decade-speed.csv,DT-025,decade_label,descriptive,text,36,36,0.0,13,,,,,CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)
+decade-speed.csv,DT-025,n,descriptive,int,36,36,0.0,9,1,10,,,CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)
+decade-speed.csv,DT-025,p10,descriptive,float,36,36,0.0,36,22.35,40.66,,,CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)
+decade-speed.csv,DT-025,p25,descriptive,float,36,36,0.0,36,23.37,41.33,,,CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)
+decade-speed.csv,DT-025,median,outcome,float,36,36,0.0,35,24.48,41.82,,,CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)
+decade-speed.csv,DT-025,p75,descriptive,float,36,36,0.0,35,25.58,42.64,,,CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)
+decade-speed.csv,DT-025,p90,descriptive,float,36,36,0.0,36,25.64,43.62,,,CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)
+early-win.csv,DT-062,group,descriptive,text,4,4,0.0,4,,,,,CC BY 4.0 (inherited)
+early-win.csv,DT-062,riders,descriptive,int,4,4,0.0,4,18,44327,,,CC BY 4.0 (inherited)
+early-win.csv,DT-062,median_career_years,outcome,int,4,4,0.0,3,1,7,,,CC BY 4.0 (inherited)
+early-win.csv,DT-062,p25_career_years,descriptive,int,4,4,0.0,3,1,4,,,CC BY 4.0 (inherited)
+early-win.csv,DT-062,p75_career_years,descriptive,int,4,4,0.0,4,2,10,,,CC BY 4.0 (inherited)
+early-win.csv,DT-062,share_5plus_pct,outcome,float,4,4,0.0,4,5.6,72.7,,total;all_rows;n,CC BY 4.0 (inherited)
+early-win.csv,DT-062,still_active_2020_pct,outcome,float,4,4,0.0,4,14.7,50,,,CC BY 4.0 (inherited)
+edition-dates.csv,DT-018,race_name,key,text,6394,6394,0.0,5000,,,race name (normalised),,CC BY 4.0 (inherited from DS-003)
+edition-dates.csv,DT-018,first_date,descriptive,text,6394,6394,0.0,1820,,,,,CC BY 4.0 (inherited from DS-003)
+edition-dates.csv,DT-018,last_date,descriptive,text,6394,6394,0.0,1820,,,,,CC BY 4.0 (inherited from DS-003)
+edition-dates.csv,DT-018,result_rows,descriptive,int,6394,6394,0.0,199,1,200,,,CC BY 4.0 (inherited from DS-003)
+eurovelo-routes.csv,DT-029,route,descriptive,text,17,17,0.0,17,,,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-routes.csv,DT-029,name,key,text,17,17,0.0,17,,,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-routes.csv,DT-029,relations,descriptive,int,17,17,0.0,16,12,148,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-routes.csv,DT-029,ways,descriptive,int,17,17,0.0,17,1848,27093,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-routes.csv,DT-029,points,descriptive,int,17,17,0.0,17,17979,324996,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-routes.csv,DT-029,km,descriptive,float,17,17,0.0,17,550.4,9682,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-routes.csv,DT-029,km_drawn,descriptive,float,17,17,0.0,17,528.3,9304,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-routes.csv,DT-029,min_lat,descriptive,float,17,17,0.0,17,34.64,53.89,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-routes.csv,DT-029,max_lat,descriptive,float,17,17,0.0,17,45.83,70.48,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-routes.csv,DT-029,min_lon,descriptive,float,17,17,0.0,17,-10.39,19.97,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-routes.csv,DT-029,max_lon,descriptive,float,17,17,0.0,17,5.32,37.62,,,ODbL 1.0 (inherited from SRC-018)
+eurovelo-status.csv,DT-036,route,descriptive,int,17,17,0.0,17,1,19,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,name,key,text,17,17,0.0,17,,,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,length_km,descriptive,int,17,17,0.0,17,1145,11217,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,partial_no_signs_pct,outcome,int,17,17,0.0,12,0,41,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,partial_with_signs_pct,outcome,int,17,17,0.0,12,0,37,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,developed_no_signs_pct,outcome,int,17,17,0.0,12,0,38,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,developed_with_signs_pct,outcome,int,17,17,0.0,16,0,96,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,certified_pct,outcome,int,17,17,0.0,3,0,62,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,developed_pct,outcome,int,17,17,0.0,15,38,100,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,unclassified_pct,outcome,int,17,17,0.0,11,0,15,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,source_url,descriptive,text,17,17,0.0,1,,,,,"ECF report, facts cited"
+eurovelo-status.csv,DT-036,licence,descriptive,text,17,17,0.0,1,,,,,"ECF report, facts cited"
+eurovelo-terrain.csv,DT-033,route,descriptive,text,17,17,0.0,17,,,,,"free use with attribution (SRTM, GMTED2010 and national models, via Mapzen Terrain Tiles)"
+eurovelo-terrain.csv,DT-033,km,descriptive,float,17,17,0.0,17,550.4,9682,,,"free use with attribution (SRTM, GMTED2010 and national models, via Mapzen Terrain Tiles)"
+eurovelo-terrain.csv,DT-033,samples,descriptive,int,17,17,0.0,17,1449,24719,,,"free use with attribution (SRTM, GMTED2010 and national models, via Mapzen Terrain Tiles)"
+eurovelo-terrain.csv,DT-033,ascent_m,descriptive,int,17,17,0.0,17,2499,76051,,,"free use with attribution (SRTM, GMTED2010 and national models, via Mapzen Terrain Tiles)"
+eurovelo-terrain.csv,DT-033,descent_m,descriptive,int,17,17,0.0,17,2683,75995,,,"free use with attribution (SRTM, GMTED2010 and national models, via Mapzen Terrain Tiles)"
+eurovelo-terrain.csv,DT-033,min_m,descriptive,int,17,17,0.0,4,0,82,,,"free use with attribution (SRTM, GMTED2010 and national models, via Mapzen Terrain Tiles)"
+eurovelo-terrain.csv,DT-033,max_m,descriptive,int,17,17,0.0,17,154,2598,,,"free use with attribution (SRTM, GMTED2010 and national models, via Mapzen Terrain Tiles)"
+eurovelo-terrain.csv,DT-033,ascent_per_km,descriptive,float,17,17,0.0,14,1.1,9.5,,,"free use with attribution (SRTM, GMTED2010 and national models, via Mapzen Terrain Tiles)"
+femmes-prizes.csv,DT-073,rank,descriptive,int,7,7,0.0,7,1,7,,,"ASO copyright; official facts (figures cited, PDF not republished)"
+femmes-prizes.csv,DT-073,key,descriptive,text,7,7,0.0,7,,,,,"ASO copyright; official facts (figures cited, PDF not republished)"
+femmes-prizes.csv,DT-073,category,descriptive,text,7,7,0.0,7,,,,,"ASO copyright; official facts (figures cited, PDF not republished)"
+femmes-prizes.csv,DT-073,eur,outcome,int,7,7,0.0,7,6500,118300,,,"ASO copyright; official facts (figures cited, PDF not republished)"
+femmes-prizes.csv,DT-073,share,outcome,float,7,7,0.0,7,2.51,45.6,,total;all_rows;n,"ASO copyright; official facts (figures cited, PDF not republished)"
+giro-women-prizes-2024.csv,DT-077,rank,descriptive,int,14,14,0.0,14,1,14,,,"RCS copyright; official facts (figures cited, PDF not republished)"
+giro-women-prizes-2024.csv,DT-077,key,descriptive,text,14,14,0.0,14,,,,,"RCS copyright; official facts (figures cited, PDF not republished)"
+giro-women-prizes-2024.csv,DT-077,category,descriptive,text,14,14,0.0,14,,,,,"RCS copyright; official facts (figures cited, PDF not republished)"
+giro-women-prizes-2024.csv,DT-077,eur,outcome,int,14,14,0.0,10,1225,100000,,,"RCS copyright; official facts (figures cited, PDF not republished)"
+giro-women-prizes-2024.csv,DT-077,share,outcome,float,14,14,0.0,10,0.49,40,,total;all_rows;n,"RCS copyright; official facts (figures cited, PDF not republished)"
+giro-women-prizes.csv,DT-075,rank,descriptive,int,14,14,0.0,14,1,14,,,"RCS copyright; official facts (figures cited, PDF not republished)"
+giro-women-prizes.csv,DT-075,key,descriptive,text,14,14,0.0,14,,,,,"RCS copyright; official facts (figures cited, PDF not republished)"
+giro-women-prizes.csv,DT-075,category,descriptive,text,14,14,0.0,14,,,,,"RCS copyright; official facts (figures cited, PDF not republished)"
+giro-women-prizes.csv,DT-075,eur,outcome,int,14,14,0.0,10,1225,100000,,,"RCS copyright; official facts (figures cited, PDF not republished)"
+giro-women-prizes.csv,DT-075,share,outcome,float,14,14,0.0,10,0.49,40,,total;all_rows;n,"RCS copyright; official facts (figures cited, PDF not republished)"
+gradient-speed.csv,DT-027,race_name,key,text,5791,5791,0.0,5000,,,race name (normalised),,
+gradient-speed.csv,DT-027,season,key,int,5791,5791,0.0,7,2017,2023,season,,
+gradient-speed.csv,DT-027,route_id,key,text,5791,5791,0.0,5000,,,,,
+gradient-speed.csv,DT-027,match,descriptive,text,5791,5791,0.0,1,,,,,
+gradient-speed.csv,DT-027,distance_km,descriptive,float,5791,5791,0.0,4205,40.01,299,,,
+gradient-speed.csv,DT-027,speed_kmh,outcome,float,5791,5791,0.0,1607,22.14,58.71,,distance_km;time_s;winner_time_s;total_seconds,
+gradient-speed.csv,DT-027,course_climb_per_km,descriptive,float,5791,5791,0.0,2175,0.08,64.2,,,
+gradient-speed.csv,DT-027,gp_distance_km,descriptive,float,5791,5791,0.0,5000,11.45,299,,,
+gradient-speed.csv,DT-027,gp_ascent_m,descriptive,float,5791,5791,0.0,5000,0,5788,,,
+gradient-speed.csv,DT-027,gp_climb_per_km,descriptive,float,5791,5791,0.0,327,0,51.4,,,
+gradient-speed.csv,DT-027,share_ge6,outcome,float,5791,5791,0.0,1597,0,0.3946,,total;all_rows;n,
+gradient-speed.csv,DT-027,share_ge8,outcome,float,5791,5791,0.0,1001,0,0.2911,,total;all_rows;n,
+gradient-speed.csv,DT-027,steepest_1km_pct,outcome,float,5791,5791,0.0,828,0,28.1,,,
+gradient-speed.csv,DT-027,steepest_5km_pct,outcome,float,5791,5791,0.0,1038,0,15.61,,,
+gradient-speed.csv,DT-027,climb_class,descriptive,text,5791,5791,0.0,3,,,,,
+grand-tour-prizes.csv,DT-071,race,descriptive,text,3,3,0.0,3,,,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tour-prizes.csv,DT-071,edition,key,text,3,3,0.0,3,,,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tour-prizes.csv,DT-071,core_eur,outcome,int,3,3,0.0,3,867510,2281250,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tour-prizes.csv,DT-071,special_eur,outcome,int,3,3,0.0,3,0,768950,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tour-prizes.csv,DT-071,total_eur,outcome,int,3,3,0.0,3,1115775,2305250,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tour-prizes.csv,DT-071,winner_eur,outcome,int,3,3,0.0,3,150000,500000,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tour-prizes.csv,DT-071,stage_win_eur,outcome,int,3,3,0.0,2,11000,11010,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tour-prizes.csv,DT-071,stages,descriptive,int,3,3,0.0,1,21,21,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tour-prizes.csv,DT-071,special_share,outcome,int,3,3,0.0,3,0,47,,total;all_rows;n,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tour-prizes.csv,DT-071,total_per_stage,descriptive,int,3,3,0.0,3,53132,109774,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tours.csv,DT-024,tour,descriptive,text,188,188,0.0,2,,,,,CC BY-SA 4.0 (inherited from SRC-015)
+grand-tours.csv,DT-024,year,key,int,188,188,0.0,111,1909,2025,year,,CC BY-SA 4.0 (inherited from SRC-015)
+grand-tours.csv,DT-024,winner,descriptive,text,188,188,0.0,123,,,,,CC BY-SA 4.0 (inherited from SRC-015)
+grand-tours.csv,DT-024,nationality,descriptive,text,188,187,0.5,22,,,,,CC BY-SA 4.0 (inherited from SRC-015)
+grand-tours.csv,DT-024,team,key,text,188,172,8.5,102,,,,,CC BY-SA 4.0 (inherited from SRC-015)
+grand-tours.csv,DT-024,distance_km,descriptive,float,188,188,0.0,181,2440,4409,,,CC BY-SA 4.0 (inherited from SRC-015)
+grand-tours.csv,DT-024,time_h,descriptive,float,188,188,0.0,186,64.77,168.8,,,CC BY-SA 4.0 (inherited from SRC-015)
+grand-tours.csv,DT-024,time_raw,descriptive,text,188,188,0.0,186,,,,,CC BY-SA 4.0 (inherited from SRC-015)
+grand-tours.csv,DT-024,speed_kmh,outcome,float,188,188,0.0,187,21.68,42.6,,distance_km;time_s;winner_time_s;total_seconds,CC BY-SA 4.0 (inherited from SRC-015)
+grand-tours.csv,DT-024,article_url,descriptive,text,188,188,0.0,188,,,,,CC BY-SA 4.0 (inherited from SRC-015)
+grand-tours.csv,DT-024,parse_note,descriptive,text,188,7,96.3,2,,,,,CC BY-SA 4.0 (inherited from SRC-015)
+home-wins-by-class.csv,DT-010,classification,descriptive,text,28,28,0.0,28,,,,,CC BY 4.0 (inherited from DS-006)
+home-wins-by-class.csv,DT-010,label,descriptive,text,28,28,0.0,28,,,,,CC BY 4.0 (inherited from DS-006)
+home-wins-by-class.csv,DT-010,race_years,descriptive,int,28,28,0.0,28,1,1352,,,CC BY 4.0 (inherited from DS-006)
+home-wins-by-class.csv,DT-010,home_wins,descriptive,int,28,28,0.0,22,0,580,,,CC BY 4.0 (inherited from DS-006)
+home-wins-by-class.csv,DT-010,home_share,outcome,float,28,28,0.0,23,0,0.5063,,total;all_rows;n,CC BY 4.0 (inherited from DS-006)
+home-wins-by-class.csv,DT-010,ci_low,descriptive,float,28,28,0.0,25,0,0.4769,,,CC BY 4.0 (inherited from DS-006)
+home-wins-by-class.csv,DT-010,ci_high,descriptive,float,28,28,0.0,27,0.1155,0.7935,,,CC BY 4.0 (inherited from DS-006)
+image-credits.csv,,slug,key,text,9,9,0.0,9,,,,,
+image-credits.csv,,file,descriptive,text,9,9,0.0,8,,,,,
+image-credits.csv,,artist,descriptive,empty,9,0,100.0,0,,,,,
+image-credits.csv,,licence,descriptive,text,9,9,0.0,3,,,,,
+image-credits.csv,,source_page,descriptive,text,9,9,0.0,8,,,,,
+image-credits.csv,,width,descriptive,int,9,9,0.0,6,1429,1600,,,
+image-credits.csv,,height,descriptive,int,9,9,0.0,3,1067,1100,,,
+image-credits.csv,,bytes,descriptive,int,9,9,0.0,8,160293,432997,,,
+image-credits.csv,,sha1,descriptive,text,9,9,0.0,8,,,,,
+kit-atlas.csv,DT-032,team,key,text,307,307,0.0,251,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,season,key,int,307,165,46.3,39,1955,2027,season,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,colour,descriptive,text,307,307,0.0,176,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,share,outcome,float,307,307,0.0,178,0.333,1,,total;all_rows;n,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,colour2,descriptive,text,307,292,4.9,146,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,family,descriptive,text,307,307,0.0,13,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,colour_source,descriptive,text,307,307,0.0,2,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,kit_file,descriptive,text,307,205,33.2,205,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,licence,descriptive,text,307,307,0.0,4,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,file_url,descriptive,text,307,307,0.0,307,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,confidence,descriptive,text,307,307,0.0,3,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,manufacturer,descriptive,text,307,66,78.5,34,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,country,key,text,307,145,52.8,53,,,ISO country,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,sex,descriptive,text,307,158,48.5,2,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,level,descriptive,text,307,158,48.5,4,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,team_page,descriptive,text,307,158,48.5,141,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-atlas.csv,DT-032,name_parts,descriptive,text,307,1,99.7,1,,,,,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+kit-brand-sets.csv,,set,descriptive,text,18,18,0.0,3,,,,,
+kit-brand-sets.csv,,brand,descriptive,text,18,18,0.0,16,,,,,
+kit-brands.csv,,brand,descriptive,text,298,298,0.0,298,,,,,
+kit-brands.csv,,country,key,text,298,298,0.0,36,,,ISO country,,
+kit-brands.csv,,tag,descriptive,text,298,121,59.4,42,,,,,
+kit-brands.csv,,disciplines,descriptive,text,298,297,0.3,23,,,,,
+kit-brands.csv,,founded,descriptive,int,298,40,86.6,29,1876,2024,,,
+kit-census-raw.csv,,team,key,text,457,457,0.0,419,,,,,
+kit-census-raw.csv,,season,key,int,457,269,41.1,38,1955,2027,season,,
+kit-census-raw.csv,,colour,descriptive,text,457,457,0.0,197,,,,,
+kit-census-raw.csv,,share,outcome,float,457,457,0.0,250,0.333,1,,total;all_rows;n,
+kit-census-raw.csv,,colour2,descriptive,text,457,442,3.3,192,,,,,
+kit-census-raw.csv,,family,descriptive,text,457,457,0.0,13,,,,,
+kit-census-raw.csv,,colour_source,descriptive,text,457,457,0.0,2,,,,,
+kit-census-raw.csv,,kit_file,descriptive,text,457,355,22.3,355,,,,,
+kit-census-raw.csv,,licence,descriptive,text,457,457,0.0,4,,,,,
+kit-census-raw.csv,,file_url,descriptive,text,457,457,0.0,457,,,,,
+kit-census-raw.csv,,confidence,descriptive,text,457,457,0.0,3,,,,,
+kit-census-raw.csv,,manufacturer,descriptive,text,457,66,85.6,34,,,,,
+kit-census-raw.csv,,country,key,text,457,145,68.3,53,,,ISO country,,
+kit-census-raw.csv,,sex,descriptive,text,457,158,65.4,2,,,,,
+kit-census-raw.csv,,level,descriptive,text,457,158,65.4,4,,,,,
+kit-census-raw.csv,,team_page,descriptive,text,457,158,65.4,141,,,,,
+kit-census-raw.csv,,name_parts,descriptive,text,457,1,99.8,1,,,,,
+kit-colour-families.csv,,family,descriptive,text,12,12,0.0,12,,,,,
+kit-colour-families.csv,,hex,descriptive,text,12,12,0.0,12,,,,,
+kit-colours-national.csv,,file,descriptive,text,100,100,0.0,100,,,,,
+kit-colours-national.csv,,licence,descriptive,text,100,100,0.0,6,,,,,
+kit-colours-national.csv,,artist,descriptive,text,100,100,0.0,38,,,,,
+kit-colours-national.csv,,graphic_date,descriptive,text,100,99,1.0,73,,,,,
+kit-colours-national.csv,,c1,descriptive,text,100,100,0.0,61,,,,,
+kit-colours-national.csv,,s1,descriptive,float,100,100,0.0,85,0.067,1,,,
+kit-colours-national.csv,,c2,descriptive,text,100,99,1.0,40,,,,,
+kit-colours-national.csv,,s2,descriptive,float,100,99,1.0,64,0.022,0.435,,,
+kit-colours-national.csv,,c3,descriptive,text,100,99,1.0,74,,,,,
+kit-colours-national.csv,,s3,descriptive,float,100,99,1.0,68,0.005,0.275,,,
+kit-colours-national.csv,,px,descriptive,int,100,100,0.0,62,943,16189,,,
+kit-colours-national.csv,,source_page,descriptive,text,100,100,0.0,100,,,,,
+kit-colours.csv,,file,descriptive,text,103,103,0.0,103,,,,,
+kit-colours.csv,,licence,descriptive,text,103,103,0.0,6,,,,,
+kit-colours.csv,,artist,descriptive,text,103,103,0.0,38,,,,,
+kit-colours.csv,,graphic_date,descriptive,text,103,102,1.0,73,,,,,
+kit-colours.csv,,c1,descriptive,text,103,103,0.0,63,,,,,
+kit-colours.csv,,s1,descriptive,float,103,103,0.0,88,0.067,1,,,
+kit-colours.csv,,c2,descriptive,text,103,102,1.0,43,,,,,
+kit-colours.csv,,s2,descriptive,float,103,102,1.0,66,0.022,0.435,,,
+kit-colours.csv,,c3,descriptive,text,103,102,1.0,75,,,,,
+kit-colours.csv,,s3,descriptive,float,103,102,1.0,68,0.005,0.275,,,
+kit-colours.csv,,px,descriptive,int,103,103,0.0,65,943,18407,,,
+kit-colours.csv,,source_page,descriptive,text,103,103,0.0,103,,,,,
+kit-deals.csv,,team_id,key,text,70,70,0.0,24,,,team id,,
+kit-deals.csv,,team,key,text,70,70,0.0,24,,,,,
+kit-deals.csv,,lineage_note,descriptive,text,70,70,0.0,24,,,,,
+kit-deals.csv,,brand,descriptive,text,70,70,0.0,36,,,,,
+kit-deals.csv,,start_year,descriptive,float,70,70,0.0,22,2003,2027,,,
+kit-deals.csv,,end_year,descriptive,float,70,70,0.0,17,2012,2027,,,
+kit-deals.csv,,source_key,descriptive,text,70,70,0.0,60,,,,,
+kit-deals.csv,,flag,descriptive,int,70,10,85.7,2,1,2,,,
+kit-discipline-legend.csv,,code,descriptive,text,8,8,0.0,8,,,,,
+kit-discipline-legend.csv,,label,descriptive,text,8,8,0.0,8,,,,,
+kit-images.csv,,local_path,descriptive,text,6,6,0.0,6,,,,,
+kit-images.csv,,commons_title,descriptive,text,6,6,0.0,6,,,,,
+kit-images.csv,,sha1,descriptive,text,6,6,0.0,6,,,,,
+kit-images.csv,,width,descriptive,int,6,6,0.0,6,300,2174,,,
+kit-images.csv,,height,descriptive,int,6,6,0.0,6,299,3074,,,
+kit-images.csv,,mime,descriptive,text,6,6,0.0,1,,,,,
+kit-images.csv,,bytes,descriptive,int,6,6,0.0,6,22246,1412521,,,
+kit-images.csv,,saved,descriptive,text,6,6,0.0,2,,,,,
+kit-images.csv,,licence,descriptive,text,6,6,0.0,1,,,,,
+kit-images.csv,,artist,descriptive,text,6,6,0.0,2,,,,,
+kit-images.csv,,description,descriptive,text,6,6,0.0,6,,,,,
+kit-images.csv,,retrieved,descriptive,text,6,6,0.0,1,,,,,
+kit-index-manifest-2.csv,,file,descriptive,text,13,13,0.0,13,,,,,
+kit-index-manifest-2.csv,,sha256,descriptive,text,13,13,0.0,13,,,,,
+kit-index-manifest-2.csv,,rows,descriptive,int,13,13,0.0,12,8,54,,,
+kit-index-manifest.csv,,file,descriptive,text,9,9,0.0,9,,,,,
+kit-index-manifest.csv,,sha256,descriptive,text,9,9,0.0,9,,,,,
+kit-index-manifest.csv,,rows,descriptive,int,9,9,0.0,9,7,298,,,
+kit-listed.csv,,company,descriptive,text,7,7,0.0,7,,,,,
+kit-listed.csv,,ticker,descriptive,text,7,7,0.0,7,,,,,
+kit-listed.csv,,exchange,descriptive,text,7,7,0.0,7,,,,,
+kit-listed.csv,,quote,descriptive,text,7,7,0.0,7,,,,,
+kit-listed.csv,,brands,descriptive,text,7,7,0.0,7,,,,,
+kit-milestones.csv,,year,key,int,15,15,0.0,13,2006,2027,year,,
+kit-milestones.csv,,kind,descriptive,text,15,15,0.0,2,,,,,
+kit-milestones.csv,,event,descriptive,text,15,15,0.0,15,,,,,
+kit-milestones.csv,,source_key,descriptive,text,15,15,0.0,15,,,,,
+kit-national-deals.csv,,country,key,text,14,14,0.0,11,,,ISO country,,
+kit-national-deals.csv,,brand,descriptive,text,14,14,0.0,9,,,,,
+kit-national-deals.csv,,start_year,descriptive,int,14,14,0.0,7,1994,2026,,,
+kit-national-deals.csv,,end_year,descriptive,int,14,14,0.0,5,2024,2029,,,
+kit-national-deals.csv,,source_key,descriptive,text,14,14,0.0,12,,,,,
+kit-national-deals.csv,,flag,descriptive,int,14,5,64.3,1,1,1,,,
+kit-owners.csv,,group,descriptive,text,19,19,0.0,19,,,,,
+kit-owners.csv,,note,descriptive,text,19,19,0.0,16,,,,,
+kit-owners.csv,,brands,descriptive,text,19,18,5.3,18,,,,,
+kit-palettes.csv,,local_path,descriptive,text,48,48,0.0,6,,,,,
+kit-palettes.csv,,rank,descriptive,int,48,48,0.0,8,1,8,,,
+kit-palettes.csv,,hex,descriptive,text,48,48,0.0,48,,,,,
+kit-palettes.csv,,share,outcome,float,48,48,0.0,48,0.0189,0.2218,,total;all_rows;n,
+kit-palettes.csv,,sat,descriptive,float,48,48,0.0,45,0.036,0.887,,,
+kit-palettes.csv,,light,descriptive,float,48,48,0.0,45,0.075,0.88,,,
+kit-price-pairs.csv,,category,descriptive,text,8,8,0.0,8,,,,,
+kit-price-pairs.csv,,premium_brand,descriptive,text,8,8,0.0,8,,,,,
+kit-price-pairs.csv,,premium_price,outcome,float,8,8,0.0,8,25,549,,,
+kit-price-pairs.csv,,value_brand,descriptive,text,8,8,0.0,8,,,,,
+kit-price-pairs.csv,,value_price,outcome,float,8,8,0.0,8,9.99,200,,,
+kit-price-pairs.csv,,multiple,descriptive,float,8,8,0.0,7,1.91,3.88,,,
+kit-prices.csv,,brand,descriptive,text,8,8,0.0,3,,,,,
+kit-prices.csv,,product,descriptive,text,8,8,0.0,8,,,,,
+kit-prices.csv,,year,key,int,8,8,0.0,6,2013,2026,year,,
+kit-prices.csv,,price_gbp,outcome,int,8,8,0.0,8,55,175,,weight;mass,
+kit-prices.csv,,source_key,descriptive,text,8,8,0.0,7,,,,,
+kit-profile-facets.csv,,key,descriptive,text,9,9,0.0,9,,,,,
+kit-profile-facets.csv,,label,descriptive,text,9,9,0.0,9,,,,,
+kit-regions.csv,,region,descriptive,text,35,35,0.0,6,,,,,
+kit-regions.csv,,country,key,text,35,35,0.0,35,,,ISO country,,
+kit-santic-prices.csv,,product,descriptive,text,19,19,0.0,10,,,,,
+kit-santic-prices.csv,,full_price,outcome,float,19,19,0.0,12,29.99,180,,,
+kit-santic-prices.csv,,sale_price,outcome,float,19,19,0.0,15,20.99,145,,,
+kit-santic-prices.csv,,discount_pct,outcome,float,19,19,0.0,14,18.8,62.7,,,
+kit-shops.csv,,brand,descriptive,text,14,14,0.0,14,,,,,
+kit-shops.csv,,url,descriptive,text,14,14,0.0,14,,,,,
+kit-shops.csv,,mode,descriptive,text,14,14,0.0,2,,,,,
+kit-shops.csv,,currency,descriptive,text,14,14,0.0,5,,,,,
+kit-shops.csv,,products,descriptive,int,14,14,0.0,13,244,3231,,,
+kit-shops.csv,,j_min,descriptive,int,14,14,0.0,12,30,756,,,
+kit-shops.csv,,j_q1,descriptive,float,14,14,0.0,14,8.8,160.5,,,
+kit-shops.csv,,j_med,descriptive,float,14,14,0.0,14,22,187.3,,,
+kit-shops.csv,,j_q3,descriptive,float,14,14,0.0,13,43.9,187.3,,,
+kit-shops.csv,,j_max,descriptive,float,14,14,0.0,14,79.1,205.4,,,
+kit-shops.csv,,bb_min,descriptive,float,14,14,0.0,14,110,439.3,,,
+kit-shops.csv,,bb_q1,descriptive,int,14,14,0.0,11,7,330,,,
+kit-shops.csv,,bb_med,descriptive,float,14,14,0.0,13,22,240,,,
+kit-shops.csv,,bb_q3,descriptive,float,14,14,0.0,12,84.8,285,,,
+kit-shops.csv,,bb_max,descriptive,float,14,14,0.0,13,102.9,290,,,
+kit-shops.csv,,read_date,descriptive,float,14,14,0.0,13,127.1,300,,,
+kit-supplier-country.csv,DT-065,country,key,text,12,12,0.0,12,,,ISO country,,owner-authored (SRC-010)
+kit-supplier-country.csv,DT-065,suppliers,descriptive,int,12,12,0.0,4,1,8,,,owner-authored (SRC-010)
+kit-supplier-country.csv,DT-065,teams,descriptive,int,12,12,0.0,5,1,13,,,owner-authored (SRC-010)
+kit-supplier-country.csv,DT-065,supplier_share_pct,outcome,float,12,12,0.0,4,4.17,33.33,,total;all_rows;n,owner-authored (SRC-010)
+kit-supplier-country.csv,DT-065,team_share_pct,outcome,float,12,12,0.0,5,2.86,37.14,,total;all_rows;n,owner-authored (SRC-010)
+kit-tag-legend.csv,,code,descriptive,text,15,15,0.0,15,,,,,
+kit-tag-legend.csv,,label,descriptive,text,15,15,0.0,15,,,,,
+kit-team-colours.csv,,team_id,key,text,72,72,0.0,21,,,team id,,
+kit-team-colours.csv,,team,key,text,72,72,0.0,21,,,,,
+kit-team-colours.csv,,start_year,descriptive,int,72,72,0.0,17,2010,2026,,,
+kit-team-colours.csv,,end_year,descriptive,int,72,72,0.0,16,2011,2026,,,
+kit-team-colours.csv,,colour,descriptive,text,72,72,0.0,13,,,,,
+kit-team-colours.csv,,source_key,descriptive,text,72,47,34.7,44,,,,,
+kit-team-suppliers.csv,,team,key,text,40,40,0.0,35,,,,,
+kit-team-suppliers.csv,,supplier,descriptive,text,40,40,0.0,24,,,,,
+kit-team-suppliers.csv,,tier,descriptive,text,40,40,0.0,6,,,,,
+kit-teams.csv,,team_id,key,text,44,44,0.0,39,,,team id,,
+kit-teams.csv,,team,key,text,44,44,0.0,39,,,,,
+kit-teams.csv,,supplier,descriptive,text,44,36,18.2,22,,,,,
+kit-teams.csv,,tier,descriptive,text,44,44,0.0,5,,,,,
+kit-teams.csv,,years_text,descriptive,text,44,44,0.0,20,,,,,
+kit-teams.csv,,source_key,descriptive,text,44,36,18.2,32,,,,,
+kit-teams.csv,,supplier_status,descriptive,text,44,44,0.0,2,,,,,
+kit-verify.csv,,brand,descriptive,text,54,54,0.0,54,,,,,
+kit-verify.csv,,status,descriptive,text,54,54,0.0,3,,,,,
+kit-verify.csv,,own_url,descriptive,text,54,12,77.8,12,,,,,
+kit-verify.csv,,independent_url,descriptive,text,54,43,20.4,42,,,,,
+kit-verify.csv,,note,descriptive,text,54,13,75.9,12,,,,,
+kit-women-colours.csv,,team_id,key,text,49,49,0.0,14,,,team id,,
+kit-women-colours.csv,,team,key,text,49,49,0.0,14,,,,,
+kit-women-colours.csv,,start_year,descriptive,int,49,49,0.0,11,2016,2026,,,
+kit-women-colours.csv,,end_year,descriptive,int,49,49,0.0,11,2016,2026,,,
+kit-women-colours.csv,,colour,descriptive,text,49,49,0.0,10,,,,,
+kit-women-colours.csv,,source_key,descriptive,text,49,32,34.7,25,,,,,
+kit-women-deals.csv,,team_id,key,text,32,32,0.0,14,,,team id,,
+kit-women-deals.csv,,team,key,text,32,32,0.0,14,,,,,
+kit-women-deals.csv,,lineage_note,descriptive,text,32,32,0.0,14,,,,,
+kit-women-deals.csv,,brand,descriptive,text,32,32,0.0,24,,,,,
+kit-women-deals.csv,,start_year,descriptive,float,32,32,0.0,14,2014,2026,,,
+kit-women-deals.csv,,end_year,descriptive,float,32,32,0.0,10,2017,2027,,,
+kit-women-deals.csv,,source_key,descriptive,text,32,32,0.0,27,,,,,
+kit-women-deals.csv,,flag,descriptive,int,32,6,81.2,1,1,1,,,
+letour-editions.csv,DT-086,gender,key,text,118,118,0.0,2,,,,,MIT
+letour-editions.csv,DT-086,label,descriptive,text,118,118,0.0,2,,,,,MIT
+letour-editions.csv,DT-086,year,key,int,118,118,0.0,113,1903,2026,year,,MIT
+letour-editions.csv,DT-086,finishers,outcome,int,118,118,0.0,86,3,174,,starters;ranked_rows,MIT
+letour-editions.csv,DT-086,distance_km,descriptive,int,118,111,5.9,107,946,5745,,,MIT
+letour-editions.csv,DT-086,stages,descriptive,int,118,118,0.0,21,0,32,,,MIT
+letour-editions.csv,DT-086,result_type,descriptive,text,118,111,5.9,3,,,,,MIT
+letour-editions.csv,DT-086,winner,descriptive,text,118,111,5.9,68,,,,,MIT
+letour-editions.csv,DT-086,winner_team,descriptive,text,118,111,5.9,71,,,,,MIT
+letour-editions.csv,DT-086,winner_seconds,outcome,int,118,111,5.9,104,0,859465,,distance_km;speed_kmh;average_speed,MIT
+letour-editions.csv,DT-086,runner_up,descriptive,text,118,118,0.0,86,,,,,MIT
+letour-editions.csv,DT-086,runner_up_seconds,outcome,int,118,118,0.0,111,0,864410,,distance_km;speed_kmh;average_speed,MIT
+letour-editions.csv,DT-086,margin_seconds,outcome,int,118,111,5.9,99,0,10761,,distance_km;speed_kmh;average_speed,MIT
+letour-editions.csv,DT-086,speed_kmh,outcome,float,118,103,12.7,98,23.97,45.08,,distance_km;time_s;winner_time_s;total_seconds,MIT
+letour-editions.csv,DT-086,source_id,key,text,118,118,0.0,1,,,,,MIT
+letour-editions.csv,DT-086,licence,descriptive,text,118,118,0.0,1,,,,,MIT
+letour-validation.csv,DT-087,check,descriptive,text,204,204,0.0,204,,,,,MIT (dataset) and CC BY-SA 4.0 (DT-001 comparison)
+letour-validation.csv,DT-087,kind,descriptive,text,204,204,0.0,2,,,,,MIT (dataset) and CC BY-SA 4.0 (DT-001 comparison)
+letour-validation.csv,DT-087,expected,descriptive,float,204,204,0.0,199,0,8.595e+05,,,MIT (dataset) and CC BY-SA 4.0 (DT-001 comparison)
+letour-validation.csv,DT-087,actual,descriptive,int,204,204,0.0,199,0,859465,,,MIT (dataset) and CC BY-SA 4.0 (DT-001 comparison)
+letour-validation.csv,DT-087,pass,descriptive,text,204,204,0.0,3,,,,,MIT (dataset) and CC BY-SA 4.0 (DT-001 comparison)
+letour-validation.csv,DT-087,note,descriptive,text,204,23,88.7,8,,,,,MIT (dataset) and CC BY-SA 4.0 (DT-001 comparison)
+monument-nations.csv,DT-079,decade,descriptive,int,11,11,0.0,11,1900,2000,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,decade_label,descriptive,text,11,11,0.0,11,,,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,editions,descriptive,int,11,11,0.0,7,18,50,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,placings,descriptive,int,11,11,0.0,11,167,500,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,with_nationality,descriptive,int,11,11,0.0,11,117,499,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,nations,descriptive,int,11,11,0.0,9,5,28,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,be,descriptive,int,11,11,0.0,10,27,268,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,it,descriptive,int,11,11,0.0,11,0,169,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,fr,descriptive,int,11,11,0.0,11,12,97,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,nl,descriptive,int,11,11,0.0,10,0,70,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,ch,descriptive,int,11,11,0.0,8,0,34,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,other,descriptive,int,11,11,0.0,9,1,193,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,be_pct,outcome,float,11,11,0.0,11,14,80.4,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,it_pct,outcome,float,11,11,0.0,11,0,34.8,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,fr_pct,outcome,float,11,11,0.0,11,2.4,71.8,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,nl_pct,outcome,float,11,11,0.0,10,0,14.8,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,ch_pct,outcome,float,11,11,0.0,11,0,7,,,CC BY-SA 4.0 (inherited from SRC-014)
+monument-nations.csv,DT-079,other_pct,outcome,float,11,11,0.0,11,0.3,38.7,,,CC BY-SA 4.0 (inherited from SRC-014)
+ngram-cycling.csv,DT-048,term,descriptive,text,840,840,0.0,7,,,,,CC BY 3.0 Unported
+ngram-cycling.csv,DT-048,year,key,int,840,840,0.0,120,1900,2019,year,,CC BY 3.0 Unported
+ngram-cycling.csv,DT-048,per_million,descriptive,float,840,840,0.0,799,0.0113,12.04,,,CC BY 3.0 Unported
+pageviews.csv,DT-039,month,descriptive,text,213,213,0.0,71,,,,,CC0 (Wikimedia pageview data)
+pageviews.csv,DT-039,article,descriptive,text,213,213,0.0,3,,,,,CC0 (Wikimedia pageview data)
+pageviews.csv,DT-039,views,descriptive,int,213,213,0.0,212,1692,449915,,,CC0 (Wikimedia pageview data)
+pageviews.csv,DT-039,source_url,descriptive,text,213,213,0.0,1,,,,,CC0 (Wikimedia pageview data)
+pageviews.csv,DT-039,licence,descriptive,text,213,213,0.0,1,,,,,CC0 (Wikimedia pageview data)
+peloton-age.csv,DT-061,season,key,int,11,11,0.0,11,2010,2020,season,,CC BY 4.0 (inherited)
+peloton-age.csv,DT-061,ranked_rows,outcome,int,11,11,0.0,11,157391,388771,,all_rows;rows,CC BY 4.0 (inherited)
+peloton-age.csv,DT-061,ages_used,descriptive,int,11,11,0.0,11,157315,388464,,,CC BY 4.0 (inherited)
+peloton-age.csv,DT-061,ages_excluded,descriptive,int,11,11,0.0,10,22,929,,,CC BY 4.0 (inherited)
+peloton-age.csv,DT-061,coverage_pct,outcome,float,11,11,0.0,3,99.8,100,,,CC BY 4.0 (inherited)
+peloton-age.csv,DT-061,median_age,outcome,int,11,11,0.0,2,24,25,,,CC BY 4.0 (inherited)
+peloton-age.csv,DT-061,p25_age,descriptive,int,11,11,0.0,2,21,22,,,CC BY 4.0 (inherited)
+peloton-age.csv,DT-061,p75_age,descriptive,int,11,11,0.0,2,28,29,,,CC BY 4.0 (inherited)
+peloton-age.csv,DT-061,mean_age,outcome,float,11,11,0.0,10,24.89,25.98,,,CC BY 4.0 (inherited)
+pre2010-top10.csv,DT-020,race,descriptive,text,4868,4868,0.0,8,,,,,CC BY-SA 4.0 (Wikipedia edition articles)
+pre2010-top10.csv,DT-020,year,key,int,4868,4868,0.0,110,1900,2009,year,,CC BY-SA 4.0 (Wikipedia edition articles)
+pre2010-top10.csv,DT-020,gender,key,text,4868,4868,0.0,2,,,,,CC BY-SA 4.0 (Wikipedia edition articles)
+pre2010-top10.csv,DT-020,rank,descriptive,int,4868,4868,0.0,10,1,10,,,CC BY-SA 4.0 (Wikipedia edition articles)
+pre2010-top10.csv,DT-020,rider,key,text,4868,4868,0.0,1747,,,rider name,,CC BY-SA 4.0 (Wikipedia edition articles)
+pre2010-top10.csv,DT-020,nationality,descriptive,text,4868,4292,11.8,42,,,,,CC BY-SA 4.0 (Wikipedia edition articles)
+pre2010-top10.csv,DT-020,team,key,text,4868,2395,50.8,406,,,,,CC BY-SA 4.0 (Wikipedia edition articles)
+pre2010-top10.csv,DT-020,time,descriptive,text,4868,2808,42.3,1043,,,,,CC BY-SA 4.0 (Wikipedia edition articles)
+pre2010-top10.csv,DT-020,source_url,descriptive,text,4868,4868,0.0,513,,,,,CC BY-SA 4.0 (Wikipedia edition articles)
+pre2010-top10.csv,DT-020,fetched_at,descriptive,text,4868,4868,0.0,1,,,,,CC BY-SA 4.0 (Wikipedia edition articles)
+pre2010-top10.csv,DT-020,coverage_rows,descriptive,int,4868,4868,0.0,8,3,11,,,CC BY-SA 4.0 (Wikipedia edition articles)
+prize-per-km.csv,DT-078,race,descriptive,text,7,7,0.0,3,,,,,ASO and RCS copyright; derived figures
+prize-per-km.csv,DT-078,year,key,int,7,7,0.0,4,2014,2025,year,,ASO and RCS copyright; derived figures
+prize-per-km.csv,DT-078,total_eur,outcome,int,7,7,0.0,7,1115775,2305250,,,ASO and RCS copyright; derived figures
+prize-per-km.csv,DT-078,distance_km,descriptive,float,7,7,0.0,7,3167,3446,,,ASO and RCS copyright; derived figures
+prize-per-km.csv,DT-078,eur_per_km,outcome,float,7,7,0.0,7,340.4,698.2,,,ASO and RCS copyright; derived figures
+prize-per-km.csv,DT-078,distance_basis,descriptive,text,7,7,0.0,2,,,,,ASO and RCS copyright; derived figures
+prize-series.csv,DT-072,race,descriptive,text,7,7,0.0,3,,,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+prize-series.csv,DT-072,year,key,int,7,7,0.0,4,2014,2025,year,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+prize-series.csv,DT-072,total_eur,outcome,int,7,7,0.0,7,1115775,2305250,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+prize-series.csv,DT-072,special_eur,outcome,int,7,7,0.0,5,0,768950,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+prize-series.csv,DT-072,file,descriptive,text,7,7,0.0,7,,,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+race-days.csv,DT-064,season,key,int,7,7,0.0,7,2017,2023,season,,CC BY 4.0 (inherited)
+race-days.csv,DT-064,one_day,descriptive,int,7,7,0.0,7,208,530,,,CC BY 4.0 (inherited)
+race-days.csv,DT-064,stage_race,descriptive,int,7,7,0.0,7,416,1093,,,CC BY 4.0 (inherited)
+race-days.csv,DT-064,total,descriptive,int,7,7,0.0,7,624,1623,,,CC BY 4.0 (inherited)
+race-days.csv,DT-064,stage_share_pct,outcome,float,7,7,0.0,7,66.7,72.4,,total;all_rows;n,CC BY 4.0 (inherited)
+race-embedding.csv,DT-084,race,descriptive,text,621,621,0.0,621,,,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+race-embedding.csv,DT-084,editions,descriptive,int,621,621,0.0,4,4,7,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+race-embedding.csv,DT-084,x,descriptive,float,621,621,0.0,612,-3.323,4.027,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+race-embedding.csv,DT-084,y,descriptive,float,621,621,0.0,615,-3.017,4.843,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+race-weather.csv,DT-046,race_name,key,text,1655,1655,0.0,1655,,,race name (normalised),,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,race_group,descriptive,text,1655,1655,0.0,835,,,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,season,key,int,1655,1655,0.0,7,2017,2023,season,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,date,key,date,1655,1655,0.0,877,2017-01-06,2023-10-15,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,month,descriptive,int,1655,1655,0.0,11,1,11,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,lat,descriptive,float,1655,1655,0.0,1431,-41.47,65.63,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,lon,descriptive,float,1655,1655,0.0,1455,-116.5,176.8,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,distance_km,descriptive,float,1655,1655,0.0,1276,0.584,299,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,winner_time_s,outcome,int,1655,1655,0.0,1544,63,26323,,distance_km;speed_kmh;average_speed,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,speed_kmh,outcome,float,1655,1655,0.0,1035,22.14,57.97,,distance_km;time_s;winner_time_s;total_seconds,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,race_median_kmh,outcome,float,1655,1655,0.0,662,22.14,57.81,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,speed_delta_pct,outcome,float,1655,1655,0.0,683,-41.24,25,,distance_km;time_s;winner_time_s;total_seconds,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,editions_in_group,descriptive,int,1655,1655,0.0,7,1,7,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,temp_c,descriptive,float,1655,1655,0.0,275,-4.5,33,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,rain_mm,descriptive,float,1655,1655,0.0,177,0,118.2,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,wind_kmh,descriptive,float,1655,1655,0.0,292,4.9,50,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,wind_dir_deg,descriptive,int,1655,1655,0.0,358,0,360,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+race-weather.csv,DT-046,grid_elevation_m,descriptive,int,1655,1655,0.0,536,-2,2940,,,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+refresh-queue.csv,,id,key,text,21,21,0.0,21,,,,,
+refresh-queue.csv,,name,key,text,21,21,0.0,21,,,,,
+refresh-queue.csv,,class,descriptive,text,21,21,0.0,3,,,,,
+refresh-queue.csv,,refresh_grade,descriptive,text,21,21,0.0,4,,,,,
+refresh-queue.csv,,last_verified,descriptive,text,21,21,0.0,1,,,,,
+refresh-queue.csv,,interval_days,descriptive,int,21,13,38.1,3,31,366,,,
+refresh-queue.csv,,next_due,descriptive,date,21,13,38.1,3,2027-01-08,2027-12-09,,,
+refresh-queue.csv,,days_left,descriptive,int,21,13,38.1,3,31,366,,,
+refresh-queue.csv,,state,descriptive,text,21,21,0.0,2,,,,,
+refresh-queue.csv,,url,descriptive,text,21,21,0.0,19,,,,,
+rider-careers.csv,DT-011,rider_id,key,text,51861,51861,0.0,5000,,,,,CC BY 4.0 (inherited)
+rider-careers.csv,DT-011,fullname,descriptive,text,51861,51861,0.0,5000,,,,,CC BY 4.0 (inherited)
+rider-careers.csv,DT-011,country,key,text,51861,51861,0.0,186,,,ISO country,,CC BY 4.0 (inherited)
+rider-careers.csv,DT-011,gender,key,text,51861,51861,0.0,2,,,,,CC BY 4.0 (inherited)
+rider-careers.csv,DT-011,first_year,descriptive,int,51861,51861,0.0,11,2010,2020,,,CC BY 4.0 (inherited)
+rider-careers.csv,DT-011,last_year,descriptive,int,51861,51861,0.0,11,2010,2020,,,CC BY 4.0 (inherited)
+rider-careers.csv,DT-011,years_seen,descriptive,int,51861,51861,0.0,11,1,11,,,CC BY 4.0 (inherited)
+rider-careers.csv,DT-011,race_years,descriptive,int,51861,51861,0.0,263,1,303,,,CC BY 4.0 (inherited)
+rider-careers.csv,DT-011,placements,descriptive,int,51861,51861,0.0,1306,1,2474,,,CC BY 4.0 (inherited)
+rider-careers.csv,DT-011,duration_years,descriptive,int,51861,51861,0.0,11,1,11,,,CC BY 4.0 (inherited)
+rider-careers.csv,DT-011,censored,descriptive,int,51861,51861,0.0,2,0,1,,,CC BY 4.0 (inherited)
+rider-power.csv,DT-040,duration_s,descriptive,int,5,5,0.0,5,5,3600,,,CC0 (GoldenCheetah OpenData)
+rider-power.csv,DT-040,duration_label,descriptive,text,5,5,0.0,5,,,,,CC0 (GoldenCheetah OpenData)
+rider-power.csv,DT-040,athletes,descriptive,int,5,5,0.0,4,612,626,,,CC0 (GoldenCheetah OpenData)
+rider-power.csv,DT-040,median_wkg,outcome,float,5,5,0.0,5,3.26,12.44,,,CC0 (GoldenCheetah OpenData)
+rider-power.csv,DT-040,p10_wkg,descriptive,float,5,5,0.0,5,2.23,7.2,,,CC0 (GoldenCheetah OpenData)
+rider-power.csv,DT-040,p90_wkg,descriptive,float,5,5,0.0,5,4.42,19.22,,,CC0 (GoldenCheetah OpenData)
+rider-power.csv,DT-040,source_url,descriptive,text,5,5,0.0,1,,,,,CC0 (GoldenCheetah OpenData)
+rider-power.csv,DT-040,licence,descriptive,text,5,5,0.0,1,,,,,CC0 (GoldenCheetah OpenData)
+rider-wins.csv,DT-060,season,key,int,11,11,0.0,11,2010,2020,season,,CC BY 4.0 (inherited)
+rider-wins.csv,DT-060,ranked_riders,descriptive,int,11,11,0.0,11,9649,15344,,,CC BY 4.0 (inherited)
+rider-wins.csv,DT-060,riders_won,descriptive,int,11,11,0.0,11,986,2183,,,CC BY 4.0 (inherited)
+rider-wins.csv,DT-060,share_pct,outcome,float,11,11,0.0,11,10.22,14.23,,total;all_rows;n,CC BY 4.0 (inherited)
+rider-wins.csv,DT-060,wins_total,descriptive,int,11,11,0.0,11,18560,34269,,,CC BY 4.0 (inherited)
+riders-per-million.csv,DT-066,country_code,outcome,text,108,108,0.0,108,,,,,CC BY 4.0 (inherited: UCI deposit + World Bank)
+riders-per-million.csv,DT-066,country,key,text,108,108,0.0,108,,,ISO country,,CC BY 4.0 (inherited: UCI deposit + World Bank)
+riders-per-million.csv,DT-066,iso3,descriptive,text,108,108,0.0,108,,,,,CC BY 4.0 (inherited: UCI deposit + World Bank)
+riders-per-million.csv,DT-066,population,descriptive,int,108,108,0.0,108,64107,1407745000,,,CC BY 4.0 (inherited: UCI deposit + World Bank)
+riders-per-million.csv,DT-066,riders_2019,descriptive,int,108,108,0.0,89,2,1194,,,CC BY 4.0 (inherited: UCI deposit + World Bank)
+riders-per-million.csv,DT-066,riders_per_million,descriptive,float,108,108,0.0,103,0.05,452.4,,,CC BY 4.0 (inherited: UCI deposit + World Bank)
+riders-per-million.csv,DT-066,riders_window,descriptive,int,108,108,0.0,99,14,4322,,,CC BY 4.0 (inherited: UCI deposit + World Bank)
+riders-per-million.csv,DT-066,window_per_million,descriptive,float,108,108,0.0,106,0.29,920.3,,,CC BY 4.0 (inherited: UCI deposit + World Bank)
+route-census.csv,DT-016,route_id,key,text,8092,8092,0.0,5000,,,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,file,descriptive,text,8092,8092,0.0,5000,,,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,season,key,int,8092,8092,0.0,7,2017,2023,season,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,n_points,descriptive,int,8092,8092,0.0,5000,10,29697,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,distance_km,descriptive,float,8092,8092,0.0,5000,0.521,305.8,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,ascent_m,descriptive,float,8092,8092,0.0,3346,0,8027,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,centroid_lat,descriptive,float,8092,8092,0.0,5000,-42.97,70.8,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,centroid_lon,descriptive,float,8092,8092,0.0,5000,-123.1,176.9,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,min_lat,descriptive,float,8092,8092,0.0,5000,-43.14,70.43,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,max_lat,descriptive,float,8092,8092,0.0,5000,-42.7,71.17,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,min_lon,descriptive,float,8092,8092,0.0,5000,-123.1,176.8,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,max_lon,descriptive,float,8092,8092,0.0,5000,-123.1,176.9,,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,geometry_source,descriptive,text,8092,8092,0.0,1,,,,,CC BY 4.0 (inherited from DS-005)
+route-density.csv,DT-021,cell_lat,descriptive,float,63064,63064,0.0,1743,-43.15,71.15,,,CC BY 4.0 (inherited from DS-005)
+route-density.csv,DT-021,cell_lon,descriptive,float,63064,63064,0.0,3164,-123.1,176.9,,,CC BY 4.0 (inherited from DS-005)
+route-density.csv,DT-021,routes,descriptive,int,63064,63064,0.0,54,1,65,,,CC BY 4.0 (inherited from DS-005)
+route-density.csv,DT-021,km,descriptive,float,63064,63064,0.0,1702,0.6,1050,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,route_id,key,text,8092,8092,0.0,5000,,,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,distance_km,descriptive,float,8092,8092,0.0,5000,0.521,305.8,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,min_m,descriptive,float,8092,8092,0.0,2212,-143,3198,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,max_m,descriptive,float,8092,8092,0.0,4256,-1,4112,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,ascent_m,descriptive,float,8092,8092,0.0,5000,0,4945,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p00_m,descriptive,float,8092,8092,0.0,1293,-131,3238,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p01_m,descriptive,float,8092,8092,0.0,3328,-128,3236,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p02_m,descriptive,float,8092,8092,0.0,3384,-118.6,3243,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p03_m,descriptive,float,8092,8092,0.0,3473,-107,3302,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p04_m,descriptive,float,8092,8092,0.0,3514,-94.1,3520,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p05_m,descriptive,float,8092,8092,0.0,3489,-89.1,3782,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p06_m,descriptive,float,8092,8092,0.0,3549,-95.1,4073,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p07_m,descriptive,float,8092,8092,0.0,3535,-100.4,3887,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p08_m,descriptive,float,8092,8092,0.0,3616,-108.2,3786,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p09_m,descriptive,float,8092,8092,0.0,3591,-115.6,3754,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p10_m,descriptive,float,8092,8092,0.0,3643,-134,3678,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p11_m,descriptive,float,8092,8092,0.0,3689,-143,3694,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p12_m,descriptive,float,8092,8092,0.0,3680,-136.5,3681,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p13_m,descriptive,float,8092,8092,0.0,3671,-99,3616,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p14_m,descriptive,float,8092,8092,0.0,3740,-50.2,3771,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p15_m,descriptive,float,8092,8092,0.0,3706,-6,3762,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p16_m,descriptive,float,8092,8092,0.0,3780,-6.7,3825,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p17_m,descriptive,float,8092,8092,0.0,3737,-8,3762,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p18_m,descriptive,float,8092,8092,0.0,3723,-10,3764,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p19_m,descriptive,float,8092,8092,0.0,3757,-5.1,3776,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p20_m,descriptive,float,8092,8092,0.0,3720,-4,3695,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p21_m,descriptive,float,8092,8092,0.0,3745,-10,3779,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p22_m,descriptive,float,8092,8092,0.0,3765,-19,3824,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p23_m,descriptive,float,8092,8092,0.0,3740,-6,3792,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p24_m,descriptive,float,8092,8092,0.0,3778,-5,3723,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p25_m,descriptive,float,8092,8092,0.0,3744,-7.6,3812,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p26_m,descriptive,float,8092,8092,0.0,3706,-15.9,3685,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p27_m,descriptive,float,8092,8092,0.0,3743,-22,3678,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p28_m,descriptive,float,8092,8092,0.0,3761,-12.7,3676,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p29_m,descriptive,float,8092,8092,0.0,3690,-18,3642,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p30_m,descriptive,float,8092,8092,0.0,3750,-12.7,3592,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p31_m,descriptive,float,8092,8092,0.0,3745,-15.8,3542,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p32_m,descriptive,float,8092,8092,0.0,3692,-17.1,3552,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p33_m,descriptive,float,8092,8092,0.0,3726,-16,3630,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p34_m,descriptive,float,8092,8092,0.0,3771,-12.7,3714,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p35_m,descriptive,float,8092,8092,0.0,3731,-15.8,3802,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p36_m,descriptive,float,8092,8092,0.0,3697,-52,3882,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p37_m,descriptive,float,8092,8092,0.0,3694,-16,3982,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p38_m,descriptive,float,8092,8092,0.0,3618,-12.7,4044,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p39_m,descriptive,float,8092,8092,0.0,1575,-20,4112,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p00_n,descriptive,float,8092,8092,0.0,3730,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p01_n,descriptive,float,8092,8092,0.0,4193,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p02_n,descriptive,float,8092,8092,0.0,4358,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p03_n,descriptive,float,8092,8092,0.0,4434,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p04_n,descriptive,float,8092,8092,0.0,4496,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p05_n,descriptive,float,8092,8092,0.0,4486,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p06_n,descriptive,float,8092,8092,0.0,4521,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p07_n,descriptive,float,8092,8092,0.0,4601,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p08_n,descriptive,float,8092,8092,0.0,4629,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p09_n,descriptive,float,8092,8092,0.0,4690,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p10_n,descriptive,float,8092,8092,0.0,4591,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p11_n,descriptive,float,8092,8092,0.0,4679,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p12_n,descriptive,float,8092,8092,0.0,4707,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p13_n,descriptive,float,8092,8092,0.0,4731,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p14_n,descriptive,float,8092,8092,0.0,4686,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p15_n,descriptive,float,8092,8092,0.0,4774,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p16_n,descriptive,float,8092,8092,0.0,4743,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p17_n,descriptive,float,8092,8092,0.0,4726,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p18_n,descriptive,float,8092,8092,0.0,4777,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p19_n,descriptive,float,8092,8092,0.0,4738,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p20_n,descriptive,float,8092,8092,0.0,4755,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p21_n,descriptive,float,8092,8092,0.0,4779,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p22_n,descriptive,float,8092,8092,0.0,4811,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p23_n,descriptive,float,8092,8092,0.0,4738,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p24_n,descriptive,float,8092,8092,0.0,4830,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p25_n,descriptive,float,8092,8092,0.0,4797,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p26_n,descriptive,float,8092,8092,0.0,4749,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p27_n,descriptive,float,8092,8092,0.0,4748,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p28_n,descriptive,float,8092,8092,0.0,4682,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p29_n,descriptive,float,8092,8092,0.0,4750,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p30_n,descriptive,float,8092,8092,0.0,4766,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p31_n,descriptive,float,8092,8092,0.0,4738,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p32_n,descriptive,float,8092,8092,0.0,4762,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p33_n,descriptive,float,8092,8092,0.0,4740,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p34_n,descriptive,float,8092,8092,0.0,4672,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p35_n,descriptive,float,8092,8092,0.0,4674,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p36_n,descriptive,float,8092,8092,0.0,4639,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p37_n,descriptive,float,8092,8092,0.0,4616,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p38_n,descriptive,float,8092,8092,0.0,4525,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-elevation-profiles.csv,DT-081,p39_n,descriptive,float,8092,8092,0.0,3886,0,1,,,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,route_id,key,text,8092,8092,0.0,5000,,,,,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,file,descriptive,text,8092,8092,0.0,5000,,,,,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,n_points,descriptive,int,8092,8092,0.0,5000,10,29697,,,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,distance_km,descriptive,float,8092,8092,0.0,5000,0.521,305.8,,,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,ascent_m,descriptive,float,8092,8092,0.0,3346,0,8027,,,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,drawn_vertices,descriptive,int,8092,8092,0.0,206,2,290,,,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,tolerance_deg,descriptive,float,8092,8092,0.0,1,0.002,0.002,,,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,median_dev_km,outcome,float,8092,8092,0.0,637,0,0.1632,,,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,max_dev_km,descriptive,float,8092,8092,0.0,753,0.0062,0.2226,,,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,tolerance_pass,descriptive,text,8092,8092,0.0,1,,,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,route_id,key,text,203,203,0.0,203,,,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,file,descriptive,text,203,203,0.0,203,,,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,n_points,descriptive,int,203,203,0.0,200,74,19140,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,distance_km,descriptive,float,203,203,0.0,202,0.68,243.4,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,ascent_m,descriptive,float,203,203,0.0,197,0,4087,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,min_lat,descriptive,float,203,203,0.0,198,-41.42,70.43,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,max_lat,descriptive,float,203,203,0.0,200,-41.15,71,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,min_lon,descriptive,float,203,203,0.0,198,-117.9,139.8,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,max_lon,descriptive,float,203,203,0.0,198,-117.6,139.8,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,geometry_source,descriptive,text,203,203,0.0,1,,,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,drawn_vertices,descriptive,int,203,203,0.0,163,4,586,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,median_dev_km,outcome,float,203,203,0.0,65,0.0028,0.0215,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,max_dev_km,descriptive,float,203,203,0.0,45,0.0224,0.0445,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,tolerance_pass,descriptive,text,203,203,0.0,1,,,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,compact_vertices,descriptive,int,203,203,0.0,103,40,252,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,compact_median_dev_km,outcome,float,203,203,0.0,127,0,0.0362,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,compact_max_dev_km,descriptive,float,203,203,0.0,103,0.0014,0.2054,,,CC BY 4.0 (inherited from DS-005)
+route-geometry.csv,DT-012,compact_tolerance_pass,descriptive,text,203,203,0.0,1,,,,,CC BY 4.0 (inherited from DS-005)
+route-gradient.csv,DT-026,route_id,key,text,8092,8092,0.0,5000,,,,,
+route-gradient.csv,DT-026,file,descriptive,text,8092,8092,0.0,5000,,,,,
+route-gradient.csv,DT-026,season,key,int,8092,8092,0.0,7,2017,2023,season,,
+route-gradient.csv,DT-026,n_points,descriptive,int,8092,8092,0.0,5000,10,29697,,,
+route-gradient.csv,DT-026,ele_points,descriptive,int,8092,8092,0.0,5000,10,29697,,,
+route-gradient.csv,DT-026,ele_coverage,descriptive,int,8092,8092,0.0,1,1,1,,,
+route-gradient.csv,DT-026,distance_km,descriptive,float,8092,8080,0.1,5000,1.22,305.8,,,
+route-gradient.csv,DT-026,ascent_m,descriptive,float,8092,8080,0.1,5000,0,7586,,,
+route-gradient.csv,DT-026,descent_m,descriptive,float,8092,8080,0.1,5000,0,7318,,,
+route-gradient.csv,DT-026,climb_per_km,descriptive,float,8092,8080,0.1,385,0,103.4,,,
+route-gradient.csv,DT-026,max_ele_m,descriptive,float,8092,8080,0.1,3800,-1,4113,,,
+route-gradient.csv,DT-026,share_ge4,outcome,float,8092,8080,0.1,2592,0,0.9945,,total;all_rows;n,
+route-gradient.csv,DT-026,share_ge6,outcome,float,8092,8080,0.1,1779,0,0.948,,total;all_rows;n,
+route-gradient.csv,DT-026,share_ge8,outcome,float,8092,8080,0.1,1121,0,0.7988,,total;all_rows;n,
+route-gradient.csv,DT-026,share_ge10,outcome,float,8092,8080,0.1,670,0,0.5372,,total;all_rows;n,
+route-gradient.csv,DT-026,steepest_1km_pct,outcome,float,8092,8080,0.1,878,0,28.1,,,
+route-gradient.csv,DT-026,steepest_5km_pct,outcome,float,8092,8080,0.1,1065,0,15.61,,,
+route-gradient.csv,DT-026,steepest_5km_at_km,descriptive,float,8092,8080,0.1,1791,0,271.8,,,
+route-gradient.csv,DT-026,status,descriptive,text,8092,8092,0.0,2,,,,,
+route-profile-pcs.csv,DT-083,route_id,key,text,8092,8092,0.0,5000,,,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+route-profile-pcs.csv,DT-083,race,descriptive,text,8092,8092,0.0,3712,,,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+route-profile-pcs.csv,DT-083,pc1,descriptive,float,8092,8092,0.0,5000,-2.556,3.301,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+route-profile-pcs.csv,DT-083,pc2,descriptive,float,8092,8092,0.0,5000,-2.969,3.371,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+route-profile-pcs.csv,DT-083,pc3,descriptive,float,8092,8092,0.0,5000,-3.155,4.136,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+route-profile-pcs.csv,DT-083,pc4,descriptive,float,8092,8092,0.0,5000,-3.982,3.836,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+route-profile-pcs.csv,DT-083,cluster,descriptive,int,8092,8092,0.0,5,1,5,,,CC BY 4.0 (inherited from DS-005 and DS-004)
+route-profiles.csv,DT-013,route_id,key,text,203,203,0.0,203,,,,,CC BY 4.0 (inherited from DS-005)
+route-profiles.csv,DT-013,file,descriptive,text,203,203,0.0,203,,,,,CC BY 4.0 (inherited from DS-005)
+route-profiles.csv,DT-013,distance_km,descriptive,float,203,203,0.0,193,0.7,243.4,,,CC BY 4.0 (inherited from DS-005)
+route-profiles.csv,DT-013,ascent_m,descriptive,int,203,203,0.0,199,0,4054,,,CC BY 4.0 (inherited from DS-005)
+route-profiles.csv,DT-013,m_per_100km,descriptive,int,203,203,0.0,193,0,10337,,,CC BY 4.0 (inherited from DS-005)
+route-profiles.csv,DT-013,max_ele_m,descriptive,int,203,203,0.0,181,2,3428,,,CC BY 4.0 (inherited from DS-005)
+route-reuse.csv,DT-023,race,descriptive,text,3945,3945,0.0,1655,,,,,CC BY 4.0 (inherited from SRC-013)
+route-reuse.csv,DT-023,season_from,descriptive,int,3945,3945,0.0,6,2017,2022,,,CC BY 4.0 (inherited from SRC-013)
+route-reuse.csv,DT-023,season_to,descriptive,int,3945,3945,0.0,6,2018,2023,,,CC BY 4.0 (inherited from SRC-013)
+route-reuse.csv,DT-023,gap_years,descriptive,int,3945,3945,0.0,6,1,6,,,CC BY 4.0 (inherited from SRC-013)
+route-reuse.csv,DT-023,cells_from,descriptive,int,3945,3945,0.0,313,10,386,,,CC BY 4.0 (inherited from SRC-013)
+route-reuse.csv,DT-023,cells_to,descriptive,int,3945,3945,0.0,312,10,386,,,CC BY 4.0 (inherited from SRC-013)
+route-reuse.csv,DT-023,shared_cells,outcome,int,3945,3945,0.0,251,0,324,,total;all_rows;n,CC BY 4.0 (inherited from SRC-013)
+route-reuse.csv,DT-023,jaccard,descriptive,float,3945,3945,0.0,1406,0,1,,,CC BY 4.0 (inherited from SRC-013)
+route-reuse.csv,DT-023,stage,descriptive,int,3945,3945,0.0,2,0,1,,,CC BY 4.0 (inherited from SRC-013)
+route-steepest.csv,DT-015,route_id,key,text,201,201,0.0,201,,,,,CC BY 4.0 (inherited from DS-005)
+route-steepest.csv,DT-015,file,descriptive,text,201,201,0.0,201,,,,,CC BY 4.0 (inherited from DS-005)
+route-steepest.csv,DT-015,distance_km,descriptive,float,201,201,0.0,198,2.77,243.4,,,CC BY 4.0 (inherited from DS-005)
+route-steepest.csv,DT-015,steepest_km_gain_m,descriptive,int,201,201,0.0,105,0,176,,,CC BY 4.0 (inherited from DS-005)
+route-steepest.csv,DT-015,steepest_km_grade_pct,outcome,float,201,201,0.0,170,0,17.6,,,CC BY 4.0 (inherited from DS-005)
+route-steepest.csv,DT-015,steepest_km_at_km,descriptive,float,201,201,0.0,187,0,191.9,,,CC BY 4.0 (inherited from DS-005)
+soup.csv,DT-082,x,descriptive,text,73,73,0.0,12,,,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+soup.csv,DT-082,y,descriptive,text,73,73,0.0,12,,,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+soup.csv,DT-082,n,descriptive,int,73,73,0.0,7,4196,5791,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+soup.csv,DT-082,rho,descriptive,float,73,73,0.0,53,-0.572,0.8824,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+soup.csv,DT-082,p,descriptive,float,73,73,0.0,41,0,1,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+soup.csv,DT-082,q,descriptive,float,73,73,0.0,39,0,1,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+soup.csv,DT-082,partial_rho,descriptive,float,73,73,0.0,54,-0.5733,0.8832,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+soup.csv,DT-082,half1_rho,descriptive,float,73,73,0.0,54,-0.538,0.8857,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+soup.csv,DT-082,half2_rho,descriptive,float,73,73,0.0,53,-0.6049,0.8922,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+soup.csv,DT-082,stable,descriptive,text,73,73,0.0,2,,,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+soup.csv,DT-082,perm_p,descriptive,float,73,55,24.7,5,0.0001,0.0009,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+sportive-events.csv,,event,descriptive,text,13,13,0.0,13,,,,,
+sportive-events.csv,,country,key,text,13,13,0.0,7,,,ISO country,,
+sportive-events.csv,,year,key,int,13,13,0.0,2,2026,2027,year,,
+sportive-events.csv,,date,key,text,13,13,0.0,12,,,,,
+sportive-events.csv,,discipline,descriptive,text,13,13,0.0,1,,,,,
+sportive-events.csv,,distance_km,descriptive,text,13,13,0.0,11,,,,,
+sportive-events.csv,,finishers,outcome,text,13,13,0.0,10,,,,starters;ranked_rows,
+sportive-events.csv,,finishers_source,outcome,text,13,13,0.0,13,,,,,
+sportive-events.csv,,results_url,descriptive,text,13,13,0.0,13,,,,,
+sportive-events.csv,,results_terms,descriptive,text,13,13,0.0,13,,,,,
+sportive-events.csv,,gpx_available,descriptive,text,13,13,0.0,3,,,,,
+sportive-events.csv,,gpx_terms,descriptive,text,13,13,0.0,12,,,,,
+sportive-events.csv,,official_url,descriptive,text,13,13,0.0,12,,,,,
+sportive-events.csv,,retrieved,descriptive,text,13,13,0.0,1,,,,,
+sportive-field.csv,DT-030,event,descriptive,text,9,9,0.0,9,,,,,"facts, cited per event"
+sportive-field.csv,DT-030,country,key,text,9,9,0.0,6,,,ISO country,,"facts, cited per event"
+sportive-field.csv,DT-030,year,key,int,9,9,0.0,1,2026,2026,year,,"facts, cited per event"
+sportive-field.csv,DT-030,km,descriptive,int,9,8,11.1,8,130,312,,,"facts, cited per event"
+sportive-field.csv,DT-030,n,descriptive,int,9,9,0.0,9,1200,35000,,,"facts, cited per event"
+sportive-field.csv,DT-030,basis,descriptive,text,9,9,0.0,2,,,,,"facts, cited per event"
+sportive-field.csv,DT-030,kind,descriptive,text,9,9,0.0,4,,,,,"facts, cited per event"
+sportive-field.csv,DT-030,entered,descriptive,int,9,3,66.7,3,4284,17439,,,"facts, cited per event"
+team-budgets.csv,DT-085,year,key,int,4,4,0.0,4,2022,2025,year,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,deposit,descriptive,text,4,4,0.0,4,,,,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,turnover_eur,outcome,float,4,2,50.0,2,1.675e+07,1.718e+07,,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,operating_income_eur,outcome,float,4,2,50.0,2,1.925e+07,2.089e+07,,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,operating_charges_eur,outcome,float,4,2,50.0,2,1.925e+07,2.075e+07,,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,staff_costs_eur,outcome,float,4,4,0.0,4,7.815e+06,8.763e+06,,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,wages_eur,outcome,float,4,4,0.0,4,7.802e+06,8.697e+06,,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,social_contributions_eur,outcome,float,4,4,0.0,4,1.37e+04,1.312e+05,,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,fte,descriptive,float,4,4,0.0,4,36.3,45.8,,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,staff_cost_per_fte_eur,outcome,float,4,4,0.0,4,1.858e+05,2.414e+05,,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,result_eur,outcome,float,4,4,0.0,4,-2.066e+05,4325,,,NBB public consultation; derived figures only
+team-budgets.csv,DT-085,model,descriptive,text,4,4,0.0,2,,,,,NBB public consultation; derived figures only
+team-registry.csv,,team_id,key,text,72,72,0.0,72,,,team id,,
+team-registry.csv,,display_name,descriptive,text,72,72,0.0,72,,,,,
+team-sponsors.csv,DT-028,team,key,text,122,122,0.0,54,,,,,
+team-sponsors.csv,DT-028,team_id,key,text,122,122,0.0,54,,,team id,,
+team-sponsors.csv,DT-028,country,key,text,122,122,0.0,16,,,ISO country,,
+team-sponsors.csv,DT-028,sponsor,descriptive,text,122,122,0.0,82,,,,,
+team-sponsors.csv,DT-028,start_year,descriptive,int,122,122,0.0,22,1996,2026,,,
+team-sponsors.csv,DT-028,end_year,descriptive,int,122,46,62.3,14,2010,2026,,,
+team-sponsors.csv,DT-028,active_from,descriptive,int,122,122,0.0,21,2000,2026,,,
+team-sponsors.csv,DT-028,active_to,descriptive,int,122,122,0.0,14,2010,2026,,,
+team-sponsors.csv,DT-028,censored,descriptive,text,122,122,0.0,2,,,,,
+team-sponsors.csv,DT-028,role,descriptive,text,122,122,0.0,1,,,,,
+tour-prizes.csv,DT-070,rank,descriptive,int,8,8,0.0,8,1,8,,,"ASO copyright; official facts (figures cited, PDF not republished)"
+tour-prizes.csv,DT-070,key,descriptive,text,8,8,0.0,8,,,,,"ASO copyright; official facts (figures cited, PDF not republished)"
+tour-prizes.csv,DT-070,category,descriptive,text,8,8,0.0,8,,,,,"ASO copyright; official facts (figures cited, PDF not republished)"
+tour-prizes.csv,DT-070,eur,outcome,int,8,8,0.0,8,24000,1138800,,,"ASO copyright; official facts (figures cited, PDF not republished)"
+tour-prizes.csv,DT-070,share,outcome,float,8,8,0.0,8,1.04,49.4,,total;all_rows;n,"ASO copyright; official facts (figures cited, PDF not republished)"
+tour-speed-era.csv,DT-009,year,key,int,98,98,0.0,98,1903,2026,year,,CC BY-SA 4.0 (series) + cited figures (SRC-011)
+tour-speed-era.csv,DT-009,rider,key,text,98,98,0.0,57,,,rider name,,CC BY-SA 4.0 (series) + cited figures (SRC-011)
+tour-speed-era.csv,DT-009,speed_kmh,outcome,float,98,98,0.0,94,23.97,43.89,,distance_km;time_s;winner_time_s;total_seconds,CC BY-SA 4.0 (series) + cited figures (SRC-011)
+tour-speed-era.csv,DT-009,published_period,descriptive,text,98,42,57.1,2,,,,,CC BY-SA 4.0 (series) + cited figures (SRC-011)
+tour-speed-era.csv,DT-009,published_asymptote_kmh,descriptive,float,98,42,57.1,2,37.85,40.26,,,CC BY-SA 4.0 (series) + cited figures (SRC-011)
+tour-speed-era.csv,DT-009,in_published_window,descriptive,text,98,98,0.0,2,,,,,CC BY-SA 4.0 (series) + cited figures (SRC-011)
+tour-winners.csv,DT-001,year,key,int,98,98,0.0,98,1903,2026,year,,CC BY-SA 4.0
+tour-winners.csv,DT-001,rider,key,text,98,98,0.0,57,,,rider name,,CC BY-SA 4.0
+tour-winners.csv,DT-001,country,key,text,98,98,0.0,15,,,ISO country,,CC BY-SA 4.0
+tour-winners.csv,DT-001,team,key,text,98,98,0.0,50,,,,,CC BY-SA 4.0
+tour-winners.csv,DT-001,distance_km,descriptive,float,98,98,0.0,96,2428,5745,,,CC BY-SA 4.0
+tour-winners.csv,DT-001,time_s,outcome,int,98,98,0.0,98,266186,859465,,distance_km;speed_kmh;average_speed,CC BY-SA 4.0
+tour-winners.csv,DT-001,speed_kmh,outcome,float,98,98,0.0,94,23.97,43.89,,distance_km;time_s;winner_time_s;total_seconds,CC BY-SA 4.0
+tour-winners.csv,DT-001,birth_date,descriptive,date,98,98,0.0,57,1871-03-03,1998-09-21,,,CC BY-SA 4.0
+tour-winners.csv,DT-001,age,descriptive,int,98,98,0.0,16,19,36,,,CC BY-SA 4.0
+tour-winners.csv,DT-001,distance_basis,descriptive,text,98,98,0.0,2,,,,,CC BY-SA 4.0
+tour-winners.csv,DT-001,distance_source,descriptive,text,98,98,0.0,3,,,,,CC BY-SA 4.0
+tour-winners.csv,DT-001,distance_note,descriptive,text,98,2,98.0,2,,,,,CC BY-SA 4.0
+uci-road-coverage.csv,DT-008,year,key,int,11,11,0.0,11,2010,2020,year,,CC BY 4.0 (inherited from DS-006)
+uci-road-coverage.csv,DT-008,race_years,descriptive,int,11,11,0.0,11,594,1367,,,CC BY 4.0 (inherited from DS-006)
+uci-road-coverage.csv,DT-008,ranked_rows,outcome,int,11,11,0.0,11,157391,388773,,all_rows;rows,CC BY 4.0 (inherited from DS-006)
+uci-road-coverage.csv,DT-008,distinct_riders,descriptive,int,11,11,0.0,11,9649,15339,,,CC BY 4.0 (inherited from DS-006)
+uci-road-coverage.csv,DT-008,women_ranked_rows,outcome,int,11,11,0.0,11,15398,50432,,,CC BY 4.0 (inherited from DS-006)
+uci-road-coverage.csv,DT-008,source_id,key,text,11,11,0.0,1,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-coverage.csv,DT-008,licence,descriptive,text,11,11,0.0,1,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,year,key,int,9749,9749,0.0,11,2010,2020,year,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,competition,key,text,9749,9749,0.0,2183,,,organiser string,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,location,descriptive,text,9749,9749,0.0,129,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,discipline,descriptive,text,9749,9749,0.0,4,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,classification,descriptive,text,9749,9749,0.0,29,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,class_code,descriptive,text,9749,9749,0.0,7,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,gender,key,text,9749,9749,0.0,2,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,category,descriptive,text,9749,9749,0.0,3,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,ranked_rows,outcome,int,9749,9749,0.0,1653,1,11517,,all_rows;rows,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,all_rows,descriptive,int,9749,9749,0.0,1654,1,11517,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,winner,descriptive,text,9749,9745,0.0,4025,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,winner_team,descriptive,text,9749,9745,0.0,865,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,winner_country,outcome,text,9749,9745,0.0,119,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,winner_age,descriptive,int,9749,9745,0.0,45,3,63,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,winner_result,descriptive,text,9749,9745,0.0,5000,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,source_id,key,text,9749,9749,0.0,1,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-race-years.csv,DT-007,licence,descriptive,text,9749,9749,0.0,1,,,,,CC BY 4.0 (inherited from DS-006)
+wiki-cycling-census.csv,,category,descriptive,text,1200,1200,0.0,1200,,,,,
+wiki-cycling-census.csv,,depth,descriptive,int,1200,1200,0.0,4,0,3,,,
+wiki-cycling-census.csv,,parent,descriptive,text,1200,1199,0.1,147,,,,,
+wiki-cycling-census.csv,,articles,descriptive,int,1200,1200,0.0,77,0,414,,,
+wiki-cycling-census.csv,,lists,descriptive,int,1200,1200,0.0,13,0,38,,,
+wiki-cycling-census.csv,,total_bytes,descriptive,int,1200,1200,0.0,824,0,6560617,,,
+wiki-cycling-pages.csv,,pageid,descriptive,int,7304,7304,0.0,5000,844,85012536,,,
+wiki-cycling-pages.csv,,title,descriptive,text,7304,7304,0.0,5000,,,,,
+wiki-cycling-pages.csv,,category,descriptive,text,7304,7304,0.0,644,,,,,
+wiki-cycling-pages.csv,,depth,descriptive,int,7304,7304,0.0,4,0,3,,,
+wiki-cycling-pages.csv,,is_list,descriptive,text,7304,7304,0.0,2,,,,,
+wiki-cycling-pages.csv,,bytes,descriptive,int,7304,7304,0.0,5000,61,466621,,,
+wiki-kit-images.csv,,wiki,descriptive,text,26,26,0.0,1,,,,,
+wiki-kit-images.csv,,page,descriptive,text,26,26,0.0,26,,,,,
+wiki-kit-images.csv,,team,key,text,26,26,0.0,26,,,,,
+wiki-kit-images.csv,,season,key,int,26,14,46.2,2,2019,2023,season,,
+wiki-kit-images.csv,,sex,descriptive,text,26,26,0.0,2,,,,,
+wiki-kit-images.csv,,level,descriptive,text,26,26,0.0,1,,,,,
+wiki-kit-images.csv,,provenance,descriptive,text,26,26,0.0,1,,,,,
+wiki-kit-images.csv,,pattern,descriptive,text,26,14,46.2,14,,,,,
+wiki-kit-images.csv,,colour,descriptive,text,26,26,0.0,19,,,,,
+wiki-kit-images.csv,,share,outcome,float,26,26,0.0,5,0.25,1,,total;all_rows;n,
+wiki-kit-images.csv,,colour2,descriptive,text,26,19,26.9,18,,,,,
+wiki-kit-images.csv,,family,descriptive,text,26,26,0.0,6,,,,,
+wiki-kit-images.csv,,file,descriptive,text,26,1,96.2,1,,,,,
+wiki-kit-images.csv,,file_date,descriptive,empty,26,0,100.0,0,,,,,
+wiki-kit-images.csv,,licence,descriptive,empty,26,0,100.0,0,,,,,
+wiki-kit-images.csv,,artist,descriptive,empty,26,0,100.0,0,,,,,
+wiki-kit-images.csv,,sha1,descriptive,empty,26,0,100.0,0,,,,,
+wiki-kit-images.csv,,disbanded,descriptive,int,26,8,69.2,6,2002,2025,,,
+wiki-kit-images.csv,,page_url,descriptive,text,26,26,0.0,26,,,,,
+wiki-kit-images.csv,,confidence,descriptive,text,26,26,0.0,2,,,,,
+wikidata-races.csv,,item,key,empty,244771,0,100.0,0,,,Wikidata QID,,
+wikidata-races.csv,,label,descriptive,empty,244771,0,100.0,0,,,,,
+wikidata-races.csv,,country,key,empty,244771,0,100.0,0,,,ISO country,,
+wikidata-races.csv,,inception_year,descriptive,empty,244771,0,100.0,0,,,,,
+wikidata-teams.csv,,item,key,empty,198703,0,100.0,0,,,Wikidata QID,,
+wikidata-teams.csv,,label,descriptive,empty,198703,0,100.0,0,,,,,
+wikidata-teams.csv,,country,key,empty,198703,0,100.0,0,,,ISO country,,
+wikidata-teams.csv,,inception_year,descriptive,empty,198703,0,100.0,0,,,,,
+wins-by-nation.csv,DT-063,rank,descriptive,int,119,119,0.0,119,1,119,,,CC BY 4.0 (inherited)
+wins-by-nation.csv,DT-063,country_code,outcome,text,119,119,0.0,119,,,,,CC BY 4.0 (inherited)
+wins-by-nation.csv,DT-063,country,key,text,119,119,0.0,119,,,ISO country,,CC BY 4.0 (inherited)
+wins-by-nation.csv,DT-063,wins,descriptive,int,119,119,0.0,75,1,829,,,CC BY 4.0 (inherited)
+wins-by-nation.csv,DT-063,share_pct,outcome,float,119,119,0.0,75,0.01,8.51,,total;all_rows;n,CC BY 4.0 (inherited)
+wins-by-nation.csv,DT-063,cum_share_pct,outcome,float,119,119,0.0,119,8.51,100,,total;all_rows;n,CC BY 4.0 (inherited)
+women-series.csv,DT-076,year,key,int,4,4,0.0,2,2024,2025,year,,ASO copyright; derived figures from official facts
+women-series.csv,DT-076,race,descriptive,text,4,4,0.0,2,,,,,ASO copyright; derived figures from official facts
+women-series.csv,DT-076,women_eur,outcome,int,4,4,0.0,4,131020,259430,,,ASO copyright; derived figures from official facts
+women-series.csv,DT-076,men_eur,outcome,int,4,4,0.0,4,1115775,2305250,,,ASO copyright; derived figures from official facts
+women-series.csv,DT-076,share_pct,outcome,float,4,4,0.0,4,10.73,12.27,,total;all_rows;n,ASO copyright; derived figures from official facts
+women-series.csv,DT-076,women_days,descriptive,int,4,4,0.0,3,7,9,,,ASO copyright; derived figures from official facts
+women-series.csv,DT-076,men_days,descriptive,int,4,4,0.0,1,21,21,,,ASO copyright; derived figures from official facts
+women-series.csv,DT-076,women_per_day_eur,outcome,int,4,4,0.0,4,17172,30858,,,ASO copyright; derived figures from official facts
+women-series.csv,DT-076,men_per_day_eur,outcome,int,4,4,0.0,4,53132,109774,,,ASO copyright; derived figures from official facts
+women-share.csv,DT-074,race,descriptive,text,3,3,0.0,3,,,,,ASO and RCS copyright; derived figures from official facts
+women-share.csv,DT-074,edition,key,text,3,3,0.0,3,,,,,ASO and RCS copyright; derived figures from official facts
+women-share.csv,DT-074,men_eur,outcome,int,3,3,0.0,3,1115775,2305250,,,ASO and RCS copyright; derived figures from official facts
+women-share.csv,DT-074,women_eur,outcome,int,3,3,0.0,3,131020,259430,,,ASO and RCS copyright; derived figures from official facts
+women-share.csv,DT-074,women_share_pct,outcome,float,3,3,0.0,3,11.25,15.28,,total;all_rows;n,ASO and RCS copyright; derived figures from official facts
+women-share.csv,DT-074,gap_eur,outcome,int,3,3,0.0,3,984755,2045820,,,ASO and RCS copyright; derived figures from official facts
+women-share.csv,DT-074,women_days,descriptive,int,3,3,0.0,3,7,9,,,ASO and RCS copyright; derived figures from official facts
+women-share.csv,DT-074,men_days,descriptive,int,3,3,0.0,1,21,21,,,ASO and RCS copyright; derived figures from official facts
+women-share.csv,DT-074,women_per_day_eur,outcome,int,3,3,0.0,3,18717,31250,,,ASO and RCS copyright; derived figures from official facts
+women-share.csv,DT-074,men_per_day_eur,outcome,int,3,3,0.0,3,53132,109774,,,ASO and RCS copyright; derived figures from official facts

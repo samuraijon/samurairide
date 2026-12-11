@@ -1,0 +1,87 @@
+{
+ "id": "DT-090",
+ "path": "data/derived/tier0-inventory.csv",
+ "recipe": "scripts/ingest_tier0.py",
+ "inputs": [
+  {
+   "id": "DS-006",
+   "path": "data/raw/uci/results_2021_10_08.csv",
+   "url": "https://doi.org/10.17632/mkzht8948x.2"
+  },
+  {
+   "id": "DS-003",
+   "path": "data/raw/ugent/race_results_2017_2023.csv",
+   "url": "https://doi.org/10.6084/m9.figshare.24566542"
+  },
+  {
+   "id": "DS-004",
+   "path": "data/raw/ugent/structured_course_data.csv",
+   "url": "https://doi.org/10.6084/m9.figshare.24566542"
+  },
+  {
+   "id": "DS-005",
+   "path": "data/raw/ugent/gpx_files.zip",
+   "url": "https://doi.org/10.6084/m9.figshare.24566542"
+  },
+  {
+   "id": "DT-031",
+   "path": "data/derived/team-registry.csv",
+   "url": ""
+  },
+  {
+   "id": "DS-019",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-casualty-2021.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2021.csv"
+  },
+  {
+   "id": "DS-019",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-casualty-2022.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2022.csv"
+  },
+  {
+   "id": "DS-019",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-casualty-2023.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+  },
+  {
+   "id": "DS-019",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-collision-2021.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2021.csv"
+  },
+  {
+   "id": "DS-019",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-collision-2022.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2022.csv"
+  },
+  {
+   "id": "DS-019",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-collision-2023.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv"
+  },
+  {
+   "id": "DS-019",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-vehicle-2021.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2021.csv"
+  },
+  {
+   "id": "DS-019",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-vehicle-2022.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2022.csv"
+  },
+  {
+   "id": "DS-019",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-vehicle-2023.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2023.csv"
+  }
+ ],
+ "output_sha256": "c0ae3b3adefa9144b47b17d8e77398c204c1cfea4c541f7117aeace7322c31d8",
+ "rows": 19,
+ "generated": "2026-12-11",
+ "licence": "Mixed: CC BY 4.0 (Korf, Janssens), CC BY-SA 4.0 (Bike Book), OGL v3.0 (STATS19), ODbL (OSM), CC0 (GoldenCheetah)",
+ "rules": [
+  "one row per raw file or top-level directory",
+  "rows counts data rows, not the header",
+  "missing sources are rows, never omissions",
+  "hashes are recomputed from the bytes on disk"
+ ]
+}

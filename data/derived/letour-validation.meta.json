@@ -1,0 +1,40 @@
+{
+ "id": "DT-087",
+ "path": "data/derived/letour-validation.csv",
+ "recipe": "scripts/letour_ingest.py",
+ "inputs": [
+  {
+   "id": "DS-020",
+   "path": "data/raw/letour/men_riders.csv",
+   "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/men/TDF_Riders_History.csv"
+  },
+  {
+   "id": "DS-020",
+   "path": "data/raw/letour/men_stages.csv",
+   "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/men/TDF_Stages_History.csv"
+  },
+  {
+   "id": "DS-020",
+   "path": "data/raw/letour/women_riders.csv",
+   "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/women/TDFF_Riders_History.csv"
+  },
+  {
+   "id": "DS-020",
+   "path": "data/raw/letour/women_stages.csv",
+   "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/women/TDFF_Stages_History.csv"
+  },
+  {
+   "id": "DT-001",
+   "path": "data/derived/tour-winners.csv"
+  }
+ ],
+ "output_sha256": "88b021f21c72c458f1455615ea9469ff62f885101c111f2137a7b1ccbddfe168",
+ "rows": 204,
+ "generated": "2026-12-11",
+ "licence": "MIT (dataset) and CC BY-SA 4.0 (DT-001 comparison)",
+ "rules": [
+  "every check carries expected and actual",
+  "a difference is recorded, not corrected",
+  "the cross-check compares the independent compile with DT-001"
+ ]
+}

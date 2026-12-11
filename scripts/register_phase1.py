@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Add the Phase 1 and Phase 2 rows to data/register.csv.
+
+Idempotent: a row whose id already exists is left alone. Hashes are read from
+the derived table's meta.json, so the register cannot disagree with the file it
+describes.
+
+Run: python3 scripts/register_phase1.py
+"""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REG = ROOT / "data" / "register.csv"
+
+
+def meta(dt: str) -> dict:
+    for p in (ROOT / "data" / "derived").glob("*.meta.json"):
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        if obj.get("id") == dt:
+            return obj
+    raise SystemExit(f"no meta for {dt}")
+
+
+def rows_count(path: str) -> int:
+    with open(ROOT / path, encoding="utf-8") as fh:
+        return sum(1 for _ in fh) - 1
+
+
+def main() -> int:
+    with open(REG, encoding="utf-8", newline="") as fh:
+        existing = list(csv.DictReader(fh))
+    fields = list(existing[0].keys())
+    known = {r["id"] for r in existing}
+
+    def add(row: dict) -> None:
+        if row["id"] in known:
+            return
+        existing.append({k: row.get(k, "") for k in fields})
+        known.add(row["id"])
+
+    day, due, verify = "2026-12-11", "2027-12-11", "2026-12-11"
+    r2_due = "2027-03-13"
+
+    add({
+        "id": "SRC-043", "kind": "source",
+        "name": "LeTourDataSet - every Tour de France rider and stage (Camminady)",
+        "url": "https://github.com/thomascamminady/LeTourDataSet",
+        "licence": "MIT", "class": "A", "retrieved": day, "sha256": "",
+        "coverage": "118 editions: 113 men 1903-2026, 5 women 2022-2026; four CSVs",
+        "notes": "Independent compile of rider and stage results. Raw CSVs stay in data/raw/letour; derived to DT-086 and DT-087. No family name in the source is a private person.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
+    add({
+        "id": "DS-020", "kind": "retrieval",
+        "name": "LeTourDataSet four CSVs (data/raw/letour/)",
+        "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/men/TDF_Riders_History.csv",
+        "licence": "MIT", "class": "A", "retrieved": day, "sha256": "",
+        "coverage": "men and women riders and stages; 118 editions",
+        "notes": "Four files: TDF_Riders_History, TDF_Stages_History, TDFF_Riders_History, TDFF_Stages_History. Exact hashes are recomputed by scripts/ingest_tier0.py where the rows overlap.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
+    e = meta("DT-086")
+    v = meta("DT-087")
+    add({
+        "id": "DT-086", "kind": "derived",
+        "name": "Tour de France editions from the independent compile, 1903-2026",
+        "url": "data/derived/letour-editions.csv", "licence": "MIT", "class": "A",
+        "retrieved": day, "sha256": e["output_sha256"],
+        "coverage": f"{e['rows']} editions: 113 men, 5 women",
+        "notes": "Recipe scripts/letour_ingest.py. One row per edition; finishers counts classified riders; speed only where the result type is time. Used to cross-check DT-001, never to overwrite it.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
+    add({
+        "id": "DT-087", "kind": "derived",
+        "name": "LeTourDataSet validation against DT-001",
+        "url": "data/derived/letour-validation.csv", "licence": "MIT", "class": "A",
+        "retrieved": day, "sha256": v["output_sha256"],
+        "coverage": f"{v['rows']} checks: ingest and cross-check rows",
+        "notes": "Recipe scripts/letour_ingest.py. Ingest checks must pass; cross-check rows record a difference with DT-001, including the as-ran 2025 and 2026 routes, and are never used to overwrite it.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
+    add({
+        "id": "SRC-044", "kind": "source",
+        "name": "Wikidata Query Service - cycling races and teams",
+        "url": "https://query.wikidata.org/",
+        "licence": "CC0 1.0", "class": "A", "retrieved": day, "sha256": "",
+        "coverage": "Cycle races P31/P279* Q15091377 and cycling teams P31 Q1785271, with country and inception",
+        "notes": "A SPARQL snapshot, not a live feed. The extract and its 12-step coverage funnel are DT-088, DT-089 and DT-092.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
+    add({
+        "id": "DS-021", "kind": "retrieval",
+        "name": "Wikidata SPARQL extract (data/raw/wikidata/)",
+        "url": "https://query.wikidata.org/sparql",
+        "licence": "CC0 1.0", "class": "A", "retrieved": day, "sha256": "",
+        "coverage": "racing.json and teams.json; exact row counts in DT-088 and DT-092",
+        "notes": "The query text is in scripts/wikidata_cycling.py. The raw JSON is not committed; the derived tables are.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
+    for dt, name, label in (
+        ("DT-088", "Wikidata cycling race extract", "races"),
+        ("DT-092", "Wikidata cycling team extract", "teams"),
+    ):
+        m = meta(dt)
+        add({
+            "id": dt, "kind": "derived", "name": name,
+            "url": m["path"], "licence": "CC0 1.0", "class": "A", "retrieved": day,
+            "sha256": m["output_sha256"], "coverage": f"{m['rows']} {label}",
+            "notes": "Recipe scripts/wikidata_cycling.py; direct class for teams, class plus subclasses for races. Snapshot, not a live feed.",
+            "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+            "usage_basis": "open-licence",
+        })
+    m = meta("DT-089")
+    add({
+        "id": "DT-089", "kind": "derived", "name": "Wikidata coverage funnel",
+        "url": m["path"], "licence": "CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)", "class": "A",
+        "retrieved": day, "sha256": m["output_sha256"],
+        "coverage": f"{m['rows']} funnel steps",
+        "notes": "Recipe scripts/wikidata_cycling.py. Exact and token matches are reported separately; an unmatched name is never guessed into a match.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
+    add({
+        "id": "SRC-045", "kind": "source",
+        "name": "DfT STATS19 per-year tables 2021-2023",
+        "url": "https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data",
+        "licence": "Open Government Licence v3.0", "class": "A", "retrieved": day, "sha256": "",
+        "coverage": "3 years x 3 tables: casualty, collision and vehicle",
+        "notes": "Cite: Department for Transport, STATS19 road safety open data, per-year casualty, collision and vehicle tables 2021-2023 (accessed 2026-12-11). The 2019 and 2020 per-year files return 404 at this endpoint and sit in the older bundle, recorded as a gap.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "official-facts",
+    })
+    add({
+        "id": "DS-019", "kind": "retrieval",
+        "name": "STATS19 per-year CSVs 2021-2023 (data/raw/stats19/)",
+        "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2021.csv",
+        "licence": "Open Government Licence v3.0", "class": "A", "retrieved": day, "sha256": "",
+        "coverage": "9 files: casualty, collision and vehicle for 2021, 2022 and 2023",
+        "notes": "Cite: Department for Transport, STATS19 per-year open data, 2021-2023. Files stay gitignored; the inventory records size, hash and rows.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "official-facts",
+    })
+    for dt, name, grade, due_date in (
+        ("DT-090", "Tier 0 ingest inventory", "R3", due),
+        ("DT-091", "Variable audit across every derived table", "R3", due),
+    ):
+        m = meta(dt)
+        add({
+            "id": dt, "kind": "derived", "name": name,
+            "url": m["path"], "licence": m["licence"], "class": "B", "retrieved": day,
+            "sha256": m["output_sha256"], "coverage": m.get("rules", [""])[0],
+            "notes": f"Recipe {m['recipe']}. {m['rows']} rows. Covers every held Tier 0 source or every derived table.",
+            "refresh_grade": grade, "last_verified": verify, "next_due": due_date,
+            "usage_basis": "open-licence",
+        })
+
+    with open(REG, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\r\n")
+        w.writeheader()
+        w.writerows(existing)
+    print(f"register: {len(existing)} rows ({len(existing) - len(known) + len(known)}); added {len(known) - len({r['id'] for r in csv.DictReader(open(REG, encoding='utf-8'))})}")
+    print(f"total rows now: {len(existing)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
