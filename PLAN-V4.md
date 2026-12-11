@@ -681,8 +681,8 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Charts published | **74** | `data/charts.csv` |
 | Sources registered | **42** | `data/register.csv` |
 | Statutory filings registered | **2** | `data/register.csv` |
-| Files inside the GPX deposit zip | **8,093** | `data/raw/ugent/gpx_files.zip` |
-| …of which are GPX | **8,092** | `data/raw/ugent/gpx_files.zip` |
+| Files inside the GPX deposit zip | **8,093** | `data/derived/gpx-deposit.json` |
+| …of which are GPX | **8,092** | `data/derived/gpx-deposit.json` |
 | Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
 | Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
 | …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |

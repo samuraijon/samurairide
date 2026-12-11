@@ -13,6 +13,11 @@ charts, with state, source, licence, n and method. The table is generated from `
 74 = 74 executed + 0 written-only + 0 excluded, and 42 = 25 charted studies + 17 dispositions. No
 chart and no study is pending or blocked.
 
+A clean clone could not run the gate: `qms-check` rule 10 read the 107 MB GPX deposit zip, which is
+not committed. `project_figures.py` now records the deposit member counts in
+`data/derived/gpx-deposit.json` and reads that file when the zip is absent, so `node
+scripts/qms-check.mjs` passes in a fresh clone with no raw data.
+
 ## rev 66 — 2026-12-11
 
 **The catalogue closes. Every one of the 42 studies is now a chart or a written refusal.**

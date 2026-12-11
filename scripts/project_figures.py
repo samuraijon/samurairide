@@ -40,10 +40,32 @@ f["kit_palette_rows"] = rows("data/derived/kit-palettes.csv")
 f["charts"] = rows("data/charts.csv")
 f["sources"] = sum(1 for r in csv.DictReader(open("data/register.csv")) if r["kind"] == "source")
 f["filings"] = sum(1 for r in csv.DictReader(open("data/register.csv")) if "Companies House" in r["name"] or "NBB" in r["name"])
-with zipfile.ZipFile("data/raw/ugent/gpx_files.zip") as z:
-    names = z.namelist()
-f["deposit_members"] = len(names)
-f["deposit_gpx"] = sum(1 for n in names if n.lower().endswith(".gpx"))
+# The 107 MB GPX deposit is not committed (data/raw is ignored), so a fresh clone
+# has no zip. The member counts are recorded in a small committed file: written
+# from the zip when it is present, read from the file when it is not. Without
+# this, qms-check failed in a clean clone and an auditor could not reproduce the
+# gate at all.
+import os
+
+DEPOSIT = "data/derived/gpx-deposit.json"
+ZIP = "data/raw/ugent/gpx_files.zip"
+if os.path.exists(ZIP):
+    with zipfile.ZipFile(ZIP) as z:
+        names = z.namelist()
+    deposit = {
+        "members": len(names),
+        "gpx": sum(1 for n in names if n.lower().endswith(".gpx")),
+        "source": ZIP,
+        "note": "Counted from the deposit zip; the zip itself is not committed (data/raw is ignored).",
+    }
+    with open(DEPOSIT, "w", encoding="utf-8") as fh:
+        json.dump(deposit, fh, indent=1, sort_keys=True)
+        fh.write("\n")
+else:
+    with open(DEPOSIT, encoding="utf-8") as fh:
+        deposit = json.load(fh)
+f["deposit_members"] = deposit["members"]
+f["deposit_gpx"] = deposit["gpx"]
 f["road_race_years"] = rows("data/derived/uci-road-race-years.csv")
 with open("data/derived/uci-road-coverage.csv", encoding="utf-8") as fh:
     cover = list(csv.DictReader(fh))
@@ -64,8 +86,8 @@ LABELS = {
  "charts": ("Charts published", "`data/charts.csv`"),
  "sources": ("Sources registered", "`data/register.csv`"),
  "filings": ("Statutory filings registered", "`data/register.csv`"),
- "deposit_members": ("Files inside the GPX deposit zip", "`data/raw/ugent/gpx_files.zip`"),
- "deposit_gpx": ("…of which are GPX", "`data/raw/ugent/gpx_files.zip`"),
+   "deposit_members": ("Files inside the GPX deposit zip", "`data/derived/gpx-deposit.json`"),
+  "deposit_gpx": ("…of which are GPX", "`data/derived/gpx-deposit.json`"),
  "road_race_years": ("Road race-years 2010–2020 (UCI deposit)", "`data/derived/uci-road-race-years.csv`"),
  "road_placements": ("Ranked road placements 2010–2020", "`data/derived/uci-road-coverage.csv`"),
  "road_placement_years": ("…years those placements cover", "`data/derived/uci-road-coverage.csv`"),

@@ -1,0 +1,6 @@
+{
+ "gpx": 8092,
+ "members": 8093,
+ "note": "Counted from the deposit zip; the zip itself is not committed (data/raw is ignored).",
+ "source": "data/raw/ugent/gpx_files.zip"
+}
