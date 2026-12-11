@@ -1,0 +1,18 @@
+{
+  "chart": "CH-070",
+  "title": "The window barely bends the career curve",
+  "page": "/charts/reverse-survival/",
+  "datasets": [
+    "DT-080"
+  ],
+  "sources": [
+    "SRC-012"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 51861,
+  "method": "Kaplan-Meier on career length read forwards from the debut and backwards from the last season; same riders and durations; Greenwood 95% bands",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

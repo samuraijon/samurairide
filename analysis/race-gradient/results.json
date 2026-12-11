@@ -1,0 +1,18 @@
+{
+  "chart": "CH-018",
+  "title": "One race, one gradient, one speed",
+  "page": "/charts/race-gradient/",
+  "datasets": [
+    "DT-027"
+  ],
+  "sources": [
+    "SRC-013"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 337,
+  "method": "Median winning speed and median GPX climbing per race, races with five or more editions; dot area = editions; apostrophe variants merged into one race",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

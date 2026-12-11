@@ -1,0 +1,18 @@
+{
+  "chart": "CH-074",
+  "title": "A team's filed accounts: staff pay per head",
+  "page": "/charts/team-budgets/",
+  "datasets": [
+    "DT-085"
+  ],
+  "sources": [
+    "SRC-042"
+  ],
+  "licence": "NBB terms; official facts",
+  "n": 4,
+  "method": "Staff costs and average FTE from the four filed annual accounts of Captains of Cycling, 2022-2025; cost per FTE derived; no imputation for abbreviated years",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

@@ -1,0 +1,18 @@
+{
+  "chart": "CH-071",
+  "title": "The Soup: what moves with what",
+  "page": "/charts/soup/",
+  "datasets": [
+    "DT-082"
+  ],
+  "sources": [
+    "SRC-013"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 5791,
+  "method": "Pre-registered Spearman screen of 73 pairs over 5,791 race-editions; BH q=0.05; 10,000-shuffle permutation on every passing pair; partial for season; 2017-2019 against 2020-2023 split-half",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

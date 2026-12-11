@@ -1,0 +1,18 @@
+{
+  "chart": "CH-038",
+  "title": "Rain, wind and the winning speed",
+  "page": "/charts/race-weather/",
+  "datasets": [
+    "DT-046"
+  ],
+  "sources": [
+    "SRC-032"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 377,
+  "method": "377 editions of 67 one-day races, 2017-2023, each against its own race median speed and the weather at the route centroid",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

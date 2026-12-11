@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Accessibility"
+  description="What this site does for keyboard use, contrast, alt text and reduced motion, the gaps that remain, and how to report a barrier."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Accessibility</p>
+      <h1>Readable by more than one kind of reader.</h1>
+      <p class="lede">
+        A data site that only works with a mouse and a fast connection is not finished. This page
+        states what is done and what is still missing.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>What is in place</h2>
+        <ul>
+          <li><b>Keyboard first.</b> Every link and control can be reached with Tab, and a skip link jumps straight to the main content.</li>
+          <li><b>Contrast.</b> Text and interface colours are chosen to meet the WCAG 2.2 AA contrast target against their backgrounds, in both the light page and the dark chart frames.</li>
+          <li><b>Alt text.</b> Charts carry a written description of what they show. Decorative photographs carry empty alt text so a screen reader skips them instead of reading a filename.</li>
+          <li><b>Reduced motion.</b> The parallax drift on hero images is switched off when your system asks for reduced motion. Nothing essential depends on animation.</li>
+          <li><b>Resizable text.</b> Layouts use relative units, so text can be enlarged without the page breaking sideways.</li>
+          <li><b>Colour is not the only signal.</b> Where a chart separates groups by colour, it also labels them.</li>
+        </ul>
+
+        <h2>Known gaps</h2>
+        <ul>
+          <li>Some charts are drawn as SVG and are described in text, but they are not yet fully navigable point by point with a keyboard.</li>
+          <li>The map page depends on a third-party tile service and a JavaScript library; without them it shows a list, not a map.</li>
+          <li>The site has not had an independent accessibility audit. The checks above are automated and manual self-checks, not a certificate.</li>
+        </ul>
+
+        <h2>Report a barrier</h2>
+        <p>
+          If a page is hard to use with a screen reader, a keyboard, a switch device or large text,
+          write to <a href="mailto:hello@cyclingmeasured.com">hello@cyclingmeasured.com</a> with the
+          page address and what happened. Accessibility reports are handled with the same seven-day
+          target as corrections, and confirmed fixes are logged on the
+          <a href="/corrections/">corrections page</a>.
+        </p>
+
+        <h2>Standard aimed at</h2>
+        <p>
+          The target is WCAG 2.2 level AA for the reading experience. That is a target, not a claim of
+          full conformance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next</span>
+      <a href="/advertising/">The advertising policy →</a>
+    </div>
+  </div>
+</Base>

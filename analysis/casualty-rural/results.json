@@ -1,0 +1,18 @@
+{
+  "chart": "CH-051",
+  "title": "Rural roads hold most of the deaths",
+  "page": "/charts/casualty-rural/",
+  "datasets": [
+    "DT-059"
+  ],
+  "sources": [
+    "SRC-029"
+  ],
+  "licence": "Open Government Licence v3.0",
+  "n": 14999,
+  "method": "Pedal-cycle casualties in 2023 split urban and rural; each bar is a share of its own total (casualties, KSI, deaths); no exposure denominator",
+  "editorial_data": "Urban/rural uses the STATS19 urban-rural flag; each bar is a share within its own total, and the page says there is no exposure denominator, so shares are not risks.",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

@@ -1,0 +1,18 @@
+{
+  "chart": "CH-037",
+  "title": "Does the speed limit change the injury?",
+  "page": "/charts/cycle-speed/",
+  "datasets": [
+    "DT-044"
+  ],
+  "sources": [
+    "SRC-030"
+  ],
+  "licence": "Open Government Licence v3.0",
+  "n": 14999,
+  "method": "Pedal-cycle casualties by the posted speed limit at the collision site, Great Britain 2023; all 14,999 casualties carry one of the six limits",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

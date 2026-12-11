@@ -1,0 +1,18 @@
+{
+  "chart": "CH-023",
+  "title": "What is the Wikipedia cycling corpus made of?",
+  "page": "/charts/wiki-corpus/",
+  "datasets": [
+    "DT-031"
+  ],
+  "sources": [
+    "SRC-020"
+  ],
+  "licence": "CC BY-SA 4.0",
+  "n": 7304,
+  "method": "Breadth-first census of English Wikipedia Category:Cycling three levels deep: 1,200 categories, 7,304 articles, 76.7 MB of wikitext. Pages ranked largest first, cumulative share of bytes plotted. Each category count checked against live prop=categoryinfo, 0 mismatches. Category totals overlap and are never summed.",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

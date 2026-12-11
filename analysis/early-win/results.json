@@ -1,0 +1,18 @@
+{
+  "chart": "CH-054",
+  "title": "Does an early win predict a long career",
+  "page": "/charts/early-win/",
+  "datasets": [
+    "DT-062"
+  ],
+  "sources": [
+    "SRC-012"
+  ],
+  "licence": "CC BY 4.0 (Korf / UCI deposit)",
+  "n": 51861,
+  "method": "Seasons seen by age at first win, 2010-2020: 23 or younger, 24 or older, never won; left truncation and right censoring stated",
+  "editorial_data": "Age at first win is binned at 23 and 24; the page names left truncation (deposit starts 2010) and right censoring (2020) instead of reading the gap as a career effect.",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

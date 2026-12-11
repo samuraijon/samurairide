@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Corrections already on record, taken from CHANGELOG.md. Dates are the release dates.
+const log = [
+  {
+    date: '11 December 2026',
+    what: 'The word-world chart (CH-040) pointed at the wrong source row. The register used SRC-033 twice: once for the Google Books Ngram corpus and once for World Bank population. The World Bank row is now SRC-043, so the chart cites the corpus it actually used.',
+    kind: 'Citation',
+  },
+  {
+    date: '11 December 2026',
+    what: 'Fifteen charts gave their licence as a paraphrase of the register (“owner-authored (SRC-010)”, “NBB public consultation”). They now print the recorded licence text, so a reader comparing chart and register sees the same words.',
+    kind: 'Licence',
+  },
+  {
+    date: '11 December 2026',
+    what: 'Two chart methods (CH-002, CH-003) described the chart type but not the computation. They now state the dating rule, the rolling-median window and the number of editions.',
+    kind: 'Method',
+  },
+  {
+    date: '11 December 2026',
+    what: 'The Soup (CH-071) reported ten correlations as zero. The cause is in the data: finishers equals starters on all 6,378 corpus rows, so finish rate is constant. The page now says this instead of leaving the zeros unexplained.',
+    kind: 'Data defect',
+  },
+  {
+    date: '11 December 2026',
+    what: 'The catalogue counted studies (42) and charts (74) as if they were one unit, so “25 executed” sat beside “74 charts” and read as a contradiction. A generated reconciliation section now states both, and a gate rule fails if either changes.',
+    kind: 'Arithmetic',
+  },
+];
+---
+
+<Base
+  title="Corrections"
+  description="How to report an error or a rights concern, the seven-day response target, and the public log of corrections already made."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Corrections and takedown</p>
+      <h1>Wrong numbers get fixed in public.</h1>
+      <p class="lede">
+        A correction you can see is worth more than a promise of accuracy. Every confirmed error is
+        dated and described here.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>How to report a problem</h2>
+        <p>
+          Email <a href="mailto:hello@cyclingmeasured.com">hello@cyclingmeasured.com</a>. Please
+          include the page address or chart ID, what you think is wrong, and — if you can — the
+          source that shows the correct figure. A link to a public record is the fastest route to a
+          fix.
+        </p>
+        <p>
+          For a rights concern, say which material and which right. Takedown and licence requests are
+          treated as urgent.
+        </p>
+
+        <h2>What happens next</h2>
+        <ul>
+          <li><b>Within seven days:</b> you get an answer that says whether the report is confirmed, still being checked, or not an error, and why.</li>
+          <li><b>If confirmed:</b> the page, the chart register and the data are fixed together, so the number cannot disagree with its record.</li>
+          <li><b>Always:</b> a dated line goes in the public log below, and the root cause is recorded in the quality records.</li>
+        </ul>
+        <p>
+          The seven-day target is a target, not a guarantee. If a fix needs a source to re-publish,
+          the answer will say so and give a date.
+        </p>
+
+        <h2>Public corrections log</h2>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr><th>Date</th><th>Kind</th><th>Correction</th></tr>
+        </thead>
+        <tbody>
+          {log.map((entry) => (
+            <tr>
+              <td class="mono">{entry.date}</td>
+              <td>{entry.kind}</td>
+              <td>{entry.what}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="prose">
+        <p>
+          Earlier corrections, and the releases they belong to, are in the repository changelog.
+          The quality records that hold the root cause of each one are published with the project.
+        </p>
+
+        <h2>Removals</h2>
+        <p>
+          A person may ask for their own data to be removed. Where the data is about a private
+          individual it is already published without names, under a keyed hash that cannot be
+          reversed. Where a named person is a public figure, their public results stay, but a
+          verified request about anything beyond public results will be answered.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next</span>
+      <a href="/method/">The method behind every number →</a>
+    </div>
+  </div>
+</Base>

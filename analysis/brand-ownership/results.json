@@ -1,0 +1,18 @@
+{
+  "chart": "CH-014",
+  "title": "Who owns cycling kit brands",
+  "page": "/charts/brand-ownership/",
+  "datasets": [
+    "DT-022"
+  ],
+  "sources": [
+    "SRC-010"
+  ],
+  "licence": "owner-authored (all rights held by owner)",
+  "n": 298,
+  "method": "Brand-to-owner-group join from the Kit Index owner table; 18 groups own 24 brands, 274 brands carry no recorded group",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

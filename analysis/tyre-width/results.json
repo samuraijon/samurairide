@@ -1,0 +1,18 @@
+{
+  "chart": "CH-027",
+  "title": "Widest factory tyre by model year",
+  "page": "/charts/tyre-width/",
+  "datasets": [
+    "DT-035"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 37017,
+  "method": "Median of the widest tyre per model, grouped by year and category, minimum 5 models per group",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

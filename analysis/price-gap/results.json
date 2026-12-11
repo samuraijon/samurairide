@@ -1,0 +1,18 @@
+{
+  "chart": "CH-048",
+  "title": "What a feature adds to a bike price",
+  "page": "/charts/price-gap/",
+  "datasets": [
+    "DT-056"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 23419,
+  "method": "Median within-category-and-year price ratio for five features (carbon, 12-speed, disc, electronic, 700c) against their base, using cells with 5+ models on each side; a contrast, not a causal effect",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

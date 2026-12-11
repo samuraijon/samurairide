@@ -1,0 +1,18 @@
+{
+  "chart": "CH-043",
+  "title": "What a groupset costs",
+  "page": "/charts/groupset-price/",
+  "datasets": [
+    "DT-051"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 12794,
+  "method": "Median, p25 and p75 USD list price of complete pedal bikes by groupset series, 2015-2026; series with 100 or more priced model-years",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

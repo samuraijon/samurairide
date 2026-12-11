@@ -1,0 +1,19 @@
+{
+  "chart": "CH-073",
+  "title": "A race's shape is only half a fingerprint",
+  "page": "/charts/race-embedding/",
+  "datasets": [
+    "DT-083",
+    "DT-084"
+  ],
+  "sources": [
+    "SRC-013"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 621,
+  "method": "Races with at least four editions embedded by mean profile components; stability from an odd/even split, distance correlation 0.324",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

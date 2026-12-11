@@ -1,0 +1,18 @@
+{
+  "chart": "CH-025",
+  "title": "The kit atlas: 168 teams, 206 kits",
+  "page": "/charts/kit-atlas/",
+  "datasets": [
+    "DT-032"
+  ],
+  "sources": [
+    "SRC-021"
+  ],
+  "licence": "CC BY-SA 4.0",
+  "n": 307,
+  "method": "Colour is the largest area of a free-licensed Commons jersey graphic, measured on the file itself, or the body hex stated by a team infobox; the two are never added together. Team and season are read from the file name or the infobox season field; manufacturer, country and UCI status come from a team infobox where the normalised name matched. One row per team-season, 251 teams, 307 rows, 268 undated. Free-licensed files only.",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

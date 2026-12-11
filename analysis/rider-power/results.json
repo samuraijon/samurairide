@@ -1,0 +1,18 @@
+{
+  "chart": "CH-032",
+  "title": "How much power can a rider hold?",
+  "page": "/charts/rider-power/",
+  "datasets": [
+    "DT-040"
+  ],
+  "sources": [
+    "SRC-027"
+  ],
+  "licence": "CC0 (GoldenCheetah OpenData)",
+  "n": 626,
+  "method": "Best W/kg per rider at five durations, median and p10-p90 across riders, one activity shard",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

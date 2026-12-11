@@ -1,0 +1,18 @@
+{
+  "chart": "CH-006",
+  "title": "The published speed plateau, and the Tour since 2008",
+  "page": "/charts/speed-era/",
+  "datasets": [
+    "DT-009"
+  ],
+  "sources": [
+    "SRC-011"
+  ],
+  "licence": "cited figures (SRC-011) + CC BY-SA 4.0 (DT-001)",
+  "n": 98,
+  "method": "Tour winner speed from DT-001 recomputed as distance/time; published period-3 and period-4 asymptotic mean speeds from El Helou et al. 2010 drawn as era segments; medians by era reported",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

@@ -1,0 +1,18 @@
+{
+  "chart": "CH-058",
+  "title": "How many road riders each country has",
+  "page": "/charts/riders-per-million/",
+  "datasets": [
+    "DT-066"
+  ],
+  "sources": [
+    "SRC-012"
+  ],
+  "licence": "CC BY 4.0 (UCI deposit + World Bank)",
+  "n": 66,
+  "method": "Distinct 2019 road riders by (name, country) over World Bank 2019 population; IOC-to-ISO3 map explicit; 66 countries with 50+ riders drawn; Taiwan excluded for lack of a population series",
+  "editorial_data": "Riders are distinct (name, country) pairs; the IOC-to-ISO3 map is explicit in the script; only countries with 50 or more riders are drawn, and Taiwan is left out for lack of a population series.",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

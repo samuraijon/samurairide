@@ -1,0 +1,18 @@
+{
+  "chart": "CH-035",
+  "title": "What the other vehicle was",
+  "page": "/charts/cycle-collisions/",
+  "datasets": [
+    "DT-043"
+  ],
+  "sources": [
+    "SRC-030"
+  ],
+  "licence": "Open Government Licence v3.0",
+  "n": 14999,
+  "method": "Other vehicle read from the vehicle table for every pedal-cycle casualty, 2023; the cyclist's own vehicle row is excluded and other pedal cycles are not counted, so a solo fall or bike-bike crash sits under no motor vehicle",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

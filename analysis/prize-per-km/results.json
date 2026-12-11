@@ -1,0 +1,18 @@
+{
+  "chart": "CH-068",
+  "title": "What a kilometre of grand tour pays",
+  "page": "/charts/prize-per-km/",
+  "datasets": [
+    "DT-078"
+  ],
+  "sources": [
+    "SRC-036"
+  ],
+  "licence": "ASO and RCS copyright; official facts",
+  "n": 7,
+  "method": "Prize fund divided by the published route length of the same race and edition; funds checked against each regulation's printed total in DT-072; Tour distances from DT-001 (2019 and 2021 as_reported, 2025 as_ran), Giro and Vuelta from DT-024",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

@@ -1,0 +1,18 @@
+{
+  "chart": "CH-029",
+  "title": "Reported pedal cycle casualties per billion miles",
+  "page": "/charts/cycling-harm/",
+  "datasets": [
+    "DT-037"
+  ],
+  "sources": [
+    "SRC-025"
+  ],
+  "licence": "OGL v3 (DfT)",
+  "n": 22,
+  "method": "Counts by severity divided by the DfT pedal cycle traffic denominator; no smoothing or modelling",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

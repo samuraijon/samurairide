@@ -1,0 +1,18 @@
+{
+  "chart": "CH-022",
+  "title": "How big is a gran fondo field?",
+  "page": "/charts/sportive-fields/",
+  "datasets": [
+    "DT-030"
+  ],
+  "sources": [
+    "SRC-019"
+  ],
+  "licence": "facts, cited per event",
+  "n": 9,
+  "method": "Participant figures for 9 of 13 sportive and gran fondo events checked by hand on 2026-12-09. Each figure is classified as official (organiser or timing partner) or secondary (re-index or press report), and the measure is named: started riders, finishers, timed finishers or participants. Four events with no citable number are absent, not estimated.",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

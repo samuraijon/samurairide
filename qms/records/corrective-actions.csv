@@ -6,3 +6,11 @@ CA-004,NC-004,Add PR-007: every build pass ends with a commit and a push; commit
 CA-005,,AUD-002 F2 - choose and record a durable mirror for data/raw (Dropbox upload if the integration allows it, otherwise GitHub release assets once the remote exists); in the interim register every raw file with its sha256 so it can be re-fetched byte-identically,Data Steward,2026-12-11,A raw file deleted from the worktree is replaced from the mirror and its hash matches the register,open
 CA-006,,AUD-003 F1 - obtain a structured export of Kit Index (JSON or CSV) because the markdown export carries empty tables,Data Steward,2026-12-11,kits.csv reconstructs the 2026 supplier list with one row per WorldTeam and matches the published counts,"closed 2026-12-07 - data recovered from the artefact frame; 9 tables, 543 rows in data/derived/"
 CA-007,NC-006,"Render every new chart page and look at it before calling it shipped, and let rule 12 fail the gate when a registered chart has no card on /charts/",Quality Owner,2026-12-08,R12 passes on the current tree; both page screenshots re-checked after the fixes,closed 2026-12-08 - five corrections committed and re-rendered
+CA-101,AUD-005-MAJ-1,Trace every printed number to analysis/<qid>/results.json,agent,2027-01-31,all 74 register records match; prose figures next,in progress
+CA-102,AUD-005-MAJ-2,Rebuild small-n charts on Tier 0/1 data or justify a census,agent,2027-03-31,0 charts n<100 without justification,open
+CA-103,AUD-005-MAJ-3,Build the trust pages and Methods to spec,agent,2026-12-11,seven pages built; rule 23 armed,done
+CA-104,AUD-005-MAJ-4,Apply the page template; split large tables,agent,2027-02-28,word and size budgets met,open
+CA-105,AUD-005-MAJ-5,Extend the gate with severities and notifications,agent,2026-12-11,rules 19-24 in place; notifications next,in progress
+CA-106,AUD-005-MAJ-6,"make fetch, raw mirror, default branch, CI deploy",agent,2027-01-15,clean clone runs make all,open
+CA-107,AUD-005-MIN-1,"Links, hygiene, spelling, register fields",agent,2026-12-11,gate passes with 0 warnings,done
+CA-108,AUD-005-MIN-5,"Protocol: ask, stop, wait; re-read HEAD",agent,2026-12-11,checklist in STATUS.md,done

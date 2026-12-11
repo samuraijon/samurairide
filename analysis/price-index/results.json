@@ -1,0 +1,18 @@
+{
+  "chart": "CH-046",
+  "title": "What one model costs over time",
+  "page": "/charts/price-index/",
+  "datasets": [
+    "DT-054"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 4828,
+  "method": "Chained same-model price index, 2010 = 100, from 761 model groups priced in four or more years; each link uses only groups priced in both years",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

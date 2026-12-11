@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Privacy"
+  description="What this site collects, why, and what it does not collect. No analytics, no newsletter, no cookies unless advertising is switched on with a consent platform."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Privacy policy</p>
+      <h1>We collect almost nothing. Here is exactly what.</h1>
+      <p class="lede">
+        This is a static site. It has no accounts, no comments, no newsletter and no analytics
+        script. The short list below is the whole list.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>What is collected now</h2>
+        <ul>
+          <li>
+            <b>Nothing that identifies you.</b> The pages are pre-built files. Reading them does not
+            create an account or a profile.
+          </li>
+          <li>
+            <b>No analytics.</b> No Google Analytics, no Plausible, no pixel and no session recorder
+            is loaded.
+          </li>
+          <li>
+            <b>No cookies and no local storage.</b> The site sets none, and no interactive tool here
+            stores anything on your device.
+          </li>
+          <li>
+            <b>No newsletter.</b> There is no sign-up form, so no email address is held.
+          </li>
+          <li>
+            <b>Server logs.</b> The host that serves these files may keep standard request logs
+            (address, time, page) for security and operations. That is the host's processing, done
+            under its own terms, and the operator does not use those logs to identify readers.
+          </li>
+        </ul>
+
+        <h2>Advertising, when it is switched on</h2>
+        <p>
+          Google AdSense is wired into the build but <b>stays off</b> unless a publisher ID is set at
+          build time. You can check the truth on any page: if no AdSense script tag is present, no ad
+          code is running. The <code>ads.txt</code> file also states whether a seller is authorised.
+        </p>
+        <p>
+          If advertising is enabled later, Google and its partners may set cookies and process device
+          data to serve and measure ads. In the European Economic Area that requires a
+          Google-certified consent management platform and Consent Mode, and ads will not be enabled
+          before that platform is in place. When it is, this page will name the platform, list the
+          cookies, state the legal basis (consent) and tell you how to change or withdraw your
+          choice at any time.
+        </p>
+
+        <h2>Interactive tools</h2>
+        <p>
+          Any calculator or simulator on this site runs in your browser. Its inputs are not uploaded
+          and are not stored. Close the tab and they are gone.
+        </p>
+
+        <h2>Third parties</h2>
+        <p>
+          The site loads no third-party scripts today. Photographs are served from this site and
+          credited on the <a href="/credits/">credits page</a>; basemaps on the map page come from
+          OpenStreetMap tiles, which means your browser requests images from that service under its
+          own privacy terms.
+        </p>
+
+        <h2>Your rights</h2>
+        <p>
+          Under the General Data Protection Regulation you have the right to access, correct, delete
+          and restrict processing of your personal data, and to object to it. Because this site holds
+          no personal data of its own, a request will usually be answered by explaining that nothing
+          is held. If you believe the host's logs or a future service hold your data, write to
+          <a href="mailto:hello@cyclingmeasured.com">hello@cyclingmeasured.com</a> and the request
+          will be answered within one month.
+        </p>
+
+        <h2>Retention and contact</h2>
+        <p>
+          No reader data is retained by this site, because none is collected. Questions and
+          correction requests sent by email are kept only as long as needed to resolve them, then
+          deleted. The contact for any privacy question is
+          <a href="mailto:hello@cyclingmeasured.com">hello@cyclingmeasured.com</a>, or use the
+          <a href="/corrections/">corrections page</a>.
+        </p>
+
+        <h2>Changes</h2>
+        <p>
+          If a service is added that changes any of the above, this page is updated before that
+          service goes live, and the change is recorded in the changelog.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next</span>
+      <a href="/accessibility/">How accessible the site is →</a>
+    </div>
+  </div>
+</Base>

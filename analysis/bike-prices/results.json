@@ -1,0 +1,18 @@
+{
+  "chart": "CH-030",
+  "title": "What does a bike cost?",
+  "page": "/charts/bike-prices/",
+  "datasets": [
+    "DT-038"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 26096,
+  "method": "Median original US MSRP by model year and category, USD only, minimum 10 models per group",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

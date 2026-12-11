@@ -1,0 +1,18 @@
+{
+  "chart": "CH-003",
+  "title": "How long Tour winners keep winning",
+  "page": "/charts/winners/",
+  "datasets": [
+    "DT-001"
+  ],
+  "sources": [
+    "SRC-001"
+  ],
+  "licence": "CC BY-SA 4.0",
+  "n": 98,
+  "method": "Winning span = last winning year minus first winning year, for riders with two or more titles; 98 editions, 1903-2026. Editions, not riders, are the unit for the share statistic.",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

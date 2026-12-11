@@ -1,0 +1,18 @@
+{
+  "chart": "CH-024",
+  "title": "How much does each EuroVelo route climb?",
+  "page": "/charts/eurovelo-climb/",
+  "datasets": [
+    "DT-033"
+  ],
+  "sources": [
+    "SRC-022"
+  ],
+  "licence": "free use with attribution",
+  "n": 17,
+  "method": "Ascent over each OSM route sampled every 400 m, elevation from terrarium tiles at zoom 9 (about 180 m per pixel), summed with a 10 m hysteresis. A lower bound on climbing; climbing per km uses the measured OSM length.",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

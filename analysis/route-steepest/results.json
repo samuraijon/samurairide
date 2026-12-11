@@ -1,0 +1,18 @@
+{
+  "chart": "CH-011",
+  "title": "What is the steepest kilometre on a race route?",
+  "page": "/charts/route-steepest/",
+  "datasets": [
+    "DT-015"
+  ],
+  "sources": [
+    "SRC-013"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 201,
+  "method": "Steepest 1 km window per route from the 203-route GPX sample; elevation smoothed over 5 points; descents ignored; histogram in 1 percentage-point bins; median 7.14%, p90 11.14%, max 17.6%",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

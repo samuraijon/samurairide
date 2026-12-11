@@ -532,17 +532,281 @@ if (exists(cataloguePath)) {
 }
 
 // ---------------------------------------------------------------------------
+// Rule 19: every internal link resolves to a page or a public file
+// ---------------------------------------------------------------------------
+// MIN-1: two chart pages linked to slugs that never existed. A build that exits
+// 0 cannot see a dead href, so the gate resolves each one against src/pages and
+// public/ itself, including dynamic routes such as /races/[slug].
+function walk(dir, ext) {
+  const out = [];
+  const full = join(ROOT, dir);
+  if (!existsSync(full)) return out;
+  for (const entry of readdirSync(full, { withFileTypes: true })) {
+    const rel = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) out.push(...walk(rel, ext));
+    else if (entry.name.endsWith(ext)) out.push(rel);
+  }
+  return out;
+}
+
+{
+  const pageFiles = walk('src/pages', '.astro');
+  const publicFiles = walk('public', '');
+  const routes = new Set();
+  const dynamic = [];
+  for (const file of pageFiles) {
+    let route = file.replace(/^src\/pages/, '').replace(/\.astro$/, '');
+    if (route.endsWith('/index')) route = route.slice(0, -'/index'.length);
+    if (route === '' || route === '/index') route = '/';
+    if (route.includes('[')) {
+      const pattern = route.replace(/\[[^\]]+\]/g, '[^/]+');
+      dynamic.push(new RegExp(`^${pattern.replace(/\//g, '\\/')}$`));
+    } else {
+      routes.add(route);
+      routes.add(route.replace(/\/$/, ''));
+    }
+  }
+  const resolves = (path) => {
+    if (routes.has(path) || routes.has(path.replace(/\/$/, ''))) return true;
+    if (publicFiles.some((f) => f === `public${path}`)) return true;
+    return dynamic.some((re) => re.test(path.replace(/\/$/, '')));
+  };
+
+  const scanFiles = [...walk('src/pages', '.astro'), ...walk('src/components', '.astro')];
+  const checked = new Set();
+  const broken = new Set();
+  for (const file of scanFiles) {
+    for (const match of read(file).matchAll(/(?:href|src)="([^"]*)"/g)) {
+      let url = match[1].trim();
+      if (!url.startsWith('/') || url.startsWith('//')) continue;
+      if (/^(mailto:|tel:|https?:)/.test(url)) continue;
+      if (url.startsWith('/api/')) continue;
+      if (url.includes('{') || url.includes('}')) continue;
+      url = url.split('#')[0].split('?')[0];
+      if (!url || url === '#') continue;
+      checked.add(url);
+      if (!resolves(url)) broken.add(`${url} (${file})`);
+    }
+  }
+  for (const b of [...broken].slice(0, 25)) fail('R19', `broken internal link ${b}`);
+  if (broken.size > 25) fail('R19', `and ${broken.size - 25} more broken internal links`);
+  note(`R19 ${checked.size} internal links resolved against src/pages and public/`);
+}
+
+// ---------------------------------------------------------------------------
+// Rule 20: the chart register carries the editorial field too
+// ---------------------------------------------------------------------------
+// R4 and R17 already fail on a blank source, licence, n or method. The one field
+// neither checked was editorial_data, which MIN-4 found blank on 14 charts.
+if (exists('data/charts.csv')) {
+  const blank = csvRows('data/charts.csv').filter((c) => !(c.editorial_data || '').trim());
+  for (const c of blank.slice(0, 10)) fail('R20', `${c.id}: editorial_data is blank`);
+  if (blank.length > 10) fail('R20', `and ${blank.length - 10} more charts with a blank editorial_data`);
+  note(`R20 editorial_data present on ${csvRows('data/charts.csv').length - blank.length} charts`);
+}
+
+// ---------------------------------------------------------------------------
+// Rule 21: British English in reader-facing prose (WARNING)
+// ---------------------------------------------------------------------------
+// MIN-3. This is a style issue, not a correctness one, so it prints warnings and
+// never blocks a release. "Power meter" is the British cycling term and is allowed.
+const warnings = [];
+{
+  const US = [
+    'color', 'colors', 'center', 'centers', 'meter', 'meters', 'analyze', 'organize',
+    'behavior', 'defense', 'favor', 'labor', 'neighbor', 'traveling', 'modeling',
+  ];
+  const ALLOW = [/power meters?/gi];
+  const files = walk('src/pages', '.astro');
+  const hits = [];
+  for (const file of files) {
+    let text = read(file);
+    if (text.startsWith('---')) {
+      const end = text.indexOf('---', 3);
+      // Blank the frontmatter instead of cutting it, so reported line numbers
+      // still match the file an editor will open.
+      if (end !== -1) {
+        const head = text.slice(0, end + 3);
+        text = '\n'.repeat((head.match(/\n/g) || []).length) + text.slice(end + 3);
+      }
+    }
+    text = text.replace(/<style[\s\S]*?<\/style>/g, '');
+    text.split(/\r?\n/).forEach((line, i) => {
+      if (/^\s*(import|const|let|var|function|export|return|interface|type)\b/.test(line)) return;
+      if (line.includes('=>') || line.includes('${')) return;
+      // CSS declarations and Leaflet style objects use `color:`, which is not prose.
+      if (/\b(background-)?colou?r\s*:|\bstyle=|\.addTo\(|\bcolor:\s/.test(line)) return;
+      let prose = line;
+      for (const allow of ALLOW) prose = prose.replace(allow, 'ALLOWED');
+      for (const word of US) {
+        const re = new RegExp(`\\b${word}\\b`, 'i');
+        if (re.test(prose)) hits.push(`${file}:${i + 1} "${word}"`);
+      }
+    });
+  }
+  for (const h of hits.slice(0, 15)) warnings.push(`R21 US spelling ${h}`);
+  if (hits.length > 15) warnings.push(`R21 and ${hits.length - 15} more US spellings`);
+  note(`R21 en-GB scan of ${files.length} pages: ${hits.length} finding(s)`);
+}
+
+// ---------------------------------------------------------------------------
+// Rule 22: page size and word budgets (WARNING)
+// ---------------------------------------------------------------------------
+// MAJ-4: /charts/profile-taxonomy/ rendered 69,159 words. Both budgets are
+// warnings here because §10.5 makes a style/size breach a quality issue, not a
+// wrong or unsafe page.
+if (existsSync(join(ROOT, 'dist'))) {
+  const pages = walk('dist', '.html');
+  let largest = { file: '', bytes: 0 };
+  const heavy = [];
+  for (const file of pages) {
+    const body = read(file);
+    const bytes = Buffer.byteLength(body);
+    if (bytes > largest.bytes) largest = { file, bytes };
+    if (file.startsWith('dist/charts/') && bytes > 300 * 1024) {
+      // Strip SVG and scripts before counting: 8,000 scatter points are a page-weight
+      // problem, not 69,000 words of prose.
+      const words = body
+        .replace(/<svg[\s\S]*?<\/svg>/g, ' ')
+        .replace(/<script[\s\S]*?<\/script>/g, ' ')
+        .replace(/<style[\s\S]*?<\/style>/g, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean).length;
+      if (words > 2500) heavy.push(`${file} (${words} words)`);
+    }
+  }
+  if (largest.bytes > 1.5 * 1024 * 1024) {
+    warnings.push(`R22 ${largest.file} is ${(largest.bytes / 1024 / 1024).toFixed(2)} MB`);
+  }
+  for (const h of heavy.slice(0, 10)) warnings.push(`R22 over 2,500 words: ${h}`);
+  note(`R22 ${pages.length} pages; largest ${largest.file} ${(largest.bytes / 1024).toFixed(0)} KB; ${heavy.length} chart page(s) over 2,500 words`);
+} else {
+  note('R22 dist/ absent: build first to check page budgets');
+}
+
+// ---------------------------------------------------------------------------
+// Rule 23: ads may not be on while a trust page is missing
+// ---------------------------------------------------------------------------
+// MAJ-3: ads.txt and the AdSense tag were wired while the imprint, privacy and
+// terms pages did not exist. Legal pages are required before monetisation.
+{
+  const TRUST = ['disclaimer', 'imprint', 'privacy', 'terms', 'corrections', 'accessibility', 'advertising'];
+  const missing = TRUST.filter((p) => !exists(`src/pages/${p}.astro`));
+  // Match the rule src/lib/ads.ts uses: a well-formed, non-zero publisher id.
+  // The example id in that file's comment is documentation, not a live setting.
+  const raw = (process.env.PUBLIC_ADSENSE_CLIENT ?? '').trim();
+  const adsOn = /^ca-pub-\d{16}$/.test(raw) && !/^ca-pub-0+$/.test(raw);
+  if (adsOn && missing.length) {
+    fail('R23', `ads are enabled but trust pages are missing: ${missing.join(', ')}`);
+  } else if (adsOn) {
+    note('R23 ads enabled and all seven trust pages exist');
+  } else {
+    note(`R23 ads are off; the gate will fail once ads are on and a trust page is missing (${missing.length} missing)`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Rule 24: every chart page is traced to analysis/<qid>/results.json
+// ---------------------------------------------------------------------------
+// MAJ-1: no number was traced to code. `scripts/emit_results.py` now writes the
+// register record for every chart, and this rule fails when a record is missing
+// or when a record and its page disagree. The numbers printed in prose are not
+// yet in `figures`; that part of CA-101 stays open in qms/records/.
+{
+  const charts = csvRows('data/charts.csv');
+  const dirs = existsSync(join(ROOT, 'analysis'))
+    ? readdirSync(join(ROOT, 'analysis'), { withFileTypes: true }).filter((d) => d.isDirectory())
+    : [];
+  const byChart = new Map();
+  for (const d of dirs) {
+    const file = `analysis/${d.name}/results.json`;
+    if (!exists(file)) continue;
+    try {
+      const rec = JSON.parse(read(file));
+      byChart.set(rec.chart, { dir: d.name, rec });
+    } catch {
+      fail('R24', `${file} is not valid JSON`);
+    }
+  }
+  const split = (v) => String(v ?? '').split(/[;,]/).map((s) => s.trim()).filter(Boolean).sort().join(';');
+  for (const c of charts) {
+    const hit = byChart.get(c.id);
+    if (!hit) {
+      fail('R24', `${c.id}: no analysis/<qid>/results.json`);
+      continue;
+    }
+    const { dir, rec } = hit;
+    const want = {
+      title: c.title,
+      page: c.page,
+      datasets: split(c.dt_id),
+      sources: split(c.source_id),
+      licence: c.licence,
+      n: String(c.n),
+      method: c.method,
+    };
+    const got = {
+      title: rec.title,
+      page: rec.page,
+      datasets: split(rec.datasets),
+      sources: split(rec.sources),
+      licence: rec.licence,
+      n: String(rec.n),
+      method: rec.method,
+    };
+    for (const k of Object.keys(want)) {
+      if (got[k] !== want[k]) fail('R24', `${c.id}: results.json ${k} differs from data/charts.csv`);
+    }
+    if (dir !== c.page.replace(/^\/|\/$/g, '').split('/').pop()) {
+      fail('R24', `${c.id}: results live in analysis/${dir}, not the page slug`);
+    }
+    const pageFile = `src/pages/charts/${dir}.astro`;
+    if (!exists(pageFile)) {
+      fail('R24', `${c.id}: ${pageFile} does not exist`);
+      continue;
+    }
+    const src = read(pageFile);
+    const attr = (name) => {
+      const m =
+        src.match(new RegExp(`${name}="([^"]*)"`)) ||
+        src.match(new RegExp(`${name}=\\{'([^']*)'\\}`)) ||
+        src.match(new RegExp(`${name}=\\{(\\d+)\\}`));
+      return m ? m[1] : null;
+    };
+    if (attr('data-chart') !== c.id) fail('R24', `${c.id}: page does not declare data-chart="${c.id}"`);
+    for (const [name, value] of [
+      ['data-dt', c.dt_id],
+      ['data-source-id', c.source_id],
+      ['data-licence', c.licence],
+    ]) {
+      const declared = attr(name);
+      // An expression is computed at build time; a literal must match exactly.
+      if (declared !== null && declared.trim() !== value.trim()) {
+        fail('R24', `${c.id}: page ${name} is "${declared}", data/charts.csv says "${value}"`);
+      }
+    }
+    const declaredN = attr('data-n');
+    if (declaredN !== null && declaredN.trim() !== c.n.trim()) {
+      fail('R24', `${c.id}: page data-n is "${declaredN}", data/charts.csv says ${c.n}`);
+    }
+  }
+  note(`R24 ${byChart.size} results.json record(s) for ${charts.length} charts, all matching the register`);
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 aligned\n');
 for (const n of notes) console.log(`  ok   ${n}`);
+for (const w of warnings) console.log(`  WARN ${w}`);
 
 if (failures.length === 0) {
-  console.log('\nPASS: release rules 1-4 and 6 satisfied.\n');
+  console.log(`\nPASS: release rules 1-4 and 6 satisfied. ${warnings.length} warning(s)\n`);
   process.exit(0);
 }
 
 console.log('');
 for (const f of failures) console.log(`  FAIL ${f}`);
-console.log(`\n${failures.length} failure(s). Release blocked.\n`);
+console.log(`\n${failures.length} failure(s). Release blocked. ${warnings.length} warning(s)\n`);
 process.exit(1);

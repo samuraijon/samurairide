@@ -3,15 +3,15 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title="Method"
-  description="The rules behind every number: as-ran distance, computed speed, declared exclusions, no causal claims, corrections in public."
+  title="Methods"
+  description="How the data is collected, processed, checked and licensed: as-ran distance, computed speed, declared exclusions, uncertainty, privacy, independence and corrections."
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Method · release 01</p>
+      <p class="eyebrow">Methods · release 03</p>
       <h1>The rules are written before the chart.</h1>
       <p class="lede">
-        Choices that change the answer are fixed in advance and stated here. If a rule changes, the
+        Choices that change an answer are fixed in advance and stated here. If a rule changes, the
         change is recorded and the affected charts are re-checked — not quietly redrawn.
       </p>
     </header>
@@ -20,24 +20,62 @@ import Base from '../layouts/Base.astro';
   <section class="section">
     <div class="wrap">
       <div class="prose">
-        <h2>Distance is as-ran</h2>
+        <h2>Collection: open first</h2>
         <p>
-          Speed is distance divided by finishing time, so the two must describe the same ride.
-          Route announcements give the distance <em>planned</em>; the finishing time is
-          <em>as raced</em>. Where stages are shortened mid-race, the planned figure inflates the
-          speed.
+          Data comes from open dumps, official APIs and public records before any page is read. Every
+          source has a row in the source register with its licence, its URL, when it was retrieved
+          and the hash of the file that was used. A source that is closed is not bulk-copied; if a
+          licence is unclear, the material is not published until the owner has ruled on it.
         </p>
         <p>
-          Two editions needed correcting. The 2025 route lost stage 19 to a late change
-          (3,301.9 km as-ran, 43.44 km/h, not 43.68). The 2026 route lost 74.7 km to a heatwave and
-          a wildfire redeployment (3,245 km as-ran, 43.89 km/h). Every row records which basis it
-          uses and why.
+          Each chart names its source IDs. The <a href="/credits/">credits page</a> credits
+          photographs; the chart register in the repository lists all 74 charts with source, licence,
+          sample size and method.
         </p>
 
-        <h2>Speed is computed, never copied</h2>
+        <h2>Processing: a number is computed, not typed</h2>
         <p>
-          <code>speed_kmh = distance_km ÷ (time_s ÷ 3600)</code>, rounded to two decimals. The build
-          recomputes every row and fails if a stored value disagrees.
+          A script reads the source, writes a derived table to <code>data/derived/</code>, and the
+          page reads that table. The route is
+          <code>source → retrieval (with hash) → derived table (with recipe) → chart → page</code>.
+          Re-running the script from the same source must produce the same table; the release gate
+          fails if a stored speed disagrees with distance ÷ time.
+        </p>
+
+        <h2>Validation: what the gate checks</h2>
+        <p>
+          <code>scripts/qms-check.mjs</code> runs before a release. It fails the release if a chart
+          loses its source, licence, sample size or method; if a source ID is not in the register; if
+          a sample size is not a positive count; if a chart has no axis labels; if a registered chart
+          is not linked from the charts index; if the catalogue counts do not reconcile; or if the
+          chart register disagrees with <code>data/charts.csv</code>. A deliberate wrong number was
+          used once to prove the reconciliation check fails when it should.
+        </p>
+
+        <h2>Statistics: uncertainty is named, never decorative</h2>
+        <p>
+          Some charts describe a complete population — every edition of one race — so a 95% interval
+          there would be theatre; their fitted trends are labelled descriptive and carry an R². Where
+          a chart samples, it states the interval: the kit survival curve names its Greenwood band;
+          the home-win chart carries Wilson intervals and reports a Brier score against a base-rate
+          null. A modelled number is labelled as modelled.
+        </p>
+        <p>
+          Every model states whether it describes a difference <em>within</em> a unit (the same race
+          over years, the same rider over a career) or <em>between</em> units (race A against race
+          B). A between-unit association is never presented as a within-unit effect.
+        </p>
+
+        <h2>Distance is as-ran, speed is computed</h2>
+        <p>
+          Speed is distance divided by finishing time, so the two must describe the same ride. Route
+          announcements give the distance <em>planned</em>; the finishing time is <em>as raced</em>.
+          Where a stage is shortened mid-race, the planned figure inflates the speed.
+        </p>
+        <p>
+          Two editions needed correcting. The 2025 route lost stage 19 to a late change (3,301.9 km
+          as-ran, 43.44 km/h, not 43.68). The 2026 route lost 74.7 km to a heatwave and a wildfire
+          redeployment (3,245 km as-ran, 43.89 km/h). Every row records which basis it uses and why.
         </p>
 
         <h2>Age is taken at 1 July</h2>
@@ -49,35 +87,63 @@ import Base from '../layouts/Base.astro';
         <h2>Exclusions are declared, not silent</h2>
         <p>
           1905–1912 are excluded because those Tours were decided on points and have no finishing
-          time. 1915, 1940 and 1946 were not held. 1999–2005 have no recorded winner. That leaves
-          98 editions — the number printed on every Tour chart.
-        </p>
-
-        <h2>Uncertainty is named, never decorative</h2>
-        <p>
-          Four charts describe a complete population — every edition of one race — so a 95% interval
-          there would be theatre; their fitted trends are labelled descriptive and carry an R². The
-          kit survival curve names its Greenwood 95% band. The home-win chart, which samples 6,925
-          race-years out of a wider class of races, carries Wilson 95% intervals, and its model
-          reports a Brier score against a base-rate null. Each chart says which kind of uncertainty
-          it has; where none is shown, it is because there is no sampling to describe.
+          time. 1915, 1940 and 1946 were not held. 1999–2005 have no recorded winner. That leaves 98
+          editions — the number printed on every Tour chart.
         </p>
 
         <h2>No causal language</h2>
         <p>
-          These charts are observational: 98 editions of one race, 6,925 professional race-years, or
-          102 kit deals. "Speed rose as route length fell" is a description of two series; it is not
-          a claim that shortening a route causes a faster winning time, though part of the
-          relationship is arithmetic.
+          These charts are observational: 98 editions of one race, 51,861 rider-seasons, or 102 kit
+          deals. “Speed rose as route length fell” describes two series; it is not a claim that
+          shortening a route causes a faster winning time, though part of the relationship is
+          arithmetic.
+        </p>
+
+        <h2>Copyright and licences</h2>
+        <p>
+          Every chart prints the licence of the data behind it. Material under a share-alike licence
+          (CC BY-SA, ODbL) keeps that licence in anything derived from it. Pages that use
+          non-commercial data are labelled and carry no advertising. Where a chart's licence and a
+          third party's terms differ, the third party's terms win. Reuse rules for the site's own
+          text are on the <a href="/terms/">terms page</a>.
+        </p>
+
+        <h2>Privacy</h2>
+        <p>
+          Professional riders are public figures and appear by name for public results. Amateur and
+          club riders never appear by name: each person is replaced by a keyed hash (HMAC-SHA256 with
+          a secret key held outside the repository), so a distribution can be published without
+          identifying anyone. Names, street addresses, licence numbers and photographs of private
+          individuals are not published. When a rider joins a UCI-registered team, they become a
+          public sporting figure and appear by name from then on.
+        </p>
+        <p>
+          The site collects no reader data and runs no analytics. The
+          <a href="/privacy/">privacy page</a> states exactly what is and is not loaded.
+        </p>
+
+        <h2>Independence</h2>
+        <p>
+          No team, race, brand or governing body has editorial control. Advertising, affiliate links
+          and sponsorship are separated from the data by the
+          <a href="/advertising/">advertising policy</a>, and a sponsor cannot remove a finding.
         </p>
 
         <h2>Corrections happen in public</h2>
         <p>
           Errors are logged with a root cause and a corrective action, then fixed at the process
-          level. Three are on record already: the 2025 distance basis, the absence of change
-          control, and an arithmetic claim about the slowest Tour that was asserted rather than
-          computed.
+          level. The <a href="/corrections/">corrections page</a> holds the dated log; the repository
+          changelog holds every release.
         </p>
+
+        <h2>Limitations</h2>
+        <ul>
+          <li>Much of the data is observational and cannot identify a cause.</li>
+          <li>Some samples are small; a chart states its n and, where it matters, that the sample is thin.</li>
+          <li>Open data has gaps, and a missing row is not a zero. Where coverage is incomplete, the page says so.</li>
+          <li>Hashes and scripts make a result reproducible, not correct. Review and re-analysis do that.</li>
+          <li>The site is not certified to any standard, and its self-audit is not independent.</li>
+        </ul>
       </div>
     </div>
   </section>

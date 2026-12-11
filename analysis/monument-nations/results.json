@@ -1,0 +1,18 @@
+{
+  "chart": "CH-069",
+  "title": "Who takes the monument top-ten places",
+  "page": "/charts/monument-nations/",
+  "datasets": [
+    "DT-079"
+  ],
+  "sources": [
+    "SRC-014"
+  ],
+  "licence": "CC BY-SA 4.0",
+  "n": 4043,
+  "method": "Nationality share of top-ten placings at the five men's monuments by decade; DT-020 cleaned by DT-079 (at least five placings per race-year, ranks 1-10, blanks excluded); top-ten ceiling, 576 of 4,649 monument rows have no nationality",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

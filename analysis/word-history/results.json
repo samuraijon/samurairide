@@ -1,0 +1,18 @@
+{
+  "chart": "CH-040",
+  "title": "When English switched to bike",
+  "page": "/charts/word-history/",
+  "datasets": [
+    "DT-048"
+  ],
+  "sources": [
+    "SRC-033"
+  ],
+  "licence": "CC BY 3.0",
+  "n": 840,
+  "method": "Seven terms across 1900-2019 in the Google Books English 2019 corpus; share of all words per year, case-insensitive, smoothing 0",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

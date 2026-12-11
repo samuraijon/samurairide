@@ -1,0 +1,18 @@
+{
+  "chart": "CH-063",
+  "title": "What each grand tour pays",
+  "page": "/charts/grand-tour-prizes/",
+  "datasets": [
+    "DT-071"
+  ],
+  "sources": [
+    "SRC-036"
+  ],
+  "licence": "ASO and RCS copyright; official facts",
+  "n": 3,
+  "method": "2025 prize funds from the three regulations, each split into core fund and separately published special pot and checked against the document's printed total",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

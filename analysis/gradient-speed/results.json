@@ -1,0 +1,19 @@
+{
+  "chart": "CH-017",
+  "title": "What does gradient do to winning speed?",
+  "page": "/charts/gradient-speed/",
+  "datasets": [
+    "DT-027",
+    "DT-026"
+  ],
+  "sources": [
+    "SRC-013"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 5791,
+  "method": "Gradient measured from each route's own GPX trace (ascent / distance); winner speed from DT-014; 30x24 density grid, 2 m/km binned medians and least-squares fit; 5,791 of 5,791 edition names joined exactly, none imputed",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

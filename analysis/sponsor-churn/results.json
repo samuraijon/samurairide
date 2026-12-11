@@ -1,0 +1,18 @@
+{
+  "chart": "CH-020",
+  "title": "How often do sponsors join and leave?",
+  "page": "/charts/sponsor-churn/",
+  "datasets": [
+    "DT-028"
+  ],
+  "sources": [
+    "SRC-017"
+  ],
+  "licence": "CC0",
+  "n": 122,
+  "method": "Arrivals are statement start years, departures are recorded end years; censored statements have no departure and are never counted as a leave. Bars are statements, not teams, and a parent group plus its brand are two statements. Seasons with neither an arrival nor a departure are absent.",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

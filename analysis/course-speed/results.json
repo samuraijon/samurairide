@@ -1,0 +1,18 @@
+{
+  "chart": "CH-010",
+  "title": "Does a longer race mean a slower winner?",
+  "page": "/charts/course-speed/",
+  "datasets": [
+    "DT-014"
+  ],
+  "sources": [
+    "SRC-013"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 5791,
+  "method": "Median winning speed by distance band and climbing tercile; tercile cuts 8.04 and 13.42 m/km; exclusions 1,812 no time, 13 no gain, 463 under 40 km, 15 out of 20-60 km/h; regression speed ~ ln(distance) + climb per km, R2 0.318",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

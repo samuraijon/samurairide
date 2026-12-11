@@ -1,0 +1,18 @@
+{
+  "chart": "CH-065",
+  "title": "Where the women's Tour prize money goes",
+  "page": "/charts/femmes-prizes/",
+  "datasets": [
+    "DT-073"
+  ],
+  "sources": [
+    "SRC-037"
+  ],
+  "licence": "ASO copyright; official facts",
+  "n": 7,
+  "method": "Seven prize lines from the 2025 Tour de France Femmes regulation, checked against the printed summary and the 1.82% union tax; compared with the men's fund",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

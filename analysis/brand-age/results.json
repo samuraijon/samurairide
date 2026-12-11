@@ -1,0 +1,20 @@
+{
+  "chart": "CH-013",
+  "title": "How old cycling kit brands are",
+  "page": "/charts/brand-age/",
+  "datasets": [
+    "DT-022",
+    "DT-045"
+  ],
+  "sources": [
+    "SRC-010",
+    "SRC-031"
+  ],
+  "licence": "owner-authored (SRC-010) + CC0 (SRC-031)",
+  "n": 57,
+  "method": "Founding year from the Kit Index or an exact-name Wikidata inception statement; 57 of 298 brands dated (19.1%), the other 241 counted as undated rather than estimated",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

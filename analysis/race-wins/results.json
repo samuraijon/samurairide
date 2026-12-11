@@ -1,0 +1,18 @@
+{
+  "chart": "CH-052",
+  "title": "How many ranked riders win a race",
+  "page": "/charts/race-wins/",
+  "datasets": [
+    "DT-060"
+  ],
+  "sources": [
+    "SRC-012"
+  ],
+  "licence": "CC BY 4.0 (Korf / UCI deposit)",
+  "n": 3335389,
+  "method": "Distinct winners among distinct ranked riders per season, 2010-2020; identity (fullname, country); 7,534 of 51,861 riders won at least once",
+  "editorial_data": "Winner identity is (fullname, country), the deposit own key; riders who never won stay in the denominator; the page draws the season share, not the count alone.",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

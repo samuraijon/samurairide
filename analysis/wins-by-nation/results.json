@@ -1,0 +1,18 @@
+{
+  "chart": "CH-055",
+  "title": "Which country wins the most road races",
+  "page": "/charts/wins-by-nation/",
+  "datasets": [
+    "DT-063"
+  ],
+  "sources": [
+    "SRC-012"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 9745,
+  "method": "Road race-years won by winner country, 2010-2020; a grand tour is one race-year; top 12 drawn and 107 countries pooled; 4 rows without a country excluded",
+  "editorial_data": "A grand tour counts once per season, not once per stage; the top 12 countries are drawn and the other 107 are pooled so the tail is visible without noise.",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

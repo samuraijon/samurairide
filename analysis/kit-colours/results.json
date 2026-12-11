@@ -1,0 +1,18 @@
+{
+  "chart": "CH-005",
+  "title": "Colour of the peloton 2010-2026",
+  "page": "/charts/kit-colours/",
+  "datasets": [
+    "DT-019"
+  ],
+  "sources": [
+    "SRC-010"
+  ],
+  "licence": "owner-authored (all rights held by owner)",
+  "n": 284,
+  "method": "Team-seasons from the Kit Index colour spans, 72 men's and 49 women's; 13 colour names folded into the 12 families the index publishes; equal men/women panels on a shared 0-100% and 2010-2026 axis, one waffle square per recorded team, a 35-team season-by-season timeline, and small multiples of every family; sourced spans solid, editorial hatched",
+  "editorial_data": "yes",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

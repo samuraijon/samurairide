@@ -1,0 +1,18 @@
+{
+  "chart": "CH-021",
+  "title": "Where do the EuroVelo routes run?",
+  "page": "/charts/eurovelo/",
+  "datasets": [
+    "DT-029"
+  ],
+  "sources": [
+    "SRC-018"
+  ],
+  "licence": "ODbL 1.0",
+  "n": 19,
+  "method": "Every EuroVelo route relation carrying ref EV1 to EV19 and network=icn, geometry read from the Overpass API on 2026-12-09. Member ways de-duplicated per route and measured with haversine on the full geometry; the drawn copy is simplified to 300 m per way and the difference is stored per route. Total network length and length per route plotted, plus a map of the same lines.",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

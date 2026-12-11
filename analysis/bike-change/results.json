@@ -1,0 +1,18 @@
+{
+  "chart": "CH-045",
+  "title": "How the modern bike changed",
+  "page": "/charts/bike-change/",
+  "datasets": [
+    "DT-053"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 69456,
+  "method": "Share of pedal-bike model-years with disc brakes, carbon frames, 12-speed gears and 650b wheels, 2012-2026; each share uses its own recorded denominator",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

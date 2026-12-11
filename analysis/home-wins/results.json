@@ -1,0 +1,18 @@
+{
+  "chart": "CH-007",
+  "title": "Do locals win local races?",
+  "page": "/charts/home-wins/",
+  "datasets": [
+    "DT-010"
+  ],
+  "sources": [
+    "SRC-012"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 6925,
+  "method": "Home win = winner country equals race location; national championships excluded; Wilson 95% intervals by UCI class; logistic model on class, sex, category and year trained 2010-2017, tested 2018-2020, Brier 0.2004 vs null 0.2116",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

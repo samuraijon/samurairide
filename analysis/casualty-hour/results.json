@@ -1,0 +1,18 @@
+{
+  "chart": "CH-049",
+  "title": "The hour a cyclist is hurt",
+  "page": "/charts/casualty-hour/",
+  "datasets": [
+    "DT-057"
+  ],
+  "sources": [
+    "SRC-029"
+  ],
+  "licence": "Open Government Licence v3.0",
+  "n": 14999,
+  "method": "Pedal-cycle casualties in Great Britain, 2023, by hour of collision; KSI share within each hour; 14,999 casualties, 0 with a missing hour",
+  "editorial_data": "Hour buckets are the STATS19 collision hour as recorded, not a derived time of day; KSI share is shown within each hour so the count peak is not read as risk. One year only: no multi-year mean.",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

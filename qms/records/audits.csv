@@ -1,2 +1,3 @@
 id,date,scope,criteria,auditor,findings_major,findings_minor,conclusion,next
 AUD-001,2026-12-07,"PLAN-V4.md revision 5 against ISO 9001:2015 clauses 4-10","QMS-MAN-001 clause map; PLAN-V4.md sections 0-19; qms/records",Auditor (agent, non-independent),"3 (NC-001, NC-002, governance gap in 5/6/7/9/10)","2 (records absent; design inputs undefined)","Plan partially conforms: operation (8.x) strong, governance (5, 6, 7, 9, 10) absent. Corrective action CR-002 (plan rev 6 + QMS)","AUD-002 with release 1"
+AUD-005,2026-12-11,"handbook/main @ ec874f6; 9,930 pages","brief v20-23, QMS 10, trust 19, methods 25",Claude (first party),6,6,"Gate passes but checks form, not substance; 6 majors open",AUD-006 after Phase 0

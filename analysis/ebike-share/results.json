@@ -1,0 +1,18 @@
+{
+  "chart": "CH-047",
+  "title": "The rise of the e-bike",
+  "page": "/charts/ebike-share/",
+  "datasets": [
+    "DT-055"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 88777,
+  "method": "E-bike share of model-years by year and category, 2012-2026; an e-bike is a model whose propulsion contains pedal-assist",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

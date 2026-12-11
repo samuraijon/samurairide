@@ -1,0 +1,18 @@
+{
+  "chart": "CH-009",
+  "title": "How much does a race route climb?",
+  "page": "/charts/route-profiles/",
+  "datasets": [
+    "DT-013"
+  ],
+  "sources": [
+    "SRC-013"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 203,
+  "method": "Elevation resampled to 101 points per route with 5-point smoothing; median and 10-90th percentile bands; ascent per 100 km over the smoothed GPS/DEM trace; cross-checked against DT-012 ascent (median disagreement 1.86%); deterministic 203-route sample of 8,092 files",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

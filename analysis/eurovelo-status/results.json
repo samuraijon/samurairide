@@ -1,0 +1,18 @@
+{
+  "chart": "CH-028",
+  "title": "How much of each EuroVelo route is built?",
+  "page": "/charts/eurovelo-status/",
+  "datasets": [
+    "DT-036"
+  ],
+  "sources": [
+    "SRC-024"
+  ],
+  "licence": "ECF report, facts cited",
+  "n": 17,
+  "method": "Developed share per route from the ECF 2026 table; length-weighted total uses the table lengths",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

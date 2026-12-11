@@ -1,0 +1,21 @@
+{
+  "chart": "CH-067",
+  "title": "Did the women’s prize share change?",
+  "page": "/charts/women-series/",
+  "datasets": [
+    "DT-076"
+  ],
+  "sources": [
+    "SRC-036",
+    "SRC-037",
+    "SRC-038",
+    "SRC-040"
+  ],
+  "licence": "ASO copyright; official facts",
+  "n": 4,
+  "method": "Two ASO races, 2024 and 2025; each 2024 regulation's printed total checked (Tour 2,301,200, women’s Tour 246,860 + 4,493 tax, Vuelta 1,119,760, Vuelta Femenina 137,380); 2025 from DT-074; share = women’s fund / men’s fund of the same race and year",
+  "editorial_data": "Shares compare the women and men fund of the same race and year, never across races; each 2024 printed total is checked against the regulation; the tax line is added to the women Tour total.",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

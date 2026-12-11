@@ -1,0 +1,18 @@
+{
+  "chart": "CH-033",
+  "title": "Where Europe's bicycles are made",
+  "page": "/charts/bike-industry/",
+  "datasets": [
+    "DT-041"
+  ],
+  "sources": [
+    "SRC-028"
+  ],
+  "licence": "Eurostat, free reuse with attribution",
+  "n": 10,
+  "method": "Turnover and employment by country, 2023, NACE C30.92; turnover per person computed",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

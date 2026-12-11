@@ -1,0 +1,19 @@
+{
+  "chart": "CH-016",
+  "title": "Three grand tours, three decades of speed",
+  "page": "/charts/decade-speed/",
+  "datasets": [
+    "DT-025"
+  ],
+  "sources": [
+    "SRC-015",
+    "SRC-001"
+  ],
+  "licence": "CC BY-SA 4.0",
+  "n": 285,
+  "method": "Decade distribution from DT-025: linear-interpolated p10/p25/median/p75/p90 per race-decade, one panel per grand tour; 1912 Giro excluded (team classification)",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

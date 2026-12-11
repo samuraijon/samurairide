@@ -1,3 +1,28 @@
+## rev 69 — 2026-12-11
+
+**AUD-005 is logged and Phase 0 of its corrective action plan is done.**
+
+Seven trust pages exist: imprint, disclaimer, privacy, terms, corrections, accessibility and
+advertising. `/method/` is rewritten to the Methods spec: collection, processing, what the gate
+enforces, uncertainty, within versus between, licences, keyed-hash privacy, corrections and limits.
+The footer links all seven. Rule 23 fails the gate if ads are on while any page is missing; ads are
+off, so it is armed but quiet.
+
+The gate grew from 18 rules to 24. Rule 19 resolves all 96 internal links. Rule 20 makes
+`editorial_data` mandatory (all 74 charts now carry it). Rule 21 scans page prose for US spellings and
+allows "power meter" as the British cycling term. Rule 22 measures page size and word budgets. Rule 24
+requires `analysis/<slug>/results.json` for every chart and fails when a record disagrees with
+`data/charts.csv` or with the page's declared chart, dataset, source, licence or n.
+
+Two defects the audit found are fixed, not described: the two broken links now point at
+`/charts/tour-prizes/` and `/charts/cycle-speed/`, and 26 screenshots plus four scratch renders left
+the repository root (`/*.png` is ignored).
+
+One audit measurement was wrong and is corrected in the record: `/charts/profile-taxonomy/` is not
+69,159 words. It is 1.2 MB of HTML that draws 8,092 SVG points, with about 1,000 words of prose. The
+page-weight problem is real; the word count was a tag-stripping artefact. AUD-005's closure note keeps
+the corrected measurement.
+
 ## rev 68 — 2026-12-11
 
 **The catalogue now reconciles its two units at the source, not in a summary.**

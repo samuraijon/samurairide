@@ -1,0 +1,18 @@
+{
+  "chart": "CH-057",
+  "title": "Where the peloton gets its kit",
+  "page": "/charts/kit-supplier-country/",
+  "datasets": [
+    "DT-065"
+  ],
+  "sources": [
+    "SRC-010"
+  ],
+  "licence": "owner-authored (all rights held by owner)",
+  "n": 24,
+  "method": "24 clothing suppliers dressing 35 teams in the 2026 peloton, by the brand's recorded country; a supplier counts once, all 24 mapped; 4 teams with no supplier excluded",
+  "editorial_data": "A supplier counts once however many teams it dresses; four teams with no recorded supplier are excluded and the page says so rather than assigning a default.",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

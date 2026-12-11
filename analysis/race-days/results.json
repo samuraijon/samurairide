@@ -1,0 +1,18 @@
+{
+  "chart": "CH-056",
+  "title": "How many race editions a season holds",
+  "page": "/charts/race-days/",
+  "datasets": [
+    "DT-064"
+  ],
+  "sources": [
+    "SRC-013"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 8094,
+  "method": "Editions per season 2017-2023 split one-day and stage race; counts editions, not race days (no stage count or date held); 2017 coverage thin and 2020 a COVID season",
+  "editorial_data": "Editions, not race days, are the unit because the deposit holds no stage count or date; 2017 coverage is thin and 2020 is a COVID season, both marked on the page.",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

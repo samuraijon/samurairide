@@ -1,0 +1,18 @@
+{
+  "chart": "CH-042",
+  "title": "Every bike in the catalogue, drawn by its shape",
+  "page": "/charts/bike-geometry/",
+  "datasets": [
+    "DT-050"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 127979,
+  "method": "Every pedal-bike size with stack and reach, binned at 20 mm, one panel per category; 117,176 sizes fall inside the grid and 10,803 outside are counted",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

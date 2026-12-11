@@ -1,0 +1,18 @@
+{
+  "chart": "CH-001",
+  "title": "Winning speed and route length 1903-2026",
+  "page": "/charts/speed/",
+  "datasets": [
+    "DT-001"
+  ],
+  "sources": [
+    "SRC-001"
+  ],
+  "licence": "CC BY-SA 4.0",
+  "n": 98,
+  "method": "Descriptive scatter plus OLS on 1990-2026; distance small multiple",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

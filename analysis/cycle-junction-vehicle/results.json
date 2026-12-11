@@ -1,0 +1,18 @@
+{
+  "chart": "CH-041",
+  "title": "What hits a cyclist at each junction",
+  "page": "/charts/cycle-junction-vehicle/",
+  "datasets": [
+    "DT-049"
+  ],
+  "sources": [
+    "SRC-030"
+  ],
+  "licence": "Open Government Licence v3.0",
+  "n": 14999,
+  "method": "Pedal-cycle casualties in Great Britain 2023 by junction_detail_historic and the other vehicle in the collision; 70 cells, each a share of its junction type",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

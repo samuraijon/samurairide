@@ -1,0 +1,19 @@
+{
+  "chart": "CH-072",
+  "title": "Race routes fall into five shape families",
+  "page": "/charts/profile-taxonomy/",
+  "datasets": [
+    "DT-081",
+    "DT-083"
+  ],
+  "sources": [
+    "SRC-013"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 8092,
+  "method": "Discrete FPCA on 40-point normalised profiles for all 8,092 routes; k-means on three components, k=5, fixed seed; shape only, scale normalised away",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

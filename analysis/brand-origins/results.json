@@ -1,0 +1,18 @@
+{
+  "chart": "CH-012",
+  "title": "Where cycling kit brands come from",
+  "page": "/charts/brand-origins/",
+  "datasets": [
+    "DT-022"
+  ],
+  "sources": [
+    "SRC-010"
+  ],
+  "licence": "owner-authored (all rights held by owner)",
+  "n": 298,
+  "method": "Country counts from the Kit Index brand table; 297 of 298 brands carry a country; top 15 countries plotted, remainder grouped and stated",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

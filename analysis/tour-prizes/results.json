@@ -1,0 +1,18 @@
+{
+  "chart": "CH-062",
+  "title": "Where the Tour's prize money goes",
+  "page": "/charts/tour-prizes/",
+  "datasets": [
+    "DT-070"
+  ],
+  "sources": [
+    "SRC-036"
+  ],
+  "licence": "ASO copyright; official facts",
+  "n": 8,
+  "method": "Eight prize lines from the 2025 ASO regulation summary, checked against the printed total of €2,305,250; tax reported separately, not charted",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

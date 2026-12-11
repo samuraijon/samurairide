@@ -1,0 +1,18 @@
+{
+  "chart": "CH-008",
+  "title": "How long does a road career last?",
+  "page": "/charts/rider-survival/",
+  "datasets": [
+    "DT-011"
+  ],
+  "sources": [
+    "SRC-012"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 51861,
+  "method": "Kaplan-Meier on observed career length, right censoring at 2020, Greenwood 95% band; median 2 years; left truncation and the (name, country) identity rule stated on the page",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

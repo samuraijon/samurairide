@@ -1,0 +1,18 @@
+{
+  "chart": "CH-044",
+  "title": "What a bike weighs against its price",
+  "page": "/charts/bike-weight/",
+  "datasets": [
+    "DT-052"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 7224,
+  "method": "Median total weight per model-year (sizes[].geometry.total_weight, kg) in 500 USD price bands by category; 38.1% of USD-priced model-years carry a weight",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

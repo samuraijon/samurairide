@@ -1,0 +1,18 @@
+{
+  "chart": "CH-050",
+  "title": "The month a cyclist is hurt",
+  "page": "/charts/casualty-month/",
+  "datasets": [
+    "DT-058"
+  ],
+  "sources": [
+    "SRC-029"
+  ],
+  "licence": "Open Government Licence v3.0",
+  "n": 14999,
+  "method": "Pedal-cycle casualties in 2023 by month, drawn per calendar day and with the KSI share; one year, so no three-year mean",
+  "editorial_data": "Month buckets are calendar months of 2023, with the per-day rate beside the count because month length differs; single year, so seasonal claims are labelled provisional.",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}

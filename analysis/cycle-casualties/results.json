@@ -1,0 +1,18 @@
+{
+  "chart": "CH-034",
+  "title": "Who gets hurt on a bicycle?",
+  "page": "/charts/cycle-casualties/",
+  "datasets": [
+    "DT-042"
+  ],
+  "sources": [
+    "SRC-029"
+  ],
+  "licence": "Open Government Licence v3.0",
+  "n": 14539,
+  "method": "Pedal-cycle casualties by age band and severity, Great Britain 2023, unknown ages excluded",
+  "editorial_data": "no",
+  "figures": {},
+  "generated_by": "scripts/emit_results.py",
+  "generated_from": "data/charts.csv"
+}
