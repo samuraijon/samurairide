@@ -27,6 +27,19 @@
   --c6: #ff2f6d;
   --c7: #00a7c4;
   --c8: #8a5a00;
+  /* UCI rainbow stripes, in the order and RGB values of the UCI jersey
+     guidelines (2025): blue, red, black, yellow, green. */
+  --uci-blue: #0078c8;
+  --uci-red: #c8143c;
+  --uci-black: #000000;
+  --uci-yellow: #fae100;
+  --uci-green: #32b432;
+  --uci-stripes: linear-gradient(180deg,
+    var(--uci-blue) 0 2px,
+    var(--uci-red) 2px 4px,
+    var(--uci-black) 4px 6px,
+    var(--uci-yellow) 6px 8px,
+    var(--uci-green) 8px 10px);
   --serif: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -104,7 +117,7 @@ p { margin: 0 0 1em; }
 .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 10px 14px; z-index: 100; border-radius: 8px; }
 .skip:focus { left: 12px; top: 12px; }
 
-/* Header: sticky, translucent, with a rainbow rule under it */
+/* Header: sticky, translucent, with the UCI rainbow stripes under it */
 .site-head {
   position: sticky;
   top: 0;
@@ -117,23 +130,8 @@ p { margin: 0 0 1em; }
 .site-head::after {
   content: "";
   display: block;
-  height: 3px;
-  /* One continuous hue ramp: every stop is 30 degrees further round the wheel, at one
-     saturation and one lightness, so the colours follow in order instead of jumping. */
-  background: linear-gradient(90deg,
-    hsl(300 88% 58%) 0%,
-    hsl(330 88% 58%) 8.3%,
-    hsl(360 88% 58%) 16.6%,
-    hsl(30 88% 58%) 25%,
-    hsl(60 88% 58%) 33.3%,
-    hsl(90 88% 58%) 41.6%,
-    hsl(120 88% 58%) 50%,
-    hsl(150 88% 58%) 58.3%,
-    hsl(180 88% 58%) 66.6%,
-    hsl(210 88% 58%) 75%,
-    hsl(240 88% 58%) 83.3%,
-    hsl(270 88% 58%) 91.6%,
-    hsl(300 88% 58%) 100%);
+  height: 10px;
+  background: var(--uci-stripes);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
 .nav-links { min-width: 0; }
@@ -453,7 +451,7 @@ details.more-values .value-list { margin-top: 12px; }
 .hypothesis { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: #fff; padding: 14px 16px; margin: 12px 0 0; color: var(--ink); font-size: 15px; }
 
 /* Footer */
-.foot { padding: 44px 0 56px; color: #cfc6ea; font-size: 12.5px; background: #170f2e; border-top: 3px solid transparent; border-image: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6), var(--c7)) 1; }
+.foot { padding: 54px 0 56px; color: #cfc6ea; font-size: 12.5px; background: #170f2e var(--uci-stripes) no-repeat top / 100% 10px; }
 .foot p { margin: 0 0 8px; max-width: 95ch; }
 .foot b { color: #fff; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 18px; font-size: 12.5px; }
