@@ -119,6 +119,6 @@
 ## Open majors
 
 - **MAJ-1**: register facts, headline figures and the printed prose figures are traced. Rule 25 fails on any typed figure that duplicates a computed value, and on any currency or thousands figure without a record or a written reason. The allowed literal list (51 entries) is the remaining judgement: each is a chart scale, a quoted regulation line or an example, and each carries a note.
-- **MAJ-4**: closed for `/charts/profile-taxonomy/`. The page is 105 KB, uses the §8.1 order and keeps its figures in the record. The other 73 chart pages still use the older layout; moving them over is page-by-page work, not an audit finding.
+- **MAJ-4**: closed for all 74 chart pages. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order.
 - **MAJ-5**: closed in code: the gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings, not the repository.
 - **MAJ-6**: raw data has a fetch path and a manifest, but no off-GitHub mirror and no CI deploy.
