@@ -73,6 +73,15 @@
 | Table-level descriptives | done | `data/descriptives.csv`: 124 tables, 260,149 rows, rows, variables, year range, empty-cell share and join keys; rebuilt from DT-091 |
 | About the data page | done | `/about-the-data/`: reads `data/register.csv` and `data/descriptives.csv` at build time; 9,940 pages build; gate PASS |
 
+## Phase 4 — analysis
+
+| Item | State | Evidence |
+|---|---|---|
+| Pre-registration protocol | done | `docs/analysis/PREREG.md`: question, unit, n rule, outcome, predictors, banned list, model, uncertainty, falsifier, decision rule, commit proof |
+| Pre-registered run | done | the Soup dictionary was frozen at `1a450f3` before `DT-082` ran; BH FDR q = 0.05, 10,000 shuffles, nulls published with the hits |
+| Matched models and uncertainty | done where modelled | Wilson intervals and a Brier score against a base rate (home win), a Greenwood band (kit survival), R² labelled descriptive elsewhere; every chart names its method and n |
+| Retrospective analyses | stated, not relabelled | the charts and studies published before the protocol keep their method and limits and are recorded as retrospective; a new test registers first |
+
 ## Phase 5 — site
 
 | Item | State |

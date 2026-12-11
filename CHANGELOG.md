@@ -1,3 +1,17 @@
+## rev 81 — 2026-12-11
+
+**Phase 4 adds the pre-registration protocol, with the Soup as its precedent.**
+
+`docs/analysis/PREREG.md` freezes the fields a test needs before it runs: question, unit, data and
+hash, n rule, outcome, predictors, banned predictors, model, within/between statement, uncertainty,
+falsifier and decision rule. The commit hash records the order.
+
+The one run that already followed that order is the Soup: its dictionary was committed at `1a450f3`
+before the screen, which used BH FDR at 0.05 and 10,000 shuffles, and published the nulls beside the
+hits. The charts and studies that predate the protocol are not relabelled: they keep their method,
+n and limits and are recorded as retrospective. A new analysis, including one on LeTourDataSet,
+registers before it reads the data.
+
 ## rev 80 — 2026-12-11
 
 **Phase 3 adds a descriptive inventory and an About the data page built from it.**
