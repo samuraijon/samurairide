@@ -1,0 +1,102 @@
+---
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+
+// Release log, read from the repository changelog at build time so the page and
+// the file cannot disagree. Each entry shows the revision, its date and the
+// summary paragraph the changelog gives for that release.
+const raw = fs.readFileSync('CHANGELOG.md', 'utf8');
+const blocks = raw.split(/^## rev /m).slice(1);
+
+const clean = (text: string) =>
+  text
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const releases = blocks.map((block) => {
+  const [head, ...rest] = block.split('\n');
+  const match = head.match(/^(\d+)\s+—\s+(.+)$/);
+  const body = rest.join('\n').trim();
+  const firstPara = body.split(/\n\s*\n/)[0] ?? '';
+  return {
+    rev: match?.[1] ?? '?',
+    date: match?.[2]?.trim() ?? '',
+    summary: clean(firstPara),
+    lines: body.split('\n').filter((line) => line.trim()).length,
+  };
+});
+
+const shown = releases.slice(0, 20);
+---
+
+<Base
+  title="Changelog"
+  description="Every release of Cycling, measured., with its date and a short account of what changed. Read from the repository changelog at build time."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Trust · release log</p>
+      <h1>Every release is dated and written down.</h1>
+      <p class="lede">
+        A number can only be trusted if you can see when it changed and why. This page is built from
+        the project's changelog file at the moment the site is built, so the newest release here is
+        the one in the code. The {releases.length} releases below run newest first.
+      </p>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Releases</h2>
+        <p>
+          Each entry gives the revision number, the date and the changelog's own summary of that
+          release. The full text, including the method notes, stays in the repository file.
+        </p>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr><th>Rev</th><th>Date</th><th>What changed</th></tr>
+        </thead>
+        <tbody>
+          {shown.map((r) => (
+            <tr>
+              <td class="mono">{r.rev}</td>
+              <td class="mono">{r.date}</td>
+              <td>{r.summary}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="prose">
+        <p>
+          Newest first: the twenty most recent releases are shown. The other {Math.max(0, releases.length - shown.length)}
+          and the full detail of every entry are in <code>CHANGELOG.md</code> in the repository.
+        </p>
+
+        <h2>What a release can change</h2>
+        <ul>
+          <li><b>A number:</b> only through its <code>results.json</code>, the table and the recipe; the gate fails on a mismatch.</li>
+          <li><b>A page:</b> text, layout and links, with the gate and the internal audit re-run before the push.</li>
+          <li><b>A source:</b> a new register row and a licence, never an unrecorded fetch.</li>
+        </ul>
+        <p>
+          If a release changed something you rely on, the corrections page says how to report a
+          problem and what happens next.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next</span>
+      <a href="/corrections/">Report a problem, or read the corrections log →</a>
+    </div>
+  </div>
+</Base>

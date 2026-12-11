@@ -1,3 +1,13 @@
+## rev 77 — 2026-12-11
+
+**A changelog page now sits with the trust pages.**
+
+`/changelog/` reads `CHANGELOG.md` at build time and lists the twenty newest releases with their date
+and the file's own summary, so the page cannot drift from the file. The footer links to it, the
+corrections page points to it, and the internal audit now counts it as the tenth trust page.
+
+Build 9,939 pages; gate PASS, 0 warnings.
+
 ## rev 76 — 2026-12-11
 
 **Correction: the 1,089-word figure in AUD-006 counted the whole page, not the story.**

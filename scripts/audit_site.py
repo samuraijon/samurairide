@@ -102,7 +102,7 @@ def main() -> None:
                 broken.append((str(page.relative_to(DIST)), target))
     missing_alt = sum(1 for p in pages if re.search(r"<img (?![^>]*\balt=)", p.read_text(errors="ignore")))
 
-    trust = ["about", "imprint", "privacy", "terms", "disclaimer", "corrections", "accessibility", "advertising", "method"]
+    trust = ["about", "imprint", "privacy", "terms", "disclaimer", "corrections", "accessibility", "advertising", "method", "changelog"]
     trust_missing = [t for t in trust if not (DIST / t / "index.html").exists()]
 
     records = list((ROOT / "analysis").glob("*/results.json"))

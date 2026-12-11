@@ -72,7 +72,7 @@
 |---|---|
 | Trust pages | done: imprint, disclaimer, privacy, terms, corrections, accessibility, advertising |
 | Methods page to §25 | done (`/method/`) |
-| Credits, licences, changelog pages | credits exists; changelog page not built |
+| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (rev 77) |
 
 ## Decisions recorded
 
