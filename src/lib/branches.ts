@@ -620,11 +620,17 @@ export const branches: Branch[] = [
         name: '2025 grand tour prize funds, core and special',
         note: 'Three regulations, three pots: Tour 2,305,250, Giro 1,636,460 (867,510 regular + 768,950 special) and Vuelta 1,115,775 with no special layer. Each split is checked against the printed total.',
       },
+      {
+        id: 'DT-072',
+        name: 'Grand tour prize funds, 2019–2025',
+        note: 'Six official regulations: Tour 2019/2021/2025, Vuelta 2019/2025, Giro 2025. The Tour rose 0.6% in six years, the Vuelta fell 0.4%. The Giro has one year only, because no official 2019 or 2021 PDF was found.',
+      },
     ],
     charts: [
       { id: 'CH-033', title: 'Where Europe’s bicycles are made', href: '/charts/bike-industry/' },
       { id: 'CH-062', title: 'Where the Tour’s prize money goes', href: '/charts/tour-prizes/' },
       { id: 'CH-063', title: 'What each grand tour pays', href: '/charts/grand-tour-prizes/' },
+      { id: 'CH-064', title: 'Have grand tour prizes grown?', href: '/charts/prize-series/' },
       { id: 'CH-059', title: 'Does Europe make its own bikes?', href: '/charts/bike-trade/' },
       { id: 'CH-060', title: 'How much bicycle arrives per person', href: '/charts/bike-imports/' },
     ],
@@ -632,10 +638,10 @@ export const branches: Branch[] = [
     gaps: [
       'Manufacturing and trade are now both held (DT-041, DT-067, DT-068), but retail prices and sales volumes are not: a trade balance is not a market, and NACE 30.92 includes invalid carriages.',
       'The trade figures are a small UN Comtrade extract, cited as official facts; the raw records are not published, so a reader cannot re-tally them without a Comtrade account.',
-      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. A prize series across years is still missing.',
+      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. The series now runs 2019–2025 for the Tour and the Vuelta; the Giro has 2025 only.',
     ],
     nextStep:
-      'Repeat the three tables for an earlier edition, 2019 or 2015, so a prize series exists and not one year. The organisers keep older regulations, so the work is a download and a parse, not a new source.',
+      'Find the Giro 2019 and 2021 regulations on an official RCS host, then add the women\'s Tour and Vuelta funds, so the series covers both sexes and all three races.',
   },
 ];
 

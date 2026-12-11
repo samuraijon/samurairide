@@ -107,3 +107,15 @@ a local copy, do not publish the file, and cite the document. The copy stays in
 
 **Still open:** a prize series across years. That needs the regulation of each earlier
 edition, and the organisers keep old files.
+
+## Earlier editions, downloaded 2026-12-11
+
+| Race | File | Year |
+|---|---|---|
+| Tour de France | `rules-reglement-tour-de-france-2019.pdf` | 2019 |
+| Tour de France | `tdf-2021-reglement.pdf` | 2021 |
+| Vuelta a España | `ve19-reglamento-fr.pdf` | 2019 |
+
+All three come from ASO's own storage and are hashed in `DS-012`. The Giro 2019 and 2021
+regulations were not found on an official RCS host; mirror copies exist, but a mirror is
+not the organiser, so those years stay open.

@@ -1,0 +1,64 @@
+{
+  "id": "DT-072",
+  "path": "data/derived/prize-series.csv",
+  "recipe": "scripts/prize_series.py",
+  "inputs": [
+    {
+      "id": "DS-011",
+      "path": "data/raw/regulations/12-lv25-reglamento-ingles-tecnico-v6.pdf"
+    },
+    {
+      "id": "DS-011",
+      "path": "data/raw/regulations/giro25-regolamento.pdf"
+    },
+    {
+      "id": "DS-012",
+      "path": "data/raw/regulations/rules-reglement-tour-de-france-2019.pdf"
+    },
+    {
+      "id": "DS-012",
+      "path": "data/raw/regulations/tdf-2021-reglement.pdf"
+    },
+    {
+      "id": "DS-011",
+      "path": "data/raw/regulations/tdf25-reglement-fr-en.pdf"
+    },
+    {
+      "id": "DS-012",
+      "path": "data/raw/regulations/ve19-reglamento-fr.pdf"
+    }
+  ],
+  "output_sha256": "0e0a2025c87189b0abda04411405d8278006d2580643e5d4c1ce9541d3e6a872",
+  "rows": 6,
+  "licence": "ASO and RCS copyright; official facts (figures cited, PDFs not republished)",
+  "generated": "2026-12-11",
+  "rules": [
+    "one row per race and edition, read from the organiser's regulation",
+    "each document's lines must sum to the total printed in the same document",
+    "no Giro 2019 or 2021: no official PDF found, so the gap is left open"
+  ],
+  "coverage": {
+    "editions": {
+      "Giro d'Italia": [
+        2025
+      ],
+      "Tour de France": [
+        2019,
+        2021,
+        2025
+      ],
+      "Vuelta a Espa\u00f1a": [
+        2019,
+        2025
+      ]
+    },
+    "files": {
+      "12-lv25-reglamento-ingles-tecnico-v6.pdf": "e10f5f42ce9b9b7aad34b889036fa5701fd84d2c9e8509d1ba479f9ae4f8f80f",
+      "giro25-regolamento.pdf": "1f348d42ad7a49259ac9c9c1a7588fc2a780ed81ff81f43c1684bffb042da200",
+      "rules-reglement-tour-de-france-2019.pdf": "bc910da6e629181468a282d9fe86f3a7b7ff27693d4ff48e4628a955b55e3cc4",
+      "tdf-2021-reglement.pdf": "a0c07e6bfb196d60a994d0343b9c1e7b857eaddd5e65d1d45f5aee22da320205",
+      "tdf25-reglement-fr-en.pdf": "53647ed16275e1b0122882fe095145d3db2a372d06385ed548859cc6e05f0967",
+      "ve19-reglamento-fr.pdf": "7a5d5cf77ef5274f658b4ae2b9bacef254e60a6c1e12881c90564c726d4e07ad"
+    }
+  }
+}

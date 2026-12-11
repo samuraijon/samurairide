@@ -1,10 +1,13 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 56. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 57. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
 
+- **Prize series, 2019–2025.** Six official regulations: Tour 2019/2021/2025, Vuelta
+  2019/2025, Giro 2025. DT-072/CH-064: Tour +0.6%, Vuelta −0.4%, Giro one year. The Giro
+  2019/2021 gap is open because no official PDF was found.
 - **Giro and Vuelta added, special pots separate.** DT-071/CH-063 compares the three 2025
   funds: Tour 2,305,250, Giro 1,636,460 (867,510 + 768,950), Vuelta 1,115,775. Every split is
   checked against the document's printed total. A prize series across years is the next step.

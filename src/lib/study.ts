@@ -25,6 +25,37 @@ export interface ChartStudy {
 
 
 export const chartStudies: Record<string, ChartStudy> = {
+  '/charts/prize-series/': {
+    background:
+      'A prize fund is set before each edition and printed in the regulation. Comparing editions shows whether the money grows with the sport.',
+    priorArt:
+      'Six official regulations are held: Tour 2019, 2021 and 2025; Vuelta 2019 and 2025; Giro 2025. Each prints its own total.',
+    gap:
+      'The project had one year of prize money. A single year cannot say whether the fund grows, falls or stands still.',
+    problem: 'Have the grand tour prize funds grown since 2019?',
+    aim: 'Read six regulations and draw the fund for each edition on one scale.',
+    objectives: [
+      'Download the regulation of each edition from the organiser.',
+      'Check each document\'s prize lines against its printed total.',
+      'Leave the Giro 2019 and 2021 gap open rather than estimate it.',
+    ],
+    hypothesis: 'The funds will rise with the sport\'s revenue, at least in cash terms.',
+    axes: 'Category axis: edition year, 2019 to 2025. Value axis: prize fund in euro.',
+    derivation:
+      'One row per race and edition from the regulations; prize-series.csv (DT-072) from scripts/prize_series.py, which stops on any mismatch.',
+    limits:
+      'Cash, not real terms. Six editions, not a full history. The Giro has one point. Before tax and team shares.',
+    results: [
+      'The Tour paid 2,291,700 in 2019, 2,288,450 in 2021 and 2,305,250 in 2025: +0.6% over six years.',
+      'The Vuelta paid 1,120,000 in 2019 and 1,115,775 in 2025: −0.4%.',
+      'The Giro paid 1,636,460 in 2025, its only held year.',
+    ],
+    discussion: [
+      'A flat cash fund is a real cut once prices are counted, so the organisers did not grow the prize with the sport.',
+      'The 2021 dip fits the COVID year, but two points cannot prove a cause.',
+    ],
+    conclusion: 'The grand tour prize funds have stood still in cash terms since 2019.',
+  },
   '/charts/grand-tour-prizes/': {
     background:
       'The three grand tours are run by two organisers: ASO owns the Tour and the Vuelta, RCS owns the Giro. Each prints a prize schedule in its own regulation, in its own layout.',

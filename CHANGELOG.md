@@ -2,6 +2,20 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 57 — 2026-12-11
+
+**The prize series, 2019 to 2025.** Six official regulations are now held and parsed:
+Tour 2019, 2021 and 2025; Vuelta 2019 and 2025; Giro 2025. `DT-072`/`CH-064` draws the
+funds on one scale. The Tour rose 0.6% in six years (2,291,700 to 2,305,250), the Vuelta
+fell 0.4% (1,120,000 to 1,115,775), and the Giro has one point at 1,636,460.
+
+The Giro 2019 and 2021 regulations were not found on an official RCS host, so those years
+are absent, not estimated. The chart draws the Giro as a single dot and says so.
+
+`scripts/prize_series.py` checks every document against its printed total: eight lines for
+the Tour, thirteen for the Vuelta, regular plus special for the Giro. A mismatch stops the
+recipe.
+
 ## rev 56 — 2026-12-11
 
 **The Giro and Vuelta prize lines added, each special pot kept apart.** `DT-071`/`CH-063`
