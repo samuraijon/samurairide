@@ -1,3 +1,18 @@
+## rev 74 — 2026-12-11
+
+**AUD-006, the internal re-audit, is done and logged; the gate now runs in CI.**
+
+`scripts/audit_site.py` measures the built site instead of assuming it: pages, chart pages, gate
+result, broken internal links, images without alt text, trust pages, table hashes, page size and chart
+prose length. It writes `qms/records/audits/AUD-006.md`. The audit found no majors and no minors beyond
+one: the median chart page still runs 1,089 words against the brief's 300–600-word story guide. That is
+logged as AUD-006-MIN-1 with CA-109.
+
+`.github/workflows/quality.yml` runs on every push to `handbook/main`: install, recompute records,
+gate, build, gate. A failure opens or updates one issue labelled `qms-fatal` with the run link and the
+commit. Nothing is deployed and no secret is used. `qms/audit-checklist.md` sets out the repeatable
+steps and the thresholds.
+
 ## rev 73 — 2026-12-11
 
 **MAJ-4 closed: the profile-taxonomy page follows the question template and weighs 105 KB, not 1.2 MB.**

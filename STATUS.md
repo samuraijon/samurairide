@@ -23,6 +23,8 @@
 | British English | done | rule 21 scans page prose; 0 findings |
 | `make build` / gate pass | done | build 9,938 pages; `node scripts/qms-check.mjs` exits 0 with 0 warnings |
 | `STATUS.md` | done | this file |
+| AUD-006 internal re-audit | done | `qms/records/audits/AUD-006.md`: 9,938 pages, 74 charts, 0 broken links, 0 missing alt, 0 hash drift; one minor on prose length |
+| Gate runs in CI with an issue on failure | done | `.github/workflows/quality.yml` (npm ci, emit, gate, build, gate, issue `qms-fatal`) |
 | Pushed to `handbook/main` | done | commit `a3ad6ae` |
 
 ## Traceability pass — MAJ-1 (headline half) and MAJ-2
@@ -90,5 +92,5 @@
 
 - **MAJ-1**: register facts, headline figures and the printed prose figures are traced. Rule 25 fails on any typed figure that duplicates a computed value, and on any currency or thousands figure without a record or a written reason. The allowed literal list (51 entries) is the remaining judgement: each is a chart scale, a quoted regulation line or an example, and each carries a note.
 - **MAJ-4**: closed for `/charts/profile-taxonomy/`. The page is 105 KB, uses the §8.1 order and keeps its figures in the record. The other 73 chart pages still use the older layout; moving them over is page-by-page work, not an audit finding.
-- **MAJ-5**: notifications on a fatal build are not built.
+- **MAJ-5**: closed in code: the gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings, not the repository.
 - **MAJ-6**: raw data has a fetch path and a manifest, but no off-GitHub mirror and no CI deploy.

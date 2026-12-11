@@ -18,3 +18,4 @@ AUD-005-MIN-3,2026-12-11,AUD-005,style,US spellings,minor,rule 21 scans prose; 0
 AUD-005-MIN-4,2026-12-11,AUD-005,brief 10.1,editorial_data blank for 14 charts,minor,all 74 filled; rule 20 makes it mandatory,Field added late,agent,2026-12-11,closed,2026-12-11
 AUD-005-MIN-5,2026-12-11,AUD-005,brief 1.10,Push and visibility change without a later yes,minor,"protocol checklist in STATUS.md: ask, stop, wait",Report merged ask and action,agent,2026-12-11,closed,2026-12-11
 AUD-005-MIN-6,2026-12-11,AUD-005,reporting,Stale commit quoted,minor,STATUS.md records HEAD; reports re-read it,Copying an old value,agent,2026-12-11,closed,2026-12-11
+AUD-006-MIN-1,2026-12-11,AUD-006,brief 8.1,"Median chart prose 1,089 words; guide is 300-600",minor,Recorded; one page (profile-taxonomy) now sits at about 400 words,Template grew as pages accumulated process text,agent,2027-01-31,open,

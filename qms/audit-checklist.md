@@ -1,0 +1,47 @@
+# Internal audit checklist
+
+> QMS-AUD-001 · rev 1 · owner: Quality Owner · effective 2026-12-11 · approver: Quality Owner · supersedes: none
+
+Use this for AUD-006 and every monthly surveillance audit (brief §10.4, §26).
+It is the wider, slower look; `node scripts/qms-check.mjs` stays the release gate.
+
+## Scope
+
+- the branch pushed to `handbook/main`, not the local tree;
+- the built site in `dist/`, after `npm run build`;
+- the registers, `analysis/*/results.json`, `STATUS.md` and the QMS records.
+
+## Steps
+
+1. Read `git rev-parse HEAD` and record it. Build from a clean clone when you can.
+2. Run `python3 scripts/emit_results.py`, then `node scripts/qms-check.mjs` before the build.
+3. Run `npm run build`, then the gate again after the build.
+4. Run `python3 scripts/audit_site.py`. It measures the built site and writes the report.
+5. Read the findings. Each one gets a grade, a record in `qms/records/nonconformities.csv` and, if it needs work, a row in `corrective-actions.csv`.
+6. Fix the majors and rerun the same steps. Do not close a finding without a measurement.
+7. Add the audit row to `qms/records/audits.csv` and leave the report in `qms/records/audits/`.
+
+## What must be measured, not assumed
+
+| Item | Threshold |
+|---|---|
+| Gate | exit 0, 0 warnings |
+| Rule 24 | 74 records for 74 charts |
+| Internal links | 0 broken |
+| Images | 0 without alt text |
+| Trust pages | 9 present: about, imprint, privacy, terms, disclaimer, corrections, accessibility, advertising, method |
+| Table hashes | 0 mismatched |
+| Chart prose | median 300–600 words; none under 300 without a reason |
+| Page size | none over 500 KB without a recorded reason |
+| Small samples | every n < 100 has a written note on the page |
+| Owner placeholders | listed in `STATUS.md`, still marked |
+
+## Grades
+
+- **MAJOR**: wrong, unsafe or unlawful content can reach a reader, or a number cannot be traced.
+- **MINOR**: a requirement is partly met, or an isolated lapse.
+- **OBS**: an observation or an opportunity, no action required.
+
+## At the end
+
+State in the report: the commit, the gate result, the counts, each finding with its grade, and the next audit date.
