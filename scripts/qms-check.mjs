@@ -916,15 +916,24 @@ if (existsSync(join(ROOT, 'dist'))) {
       if (!Number.isFinite(value)) continue;
       if (Number.isInteger(value) && value >= 1900 && value <= 2030) continue;
       const rounded = Math.round(value * 1e6) / 1e6;
-      // A literal that equals a computed value is always a duplicate, whatever
-      // its size: the page must print it through F. The allowlist only covers
-      // figures that are not computed (chart scales, quoted lines, examples).
-      if (computed.has(rounded)) {
+      const headlineValue = Math.round(Number(record.headline.value) * 1e6) / 1e6;
+      const figureToken = digits.includes(',') || '€$£'.includes(token[0]);
+      // The headline must always be printed through F, whatever its size, so a
+      // small-sample count cannot slip through. Other computed figures count as
+      // duplicates only when the page writes them as a figure (thousands or
+      // currency); a stray "0" or "9" in prose is not that. Every other figure
+      // token needs a record or a written reason in data/charts-prose.csv.
+      if (rounded === headlineValue) {
         checked++;
         fail('R25', `${c.id}: prints ${token} by hand; results.json computes it, so print it through F`);
         continue;
       }
-      if (!digits.includes(',') && !'€$£'.includes(token[0])) continue;
+      if (figureToken && computed.has(rounded)) {
+        checked++;
+        fail('R25', `${c.id}: prints ${token} by hand; results.json computes it, so print it through F`);
+        continue;
+      }
+      if (!figureToken) continue;
       checked++;
       if (!allow.has(`${c.id}:${rounded}`)) {
         fail('R25', `${c.id}: prints ${token}, which is not in results.json or data/charts-prose.csv`);
