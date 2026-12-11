@@ -1059,14 +1059,19 @@ wiki-kit-images.csv,,sha1,descriptive,empty,26,0,100.0,0,,,,,
 wiki-kit-images.csv,,disbanded,descriptive,int,26,8,69.2,6,2002,2025,,,
 wiki-kit-images.csv,,page_url,descriptive,text,26,26,0.0,26,,,,,
 wiki-kit-images.csv,,confidence,descriptive,text,26,26,0.0,2,,,,,
-wikidata-races.csv,,item,key,empty,244771,0,100.0,0,,,Wikidata QID,,
-wikidata-races.csv,,label,descriptive,empty,244771,0,100.0,0,,,,,
-wikidata-races.csv,,country,key,empty,244771,0,100.0,0,,,ISO country,,
-wikidata-races.csv,,inception_year,descriptive,empty,244771,0,100.0,0,,,,,
-wikidata-teams.csv,,item,key,empty,198703,0,100.0,0,,,Wikidata QID,,
-wikidata-teams.csv,,label,descriptive,empty,198703,0,100.0,0,,,,,
-wikidata-teams.csv,,country,key,empty,198703,0,100.0,0,,,ISO country,,
-wikidata-teams.csv,,inception_year,descriptive,empty,198703,0,100.0,0,,,,,
+wikidata-coverage.csv,DT-089,step,descriptive,text,12,12,0.0,12,,,,,CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)
+wikidata-coverage.csv,DT-089,n,descriptive,int,12,12,0.0,11,0,41480,,,CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)
+wikidata-coverage.csv,DT-089,of,descriptive,int,12,12,0.0,5,0,41480,,,CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)
+wikidata-coverage.csv,DT-089,share,outcome,text,12,8,33.3,8,,,,total;all_rows;n,CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)
+wikidata-coverage.csv,DT-089,note,descriptive,text,12,9,25.0,8,,,,,CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)
+wikidata-races.csv,DT-088,item,key,text,41480,41480,0.0,5000,,,Wikidata QID,,CC0 1.0
+wikidata-races.csv,DT-088,label,descriptive,text,41480,41480,0.0,5000,,,,,CC0 1.0
+wikidata-races.csv,DT-088,country,key,text,41480,39014,5.9,409,,,ISO country,,CC0 1.0
+wikidata-races.csv,DT-088,inception_year,descriptive,int,41480,1478,96.4,126,1876,2026,,,CC0 1.0
+wikidata-teams.csv,DT-092,item,key,text,304,304,0.0,304,,,Wikidata QID,,CC0 1.0
+wikidata-teams.csv,DT-092,label,descriptive,text,304,304,0.0,304,,,,,CC0 1.0
+wikidata-teams.csv,DT-092,country,key,text,304,155,49.0,35,,,ISO country,,CC0 1.0
+wikidata-teams.csv,DT-092,inception_year,descriptive,int,304,63,79.3,36,1902,2021,,,CC0 1.0
 wins-by-nation.csv,DT-063,rank,descriptive,int,119,119,0.0,119,1,119,,,CC BY 4.0 (inherited)
 wins-by-nation.csv,DT-063,country_code,outcome,text,119,119,0.0,119,,,,,CC BY 4.0 (inherited)
 wins-by-nation.csv,DT-063,country,key,text,119,119,0.0,119,,,ISO country,,CC BY 4.0 (inherited)

@@ -1,3 +1,18 @@
+## rev 80 — 2026-12-11
+
+**Phase 3 adds a descriptive inventory and an About the data page built from it.**
+
+`scripts/descriptives.py` reads the variable audit and writes one row per derived table:
+rows, variables, year range, empty-cell share and declared join keys. The result is 124 tables and
+260,149 rows; 53 tables hold fewer than 20 rows and 66 declare no join key, which is the honest
+picture of a corpus built table by table.
+
+`/about-the-data/` renders that file and the source register at build time, with the unit of a row,
+the difference between a blank and a zero, the join rules, the banned predictors and the four named
+gaps. No count on the page is typed by hand. The footer links to it beside Data and Method.
+
+Build 9,940 pages; gate PASS, 0 warnings.
+
 ## rev 79 — 2026-12-11
 
 **Phase 1 is in: the held data is inventoried, Le Tour is validated, and Wikidata has a measured coverage funnel. Phase 2 adds the variable audit.**

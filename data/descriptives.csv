@@ -1,0 +1,125 @@
+table,dataset_id,rows,variables,year_min,year_max,missing_pct,join_keys,licence
+tour-winners.csv,DT-001,98,12,1903,2026,8.2,ISO country; rider name; year,CC BY-SA 4.0
+corpus.csv,DT-003,8094,16,2017,2023,9.8,race name (normalised); season,CC BY 4.0 (inherited from DS-003/DS-004)
+uci-road-race-years.csv,DT-007,9749,17,2010,2020,0.0,organiser string; year,CC BY 4.0 (inherited from DS-006)
+uci-road-coverage.csv,DT-008,11,7,2010,2020,0.0,year,CC BY 4.0 (inherited from DS-006)
+tour-speed-era.csv,DT-009,98,6,1903,2026,19.0,rider name; year,CC BY-SA 4.0 (series) + cited figures (SRC-011)
+home-wins-by-class.csv,DT-010,28,7,,,0.0,,CC BY 4.0 (inherited from DS-006)
+rider-careers.csv,DT-011,51861,11,,,0.0,ISO country,CC BY 4.0 (inherited)
+route-geometry.csv,DT-012,203,18,,,0.0,,CC BY 4.0 (inherited from DS-005)
+route-profiles.csv,DT-013,203,6,,,0.0,,CC BY 4.0 (inherited from DS-005)
+course-speed.csv,DT-014,5791,8,2017,2023,0.0,race name (normalised); season,CC BY 4.0 (inherited from DS-003/DS-004)
+route-steepest.csv,DT-015,201,6,,,0.0,,CC BY 4.0 (inherited from DS-005)
+route-census.csv,DT-016,8092,13,2017,2023,0.0,season,CC BY 4.0 (inherited from DS-005)
+route-geometry-census.csv,DT-017,8092,10,,,0.0,,CC BY 4.0 (inherited from DS-005)
+edition-dates.csv,DT-018,6394,4,,,0.0,race name (normalised),CC BY 4.0 (inherited from DS-003)
+colour-teams.csv,DT-019,284,7,2010,2026,0.0,season; team id,owner-authored (SRC-010)
+pre2010-top10.csv,DT-020,4868,11,1900,2009,9.5,rider name; year,CC BY-SA 4.0 (Wikipedia edition articles)
+route-density.csv,DT-021,63064,4,,,0.0,,CC BY 4.0 (inherited from DS-005)
+brand-profiles.csv,DT-022,298,9,,,29.5,ISO country,owner-authored (SRC-010)
+route-reuse.csv,DT-023,3945,9,,,0.0,,CC BY 4.0 (inherited from SRC-013)
+grand-tours.csv,DT-024,188,11,1909,2025,9.6,year,CC BY-SA 4.0 (inherited from SRC-015)
+decade-speed.csv,DT-025,36,9,,,0.0,,CC BY-SA 4.0 (inherited from DT-001/SRC-001 and DT-024/SRC-015)
+route-gradient.csv,DT-026,8092,19,2017,2023,0.1,season,
+gradient-speed.csv,DT-027,5791,15,2017,2023,0.0,race name (normalised); season,
+team-sponsors.csv,DT-028,122,10,,,6.2,ISO country; team id,
+eurovelo-routes.csv,DT-029,17,11,,,0.0,,ODbL 1.0 (inherited from SRC-018)
+sportive-field.csv,DT-030,9,8,2026,2026,9.7,ISO country; year,"facts, cited per event"
+kit-atlas.csv,DT-032,307,17,1955,2027,27.1,ISO country; season,CC BY-SA 4.0 (inherited from SRC-021); each Commons file under its own free licence
+eurovelo-terrain.csv,DT-033,17,8,,,0.0,,"free use with attribution (SRTM, GMTED2010 and national models, via Mapzen Terrain Tiles)"
+bike-fit.csv,DT-034,139,6,,,0.0,,CC BY-SA 4.0 (Bike Book)
+bike-tyres.csv,DT-035,144,7,2000,2026,0.0,year,CC BY-SA 4.0 (Bike Book)
+eurovelo-status.csv,DT-036,17,12,,,0.0,,"ECF report, facts cited"
+cycling-harm.csv,DT-037,22,12,2004,2025,0.0,year,OGL v3 (DfT)
+bike-prices.csv,DT-038,92,7,2010,2026,0.0,year,CC BY-SA 4.0 (Bike Book)
+pageviews.csv,DT-039,213,5,,,0.0,,CC0 (Wikimedia pageview data)
+rider-power.csv,DT-040,5,8,,,0.0,,CC0 (GoldenCheetah OpenData)
+bike-industry.csv,DT-041,33,9,2021,2023,0.7,year,"Eurostat, free reuse with attribution"
+cycling-casualties.csv,DT-042,8,7,,,0.0,,Open Government Licence v3.0
+cycling-other-vehicle.csv,DT-043,7,6,,,0.0,,Open Government Licence v3.0
+cycling-speed-limit.csv,DT-044,6,6,,,0.0,,Open Government Licence v3.0
+brand-founding.csv,DT-045,17,10,,,0.0,,CC0 1.0 (Wikidata statements)
+race-weather.csv,DT-046,1655,18,2017,2023,0.0,race name (normalised); season,CC BY 4.0 (Open-Meteo; race and route tables as their own rows)
+cycling-junction.csv,DT-047,10,9,,,0.0,,Open Government Licence v3.0
+ngram-cycling.csv,DT-048,840,3,1900,2019,0.0,year,CC BY 3.0 Unported
+cycling-junction-vehicle.csv,DT-049,70,10,,,0.0,,Open Government Licence v3.0
+bike-geometry-all.csv,DT-050,338,6,,,0.0,,CC BY-SA 4.0 (Bike Book)
+bike-groupset-price.csv,DT-051,32,13,,,0.5,,CC BY-SA 4.0 (Bike Book)
+bike-weight-price.csv,DT-052,86,7,,,0.3,,CC BY-SA 4.0 (Bike Book)
+bike-change.csv,DT-053,15,29,2012,2026,0.0,year,CC BY-SA 4.0 (Bike Book)
+bike-price-index.csv,DT-054,17,4,2010,2026,1.5,year,CC BY-SA 4.0 (Bike Book)
+bike-ebike.csv,DT-055,105,6,2012,2026,0.0,year,CC BY-SA 4.0 (Bike Book)
+bike-price-gap.csv,DT-056,5,9,,,0.0,,CC BY-SA 4.0 (Bike Book)
+cycling-hour.csv,DT-057,24,8,,,0.0,,Open Government Licence v3.0
+cycling-month.csv,DT-058,12,9,,,0.0,,Open Government Licence v3.0
+cycling-rural.csv,DT-059,3,8,,,0.0,,Open Government Licence v3.0
+rider-wins.csv,DT-060,11,5,2010,2020,0.0,season,CC BY 4.0 (inherited)
+peloton-age.csv,DT-061,11,9,2010,2020,0.0,season,CC BY 4.0 (inherited)
+early-win.csv,DT-062,4,7,,,0.0,,CC BY 4.0 (inherited)
+wins-by-nation.csv,DT-063,119,6,,,0.0,ISO country,CC BY 4.0 (inherited)
+race-days.csv,DT-064,7,5,2017,2023,0.0,season,CC BY 4.0 (inherited)
+kit-supplier-country.csv,DT-065,12,5,,,0.0,ISO country,owner-authored (SRC-010)
+riders-per-million.csv,DT-066,108,8,,,0.0,ISO country,CC BY 4.0 (inherited: UCI deposit + World Bank)
+bike-trade.csv,DT-067,37,9,,,2.7,ISO country,"UN Comtrade copyright; official-facts, derived figures only"
+bike-imports.csv,DT-068,36,7,,,0.0,ISO country,"UN Comtrade copyright; official-facts, derived figures only"
+bike-share-launches.csv,DT-069,60,5,1966,2025,0.0,year,CC BY-SA 4.0 (Wikipedia contributors)
+tour-prizes.csv,DT-070,8,5,,,0.0,,"ASO copyright; official facts (figures cited, PDF not republished)"
+grand-tour-prizes.csv,DT-071,3,10,,,0.0,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+prize-series.csv,DT-072,7,5,2014,2025,0.0,year,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+femmes-prizes.csv,DT-073,7,5,,,0.0,,"ASO copyright; official facts (figures cited, PDF not republished)"
+women-share.csv,DT-074,3,10,,,0.0,,ASO and RCS copyright; derived figures from official facts
+giro-women-prizes.csv,DT-075,14,5,,,0.0,,"RCS copyright; official facts (figures cited, PDF not republished)"
+women-series.csv,DT-076,4,9,2024,2025,0.0,year,ASO copyright; derived figures from official facts
+giro-women-prizes-2024.csv,DT-077,14,5,,,0.0,,"RCS copyright; official facts (figures cited, PDF not republished)"
+prize-per-km.csv,DT-078,7,6,2014,2025,0.0,year,ASO and RCS copyright; derived figures
+monument-nations.csv,DT-079,11,18,,,0.0,,CC BY-SA 4.0 (inherited from SRC-014)
+career-reverse.csv,DT-080,11,11,,,0.0,,CC BY 4.0 (inherited from DS-006)
+route-elevation-profiles.csv,DT-081,8092,85,,,0.0,,CC BY 4.0 (inherited from DS-005)
+soup.csv,DT-082,73,11,,,2.2,,CC BY 4.0 (inherited from DT-003 and DT-027)
+route-profile-pcs.csv,DT-083,8092,7,,,0.0,,CC BY 4.0 (inherited from DS-005 and DS-004)
+race-embedding.csv,DT-084,621,4,,,0.0,,CC BY 4.0 (inherited from DS-005 and DS-004)
+team-budgets.csv,DT-085,4,12,2022,2025,12.5,year,NBB public consultation; derived figures only
+letour-editions.csv,DT-086,118,16,1903,2026,3.0,year,MIT
+letour-validation.csv,DT-087,204,6,,,14.8,,MIT (dataset) and CC BY-SA 4.0 (DT-001 comparison)
+wikidata-races.csv,DT-088,41480,4,,,25.6,ISO country; Wikidata QID,CC0 1.0
+wikidata-coverage.csv,DT-089,12,5,,,11.7,,CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)
+wikidata-teams.csv,DT-092,304,4,,,32.1,ISO country; Wikidata QID,CC0 1.0
+brand-founding-review.csv,,337,11,,,35.2,,
+colour-share.csv,,194,7,2010,2026,0.0,season,
+deal-survival.csv,,15,7,,,0.0,,
+image-credits.csv,,9,9,,,11.1,,
+kit-brand-sets.csv,,18,2,,,0.0,,
+kit-brands.csv,,298,5,,,29.3,ISO country,
+kit-census-raw.csv,,457,17,1955,2027,30.4,ISO country; season,
+kit-colour-families.csv,,12,2,,,0.0,,
+kit-colours-national.csv,,100,12,,,0.4,,
+kit-colours.csv,,103,12,,,0.4,,
+kit-deals.csv,,70,8,,,10.7,team id,
+kit-discipline-legend.csv,,8,2,,,0.0,,
+kit-images.csv,,6,12,,,0.0,,
+kit-index-manifest-2.csv,,13,3,,,0.0,,
+kit-index-manifest.csv,,9,3,,,0.0,,
+kit-listed.csv,,7,5,,,0.0,,
+kit-milestones.csv,,15,4,2006,2027,0.0,year,
+kit-national-deals.csv,,14,6,,,10.7,ISO country,
+kit-owners.csv,,19,3,,,1.8,,
+kit-palettes.csv,,48,6,,,0.0,,
+kit-price-pairs.csv,,8,6,,,0.0,,
+kit-prices.csv,,8,5,2013,2026,0.0,year,
+kit-profile-facets.csv,,9,2,,,0.0,,
+kit-regions.csv,,35,2,,,0.0,ISO country,
+kit-santic-prices.csv,,19,4,,,0.0,,
+kit-shops.csv,,14,16,,,0.0,,
+kit-tag-legend.csv,,15,2,,,0.0,,
+kit-team-colours.csv,,72,6,,,5.8,team id,
+kit-team-suppliers.csv,,40,3,,,0.0,,
+kit-teams.csv,,44,7,,,5.2,team id,
+kit-verify.csv,,54,5,,,34.8,,
+kit-women-colours.csv,,49,6,,,5.8,team id,
+kit-women-deals.csv,,32,8,,,10.2,team id,
+refresh-queue.csv,,21,10,,,11.4,,
+sportive-events.csv,,13,14,2026,2027,0.0,ISO country; year,
+team-registry.csv,,72,2,,,0.0,team id,
+wiki-cycling-census.csv,,1200,6,,,0.0,,
+wiki-cycling-pages.csv,,7304,6,,,0.0,,
+wiki-kit-images.csv,,26,20,2019,2023,34.2,season,

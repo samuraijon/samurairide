@@ -164,6 +164,18 @@ def main() -> int:
             "usage_basis": "open-licence",
         })
 
+    m = meta("DT-093")
+    add({
+        "id": "DT-093", "kind": "derived",
+        "name": "Table-level descriptives across the corpus",
+        "url": m["path"], "licence": m["licence"], "class": "B", "retrieved": day,
+        "sha256": m["output_sha256"],
+        "coverage": f"{m['rows']} derived tables: rows, variables, year range, empty share, join keys",
+        "notes": "Recipe scripts/descriptives.py reads DT-091 and writes one row per table. The /about-the-data/ page renders this file at build time.",
+        "refresh_grade": "R3", "last_verified": verify, "next_due": due,
+        "usage_basis": "open-licence",
+    })
+
     with open(REG, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\r\n")
         w.writeheader()

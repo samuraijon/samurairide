@@ -1,0 +1,21 @@
+{
+ "id": "DT-093",
+ "path": "data/descriptives.csv",
+ "recipe": "scripts/descriptives.py",
+ "inputs": [
+  {
+   "id": "DT-091",
+   "path": "data/variables.csv"
+  }
+ ],
+ "output_sha256": "2421b15b648bf41c61a3f944d33db0fcf32a780dbdd2e479d1bf1727d145fa8c",
+ "rows": 124,
+ "generated": "2026-12-11",
+ "licence": "Mixed; the licence column repeats each table's own licence",
+ "rules": [
+  "one row per committed derived table",
+  "rows and variables are read from DT-091",
+  "missing_pct is empty cells over all cells, never an imputation",
+  "year range is the min and max of the table's year or season column"
+ ]
+}

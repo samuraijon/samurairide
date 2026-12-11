@@ -477,6 +477,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/wikidata-coverage.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/wikidata-races.csv"
   },
   {
@@ -496,8 +500,8 @@
    "path": "data/derived/women-share.csv"
   }
  ],
- "output_sha256": "931da187265d9ba845eb6df184d8681a2f1f50f9a37ec6d5a6b70d82fddfa624",
- "rows": 1093,
+ "output_sha256": "8e8a21d0e08c27023232947823bc3e361bc9427b6d0944a766e83c9731911c3c",
+ "rows": 1098,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",
  "rules": [

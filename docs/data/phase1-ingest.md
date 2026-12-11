@@ -90,12 +90,12 @@ of a different race, and this page does not hide that.
 ## Phase 2 - the variable audit
 
 `scripts/variables_audit.py` reads every committed derived table (except itself and the
-inventory) and writes `data/variables.csv`: **1093** variables across
-**123** tables.
+inventory) and writes `data/variables.csv`: **1098** variables across
+**124** tables.
 
-- **116** keys, **176** outcomes,
-  **801** descriptive columns.
-- **62** outcome columns carry a banned
+- **116** keys, **177** outcomes,
+  **805** descriptive columns.
+- **63** outcome columns carry a banned
   predictor list, and the list is definitional: speed against distance and time, a margin
   against the two times, a share against its total.
 - Empty values are counted, never imputed. A key is not a predictor: `year` is a control.
