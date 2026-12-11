@@ -1,0 +1,44 @@
+{
+  "id": "DT-071",
+  "path": "data/derived/grand-tour-prizes.csv",
+  "recipe": "scripts/grand_tour_prizes.py",
+  "inputs": [
+    {
+      "id": "DS-011",
+      "path": "data/raw/regulations/tdf25-reglement-fr-en.pdf"
+    },
+    {
+      "id": "DS-011",
+      "path": "data/raw/regulations/giro25-regolamento.pdf"
+    },
+    {
+      "id": "DS-011",
+      "path": "data/raw/regulations/12-lv25-reglamento-ingles-tecnico-v6.pdf"
+    }
+  ],
+  "output_sha256": "1c15ce50f7c9b9b00a9ad5fc352b148aff3c36755c7c8f0535f8e31740b1f641",
+  "rows": 3,
+  "licence": "ASO and RCS copyright; official facts (figures cited, PDFs not republished)",
+  "generated": "2026-12-11",
+  "rules": [
+    "Tour: 7 core summary lines plus the special bonus line, which must sum to the printed total",
+    "Giro: 'regolamentari' and 'speciali' totals from the RIEPILOGO, which must sum to its printed total",
+    "Vuelta: the 13 summary lines must sum to the printed TOTAL PRIZES",
+    "special pot = a separately published prize layer; the Vuelta has none"
+  ],
+  "coverage": {
+    "editions": [
+      "112th, 2025",
+      "108th, 2025",
+      "80th, 2025"
+    ],
+    "total_eur": 5057485,
+    "special_eur": 792950,
+    "sha256": {
+      "tdf25-reglement-fr-en.pdf": "53647ed16275e1b0122882fe095145d3db2a372d06385ed548859cc6e05f0967",
+      "giro25-regolamento.pdf": "1f348d42ad7a49259ac9c9c1a7588fc2a780ed81ff81f43c1684bffb042da200",
+      "12-lv25-reglamento-ingles-tecnico-v6.pdf": "e10f5f42ce9b9b7aad34b889036fa5701fd84d2c9e8509d1ba479f9ae4f8f80f"
+    },
+    "note": "Giro winner = 115,668 regular + 150,000 special; Tour winner takes 500,000 and the 24,000 bonus is not winner-specific."
+  }
+}

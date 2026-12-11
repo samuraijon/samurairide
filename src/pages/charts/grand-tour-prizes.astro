@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/grand-tour-prizes.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw).map((r) => ({
+  race: r.race,
+  edition: r.edition,
+  core: Number(r.core_eur),
+  special: Number(r.special_eur),
+  total: Number(r.total_eur),
+  winner: Number(r.winner_eur),
+  stageWin: Number(r.stage_win_eur),
+  specialShare: Number(r.special_share),
+  perStage: Number(r.total_per_stage),
+}));
+
+const tour = all.find((r) => r.race === 'Tour de France')!;
+const giro = all.find((r) => r.race === "Giro d'Italia")!;
+const vuelta = all.find((r) => r.race === 'Vuelta a España')!;
+const giroShare = Math.round((giro.total / tour.total) * 1000) / 10;
+const vueltaShare = Math.round((vuelta.total / tour.total) * 1000) / 10;
+
+const W = 1000;
+const rowH = 92;
+const top0 = 96;
+const H = top0 + all.length * rowH + 70;
+const left = 210;
+const right = W - 150;
+const max = 2500000;
+const x = (v: number) => left + (v / max) * (right - left);
+const ticks = [0, 500000, 1000000, 1500000, 2000000, 2500000];
+const eur = (n: number) => `€${n.toLocaleString('en-GB')}`;
+const mil = (n: number) => `€${(n / 1e6).toFixed(2)} m`;
+
+const values = [
+  { label: 'Tour de France', value: `${mil(tour.total)} · core ${mil(tour.core)} + ${mil(tour.special)}` },
+  { label: "Giro d'Italia", value: `${mil(giro.total)} · special pot ${mil(giro.special)} (${giro.specialShare}%)` },
+  { label: 'Vuelta a España', value: `${mil(vuelta.total)} · no special pot` },
+  { label: 'Giro as share of the Tour', value: `${giroShare}%` },
+  { label: 'Vuelta as share of the Tour', value: `${vueltaShare}%` },
+  { label: 'Winner takes', value: `${eur(tour.winner)} / ${eur(giro.winner)} / ${eur(vuelta.winner)}` },
+];
+---
+
+<Base
+  title="What each grand tour pays"
+  description="2025 prize funds: Tour de France €2,305,250, Giro d'Italia €1,636,460 and Vuelta a España €1,115,775, read from the three official regulations with each special pot kept separate."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-063 · Economy &amp; industry</p>
+      <h1>The Giro pays €1.64 m. Half of it sits in a special pot.</h1>
+      <p class="lede">
+        The three grand tours of 2025 pay {mil(tour.total)} (Tour), {mil(giro.total)} (Giro) and
+        {' '}{mil(vuelta.total)} (Vuelta). The Giro is {giroShare}% of the Tour, the Vuelta
+        {' '}{vueltaShare}%. Each bar is split into the core prize fund and a special pot published
+        separately: {mil(giro.special)} for the Giro, {mil(tour.special)} for the Tour, none for the
+        Vuelta.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-063"
+      data-dt="DT-071"
+      data-source-id="SRC-036"
+      data-licence="ASO and RCS copyright; official facts"
+      data-n={all.length}
+      kicker={`3 races · 2025 · ${mil(tour.total + giro.total + vuelta.total)} in prizes`}
+      title="Prize fund of the 2025 grand tours, core and special pot"
+      source="ASO, Règlement du Tour de France 2025; RCS, Regolamento del Giro 2025; ASO, Reglamento de La Vuelta 2025"
+      sourceUrl="https://storage-aso.lequipe.fr/ASO/cycling_tdf/tdf25-reglement-fr-en.pdf"
+      licence="ASO and RCS copyright; figures cited, PDFs not republished"
+      n={all.length}
+      method="One row per race. Tour: seven core summary lines plus the 24,000 special bonus line, checked against the printed total of 2,305,250. Giro: the regulation's own summary, 'regolamentari' 867,510 and 'speciali' 768,950, checked against 1,636,460. Vuelta: the 13 summary lines checked against 1,115,775; it has no special pot. The recipe stops on any mismatch. The derived table is data/derived/grand-tour-prizes.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>Three pots, built three ways.</b> The Tour's special line (24,000) is small and not winner-specific. The Giro's special pot is a second layer published in a separate article, and the winner's 265,668 includes 150,000 of it. The Vuelta has no special layer, so its bar is one colour. All figures are before tax and before the team shares the money. The women's tours are not in this table.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Prize funds: Tour ${tour.total}, Giro ${giro.total} with ${giro.special} special, Vuelta ${vuelta.total}.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top0 - 24} y2={H - 54} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={H - 32} text-anchor="middle">
+              {t === 0 ? '0' : `€${(t / 1e6).toFixed(1)} m`}
+            </text>
+          </g>
+        ))}
+
+        {all.map((r, i) => {
+          const y0 = top0 + i * rowH;
+          const coreW = x(r.core) - left;
+          const specialW = x(r.total) - x(r.core);
+          return (
+            <g>
+              <text x={left - 14} y={y0 + 22} text-anchor="end" class="annotation">{r.race}</text>
+              <text x={left - 14} y={y0 + 42} text-anchor="end" class="annotation-muted">{r.edition}</text>
+              <rect x={left} y={y0 + 4} width={Math.max(3, coreW)} height="30" rx="4" fill="var(--accent)" opacity="0.82">
+                <title>{`${r.race}: core prize fund ${eur(r.core)}`}</title>
+              </rect>
+              {r.special > 0 && (
+                <rect x={left + coreW} y={y0 + 4} width={Math.max(2, specialW)} height="30" rx="4" fill="var(--orange)" opacity="0.92">
+                  <title>{`${r.race}: special pot ${eur(r.special)}`}</title>
+                </rect>
+              )}
+              <text x={x(r.total) + 10} y={y0 + 24} class="annotation-muted">{mil(r.total)}</text>
+              <text x={left} y={y0 + 62} class="annotation-muted">
+                winner {eur(r.winner)} · stage win {eur(r.stageWin)} · {eur(r.perStage)} per stage
+              </text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={left} y1={top0 - 30} y2={H - 54} />
+        <line class="axis" x1={left} x2={right} y1={H - 54} y2={H - 54} />
+        <text class="axis-title" x={(left + right) / 2} y={H - 8} text-anchor="middle">
+          Prize fund, euro (2025 regulations)
+        </text>
+        <text class="axis-title" x={left} y={top0 - 44}>Race</text>
+
+        <g transform={`translate(${left},26)`}>
+          <rect x="0" y="-10" width="12" height="12" rx="2" fill="var(--accent)" opacity="0.82" />
+          <text class="annotation-muted" x="18" y="1">core prize fund</text>
+          <rect x="132" y="-10" width="12" height="12" rx="2" fill="var(--orange)" opacity="0.92" />
+          <text class="annotation-muted" x="150" y="1">special pot, published separately</text>
+        </g>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Three pots, built three ways</h2>
+      </div>
+      <div class="prose">
+        <h3>The Giro's second layer is as big as its first</h3>
+        <p>
+          RCS prints {mil(giro.core)} of regular prizes and then a special pot of
+          {' '}{mil(giro.special)}, nearly half of the total. A reader who compares only the regular
+          line would rank the Giro at half its real fund.
+        </p>
+        <h3>The winner's prize follows the same pattern</h3>
+        <p>
+          The Tour winner takes {eur(tour.winner)}. The Giro winner takes {eur(giro.winner)}, which is
+          115,668 in the regular table plus 150,000 from the special pot. The Vuelta winner takes
+          {' '}{eur(vuelta.winner)}. A stage win is worth about the same in all three: 11,000 to 11,010.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say what a rider keeps, because teams share prizes and tax applies. It cannot
+          compare with the women's tours, which set their own smaller funds. And it is one year:
+          a series needs the regulation of each earlier edition.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/tour-prizes/">How the Tour splits its €2.3 m →</a>
+    </div>
+  </div>
+</Base>

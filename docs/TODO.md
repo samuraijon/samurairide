@@ -1,10 +1,13 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 55. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 56. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
 
+- **Giro and Vuelta added, special pots separate.** DT-071/CH-063 compares the three 2025
+  funds: Tour 2,305,250, Giro 1,636,460 (867,510 + 768,950), Vuelta 1,115,775. Every split is
+  checked against the document's printed total. A prize series across years is the next step.
 - **Prize PDFs, downloaded and parsed.** ASO/RCS 2025 regulations for the Tour, Giro
   and Vuelta are in the gitignored raw folder, hashed in DS-011. CH-062/DT-070 reads the
   Tour summary: €2,305,250, half to the final GC, and the recipe stops if the eight lines

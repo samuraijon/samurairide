@@ -25,6 +25,37 @@ export interface ChartStudy {
 
 
 export const chartStudies: Record<string, ChartStudy> = {
+  '/charts/grand-tour-prizes/': {
+    background:
+      'The three grand tours are run by two organisers: ASO owns the Tour and the Vuelta, RCS owns the Giro. Each prints a prize schedule in its own regulation, in its own layout.',
+    priorArt:
+      'The 2025 Tour, Giro and Vuelta regulations are held as PDFs (DS-011). The Tour schedule was already charted by category in CH-062.',
+    gap:
+      'A three-race comparison was blocked because the Giro publishes a second special pot and the Vuelta does not. A raw total would have compared three different things.',
+    problem: 'How much prize money does each 2025 grand tour pay, once each special pot is kept separate?',
+    aim: 'Split each race into core prize fund and special pot, then compare the three funds on one scale.',
+    objectives: [
+      'Read each regulation and find its own prize summary.',
+      'Split core and special money without mixing them.',
+      'Check every split against the printed total in the same document.',
+    ],
+    hypothesis: 'The Tour will pay most, the Giro will sit between once its special pot is counted, and the Vuelta will pay least.',
+    axes: 'Category axis: race. Value axis: prize fund in euro, split into core and special pot.',
+    derivation:
+      'One row per race from the three 2025 regulations; grand-tour-prizes.csv (DT-071) from scripts/grand_tour_prizes.py, which stops if a split does not match the printed total.',
+    limits:
+      'One year, three races, before tax and team shares. The women\'s tours are not included. The special pots are built differently and are labelled as such.',
+    results: [
+      'The Tour pays €2,305,250, the Giro €1,636,460 and the Vuelta €1,115,775.',
+      'The Giro is 71.0% of the Tour once its 768,950 special pot is counted; the Vuelta is 48.4%.',
+      'The Giro winner takes €265,668, the Tour winner €500,000 and the Vuelta winner €150,000. A stage win is about €11,000 in all three.',
+    ],
+    discussion: [
+      'Keeping the special pot apart changes the ranking of the Giro: on regular prizes alone it would look like half its real fund.',
+      'A stage win is the most equal line in the three schedules, within 0.1% of each other.',
+    ],
+    conclusion: 'The Tour pays the most, the Giro sits at 71% once its special pot is counted, and the Vuelta at 48%.',
+  },
   '/charts/tour-prizes/': {
     background:
       'A grand tour pays prize money to the first riders of every stage and of the final classifications. The organiser publishes the schedule in its race regulation, a PDF that every team receives before the start.',

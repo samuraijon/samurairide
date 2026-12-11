@@ -2,6 +2,22 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 56 — 2026-12-11
+
+**The Giro and Vuelta prize lines added, each special pot kept apart.** `DT-071`/`CH-063`
+puts the three 2025 funds on one scale: Tour €2,305,250 (core 2,281,250 + 24,000 special),
+Giro €1,636,460 (867,510 regular + 768,950 special) and Vuelta €1,115,775 with no special
+layer. The Giro is 71.0% of the Tour, the Vuelta 48.4%.
+
+The split is the point. On its regular table alone the Giro would read as €867,510, 38% of
+the Tour; with its special pot it is 71%. The winner tells the same story: €500,000 at the
+Tour, €265,668 at the Giro (115,668 + 150,000), €150,000 at the Vuelta. A stage win is worth
+€11,000 to €11,010 in all three.
+
+`scripts/grand_tour_prizes.py` reads each document's own summary and stops if a split does
+not match its printed total. The three PDFs stay in the gitignored raw folder and are
+cited, never republished.
+
 ## rev 55 — 2026-12-11
 
 **The prize PDFs downloaded, and the first prize chart.** ASO and RCS publish the

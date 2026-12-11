@@ -97,7 +97,13 @@ copyright, so the site publishes the figures as official facts and links the fil
 never a copy. `scripts/tour_prizes.py` reads the Tour summary and stops if the eight
 lines do not sum to the printed total.
 
-**Still open:** the Giro's special prizes are a second layer (€303,500 for the
-general classification alone), and the Vuelta has no such layer. A three-race total
-would compare three different pots, so only the Tour is charted. A prize series
-across years needs the regulation of each edition, and ASO keeps old files.
+All three are now charted, with the special pots kept apart: Tour 2,305,250 (includes a
+24,000 bonus line), Giro 1,636,460 (867,510 regular + 768,950 special) and Vuelta
+1,115,775 with no special layer. `DT-071`/`CH-063`.
+
+**Rule for official documents:** when an official body publishes the figure in a PDF, keep
+a local copy, do not publish the file, and cite the document. The copy stays in
+`data/raw/`, which is gitignored. Only derived figures are published.
+
+**Still open:** a prize series across years. That needs the regulation of each earlier
+edition, and the organisers keep old files.

@@ -615,10 +615,16 @@ export const branches: Branch[] = [
         name: 'Tour de France prize money by category',
         note: 'Eight prize lines from the 2025 ASO regulation, summing to €2,305,250: general classification 49.4%, stage placings 26.1%, teams 7.8%. The 11.82% tax (€272,481) is separate.',
       },
+      {
+        id: 'DT-071',
+        name: '2025 grand tour prize funds, core and special',
+        note: 'Three regulations, three pots: Tour 2,305,250, Giro 1,636,460 (867,510 regular + 768,950 special) and Vuelta 1,115,775 with no special layer. Each split is checked against the printed total.',
+      },
     ],
     charts: [
       { id: 'CH-033', title: 'Where Europe’s bicycles are made', href: '/charts/bike-industry/' },
       { id: 'CH-062', title: 'Where the Tour’s prize money goes', href: '/charts/tour-prizes/' },
+      { id: 'CH-063', title: 'What each grand tour pays', href: '/charts/grand-tour-prizes/' },
       { id: 'CH-059', title: 'Does Europe make its own bikes?', href: '/charts/bike-trade/' },
       { id: 'CH-060', title: 'How much bicycle arrives per person', href: '/charts/bike-imports/' },
     ],
@@ -626,10 +632,10 @@ export const branches: Branch[] = [
     gaps: [
       'Manufacturing and trade are now both held (DT-041, DT-067, DT-068), but retail prices and sales volumes are not: a trade balance is not a market, and NACE 30.92 includes invalid carriages.',
       'The trade figures are a small UN Comtrade extract, cited as official facts; the raw records are not published, so a reader cannot re-tally them without a Comtrade account.',
-      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. The 2025 prize regulations of the Tour, Giro and Vuelta are now held as PDFs, but only the Tour is charted: the Giro lists its special prizes in a separate article and the Vuelta has no such pot, so the three totals are not built the same way.',
+      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. A prize series across years is still missing.',
     ],
     nextStep:
-      'Add the Giro and Vuelta prize lines with their special pots separated, then repeat the Tour table for an earlier edition, so a prize series exists and not one year.',
+      'Repeat the three tables for an earlier edition, 2019 or 2015, so a prize series exists and not one year. The organisers keep older regulations, so the work is a download and a parse, not a new source.',
   },
 ];
 
