@@ -1,9 +1,21 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 51. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 52. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
+
+- **The held work list, built.** Nine charts from data already in hand: STATS19 hour, month and
+  rural/urban (CH-049–051, DT-057–059); rider win share, peloton age and early-win careers
+  (CH-052–054, DT-060–062); wins by country and race editions per season (CH-055–056,
+  DT-063–064); kit suppliers by country (CH-057, DT-065). The peloton-age page corrects the
+  deposit's extraction-date `age` column to the season; the race-days page counts editions and says
+  it cannot count days. `K3` is the only held row not built: a deal-length-by-wins join needs a
+  team-win table the corpus does not carry.
+- **`/data` reads the register.** The page is generated from `data/register.csv` at build time
+  (32 sources, 7 retrievals, 65 derived tables) and can no longer drift from the file.
+- **STATS19 raw on disk.** The five older scripts now read `data/raw/stats19`, not `/tmp`, so the
+  files survive a restart like the Bike Book mirror.
 
 - **Bike Book on disk.** The full checkout is mirrored at `data/raw/bikebook/vehicle_models`
   (701 MB, 80,413 files, gitignored) and registered as `DS-007`; every Bike Book script now reads
@@ -50,10 +62,10 @@
 0b. **Key numbers, question first.** Every chart page now shows a **Key numbers** block and no
    longer ends with a question bank (rev 47). The questions moved where they belong: to the plan of
    what to build next, `docs/plans/key-numbers-questions.md` — 8 questions per branch, each with the
-   number that answers it and a status (`CH-xxx`, *held*, *needs*). The first three builds are
-   **S7**, **S8** and **S9**: hour of day, rural/urban and month, from the STATS19 files already in
-   hand. Then **R4/R6/R7** (wins share, peloton age, early win and career length) and **K3/K4**
-   (deal length against winning record, supplier country).
+   number that answers it and a status (`CH-xxx`, *held*, *needs*). The held rows are now built:
+   **S7–S9** (CH-049–051), **R4/R6/R7** (CH-052–054), **K4** (CH-057) and **E7/E8** (CH-055–056).
+   **K3** stays open: deal length against a winning record needs a team-win table the corpus does
+   not carry, so it is a join to build before it is a chart.
 1. **Raw-data mirror (`GR-014`).** The 457 MB and 727 MB deposits still live only in the
    worktree. Mirror them outside it before anything else; this is the cause of `NC-004`.
 2. **Sportives and gran fondo.** Done to rev 41: `/sportives/` and `/gran-fondo/` are built from

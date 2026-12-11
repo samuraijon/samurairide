@@ -1,0 +1,43 @@
+{
+  "id": "DT-061",
+  "path": "data/derived/peloton-age.csv",
+  "recipe": "scripts/uci_rider_stats.py",
+  "inputs": [
+    {
+      "id": "SRC-012",
+      "path": "https://doi.org/10.17632/mkzht8948x.2"
+    },
+    {
+      "id": "DS-006",
+      "path": "data/raw/uci/results_2021_10_08.csv"
+    },
+    {
+      "id": "DT-011",
+      "path": "data/derived/rider-careers.csv"
+    },
+    {
+      "id": "DT-008",
+      "path": "data/derived/uci-road-coverage.csv"
+    }
+  ],
+  "output_sha256": "cb2e0588fd5ba753d34a58a52ff489aec4238762df82973e75cb7aa8a520c2f4",
+  "rows": 11,
+  "licence": "CC BY 4.0 (inherited)",
+  "generated": "2026-12-11",
+  "rules": [
+    "road rows only, 2010-2020; ranked rows only, because an unranked row has no finish",
+    "the `age` column is age at 2021-10-08, constant per rider; season age = age - (2021 - season)",
+    "season age kept only when 16-60; everything else counted in ages_excluded",
+    "median, p25 and p75 use linear interpolation between order statistics",
+    "age is the rider's age in that season, not a birth date, so the line is a season figure",
+    "coverage_pct = ages_used / ranked rows with a name"
+  ],
+  "coverage": {
+    "rows_read": 4466832,
+    "ranked_rows": 3335389,
+    "ages_used": 3332678,
+    "ages_excluded": 2685,
+    "line_median_2010": 25.0,
+    "line_median_2020": 25.0
+  }
+}

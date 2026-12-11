@@ -1,0 +1,181 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/peloton-age.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  season: Number(r.season),
+  used: Number(r.ages_used),
+  coverage: Number(r.coverage_pct),
+  median: Number(r.median_age),
+  p25: Number(r.p25_age),
+  p75: Number(r.p75_age),
+  mean: Number(r.mean_age),
+}));
+
+const FIRST = 2010;
+const LAST = 2020;
+const AGES = rows.reduce((s, r) => s + r.used, 0);
+const at = (season: number) => rows.find((r) => r.season === season)!;
+
+const W = 1000;
+const H = 560;
+const left = 80;
+const right = 30;
+const top = 74;
+const bottom = 468;
+const minAge = 15;
+const maxAge = 35;
+
+const x = (season: number) => left + ((season - FIRST) / (LAST - FIRST)) * (W - left - right);
+const y = (age: number) => bottom - ((Math.max(minAge, Math.min(maxAge, age)) - minAge) / (maxAge - minAge)) * (bottom - top);
+const yTicks = [15, 20, 25, 30, 35];
+
+const bandPoints = [
+  ...rows.map((r) => `${x(r.season)},${y(r.p75)}`),
+  ...[...rows].reverse().map((r) => `${x(r.season)},${y(r.p25)}`),
+].join(' ');
+const medianPoints = rows.map((r) => `${x(r.season)},${y(r.median)}`).join(' ');
+
+const values = [
+  { label: 'Median age, 2010', value: `${at(2010).median.toFixed(0)} years` },
+  { label: 'Median age, 2015', value: `${at(2015).median.toFixed(0)} years` },
+  { label: 'Median age, 2019', value: `${at(2019).median.toFixed(0)} years` },
+  { label: 'Median age, 2020', value: `${at(2020).median.toFixed(0)} years` },
+  { label: 'Median p25–p75, 2020', value: `${at(2020).p25.toFixed(0)}–${at(2020).p75.toFixed(0)} years` },
+  { label: 'Mean age, 2010 → 2019', value: `${at(2010).mean.toFixed(1)} → ${at(2019).mean.toFixed(1)}` },
+  { label: 'Ranked finishes with a usable age', value: AGES.toLocaleString('en-GB') },
+  { label: 'Age coverage, lowest season', value: `${Math.min(...rows.map((r) => r.coverage)).toFixed(1)}%` },
+];
+---
+
+<Base
+  title="Is the peloton getting older?"
+  description="The median ranked rider was 25 in 2010 and 24 in 2019. The middle of the UCI road field did not get older between 2010 and 2020."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-053 · Rider</p>
+      <h1>The peloton did not get older. Its median stayed at 24 or 25.</h1>
+      <p class="lede">
+        {AGES.toLocaleString('en-GB')} ranked road finishes from 2010 to 2020 carry a usable age.
+        The median rider was {at(2010).median.toFixed(0)} in 2010, fell to
+        {' '}{at(2019).median.toFixed(0)} in 2019, and returned to {at(2020).median.toFixed(0)} in
+        the shortened 2020 season. The middle half of the field stayed between 21 and 29.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-053"
+      data-dt="DT-061"
+      data-source-id="SRC-012"
+      data-licence="CC BY 4.0 (Korf / UCI deposit)"
+      data-n={AGES}
+      kicker={`${AGES.toLocaleString('en-GB')} ranked finishes · 11 seasons · age in the season`}
+      title="Median age of ranked riders, with the middle half of the field"
+      source="Korf, UCI race results 2010-2020 (Mendeley Data V2)"
+      sourceUrl="https://doi.org/10.17632/mkzht8948x.2"
+      licence="CC BY 4.0 (Korf / UCI deposit)"
+      n={AGES}
+      method="Every road row from 2010 to 2020 with a numeric rank and a numeric age is used. The deposit's age column is the rider's age at the extraction date, 2021-10-08, and is constant for a rider across seasons, so season age = column age − (2021 − season). Ages from 16 to 60 are kept; 2,685 of 3,335,389 ranked finishes fall outside that rule and are counted, not dropped silently. The median, p25 and p75 are linear-interpolated order statistics over ranked finishes, not over distinct riders, so a rider with many starts weighs more. The table is data/derived/peloton-age.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>A finish-weighted figure, not a rider-weighted one.</b> A rider with 60 starts counts 60 times, so the line describes the field on each start line, not the average contract. The category mix is not held constant: junior and under-23 races are in the same pool as elite races, and a calendar that adds junior races moves the median down. “Ranked” means a finisher; riders who abandoned are absent. Age comes from the deposit's field, corrected to the season, and is not checked against a birth date.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Median age of ranked riders: ${rows.map((r) => `${r.season} ${r.median}`).join(', ')} years. The middle half runs from ${at(2010).p25} to ${at(2010).p75} in 2010 and ${at(2020).p25} to ${at(2020).p75} in 2020.`}
+      >
+        {yTicks.map((t) => (
+          <g>
+            <line x1={left} x2={W - right} y1={y(t)} y2={y(t)} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="mono" x={left - 12} y={y(t) + 4} text-anchor="end" style="font-size:11px;fill:var(--dim)">{t}</text>
+          </g>
+        ))}
+
+        <polygon points={bandPoints} fill="var(--accent)" opacity="0.14" />
+        <polyline points={medianPoints} fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+
+        {rows.map((r) => (
+          <g>
+            <title>{`${r.season}: median ${r.median}, p25 ${r.p25}, p75 ${r.p75}, mean ${r.mean}; ${r.used.toLocaleString('en-GB')} finishes (${r.coverage}% age coverage)`}</title>
+            <circle cx={x(r.season)} cy={y(r.median)} r="4" fill="var(--accent)" />
+            <text class="mono" x={x(r.season)} y={bottom + 22} text-anchor="middle" style="font-size:11px;fill:var(--dim)">{r.season}</text>
+          </g>
+        ))}
+
+        <line x1={left} x2={W - right} y1={bottom} y2={bottom} stroke="var(--line)" stroke-width="1" />
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 16} text-anchor="middle">Season</text>
+        <text class="axis-title" x="18" y={(top + bottom) / 2} text-anchor="middle" transform={`rotate(-90 18 ${(top + bottom) / 2})`}>
+          Age in the season (years)
+        </text>
+        <text class="annotation-muted" x={left} y={H - 2}>
+          Solid line: median. Shaded band: p25 to p75 of ranked finishes.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A flat line, and a reason to distrust a simple story</h2>
+      </div>
+      <div class="prose">
+        <h3>The median moved by one year</h3>
+        <p>
+          The median was {at(2010).median.toFixed(0)} from 2010 to 2016, {at(2019).median.toFixed(0)}
+          in 2017–2019, and {at(2020).median.toFixed(0)} in 2020. The mean tells the same story:
+          {' '}{at(2010).mean.toFixed(1)} in 2010 and {at(2019).mean.toFixed(1)} in 2019. A claim that
+          the peloton is ageing is not supported by this record.
+        </p>
+        <h3>The middle half is tight</h3>
+        <p>
+          In 2010, half of all ranked finishes were by riders aged {at(2010).p25.toFixed(0)} to
+          {' '}{at(2010).p75.toFixed(0)}. In 2020 the same band is {at(2020).p25.toFixed(0)} to
+          {' '}{at(2020).p75.toFixed(0)}. The spread is stable, so the small move in the median is not
+          a change in the shape of the field.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say when a rider was born. It cannot hold the calendar fixed, so a change in the
+          mix of junior, under-23 and elite races moves the line. And it counts starts, not people:
+          a large team that starts every race pulls the figure toward its own riders.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/early-win/">Does an early win predict a long career? →</a>
+    </div>
+  </div>
+</Base>

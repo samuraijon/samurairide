@@ -9,7 +9,7 @@ The collision table carries speed_limit, the posted limit at the collision site.
 Every pedal-cycle casualty is joined to its collision on collision_index. No
 casualty in 2023 has a missing or unknown limit, so nothing is dropped.
 
-Writes data/derived/cycling-speed-limit.csv. Raw files go to /tmp and are not
+Writes data/derived/cycling-speed-limit.csv. Raw files live in data/raw/stats19 and are not
 committed; pass local paths as argv[1..2] to avoid the download.
 """
 from __future__ import annotations
@@ -21,9 +21,12 @@ import urllib.request
 
 BASE = ("https://data.dft.gov.uk/road-accidents-safety-data/"
         "dft-road-casualty-statistics-{}-2023.csv")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+RAW_DIR = ROOT / "data/raw/stats19"
+
 DEFAULT = {
-    "casualty": pathlib.Path("/tmp/cas2023.csv"),
-    "collision": pathlib.Path("/tmp/collision2023.csv"),
+    "casualty": RAW_DIR / "cas2023.csv",
+    "collision": RAW_DIR / "collision2023.csv",
 }
 OUT = pathlib.Path(__file__).resolve().parents[1] / "data" / "derived" / "cycling-speed-limit.csv"
 

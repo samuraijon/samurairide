@@ -19,7 +19,7 @@ variable is complete: every collision in the join carries 0, 1, 2, 3, 5, 6, 7,
 
 Labels are the DfT data guide's own, not a paraphrase.
 
-Writes data/derived/cycling-junction.csv. Raw files go to /tmp and are not
+Writes data/derived/cycling-junction.csv. Raw files live in data/raw/stats19 and are not
 committed; pass local paths as argv[1..2] to avoid the download.
 """
 from __future__ import annotations
@@ -33,11 +33,13 @@ import urllib.request
 
 BASE = ("https://data.dft.gov.uk/road-accidents-safety-data/"
         "dft-road-casualty-statistics-{}-2023.csv")
-DEFAULT = {
-    "casualty": pathlib.Path("/tmp/casualty-2023.csv"),
-    "collision": pathlib.Path("/tmp/collision-2023.csv"),
-}
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+RAW_DIR = ROOT / "data/raw/stats19"
+
+DEFAULT = {
+    "casualty": RAW_DIR / "cas2023.csv",
+    "collision": RAW_DIR / "collision2023.csv",
+}
 OUT = ROOT / "data" / "derived" / "cycling-junction.csv"
 
 SEV = {"1": "fatal", "2": "serious", "3": "slight"}

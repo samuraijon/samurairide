@@ -2,6 +2,34 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 52 — 2026-12-11
+
+**Every held question the work list named, built.** Nine charts from data already in hand, and the
+`/data` page now reads the register instead of a hand-typed list of six rows.
+
+Safety, a day at a time (`DT-057`–`DT-059`, `CH-049`–`CH-051`): 14,999 pedal-cycle casualties in
+2023. 17:00 is the busiest hour with 1,421, and 22:00–05:59 carries 31.8% killed or seriously
+injured against 24.9% all day. June is busiest at 57.0 casualties a day, December quietest at 28.9,
+and August has the highest KSI share at 29.1%. Rural roads hold 16.6% of casualties, 25.2% of the
+seriously injured and 57.5% of the deaths.
+
+Rider records (`DT-060`–`DT-062`, `CH-052`–`CH-054`): 7,534 of 51,861 ranked riders won at least
+once, 14.5%, and the season share stayed between 12% and 14% on full seasons. The peloton's median
+age stayed at 24–25. The deposit's `age` column turned out to be age at the 2021 extraction, constant
+for a rider, so the page corrects it to the season; read raw it would have invented an eleven-year
+fall. Winners were seen for 5 seasons (first win at 23 or younger) and 7 (at 24 or older), against 1
+for riders who never won, with the window's truncation stated.
+
+Racing and kit (`DT-063`–`DT-065`, `CH-055`–`CH-057`): Italy won 829 road race-years 2010–2020, the
+Netherlands 800 and France 614; the top twelve countries hold 53% of the calendar. The corpus holds
+8,094 editions 2017–2023, 69.1% of them stage races; the page counts editions and says plainly that
+the corpus cannot count race days. Of the 24 clothing suppliers in the 2026 peloton, 8 are Italian
+and dress 13 teams.
+
+The `/data` page is now generated from `data/register.csv` at build time: 32 sources, 7 retrievals
+and 65 derived tables, with licence, class and last verification. The STATS19 scripts now read
+data/raw/stats19 instead of `/tmp`, so the raw files do not vanish with a restart.
+
 ## rev 51 — 2026-12-11
 
 **The price of a feature, and the catalogue on disk.** `DT-056` / `CH-048` compares five features

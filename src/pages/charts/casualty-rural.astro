@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/cycling-rural.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  area: r.bucket,
+  fatal: Number(r.fatal),
+  serious: Number(r.serious),
+  slight: Number(r.slight),
+  n: Number(r.casualties),
+  ksi: Number(r.ksi),
+  ksiPct: Number(r.ksi_pct),
+  share: Number(r.share_pct),
+}));
+
+const held = rows.filter((r) => r.n > 0);
+const urban = held.find((r) => r.area === 'Urban')!;
+const rural = held.find((r) => r.area === 'Rural')!;
+const total = held.reduce((s, r) => s + r.n, 0);
+const totalKsi = held.reduce((s, r) => s + r.ksi, 0);
+const totalFatal = held.reduce((s, r) => s + r.fatal, 0);
+const pct = (a: number, b: number) => (a / b) * 100;
+const urbanKsiShare = pct(urban.ksi, totalKsi);
+const ruralKsiShare = pct(rural.ksi, totalKsi);
+const urbanFatalShare = pct(urban.fatal, totalFatal);
+const ruralFatalShare = pct(rural.fatal, totalFatal);
+const overallKsi = pct(totalKsi, total);
+
+interface Comp { key: string; label: string; urban: number; rural: number }
+const panels: Comp[] = [
+  { key: 'casualties', label: 'All casualties', urban: pct(urban.n, total), rural: pct(rural.n, total) },
+  { key: 'ksi', label: 'Killed or seriously injured', urban: urbanKsiShare, rural: ruralKsiShare },
+  { key: 'fatal', label: 'Killed', urban: urbanFatalShare, rural: ruralFatalShare },
+];
+
+const W = 1000;
+const H = 460;
+const left = 210;
+const right = 90;
+const top = 76;
+const bottom = 70;
+const plotW = W - left - right;
+const rowH = 74;
+const barH = 40;
+const yRow = (i: number) => top + i * rowH;
+const x = (share: number) => left + (share / 100) * plotW;
+const xTicks = [0, 25, 50, 75, 100];
+
+const values = [
+  { label: 'All casualties', value: `${total.toLocaleString('en-GB')} (urban ${urban.n.toLocaleString('en-GB')}, rural ${rural.n.toLocaleString('en-GB')})` },
+  { label: 'Rural share of casualties', value: `${rural.share.toFixed(1)}%` },
+  { label: 'KSI, urban', value: `${urban.ksi.toLocaleString('en-GB')} of ${urban.n.toLocaleString('en-GB')} (${urban.ksiPct.toFixed(1)}%)` },
+  { label: 'KSI, rural', value: `${rural.ksi.toLocaleString('en-GB')} of ${rural.n.toLocaleString('en-GB')} (${rural.ksiPct.toFixed(1)}%)` },
+  { label: 'Deaths, urban', value: `${urban.fatal} (${urbanFatalShare.toFixed(1)}% of deaths)` },
+  { label: 'Deaths, rural', value: `${rural.fatal} (${ruralFatalShare.toFixed(1)}% of deaths)` },
+  { label: 'All casualties KSI share', value: `${totalKsi.toLocaleString('en-GB')} of ${total.toLocaleString('en-GB')} (${overallKsi.toFixed(1)}%)` },
+];
+---
+
+<Base
+  title="The countryside hurts worse"
+  description="Pedal-cycle casualties in Great Britain in 2023 by rural and urban area: rural roads hold 16.6% of casualties and 57.5% of deaths. STATS19."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-051 · Safety, law &amp; harm</p>
+      <h1>Rural roads hold one in six cycling casualties and more than half the deaths.</h1>
+      <p class="lede">
+        Of {total.toLocaleString('en-GB')} pedal-cycle casualties in Great Britain in 2023,
+        {' '}{rural.n.toLocaleString('en-GB')} ({rural.share.toFixed(1)}%) happened in a rural area.
+        Yet {rural.ksiPct.toFixed(1)}% of rural casualties were killed or seriously injured, against
+        {' '}{urban.ksiPct.toFixed(1)}% in urban areas, and {rural.fatal} of the {totalFatal} deaths
+        were rural. The count is urban; the harm is not.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-051"
+      data-dt="DT-059"
+      data-source-id="SRC-029"
+      data-licence="Open Government Licence v3.0"
+      data-n={total}
+      kicker={`${total.toLocaleString('en-GB')} casualties · urban and rural · Great Britain, 2023`}
+      title="Where the casualties are, and where the harm is"
+      source="Department for Transport, STATS19 road safety open data, 2023 casualty and collision tables"
+      sourceUrl="https://www.gov.uk/government/statistical-data-sets/ras10-reported-road-accidents-datasets"
+      licence="Open Government Licence v3.0"
+      n={total}
+      method="Every casualty row with casualty_type = 1 (pedal cycle) is joined to its collision row on collision_index. The area is urban_or_rural_area: 1 urban, 2 rural, 3 unallocated, -1 missing. The 2023 file has no pedal-cycle casualty in the unallocated or missing group, so none is dropped and none is assigned. Each bar is a share of its own total (casualties, KSI or deaths), not a rate per mile. Severity is reported severity; KSI is fatal plus serious. The table is data/derived/cycling-rural.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>This is where casualties happen, not a risk per mile.</b> STATS19 holds no distance travelled, so the chart cannot say that a rural mile is more dangerous than an urban one. It says that the rural share of casualties is small and the rural share of serious harm is large. Reporting practice, ambulance response and road type differ between the two areas and are not separated here. One year only (2023). Reported severity is used, not the adjusted severity.`}
+      values={values}
+    >
+      <div class="legend" aria-hidden="true">
+        <span class="legend-item"><i style="background:var(--accent)"></i>Urban</span>
+        <span class="legend-item"><i style="background:var(--orange)"></i>Rural</span>
+      </div>
+
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Rural share: ${rural.share.toFixed(1)}% of casualties, ${ruralKsiShare.toFixed(1)}% of KSI and ${ruralFatalShare.toFixed(1)}% of deaths.`}
+      >
+        {xTicks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top - 8} y2={top + panels.length * rowH - 18} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={H - 34} text-anchor="middle">{t}%</text>
+          </g>
+        ))}
+
+        {panels.map((p, i) => (
+          <g>
+            <text class="annotation-muted" x={left - 16} y={yRow(i) + 16} text-anchor="end" style="font-size:13px;fill:var(--ink)">
+              {p.label}
+            </text>
+            <text class="annotation-muted" x={left - 16} y={yRow(i) + 34} text-anchor="end">
+              {p.key === 'casualties'
+                ? `${total.toLocaleString('en-GB')}`
+                : p.key === 'ksi'
+                  ? `${totalKsi.toLocaleString('en-GB')}`
+                  : `${totalFatal}`}
+            </text>
+            <g>
+              <title>{`${p.label} · urban ${p.urban.toFixed(1)}% · rural ${p.rural.toFixed(1)}%`}</title>
+              <rect x={x(0)} y={yRow(i)} width={x(p.urban) - x(0)} height={barH} fill="var(--accent)" rx="3" />
+              <rect x={x(p.urban)} y={yRow(i)} width={x(p.rural) - x(p.urban)} height={barH} fill="var(--orange)" rx="3" />
+            </g>
+            <text x={x(p.urban) - 8} y={yRow(i) + 26} text-anchor="end" style="font-size:12px;fill:#fff;font-weight:600">
+              {p.urban.toFixed(0)}%
+            </text>
+            <text x={x(p.urban) + 8} y={yRow(i) + 26} style="font-size:12px;fill:#fff;font-weight:600">
+              {p.rural.toFixed(0)}%
+            </text>
+          </g>
+        ))}
+
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 8} text-anchor="middle">
+          Share of that measure (%)
+        </text>
+        <text class="axis-title" transform={`rotate(-90 24 ${(top + H - bottom) / 2})`} x="24" y={(top + H - bottom) / 2} text-anchor="middle">
+          Measure
+        </text>
+        <text class="annotation-muted" x={left} y={top - 22}>
+          Each bar splits one total between urban and rural. The bars are not rates.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Fewer people, faster roads, longer rescue</h2>
+      </div>
+      <div class="prose">
+        <h3>The share of harm rises with severity</h3>
+        <p>
+          Rural is {rural.share.toFixed(1)}% of casualties, {ruralKsiShare.toFixed(1)}% of the killed
+          or seriously injured and {ruralFatalShare.toFixed(1)}% of the deaths. Every step up the
+          severity ladder moves the rural share further from its share of the count.
+        </p>
+        <h3>A plausible mechanism, not a measured one</h3>
+        <p>
+          Rural roads carry higher posted limits, fewer junctions and longer distances to a hospital.
+          Each of those could raise the chance that a crash becomes serious, and the file cannot
+          separate them. The urban KSI share is {urban.ksiPct.toFixed(1)}% against
+          {' '}{rural.ksiPct.toFixed(1)}% rural.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say a rural mile is more dangerous, because no distance travelled is held. It also
+          cannot say how many people ride in each area. The comparison is between casualties, not
+          between risks, and it covers one year.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/cycling-speed-limit/">Does a higher speed limit mean worse harm? →</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding: 0 0 var(--s4);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .legend-item i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+</style>

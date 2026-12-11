@@ -1,0 +1,46 @@
+{
+  "id": "DT-062",
+  "path": "data/derived/early-win.csv",
+  "recipe": "scripts/uci_rider_stats.py",
+  "inputs": [
+    {
+      "id": "SRC-012",
+      "path": "https://doi.org/10.17632/mkzht8948x.2"
+    },
+    {
+      "id": "DS-006",
+      "path": "data/raw/uci/results_2021_10_08.csv"
+    },
+    {
+      "id": "DT-011",
+      "path": "data/derived/rider-careers.csv"
+    },
+    {
+      "id": "DT-008",
+      "path": "data/derived/uci-road-coverage.csv"
+    }
+  ],
+  "output_sha256": "9cec0b30913d807b23601fdd6b5a99f4b874968ed0041463a16d83d0714db13b",
+  "rows": 4,
+  "licence": "CC BY 4.0 (inherited)",
+  "generated": "2026-12-11",
+  "rules": [
+    "group is set by the rider's first rank-1 finish inside 2010-2020, not by a career first win before the window",
+    "winner age is corrected to season age: age at 2021-10-08 minus (2021 - season)",
+    "career length is duration_years from DT-011: last_year - first_year + 1 within the window",
+    "a rider first seen in 2010 is left-truncated; a rider still active in 2020 is right-censored",
+    "riders whose winning row carried no usable age are kept as a separate group, never guessed into a band",
+    "descriptive only: no model, no causal reading"
+  ],
+  "coverage": {
+    "careers": 51861,
+    "winners_in_window": 7534,
+    "winners_not_in_DT011": 0,
+    "groups": {
+      "won at 23 or younger": 4757,
+      "won at 24 or older": 2759,
+      "never won": 44327,
+      "won, age unknown": 18
+    }
+  }
+}

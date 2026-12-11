@@ -1,0 +1,33 @@
+{
+  "id": "DT-057",
+  "path": "data/derived/cycling-hour.csv",
+  "recipe": "scripts/stats19_time.py",
+  "inputs": [
+    {
+      "id": "SRC-029",
+      "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+    },
+    {
+      "id": "SRC-030",
+      "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv"
+    }
+  ],
+  "output_sha256": "c12c6aa5e3cba8d778dbbb7505fab59edf083231e1a28e230c30baa188948d28",
+  "rows": 24,
+  "licence": "Open Government Licence v3.0",
+  "generated": "2026-12-11",
+  "rules": [
+    "casualty_type == 1 (pedal cycle); every casualty joined to its collision row",
+    "hour is the collision time HH:MM, read as the hour only",
+    "severity is reported severity, not adjusted severity",
+    "KSI = fatal + serious; share_pct is of all 2023 pedal-cycle casualties"
+  ],
+  "coverage": {
+    "casualties": 14999,
+    "missing_hour": 0,
+    "missing_month": 0,
+    "unknown_area": 0,
+    "no_collision_row": 0,
+    "year": 2023
+  }
+}

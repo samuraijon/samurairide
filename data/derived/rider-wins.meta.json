@@ -1,0 +1,109 @@
+{
+  "id": "DT-060",
+  "path": "data/derived/rider-wins.csv",
+  "recipe": "scripts/uci_rider_stats.py",
+  "inputs": [
+    {
+      "id": "SRC-012",
+      "path": "https://doi.org/10.17632/mkzht8948x.2"
+    },
+    {
+      "id": "DS-006",
+      "path": "data/raw/uci/results_2021_10_08.csv"
+    },
+    {
+      "id": "DT-011",
+      "path": "data/derived/rider-careers.csv"
+    },
+    {
+      "id": "DT-008",
+      "path": "data/derived/uci-road-coverage.csv"
+    }
+  ],
+  "output_sha256": "a92a7d5e600de4037a7e05a9430f693b3550045e440c7eefa5fa04908100d2ce",
+  "rows": 11,
+  "licence": "CC BY 4.0 (inherited)",
+  "generated": "2026-12-11",
+  "rules": [
+    "road rows only, years 2010-2020 inclusive; other sports and years counted and excluded",
+    "a ranked rider is a row with a numeric rank; winner = rank 1",
+    "rider identity is (fullname, country); the deposit has no rider id",
+    "riders_won counts distinct winners in the season, not wins: a rider who wins twice counts once",
+    "ranked_riders here counts (fullname, country) pairs; DT-008 counts full names only, so this pass is equal or larger by the number of same-name riders in different countries"
+  ],
+  "coverage": {
+    "rows_read": 4466832,
+    "road_rows": 3605643,
+    "road_rows_in_window": 3335393,
+    "ranked_rows": 3335389,
+    "distinct_riders": 51861,
+    "distinct_winners_2010_2020": 7534,
+    "share_pct_2010_2020": 14.53,
+    "age_reference_year": 2021,
+    "distinct_riders_by_year": {
+      "2010": 11496,
+      "2011": 10974,
+      "2012": 9955,
+      "2013": 10393,
+      "2014": 9843,
+      "2015": 10508,
+      "2016": 12782,
+      "2017": 15223,
+      "2018": 14873,
+      "2019": 15344,
+      "2020": 9649
+    },
+    "mismatch_vs_DT008": [
+      {
+        "season": 2010,
+        "this_pass": 11496,
+        "dt008": 11485
+      },
+      {
+        "season": 2011,
+        "this_pass": 10974,
+        "dt008": 10964
+      },
+      {
+        "season": 2012,
+        "this_pass": 9955,
+        "dt008": 9951
+      },
+      {
+        "season": 2013,
+        "this_pass": 10393,
+        "dt008": 10389
+      },
+      {
+        "season": 2014,
+        "this_pass": 9843,
+        "dt008": 9838
+      },
+      {
+        "season": 2015,
+        "this_pass": 10508,
+        "dt008": 10502
+      },
+      {
+        "season": 2016,
+        "this_pass": 12782,
+        "dt008": 12771
+      },
+      {
+        "season": 2017,
+        "this_pass": 15223,
+        "dt008": 15205
+      },
+      {
+        "season": 2018,
+        "this_pass": 14873,
+        "dt008": 14867
+      },
+      {
+        "season": 2019,
+        "this_pass": 15344,
+        "dt008": 15339
+      }
+    ]
+  }
+}

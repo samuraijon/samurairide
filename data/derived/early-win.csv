@@ -1,0 +1,5 @@
+group,riders,median_career_years,p25_career_years,p75_career_years,share_5plus_pct,still_active_2020_pct
+won at 23 or younger,4757,5.0,3.0,8.0,58.9,50.0
+won at 24 or older,2759,7.0,4.0,10.0,72.7,27.2
+never won,44327,1.0,1.0,3.0,11.8,14.7
+"won, age unknown",18,1.0,1.0,2.0,5.6,16.7

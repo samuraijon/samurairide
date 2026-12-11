@@ -31,12 +31,14 @@ import urllib.request
 
 BASE = ("https://data.dft.gov.uk/road-accidents-safety-data/"
         "dft-road-casualty-statistics-{}-2023.csv")
-DEFAULT = {
-    "casualty": pathlib.Path("/tmp/casualty-2023.csv"),
-    "collision": pathlib.Path("/tmp/collision-2023.csv"),
-    "vehicle": pathlib.Path("/tmp/vehicle-2023.csv"),
-}
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+RAW_DIR = ROOT / "data/raw/stats19"
+
+DEFAULT = {
+    "casualty": RAW_DIR / "cas2023.csv",
+    "collision": RAW_DIR / "collision2023.csv",
+    "vehicle": RAW_DIR / "vehicle2023.csv",
+}
 OUT = ROOT / "data" / "derived" / "cycling-junction-vehicle.csv"
 
 SEV = {"1": "fatal", "2": "serious", "3": "slight"}

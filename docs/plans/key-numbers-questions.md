@@ -33,8 +33,8 @@ A row marked *held* is a build task, not a research task. Start there.
 |---|---|---|---|
 | K1 | How old is the average kit brand? | median founding year, and the oldest brand | CH-013 |
 | K2 | How long does a kit deal last? | median deal length, seasons | CH-004 |
-| K3 | Do winning teams keep their kit maker longer? | median deal length, winners against non-winners | held: `DT-033` and `DT-003` |
-| K4 | Which country supplies the peloton's kit? | share of suppliers by country | held: `DT-031` |
+| K3 | Do winning teams keep their kit maker longer? | median deal length, winners against non-winners | needs: a team-win table; `DT-003` carries no team result |
+| K4 | Which country supplies the peloton's kit? | share of suppliers by country | CH-057 |
 | K5 | How many kit brands sit inside one group? | brands per parent company | CH-014 |
 | K6 | What colour is the peloton? | share of jersey area by colour family | CH-005 |
 | K7 | Does a sponsor stay longer than a kit maker? | median years, sponsor against supplier | CH-019 and CH-004 |
@@ -47,10 +47,10 @@ A row marked *held* is a build task, not a research task. Start there.
 | R1 | How much power can a rider hold for an hour? | watts per kilogram, distribution | CH-032 |
 | R2 | At what age do riders win? | median winner age, by race class | CH-002 |
 | R3 | How long does a pro career last? | median career length, seasons | CH-008 |
-| R4 | How many riders ever win a race? | share of riders with at least one win | held: `DT-007` |
+| R4 | How many riders ever win a race? | share of riders with at least one win | CH-052 |
 | R5 | Which nations produce the most pros? | riders per country, per million people | held: `DT-011` plus population |
-| R6 | Is the peloton getting older? | median rider age by season | held: `DT-011` and `DT-003` |
-| R7 | Does an early win predict a long career? | career length, winners against non-winners | held: `DT-007` and `DT-008` |
+| R6 | Is the peloton getting older? | median rider age by season | CH-053 |
+| R7 | Does an early win predict a long career? | career length, winners against non-winners | CH-054 |
 | R8 | What share of the peloton is women? | women's share of registered riders | needs: only one women's team is in `DT-032` |
 
 ## 4. Racing and events
@@ -63,8 +63,8 @@ A row marked *held* is a build task, not a research task. Start there.
 | E4 | Do races reuse their routes? | share of re-used route sections | CH-036 |
 | E5 | Does weather change the winner's speed? | speed against its race median, by wind and rain | CH-038 |
 | E6 | Which grand tour is fastest? | mean winner speed by race, 1990–2026 | CH-001 and CH-015 |
-| E7 | Which nation wins most? | wins by winner nationality, by decade | held: `DT-003` |
-| E8 | How many race days does a season hold? | editions per season, by class | held: `DT-003` |
+| E7 | Which nation wins most? | wins by winner nationality, by decade | CH-055 |
+| E8 | How many race days does a season hold? | editions per season, by class | CH-056 |
 
 ## 5. Places, routes and touring
 
@@ -89,9 +89,9 @@ A row marked *held* is a build task, not a research task. Start there.
 | S4 | Does a higher speed limit mean worse harm? | KSI share by posted limit | CH-037 |
 | S5 | Where are cyclists hurt? | casualties by junction type, and the KSI share | CH-039 |
 | S6 | What hits a cyclist at each junction? | share by junction type and other vehicle | CH-041 |
-| S7 | What time of day is worst? | casualties by hour, and the KSI share by hour | held: STATS19 `time` |
-| S8 | Is the countryside worse than the town? | KSI share, rural against urban | held: STATS19 `urban_or_rural_area` |
-| S9 | Which month is worst? | casualties by month, three-year mean | held: STATS19 `date` |
+| S7 | What time of day is worst? | casualties by hour, and the KSI share by hour | CH-049 |
+| S8 | Is the countryside worse than the town? | KSI share, rural against urban | CH-051 |
+| S9 | Which month is worst? | casualties by month, three-year mean | CH-050 (one year; no three-year mean held) |
 
 ## 7. Culture and history
 

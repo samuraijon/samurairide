@@ -1,0 +1,201 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/early-win.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+interface Group {
+  label: string;
+  riders: number;
+  median: number;
+  p25: number;
+  p75: number;
+  five: number;
+  active: number;
+  colour: string;
+}
+
+const ORDER = ['won at 23 or younger', 'won at 24 or older', 'never won'];
+const COLOURS: Record<string, string> = {
+  'won at 23 or younger': 'var(--accent)',
+  'won at 24 or older': 'var(--green)',
+  'never won': 'var(--orange)',
+};
+const groups: Group[] = ORDER.map((label) => {
+  const r = parseCsv(raw).find((x) => x.group === label)!;
+  return {
+    label,
+    riders: Number(r.riders),
+    median: Number(r.median_career_years),
+    p25: Number(r.p25_career_years),
+    p75: Number(r.p75_career_years),
+    five: Number(r.share_5plus_pct),
+    active: Number(r.still_active_2020_pct),
+    colour: COLOURS[label],
+  };
+});
+const total = groups.reduce((s, g) => s + g.riders, 0);
+const young = groups[0];
+const older = groups[1];
+const never = groups[2];
+
+const W = 1000;
+const H = 470;
+const left = 210;
+const right = 60;
+const top = 70;
+const rowGap = 118;
+const maxYears = 10;
+const x = (years: number) => left + (Math.min(years, maxYears) / maxYears) * (W - left - right);
+const xTicks = [0, 2, 4, 6, 8, 10];
+const rowY = (i: number) => top + i * rowGap;
+
+const values = [
+  { label: 'Won at 23 or younger', value: `${young.riders.toLocaleString('en-GB')} riders, median ${young.median} years` },
+  { label: 'Won at 24 or older', value: `${older.riders.toLocaleString('en-GB')} riders, median ${older.median} years` },
+  { label: 'Never won in the window', value: `${never.riders.toLocaleString('en-GB')} riders, median ${never.median} year` },
+  { label: 'Lasted 5+ seasons, early winners', value: `${young.five.toFixed(1)}%` },
+  { label: 'Lasted 5+ seasons, late winners', value: `${older.five.toFixed(1)}%` },
+  { label: 'Lasted 5+ seasons, never won', value: `${never.five.toFixed(1)}%` },
+  { label: 'Still active in 2020, early winners', value: `${young.active.toFixed(1)}%` },
+  { label: 'Still active in 2020, never won', value: `${never.active.toFixed(1)}%` },
+  { label: 'Riders in the window', value: total.toLocaleString('en-GB') },
+];
+---
+
+<Base
+  title="Does an early win predict a long career?"
+  description="Riders with a win are seen for five to seven seasons in the UCI record, against one for riders without a win. The age of the first win mostly reflects when the record starts."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-054 · Rider</p>
+      <h1>A win marks a longer career. The age of the first win mostly follows from the window.</h1>
+      <p class="lede">
+        Of {total.toLocaleString('en-GB')} riders in the 2010–2020 record, the
+        {' '}{young.riders.toLocaleString('en-GB')} who first won at 23 or younger were seen for a
+        median of {young.median} seasons. The {older.riders.toLocaleString('en-GB')} who first won at
+        24 or older were seen for {older.median}. The {never.riders.toLocaleString('en-GB')} who
+        never won were seen for {never.median}. Winning matters here; the age split is largely a
+        product of the window.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-054"
+      data-dt="DT-062"
+      data-source-id="SRC-012"
+      data-licence="CC BY 4.0 (Korf / UCI deposit)"
+      data-n={total}
+      kicker={`${total.toLocaleString('en-GB')} riders · career seen inside 2010–2020`}
+      title="Seasons seen in the record, by age at first win"
+      source="Korf, UCI race results 2010-2020 (Mendeley Data V2)"
+      sourceUrl="https://doi.org/10.17632/mkzht8948x.2"
+      licence="CC BY 4.0 (Korf / UCI deposit)"
+      n={total}
+      method="A rider is a (fullname, country) pair from DT-011, whose career length is last_year − first_year + 1 inside 2010–2020. A group is set by the rider's first rank-1 finish inside that window: 23 or younger, 24 or older, or never. Winner age is corrected to the season: the deposit's age column is age at 2021-10-08, so season age = column age − (2021 − season). 18 winners had no usable age on their winning row and are kept as a separate group, not placed. Bars show the median; the line shows p25 to p75. The table is data/derived/early-win.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>Read the window, not a life.</b> A career here is the seasons a rider appears in this file between 2010 and 2020. A rider first seen in 2010 is left-truncated: the career may have started earlier. A rider still active in 2020 is right-censored: the career is at least this long, not over. The late-winner group looks longer partly because a first win at 24 or older proves the rider was already there. The never-won group includes one-day entrants and riders in small fields, so its median of one season is a record artefact as much as a career. No causal claim is made.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Median seasons seen: early winners ${young.median}, late winners ${older.median}, never won ${never.median}.`}
+      >
+        {xTicks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top - 20} y2={H - 64} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="mono" x={x(t)} y={H - 42} text-anchor="middle" style="font-size:11px;fill:var(--dim)">{t}</text>
+          </g>
+        ))}
+
+        {groups.map((g, i) => {
+          const cy = rowY(i);
+          const barH = 34;
+          return (
+            <g>
+              <text x={left - 18} y={cy - 2} text-anchor="end" style="font-size:14px;fill:var(--ink);font-weight:600">{g.label}</text>
+              <text x={left - 18} y={cy + 20} text-anchor="end" style="font-size:11px;fill:var(--dim)">{g.riders.toLocaleString('en-GB')} riders</text>
+              <rect x={left} y={cy - barH / 2} width={x(g.median) - left} height={barH} rx="3" fill={g.colour} opacity="0.9">
+                <title>{`${g.label}: median ${g.median} seasons, p25 ${g.p25}, p75 ${g.p75}; ${g.five.toFixed(1)}% lasted 5+ seasons`}</title>
+              </rect>
+              <line x1={x(g.p25)} x2={x(g.p75)} y1={cy} y2={cy} stroke="var(--ink)" stroke-width="1.5" opacity="0.55" />
+              <line x1={x(g.p25)} x2={x(g.p25)} y1={cy - 9} y2={cy + 9} stroke="var(--ink)" stroke-width="1.5" opacity="0.55" />
+              <line x1={x(g.p75)} x2={x(g.p75)} y1={cy - 9} y2={cy + 9} stroke="var(--ink)" stroke-width="1.5" opacity="0.55" />
+              <text class="mono" x={x(g.median) + 10} y={cy + 4} style="font-size:12px;fill:var(--ink)">{g.median} yr</text>
+            </g>
+          );
+        })}
+
+        <line x1={left} x2={left} y1={top - 30} y2={H - 64} stroke="var(--line)" stroke-width="1" />
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 12} text-anchor="middle">
+          Seasons seen in the record (years)
+        </text>
+        <text class="axis-title" x="18" y={(top + H - 64) / 2} text-anchor="middle" transform={`rotate(-90 18 ${(top + H - 64) / 2})`}>
+          Group by age at first win
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A win is a marker of a career, not a cause of one</h2>
+      </div>
+      <div class="prose">
+        <h3>Winners stay in the file</h3>
+        <p>
+          {young.five.toFixed(1)}% of early winners and {older.five.toFixed(1)}% of late winners were
+          seen for five seasons or more, against {never.five.toFixed(1)}% of riders who never won. A
+          rider who wins is a rider a race invites and a team keeps, and the record sees both sides of
+          that.
+        </p>
+        <h3>Early winners are young winners</h3>
+        <p>
+          The early group has a median of {young.median} seasons and the late group {older.median}.
+          The gap is mostly mechanical: to win at 24 or older, a rider must already have been racing.
+          The page does not claim that winning early shortens a career.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot follow a rider before 2010 or after 2020, and it cannot tell retirement from a move
+          to another discipline. A one-day entrant and a ten-year professional are both “riders”, and
+          the never-won group holds far more of the first kind.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/rider-survival/">How long does a pro career last? →</a>
+    </div>
+  </div>
+</Base>

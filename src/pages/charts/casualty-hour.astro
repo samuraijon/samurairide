@@ -1,0 +1,217 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/cycling-hour.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  hour: Number(r.bucket),
+  fatal: Number(r.fatal),
+  serious: Number(r.serious),
+  slight: Number(r.slight),
+  n: Number(r.casualties),
+  ksi: Number(r.ksi),
+  ksiPct: Number(r.ksi_pct),
+  share: Number(r.share_pct),
+}));
+
+const total = rows.reduce((s, r) => s + r.n, 0);
+const totalKsi = rows.reduce((s, r) => s + r.ksi, 0);
+const dayKsi = (totalKsi / total) * 100;
+const peak = rows.reduce((a, b) => (b.n > a.n ? b : a));
+const second = [...rows].sort((a, b) => b.n - a.n)[1];
+const bigHours = rows.filter((r) => r.n >= 300);
+const worstBig = bigHours.reduce((a, b) => (b.ksiPct > a.ksiPct ? b : a));
+const night = rows.filter((r) => r.hour <= 5 || r.hour >= 22);
+const nightN = night.reduce((s, r) => s + r.n, 0);
+const nightKsi = night.reduce((s, r) => s + r.ksi, 0);
+const nightPct = (nightKsi / nightN) * 100;
+const hh = (h: number) => `${String(h).padStart(2, '0')}:00`;
+
+const W = 1000;
+const H = 620;
+const left = 70;
+const right = 24;
+const barTop = 72;
+const barBottom = 340;
+const lineTop = 400;
+const lineBottom = 540;
+const plotW = W - left - right;
+const maxN = Math.max(...rows.map((r) => r.n));
+const slot = plotW / 24;
+const barW = slot * 0.62;
+
+const x = (hour: number) => left + hour * slot + slot / 2;
+const yBar = (n: number) => barBottom - (n / maxN) * (barBottom - barTop);
+const yKsi = (pct: number) => lineBottom - (pct / 45) * (lineBottom - lineTop);
+
+const barTicks = [0, 400, 800, 1200];
+const ksiTicks = [0, 15, 30, 45];
+
+const values = [
+  { label: 'Pedal-cycle casualties, 2023', value: total.toLocaleString('en-GB') },
+  { label: 'Peak hour', value: `${hh(peak.hour)} — ${peak.n.toLocaleString('en-GB')} (${peak.share.toFixed(1)}%)` },
+  { label: 'Second hour', value: `${hh(second.hour)} — ${second.n.toLocaleString('en-GB')} (${second.share.toFixed(1)}%)` },
+  { label: 'KSI, all hours', value: `${totalKsi.toLocaleString('en-GB')} of ${total.toLocaleString('en-GB')} (${dayKsi.toFixed(1)}%)` },
+  { label: 'Highest KSI share, hours with 300+ casualties', value: `${hh(worstBig.hour)} — ${worstBig.ksiPct.toFixed(1)}%` },
+  { label: '22:00–05:59, casualties', value: `${nightN.toLocaleString('en-GB')} (${((nightN / total) * 100).toFixed(1)}%)` },
+  { label: '22:00–05:59, KSI share', value: `${nightPct.toFixed(1)}% against ${dayKsi.toFixed(1)}% all day` },
+];
+---
+
+<Base
+  title="The hour a cyclist is hurt"
+  description="Pedal-cycle casualties in Great Britain in 2023 by hour of day, with the killed-or-seriously-injured share. STATS19, 14,999 casualties."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-049 · Safety, law &amp; harm</p>
+      <h1>Five o'clock is the busiest hour. The small hours are the most severe.</h1>
+      <p class="lede">
+        {total.toLocaleString('en-GB')} pedal-cycle casualties in Great Britain in 2023, each placed
+        at the hour of its collision. The evening peak at {hh(peak.hour)} holds
+        {' '}{peak.n.toLocaleString('en-GB')} casualties ({peak.share.toFixed(1)}% of the year), and
+        {' '}{hh(second.hour)} is a close second at {second.n.toLocaleString('en-GB')}. Severity runs
+        the other way: {dayKsi.toFixed(1)}% of all casualties were killed or seriously injured, but
+        the night hours carry a higher share.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-049"
+      data-dt="DT-057"
+      data-source-id="SRC-029"
+      data-licence="Open Government Licence v3.0"
+      data-n={total}
+      kicker={`${total.toLocaleString('en-GB')} casualties · 24 hours · Great Britain, 2023`}
+      title="Pedal-cycle casualties and the KSI share, by hour of day"
+      source="Department for Transport, STATS19 road safety open data, 2023 casualty and collision tables"
+      sourceUrl="https://www.gov.uk/government/statistical-data-sets/ras10-reported-road-accidents-datasets"
+      licence="Open Government Licence v3.0"
+      n={total}
+      method="Every casualty row with casualty_type = 1 (pedal cycle) is joined to its collision row on collision_index. The hour is the collision time HH:MM, read as the hour only. Severity is the reported severity; KSI is fatal plus serious. The top panel counts casualties per hour. The bottom panel is the KSI share within each hour, so it is a rate, not a count. Missing hour: 0. The table is data/derived/cycling-hour.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>One year, and a count rather than a rate.</b> 2023 is the only year held, so this is not a three-year mean. The count per hour is shaped by how many people ride at that hour, which the file does not measure; no exposure denominator exists in STATS19. An hour with few casualties can show a high KSI share from a handful of serious cases: read the top panel for volume and the bottom panel for severity, never one alone. Reported severity is used, not the adjusted severity.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Casualties by hour: peak at ${hh(peak.hour)} with ${peak.n}, and ${hh(second.hour)} with ${second.n}. KSI share is ${dayKsi.toFixed(1)}% across the year.`}
+      >
+        <text class="axis-title" x={left} y="34">Casualties per hour</text>
+        {barTicks.map((t) => (
+          <g>
+            <line x1={left} x2={W - right} y1={yBar(t)} y2={yBar(t)} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={left - 10} y={yBar(t) + 4} text-anchor="end">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+        {rows.map((r) => (
+          <g>
+            <title>{`${hh(r.hour)} · ${r.n} casualties · KSI ${r.ksiPct.toFixed(1)}% · ${r.fatal} fatal, ${r.serious} serious, ${r.slight} slight`}</title>
+            <rect
+              x={x(r.hour) - barW / 2}
+              y={yBar(r.n)}
+              width={barW}
+              height={barBottom - yBar(r.n)}
+              rx="3"
+              fill={r.n >= 1000 ? 'var(--accent)' : 'var(--blue)'}
+              opacity={r.n >= 1000 ? 0.95 : 0.72}
+            />
+          </g>
+        ))}
+
+        <text class="axis-title" x={left} y={lineTop - 26}>KSI share of casualties in that hour (%)</text>
+        {ksiTicks.map((t) => (
+          <g>
+            <line x1={left} x2={W - right} y1={yKsi(t)} y2={yKsi(t)} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={left - 10} y={yKsi(t) + 4} text-anchor="end">{t}%</text>
+          </g>
+        ))}
+        <line x1={left} x2={W - right} y1={yKsi(dayKsi)} y2={yKsi(dayKsi)} stroke="var(--orange)" stroke-width="1.4" stroke-dasharray="5 4" />
+        <text class="annotation-muted" x={W - right} y={yKsi(dayKsi) - 7} text-anchor="end">
+          All-day KSI {dayKsi.toFixed(1)}%
+        </text>
+        <polyline
+          points={rows.map((r) => `${x(r.hour)},${yKsi(r.ksiPct)}`).join(' ')}
+          fill="none"
+          stroke="var(--ink)"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+        {rows.map((r) => (
+          <circle cx={x(r.hour)} cy={yKsi(r.ksiPct)} r={r.n < 100 ? 2.4 : 3.2} fill={r.n < 100 ? 'var(--paper)' : 'var(--ink)'} stroke="var(--ink)" stroke-width="1.4" />
+        ))}
+
+        {rows.map((r) => (r.hour % 2 === 0 ? (
+          <text class="annotation-muted" x={x(r.hour)} y={H - 34} text-anchor="middle">{String(r.hour).padStart(2, '0')}</text>
+        ) : null))}
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 8} text-anchor="middle">
+          Hour of day (collision time)
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Volume follows the commute. Severity does not.</h2>
+      </div>
+      <div class="prose">
+        <h3>The school run and the ride home</h3>
+        <p>
+          {hh(peak.hour)} holds {peak.n.toLocaleString('en-GB')} casualties and {hh(second.hour)}
+          {' '}holds {second.n.toLocaleString('en-GB')}. The morning and evening peaks are the two
+          busiest hours of the day, which fits the commute and the school run. The count is not a
+          risk rate: it says how many people were hurt, not how many were riding.
+        </p>
+        <h3>The night is worse per casualty</h3>
+        <p>
+          22:00 to 05:59 carries {nightN.toLocaleString('en-GB')} casualties
+          ({((nightN / total) * 100).toFixed(1)}% of the year) but {nightPct.toFixed(1)}% of them
+          were killed or seriously injured, against {dayKsi.toFixed(1)}% across the whole day. Among
+          hours with 300 or more casualties, {hh(worstBig.hour)} has the highest KSI share at
+          {' '}{worstBig.ksiPct.toFixed(1)}%.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          STATS19 records casualties, not exposure. It cannot say whether the night is more dangerous
+          per mile, per rider or per trip. It also cannot say what caused a collision: darkness,
+          drink, speed and road design are not separated here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/casualty-rural/">Rural roads, few casualties and most of the deaths →</a>
+    </div>
+  </div>
+</Base>

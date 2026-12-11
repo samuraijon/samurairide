@@ -1,0 +1,171 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import winsRaw from '../../../data/derived/wins-by-nation.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(winsRaw).map((r) => ({
+  rank: Number(r.rank),
+  code: r.country_code,
+  country: r.country,
+  wins: Number(r.wins),
+  share: Number(r.share_pct),
+}));
+
+const placed = rows.reduce((s, r) => s + r.wins, 0);
+const countries = rows.length;
+const top = rows.slice(0, 12);
+const rest = rows.slice(12);
+const restWins = rest.reduce((s, r) => s + r.wins, 0);
+const bars = [...top.map((r) => ({ label: r.country, wins: r.wins, share: r.share, rest: false })),
+  { label: 'Other countries', wins: restWins, share: (restWins / placed) * 100, rest: true }];
+const top12 = top.reduce((s, r) => s + r.wins, 0);
+const top12Share = (top12 / placed) * 100;
+const noCountry = 4;
+const max = Math.max(...bars.map((b) => b.wins));
+
+const W = 1000;
+const rowH = 31;
+const top0 = 64;
+const H = top0 + bars.length * rowH + 44;
+const left = 178;
+const right = W - 86;
+const px = (n: number) => left + (n / max) * (right - left);
+
+const values = [
+  { label: 'Italy', value: `${top[0].wins} race-years · ${top[0].share.toFixed(1)}%` },
+  { label: 'Netherlands', value: `${top[1].wins} race-years · ${top[1].share.toFixed(1)}%` },
+  { label: 'France', value: `${top[2].wins} race-years · ${top[2].share.toFixed(1)}%` },
+  { label: 'Top 12 countries together', value: `${top12.toLocaleString('en-GB')} · ${top12Share.toFixed(1)}%` },
+  { label: 'Other countries', value: `${restWins.toLocaleString('en-GB')} · ${rest.length} countries` },
+  { label: 'Race-years with a winner country', value: placed.toLocaleString('en-GB') },
+  { label: 'Race-years with no country recorded', value: `${noCountry}` },
+];
+---
+
+<Base
+  title="Which country wins the most road races"
+  description="Race-years won by country in the UCI road calendar, 2010–2020: Italy 829, the Netherlands 800, France 614. A calendar of races, not a medal table."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-055 · Racing &amp; events</p>
+      <h1>Italy and the Netherlands take one road win in six.</h1>
+      <p class="lede">
+        {placed.toLocaleString('en-GB')} road race-years in the UCI results deposit carry a winner's
+        country. Italy leads with {top[0].wins}, then the Netherlands with {top[1].wins} and France
+        with {top[2].wins}. The top twelve countries take {top12Share.toFixed(1)}% between them;
+        the other {rest.length} countries share the rest. This counts the calendar, not a nation's
+        strength: a country that stages more races can win more of them.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-055"
+      data-dt="DT-063"
+      data-source-id="SRC-012"
+      data-licence="CC BY 4.0"
+      data-n={placed}
+      kicker={`${placed.toLocaleString('en-GB')} race-years · ${countries} countries · 2010–2020`}
+      title="Road race-years won, by the winner's country"
+      source="Korf, UCI race results 2010–2020, Mendeley Data V2"
+      sourceUrl="https://doi.org/10.17632/mkzht8948x.2"
+      licence="CC BY 4.0"
+      n={placed}
+      method="Every road race-year in the UCI deposit from 2010 to 2020 is counted once, grouped by the winner's country. A race-year is one competition in one season, so a grand tour is one unit and its stages are pooled. Only rows with a country enter; four with no country are counted and left out. The top twelve countries are drawn, and the remaining countries are pooled into one bar. The table is data/derived/wins-by-nation.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>This is a calendar, not a medal table.</b> The deposit lists races, so a country that hosts many small races can out-count a country that wins big ones. A grand tour is one race-year because the deposit has no stage field, so eight stage wins and one overall win look the same. There is no starter count, so the chart cannot give a win rate. The four rows without a country are excluded, not guessed.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Road race-years won by country: Italy ${top[0].wins}, Netherlands ${top[1].wins}, France ${top[2].wins}. The top 12 countries take ${top12Share.toFixed(1)} percent.`}
+      >
+        <text class="axis-title" x={left} y={top0 - 22}>Country of the winner · race-years 2010–2020</text>
+        {bars.map((b, i) => {
+          const y = top0 + i * rowH;
+          return (
+            <g>
+              <text x={left - 14} y={y + 18} text-anchor="end" class="annotation">{b.label}</text>
+              <rect
+                x={left}
+                y={y + 4}
+                width={Math.max(2, px(b.wins) - left)}
+                height="21"
+                rx="5"
+                fill="var(--accent)"
+                opacity={b.rest ? 0.3 : 0.88}
+              />
+              <text x={px(b.wins) + 10} y={y + 19} class="annotation-muted">
+                {b.wins.toLocaleString('en-GB')} · {b.share.toFixed(1)}%
+              </text>
+            </g>
+          );
+        })}
+        <line class="axis" x1={left} x2={left} y1={top0 - 6} y2={H - 38} />
+        <line class="axis" x1={left} x2={right} y1={H - 38} y2={H - 38} />
+        <text class="axis-title" x={W - 24} y={H - 12} text-anchor="end">Race-years won (count)</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Where the calendar is, the wins are</h2>
+      </div>
+      <div class="prose">
+        <h3>The strong cycling nations lead</h3>
+        <p>
+          Italy, the Netherlands, France and Belgium hold the first four places with
+          {' '}{top[0].wins}, {top[1].wins}, {top[2].wins} and {top[3].wins} race-years. They host
+          most of the classic calendar, so part of the lead is opportunity rather than superiority.
+        </p>
+        <h3>A wide tail</h3>
+        <p>
+          {countries} countries appear at least once. The last {rest.length} of them share
+          {' '}{restWins.toLocaleString('en-GB')} race-years, about {((restWins / placed) * 100).toFixed(0)}%
+          of the total, and many of those countries win once or twice in eleven seasons.
+        </p>
+        <h3>What it cannot say</h3>
+        <p>
+          There is no field size and no starter list, so the page cannot say what share of races a
+          nation starts or how often it converts a start into a win. It also cannot separate a
+          national tour's stages from its overall result: the deposit pools them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/race-days/">How many race editions a season holds →</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,176 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/kit-supplier-country.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  country: r.country,
+  suppliers: Number(r.suppliers),
+  teams: Number(r.teams),
+  supplierShare: Number(r.supplier_share_pct),
+  teamShare: Number(r.team_share_pct),
+}));
+
+const suppliers = rows.reduce((s, r) => s + r.suppliers, 0);
+const teams = rows.reduce((s, r) => s + r.teams, 0);
+const countries = rows.length;
+const italy = rows.find((r) => r.country === 'Italy')!;
+const france = rows.find((r) => r.country === 'France')!;
+const single = rows.filter((r) => r.suppliers === 1).length;
+
+const W = 1000;
+const rowH = 44;
+const top = 74;
+const H = top + rows.length * rowH + 56;
+const left = 190;
+const right = W - 90;
+const max = Math.max(...rows.map((r) => r.suppliers));
+const x = (n: number) => left + (n / max) * (right - left);
+const xTicks = [0, 2, 4, 6, 8];
+
+const values = [
+  { label: 'Suppliers in the 2026 peloton', value: `${suppliers}` },
+  { label: 'Teams with a recorded supplier', value: `${teams} of 40 team rows; four teams have none (GR-003)` },
+  { label: 'Countries represented', value: `${countries}` },
+  { label: 'Italy', value: `${italy.suppliers} suppliers · ${italy.suppliers === 1 ? '1 team' : `${italy.teams} teams`} · ${italy.supplierShare.toFixed(1)}% of suppliers` },
+  { label: 'France', value: `${france.suppliers} suppliers · ${france.teams} teams` },
+  { label: 'Countries with one supplier', value: `${single} of ${countries}` },
+];
+---
+
+<Base
+  title="Which country supplies the peloton's kit"
+  description="One kit supplier in three is Italian. The 2026 peloton's 24 clothing suppliers come from 12 countries; Italy dresses 13 teams."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-057 · Kit</p>
+      <h1>One kit supplier in three is Italian.</h1>
+      <p class="lede">
+        The 2026 peloton's {teams} teams with a recorded clothing supplier are dressed by
+        {' '}{suppliers} suppliers from {countries} countries. Italy has {italy.suppliers} of them
+        ({italy.supplierShare.toFixed(1)}%) and dresses {italy.teams} teams. France is second with
+        {' '}{france.suppliers}. The remaining ten countries hold one supplier each.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-057"
+      data-dt="DT-065"
+      data-source-id="SRC-010"
+      data-licence="owner-authored (Kit Index)"
+      data-n={suppliers}
+      kicker={`${suppliers} suppliers · ${teams} teams · ${countries} countries · 2026`}
+      title="Clothing suppliers of the 2026 peloton, by country"
+      source="Kit Index, supplier table for the 2026 season"
+      sourceUrl="https://kitindex.cc/"
+      licence="owner-authored (Kit Index)"
+      n={suppliers}
+      method="Every team-supplier pair in the Kit Index's 2026 season table is read. A supplier takes the country recorded for its brand in the Kit Index brand register; the team's own country is never used. A supplier counts once per country even when it dresses several teams, so the bars are suppliers, not contracts. All 24 suppliers matched a country. Four of the 44 teams have no supplier recorded and are absent. The derived table is data/derived/kit-supplier-country.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>One season, and a supplier count rather than a market share.</b> The table is the 2026 peloton, so it cannot show a trend. A large supplier and a small one count once each: Italy's eight suppliers are not eight times the business of Belgium's two. The country is the brand's recorded home, which is not always where the kit is made. Four teams with no recorded supplier (Burgos, Kern Pharma, Euskaltel, MBH Bank and others, GR-003) are excluded, not guessed.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Kit suppliers by country: Italy ${italy.suppliers} of ${suppliers}, France ${france.suppliers}, and ten other countries with one each.`}
+      >
+        {xTicks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top - 12} y2={H - 46} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={H - 26} text-anchor="middle">{t}</text>
+          </g>
+        ))}
+
+        {rows.map((r, i) => {
+          const y = top + i * rowH;
+          return (
+            <g>
+              <text x={left - 14} y={y + 18} text-anchor="end" class="annotation">{r.country}</text>
+              <rect x={left} y={y + 3} width={Math.max(3, x(r.suppliers) - left)} height="24" rx="5" fill="var(--accent)" opacity={i === 0 ? 0.95 : 0.72}>
+                <title>{`${r.country}: ${r.suppliers} suppliers dressing ${r.teams} teams`}</title>
+              </rect>
+              {r.suppliers >= max - 1 ? (
+                <text x={x(r.suppliers) - 10} y={y + 20} text-anchor="end" style="font-size:12px;fill:#fff;font-weight:600">
+                  {r.suppliers} suppliers · {r.teams} teams
+                </text>
+              ) : (
+                <text x={x(r.suppliers) + 10} y={y + 20} class="annotation-muted">
+                  {r.suppliers} {r.suppliers === 1 ? 'supplier' : 'suppliers'} · {r.teams} {r.teams === 1 ? 'team' : 'teams'}
+                </text>
+              )}
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={left} y1={top - 18} y2={H - 46} />
+        <line class="axis" x1={left} x2={right} y1={H - 46} y2={H - 46} />
+        <text class="axis-title" x={(left + right) / 2} y={H - 6} text-anchor="middle">
+          Clothing suppliers in the 2026 peloton (count)
+        </text>
+        <text class="axis-title" x={left} y={top - 30}>Country of the supplier brand</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A clothing industry with one deep cluster</h2>
+      </div>
+      <div class="prose">
+        <h3>Italy is the centre</h3>
+        <p>
+          {italy.suppliers} of the {suppliers} suppliers are Italian, and between them they dress
+          {' '}{italy.teams} teams. That is one cluster with several brands, not one firm with a
+          monopoly: the table names each brand separately.
+        </p>
+        <h3>A long tail of one-country, one-supplier</h3>
+        <p>
+          {single} of the {countries} countries hold one supplier. China, the Czech Republic, Denmark
+          and Germany each appear once. A supplier list this short cannot support a claim about the
+          size of a national industry; it describes who the teams wear.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say what a deal is worth, how long it runs, or how much kit is made in the
+          country the brand calls home. Those need the deal timeline and a supply-chain record, and
+          neither is held.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/kit-atlas/">The kit atlas: teams and their colours →</a>
+    </div>
+  </div>
+</Base>

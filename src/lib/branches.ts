@@ -179,6 +179,11 @@ export const branches: Branch[] = [
         name: 'Team kit atlas',
         note: '206 team-seasons across 168 teams from free-licensed Commons jersey graphics, joined to six Wikipedias for the manufacturer. 136 dated, 38 with a maker.',
       },
+      {
+        id: 'DT-065',
+        name: 'Kit suppliers by country',
+        note: '24 clothing suppliers dressing 35 teams in the 2026 peloton, from 12 countries: Italy 8 suppliers and 13 teams. Each supplier takes its brand’s recorded country.',
+      },
     ],
     charts: [
       { id: 'CH-004', title: 'How long does a kit deal last?', href: '/charts/kit-deals/' },
@@ -189,6 +194,7 @@ export const branches: Branch[] = [
       { id: 'CH-019', title: 'Do teams carry more sponsors than before?', href: '/charts/team-sponsors/' },
       { id: 'CH-020', title: 'How often do sponsors join and leave?', href: '/charts/sponsor-churn/' },
       { id: 'CH-025', title: 'The kit atlas: 168 teams, 206 kits', href: '/charts/kit-atlas/' },
+      { id: 'CH-057', title: 'Where the peloton gets its kit', href: '/charts/kit-supplier-country/' },
     ],
     pages: [],
     gaps: [
@@ -222,9 +228,27 @@ export const branches: Branch[] = [
         name: 'Rider power profile by duration',
         note: '5 durations, 612–626 riders per point, from a 300,448-activity shard of GoldenCheetah OpenData. Median and p10–p90 of each rider’s best W/kg. CC0.',
       },
+      {
+        id: 'DT-060',
+        name: 'Ranked riders and winners by season',
+        note: '11 seasons, 2010–2020: 51,861 ranked riders by (name, country), 7,534 of whom won at least once. A rank-1 row is a win in the races the deposit carries.',
+      },
+      {
+        id: 'DT-061',
+        name: 'Peloton age by season',
+        note: '3,332,678 ranked finishes with a usable age, 2010–2020. Median age 25 in 2010–16 and 24 in 2017–19. The deposit’s age is age at extraction, so it is corrected to the season.',
+      },
+      {
+        id: 'DT-062',
+        name: 'Career length by age at first win',
+        note: '51,861 riders in the 2010–2020 window: first win at 23 or younger (4,757), at 24 or older (2,759), never (44,327). Median career 5, 7 and 1 seasons.',
+      },
     ],
     charts: [
       { id: 'CH-032', title: 'How much power can a rider hold?', href: '/charts/rider-power/' },
+      { id: 'CH-052', title: 'How many ranked riders win a race', href: '/charts/race-wins/' },
+      { id: 'CH-053', title: 'Is the peloton getting older?', href: '/charts/peloton-age/' },
+      { id: 'CH-054', title: 'Does an early win predict a long career?', href: '/charts/early-win/' },
     ],
     pages: [],
     gaps: [
@@ -313,6 +337,16 @@ export const branches: Branch[] = [
         note: '3,945 consecutive edition pairs across 3,712 races, 2017–2023: the share of a route that comes back the next year, measured on a 1.1 km grid. One-day races keep a median 54%; stage races keep 0%.',
       },
       {
+        id: 'DT-063',
+        name: 'Road race-years won by country',
+        note: '9,745 race-years 2010–2020 grouped by the winner’s country, 119 countries: Italy 829, the Netherlands 800, France 614. A calendar, not a medal table.',
+      },
+      {
+        id: 'DT-064',
+        name: 'Race editions per season',
+        note: '8,094 editions 2017–2023 split one-day and stage race: 5,594 stage races (69.1%), 2,500 one-day. Counts editions, not race days.',
+      },
+      {
         id: 'DT-030',
         name: 'Mass-participation field sizes',
         note: '13 sportives and gran fondos checked by hand; 9 publish a citable number, from 1,200 to 35,000. Six figures are official, three secondary; the measure differs by event.',
@@ -332,6 +366,8 @@ export const branches: Branch[] = [
       { id: 'CH-018', title: 'One race, one gradient, one speed', href: '/charts/race-gradient/' },
       { id: 'CH-022', title: 'How big is a gran fondo field?', href: '/charts/sportive-fields/' },
       { id: 'CH-036', title: 'Does a race reuse its route?', href: '/charts/route-reuse/' },
+      { id: 'CH-055', title: 'Which country wins the most road races', href: '/charts/wins-by-nation/' },
+      { id: 'CH-056', title: 'How many race editions a season holds', href: '/charts/race-days/' },
     ],
     pages: [
       { label: 'Every race title and edition', href: '/races/' },
@@ -460,6 +496,21 @@ export const branches: Branch[] = [
         name: 'Junction type by other vehicle, 2023',
         note: '70 cells over 14,999 casualties: each junction type split by what it collided with. A car or taxi is 87% at roundabouts and 71% away from junctions; van or lorry peaks at 12.6% at junctions of more than four arms.',
       },
+      {
+        id: 'DT-057',
+        name: 'Pedal-cycle casualties by hour, 2023',
+        note: '14,999 casualties across 24 hours: 17:00 is busiest at 1,421, and 22:00–05:59 carries 31.8% KSI against 24.9% all day.',
+      },
+      {
+        id: 'DT-058',
+        name: 'Pedal-cycle casualties by month, 2023',
+        note: '14,999 casualties across 12 months: June is busiest at 57.0 a day, December quietest at 28.9; August has the highest KSI share at 29.1%.',
+      },
+      {
+        id: 'DT-059',
+        name: 'Pedal-cycle casualties by area, 2023',
+        note: '14,999 casualties: rural is 16.6% of casualties, 25.2% of KSI and 57.5% of deaths; KSI share 37.7% rural against 22.3% urban.',
+      },
     ],
     charts: [
       { id: 'CH-029', title: 'Reported pedal cycle casualties per billion miles', href: '/charts/cycling-harm/' },
@@ -468,6 +519,9 @@ export const branches: Branch[] = [
       { id: 'CH-037', title: 'Does the speed limit change the injury?', href: '/charts/cycle-speed/' },
       { id: 'CH-039', title: 'Where cyclists are hurt: junction detail', href: '/charts/cycle-junction/' },
       { id: 'CH-041', title: 'What hits a cyclist at each junction', href: '/charts/cycle-junction-vehicle/' },
+      { id: 'CH-049', title: 'The hour a cyclist is hurt', href: '/charts/casualty-hour/' },
+      { id: 'CH-050', title: 'The month a cyclist is hurt', href: '/charts/casualty-month/' },
+      { id: 'CH-051', title: 'Rural roads hold most of the deaths', href: '/charts/casualty-rural/' },
     ],
     pages: [],
     gaps: [

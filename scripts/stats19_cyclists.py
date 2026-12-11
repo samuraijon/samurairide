@@ -4,14 +4,16 @@ Source: Department for Transport, road safety open data (OGL v3), casualty table
 2023. One row per casualty; casualty_type == 1 is a pedal cyclist.
 Writes data/derived/cycling-casualties.csv.
 
-The raw file is 11 MB and is fetched to /tmp, not committed. Pass a local path
-as argv[1] to avoid the download.
+The raw file is 11 MB and is fetched to data/raw/stats19, which is gitignored.
+Pass a local path as argv[1] to avoid the download.
 """
 import csv, sys, urllib.request, pathlib
 
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+RAW_DIR = ROOT / "data/raw/stats19"
 URL = ("https://data.dft.gov.uk/road-accidents-safety-data/"
        "dft-road-casualty-statistics-casualty-2023.csv")
-RAW = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/cas2023.csv")
+RAW = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else RAW_DIR / "cas2023.csv"
 OUT = pathlib.Path("data/derived/cycling-casualties.csv")
 
 BANDS = [

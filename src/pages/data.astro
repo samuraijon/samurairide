@@ -1,100 +1,125 @@
 ---
 import Base from '../layouts/Base.astro';
+import raw from '../../data/register.csv?raw';
 
-const register = [
-  { id: 'SRC-001', kind: 'Source', name: 'Wikipedia — list of Tour de France general classification winners', licence: 'CC BY-SA 4.0', cls: 'B' },
-  { id: 'SRC-002', kind: 'Source', name: 'Wikidata — rider birth dates (P569)', licence: 'CC0', cls: 'A' },
-  { id: 'SRC-003', kind: 'Source', name: 'Wikipedia — 2025 Tour de France (as-ran distance)', licence: 'CC BY-SA 4.0', cls: 'B' },
-  { id: 'SRC-004', kind: 'Source', name: 'Wikipedia — 2026 Tour de France (as-ran distance)', licence: 'CC BY-SA 4.0', cls: 'B' },
-  { id: 'DS-001', kind: 'Retrieval', name: 'tour-winners.html — 830,201 bytes, SHA-256 bd194642…', licence: 'CC BY-SA 4.0', cls: 'B' },
-  { id: 'DT-001', kind: 'Derived', name: 'tour-winners.csv — 98 rows, distance rule: as-ran', licence: 'CC BY-SA 4.0', cls: 'B' },
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw);
+const sources = all.filter((r) => r.kind === 'source');
+const retrievals = all.filter((r) => r.kind === 'retrieval');
+const derived = all.filter((r) => r.kind === 'derived');
+const byClass = (cls: string) => all.filter((r) => r.class === cls).length;
+
+interface Section { label: string; note: string; rows: Record<string, string>[] }
+const sections: Section[] = [
+  { label: 'Sources', note: 'Where a number comes from: a publisher, a register or an owner-authored table.', rows: sources },
+  { label: 'Retrievals', note: 'The bytes actually fetched from a source, with a hash and a retrieval date.', rows: retrievals },
+  { label: 'Derived tables', note: 'What this project computed from those bytes. Every chart reads one of these.', rows: derived },
 ];
 ---
 
 <Base
   title="Data"
-  description="Every dataset behind this site: source, licence, class, coverage, sample size, missingness and what it cannot answer."
+  description="Every source, retrieval and derived table behind the handbook: licence, usage basis, coverage and hash."
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">QMS-DOC-001 · data register</p>
       <h1>What the numbers are made of.</h1>
       <p class="lede">
-        One dataset so far, three sources, one derived table. Everything is classed by what we are
-        allowed to publish from it — not by how interesting it is.
+        {sources.length} sources, {retrievals.length} retrievals and {derived.length} derived tables.
+        Each row names a licence, a usage basis and a class. A record without a licence is
+        quarantined, not published, and a chart cannot read a table that is not on this page.
       </p>
     </header>
   </div>
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head">
-        <h2>DT-001 · Tour de France winners</h2>
-        <p>98 usable editions, 1903–2026.</p>
+      <div class="stat-row">
+        <div><b>{sources.length}</b><span>sources</span></div>
+        <div><b>{retrievals.length}</b><span>retrievals</span></div>
+        <div><b>{derived.length}</b><span>derived tables</span></div>
+        <div><b>{byClass('A')}</b><span>class A · open</span></div>
+        <div><b>{byClass('B')}</b><span>class B · official</span></div>
+        <div><b>{byClass('C')}</b><span>class C · press</span></div>
       </div>
+
       <div class="prose">
         <p>
-          <b>Source:</b> Wikipedia's list of general classification winners, cross-checked against
-          each edition article where the two disagree; birth dates from Wikidata.
-          <b> Licence:</b> CC BY-SA 4.0, inherited by the derived table.
-          <b> Coverage:</b> 98 editions with both a distance and a finishing time.
-        </p>
-        <p><b>Missing by rule, not by accident:</b></p>
-        <ul>
-          <li>1905–1912 — decided on points, no finishing time.</li>
-          <li>1915, 1940, 1946 — not held (wars).</li>
-          <li>1999–2005 — no winner recorded.</li>
-        </ul>
-        <p>
-          <b>What it cannot answer:</b> stage results, rider-level performance, team strength,
-          power, or anything about riders who did not win. Any claim about careers in general is
-          outside this dataset, which is why the career-survival chart is blocked rather than
-          approximated.
+          <b>Class</b> is provenance: A open licence, B official or statutory, C press and editorial,
+          D derive-only, E blocked. <b>Usage basis</b> is permission: open-licence,
+          owner-authored, official-facts or academic-citation. The two are separate on purpose.
+          A source can be excellent and still not allow a bulk copy, and the register says which.
         </p>
         <p>
-          <a href="/data/tour-winners.csv">Download the derived table (CSV)</a> ·
-          <a href="/data/tour-winners.json">JSON</a>
+          A derived table is published only when its recipe, its inputs and the sha256 of its output
+          are recorded. The full register, with dates, hashes and coverage, is the file
+          <code>data/register.csv</code>, which this page reads at build time. This page has no
+          hand-typed rows, so it cannot drift from the file.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Register</h2>
-        <p>Class A open · B official · C press · D derive-only · E blocked.</p>
+  {sections.map((section) => (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{section.label} <span class="count">{section.rows.length}</span></h2>
+          <p>{section.note}</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Record</th>
+                <th>Licence</th>
+                <th>Class</th>
+                <th>Verified</th>
+              </tr>
+            </thead>
+            <tbody>
+              {section.rows.map((r) => (
+                <tr>
+                  <td class="id">{r.id}</td>
+                  <td>
+                    {r.url
+                      ? <a href={r.url} rel="noopener">{r.name}</a>
+                      : r.name}
+                    {r.coverage && <span class="cover">{r.coverage}</span>}
+                  </td>
+                  <td class="muted">{r.licence}</td>
+                  <td>{r.class}</td>
+                  <td class="muted">{r.last_verified}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-      <div style="overflow-x:auto">
-      <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px">
-        <thead>
-          <tr style="text-align:left;color:var(--dim)">
-            <th style="padding:8px 10px;border-bottom:1px solid var(--line)">ID</th>
-            <th style="padding:8px 10px;border-bottom:1px solid var(--line)">Kind</th>
-            <th style="padding:8px 10px;border-bottom:1px solid var(--line)">Record</th>
-            <th style="padding:8px 10px;border-bottom:1px solid var(--line)">Licence</th>
-            <th style="padding:8px 10px;border-bottom:1px solid var(--line)">Class</th>
-          </tr>
-        </thead>
-        <tbody>
-          {register.map((r) => (
-            <tr>
-              <td style="padding:10px;border-bottom:1px solid var(--line-soft);color:var(--accent)">{r.id}</td>
-              <td style="padding:10px;border-bottom:1px solid var(--line-soft);color:var(--muted)">{r.kind}</td>
-              <td style="padding:10px;border-bottom:1px solid var(--line-soft);color:var(--muted)">{r.name}</td>
-              <td style="padding:10px;border-bottom:1px solid var(--line-soft);color:var(--muted)">{r.licence}</td>
-              <td style="padding:10px;border-bottom:1px solid var(--line-soft);color:var(--ink)">{r.cls}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      </div>
-      <p class="small" style="margin-top:18px">
-        Full register with retrieval dates and hashes: <code>data/register.csv</code>. A record
-        without a licence is quarantined, not published.
-      </p>
-    </div>
-  </section>
+    </section>
+  ))}
 
   <div class="wrap">
     <div class="next">
@@ -103,3 +128,50 @@ const register = [
     </div>
   </div>
 </Base>
+
+<style>
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 0 0 var(--s6);
+  }
+  .stat-row div {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: var(--paper);
+  }
+  .stat-row b { display: block; font-size: 26px; line-height: 1.1; }
+  .stat-row span { font-size: 12px; color: var(--muted); }
+  .count {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 6px;
+  }
+  .table-scroll { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 720px;
+  }
+  th {
+    text-align: left;
+    color: var(--dim);
+    font-weight: 600;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  td.id { font-family: var(--mono); color: var(--accent); white-space: nowrap; }
+  td.muted { color: var(--muted); }
+  .cover { display: block; color: var(--dim); font-size: 12px; margin-top: 3px; }
+</style>

@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import seasonRaw from '../../../data/derived/race-days.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(seasonRaw).map((r) => ({
+  season: r.season,
+  oneDay: Number(r.one_day),
+  stage: Number(r.stage_race),
+  total: Number(r.total),
+  stageShare: Number(r.stage_share_pct),
+}));
+
+const allEditions = rows.reduce((s, r) => s + r.total, 0);
+const oneDay = rows.reduce((s, r) => s + r.oneDay, 0);
+const stage = rows.reduce((s, r) => s + r.stage, 0);
+const stageShare = (stage / allEditions) * 100;
+const peak = rows.reduce((a, b) => (b.total > a.total ? b : a));
+const trough = rows.reduce((a, b) => (b.total < a.total ? b : a));
+const last = rows[rows.length - 1];
+
+const W = 1000;
+const H = 560;
+const left = 80;
+const right = 956;
+const top = 112;
+const bottom = 468;
+const yMax = 1800;
+const y = (n: number) => bottom - (n / yMax) * (bottom - top);
+const groupW = (right - left) / rows.length;
+const barW = 38;
+const yTicks = [0, 300, 600, 900, 1200, 1500, 1800];
+
+const values = [
+  { label: 'Race editions, 2017–2023', value: allEditions.toLocaleString('en-GB') },
+  { label: 'Stage races', value: `${stage.toLocaleString('en-GB')} · ${stageShare.toFixed(1)}%` },
+  { label: 'One-day races', value: oneDay.toLocaleString('en-GB') },
+  { label: 'Highest season', value: `${peak.season} · ${peak.total.toLocaleString('en-GB')} editions` },
+  { label: 'Lowest season', value: `${trough.season} · ${trough.total.toLocaleString('en-GB')} editions` },
+  { label: 'Stage race share, 2023', value: `${last.stageShare.toFixed(1)}%` },
+  { label: 'Seasons held', value: `${rows.length} (2017–2023)` },
+];
+---
+
+<Base
+  title="How many race editions a season holds"
+  description="The race corpus lists 8,094 editions from 2017 to 2023, and 69.1% of them are stage races. A count of editions, not race days."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-056 · Racing &amp; events</p>
+      <h1>Two in three race editions are stage races.</h1>
+      <p class="lede">
+        The corpus lists {allEditions.toLocaleString('en-GB')} race editions over seven seasons:
+        {' '}{stage.toLocaleString('en-GB')} stage races and {oneDay.toLocaleString('en-GB')} one-day
+        races, so {stageShare.toFixed(1)}% of the calendar is stage racing. The count runs from
+        {' '}{trough.total.toLocaleString('en-GB')} editions in {trough.season} to
+        {' '}{peak.total.toLocaleString('en-GB')} in {peak.season}. This is a count of editions,
+        not of race days: the corpus holds no stage count, so a three-week tour and a one-day classic
+        both count once.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-056"
+      data-dt="DT-064"
+      data-source-id="SRC-013"
+      data-licence="CC BY 4.0"
+      data-n={allEditions}
+      kicker={`${allEditions.toLocaleString('en-GB')} editions · 7 seasons · 2 classes`}
+      title="Race editions per season, split into one-day and stage races"
+      source="Janssens, Cycling Analytics Data Sets, Figshare"
+      sourceUrl="https://doi.org/10.6084/m9.figshare.24566542"
+      licence="CC BY 4.0"
+      n={allEditions}
+      method="Every edition in data/derived/corpus.csv is counted once by its season, then split by the is_stage flag: 1 is a stage race, 0 is a one-day race. The corpus is the 2017–2023 professional road calendar. A season total is the sum of the two classes. The table is data/derived/race-days.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>Editions, not days.</b> The corpus has no stage count and no date, so a three-week grand tour counts once and the chart cannot say how many race days a season holds. Its coverage is also uneven: 2017 lists ${rows[0].total} editions against ${rows[1].total} in 2018, so part of the rise from 2017 is the deposit seeing more races, not the sport adding them. 2020 is a COVID season.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Race editions per season: 2017 ${rows[0].total}, 2018 ${rows[1].total}, 2019 ${rows[2].total}, 2020 ${rows[3].total}, 2021 ${rows[4].total}, 2022 ${rows[5].total}, 2023 ${rows[6].total}. Stage races are ${stageShare.toFixed(1)} percent of the total.`}
+      >
+        {yTicks.map((t) => (
+          <g>
+            <line x1={left} x2={right} y1={y(t)} y2={y(t)} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={left - 10} y={y(t) + 4} text-anchor="end">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+
+        <g>
+          <rect x={left + 6} y={28} width="14" height="14" rx="3" fill="var(--accent)" />
+          <text class="annotation-muted" x={left + 28} y={40}>Stage races</text>
+          <rect x={left + 136} y={28} width="14" height="14" rx="3" fill="var(--orange)" />
+          <text class="annotation-muted" x={left + 158} y={40}>One-day races</text>
+        </g>
+
+        {rows.map((r, i) => {
+          const gx = left + i * groupW + groupW / 2;
+          return (
+            <g>
+              <rect x={gx - barW - 3} y={y(r.stage)} width={barW} height={bottom - y(r.stage)} rx="4" fill="var(--accent)">
+                <title>{`${r.season} · ${r.stage} stage races`}</title>
+              </rect>
+              <rect x={gx + 3} y={y(r.oneDay)} width={barW} height={bottom - y(r.oneDay)} rx="4" fill="var(--orange)">
+                <title>{`${r.season} · ${r.oneDay} one-day races`}</title>
+              </rect>
+              <text class="annotation" x={gx} y={y(r.stage) - 10} text-anchor="middle">{r.total.toLocaleString('en-GB')}</text>
+              <text class="annotation-muted" x={gx} y={bottom + 24} text-anchor="middle">{r.season}</text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={right} y1={bottom} y2={bottom} />
+        <text class="axis-title" x={(left + right) / 2} y={bottom + 56} text-anchor="middle">Season</text>
+        <text class="axis-title" transform={`rotate(-90 24 ${(top + bottom) / 2})`} x="24" y={(top + bottom) / 2} text-anchor="middle">
+          Race editions in the corpus (count)
+        </text>
+        <text class="annotation-muted" x={left} y={bottom + 84}>
+          The number above each pair is the season total. Each bar is a count of editions; a stage race counts once, however many stages it runs.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A calendar of stages, and a count that stops short of days</h2>
+      </div>
+      <div class="prose">
+        <h3>Stage racing is the bulk</h3>
+        <p>
+          {stageShare.toFixed(1)}% of the editions are stage races. That is why a count of editions
+          understates the calendar: {stage.toLocaleString('en-GB')} stage races hold many more days
+          than {oneDay.toLocaleString('en-GB')} one-day races, and the corpus cannot show how many.
+        </p>
+        <h3>Read the shape, not the slope</h3>
+        <p>
+          2017 lists {rows[0].total} editions and 2018 lists {rows[1].total}. That step is the
+          deposit's coverage, not a season that doubled in size. The 2020 fall to {trough.total} is
+          real: the COVID season cancelled races.
+        </p>
+        <h3>What it cannot say</h3>
+        <p>
+          It cannot say how many race days a season holds, how many starters each race had, or how
+          the calendar splits by nation. Those need a stage count and a date, and the deposit has
+          neither.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/wins-by-nation/">Which country wins the most road races →</a>
+    </div>
+  </div>
+</Base>

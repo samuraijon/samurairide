@@ -1,0 +1,30 @@
+{
+  "id": "DT-064",
+  "path": "data/derived/race-days.csv",
+  "recipe": "scripts/race_season.py",
+  "inputs": [
+    {
+      "id": "DT-003",
+      "path": "data/derived/corpus.csv"
+    },
+    {
+      "id": "DS-004",
+      "path": "data/raw/ugent/gpx_files.zip"
+    }
+  ],
+  "output_sha256": "e9b9bff9a59c4a05ce75a323f29b93d3432e63294a3aec4cf348f64791d2ba3f",
+  "rows": 7,
+  "licence": "CC BY 4.0 (inherited)",
+  "generated": "2026-12-11",
+  "rules": [
+    "one row per season 2017-2023 from the corpus",
+    "one_day = is_stage 0; stage_race = is_stage 1",
+    "counts race editions, not race days: the corpus has no stage count or date field"
+  ],
+  "coverage": {
+    "editions": 8094,
+    "seasons": 7,
+    "first": "2017",
+    "last": "2023"
+  }
+}

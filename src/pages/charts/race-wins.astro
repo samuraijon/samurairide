@@ -1,0 +1,188 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/rider-wins.csv?raw';
+import metaRaw from '../../../data/derived/rider-wins.meta.json?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  season: Number(r.season),
+  riders: Number(r.ranked_riders),
+  won: Number(r.riders_won),
+  share: Number(r.share_pct),
+  wins: Number(r.wins_total),
+}));
+
+const FIRST = 2010;
+const LAST = 2020;
+const meta = JSON.parse(metaRaw) as { coverage: { distinct_riders: number; distinct_winners_2010_2020: number; ranked_rows: number } };
+const WON_ALL = meta.coverage.distinct_riders;
+const WON_WINDOW = meta.coverage.distinct_winners_2010_2020;
+const RANKED = meta.coverage.ranked_rows;
+const SHARE_ALL = Math.round((WON_WINDOW / WON_ALL) * 1000) / 10;
+const at = (season: number) => rows.find((r) => r.season === season)!;
+const best = rows.reduce((a, b) => (b.share > a.share ? b : a));
+const worst = rows.reduce((a, b) => (b.share < a.share ? b : a));
+
+const W = 1000;
+const H = 560;
+const left = 80;
+const right = 30;
+const top = 74;
+const bottom = 468;
+const maxShare = 20;
+
+const x = (season: number) => left + ((season - FIRST) / (LAST - FIRST)) * (W - left - right);
+const barW = ((W - left - right) / (LAST - FIRST + 1)) * 0.62;
+const y = (share: number) => bottom - (Math.min(share, maxShare) / maxShare) * (bottom - top);
+const yTicks = [0, 5, 10, 15, 20];
+
+const values = [
+  { label: 'Riders ranked 2010–2020', value: WON_ALL.toLocaleString('en-GB') },
+  { label: 'Riders who won at least one race', value: WON_WINDOW.toLocaleString('en-GB') },
+  { label: 'Share of ranked riders who won', value: `${SHARE_ALL}%` },
+  { label: 'Highest season share', value: `${best.share.toFixed(1)}% (${best.season})` },
+  { label: 'Lowest season share', value: `${worst.share.toFixed(1)}% (${worst.season})` },
+  { label: 'Ranked riders, 2019', value: at(2019).riders.toLocaleString('en-GB') },
+  { label: 'Ranked riders, 2020', value: at(2020).riders.toLocaleString('en-GB') },
+  { label: 'Ranked finishes', value: RANKED.toLocaleString('en-GB') },
+];
+---
+
+<Base
+  title="How many ranked riders win a race?"
+  description="One ranked rider in seven won at least one UCI road race between 2010 and 2020. The season share stayed between 10% and 14%."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-052 · Rider</p>
+      <h1>One ranked rider in seven won a race.</h1>
+      <p class="lede">
+        {WON_WINDOW.toLocaleString('en-GB')} of {WON_ALL.toLocaleString('en-GB')} ranked riders
+        took at least one first place in a UCI road race between 2010 and 2020, {SHARE_ALL}% of the
+        record. The yearly share stayed between {worst.share.toFixed(1)}% and
+        {' '}{best.share.toFixed(1)}%. 2020 is the low year, with fewer races run.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-052"
+      data-dt="DT-060"
+      data-source-id="SRC-012"
+      data-licence="CC BY 4.0 (Korf / UCI deposit)"
+      data-n={RANKED}
+      kicker={`${WON_ALL.toLocaleString('en-GB')} ranked riders · 11 seasons · 2010–2020`}
+      title="Share of ranked riders who won at least one race, by season"
+      source="Korf, UCI race results 2010-2020 (Mendeley Data V2)"
+      sourceUrl="https://doi.org/10.17632/mkzht8948x.2"
+      licence="CC BY 4.0 (Korf / UCI deposit)"
+      n={RANKED}
+      method="Every road row in the deposit from 2010 to 2020 with a numeric rank is read. A rider is a (fullname, country) pair, the best key the deposit supports. A winner is any rider with at least one rank-1 row in that season. The share is distinct winners divided by distinct ranked riders in the season; a rider who wins twice counts once in each count. 2009 and 2021 rows are excluded and counted, as are all non-road sports. The table is data/derived/rider-wins.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>This is the UCI record, not every race.</b> A rank-1 row is a win in a race the deposit carries. A national or local race outside it does not exist here, so “never won” means “never won a race in this file”. Riders who never finished have no rank and are absent, so the denominator is finishers, not starters. Identity is (fullname, country): a second spelling splits a rider, and two compatriots with one name merge. 2020 was a shortened season with 696 race-years against 1,367 in 2019, which is the main reason its share is lower.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Share of ranked riders who won a race, 2010 to 2020: ${rows.map((r) => `${r.season} ${r.share.toFixed(1)}%`).join(', ')}.`}
+      >
+        {yTicks.map((t) => (
+          <g>
+            <line x1={left} x2={W - right} y1={y(t)} y2={y(t)} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="mono" x={left - 12} y={y(t) + 4} text-anchor="end" style="font-size:11px;fill:var(--dim)">{t}%</text>
+          </g>
+        ))}
+
+        {rows.map((r) => (
+          <g>
+            <rect
+              x={x(r.season) - barW / 2}
+              y={y(r.share)}
+              width={barW}
+              height={bottom - y(r.share)}
+              rx="3"
+              fill={r.season === 2020 ? 'var(--orange)' : 'var(--accent)'}
+            >
+              <title>{`${r.season}: ${r.won.toLocaleString('en-GB')} winners among ${r.riders.toLocaleString('en-GB')} ranked riders (${r.share.toFixed(2)}%)`}</title>
+            </rect>
+            <text class="mono" x={x(r.season)} y={y(r.share) - 8} text-anchor="middle" style="font-size:11px;fill:var(--ink)">{r.share.toFixed(1)}</text>
+            <text class="mono" x={x(r.season)} y={bottom + 22} text-anchor="middle" style="font-size:11px;fill:var(--dim)">{r.season}</text>
+          </g>
+        ))}
+
+        <line x1={left} x2={W - right} y1={bottom} y2={bottom} stroke="var(--line)" stroke-width="1" />
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 16} text-anchor="middle">Season</text>
+        <text class="axis-title" x="18" y={(top + bottom) / 2} text-anchor="middle" transform={`rotate(-90 18 ${(top + bottom) / 2})`}>
+          Share of ranked riders who won (%)
+        </text>
+        <text class="annotation-muted" x={left} y={H - 2}>
+          A winner is a rider with at least one first place in the season. Orange marks the shortened 2020 season.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>The share is stable. The field is not.</h2>
+      </div>
+      <div class="prose">
+        <h3>Winning is rare and stays rare</h3>
+        <p>
+          Between {at(2011).share.toFixed(1)}% and {best.share.toFixed(1)}% of ranked riders won in
+          every full season from 2010 to 2019. The record grew from
+          {' '}{at(2010).riders.toLocaleString('en-GB')} riders in 2010 to
+          {' '}{at(2019).riders.toLocaleString('en-GB')} in 2019, and the share of winners moved by
+          about two points. More riders did not mean more winners per rider.
+        </p>
+        <h3>2020 is a season effect, not a trend</h3>
+        <p>
+          2020 has {at(2020).riders.toLocaleString('en-GB')} ranked riders against
+          {' '}{at(2019).riders.toLocaleString('en-GB')} in 2019, and its share falls to
+          {' '}{at(2020).share.toFixed(1)}%. A shortened calendar removes races that a marginal winner
+          would have taken, so the point is drawn in orange and should not be read as a change in the
+          sport.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say who started, because a rider without a finish has no rank. It cannot see a win
+          outside the deposit. And it cannot separate a rider who never won from a rider who won in a
+          race the file omits.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/peloton-age/">Is the peloton getting older? →</a>
+    </div>
+  </div>
+</Base>

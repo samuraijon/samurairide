@@ -11,7 +11,7 @@ vehicle_reference). Every other vehicle row in the same collision is "the other
 vehicle", except pedal cycles: a bike-bike crash therefore counts as no motor
 vehicle. Groups follow the DfT vehicle_type codes.
 
-Writes data/derived/cycling-other-vehicle.csv. The raw files are fetched to /tmp
+Writes data/derived/cycling-other-vehicle.csv. The raw files are fetched to data/raw/stats19
 and are not committed; pass local paths as argv[1..3] to avoid the download.
 """
 from __future__ import annotations
@@ -23,10 +23,13 @@ import urllib.request
 
 BASE = ("https://data.dft.gov.uk/road-accidents-safety-data/"
         "dft-road-casualty-statistics-{}-2023.csv")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+RAW_DIR = ROOT / "data/raw/stats19"
+
 DEFAULT = {
-    "casualty": pathlib.Path("/tmp/cas2023.csv"),
-    "collision": pathlib.Path("/tmp/collision2023.csv"),
-    "vehicle": pathlib.Path("/tmp/vehicle2023.csv"),
+    "casualty": RAW_DIR / "cas2023.csv",
+    "collision": RAW_DIR / "collision2023.csv",
+    "vehicle": RAW_DIR / "vehicle2023.csv",
 }
 OUT = pathlib.Path(__file__).resolve().parents[1] / "data" / "derived" / "cycling-other-vehicle.csv"
 

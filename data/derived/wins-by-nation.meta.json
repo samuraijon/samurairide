@@ -1,0 +1,31 @@
+{
+  "id": "DT-063",
+  "path": "data/derived/wins-by-nation.csv",
+  "recipe": "scripts/race_season.py",
+  "inputs": [
+    {
+      "id": "DT-007",
+      "path": "data/derived/uci-road-race-years.csv"
+    },
+    {
+      "id": "DS-006",
+      "path": "data/raw/uci/results_2021_10_08.csv"
+    }
+  ],
+  "output_sha256": "6003a2b22fad9f5effeb4b8910c2ae59c793562c5b776cb3bc14e66eebe6e1dc",
+  "rows": 119,
+  "licence": "CC BY 4.0 (inherited)",
+  "generated": "2026-12-11",
+  "rules": [
+    "road race-years 2010-2020 from DT-007; a grand tour is one race-year because the deposit has no stage field",
+    "wins counted once per race-year, not per stage",
+    "rows without a winner country are counted and excluded, never imputed",
+    "share_pct = wins / race-years with a country; rank follows the count"
+  ],
+  "coverage": {
+    "race_years": 9749,
+    "with_country": 9745,
+    "without_country": 4,
+    "countries": 119
+  }
+}

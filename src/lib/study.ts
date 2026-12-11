@@ -25,6 +25,275 @@ export interface ChartStudy {
 
 
 export const chartStudies: Record<string, ChartStudy> = {
+  '/charts/casualty-hour/': {
+    background:
+      'Cycling harm has a clock. The commute, the school run and the night out put riders on the road at different hours, and STATS19 records the hour of every collision.',
+    priorArt:
+      'The Department for Transport publishes the STATS19 casualty and collision tables under the Open Government Licence. Reported casualties are the official count; exposure is published separately and is not joined here.',
+    gap:
+      'A casualty count per hour is not a risk per hour. No distance or trip denominator is held, so the page cannot say when riding is most dangerous.',
+    problem:
+      'The hour and the severity of pedal-cycle casualties are both recorded, but they are rarely drawn together.',
+    aim: 'Show the count of pedal-cycle casualties by hour, and the KSI share within each hour, for 2023.',
+    objectives: [
+      'Join every pedal-cycle casualty to its collision row and read the collision time.',
+      'Count casualties and KSI in each of the 24 hours.',
+      'Name the peak hours and the night-time KSI share, and state the missing denominator.',
+    ],
+    hypothesis: 'Casualties peak at the commute hours, and the KSI share is higher in the small hours.',
+    axes: 'Horizontal: hour of day (collision time, 0–23). Vertical, top panel: casualties per hour. Vertical, bottom panel: KSI share of that hour (%).',
+    derivation:
+      'Casualty rows with casualty_type = 1 are joined to collision rows on collision_index; hour is read from time HH:MM; KSI = fatal + serious; counts and shares are written to cycling-hour.csv (DT-057).',
+    limits:
+      'One year (2023). Casualties, not exposure. Reported severity, not adjusted severity. The hour is the collision time, and no cause is coded.',
+    results: [
+      '17:00 is the busiest hour with 1,421 casualties (9.5%); 08:00 is second with 1,416.',
+      'The all-day KSI share is 24.9%.',
+      '22:00–05:59 holds 945 casualties (6.3%) at 31.8% KSI.',
+    ],
+    discussion: [
+      'Volume follows the commute, which is the shape of participation rather than the shape of danger.',
+      'The night is worse per casualty. Whether it is worse per mile cannot be answered without a distance denominator.',
+    ],
+    conclusion:
+      'Five o’clock is the busiest hour; the small hours are the most severe. The count and the rate point in different directions.',
+  },
+  '/charts/casualty-month/': {
+    background:
+      'Cycling is seasonal, so casualties are seasonal. Every STATS19 collision carries a date, and the month follows from it.',
+    priorArt:
+      'STATS19 is the official Great Britain casualty record and has published a collision date for every year of the series.',
+    gap:
+      'Monthly counts are often quoted without the length of the month or the severity mix, and one year cannot separate season from weather or reporting change.',
+    problem: 'A busy month and a dangerous month are different claims, and the count alone cannot tell them apart.',
+    aim: 'Measure casualties per calendar day and the KSI share by month for 2023.',
+    objectives: [
+      'Read the month from the collision date and count pedal-cycle casualties.',
+      'Divide each month by its calendar length so February is not penalised.',
+      'Draw the KSI share beside the count and name the limits of one year.',
+    ],
+    hypothesis: 'Summer months carry the most casualties, and the KSI share does not peak in the darkest months.',
+    axes: 'Horizontal: month of collision. Vertical, top panel: casualties per day. Vertical, bottom panel: KSI share of that month (%).',
+    derivation:
+      'Casualty rows with casualty_type = 1 are joined to collision rows on collision_index; month is read from date DD/MM/YYYY; the monthly count is divided by the days in that month; KSI = fatal + serious; cycling-month.csv (DT-058).',
+    limits:
+      'One year only, so no three-year mean. Counts follow unmeasured exposure. Per-day division uses the calendar length, not a leap year. Reported severity. No cause is coded.',
+    results: [
+      'June is busiest at 1,711 casualties, 57.0 a day; December is quietest at 897, 28.9 a day.',
+      'May to October holds 58.3% of the year.',
+      'August has the highest KSI share at 29.1%, against 24.9% for the year.',
+    ],
+    discussion: [
+      'The seasonal shape is participation: more riders, more casualties.',
+      'The higher late-summer KSI share is not explained by darkness; the file has no cause or exposure variable.',
+    ],
+    conclusion:
+      'June hurts the most and December the fewest, but August carries the highest share of serious harm.',
+  },
+  '/charts/casualty-rural/': {
+    background:
+      'Rural and urban roads differ in speed, junctions and distance to care, and every STATS19 collision carries an urban or rural flag.',
+    priorArt:
+      'The DfT reports the area of each collision. Its official factsheet reports counts, not risk per mile.',
+    gap:
+      'No distance travelled by area is held, so a rural mile cannot be compared with an urban mile. The rural share of casualties and the rural share of serious harm are different numbers.',
+    problem: 'The count is urban; the harm is not. A single total hides that split.',
+    aim: 'Compare the urban and rural shares of casualties, KSI and deaths in 2023.',
+    objectives: [
+      'Join every pedal-cycle casualty to its collision row and read urban_or_rural_area.',
+      'Compute each area’s share of casualties, KSI and deaths separately.',
+      'State that the bars are shares of a total, not rates per mile.',
+    ],
+    hypothesis: 'Rural areas hold a small share of casualties but a larger share of serious harm and deaths.',
+    axes: 'Category axis: the measure (all casualties, KSI, killed). Value axis: that area’s share of the measure (%).',
+    derivation:
+      'Casualty rows with casualty_type = 1 are joined to collision rows on collision_index; area is urban_or_rural_area; each bar is a share of its own total; cycling-rural.csv (DT-059).',
+    limits:
+      'One year. Casualties, not exposure. Reporting and response differ by area. Road type and posted limit are not separated here.',
+    results: [
+      'Rural holds 2,487 of 14,999 casualties (16.6%).',
+      'Rural holds 25.2% of KSI and 57.5% of deaths.',
+      'The KSI share is 37.7% rural against 22.3% urban.',
+    ],
+    discussion: [
+      'Higher posted limits, fewer junctions and longer distances to hospital are plausible mechanisms, and the file cannot separate them.',
+      'The comparison is between casualties, not between risks, because no distance travelled is held.',
+    ],
+    conclusion:
+      'Rural roads hold one casualty in six and more than half the deaths. The count is urban; the harm is not.',
+  },
+  '/charts/race-wins/': {
+    background:
+      'A UCI road result list ranks finishers, and a first place is the only win the file records. The share of riders who take one is a basic fact about the sport.',
+    priorArt:
+      'The same deposit backs the speed and career charts; its 3.3 million ranked placements had not been used for a win share.',
+    gap: 'No table said how many riders win, and the deposit is the record, not every race.',
+    problem: 'A reader cannot tell whether winning is rare, or whether the field simply grows.',
+    aim: 'Measure the share of ranked riders with at least one win, by season and over the whole window.',
+    objectives: [
+      'Identify a rider as (fullname, country), the best key the deposit supports.',
+      'Count distinct winners and distinct ranked riders in each season.',
+      'Separate the shortened 2020 season from the trend.',
+    ],
+    hypothesis: 'The share is low and stable across full seasons.',
+    axes: 'Horizontal: season. Vertical: share of ranked riders who won at least one race (%).',
+    derivation:
+      'Distinct rank-1 riders over distinct ranked riders per season, 2010–2020; a rider who wins twice counts once in each count; rider-wins.csv (DT-060).',
+    limits:
+      'Finishers only; no starters. A win outside the deposit is invisible. 2020 is a shortened calendar. Identity splits on a name variant and merges on a shared name.',
+    results: [
+      '7,534 of 51,861 ranked riders won at least once: 14.5%.',
+      'The season share ran from 12.3% to 14.2% on full seasons.',
+      '2020 falls to 10.2%, with 9,649 ranked riders against 15,344 in 2019.',
+    ],
+    discussion: [
+      'The record grew by a third while the share of winners moved by about two points.',
+      'The 2020 fall is a calendar effect, not a change in the sport.',
+    ],
+    conclusion: 'One ranked rider in seven won a race, and the share was stable across full seasons.',
+  },
+  '/charts/peloton-age/': {
+    background:
+      'The age column is the only age field in the deposit, and it is not a season field. Reading it as one invents a trend.',
+    priorArt: 'The career table (DT-011) gives career spans; no table gave the age of the field on each start line.',
+    gap: 'A naive read of the age column makes the 2010 field look eleven years older than it was.',
+    problem: 'Is the UCI road field getting older?',
+    aim: 'Measure season age after correcting the column, and draw the middle half of the field.',
+    objectives: [
+      'Establish the reference year of the age column by checking riders across seasons.',
+      'Compute season age and the median and quartiles per season.',
+      'Report the age coverage and the excluded rows.',
+    ],
+    hypothesis: 'The median moves by no more than one year across the window.',
+    axes: 'Horizontal: season. Vertical: age in the season (years). The band is p25 to p75.',
+    derivation:
+      'season age = column age − (2021 − season), because the column is age at the 2021-10-08 extraction and is constant for a rider; median and p25/p75 over ranked finishes; peloton-age.csv (DT-061).',
+    limits:
+      'Finish-weighted, not rider-weighted. Category mix not held constant. Finishers only. Age is not checked against a birth date.',
+    results: [
+      'The median was 25 from 2010 to 2016, 24 in 2017–2019 and 25 in 2020.',
+      'The middle half moved from 22–29 to 21–28 and back to 22–29.',
+      '3,332,678 ranked finishes carry a usable age; 2,685 are excluded.',
+    ],
+    discussion: [
+      'The correction is the finding: the raw column falls eleven years across the window because every row carries the same extraction date.',
+      'A finish-weighted median follows the calendar mix, not the average contract.',
+    ],
+    conclusion: 'The peloton did not get older. Its median stayed at 24 or 25 years.',
+  },
+  '/charts/early-win/': {
+    background:
+      'Career length in this record is the seasons a rider appears between 2010 and 2020. A win is a marker a team and a race both see.',
+    priorArt: 'DT-011 and DT-008 hold careers and seasons but not the age at a first win.',
+    gap: 'Winners and non-winners were never compared on the same window.',
+    problem: 'Does an early win predict a longer career?',
+    aim: 'Compare seasons seen by age at first win, and say what the window can and cannot support.',
+    objectives: [
+      'Set each rider’s first rank-1 season and correct its age to the season.',
+      'Group riders by first-win age and join DT-011 career length.',
+      'Report median, quartiles and the share seen for five seasons or more.',
+    ],
+    hypothesis: 'Winners are seen longer, and the age split is largely mechanical.',
+    axes: 'Horizontal: seasons seen in the record (years). Vertical: group by age at first win.',
+    derivation:
+      'First rank-1 season age joined to DT-011 duration_years; median with p25–p75; early-win.csv (DT-062).',
+    limits:
+      'Left truncation at 2010 and right censoring at 2020. Late winners must already have been present. The never-won group holds many one-day entrants. No causal claim.',
+    results: [
+      'Won at 23 or younger: 4,757 riders, median 5 seasons; 58.9% lasted five or more.',
+      'Won at 24 or older: 2,759 riders, median 7 seasons; 72.7% lasted five or more.',
+      'Never won: 44,327 riders, median 1 season; 11.8% lasted five or more.',
+    ],
+    discussion: [
+      'A winner is a rider a race invites and a team keeps; the record sees both sides of that.',
+      'The late-winner group looks longer partly because a first win at 24 proves the rider was already there.',
+    ],
+    conclusion: 'A win marks a longer career; it does not cause one.',
+  },
+  '/charts/wins-by-nation/': {
+    background:
+      'The UCI road calendar is the only complete record of who won which race, and it carries the winner’s country for almost every race-year.',
+    priorArt: 'The deposit gives 9,749 road race-years 2010–2020, already used for coverage and career work.',
+    gap: 'The deposit has no starter list and no stage field, so it can count wins but not win rates, and a grand tour counts once.',
+    problem: 'A simple count of wins by country is read as national strength when it is partly a map of where races are staged.',
+    aim: 'Count road race-years by the winner’s country, name the leaders and state what the count cannot support.',
+    objectives: [
+      'Group every race-year by winner_country and exclude the rows without one.',
+      'Draw the top twelve and pool the rest into one bar.',
+      'State that the count follows the calendar, not a nation’s strength.',
+    ],
+    hypothesis: 'A small group of cycling nations will take most race-years, and the tail will be long and thin.',
+    axes: 'Category axis: country of the winner. Value axis: race-years won (count).',
+    derivation:
+      'Every road race-year in DT-007 grouped by winner_country; four rows without a country excluded; top twelve drawn and 107 pooled; wins-by-nation.csv (DT-063).',
+    limits: 'No starters, no stage split, uneven calendar density by country, 2010–2020 only.',
+    results: [
+      'Italy leads with 829 race-years (8.5%), then the Netherlands with 800 and France with 614.',
+      'The top twelve countries take 5,162 race-years, 53.0%.',
+      '119 countries appear at least once.',
+    ],
+    discussion: [
+      'Italy, the Netherlands, France and Belgium host much of the classic calendar, so part of the lead is opportunity.',
+      'Without a starter count the page cannot give a win rate.',
+    ],
+    conclusion: 'Italy and the Netherlands take one road win in six, but the figure measures the calendar as much as the riders.',
+  },
+  '/charts/race-days/': {
+    background:
+      'A professional season is a calendar of one-day races and stage races, and its size is a basic fact about the sport.',
+    priorArt: 'The 2017–2023 race corpus holds 8,094 editions, each flagged as a stage race or a one-day race.',
+    gap: 'The corpus has no stage count and no date, so race days cannot be counted; the work list asked for days, and only editions are held.',
+    problem: '“Race days” and “race editions” are used as if they were the same, and a three-week tour disappears into a single count.',
+    aim: 'Count editions per season by class, and state the day-count limit on the page.',
+    objectives: [
+      'Count every corpus row once by season and split on is_stage.',
+      'Draw the season totals and the two classes.',
+      'Name the uneven coverage and the COVID season.',
+    ],
+    hypothesis: 'Stage races will be the clear majority of editions in every season.',
+    axes: 'Horizontal: season. Vertical: race editions in the corpus (count), split into one-day and stage races.',
+    derivation: 'Every corpus row counted once by season and split on is_stage; race-days.csv (DT-064).',
+    limits: 'Editions, not days. Uneven coverage, thin in 2017. 2020 is a COVID season. No starters or distances used.',
+    results: [
+      '5,594 of 8,094 editions are stage races, 69.1%.',
+      'Season totals run from 624 in 2020 to 1,623 in 2019.',
+      '2017 lists 728 editions against 1,481 in 2018, which is coverage rather than growth.',
+    ],
+    discussion: [
+      'A count of editions understates the calendar, because stage races hold many more days than one-day races.',
+      'Without a stage count the corpus cannot say how many days a season holds.',
+    ],
+    conclusion: 'Two in three editions are stage races, and the chart stops short of race days by necessity.',
+  },
+  '/charts/kit-supplier-country/': {
+    background:
+      'The peloton is a shop window for clothing brands. Where those brands come from is a fact about the sport’s supply chain.',
+    priorArt: 'The Kit Index records a clothing supplier for 40 of the 44 teams in the 2026 season, and a country for every brand.',
+    gap: 'No table joined the peloton’s suppliers to their countries, and a team’s country is not its supplier’s country.',
+    problem: 'A supplier list is usually read as a national industry, when it is a list of who the teams wear.',
+    aim: 'Count the 2026 peloton’s clothing suppliers by the country of the brand.',
+    objectives: [
+      'Join each supplier to the country in the brand register.',
+      'Count suppliers and teams per country; count a supplier once.',
+      'State the four teams with no recorded supplier and the single-season limit.',
+    ],
+    hypothesis: 'One country will hold a large share of the suppliers, and most countries will hold one.',
+    axes: 'Category axis: country of the supplier brand. Value axis: clothing suppliers in the 2026 peloton (count).',
+    derivation:
+      'Every team-supplier pair in the Kit Index 2026 table, joined to the brand country; a supplier counts once per country; kit-supplier-country.csv (DT-065).',
+    limits:
+      'One season. A supplier count, not a market share. A brand’s home is not always where kit is made. Four teams with no supplier are excluded.',
+    results: [
+      'Italy holds 8 of the 24 suppliers (33.3%) and dresses 13 teams.',
+      'France holds 3 suppliers and 4 teams; Spain 2 and 4; the USA 2 and 3.',
+      'Ten of the twelve countries hold one supplier each.',
+    ],
+    discussion: [
+      'The Italian cluster is several brands, not one firm.',
+      'A list this short describes who the teams wear, not the size of a national industry.',
+    ],
+    conclusion: 'One kit supplier in three is Italian, and the rest of the peloton’s supply is a long tail of single brands.',
+  },
   '/charts/speed/': {
     background:
       'Winning speed is the simplest summary of a Tour de France: the as-ran distance divided by the winner’s time. It folds route, weather, field and tactics into one number.',

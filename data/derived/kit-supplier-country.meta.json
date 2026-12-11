@@ -1,0 +1,37 @@
+{
+  "id": "DT-065",
+  "path": "data/derived/kit-supplier-country.csv",
+  "recipe": "scripts/kit_supplier_country.py",
+  "inputs": [
+    {
+      "id": "SRC-010",
+      "path": "data/derived/kit-team-suppliers.csv"
+    },
+    {
+      "id": "SRC-010",
+      "path": "data/derived/kit-brands.csv"
+    },
+    {
+      "id": "SRC-010",
+      "path": "data/derived/kit-national-deals.csv"
+    }
+  ],
+  "output_sha256": "f7a3a18d2e3ff4ac035db621cbc9f07565f1c1d5771b40a914b2387050f65029",
+  "rows": 12,
+  "licence": "owner-authored (SRC-010)",
+  "generated": "2026-12-11",
+  "rules": [
+    "a supplier's country is the country recorded for that brand; the team's country is never used",
+    "one supplier counts once per country even when it dresses several teams",
+    "a team counts once per country of its supplier",
+    "a supplier with no recorded country is counted as unmapped, never guessed",
+    "the four teams with no recorded supplier (GR-003) are absent from the season table"
+  ],
+  "coverage": {
+    "supplier_team_rows": 40,
+    "suppliers": 24,
+    "teams": 35,
+    "countries": 12,
+    "unmapped_suppliers": []
+  }
+}

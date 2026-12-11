@@ -1,0 +1,33 @@
+{
+  "id": "DT-059",
+  "path": "data/derived/cycling-rural.csv",
+  "recipe": "scripts/stats19_time.py",
+  "inputs": [
+    {
+      "id": "SRC-029",
+      "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+    },
+    {
+      "id": "SRC-030",
+      "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv"
+    }
+  ],
+  "output_sha256": "553225634fa4cc1ebc942fc056af453140d946d5b72a5dd79b29f45731e22faf",
+  "rows": 3,
+  "licence": "Open Government Licence v3.0",
+  "generated": "2026-12-11",
+  "rules": [
+    "casualty_type == 1 (pedal cycle); every casualty joined to its collision row",
+    "area is urban_or_rural_area: 1 urban, 2 rural, 3 unallocated",
+    "missing area (-1) is counted and excluded, never assigned",
+    "severity is reported severity, not adjusted severity"
+  ],
+  "coverage": {
+    "casualties": 14999,
+    "missing_hour": 0,
+    "missing_month": 0,
+    "unknown_area": 0,
+    "no_collision_row": 0,
+    "year": 2023
+  }
+}
