@@ -2,6 +2,26 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 64 — 2026-12-11
+
+**The blocked E3 row is charted, because its missing input was already held.** The catalogue said
+study E3 (prize €/km) needed race distances and that the distances sat in DT-001 and DT-024. It
+was right. `DT-078` joins each of the seven official funds in DT-072 to the route length of the
+same race and edition, and stops if an edition has no distance. No route is estimated and no
+year is interpolated.
+
+`CH-068` draws the result. In 2025 the Tour paid €698 per kilometre of route, the Giro €475 and
+the Vuelta €352; the Tour is 1.98 times the Vuelta. The Vuelta route is the shortest of the three
+and still pays least per kilometre, so the gap is in the fund, not in the route. The Giro's two
+points sit on almost the same distance (3,445.5 and 3,443.3 km), so its rise from €400 to €475 per
+km is a fund change.
+
+The table prints the distance basis on every row. The 2025 Tour distance is as run; the other six
+are the published route totals. The limits are named on the page: route length is not effort,
+the money is cash before tax and team share, and the Giro has no 2019, 2021 or 2024 regulation.
+
+Catalogue: 16 executed, 0 executable, 26 blocked.
+
 ## rev 63 — 2026-12-11
 
 **The Giro Women 2024, from the organiser's CDN.** RCS serves the 2024 *I Quadri

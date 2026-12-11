@@ -626,6 +626,11 @@ export const branches: Branch[] = [
         note: 'Six official regulations: Tour 2019/2021/2025, Vuelta 2019/2025, Giro 2025. The Tour rose 0.6% in six years, the Vuelta fell 0.4%. The Giro has one year only, because no official 2019 or 2021 PDF was found.',
       },
       {
+        id: 'DT-078',
+        name: 'Grand tour prize money per kilometre of route',
+        note: 'Seven official regulations joined to the published route length of the same edition: Tour 680.8 / 670.2 / 698.2 per km, Giro 400.0 / 475.3, Vuelta 340.4 / 352.3. In 2025 a Tour kilometre paid 1.98 times a Vuelta kilometre.',
+      },
+      {
         id: 'DT-073',
         name: 'Tour de France Femmes 2025 prize money',
         note: 'Seven prize lines from the ASO regulation, €259,430 plus €4,722 union tax: general classification 45.6%, stages 34.7%. The fund is 11.3% of the men’s, and the winner takes €50,000 against €500,000.',
@@ -654,6 +659,7 @@ export const branches: Branch[] = [
       { id: 'CH-065', title: 'Where the women’s Tour prize money goes', href: '/charts/femmes-prizes/' },
       { id: 'CH-066', title: 'What the women’s races pay', href: '/charts/women-share/' },
       { id: 'CH-067', title: 'Did the women’s prize share change?', href: '/charts/women-series/' },
+      { id: 'CH-068', title: 'What a kilometre of grand tour pays', href: '/charts/prize-per-km/' },
       { id: 'CH-059', title: 'Does Europe make its own bikes?', href: '/charts/bike-trade/' },
       { id: 'CH-060', title: 'How much bicycle arrives per person', href: '/charts/bike-imports/' },
     ],

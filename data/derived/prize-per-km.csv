@@ -1,0 +1,8 @@
+race,year,total_eur,distance_km,eur_per_km,distance_basis
+Giro d'Italia,2014,1378210,3445.5,400.0,as_reported
+Giro d'Italia,2025,1636460,3443.3,475.3,as_reported
+Tour de France,2019,2291700,3366.0,680.8,as_reported
+Tour de France,2021,2288450,3414.4,670.2,as_reported
+Tour de France,2025,2305250,3301.9,698.2,as_ran
+Vuelta a España,2019,1120000,3290.7,340.4,as_reported
+Vuelta a España,2025,1115775,3166.8,352.3,as_reported

@@ -1,9 +1,17 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 63. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 64. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
+
+- **Prize money per kilometre, the blocked E3 row.** The catalogue said E3 needed "race distance"
+  and that the distances were already held; that was true, so the block was a join, not a
+  purchase. DT-078 takes the seven funds from DT-072 and the same edition's route length from
+  DT-001 (Tour) or DT-024 (Giro, Vuelta). A prize edition with no distance stops the recipe.
+  CH-068 draws it: in 2025 the Tour paid €698 per km, the Giro €475 and the Vuelta €352, so a
+  Tour kilometre pays 1.98 times a Vuelta kilometre. The distance basis is printed on every row
+  because the 2025 Tour is as-run and the other six are as-reported.
 
 - **The Giro Women 2024, from the RCS CDN.** The 2024 *I Quadri della Corsa* sits on
   `d3g42de5vbfx19.cloudfront.net`, the roadbook CDN that also serves the 2021 and 2024 men's

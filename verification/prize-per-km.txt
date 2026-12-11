@@ -1,0 +1,9 @@
+rows: 7 editions
+Giro d'Italia 2014: 1378210 / 3445.5 km = 400.0 EUR/km (as_reported)
+Giro d'Italia 2025: 1636460 / 3443.3 km = 475.3 EUR/km (as_reported)
+Tour de France 2019: 2291700 / 3366.0 km = 680.8 EUR/km (as_reported)
+Tour de France 2021: 2288450 / 3414.4 km = 670.2 EUR/km (as_reported)
+Tour de France 2025: 2305250 / 3301.9 km = 698.2 EUR/km (as_ran)
+Vuelta a España 2019: 1120000 / 3290.7 km = 340.4 EUR/km (as_reported)
+Vuelta a España 2025: 1115775 / 3166.8 km = 352.3 EUR/km (as_reported)
+2025 Tour / Vuelta per km = 1.98

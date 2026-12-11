@@ -1,0 +1,205 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/prize-per-km.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw)
+  .map((r) => ({
+    race: r.race,
+    year: Number(r.year),
+    total: Number(r.total_eur),
+    km: Number(r.distance_km),
+    perKm: Number(r.eur_per_km),
+    basis: r.distance_basis,
+  }))
+  .sort((a, b) => b.perKm - a.perKm);
+
+const COLOURS: Record<string, string> = {
+  'Tour de France': 'var(--accent)',
+  "Giro d'Italia": 'var(--green)',
+  'Vuelta a España': 'var(--orange)',
+};
+const eur = (n: number) => `€${n.toLocaleString('en-GB')}`;
+const eur1 = (n: number) => `€${n.toLocaleString('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`;
+
+const tour25 = all.find((r) => r.race === 'Tour de France' && r.year === 2025)!;
+const vuelta25 = all.find((r) => r.race === 'Vuelta a España' && r.year === 2025)!;
+const giro25 = all.find((r) => r.race === "Giro d'Italia" && r.year === 2025)!;
+const ratio = tour25.perKm / vuelta25.perKm;
+
+const W = 1000;
+const left = 216;
+const right = W - 132;
+const top = 76;
+const rowH = 40;
+const barH = 24;
+const H = top + all.length * rowH + 96;
+const max = 750;
+const x = (v: number) => left + (v / max) * (right - left);
+const ticks = [0, 250, 500, 750];
+
+const values = [
+  ...all.map((r) => ({
+    label: `${r.race} ${r.year}`,
+    value: `${eur1(r.perKm)} per km · ${eur(r.total)} over ${r.km.toFixed(1)} km`,
+  })),
+  {
+    label: 'Tour 2025 against Vuelta 2025',
+    value: `${ratio.toFixed(2)}× per kilometre`,
+  },
+];
+---
+
+<Base
+  title="What a kilometre of grand tour pays"
+  description="Prize fund per kilometre of route at the Tour de France, Giro d'Italia and Vuelta a España, from seven official regulations and the published route lengths."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-068 · Economy &amp; industry</p>
+      <h1>A Tour kilometre pays twice a Vuelta kilometre.</h1>
+      <p class="lede">
+        In 2025 the Tour de France paid {eur1(tour25.perKm)} for each kilometre of its route. The
+        Vuelta paid {eur1(vuelta25.perKm)} and the Giro {eur1(giro25.perKm)}. The three funds have
+        barely moved in a decade, so the gap is a gap in the fund itself, not in this year's route.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-068"
+      data-dt="DT-078"
+      data-source-id="SRC-036"
+      data-licence="ASO and RCS copyright; official facts"
+      data-n={all.length}
+      kicker={`${all.length} editions · 2014–2025 · seven official PDFs`}
+      title="Prize fund per kilometre of route"
+      source="Prize funds from the ASO and RCS regulations (DT-072); route lengths from DT-001 and DT-024 for the same race and edition"
+      sourceUrl="https://netstorage.lequipe.fr/ASO/cycling_tdf/rules-reglement-tour-de-france-2019.pdf"
+      licence="ASO and RCS copyright; figures cited, PDFs not republished"
+      n={all.length}
+      method={`One bar per race and edition: the printed prize fund divided by the published route length of that edition. The fund is the total checked against each regulation's own printed total in DT-072. The distance is the route total held for the same race and year: Tour from DT-001, Giro and Vuelta from DT-024. No route is estimated and no edition is interpolated; an edition without both numbers is absent. The Tour's 2019 and 2021 distances are as reported by Wikipedia, the 2025 distance is as run; the Vuelta and Giro distances are as reported, so every distance carries its basis in the derived table.`}
+      dataDate="2026-12-11"
+      caveat={`<b>A long race is not an equal race.</b> A kilometre of flat road and a kilometre of alpine climb do not cost the same, and route length is not effort. The chart normalises the fund, not the difficulty. It is also cash before tax and before the team share, and it is not adjusted for prices. The Giro has two points eleven years apart; its 2019, 2021 and 2024 regulations were not found.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Prize money per kilometre of route. The 2025 Tour pays ${tour25.perKm} euro per kilometre, the Giro ${giro25.perKm} and the Vuelta ${vuelta25.perKm}.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top - 8} y2={top + all.length * rowH} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={top + all.length * rowH + 22} text-anchor="middle">{eur(t)}</text>
+          </g>
+        ))}
+
+        {all.map((r, i) => {
+          const y = top + i * rowH;
+          return (
+            <g>
+              <text class="annotation" x={left - 14} y={y + barH / 2 + 4} text-anchor="end">
+                {r.race} {r.year}
+              </text>
+              <rect
+                x={left}
+                y={y}
+                width={Math.max(1, x(r.perKm) - left)}
+                height={barH}
+                rx="4"
+                fill={COLOURS[r.race]}
+                opacity="0.82"
+              >
+                <title>{`${r.race} ${r.year}: ${eur(r.total)} over ${r.km.toFixed(1)} km = ${eur1(r.perKm)} per km`}</title>
+              </rect>
+              <text class="annotation-muted" x={x(r.perKm) + 8} y={y + barH / 2 + 4}>
+                {eur1(r.perKm)}
+              </text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={right} y1={top + all.length * rowH + 8} y2={top + all.length * rowH + 8} />
+        <line class="axis" x1={left} x2={left} y1={top - 8} y2={top + all.length * rowH + 8} />
+
+        <text class="axis-title" x={(left + right) / 2} y={H - 34} text-anchor="middle">
+          Prize fund per kilometre of route (€/km)
+        </text>
+        <text class="axis-title" x={left - 14} y={top - 26} text-anchor="end">Race and edition</text>
+
+        <g transform={`translate(${left},34)`}>
+          {Object.entries(COLOURS).map(([name, colour], i) => (
+            <g transform={`translate(${i * 170}, 0)`}>
+              <rect x="0" y="-9" width="14" height="14" rx="3" fill={colour} />
+              <text class="annotation-muted" x="22" y="4">{name}</text>
+            </g>
+          ))}
+        </g>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Two ways to read the same fund</h2>
+      </div>
+      <div class="prose">
+        <h3>The order is stable</h3>
+        <p>
+          The Tour leads on both measures: the largest fund and the highest payment per kilometre.
+          In 2025 it paid {eur1(tour25.perKm)} per km against {eur1(giro25.perKm)} at the Giro and
+          {' '}{eur1(vuelta25.perKm)} at the Vuelta, a ratio of {ratio.toFixed(2)} to one against the
+          Vuelta. The Vuelta route is the shortest of the three and still pays least for each
+          kilometre, so route length does not explain the gap.
+        </p>
+        <h3>The Vuelta's shorter route helps it</h3>
+        <p>
+          Per kilometre, the Vuelta improves on its raw fund: {eur(vuelta25.total)} over
+          {' '}{vuelta25.km.toFixed(1)} km is {eur1(vuelta25.perKm)} per km. Its 2019 route was
+          124 km longer and paid {eur1(all.find((r) => r.race === 'Vuelta a España' && r.year === 2019)!.perKm)}
+          per km, so the small fall in the fund and the shorter route nearly cancel.
+        </p>
+        <h3>What this chart cannot say</h3>
+        <p>
+          It cannot say what a rider earns, because teams share prizes and tax applies. It cannot
+          compare effort: a hilly 3,000 km race can cost more than a flat 3,500 km one, and climbing
+          is not in this table. It also cannot fill the Giro's missing years without an official
+          2019, 2021 or 2024 regulation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/prize-series/">Have grand tour prizes grown? →</a>
+    </div>
+  </div>
+</Base>

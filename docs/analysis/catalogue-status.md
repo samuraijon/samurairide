@@ -2,11 +2,11 @@
 
 > `GR-009`. §23 quotes 43 studies; the tables there name **42** (41 in the branch rows plus
 > aero-per-euro in the prose). The arithmetic is corrected here and in plan rev 18: the catalogue
-> is 42, of which **15 are executed**, **none is executable from data already held**, and 27 are
+> is 42, of which **16 are executed**, **none is executable from data already held**, and 26 are
 > blocked on an acquisition, a season dimension or a human source. No row is marked done without a
 > chart record, a hashed table and a rendered page.
 
-## Executed (15)
+## Executed (16)
 
 | Study | Chart | Evidence |
 |---|---|---|
@@ -25,6 +25,7 @@
 | I1 EuroVelo development status | `CH-028` | `DT-036`, page `/charts/eurovelo-status/`, transcribed from `SRC-024` (ECF 2026 report) |
 | F2 stack–reach | `CH-026` | `DT-034`, page `/charts/bike-fit/`, built from `SRC-023` (Bike Book, CC BY-SA 4.0) |
 | C4 gradient vs speed | `CH-017` | `DT-027` (the `DT-014`→`DT-026` join) and `DT-026` (gradient census over 8,092 GPX routes), pages `/charts/gradient-speed/` and `/charts/race-gradient/`, `docs/analysis/gradient-speed.md` |
+| E3 prize €/km | `CH-068` | `DT-078` (seven regulations joined to each edition's route), page `/charts/prize-per-km/`, `docs/analysis/prize-per-km.md` |
 
 Three further charts are studies the catalogue does not enumerate: `CH-003` winning span,
 `CH-004` kit-deal survival (K6), `CH-007` home advantage. They are counted in `§27`, not here.
@@ -35,7 +36,7 @@ Both rows that stood here on rev 18 were built on 2026-12-08: **A3** became `CH-
 `DS-004`→`DT-003` join filtered to 5,791 editions) and **C5** became `CH-011` (`DT-015`, the 1 km
 window over the same 203-route sample). Nothing in the catalogue is now waiting only on work.
 
-## Blocked — with the specific missing thing (27)
+## Blocked — with the specific missing thing (26)
 
 ### A. Performance and era
 
@@ -73,7 +74,6 @@ window over the same 203-route sample). Nothing in the catalogue is now waiting 
 |---|---|
 | E1 prize by race and year | **partly executed** as `CH-064`/`DT-072`: seven men's editions 2014–2025. The Giro 2019, 2021 and 2024 are still open: the RCS roadbook CDN serves the men's Garibaldi for 2019, 2021 and 2024, but a Garibaldi prints no prize article, and no Regolamento for those three years was found |
 | E2 men vs women prize gap | **executed** as `CH-066`/`DT-074` (three races, 2025) and `CH-067`/`DT-076` (two races, 2024–2025). The Giro Women 2024 fund is held as `DT-077` and matches 2025 to the euro; its 2024 share waits on the men's 2024 Giro regulation |
-| E3 prize €/km | E1 plus race distance; distances are held in `DT-024`, so the women's 2025 pair could be drawn |
 | E4 team budgets from filed accounts | one team-year held (`SRC-005`); the rest needs an NBB XBRL parser and a per-season entity map |
 | E5 press estimate vs filed accounts | E4 |
 | E6 wage bill vs UCI points | E4 plus UCI rankings (not held) |

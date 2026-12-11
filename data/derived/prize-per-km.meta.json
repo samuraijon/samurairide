@@ -1,0 +1,30 @@
+{
+  "id": "DT-078",
+  "path": "data/derived/prize-per-km.csv",
+  "recipe": "scripts/prize_per_km.py",
+  "inputs": [
+    {
+      "id": "DT-072",
+      "path": "data/derived/prize-series.csv"
+    },
+    {
+      "id": "DT-001",
+      "path": "data/derived/tour-winners.csv"
+    },
+    {
+      "id": "DT-024",
+      "path": "data/derived/grand-tours.csv"
+    }
+  ],
+  "output_sha256": "90dade74eaf61ef592715a8003a13619ffb47eee9d2f924805fc6a4e27ba8b1c",
+  "rows": 7,
+  "generated": "2026-12-11",
+  "licence": "ASO and RCS copyright; derived figures",
+  "rules": [
+    "prize fund = the printed total in DT-072, checked against the document there",
+    "distance = the published route total for the same race and edition",
+    "euro per km = fund / distance, rounded to one decimal",
+    "every prize edition must find a distance; a missing join stops the recipe",
+    "distance_basis is printed on every row (Tour 2019/2021 as_reported, 2025 as_ran)"
+  ]
+}
