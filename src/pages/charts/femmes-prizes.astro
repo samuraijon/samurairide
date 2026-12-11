@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/femmes-prizes.csv?raw';
+import meta from '../../../data/derived/femmes-prizes.meta.json';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw).map((r) => ({
+  category: r.category,
+  eur: Number(r.eur),
+  share: Number(r.share),
+}));
+
+const summary = meta.coverage.summary_eur;
+const tax = meta.coverage.tax_eur;
+const total = meta.coverage.total_eur;
+const men = 2305250;
+const share = Math.round((summary / men) * 1000) / 10;
+const gc = all.find((r) => r.category === 'Individual general classification')!;
+const stages = all.find((r) => r.category === 'Stage classifications')!;
+
+const W = 1000;
+const rowH = 54;
+const top0 = 70;
+const H = top0 + all.length * rowH + 66;
+const left = 250;
+const right = W - 130;
+const max = all[0].eur;
+const x = (v: number) => left + (v / max) * (right - left);
+const ticks = [0, 25000, 50000, 75000, 100000, 125000];
+const eur = (n: number) => `€${n.toLocaleString('en-GB')}`;
+
+const values = [
+  { label: 'Prize money', value: eur(summary) },
+  { label: 'With the 1.82% union tax', value: eur(total) },
+  { label: 'Individual general classification', value: `${eur(gc.eur)} · ${gc.share}%` },
+  { label: 'Stage classifications', value: `${eur(stages.eur)} · ${stages.share}%` },
+  { label: 'The winner', value: '€50,000' },
+  { label: "Share of the men's fund", value: `${share}%` },
+];
+---
+
+<Base
+  title="Where the women's Tour prize money goes"
+  description="The 2025 Tour de France Femmes pays €259,430 in prizes, plus €4,722 union tax: 11.3% of the men's fund. General classification 45.6%, stages 34.7%. ASO regulation."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-065 · Economy &amp; industry</p>
+      <h1>The women's Tour pays €259,430. That is 11% of the men's fund.</h1>
+      <p class="lede">
+        The 2025 Tour de France Femmes sets {eur(summary)} in prizes, plus a 1.82% union tax of
+        {' '}{eur(tax)}, so the regulation totals {eur(total)}. The men's Tour pays
+        {' '}{eur(men)}. The winner takes €50,000 against €500,000, and a stage win €4,000 against
+        €11,000, over nine days instead of 21.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-065"
+      data-dt="DT-073"
+      data-source-id="SRC-037"
+      data-licence="ASO copyright; official facts"
+      data-n={all.length}
+      kicker={`7 prize lines · 9 stages · ${eur(summary)}`}
+      title="Prize money in the 2025 Tour de France Femmes, by category"
+      source="ASO, Règlement du Tour de France Femmes 2025"
+      sourceUrl="https://storage-aso.lequipe.fr/ASO/cycling_trf/tdffaz25-reglement-en.pdf"
+      licence="ASO copyright; figures cited, PDF not republished"
+      n={all.length}
+      method="Amounts read from section 8 of the 2025 ASO regulation. The seven lines must sum to the printed general summary of 259,430; the summary plus the 1.82% tax (4,722) must equal the printed total of 264,152. The recipe stops on a mismatch. The derived table is data/derived/femmes-prizes.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>Eleven per cent, not equal pay.</b> The women's fund is ${share}% of the men's, and the race is nine days against 21, so the gap per racing day is smaller but still wide: ${eur(Math.round(summary / 9))} against €109,774. Prize money is before tax and team shares. The Giro Women and the Vuelta Femenina set their own funds and are not in this table.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Women's Tour prize money by category: general classification ${gc.eur}, stages ${stages.eur}, total ${summary}.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top0 - 14} y2={H - 52} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={H - 30} text-anchor="middle">
+              {t === 0 ? '0' : `€${(t / 1000).toFixed(0)}k`}
+            </text>
+          </g>
+        ))}
+
+        {all.map((r, i) => {
+          const y0 = top0 + i * rowH;
+          return (
+            <g>
+              <text x={left - 14} y={y0 + 22} text-anchor="end" class="annotation">{r.category}</text>
+              <rect x={left} y={y0 + 4} width={Math.max(3, x(r.eur) - left)} height="26" rx="5" fill="var(--accent-2)" opacity={i === 0 ? 0.95 : 0.68}>
+                <title>{`${r.category}: ${eur(r.eur)}, ${r.share}% of the prize money`}</title>
+              </rect>
+              <text x={x(r.eur) + 10} y={y0 + 22} class="annotation-muted">
+                {eur(r.eur)} · {r.share}%
+              </text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={left} y1={top0 - 20} y2={H - 52} />
+        <line class="axis" x1={left} x2={right} y1={H - 52} y2={H - 52} />
+        <text class="axis-title" x={(left + right) / 2} y={H - 6} text-anchor="middle">
+          Prize money, euro (total €259,430)
+        </text>
+        <text class="axis-title" x={left} y={top0 - 34}>Prize category</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>The same pyramid, a tenth of the money</h2>
+      </div>
+      <div class="prose">
+        <h3>Half the fund is the final ranking</h3>
+        <p>
+          {eur(gc.eur)} of {eur(summary)} goes to the general classification, {gc.share}%. Stage
+          placings take {eur(stages.eur)}, {stages.share}%. The shape matches the men's race; only
+          the size differs.
+        </p>
+        <h3>Nine days, not 21</h3>
+        <p>
+          The women's race is nine stages, so a fair per-day comparison is narrower than the raw
+          one: {eur(Math.round(summary / 9))} a day against €109,774. The winner's gap stays ten
+          times, €50,000 against €500,000.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say what a rider keeps, because teams share prizes and tax applies. It cannot
+          compare with the Giro Women or the Vuelta Femenina, which are not in this table. And it
+          is one edition: a trend needs earlier regulations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/tour-prizes/">How the men's Tour splits its €2.3 m →</a>
+    </div>
+  </div>
+</Base>

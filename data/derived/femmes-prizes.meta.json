@@ -1,0 +1,27 @@
+{
+  "id": "DT-073",
+  "path": "data/derived/femmes-prizes.csv",
+  "recipe": "scripts/femmes_prizes.py",
+  "inputs": [
+    {
+      "id": "DS-013",
+      "path": "data/raw/regulations/tdff25-reglement-en.pdf"
+    }
+  ],
+  "output_sha256": "f448a95fbf9a3013fd88b9998f145d1ad637be5f8ff585d4a3abf06ed76de1b5",
+  "rows": 7,
+  "licence": "ASO copyright; official facts (figures cited, PDF not republished)",
+  "generated": "2026-12-11",
+  "rules": [
+    "seven prize lines from the 2025 ASO regulation, section 8",
+    "the lines must sum to the printed general summary, or the recipe stops",
+    "summary plus the 1.82% union tax must equal the printed total"
+  ],
+  "coverage": {
+    "edition": "Tour de France Femmes 2025, 9 stages",
+    "summary_eur": 259430,
+    "tax_eur": 4722,
+    "total_eur": 264152,
+    "sha256": "4590750a3604b01b52f4e811f3cb976332c305c4591629525aed5beedce3de3a"
+  }
+}

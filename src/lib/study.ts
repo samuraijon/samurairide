@@ -25,6 +25,37 @@ export interface ChartStudy {
 
 
 export const chartStudies: Record<string, ChartStudy> = {
+  '/charts/femmes-prizes/': {
+    background:
+      'The Tour de France Femmes returned in 2022 and runs nine stages. ASO prints its prize schedule in the race regulation, as it does for the men.',
+    priorArt:
+      'The men\'s Tour schedule is charted (CH-062); the women\'s regulation is held as a PDF (DS-013) and was not yet parsed.',
+    gap:
+      'The project could not say how the women\'s fund compares, because no women\'s prize table had been read.',
+    problem: 'How is the women\'s Tour prize money split, and how does the fund compare with the men\'s?',
+    aim: 'Read the seven prize lines and compare the fund with the men\'s Tour.',
+    objectives: [
+      'Read section 8 of the ASO regulation.',
+      'Check the lines against the printed summary and the 1.82% union tax.',
+      'Compare the total, the winner\'s prize and the stage prize with the men\'s race.',
+    ],
+    hypothesis: 'The women\'s fund will be a small fraction of the men\'s, with a similar internal shape.',
+    axes: 'Category axis: prize category. Value axis: prize money in euro.',
+    derivation:
+      'Seven lines from the 2025 ASO regulation; femmes-prizes.csv (DT-073) from scripts/femmes_prizes.py, which stops unless the lines, summary and tax agree.',
+    limits:
+      'One edition, one race, before tax and team shares. The Giro Women and Vuelta Femenina are not held. Nine stages against 21 for the men.',
+    results: [
+      'The fund is €259,430, or 11.3% of the men\'s €2,305,250.',
+      'The general classification takes €118,300, 45.6%; stage placings €90,000, 34.7%.',
+      'The winner takes €50,000 against €500,000; a stage win €4,000 against €11,000.',
+    ],
+    discussion: [
+      'The internal shape is close to the men\'s race: a final ranking and stages take about 80% of the pot in both.',
+      'Per racing day the gap narrows but stays wide: about €28,800 against €109,774.',
+    ],
+    conclusion: 'The women\'s Tour pays a tenth of the men\'s fund, with the same shape inside it.',
+  },
   '/charts/prize-series/': {
     background:
       'A prize fund is set before each edition and printed in the regulation. Comparing editions shows whether the money grows with the sport.',

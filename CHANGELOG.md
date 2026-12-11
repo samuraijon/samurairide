@@ -2,6 +2,20 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 58 — 2026-12-11
+
+**The women's Tour, from its own regulation.** `DT-073`/`CH-065` reads section 8 of the 2025
+Tour de France Femmes regulation: seven prize lines, €259,430, plus a 1.82% union tax of
+€4,722, for a total of €264,152.
+
+The general classification takes €118,300 (45.6%) and stage placings €90,000 (34.7%), the
+same shape as the men's race. The size does not match: the fund is 11.3% of the men's
+€2,305,250, the winner takes €50,000 against €500,000, and the race runs nine days against 21,
+so a day pays about €28,800 against €109,774.
+
+`scripts/femmes_prizes.py` checks the lines against the printed summary and the summary plus
+tax against the printed total. A mismatch stops the recipe.
+
 ## rev 57 — 2026-12-11
 
 **The prize series, 2019 to 2025.** Six official regulations are now held and parsed:

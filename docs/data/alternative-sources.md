@@ -119,3 +119,12 @@ edition, and the organisers keep old files.
 All three come from ASO's own storage and are hashed in `DS-012`. The Giro 2019 and 2021
 regulations were not found on an official RCS host; mirror copies exist, but a mirror is
 not the organiser, so those years stay open.
+
+## Women's races, downloaded 2026-12-11
+
+| Race | File | Holds |
+|---|---|---|
+| Tour de France Femmes 2025 | `tdff25-reglement-en.pdf` | seven prize lines, €259,430 + €4,722 tax |
+
+ASO hosts it. Hashed in `DS-013`. The Giro Women and Vuelta Femenina regulations were not
+looked for yet; they are the open gap on the women's side.
