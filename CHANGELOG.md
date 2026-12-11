@@ -2,6 +2,27 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 54 — 2026-12-11
+
+**A search for the same data elsewhere, and one list that worked.** Wikipedia, Wikidata,
+Zenodo, Figshare and GitHub were checked against the blocked rows. The record is in
+`docs/data/alternative-sources.md`.
+
+The race articles carry no prize money by year, so the prize series still needs the
+organiser regulations. Wikidata's team aliases match 53.2% of the UCI `winner_team`
+race-years and 18 of the 24 deal teams, so K3 stays held. The GitHub repositories are
+scrapers with no data licence, or MIT code over FirstCycling data: the code is free, the
+data is not.
+
+One list did work. Wikipedia's "List of bicycle-sharing systems" holds 898 rows with a
+launch year and a closure marker. `DT-069`/`CH-061` counts them, CC BY-SA 4.0, attributed
+on the page: 572 systems with a date, 57 countries, 63 starts in 2013, 57 in 2010, 18 in
+2024 and 2 in 2025. 109 of the 572 are marked discontinued.
+
+The page states the gap in the source: 326 rows have no launch date, editors delete dead
+systems instead of marking them, and one city can hold several rows. So every year is a
+floor.
+
 ## rev 53 — 2026-12-11
 
 **Two new licensed sources, three more charts.** The blocked questions needed a denominator and a

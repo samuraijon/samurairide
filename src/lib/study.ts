@@ -25,6 +25,37 @@ export interface ChartStudy {
 
 
 export const chartStudies: Record<string, ChartStudy> = {
+  '/charts/bike-share/': {
+    background:
+      'A bicycle-sharing system is a city fleet that a rider borrows for a short trip. The first modern schemes ran in the 1990s; the idea spread worldwide after 2005.',
+    priorArt:
+      'Wikipedia keeps a sortable list of systems by country, city, name, operator, launch year and closure. The project had no bike-share table of its own.',
+    gap:
+      'The branch page claimed bike-share as a topic but held no rows, so no chart could say when the idea spread or when it stopped spreading.',
+    problem: 'When did cities start bike-share systems, and how many of them have closed?',
+    aim: 'Count the systems in the Wikipedia list by launch year, 2001–2025, and mark the ones the page lists as discontinued.',
+    objectives: [
+      'Fetch the page wikitext and keep its hash.',
+      'Take one row per table row with a launch date; read the year from the date field.',
+      'Split each year into still listed and marked discontinued, and state how many rows have no date.',
+    ],
+    hypothesis: 'The launch count will rise to a peak around 2010–2014 and then fall, with a growing closed share.',
+    axes: 'Category axis: year the system started, 2001–2025. Value axis: systems launched that year.',
+    derivation:
+      'One row per row of the Wikipedia table with a launch year; bike-share-launches.csv (DT-069) from scripts/bike_share_wikipedia.py.',
+    limits:
+      'A hand-built list, not a census. 327 rows have no date. A system deleted from the page is invisible, so the closed count is a floor. One city can have several rows.',
+    results: [
+      '63 systems started in 2013, the peak, on 20 countries.',
+      '57 started in 2010; 18 in 2024 and 2 in 2025.',
+      '109 of the 572 dated systems, 19%, are marked discontinued.',
+    ],
+    discussion: [
+      'The shape is a boom and a long tail, not a steady rise: the market matured and consolidated.',
+      'The count measures launches, not use. A system that starts and dies within a year still counts once.',
+    ],
+    conclusion: 'Bike-share spread fastest in 2010–2014 and starts far fewer systems now, while one in five of the dated systems is marked closed.',
+  },
   '/charts/riders-per-million/': {
     background:
       'A rider’s country is a field on every result row, and population is a public denominator. Dividing one by the other turns a count into a rate.',

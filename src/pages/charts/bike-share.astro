@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/bike-share-launches.csv?raw';
+import meta from '../../../data/derived/bike-share-launches.meta.json';
+
+const rowsTotal = meta.coverage.rows_in_table;
+const withoutYear = meta.coverage.rows_without_year;
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw).map((r) => ({
+  year: Number(r.year),
+  launched: Number(r.launched),
+  closed: Number(r.closed),
+  running: Number(r.running),
+  countries: Number(r.countries),
+}));
+
+const years = all.filter((r) => r.year >= 2001 && r.year <= 2025);
+const before = all.filter((r) => r.year < 2001).reduce((s, r) => s + r.launched, 0);
+const total = all.reduce((s, r) => s + r.launched, 0);
+const beforeLabel = before === 1 ? '1 system launched before 2001 is' : `${before} systems launched before 2001 are`;
+const closed = all.reduce((s, r) => s + r.closed, 0);
+const peak = [...all].sort((a, b) => b.launched - a.launched)[0];
+const latest = years[years.length - 1];
+const y2010 = all.find((r) => r.year === 2010)!;
+const y2024 = all.find((r) => r.year === 2024)!;
+
+const W = 1000;
+const H = 440;
+const left = 64;
+const right = 962;
+const top = 48;
+const bottom = H - 74;
+const maxY = 70;
+const ticks = [0, 20, 40, 60];
+const slot = (right - left) / years.length;
+const barW = slot * 0.62;
+const y = (v: number) => bottom - (v / maxY) * (bottom - top);
+
+const values = [
+  { label: 'Peak year', value: `${peak.year}: ${peak.launched} systems` },
+  { label: '2010', value: `${y2010.launched} systems` },
+  { label: '2024', value: `${y2024.launched} systems` },
+  { label: '2025', value: `${latest.launched} systems` },
+  { label: 'Systems with a launch date', value: `${total}` },
+  { label: 'Marked discontinued', value: `${closed} of ${total}` },
+];
+---
+
+<Base
+  title="When did bike-share boom?"
+  description="Bicycle-sharing systems launched per year from the Wikipedia list: 57 in 2010, 63 in 2013, 18 in 2024 and 2 in 2025. Wikipedia, CC BY-SA 4.0."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-061 · Places, routes &amp; touring</p>
+      <h1>Bike-share started 63 systems in 2013. It started 2 in 2025.</h1>
+      <p class="lede">
+        The Wikipedia list of bicycle-sharing systems has {rowsTotal} rows. {total} of them carry a
+        launch year. This chart counts those rows by year and splits each year into the systems the
+        page still lists and the ones it marks discontinued. The boom was short: {peak.launched}
+        starts in {peak.year}, then a long tail.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-061"
+      data-dt="DT-069"
+      data-source-id="SRC-035"
+      data-licence="CC BY-SA 4.0 (Wikipedia)"
+      data-n={total}
+      kicker={`${total} systems with a launch year · 2001–2025 · ${closed} marked discontinued`}
+      title="Bicycle-sharing systems launched per year, 2001–2025"
+      source="Wikipedia, List of bicycle-sharing systems (CC BY-SA 4.0)"
+      sourceUrl="https://en.wikipedia.org/wiki/List_of_bicycle-sharing_systems"
+      licence="CC BY-SA 4.0, Wikipedia contributors"
+      n={total}
+      method="One row for each row of the page's sortable table that carries a launch date. The year comes from the table's date field. A system is counted as discontinued when its row says so. Rows with an empty launch cell are not counted, and a year with no row is drawn as zero. The derived table is data/derived/bike-share-launches.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>A hand-built list is not a census.</b> ${withoutYear} of the ${rowsTotal} rows have no launch date, so every year here is a floor. A dead system is often deleted from the page instead of marked, so the orange part is a floor too. The list mixes systems, operators and city schemes: one city can have several rows. ${beforeLabel} in the table but outside the drawn range.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Systems launched per year: ${peak.launched} in ${peak.year}, ${y2010.launched} in 2010, ${y2024.launched} in 2024, ${latest.launched} in 2025.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line x1={left} x2={right} y1={y(t)} y2={y(t)} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={left - 10} y={y(t) + 4} text-anchor="end">{t}</text>
+          </g>
+        ))}
+
+        {years.map((r, i) => {
+          const x0 = left + i * slot + (slot - barW) / 2;
+          const runH = bottom - y(r.running);
+          const closeH = y(r.running) - y(r.launched);
+          return (
+            <g>
+              <rect x={x0} y={y(r.running)} width={barW} height={Math.max(0, runH)} rx="2" fill="var(--green)" opacity="0.88">
+                <title>{`${r.year}: ${r.launched} launched, ${r.running} still listed`}</title>
+              </rect>
+              {r.closed > 0 && (
+                <rect x={x0} y={y(r.launched)} width={barW} height={Math.max(1, closeH)} rx="2" fill="var(--orange)" opacity="0.92">
+                  <title>{`${r.year}: ${r.closed} of ${r.launched} now marked discontinued`}</title>
+                </rect>
+              )}
+              <text class="annotation-muted" x={x0 + barW / 2} y={bottom + 18} text-anchor="middle" font-size="11">{r.year}</text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={right} y1={bottom} y2={bottom} />
+        <line class="axis" x1={left} x2={left} y1={top - 8} y2={bottom} />
+
+        <g transform={`translate(${left},20)`}>
+          <rect x="0" y="-9" width="12" height="12" rx="2" fill="var(--green)" opacity="0.88" />
+          <text class="annotation-muted" x="18" y="2">still listed</text>
+          <rect x="112" y="-9" width="12" height="12" rx="2" fill="var(--orange)" opacity="0.9" />
+          <text class="annotation-muted" x="130" y="2">marked discontinued</text>
+        </g>
+
+        <text class="axis-title" x={(left + right) / 2} y={H - 14} text-anchor="middle">
+          Year the system started
+        </text>
+        <text class="axis-title" transform={`rotate(-90 18 ${(top + bottom) / 2})`} x="18" y={(top + bottom) / 2} text-anchor="middle">
+          Systems launched that year
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>One technology, one short boom</h2>
+      </div>
+      <div class="prose">
+        <h3>The boom ran from 2007 to 2014</h3>
+        <p>
+          The list records {all.find((r) => r.year === 2007)!.launched} launches in 2007, {y2010.launched} in 2010 and
+          {' '}{peak.launched} in {peak.year}, its highest year. After 2014 the count falls back to
+          between 18 and 35 a year. The technology did not vanish: cities keep starting systems, but
+          fewer of them, and many of the older ones are gone.
+        </p>
+        <h3>{closed} of {total} are marked discontinued</h3>
+        <p>
+          The orange part of a bar is the share of that year's launches that the page now marks as
+          closed. It is a floor, because a system with no row cannot be counted. The overall share is
+          {' '}{Math.round((closed / total) * 100)}%.
+        </p>
+        <h3>What the list cannot say</h3>
+        <p>
+          It cannot say how many bicycles or docks a system had, how many trips it made, or whether
+          it still runs. It also cannot separate a city scheme from its operator. The 327 rows with
+          no date are the largest gap, and no estimate can fill them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/">All the charts →</a>
+    </div>
+  </div>
+</Base>

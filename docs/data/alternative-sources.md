@@ -39,3 +39,44 @@ and STATS19 are crawled or fetched on that basis. PCS is not.
   needs one schedule per race. A single-year figure is not a trend.
 - G1–G2 crashes and DNF: no open crash table exists with an exposure denominator.
 - N8 firms and employees: Eurostat structural business statistics, not yet fetched.
+
+## Wikipedia, Wikidata and repositories, checked 2026-12-11
+
+The question was whether a free copy of the blocked tables exists elsewhere: a
+Wikipedia list, a Wikidata query, a published dataset. Each was checked and measured.
+
+### Wikipedia
+
+| Page | What it holds | Used? |
+|---|---|---|
+| List of bicycle-sharing systems | 898 rows, launch year, closure marker | **Yes.** CH-061, DT-069, CC BY-SA 4.0 |
+| 2025 Tour de France, Giro, Vuelta | race report, no prize total | No: the prize fund is not in the article |
+| 2025 Tour de France Femmes | one sentence: prize fund about €260,000 | No: a single point is not a series |
+
+The race articles do not carry prize money by year. A prize series still needs the
+organiser regulations (ASO, RCS, Unipublic), which are PDFs and are not open.
+
+### Wikidata
+
+A SPARQL query returns 1,717 cycling-team items with labels and English aliases.
+The test was whether those names can join the 864 `winner_team` strings in the UCI
+deposit:
+
+- 408 of 864 strings match a label or alias exactly after normalisation.
+- That covers 2,771 of 5,212 race-years, **53.2%**.
+- 18 of the 24 teams with kit-deal rows match.
+
+So a name join would cover half the wins and a quarter of the deal teams would
+drop out. K3 stays held. The full coverage is not a reason to guess the rest.
+
+### Repositories
+
+| Repository | Licence | Verdict |
+|---|---|---|
+| TTigger/tw-cycling-data | none stated | Refused: no licence means no reuse right |
+| r-huijts/firstcycling-mcp, lewis-mcgillion/procyclingstats-mcp-server | MIT / Unlicense code | Refused: the code is free, the data is FirstCycling's or PCS's |
+| albertodominguezmx1/gma-cycling-dataset | Apache-2.0 | Code and pipeline, no race table to chart |
+| Zenodo, Figshare searches | mixed | No cycling results or prize dataset found |
+
+**Result:** the only new free table that survived the check is the Wikipedia
+bike-share list. It is used for CH-061 and credited CC BY-SA 4.0.

@@ -1,10 +1,15 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 53. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 54. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
 
+- **Wikipedia list, checked and used once.** `List of bicycle-sharing systems` gives 898
+  rows with a launch year and a closure marker: CH-061/DT-069, 572 systems, 63 starts in
+  2013, 109 marked closed. The search around it is in `docs/data/alternative-sources.md`:
+  race articles hold no prize table, Wikidata team aliases cover 53.2% of race-years, and
+  the GitHub repos are scrapers with no data licence. K3 stays held.
 - **Alternative sources, not crawls.** World Bank population (CC BY 4.0) and UN Comtrade HS 8712
   (official facts, small extract) unblock three questions: riders per million (CH-058, DT-066),
   bicycle trade balance (CH-059, DT-067) and import weight per person (CH-060, DT-068). The search

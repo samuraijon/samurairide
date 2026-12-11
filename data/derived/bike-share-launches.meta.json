@@ -1,0 +1,82 @@
+{
+  "id": "DT-069",
+  "path": "data/derived/bike-share-launches.csv",
+  "recipe": "scripts/bike_share_wikipedia.py",
+  "inputs": [
+    {
+      "id": "DS-010",
+      "path": "data/raw/wikipedia/bike-share-list.json"
+    }
+  ],
+  "output_sha256": "85193a0e56edf898a07a38295a8383da067a4548a189fccff2f781d12236ad16",
+  "input_sha256": "882b0aef739798cd307de2269f1bd51fe40c4fc3e8c118ef53e61ce9b2fc42b6",
+  "rows": 60,
+  "licence": "CC BY-SA 4.0 (Wikipedia contributors)",
+  "generated": "2026-12-11",
+  "rules": [
+    "one row per row of the Wikipedia list table; launch year from {{dts}} or a plain year",
+    "closed = the row carries {{Terminated|Discontinued}} or the word discontinued",
+    "rows with no readable launch year are counted and left out, never guessed",
+    "a year with no row is written as zero; the list is not a census"
+  ],
+  "coverage": {
+    "rows_in_table": 898,
+    "charted_from": 1966,
+    "rows_with_year": 572,
+    "rows_without_year": 326,
+    "countries": 57,
+    "closed_total": 109,
+    "first_year": 1966,
+    "last_year": 2025,
+    "top_countries": [
+      [
+        "United Arab Emirates",
+        71
+      ],
+      [
+        "Finland",
+        64
+      ],
+      [
+        "China",
+        59
+      ],
+      [
+        "Georgia",
+        55
+      ],
+      [
+        "Taiwan",
+        41
+      ],
+      [
+        "Portugal",
+        28
+      ],
+      [
+        "Slovakia",
+        24
+      ],
+      [
+        "Greece",
+        22
+      ],
+      [
+        "Poland",
+        18
+      ],
+      [
+        "The Czech Republic",
+        16
+      ],
+      [
+        "Spain",
+        13
+      ],
+      [
+        "Italy",
+        10
+      ]
+    ]
+  }
+}

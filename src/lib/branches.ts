@@ -442,6 +442,11 @@ export const branches: Branch[] = [
         note: 'All 17 routes from the ECF 2026 report: length and the developed, signed and certified shares, 92,560 km in the table.',
       },
       {
+        id: 'DT-069',
+        name: 'Bicycle-sharing systems launched per year',
+        note: '572 rows of the Wikipedia list with a launch year, 2001–2025, 57 countries: 63 starts in 2013, 18 in 2024, 2 in 2025. 109 rows are marked discontinued. CC BY-SA 4.0.',
+      },
+      {
         id: 'DT-046',
         name: 'Race-day weather',
         note: '1,655 one-day editions, 2017–2023, joined to the Open-Meteo archive at the route centroid: temperature, rain and maximum wind for the day of the result. 377 of them belong to 67 races with five or more editions.',
@@ -454,6 +459,7 @@ export const branches: Branch[] = [
       { id: 'CH-024', title: 'How much does each EuroVelo route climb?', href: '/charts/eurovelo/' },
       { id: 'CH-028', title: 'How much of each EuroVelo route is built?', href: '/charts/eurovelo-status/' },
       { id: 'CH-038', title: 'Rain, wind and the winning speed', href: '/charts/race-weather/' },
+      { id: 'CH-061', title: 'When did bike-share boom?', href: '/charts/bike-share/' },
     ],
     pages: [{ label: 'The route map', href: '/map/' }],
     gaps: [
