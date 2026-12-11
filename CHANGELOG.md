@@ -1,3 +1,18 @@
+## rev 67 — 2026-12-11
+
+**The public repo now hands a plain clone the finished handbook, and the catalogue accounts for all
+74 charts.**
+
+`handbook/main` is the default branch, so `git clone https://github.com/samuraijon/samurairide.git`
+with no flags lands on the 74-chart handbook at `6d56f58`. The other build keeps its own branch,
+`main`, which is unchanged and still reachable.
+
+`docs/analysis/catalogue-status.md` gains a chart register: one row for each of the 74 published
+charts, with state, source, licence, n and method. The table is generated from `data/charts.csv` by
+`scripts/chart_register.py`, and `qms-check` rule 17 compares the two, so the arithmetic cannot drift:
+74 = 74 executed + 0 written-only + 0 excluded, and 42 = 25 charted studies + 17 dispositions. No
+chart and no study is pending or blocked.
+
 ## rev 66 — 2026-12-11
 
 **The catalogue closes. Every one of the 42 studies is now a chart or a written refusal.**

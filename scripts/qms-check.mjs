@@ -376,6 +376,60 @@ for (const chart of (exists('data/charts.csv') ? csvRows('data/charts.csv') : []
 note('R16 both axes labelled on every chart');
 
 // ---------------------------------------------------------------------------
+// Rule 17: the chart register accounts for every published chart
+// ---------------------------------------------------------------------------
+// The 42-study catalogue says which studies are done. It does not say what the
+// state of each of the 74 published charts is, or where its source, licence, n
+// and method live. The register block does, and it is generated from
+// data/charts.csv, so this rule compares the two and fails on any drift: a
+// missing chart, a duplicate, a blank field, or a row still pending or blocked.
+if (exists(cataloguePath)) {
+  const REG_BEGIN = '<!-- CHART-REGISTER:BEGIN -->';
+  const REG_END = '<!-- CHART-REGISTER:END -->';
+  const text = read(cataloguePath);
+  if (!text.includes(REG_BEGIN) || !text.includes(REG_END)) {
+    fail('R17', 'catalogue-status.md has no chart register block');
+  } else {
+    const block = text.split(REG_BEGIN)[1].split(REG_END)[0];
+    const head = block.match(/^## Chart register[^\n]*\((\d+)\)/m);
+    const rows = block
+      .split(/\r?\n/)
+      .filter((l) => /^\|/.test(l))
+      .map((l) => l.split(/(?<!\\)\|/).map((s) => s.trim()))
+      .filter((c) => c[1] && !/^Chart$/i.test(c[1]) && !/^:?-{2,}$/.test(c[1]));
+    const charts = csvRows('data/charts.csv');
+    if (!head) fail('R17', 'chart register heading is missing its count');
+    else if (Number(head[1]) !== rows.length) {
+      fail('R17', `chart register heading says ${head[1]}, the table has ${rows.length} rows`);
+    }
+    if (rows.length !== charts.length) {
+      fail('R17', `chart register has ${rows.length} rows, data/charts.csv has ${charts.length}`);
+    }
+    const known = new Set(charts.map((c) => c.id));
+    const seen = new Set();
+    const states = {};
+    for (const cells of rows) {
+      const [id, , state, src, lic, n, method] = cells.slice(1);
+      if (!known.has(id)) fail('R17', `${id} is in the register but not in data/charts.csv`);
+      if (seen.has(id)) fail('R17', `${id} appears twice in the register`);
+      seen.add(id);
+      states[state] = (states[state] || 0) + 1;
+      if (!['executed', 'written', 'excluded'].includes(state)) {
+        fail('R17', `${id}: state "${state}" is not executed, written or excluded`);
+      }
+      if (!src || !lic || !n || !method) fail('R17', `${id}: source, licence, n and method are all required`);
+    }
+    for (const c of charts) if (!seen.has(c.id)) fail('R17', `${c.id} is missing from the chart register`);
+    const total = Object.values(states).reduce((a, b) => a + b, 0);
+    if (total !== charts.length) fail('R17', `chart states total ${total}, not ${charts.length}`);
+    note(
+      `R17 chart register ${total} charts: ` +
+        ['executed', 'written', 'excluded'].map((s) => `${states[s] || 0} ${s}`).join(', '),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 aligned\n');
