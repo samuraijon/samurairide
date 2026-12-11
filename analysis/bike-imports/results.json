@@ -22,6 +22,138 @@
     "agg": "n",
     "formatted": "36"
   },
+  "figures": {
+    "n": {
+      "value": 36,
+      "formatted": "36",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 36,
+      "formatted": "36",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 36,
+      "formatted": "36",
+      "label": "table rows"
+    },
+    "population_sum": {
+      "value": 3976613017.0,
+      "formatted": "3,976,613,017",
+      "label": "sum of population"
+    },
+    "population_min": {
+      "value": 552747.0,
+      "formatted": "552,747",
+      "label": "min of population"
+    },
+    "population_max": {
+      "value": 1438069596.0,
+      "formatted": "1,438,069,596",
+      "label": "max of population"
+    },
+    "population_median": {
+      "value": 10471991.5,
+      "formatted": "10,471,991.5",
+      "label": "median of population"
+    },
+    "imports_usd_sum": {
+      "value": 6442327427.0,
+      "formatted": "6,442,327,427",
+      "label": "sum of imports_usd"
+    },
+    "imports_usd_min": {
+      "value": 3367727.0,
+      "formatted": "3,367,727",
+      "label": "min of imports_usd"
+    },
+    "imports_usd_max": {
+      "value": 1251063386.0,
+      "formatted": "1,251,063,386",
+      "label": "max of imports_usd"
+    },
+    "imports_usd_median": {
+      "value": 49883775.5,
+      "formatted": "49,883,775.5",
+      "label": "median of imports_usd"
+    },
+    "imports_kg_sum": {
+      "value": 178497643.0,
+      "formatted": "178,497,643",
+      "label": "sum of imports_kg"
+    },
+    "imports_kg_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of imports_kg"
+    },
+    "imports_kg_max": {
+      "value": 35625623.0,
+      "formatted": "35,625,623",
+      "label": "max of imports_kg"
+    },
+    "imports_kg_median": {
+      "value": 2142950.5,
+      "formatted": "2,142,950.5",
+      "label": "median of imports_kg"
+    },
+    "kg_per_1000_people_sum": {
+      "value": 14125.9,
+      "formatted": "14,125.9",
+      "label": "sum of kg_per_1000_people"
+    },
+    "kg_per_1000_people_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of kg_per_1000_people"
+    },
+    "kg_per_1000_people_max": {
+      "value": 1838.3,
+      "formatted": "1,838.3",
+      "label": "max of kg_per_1000_people"
+    },
+    "kg_per_1000_people_median": {
+      "value": 289.8,
+      "formatted": "289.8",
+      "label": "median of kg_per_1000_people"
+    },
+    "usd_per_person_sum": {
+      "value": 334.09,
+      "formatted": "334.09",
+      "label": "sum of usd_per_person"
+    },
+    "usd_per_person_min": {
+      "value": 0.01,
+      "formatted": "0.01",
+      "label": "min of usd_per_person"
+    },
+    "usd_per_person_max": {
+      "value": 43.52,
+      "formatted": "43.52",
+      "label": "max of usd_per_person"
+    },
+    "usd_per_person_median": {
+      "value": 5.39,
+      "formatted": "5.39",
+      "label": "median of usd_per_person"
+    },
+    "coverage_reporters_requested": {
+      "value": 38,
+      "formatted": "38",
+      "label": "reporters requested"
+    },
+    "coverage_reporters_with_data": {
+      "value": 37,
+      "formatted": "37",
+      "label": "reporters with data"
+    },
+    "coverage_records": {
+      "value": 73,
+      "formatted": "73",
+      "label": "records"
+    }
+  },
   "small_n": true,
   "small_n_note": "Small sample: 36 countries with import weight and a population series. Descriptive; entry ports distort the ranking.",
   "table": {

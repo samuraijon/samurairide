@@ -22,6 +22,63 @@
     "agg": "n",
     "formatted": "307"
   },
+  "figures": {
+    "n": {
+      "value": 307,
+      "formatted": "307",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 307,
+      "formatted": "307",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 307,
+      "formatted": "307",
+      "label": "table rows"
+    },
+    "season_sum": {
+      "value": 332685.0,
+      "formatted": "332,685",
+      "label": "sum of season"
+    },
+    "season_min": {
+      "value": 1955.0,
+      "formatted": "1,955",
+      "label": "min of season"
+    },
+    "season_max": {
+      "value": 2027.0,
+      "formatted": "2,027",
+      "label": "max of season"
+    },
+    "season_median": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "median of season"
+    },
+    "share_sum": {
+      "value": 186.19,
+      "formatted": "186.19",
+      "label": "sum of share"
+    },
+    "share_min": {
+      "value": 0.333,
+      "formatted": "0.33",
+      "label": "min of share"
+    },
+    "share_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of share"
+    },
+    "share_median": {
+      "value": 0.571,
+      "formatted": "0.57",
+      "label": "median of share"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

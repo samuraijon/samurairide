@@ -65,11 +65,13 @@ const values = [
   { label: 'Per racing day, women', value: `${eur(tour.womenPerDay)} (Tour) · ${eur(giro.womenPerDay)} (Giro) · ${eur(vuelta.womenPerDay)} (Vuelta)` },
   { label: 'Per racing day, men', value: `${eur(tour.menPerDay)} (Tour) · ${eur(giro.menPerDay)} (Giro) · ${eur(vuelta.menPerDay)} (Vuelta)` },
 ];
+import res from '../../../analysis/women-share/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="What the women's races pay"
-  description="In 2025 the three women's grand tours paid 11% to 15% of the men's funds: Tour de France Femmes €259,430 of €2,305,250, Giro d'Italia Women €250,000 of €1,636,460, La Vuelta Femenina €131,020 of €1,115,775. Official ASO and RCS regulations."
+  description={`In 2025 the three women's grand tours paid 11% to 15% of the men's funds: Tour de France Femmes €${F.women_eur_max.formatted} of €${F.men_eur_max.formatted} Giro d'Italia Women €${F.women_eur_median.formatted} of €${F.men_eur_median.formatted} La Vuelta Femenina €${F.women_eur_min.formatted} of €${F.men_eur_min.formatted}. Official ASO and RCS regulations.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -174,7 +176,7 @@ const values = [
         <h3>The day count explains part of the gap</h3>
         <p>
           The women’s Tour runs {tour.womenDays} days and pays {eur(tour.womenPerDay)} a day; the men’s
-          race runs 21 and pays {eur(tour.menPerDay)}. The Giro pairs {eur(giro.womenPerDay)} with
+          race runs {F.men_days_median.formatted} and pays {eur(tour.menPerDay)}. The Giro pairs {eur(giro.womenPerDay)} with
           {' '}{eur(giro.menPerDay)}, and the Vuelta {eur(vuelta.womenPerDay)} with
           {' '}{eur(vuelta.menPerDay)}. Shorter races need smaller funds, so the per-day comparison is
           fairer than the total. Even so, the women’s rates run from a quarter to two-fifths of the

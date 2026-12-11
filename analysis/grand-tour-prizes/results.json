@@ -22,6 +22,193 @@
     "agg": "coverage",
     "formatted": "5,057,485"
   },
+  "figures": {
+    "n": {
+      "value": 3,
+      "formatted": "3",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 5057485,
+      "formatted": "5,057,485",
+      "label": "total eur"
+    },
+    "table_rows": {
+      "value": 3,
+      "formatted": "3",
+      "label": "table rows"
+    },
+    "core_eur_sum": {
+      "value": 4264535.0,
+      "formatted": "4,264,535",
+      "label": "sum of core_eur"
+    },
+    "core_eur_min": {
+      "value": 867510.0,
+      "formatted": "867,510",
+      "label": "min of core_eur"
+    },
+    "core_eur_max": {
+      "value": 2281250.0,
+      "formatted": "2,281,250",
+      "label": "max of core_eur"
+    },
+    "core_eur_median": {
+      "value": 1115775.0,
+      "formatted": "1,115,775",
+      "label": "median of core_eur"
+    },
+    "special_eur_sum": {
+      "value": 792950.0,
+      "formatted": "792,950",
+      "label": "sum of special_eur"
+    },
+    "special_eur_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of special_eur"
+    },
+    "special_eur_max": {
+      "value": 768950.0,
+      "formatted": "768,950",
+      "label": "max of special_eur"
+    },
+    "special_eur_median": {
+      "value": 24000.0,
+      "formatted": "24,000",
+      "label": "median of special_eur"
+    },
+    "total_eur_sum": {
+      "value": 5057485.0,
+      "formatted": "5,057,485",
+      "label": "sum of total_eur"
+    },
+    "total_eur_min": {
+      "value": 1115775.0,
+      "formatted": "1,115,775",
+      "label": "min of total_eur"
+    },
+    "total_eur_max": {
+      "value": 2305250.0,
+      "formatted": "2,305,250",
+      "label": "max of total_eur"
+    },
+    "total_eur_median": {
+      "value": 1636460.0,
+      "formatted": "1,636,460",
+      "label": "median of total_eur"
+    },
+    "winner_eur_sum": {
+      "value": 915668.0,
+      "formatted": "915,668",
+      "label": "sum of winner_eur"
+    },
+    "winner_eur_min": {
+      "value": 150000.0,
+      "formatted": "150,000",
+      "label": "min of winner_eur"
+    },
+    "winner_eur_max": {
+      "value": 500000.0,
+      "formatted": "500,000",
+      "label": "max of winner_eur"
+    },
+    "winner_eur_median": {
+      "value": 265668.0,
+      "formatted": "265,668",
+      "label": "median of winner_eur"
+    },
+    "stage_win_eur_sum": {
+      "value": 33010.0,
+      "formatted": "33,010",
+      "label": "sum of stage_win_eur"
+    },
+    "stage_win_eur_min": {
+      "value": 11000.0,
+      "formatted": "11,000",
+      "label": "min of stage_win_eur"
+    },
+    "stage_win_eur_max": {
+      "value": 11010.0,
+      "formatted": "11,010",
+      "label": "max of stage_win_eur"
+    },
+    "stage_win_eur_median": {
+      "value": 11000.0,
+      "formatted": "11,000",
+      "label": "median of stage_win_eur"
+    },
+    "stages_sum": {
+      "value": 63.0,
+      "formatted": "63",
+      "label": "sum of stages"
+    },
+    "stages_min": {
+      "value": 21.0,
+      "formatted": "21",
+      "label": "min of stages"
+    },
+    "stages_max": {
+      "value": 21.0,
+      "formatted": "21",
+      "label": "max of stages"
+    },
+    "stages_median": {
+      "value": 21.0,
+      "formatted": "21",
+      "label": "median of stages"
+    },
+    "special_share_sum": {
+      "value": 48.0,
+      "formatted": "48",
+      "label": "sum of special_share"
+    },
+    "special_share_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of special_share"
+    },
+    "special_share_max": {
+      "value": 47.0,
+      "formatted": "47",
+      "label": "max of special_share"
+    },
+    "special_share_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of special_share"
+    },
+    "total_per_stage_sum": {
+      "value": 240833.0,
+      "formatted": "240,833",
+      "label": "sum of total_per_stage"
+    },
+    "total_per_stage_min": {
+      "value": 53132.0,
+      "formatted": "53,132",
+      "label": "min of total_per_stage"
+    },
+    "total_per_stage_max": {
+      "value": 109774.0,
+      "formatted": "109,774",
+      "label": "max of total_per_stage"
+    },
+    "total_per_stage_median": {
+      "value": 77927.0,
+      "formatted": "77,927",
+      "label": "median of total_per_stage"
+    },
+    "coverage_total_eur": {
+      "value": 5057485,
+      "formatted": "5,057,485",
+      "label": "total eur"
+    },
+    "coverage_special_eur": {
+      "value": 792950,
+      "formatted": "792,950",
+      "label": "special eur"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of the 3 grand tour prize funds for 2025. Complete for the three races; no sampling.",
   "table": {

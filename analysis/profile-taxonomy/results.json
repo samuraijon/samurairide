@@ -23,6 +23,1703 @@
     "agg": "n",
     "formatted": "8,092"
   },
+  "figures": {
+    "n": {
+      "value": 8092,
+      "formatted": "8,092",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 8092,
+      "formatted": "8,092",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 8092,
+      "formatted": "8,092",
+      "label": "table rows"
+    },
+    "distance_km_sum": {
+      "value": 1082850.814,
+      "formatted": "1,082,850.81",
+      "label": "sum of distance_km"
+    },
+    "distance_km_min": {
+      "value": 0.521,
+      "formatted": "0.52",
+      "label": "min of distance_km"
+    },
+    "distance_km_max": {
+      "value": 305.771,
+      "formatted": "305.77",
+      "label": "max of distance_km"
+    },
+    "distance_km_median": {
+      "value": 144.607,
+      "formatted": "144.61",
+      "label": "median of distance_km"
+    },
+    "min_m_sum": {
+      "value": 1798533.8,
+      "formatted": "1,798,533.8",
+      "label": "sum of min_m"
+    },
+    "min_m_min": {
+      "value": -143.0,
+      "formatted": "-143",
+      "label": "min of min_m"
+    },
+    "min_m_max": {
+      "value": 3198.0,
+      "formatted": "3,198",
+      "label": "max of min_m"
+    },
+    "min_m_median": {
+      "value": 73.0,
+      "formatted": "73",
+      "label": "median of min_m"
+    },
+    "max_m_sum": {
+      "value": 4747794.7,
+      "formatted": "4,747,794.7",
+      "label": "sum of max_m"
+    },
+    "max_m_min": {
+      "value": -1.0,
+      "formatted": "-1",
+      "label": "min of max_m"
+    },
+    "max_m_max": {
+      "value": 4112.0,
+      "formatted": "4,112",
+      "label": "max of max_m"
+    },
+    "max_m_median": {
+      "value": 363.85,
+      "formatted": "363.85",
+      "label": "median of max_m"
+    },
+    "ascent_m_sum": {
+      "value": 6495464.5,
+      "formatted": "6,495,464.5",
+      "label": "sum of ascent_m"
+    },
+    "ascent_m_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ascent_m"
+    },
+    "ascent_m_max": {
+      "value": 4944.9,
+      "formatted": "4,944.9",
+      "label": "max of ascent_m"
+    },
+    "ascent_m_median": {
+      "value": 581.45,
+      "formatted": "581.45",
+      "label": "median of ascent_m"
+    },
+    "p00_m_sum": {
+      "value": 2398202.3,
+      "formatted": "2,398,202.3",
+      "label": "sum of p00_m"
+    },
+    "p00_m_min": {
+      "value": -131.0,
+      "formatted": "-131",
+      "label": "min of p00_m"
+    },
+    "p00_m_max": {
+      "value": 3238.0,
+      "formatted": "3,238",
+      "label": "max of p00_m"
+    },
+    "p00_m_median": {
+      "value": 126.0,
+      "formatted": "126",
+      "label": "median of p00_m"
+    },
+    "p01_m_sum": {
+      "value": 2464224.3,
+      "formatted": "2,464,224.3",
+      "label": "sum of p01_m"
+    },
+    "p01_m_min": {
+      "value": -128.0,
+      "formatted": "-128",
+      "label": "min of p01_m"
+    },
+    "p01_m_max": {
+      "value": 3236.0,
+      "formatted": "3,236",
+      "label": "max of p01_m"
+    },
+    "p01_m_median": {
+      "value": 136.8,
+      "formatted": "136.8",
+      "label": "median of p01_m"
+    },
+    "p02_m_sum": {
+      "value": 2511998.2,
+      "formatted": "2,511,998.2",
+      "label": "sum of p02_m"
+    },
+    "p02_m_min": {
+      "value": -118.6,
+      "formatted": "-118.6",
+      "label": "min of p02_m"
+    },
+    "p02_m_max": {
+      "value": 3242.9,
+      "formatted": "3,242.9",
+      "label": "max of p02_m"
+    },
+    "p02_m_median": {
+      "value": 145.0,
+      "formatted": "145",
+      "label": "median of p02_m"
+    },
+    "p03_m_sum": {
+      "value": 2556675.1,
+      "formatted": "2,556,675.1",
+      "label": "sum of p03_m"
+    },
+    "p03_m_min": {
+      "value": -107.0,
+      "formatted": "-107",
+      "label": "min of p03_m"
+    },
+    "p03_m_max": {
+      "value": 3302.3,
+      "formatted": "3,302.3",
+      "label": "max of p03_m"
+    },
+    "p03_m_median": {
+      "value": 150.85,
+      "formatted": "150.85",
+      "label": "median of p03_m"
+    },
+    "p04_m_sum": {
+      "value": 2586858.8,
+      "formatted": "2,586,858.8",
+      "label": "sum of p04_m"
+    },
+    "p04_m_min": {
+      "value": -94.1,
+      "formatted": "-94.1",
+      "label": "min of p04_m"
+    },
+    "p04_m_max": {
+      "value": 3520.4,
+      "formatted": "3,520.4",
+      "label": "max of p04_m"
+    },
+    "p04_m_median": {
+      "value": 155.0,
+      "formatted": "155",
+      "label": "median of p04_m"
+    },
+    "p05_m_sum": {
+      "value": 2625592.6,
+      "formatted": "2,625,592.6",
+      "label": "sum of p05_m"
+    },
+    "p05_m_min": {
+      "value": -89.1,
+      "formatted": "-89.1",
+      "label": "min of p05_m"
+    },
+    "p05_m_max": {
+      "value": 3781.6,
+      "formatted": "3,781.6",
+      "label": "max of p05_m"
+    },
+    "p05_m_median": {
+      "value": 159.4,
+      "formatted": "159.4",
+      "label": "median of p05_m"
+    },
+    "p06_m_sum": {
+      "value": 2664508.9,
+      "formatted": "2,664,508.9",
+      "label": "sum of p06_m"
+    },
+    "p06_m_min": {
+      "value": -95.1,
+      "formatted": "-95.1",
+      "label": "min of p06_m"
+    },
+    "p06_m_max": {
+      "value": 4073.0,
+      "formatted": "4,073",
+      "label": "max of p06_m"
+    },
+    "p06_m_median": {
+      "value": 161.2,
+      "formatted": "161.2",
+      "label": "median of p06_m"
+    },
+    "p07_m_sum": {
+      "value": 2693505.0,
+      "formatted": "2,693,505",
+      "label": "sum of p07_m"
+    },
+    "p07_m_min": {
+      "value": -100.4,
+      "formatted": "-100.4",
+      "label": "min of p07_m"
+    },
+    "p07_m_max": {
+      "value": 3887.0,
+      "formatted": "3,887",
+      "label": "max of p07_m"
+    },
+    "p07_m_median": {
+      "value": 168.0,
+      "formatted": "168",
+      "label": "median of p07_m"
+    },
+    "p08_m_sum": {
+      "value": 2720437.6,
+      "formatted": "2,720,437.6",
+      "label": "sum of p08_m"
+    },
+    "p08_m_min": {
+      "value": -108.2,
+      "formatted": "-108.2",
+      "label": "min of p08_m"
+    },
+    "p08_m_max": {
+      "value": 3785.9,
+      "formatted": "3,785.9",
+      "label": "max of p08_m"
+    },
+    "p08_m_median": {
+      "value": 165.05,
+      "formatted": "165.05",
+      "label": "median of p08_m"
+    },
+    "p09_m_sum": {
+      "value": 2747819.8,
+      "formatted": "2,747,819.8",
+      "label": "sum of p09_m"
+    },
+    "p09_m_min": {
+      "value": -115.6,
+      "formatted": "-115.6",
+      "label": "min of p09_m"
+    },
+    "p09_m_max": {
+      "value": 3754.0,
+      "formatted": "3,754",
+      "label": "max of p09_m"
+    },
+    "p09_m_median": {
+      "value": 168.0,
+      "formatted": "168",
+      "label": "median of p09_m"
+    },
+    "p10_m_sum": {
+      "value": 2775972.8,
+      "formatted": "2,775,972.8",
+      "label": "sum of p10_m"
+    },
+    "p10_m_min": {
+      "value": -134.0,
+      "formatted": "-134",
+      "label": "min of p10_m"
+    },
+    "p10_m_max": {
+      "value": 3678.1,
+      "formatted": "3,678.1",
+      "label": "max of p10_m"
+    },
+    "p10_m_median": {
+      "value": 173.55,
+      "formatted": "173.55",
+      "label": "median of p10_m"
+    },
+    "p11_m_sum": {
+      "value": 2797495.5,
+      "formatted": "2,797,495.5",
+      "label": "sum of p11_m"
+    },
+    "p11_m_min": {
+      "value": -143.0,
+      "formatted": "-143",
+      "label": "min of p11_m"
+    },
+    "p11_m_max": {
+      "value": 3694.2,
+      "formatted": "3,694.2",
+      "label": "max of p11_m"
+    },
+    "p11_m_median": {
+      "value": 172.65,
+      "formatted": "172.65",
+      "label": "median of p11_m"
+    },
+    "p12_m_sum": {
+      "value": 2818106.0,
+      "formatted": "2,818,106",
+      "label": "sum of p12_m"
+    },
+    "p12_m_min": {
+      "value": -136.5,
+      "formatted": "-136.5",
+      "label": "min of p12_m"
+    },
+    "p12_m_max": {
+      "value": 3681.0,
+      "formatted": "3,681",
+      "label": "max of p12_m"
+    },
+    "p12_m_median": {
+      "value": 175.0,
+      "formatted": "175",
+      "label": "median of p12_m"
+    },
+    "p13_m_sum": {
+      "value": 2827365.8,
+      "formatted": "2,827,365.8",
+      "label": "sum of p13_m"
+    },
+    "p13_m_min": {
+      "value": -99.0,
+      "formatted": "-99",
+      "label": "min of p13_m"
+    },
+    "p13_m_max": {
+      "value": 3615.8,
+      "formatted": "3,615.8",
+      "label": "max of p13_m"
+    },
+    "p13_m_median": {
+      "value": 179.55,
+      "formatted": "179.55",
+      "label": "median of p13_m"
+    },
+    "p14_m_sum": {
+      "value": 2834184.5,
+      "formatted": "2,834,184.5",
+      "label": "sum of p14_m"
+    },
+    "p14_m_min": {
+      "value": -50.2,
+      "formatted": "-50.2",
+      "label": "min of p14_m"
+    },
+    "p14_m_max": {
+      "value": 3771.2,
+      "formatted": "3,771.2",
+      "label": "max of p14_m"
+    },
+    "p14_m_median": {
+      "value": 181.0,
+      "formatted": "181",
+      "label": "median of p14_m"
+    },
+    "p15_m_sum": {
+      "value": 2841873.5,
+      "formatted": "2,841,873.5",
+      "label": "sum of p15_m"
+    },
+    "p15_m_min": {
+      "value": -6.0,
+      "formatted": "-6",
+      "label": "min of p15_m"
+    },
+    "p15_m_max": {
+      "value": 3762.1,
+      "formatted": "3,762.1",
+      "label": "max of p15_m"
+    },
+    "p15_m_median": {
+      "value": 179.1,
+      "formatted": "179.1",
+      "label": "median of p15_m"
+    },
+    "p16_m_sum": {
+      "value": 2859281.8,
+      "formatted": "2,859,281.8",
+      "label": "sum of p16_m"
+    },
+    "p16_m_min": {
+      "value": -6.7,
+      "formatted": "-6.7",
+      "label": "min of p16_m"
+    },
+    "p16_m_max": {
+      "value": 3824.6,
+      "formatted": "3,824.6",
+      "label": "max of p16_m"
+    },
+    "p16_m_median": {
+      "value": 180.0,
+      "formatted": "180",
+      "label": "median of p16_m"
+    },
+    "p17_m_sum": {
+      "value": 2873807.0,
+      "formatted": "2,873,807",
+      "label": "sum of p17_m"
+    },
+    "p17_m_min": {
+      "value": -8.0,
+      "formatted": "-8",
+      "label": "min of p17_m"
+    },
+    "p17_m_max": {
+      "value": 3762.2,
+      "formatted": "3,762.2",
+      "label": "max of p17_m"
+    },
+    "p17_m_median": {
+      "value": 181.0,
+      "formatted": "181",
+      "label": "median of p17_m"
+    },
+    "p18_m_sum": {
+      "value": 2884012.7,
+      "formatted": "2,884,012.7",
+      "label": "sum of p18_m"
+    },
+    "p18_m_min": {
+      "value": -10.0,
+      "formatted": "-10",
+      "label": "min of p18_m"
+    },
+    "p18_m_max": {
+      "value": 3763.9,
+      "formatted": "3,763.9",
+      "label": "max of p18_m"
+    },
+    "p18_m_median": {
+      "value": 185.1,
+      "formatted": "185.1",
+      "label": "median of p18_m"
+    },
+    "p19_m_sum": {
+      "value": 2900838.5,
+      "formatted": "2,900,838.5",
+      "label": "sum of p19_m"
+    },
+    "p19_m_min": {
+      "value": -5.1,
+      "formatted": "-5.1",
+      "label": "min of p19_m"
+    },
+    "p19_m_max": {
+      "value": 3775.8,
+      "formatted": "3,775.8",
+      "label": "max of p19_m"
+    },
+    "p19_m_median": {
+      "value": 183.6,
+      "formatted": "183.6",
+      "label": "median of p19_m"
+    },
+    "p20_m_sum": {
+      "value": 2926505.3,
+      "formatted": "2,926,505.3",
+      "label": "sum of p20_m"
+    },
+    "p20_m_min": {
+      "value": -4.0,
+      "formatted": "-4",
+      "label": "min of p20_m"
+    },
+    "p20_m_max": {
+      "value": 3694.9,
+      "formatted": "3,694.9",
+      "label": "max of p20_m"
+    },
+    "p20_m_median": {
+      "value": 186.2,
+      "formatted": "186.2",
+      "label": "median of p20_m"
+    },
+    "p21_m_sum": {
+      "value": 2935343.3,
+      "formatted": "2,935,343.3",
+      "label": "sum of p21_m"
+    },
+    "p21_m_min": {
+      "value": -10.0,
+      "formatted": "-10",
+      "label": "min of p21_m"
+    },
+    "p21_m_max": {
+      "value": 3779.0,
+      "formatted": "3,779",
+      "label": "max of p21_m"
+    },
+    "p21_m_median": {
+      "value": 186.0,
+      "formatted": "186",
+      "label": "median of p21_m"
+    },
+    "p22_m_sum": {
+      "value": 2932015.4,
+      "formatted": "2,932,015.4",
+      "label": "sum of p22_m"
+    },
+    "p22_m_min": {
+      "value": -19.0,
+      "formatted": "-19",
+      "label": "min of p22_m"
+    },
+    "p22_m_max": {
+      "value": 3824.4,
+      "formatted": "3,824.4",
+      "label": "max of p22_m"
+    },
+    "p22_m_median": {
+      "value": 184.8,
+      "formatted": "184.8",
+      "label": "median of p22_m"
+    },
+    "p23_m_sum": {
+      "value": 2930059.3,
+      "formatted": "2,930,059.3",
+      "label": "sum of p23_m"
+    },
+    "p23_m_min": {
+      "value": -6.0,
+      "formatted": "-6",
+      "label": "min of p23_m"
+    },
+    "p23_m_max": {
+      "value": 3791.9,
+      "formatted": "3,791.9",
+      "label": "max of p23_m"
+    },
+    "p23_m_median": {
+      "value": 183.35,
+      "formatted": "183.35",
+      "label": "median of p23_m"
+    },
+    "p24_m_sum": {
+      "value": 2927140.8,
+      "formatted": "2,927,140.8",
+      "label": "sum of p24_m"
+    },
+    "p24_m_min": {
+      "value": -5.0,
+      "formatted": "-5",
+      "label": "min of p24_m"
+    },
+    "p24_m_max": {
+      "value": 3723.0,
+      "formatted": "3,723",
+      "label": "max of p24_m"
+    },
+    "p24_m_median": {
+      "value": 185.25,
+      "formatted": "185.25",
+      "label": "median of p24_m"
+    },
+    "p25_m_sum": {
+      "value": 2931436.4,
+      "formatted": "2,931,436.4",
+      "label": "sum of p25_m"
+    },
+    "p25_m_min": {
+      "value": -7.6,
+      "formatted": "-7.6",
+      "label": "min of p25_m"
+    },
+    "p25_m_max": {
+      "value": 3812.4,
+      "formatted": "3,812.4",
+      "label": "max of p25_m"
+    },
+    "p25_m_median": {
+      "value": 184.0,
+      "formatted": "184",
+      "label": "median of p25_m"
+    },
+    "p26_m_sum": {
+      "value": 2931631.2,
+      "formatted": "2,931,631.2",
+      "label": "sum of p26_m"
+    },
+    "p26_m_min": {
+      "value": -15.9,
+      "formatted": "-15.9",
+      "label": "min of p26_m"
+    },
+    "p26_m_max": {
+      "value": 3685.0,
+      "formatted": "3,685",
+      "label": "max of p26_m"
+    },
+    "p26_m_median": {
+      "value": 186.1,
+      "formatted": "186.1",
+      "label": "median of p26_m"
+    },
+    "p27_m_sum": {
+      "value": 2931942.5,
+      "formatted": "2,931,942.5",
+      "label": "sum of p27_m"
+    },
+    "p27_m_min": {
+      "value": -22.0,
+      "formatted": "-22",
+      "label": "min of p27_m"
+    },
+    "p27_m_max": {
+      "value": 3678.0,
+      "formatted": "3,678",
+      "label": "max of p27_m"
+    },
+    "p27_m_median": {
+      "value": 182.5,
+      "formatted": "182.5",
+      "label": "median of p27_m"
+    },
+    "p28_m_sum": {
+      "value": 2917289.7,
+      "formatted": "2,917,289.7",
+      "label": "sum of p28_m"
+    },
+    "p28_m_min": {
+      "value": -12.7,
+      "formatted": "-12.7",
+      "label": "min of p28_m"
+    },
+    "p28_m_max": {
+      "value": 3676.4,
+      "formatted": "3,676.4",
+      "label": "max of p28_m"
+    },
+    "p28_m_median": {
+      "value": 180.0,
+      "formatted": "180",
+      "label": "median of p28_m"
+    },
+    "p29_m_sum": {
+      "value": 2914424.1,
+      "formatted": "2,914,424.1",
+      "label": "sum of p29_m"
+    },
+    "p29_m_min": {
+      "value": -18.0,
+      "formatted": "-18",
+      "label": "min of p29_m"
+    },
+    "p29_m_max": {
+      "value": 3642.0,
+      "formatted": "3,642",
+      "label": "max of p29_m"
+    },
+    "p29_m_median": {
+      "value": 178.4,
+      "formatted": "178.4",
+      "label": "median of p29_m"
+    },
+    "p30_m_sum": {
+      "value": 2912181.2,
+      "formatted": "2,912,181.2",
+      "label": "sum of p30_m"
+    },
+    "p30_m_min": {
+      "value": -12.7,
+      "formatted": "-12.7",
+      "label": "min of p30_m"
+    },
+    "p30_m_max": {
+      "value": 3591.9,
+      "formatted": "3,591.9",
+      "label": "max of p30_m"
+    },
+    "p30_m_median": {
+      "value": 180.2,
+      "formatted": "180.2",
+      "label": "median of p30_m"
+    },
+    "p31_m_sum": {
+      "value": 2910257.1,
+      "formatted": "2,910,257.1",
+      "label": "sum of p31_m"
+    },
+    "p31_m_min": {
+      "value": -15.8,
+      "formatted": "-15.8",
+      "label": "min of p31_m"
+    },
+    "p31_m_max": {
+      "value": 3542.0,
+      "formatted": "3,542",
+      "label": "max of p31_m"
+    },
+    "p31_m_median": {
+      "value": 180.8,
+      "formatted": "180.8",
+      "label": "median of p31_m"
+    },
+    "p32_m_sum": {
+      "value": 2908533.2,
+      "formatted": "2,908,533.2",
+      "label": "sum of p32_m"
+    },
+    "p32_m_min": {
+      "value": -17.1,
+      "formatted": "-17.1",
+      "label": "min of p32_m"
+    },
+    "p32_m_max": {
+      "value": 3552.2,
+      "formatted": "3,552.2",
+      "label": "max of p32_m"
+    },
+    "p32_m_median": {
+      "value": 177.0,
+      "formatted": "177",
+      "label": "median of p32_m"
+    },
+    "p33_m_sum": {
+      "value": 2906206.5,
+      "formatted": "2,906,206.5",
+      "label": "sum of p33_m"
+    },
+    "p33_m_min": {
+      "value": -16.0,
+      "formatted": "-16",
+      "label": "min of p33_m"
+    },
+    "p33_m_max": {
+      "value": 3629.7,
+      "formatted": "3,629.7",
+      "label": "max of p33_m"
+    },
+    "p33_m_median": {
+      "value": 180.0,
+      "formatted": "180",
+      "label": "median of p33_m"
+    },
+    "p34_m_sum": {
+      "value": 2914732.6,
+      "formatted": "2,914,732.6",
+      "label": "sum of p34_m"
+    },
+    "p34_m_min": {
+      "value": -12.7,
+      "formatted": "-12.7",
+      "label": "min of p34_m"
+    },
+    "p34_m_max": {
+      "value": 3714.4,
+      "formatted": "3,714.4",
+      "label": "max of p34_m"
+    },
+    "p34_m_median": {
+      "value": 178.0,
+      "formatted": "178",
+      "label": "median of p34_m"
+    },
+    "p35_m_sum": {
+      "value": 2933091.8,
+      "formatted": "2,933,091.8",
+      "label": "sum of p35_m"
+    },
+    "p35_m_min": {
+      "value": -15.8,
+      "formatted": "-15.8",
+      "label": "min of p35_m"
+    },
+    "p35_m_max": {
+      "value": 3801.5,
+      "formatted": "3,801.5",
+      "label": "max of p35_m"
+    },
+    "p35_m_median": {
+      "value": 174.8,
+      "formatted": "174.8",
+      "label": "median of p35_m"
+    },
+    "p36_m_sum": {
+      "value": 2954966.3,
+      "formatted": "2,954,966.3",
+      "label": "sum of p36_m"
+    },
+    "p36_m_min": {
+      "value": -52.0,
+      "formatted": "-52",
+      "label": "min of p36_m"
+    },
+    "p36_m_max": {
+      "value": 3882.1,
+      "formatted": "3,882.1",
+      "label": "max of p36_m"
+    },
+    "p36_m_median": {
+      "value": 169.5,
+      "formatted": "169.5",
+      "label": "median of p36_m"
+    },
+    "p37_m_sum": {
+      "value": 2992506.9,
+      "formatted": "2,992,506.9",
+      "label": "sum of p37_m"
+    },
+    "p37_m_min": {
+      "value": -16.0,
+      "formatted": "-16",
+      "label": "min of p37_m"
+    },
+    "p37_m_max": {
+      "value": 3982.5,
+      "formatted": "3,982.5",
+      "label": "max of p37_m"
+    },
+    "p37_m_median": {
+      "value": 162.7,
+      "formatted": "162.7",
+      "label": "median of p37_m"
+    },
+    "p38_m_sum": {
+      "value": 3068470.3,
+      "formatted": "3,068,470.3",
+      "label": "sum of p38_m"
+    },
+    "p38_m_min": {
+      "value": -12.7,
+      "formatted": "-12.7",
+      "label": "min of p38_m"
+    },
+    "p38_m_max": {
+      "value": 4044.4,
+      "formatted": "4,044.4",
+      "label": "max of p38_m"
+    },
+    "p38_m_median": {
+      "value": 156.4,
+      "formatted": "156.4",
+      "label": "median of p38_m"
+    },
+    "p39_m_sum": {
+      "value": 3259795.4,
+      "formatted": "3,259,795.4",
+      "label": "sum of p39_m"
+    },
+    "p39_m_min": {
+      "value": -20.0,
+      "formatted": "-20",
+      "label": "min of p39_m"
+    },
+    "p39_m_max": {
+      "value": 4112.0,
+      "formatted": "4,112",
+      "label": "max of p39_m"
+    },
+    "p39_m_median": {
+      "value": 165.0,
+      "formatted": "165",
+      "label": "median of p39_m"
+    },
+    "p00_n_sum": {
+      "value": 2410.9722,
+      "formatted": "2,410.97",
+      "label": "sum of p00_n"
+    },
+    "p00_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p00_n"
+    },
+    "p00_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p00_n"
+    },
+    "p00_n_median": {
+      "value": 0.16755,
+      "formatted": "0.17",
+      "label": "median of p00_n"
+    },
+    "p01_n_sum": {
+      "value": 2493.075,
+      "formatted": "2,493.07",
+      "label": "sum of p01_n"
+    },
+    "p01_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p01_n"
+    },
+    "p01_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p01_n"
+    },
+    "p01_n_median": {
+      "value": 0.2047,
+      "formatted": "0.2",
+      "label": "median of p01_n"
+    },
+    "p02_n_sum": {
+      "value": 2643.7949,
+      "formatted": "2,643.79",
+      "label": "sum of p02_n"
+    },
+    "p02_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p02_n"
+    },
+    "p02_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p02_n"
+    },
+    "p02_n_median": {
+      "value": 0.23065,
+      "formatted": "0.23",
+      "label": "median of p02_n"
+    },
+    "p03_n_sum": {
+      "value": 2755.4266,
+      "formatted": "2,755.43",
+      "label": "sum of p03_n"
+    },
+    "p03_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p03_n"
+    },
+    "p03_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p03_n"
+    },
+    "p03_n_median": {
+      "value": 0.25615,
+      "formatted": "0.26",
+      "label": "median of p03_n"
+    },
+    "p04_n_sum": {
+      "value": 2765.8183,
+      "formatted": "2,765.82",
+      "label": "sum of p04_n"
+    },
+    "p04_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p04_n"
+    },
+    "p04_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p04_n"
+    },
+    "p04_n_median": {
+      "value": 0.2681,
+      "formatted": "0.27",
+      "label": "median of p04_n"
+    },
+    "p05_n_sum": {
+      "value": 2864.2669,
+      "formatted": "2,864.27",
+      "label": "sum of p05_n"
+    },
+    "p05_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p05_n"
+    },
+    "p05_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p05_n"
+    },
+    "p05_n_median": {
+      "value": 0.28215,
+      "formatted": "0.28",
+      "label": "median of p05_n"
+    },
+    "p06_n_sum": {
+      "value": 2913.8178,
+      "formatted": "2,913.82",
+      "label": "sum of p06_n"
+    },
+    "p06_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p06_n"
+    },
+    "p06_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p06_n"
+    },
+    "p06_n_median": {
+      "value": 0.2957,
+      "formatted": "0.3",
+      "label": "median of p06_n"
+    },
+    "p07_n_sum": {
+      "value": 2971.407,
+      "formatted": "2,971.41",
+      "label": "sum of p07_n"
+    },
+    "p07_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p07_n"
+    },
+    "p07_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p07_n"
+    },
+    "p07_n_median": {
+      "value": 0.29555,
+      "formatted": "0.3",
+      "label": "median of p07_n"
+    },
+    "p08_n_sum": {
+      "value": 3002.4531,
+      "formatted": "3,002.45",
+      "label": "sum of p08_n"
+    },
+    "p08_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p08_n"
+    },
+    "p08_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p08_n"
+    },
+    "p08_n_median": {
+      "value": 0.30695,
+      "formatted": "0.31",
+      "label": "median of p08_n"
+    },
+    "p09_n_sum": {
+      "value": 3049.7803,
+      "formatted": "3,049.78",
+      "label": "sum of p09_n"
+    },
+    "p09_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p09_n"
+    },
+    "p09_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p09_n"
+    },
+    "p09_n_median": {
+      "value": 0.321,
+      "formatted": "0.32",
+      "label": "median of p09_n"
+    },
+    "p10_n_sum": {
+      "value": 3107.0817,
+      "formatted": "3,107.08",
+      "label": "sum of p10_n"
+    },
+    "p10_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p10_n"
+    },
+    "p10_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p10_n"
+    },
+    "p10_n_median": {
+      "value": 0.3272,
+      "formatted": "0.33",
+      "label": "median of p10_n"
+    },
+    "p11_n_sum": {
+      "value": 3156.8817,
+      "formatted": "3,156.88",
+      "label": "sum of p11_n"
+    },
+    "p11_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p11_n"
+    },
+    "p11_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p11_n"
+    },
+    "p11_n_median": {
+      "value": 0.3333,
+      "formatted": "0.33",
+      "label": "median of p11_n"
+    },
+    "p12_n_sum": {
+      "value": 3187.5858,
+      "formatted": "3,187.59",
+      "label": "sum of p12_n"
+    },
+    "p12_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p12_n"
+    },
+    "p12_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p12_n"
+    },
+    "p12_n_median": {
+      "value": 0.3433,
+      "formatted": "0.34",
+      "label": "median of p12_n"
+    },
+    "p13_n_sum": {
+      "value": 3200.8232,
+      "formatted": "3,200.82",
+      "label": "sum of p13_n"
+    },
+    "p13_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p13_n"
+    },
+    "p13_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p13_n"
+    },
+    "p13_n_median": {
+      "value": 0.34175,
+      "formatted": "0.34",
+      "label": "median of p13_n"
+    },
+    "p14_n_sum": {
+      "value": 3209.3962,
+      "formatted": "3,209.4",
+      "label": "sum of p14_n"
+    },
+    "p14_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p14_n"
+    },
+    "p14_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p14_n"
+    },
+    "p14_n_median": {
+      "value": 0.3438,
+      "formatted": "0.34",
+      "label": "median of p14_n"
+    },
+    "p15_n_sum": {
+      "value": 3218.5498,
+      "formatted": "3,218.55",
+      "label": "sum of p15_n"
+    },
+    "p15_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p15_n"
+    },
+    "p15_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p15_n"
+    },
+    "p15_n_median": {
+      "value": 0.34705,
+      "formatted": "0.35",
+      "label": "median of p15_n"
+    },
+    "p16_n_sum": {
+      "value": 3248.1313,
+      "formatted": "3,248.13",
+      "label": "sum of p16_n"
+    },
+    "p16_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p16_n"
+    },
+    "p16_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p16_n"
+    },
+    "p16_n_median": {
+      "value": 0.3588,
+      "formatted": "0.36",
+      "label": "median of p16_n"
+    },
+    "p17_n_sum": {
+      "value": 3266.3787,
+      "formatted": "3,266.38",
+      "label": "sum of p17_n"
+    },
+    "p17_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p17_n"
+    },
+    "p17_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p17_n"
+    },
+    "p17_n_median": {
+      "value": 0.3632,
+      "formatted": "0.36",
+      "label": "median of p17_n"
+    },
+    "p18_n_sum": {
+      "value": 3258.7653,
+      "formatted": "3,258.77",
+      "label": "sum of p18_n"
+    },
+    "p18_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p18_n"
+    },
+    "p18_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p18_n"
+    },
+    "p18_n_median": {
+      "value": 0.35595,
+      "formatted": "0.36",
+      "label": "median of p18_n"
+    },
+    "p19_n_sum": {
+      "value": 3279.0602,
+      "formatted": "3,279.06",
+      "label": "sum of p19_n"
+    },
+    "p19_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p19_n"
+    },
+    "p19_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p19_n"
+    },
+    "p19_n_median": {
+      "value": 0.36015,
+      "formatted": "0.36",
+      "label": "median of p19_n"
+    },
+    "p20_n_sum": {
+      "value": 3330.6062,
+      "formatted": "3,330.61",
+      "label": "sum of p20_n"
+    },
+    "p20_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p20_n"
+    },
+    "p20_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p20_n"
+    },
+    "p20_n_median": {
+      "value": 0.3664,
+      "formatted": "0.37",
+      "label": "median of p20_n"
+    },
+    "p21_n_sum": {
+      "value": 3305.5722,
+      "formatted": "3,305.57",
+      "label": "sum of p21_n"
+    },
+    "p21_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p21_n"
+    },
+    "p21_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p21_n"
+    },
+    "p21_n_median": {
+      "value": 0.37115,
+      "formatted": "0.37",
+      "label": "median of p21_n"
+    },
+    "p22_n_sum": {
+      "value": 3290.8991,
+      "formatted": "3,290.9",
+      "label": "sum of p22_n"
+    },
+    "p22_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p22_n"
+    },
+    "p22_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p22_n"
+    },
+    "p22_n_median": {
+      "value": 0.36825,
+      "formatted": "0.37",
+      "label": "median of p22_n"
+    },
+    "p23_n_sum": {
+      "value": 3261.3362,
+      "formatted": "3,261.34",
+      "label": "sum of p23_n"
+    },
+    "p23_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p23_n"
+    },
+    "p23_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p23_n"
+    },
+    "p23_n_median": {
+      "value": 0.36055,
+      "formatted": "0.36",
+      "label": "median of p23_n"
+    },
+    "p24_n_sum": {
+      "value": 3272.7413,
+      "formatted": "3,272.74",
+      "label": "sum of p24_n"
+    },
+    "p24_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p24_n"
+    },
+    "p24_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p24_n"
+    },
+    "p24_n_median": {
+      "value": 0.3641,
+      "formatted": "0.36",
+      "label": "median of p24_n"
+    },
+    "p25_n_sum": {
+      "value": 3298.6054,
+      "formatted": "3,298.61",
+      "label": "sum of p25_n"
+    },
+    "p25_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p25_n"
+    },
+    "p25_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p25_n"
+    },
+    "p25_n_median": {
+      "value": 0.3684,
+      "formatted": "0.37",
+      "label": "median of p25_n"
+    },
+    "p26_n_sum": {
+      "value": 3272.5488,
+      "formatted": "3,272.55",
+      "label": "sum of p26_n"
+    },
+    "p26_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p26_n"
+    },
+    "p26_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p26_n"
+    },
+    "p26_n_median": {
+      "value": 0.36545,
+      "formatted": "0.37",
+      "label": "median of p26_n"
+    },
+    "p27_n_sum": {
+      "value": 3225.2335,
+      "formatted": "3,225.23",
+      "label": "sum of p27_n"
+    },
+    "p27_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p27_n"
+    },
+    "p27_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p27_n"
+    },
+    "p27_n_median": {
+      "value": 0.3567,
+      "formatted": "0.36",
+      "label": "median of p27_n"
+    },
+    "p28_n_sum": {
+      "value": 3206.8393,
+      "formatted": "3,206.84",
+      "label": "sum of p28_n"
+    },
+    "p28_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p28_n"
+    },
+    "p28_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p28_n"
+    },
+    "p28_n_median": {
+      "value": 0.3561,
+      "formatted": "0.36",
+      "label": "median of p28_n"
+    },
+    "p29_n_sum": {
+      "value": 3215.8184,
+      "formatted": "3,215.82",
+      "label": "sum of p29_n"
+    },
+    "p29_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p29_n"
+    },
+    "p29_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p29_n"
+    },
+    "p29_n_median": {
+      "value": 0.35335,
+      "formatted": "0.35",
+      "label": "median of p29_n"
+    },
+    "p30_n_sum": {
+      "value": 3166.1057,
+      "formatted": "3,166.11",
+      "label": "sum of p30_n"
+    },
+    "p30_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p30_n"
+    },
+    "p30_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p30_n"
+    },
+    "p30_n_median": {
+      "value": 0.34235,
+      "formatted": "0.34",
+      "label": "median of p30_n"
+    },
+    "p31_n_sum": {
+      "value": 3169.6095,
+      "formatted": "3,169.61",
+      "label": "sum of p31_n"
+    },
+    "p31_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p31_n"
+    },
+    "p31_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p31_n"
+    },
+    "p31_n_median": {
+      "value": 0.34075,
+      "formatted": "0.34",
+      "label": "median of p31_n"
+    },
+    "p32_n_sum": {
+      "value": 3147.7615,
+      "formatted": "3,147.76",
+      "label": "sum of p32_n"
+    },
+    "p32_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p32_n"
+    },
+    "p32_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p32_n"
+    },
+    "p32_n_median": {
+      "value": 0.3372,
+      "formatted": "0.34",
+      "label": "median of p32_n"
+    },
+    "p33_n_sum": {
+      "value": 3113.8428,
+      "formatted": "3,113.84",
+      "label": "sum of p33_n"
+    },
+    "p33_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p33_n"
+    },
+    "p33_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p33_n"
+    },
+    "p33_n_median": {
+      "value": 0.3293,
+      "formatted": "0.33",
+      "label": "median of p33_n"
+    },
+    "p34_n_sum": {
+      "value": 3107.4738,
+      "formatted": "3,107.47",
+      "label": "sum of p34_n"
+    },
+    "p34_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p34_n"
+    },
+    "p34_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p34_n"
+    },
+    "p34_n_median": {
+      "value": 0.3333,
+      "formatted": "0.33",
+      "label": "median of p34_n"
+    },
+    "p35_n_sum": {
+      "value": 3126.6075,
+      "formatted": "3,126.61",
+      "label": "sum of p35_n"
+    },
+    "p35_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p35_n"
+    },
+    "p35_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p35_n"
+    },
+    "p35_n_median": {
+      "value": 0.3405,
+      "formatted": "0.34",
+      "label": "median of p35_n"
+    },
+    "p36_n_sum": {
+      "value": 3119.6958,
+      "formatted": "3,119.7",
+      "label": "sum of p36_n"
+    },
+    "p36_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p36_n"
+    },
+    "p36_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p36_n"
+    },
+    "p36_n_median": {
+      "value": 0.3362,
+      "formatted": "0.34",
+      "label": "median of p36_n"
+    },
+    "p37_n_sum": {
+      "value": 3074.1405,
+      "formatted": "3,074.14",
+      "label": "sum of p37_n"
+    },
+    "p37_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p37_n"
+    },
+    "p37_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p37_n"
+    },
+    "p37_n_median": {
+      "value": 0.3333,
+      "formatted": "0.33",
+      "label": "median of p37_n"
+    },
+    "p38_n_sum": {
+      "value": 2992.4696,
+      "formatted": "2,992.47",
+      "label": "sum of p38_n"
+    },
+    "p38_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p38_n"
+    },
+    "p38_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p38_n"
+    },
+    "p38_n_median": {
+      "value": 0.30135,
+      "formatted": "0.3",
+      "label": "median of p38_n"
+    },
+    "p39_n_sum": {
+      "value": 3285.7139,
+      "formatted": "3,285.71",
+      "label": "sum of p39_n"
+    },
+    "p39_n_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p39_n"
+    },
+    "p39_n_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p39_n"
+    },
+    "p39_n_median": {
+      "value": 0.31505,
+      "formatted": "0.32",
+      "label": "median of p39_n"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

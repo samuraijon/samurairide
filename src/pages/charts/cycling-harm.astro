@@ -55,6 +55,8 @@ const values = years.map((y) => ({
   label: `${y.year} · traffic ${y.traffic} bn vehicle miles`,
   value: `${y.rate.toLocaleString('en-GB')} casualties per bn km · ${y.ksiRate.toLocaleString('en-GB')} KSI · ${y.all.toLocaleString('en-GB')} casualties (${y.killed} killed)`,
 }));
+import res from '../../../analysis/cycling-harm/results.json';
+const F = res.figures;
 ---
 
 <Base
@@ -64,7 +66,7 @@ const values = years.map((y) => ({
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-029 · Safety, law &amp; harm</p>
-      <h1>Fatal and serious injuries per kilometre barely moved in 22 years.</h1>
+      <h1>Fatal and serious injuries per kilometre barely moved in {F.headline.formatted} years.</h1>
       <p class="lede">
         In {first.year} there were {first.rate.toLocaleString('en-GB')} reported pedal cycle casualties for
         every billion kilometres cycled; in {last.year} there were {last.rate.toLocaleString('en-GB')},

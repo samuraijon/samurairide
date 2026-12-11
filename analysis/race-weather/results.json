@@ -22,6 +22,348 @@
     "agg": "n",
     "formatted": "377"
   },
+  "figures": {
+    "n": {
+      "value": 377,
+      "formatted": "377",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 377,
+      "formatted": "377",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 1655,
+      "formatted": "1,655",
+      "label": "table rows"
+    },
+    "season_sum": {
+      "value": 3343460.0,
+      "formatted": "3,343,460",
+      "label": "sum of season"
+    },
+    "season_min": {
+      "value": 2017.0,
+      "formatted": "2,017",
+      "label": "min of season"
+    },
+    "season_max": {
+      "value": 2023.0,
+      "formatted": "2,023",
+      "label": "max of season"
+    },
+    "season_median": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "median of season"
+    },
+    "month_sum": {
+      "value": 9958.0,
+      "formatted": "9,958",
+      "label": "sum of month"
+    },
+    "month_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of month"
+    },
+    "month_max": {
+      "value": 11.0,
+      "formatted": "11",
+      "label": "max of month"
+    },
+    "month_median": {
+      "value": 6.0,
+      "formatted": "6",
+      "label": "median of month"
+    },
+    "lat_sum": {
+      "value": 72714.1418,
+      "formatted": "72,714.14",
+      "label": "sum of lat"
+    },
+    "lat_min": {
+      "value": -41.4727,
+      "formatted": "-41.47",
+      "label": "min of lat"
+    },
+    "lat_max": {
+      "value": 65.6349,
+      "formatted": "65.63",
+      "label": "max of lat"
+    },
+    "lat_median": {
+      "value": 47.747,
+      "formatted": "47.75",
+      "label": "median of lat"
+    },
+    "lon_sum": {
+      "value": 14597.4446,
+      "formatted": "14,597.44",
+      "label": "sum of lon"
+    },
+    "lon_min": {
+      "value": -116.4968,
+      "formatted": "-116.5",
+      "label": "min of lon"
+    },
+    "lon_max": {
+      "value": 176.8365,
+      "formatted": "176.84",
+      "label": "max of lon"
+    },
+    "lon_median": {
+      "value": 5.5016,
+      "formatted": "5.5",
+      "label": "median of lon"
+    },
+    "distance_km_sum": {
+      "value": 239794.159,
+      "formatted": "239,794.16",
+      "label": "sum of distance_km"
+    },
+    "distance_km_min": {
+      "value": 0.584,
+      "formatted": "0.58",
+      "label": "min of distance_km"
+    },
+    "distance_km_max": {
+      "value": 299.0,
+      "formatted": "299",
+      "label": "max of distance_km"
+    },
+    "distance_km_median": {
+      "value": 168.333,
+      "formatted": "168.33",
+      "label": "median of distance_km"
+    },
+    "winner_time_s_sum": {
+      "value": 20660159.0,
+      "formatted": "20,660,159",
+      "label": "sum of winner_time_s"
+    },
+    "winner_time_s_min": {
+      "value": 63.0,
+      "formatted": "63",
+      "label": "min of winner_time_s"
+    },
+    "winner_time_s_max": {
+      "value": 26323.0,
+      "formatted": "26,323",
+      "label": "max of winner_time_s"
+    },
+    "winner_time_s_median": {
+      "value": 14252.0,
+      "formatted": "14,252",
+      "label": "median of winner_time_s"
+    },
+    "speed_kmh_sum": {
+      "value": 70660.5,
+      "formatted": "70,660.5",
+      "label": "sum of speed_kmh"
+    },
+    "speed_kmh_min": {
+      "value": 22.14,
+      "formatted": "22.14",
+      "label": "min of speed_kmh"
+    },
+    "speed_kmh_max": {
+      "value": 57.97,
+      "formatted": "57.97",
+      "label": "max of speed_kmh"
+    },
+    "speed_kmh_median": {
+      "value": 42.47,
+      "formatted": "42.47",
+      "label": "median of speed_kmh"
+    },
+    "race_median_kmh_sum": {
+      "value": 70673.13,
+      "formatted": "70,673.13",
+      "label": "sum of race_median_kmh"
+    },
+    "race_median_kmh_min": {
+      "value": 22.14,
+      "formatted": "22.14",
+      "label": "min of race_median_kmh"
+    },
+    "race_median_kmh_max": {
+      "value": 57.81,
+      "formatted": "57.81",
+      "label": "max of race_median_kmh"
+    },
+    "race_median_kmh_median": {
+      "value": 42.59,
+      "formatted": "42.59",
+      "label": "median of race_median_kmh"
+    },
+    "speed_delta_pct_sum": {
+      "value": -8.92,
+      "formatted": "-8.92",
+      "label": "sum of speed_delta_pct"
+    },
+    "speed_delta_pct_min": {
+      "value": -41.24,
+      "formatted": "-41.24",
+      "label": "min of speed_delta_pct"
+    },
+    "speed_delta_pct_max": {
+      "value": 25.0,
+      "formatted": "25",
+      "label": "max of speed_delta_pct"
+    },
+    "speed_delta_pct_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of speed_delta_pct"
+    },
+    "editions_in_group_sum": {
+      "value": 4963.0,
+      "formatted": "4,963",
+      "label": "sum of editions_in_group"
+    },
+    "editions_in_group_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of editions_in_group"
+    },
+    "editions_in_group_max": {
+      "value": 7.0,
+      "formatted": "7",
+      "label": "max of editions_in_group"
+    },
+    "editions_in_group_median": {
+      "value": 3.0,
+      "formatted": "3",
+      "label": "median of editions_in_group"
+    },
+    "temp_c_sum": {
+      "value": 25757.3,
+      "formatted": "25,757.3",
+      "label": "sum of temp_c"
+    },
+    "temp_c_min": {
+      "value": -4.5,
+      "formatted": "-4.5",
+      "label": "min of temp_c"
+    },
+    "temp_c_max": {
+      "value": 33.0,
+      "formatted": "33",
+      "label": "max of temp_c"
+    },
+    "temp_c_median": {
+      "value": 15.9,
+      "formatted": "15.9",
+      "label": "median of temp_c"
+    },
+    "rain_mm_sum": {
+      "value": 4169.7,
+      "formatted": "4,169.7",
+      "label": "sum of rain_mm"
+    },
+    "rain_mm_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of rain_mm"
+    },
+    "rain_mm_max": {
+      "value": 118.2,
+      "formatted": "118.2",
+      "label": "max of rain_mm"
+    },
+    "rain_mm_median": {
+      "value": 0.2,
+      "formatted": "0.2",
+      "label": "median of rain_mm"
+    },
+    "wind_kmh_sum": {
+      "value": 28256.6,
+      "formatted": "28,256.6",
+      "label": "sum of wind_kmh"
+    },
+    "wind_kmh_min": {
+      "value": 4.9,
+      "formatted": "4.9",
+      "label": "min of wind_kmh"
+    },
+    "wind_kmh_max": {
+      "value": 50.0,
+      "formatted": "50",
+      "label": "max of wind_kmh"
+    },
+    "wind_kmh_median": {
+      "value": 16.1,
+      "formatted": "16.1",
+      "label": "median of wind_kmh"
+    },
+    "wind_dir_deg_sum": {
+      "value": 305283.0,
+      "formatted": "305,283",
+      "label": "sum of wind_dir_deg"
+    },
+    "wind_dir_deg_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of wind_dir_deg"
+    },
+    "wind_dir_deg_max": {
+      "value": 360.0,
+      "formatted": "360",
+      "label": "max of wind_dir_deg"
+    },
+    "wind_dir_deg_median": {
+      "value": 197.0,
+      "formatted": "197",
+      "label": "median of wind_dir_deg"
+    },
+    "grid_elevation_m_sum": {
+      "value": 382061.0,
+      "formatted": "382,061",
+      "label": "sum of grid_elevation_m"
+    },
+    "grid_elevation_m_min": {
+      "value": -2.0,
+      "formatted": "-2",
+      "label": "min of grid_elevation_m"
+    },
+    "grid_elevation_m_max": {
+      "value": 2940.0,
+      "formatted": "2,940",
+      "label": "max of grid_elevation_m"
+    },
+    "grid_elevation_m_median": {
+      "value": 122.0,
+      "formatted": "122",
+      "label": "median of grid_elevation_m"
+    },
+    "coverage_one_day_editions_published": {
+      "value": 1655,
+      "formatted": "1,655",
+      "label": "one day editions published"
+    },
+    "coverage_unique_point_days": {
+      "value": 1651,
+      "formatted": "1,651",
+      "label": "unique point days"
+    },
+    "coverage_race_groups_with_5_or_more_editions": {
+      "value": 67,
+      "formatted": "67",
+      "label": "race groups with 5 or more editions"
+    },
+    "coverage_editions_in_those_groups": {
+      "value": 377,
+      "formatted": "377",
+      "label": "editions in those groups"
+    },
+    "coverage_network_failures": {
+      "value": 0,
+      "formatted": "0",
+      "label": "network failures"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

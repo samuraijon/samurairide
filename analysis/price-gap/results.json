@@ -22,6 +22,168 @@
     "agg": "n",
     "formatted": "23,419"
   },
+  "figures": {
+    "n": {
+      "value": 23419,
+      "formatted": "23,419",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 23419,
+      "formatted": "23,419",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 5,
+      "formatted": "5",
+      "label": "table rows"
+    },
+    "cells_sum": {
+      "value": 220.0,
+      "formatted": "220",
+      "label": "sum of cells"
+    },
+    "cells_min": {
+      "value": 28.0,
+      "formatted": "28",
+      "label": "min of cells"
+    },
+    "cells_max": {
+      "value": 63.0,
+      "formatted": "63",
+      "label": "max of cells"
+    },
+    "cells_median": {
+      "value": 37.0,
+      "formatted": "37",
+      "label": "median of cells"
+    },
+    "has_models_sum": {
+      "value": 33992.0,
+      "formatted": "33,992",
+      "label": "sum of has_models"
+    },
+    "has_models_min": {
+      "value": 2815.0,
+      "formatted": "2,815",
+      "label": "min of has_models"
+    },
+    "has_models_max": {
+      "value": 10988.0,
+      "formatted": "10,988",
+      "label": "max of has_models"
+    },
+    "has_models_median": {
+      "value": 7021.0,
+      "formatted": "7,021",
+      "label": "median of has_models"
+    },
+    "base_models_sum": {
+      "value": 34830.0,
+      "formatted": "34,830",
+      "label": "sum of base_models"
+    },
+    "base_models_min": {
+      "value": 2653.0,
+      "formatted": "2,653",
+      "label": "min of base_models"
+    },
+    "base_models_max": {
+      "value": 10183.0,
+      "formatted": "10,183",
+      "label": "max of base_models"
+    },
+    "base_models_median": {
+      "value": 7578.0,
+      "formatted": "7,578",
+      "label": "median of base_models"
+    },
+    "median_ratio_pct_sum": {
+      "value": 1357.3,
+      "formatted": "1,357.3",
+      "label": "sum of median_ratio_pct"
+    },
+    "median_ratio_pct_min": {
+      "value": 110.2,
+      "formatted": "110.2",
+      "label": "min of median_ratio_pct"
+    },
+    "median_ratio_pct_max": {
+      "value": 345.5,
+      "formatted": "345.5",
+      "label": "max of median_ratio_pct"
+    },
+    "median_ratio_pct_median": {
+      "value": 288.5,
+      "formatted": "288.5",
+      "label": "median of median_ratio_pct"
+    },
+    "p25_ratio_pct_sum": {
+      "value": 1082.3,
+      "formatted": "1,082.3",
+      "label": "sum of p25_ratio_pct"
+    },
+    "p25_ratio_pct_min": {
+      "value": 90.5,
+      "formatted": "90.5",
+      "label": "min of p25_ratio_pct"
+    },
+    "p25_ratio_pct_max": {
+      "value": 281.6,
+      "formatted": "281.6",
+      "label": "max of p25_ratio_pct"
+    },
+    "p25_ratio_pct_median": {
+      "value": 245.0,
+      "formatted": "245",
+      "label": "median of p25_ratio_pct"
+    },
+    "p75_ratio_pct_sum": {
+      "value": 2541.0,
+      "formatted": "2,541",
+      "label": "sum of p75_ratio_pct"
+    },
+    "p75_ratio_pct_min": {
+      "value": 166.7,
+      "formatted": "166.7",
+      "label": "min of p75_ratio_pct"
+    },
+    "p75_ratio_pct_max": {
+      "value": 916.9,
+      "formatted": "916.9",
+      "label": "max of p75_ratio_pct"
+    },
+    "p75_ratio_pct_median": {
+      "value": 420.6,
+      "formatted": "420.6",
+      "label": "median of p75_ratio_pct"
+    },
+    "coverage_files": {
+      "value": 80413,
+      "formatted": "80,413",
+      "label": "files"
+    },
+    "coverage_priced_model_years": {
+      "value": 23643,
+      "formatted": "23,643",
+      "label": "priced model years"
+    },
+    "coverage_model_years_in_a_cell": {
+      "value": 23419,
+      "formatted": "23,419",
+      "label": "model years in a cell"
+    },
+    "coverage_features": {
+      "value": 5,
+      "formatted": "5",
+      "label": "features"
+    },
+    "coverage_cells": {
+      "value": 220,
+      "formatted": "220",
+      "label": "cells"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

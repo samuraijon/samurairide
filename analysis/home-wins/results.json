@@ -22,6 +22,123 @@
     "agg": "n",
     "formatted": "6,925"
   },
+  "figures": {
+    "n": {
+      "value": 6925,
+      "formatted": "6,925",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 6925,
+      "formatted": "6,925",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 28,
+      "formatted": "28",
+      "label": "table rows"
+    },
+    "race_years_sum": {
+      "value": 6925.0,
+      "formatted": "6,925",
+      "label": "sum of race_years"
+    },
+    "race_years_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of race_years"
+    },
+    "race_years_max": {
+      "value": 1352.0,
+      "formatted": "1,352",
+      "label": "max of race_years"
+    },
+    "race_years_median": {
+      "value": 68.0,
+      "formatted": "68",
+      "label": "median of race_years"
+    },
+    "home_wins_sum": {
+      "value": 2378.0,
+      "formatted": "2,378",
+      "label": "sum of home_wins"
+    },
+    "home_wins_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of home_wins"
+    },
+    "home_wins_max": {
+      "value": 580.0,
+      "formatted": "580",
+      "label": "max of home_wins"
+    },
+    "home_wins_median": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "median of home_wins"
+    },
+    "home_share_sum": {
+      "value": 5.5181,
+      "formatted": "5.52",
+      "label": "sum of home_share"
+    },
+    "home_share_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of home_share"
+    },
+    "home_share_max": {
+      "value": 0.5063,
+      "formatted": "0.51",
+      "label": "max of home_share"
+    },
+    "home_share_median": {
+      "value": 0.1783,
+      "formatted": "0.18",
+      "label": "median of home_share"
+    },
+    "ci_low_sum": {
+      "value": 3.8566,
+      "formatted": "3.86",
+      "label": "sum of ci_low"
+    },
+    "ci_low_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ci_low"
+    },
+    "ci_low_max": {
+      "value": 0.4769,
+      "formatted": "0.48",
+      "label": "max of ci_low"
+    },
+    "ci_low_median": {
+      "value": 0.09635,
+      "formatted": "0.1",
+      "label": "median of ci_low"
+    },
+    "ci_high_sum": {
+      "value": 10.5104,
+      "formatted": "10.51",
+      "label": "sum of ci_high"
+    },
+    "ci_high_min": {
+      "value": 0.1155,
+      "formatted": "0.12",
+      "label": "min of ci_high"
+    },
+    "ci_high_max": {
+      "value": 0.7935,
+      "formatted": "0.79",
+      "label": "max of ci_high"
+    },
+    "ci_high_median": {
+      "value": 0.3489,
+      "formatted": "0.35",
+      "label": "median of ci_high"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

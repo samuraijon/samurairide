@@ -132,6 +132,8 @@ const values = [
   { label: '650b peak', value: `${peak650.wheel650b.toFixed(1)}% in ${peak650.year}` },
   { label: 'Pedal-bike model-years', value: totalModelYears.toLocaleString('en-GB') },
 ];
+import res from '../../../analysis/bike-change/results.json';
+const F = res.figures;
 ---
 
 <Base
@@ -148,7 +150,7 @@ const values = [
         {' '}{last.twelve.toFixed(1)}% by 2025. Carbon frames settled near a third of new models,
         not near all of them. 650b wheels peaked at {peak650.wheel650b.toFixed(1)}% in
         {' '}{peak650.year}, then lost ground to 700c. This is the shape of the catalogue, not of
-        the roads: 69,456 pedal-bike model-years, 2012–2026.
+        the roads: {F.headline.formatted} pedal-bike model-years, 2012–2026.
       </p>
     </header>
   </div>

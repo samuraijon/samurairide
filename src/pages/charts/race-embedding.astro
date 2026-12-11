@@ -68,11 +68,13 @@ const values = [
   { label: 'Races embedded', value: `${races.length} · each at least four editions` },
   { label: 'Stability', value: `${stability.toFixed(2)} · distance correlation, odd against even editions` },
 ];
+import res from '../../../analysis/race-embedding/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Where each race sits by profile shape"
-  description="621 races placed by the mean shape of their route profiles, 2017–2023, with a stability test between odd and even editions."
+  description={`${F.headline.formatted} races placed by the mean shape of their route profiles, 2017–2023, with a stability test between odd and even editions.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -137,7 +139,7 @@ const values = [
 
         <line class="axis" x1={pad.l} x2={pad.l + mapW} y1={pad.t + mapH} y2={pad.t + mapH} />
         <line class="axis" x1={pad.l} x2={pad.l} y1={pad.t} y2={pad.t + mapH} />
-        <text class="axis-title" x={pad.l + mapW / 2} y={pad.t + mapH + 42} text-anchor="middle">Embedding axis 1 (standard deviations)</text>
+        <text class="axis-title" x={pad.l + mapW / 2} y={pad.t + mapH + 42} text-anchor="middle">Embedding axis {F.cluster_min.formatted} (standard deviations)</text>
         <text class="axis-title" transform={`rotate(-90 20 ${pad.t + mapH / 2})`} x="20" y={pad.t + mapH / 2} text-anchor="middle">
           Embedding axis 2 (standard deviations)
         </text>

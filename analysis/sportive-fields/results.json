@@ -22,6 +22,83 @@
     "agg": "n",
     "formatted": "9"
   },
+  "figures": {
+    "n": {
+      "value": 9,
+      "formatted": "9",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 9,
+      "formatted": "9",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 9,
+      "formatted": "9",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 18234.0,
+      "formatted": "18,234",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "median of year"
+    },
+    "km_sum": {
+      "value": 1594.0,
+      "formatted": "1,594",
+      "label": "sum of km"
+    },
+    "km_min": {
+      "value": 130.0,
+      "formatted": "130",
+      "label": "min of km"
+    },
+    "km_max": {
+      "value": 312.0,
+      "formatted": "312",
+      "label": "max of km"
+    },
+    "km_median": {
+      "value": 188.5,
+      "formatted": "188.5",
+      "label": "median of km"
+    },
+    "n_sum": {
+      "value": 100916.0,
+      "formatted": "100,916",
+      "label": "sum of n"
+    },
+    "n_min": {
+      "value": 1200.0,
+      "formatted": "1,200",
+      "label": "min of n"
+    },
+    "n_max": {
+      "value": 35000.0,
+      "formatted": "35,000",
+      "label": "max of n"
+    },
+    "n_median": {
+      "value": 8500.0,
+      "formatted": "8,500",
+      "label": "median of n"
+    }
+  },
   "small_n": true,
   "small_n_note": "Small sample: 9 gran fondo fields with a published field size. Read the spread, not a population average.",
   "table": {

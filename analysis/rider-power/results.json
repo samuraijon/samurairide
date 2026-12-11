@@ -22,6 +22,123 @@
     "agg": "n",
     "formatted": "626"
   },
+  "figures": {
+    "n": {
+      "value": 626,
+      "formatted": "626",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 626,
+      "formatted": "626",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 5,
+      "formatted": "5",
+      "label": "table rows"
+    },
+    "duration_s_sum": {
+      "value": 5165.0,
+      "formatted": "5,165",
+      "label": "sum of duration_s"
+    },
+    "duration_s_min": {
+      "value": 5.0,
+      "formatted": "5",
+      "label": "min of duration_s"
+    },
+    "duration_s_max": {
+      "value": 3600.0,
+      "formatted": "3,600",
+      "label": "max of duration_s"
+    },
+    "duration_s_median": {
+      "value": 300.0,
+      "formatted": "300",
+      "label": "median of duration_s"
+    },
+    "athletes_sum": {
+      "value": 3111.0,
+      "formatted": "3,111",
+      "label": "sum of athletes"
+    },
+    "athletes_min": {
+      "value": 612.0,
+      "formatted": "612",
+      "label": "min of athletes"
+    },
+    "athletes_max": {
+      "value": 626.0,
+      "formatted": "626",
+      "label": "max of athletes"
+    },
+    "athletes_median": {
+      "value": 625.0,
+      "formatted": "625",
+      "label": "median of athletes"
+    },
+    "median_wkg_sum": {
+      "value": 30.19,
+      "formatted": "30.19",
+      "label": "sum of median_wkg"
+    },
+    "median_wkg_min": {
+      "value": 3.26,
+      "formatted": "3.26",
+      "label": "min of median_wkg"
+    },
+    "median_wkg_max": {
+      "value": 12.44,
+      "formatted": "12.44",
+      "label": "max of median_wkg"
+    },
+    "median_wkg_median": {
+      "value": 4.41,
+      "formatted": "4.41",
+      "label": "median of median_wkg"
+    },
+    "p10_wkg_sum": {
+      "value": 19.38,
+      "formatted": "19.38",
+      "label": "sum of p10_wkg"
+    },
+    "p10_wkg_min": {
+      "value": 2.23,
+      "formatted": "2.23",
+      "label": "min of p10_wkg"
+    },
+    "p10_wkg_max": {
+      "value": 7.2,
+      "formatted": "7.2",
+      "label": "max of p10_wkg"
+    },
+    "p10_wkg_median": {
+      "value": 3.1,
+      "formatted": "3.1",
+      "label": "median of p10_wkg"
+    },
+    "p90_wkg_sum": {
+      "value": 44.31,
+      "formatted": "44.31",
+      "label": "sum of p90_wkg"
+    },
+    "p90_wkg_min": {
+      "value": 4.42,
+      "formatted": "4.42",
+      "label": "min of p90_wkg"
+    },
+    "p90_wkg_max": {
+      "value": 19.22,
+      "formatted": "19.22",
+      "label": "max of p90_wkg"
+    },
+    "p90_wkg_median": {
+      "value": 6.19,
+      "formatted": "6.19",
+      "label": "median of p90_wkg"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

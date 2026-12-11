@@ -75,11 +75,13 @@ const drop = flat.median - steep.median;
 
 const yTicks = [30, 34, 38, 42, 46, 50, 54];
 const xTicks = [0, 5, 10, 15, 20, 25, 30];
+import res from '../../../analysis/gradient-speed/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="What does gradient do to winning speed?"
-  description="Winning speed against climbing measured from the route's own GPX trace, across 5,791 professional road editions, 2017–2023."
+  description={`Winning speed against climbing measured from the route's own GPX trace, across ${F.headline.formatted} professional road editions, 2017–2023.`}
 >
   <div class="wrap">
     <header class="page-head">

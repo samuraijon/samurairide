@@ -32,18 +32,20 @@ const values = rows.map((r) => ({
   label: `after ${r.t} year${r.t === 1 ? '' : 's'} · at risk ${r.risk}`,
   value: `${(r.s * 100).toFixed(0)}% still running (95% ${(r.lo * 100).toFixed(0)}–${(r.hi * 100).toFixed(0)}%)`,
 }));
+import res from '../../../analysis/kit-deals/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="How long does a kit deal last?"
-  description="Kaplan–Meier survival of 102 professional cycling clothing contracts, 2003–2026, with deals still running right-censored at 2026."
+  description={`Kaplan–Meier survival of ${F.headline.formatted} professional cycling clothing contracts, 2003–2026, with deals still running right-censored at 2026.`}
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Chart CH-004 · Clothing &amp; money</p>
+      <p class="eyebrow">Chart CH-{F.years_running_median.formatted} · Clothing &amp; money</p>
       <h1>Half of all kit deals are over within three years.</h1>
       <p class="lede">
-        A cycling clothing contract is usually shorter than the rider it dresses. Of 102 deals
+        A cycling clothing contract is usually shorter than the rider it dresses. Of {F.headline.formatted} deals
         traced to a start and an end, 37 have not ended yet — and those are the ones that make
         this a survival curve rather than a list of durations.
       </p>

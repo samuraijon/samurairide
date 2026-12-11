@@ -22,6 +22,363 @@
     "agg": "n",
     "formatted": "4,043"
   },
+  "figures": {
+    "n": {
+      "value": 4043,
+      "formatted": "4,043",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 4043,
+      "formatted": "4,043",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 11,
+      "formatted": "11",
+      "label": "table rows"
+    },
+    "decade_sum": {
+      "value": 21450.0,
+      "formatted": "21,450",
+      "label": "sum of decade"
+    },
+    "decade_min": {
+      "value": 1900.0,
+      "formatted": "1,900",
+      "label": "min of decade"
+    },
+    "decade_max": {
+      "value": 2000.0,
+      "formatted": "2,000",
+      "label": "max of decade"
+    },
+    "decade_median": {
+      "value": 1950.0,
+      "formatted": "1,950",
+      "label": "median of decade"
+    },
+    "editions_sum": {
+      "value": 478.0,
+      "formatted": "478",
+      "label": "sum of editions"
+    },
+    "editions_min": {
+      "value": 18.0,
+      "formatted": "18",
+      "label": "min of editions"
+    },
+    "editions_max": {
+      "value": 50.0,
+      "formatted": "50",
+      "label": "max of editions"
+    },
+    "editions_median": {
+      "value": 49.0,
+      "formatted": "49",
+      "label": "median of editions"
+    },
+    "placings_sum": {
+      "value": 4607.0,
+      "formatted": "4,607",
+      "label": "sum of placings"
+    },
+    "placings_min": {
+      "value": 167.0,
+      "formatted": "167",
+      "label": "min of placings"
+    },
+    "placings_max": {
+      "value": 500.0,
+      "formatted": "500",
+      "label": "max of placings"
+    },
+    "placings_median": {
+      "value": 467.0,
+      "formatted": "467",
+      "label": "median of placings"
+    },
+    "with_nationality_sum": {
+      "value": 4043.0,
+      "formatted": "4,043",
+      "label": "sum of with_nationality"
+    },
+    "with_nationality_min": {
+      "value": 117.0,
+      "formatted": "117",
+      "label": "min of with_nationality"
+    },
+    "with_nationality_max": {
+      "value": 499.0,
+      "formatted": "499",
+      "label": "max of with_nationality"
+    },
+    "with_nationality_median": {
+      "value": 464.0,
+      "formatted": "464",
+      "label": "median of with_nationality"
+    },
+    "nations_sum": {
+      "value": 130.0,
+      "formatted": "130",
+      "label": "sum of nations"
+    },
+    "nations_min": {
+      "value": 5.0,
+      "formatted": "5",
+      "label": "min of nations"
+    },
+    "nations_max": {
+      "value": 28.0,
+      "formatted": "28",
+      "label": "max of nations"
+    },
+    "nations_median": {
+      "value": 8.0,
+      "formatted": "8",
+      "label": "median of nations"
+    },
+    "be_sum": {
+      "value": 1787.0,
+      "formatted": "1,787",
+      "label": "sum of be"
+    },
+    "be_min": {
+      "value": 27.0,
+      "formatted": "27",
+      "label": "min of be"
+    },
+    "be_max": {
+      "value": 268.0,
+      "formatted": "268",
+      "label": "max of be"
+    },
+    "be_median": {
+      "value": 176.0,
+      "formatted": "176",
+      "label": "median of be"
+    },
+    "it_sum": {
+      "value": 884.0,
+      "formatted": "884",
+      "label": "sum of it"
+    },
+    "it_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of it"
+    },
+    "it_max": {
+      "value": 169.0,
+      "formatted": "169",
+      "label": "max of it"
+    },
+    "it_median": {
+      "value": 95.0,
+      "formatted": "95",
+      "label": "median of it"
+    },
+    "fr_sum": {
+      "value": 553.0,
+      "formatted": "553",
+      "label": "sum of fr"
+    },
+    "fr_min": {
+      "value": 12.0,
+      "formatted": "12",
+      "label": "min of fr"
+    },
+    "fr_max": {
+      "value": 97.0,
+      "formatted": "97",
+      "label": "max of fr"
+    },
+    "fr_median": {
+      "value": 48.0,
+      "formatted": "48",
+      "label": "median of fr"
+    },
+    "nl_sum": {
+      "value": 243.0,
+      "formatted": "243",
+      "label": "sum of nl"
+    },
+    "nl_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of nl"
+    },
+    "nl_max": {
+      "value": 70.0,
+      "formatted": "70",
+      "label": "max of nl"
+    },
+    "nl_median": {
+      "value": 7.0,
+      "formatted": "7",
+      "label": "median of nl"
+    },
+    "ch_sum": {
+      "value": 114.0,
+      "formatted": "114",
+      "label": "sum of ch"
+    },
+    "ch_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ch"
+    },
+    "ch_max": {
+      "value": 34.0,
+      "formatted": "34",
+      "label": "max of ch"
+    },
+    "ch_median": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "median of ch"
+    },
+    "other_sum": {
+      "value": 462.0,
+      "formatted": "462",
+      "label": "sum of other"
+    },
+    "other_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of other"
+    },
+    "other_max": {
+      "value": 193.0,
+      "formatted": "193",
+      "label": "max of other"
+    },
+    "other_median": {
+      "value": 12.0,
+      "formatted": "12",
+      "label": "median of other"
+    },
+    "be_pct_sum": {
+      "value": 517.6,
+      "formatted": "517.6",
+      "label": "sum of be_pct"
+    },
+    "be_pct_min": {
+      "value": 14.0,
+      "formatted": "14",
+      "label": "min of be_pct"
+    },
+    "be_pct_max": {
+      "value": 80.4,
+      "formatted": "80.4",
+      "label": "max of be_pct"
+    },
+    "be_pct_median": {
+      "value": 49.6,
+      "formatted": "49.6",
+      "label": "median of be_pct"
+    },
+    "it_pct_sum": {
+      "value": 198.1,
+      "formatted": "198.1",
+      "label": "sum of it_pct"
+    },
+    "it_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of it_pct"
+    },
+    "it_pct_max": {
+      "value": 34.8,
+      "formatted": "34.8",
+      "label": "max of it_pct"
+    },
+    "it_pct_median": {
+      "value": 21.1,
+      "formatted": "21.1",
+      "label": "median of it_pct"
+    },
+    "fr_pct_sum": {
+      "value": 205.7,
+      "formatted": "205.7",
+      "label": "sum of fr_pct"
+    },
+    "fr_pct_min": {
+      "value": 2.4,
+      "formatted": "2.4",
+      "label": "min of fr_pct"
+    },
+    "fr_pct_max": {
+      "value": 71.8,
+      "formatted": "71.8",
+      "label": "max of fr_pct"
+    },
+    "fr_pct_median": {
+      "value": 12.2,
+      "formatted": "12.2",
+      "label": "median of fr_pct"
+    },
+    "nl_pct_sum": {
+      "value": 52.2,
+      "formatted": "52.2",
+      "label": "sum of nl_pct"
+    },
+    "nl_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of nl_pct"
+    },
+    "nl_pct_max": {
+      "value": 14.8,
+      "formatted": "14.8",
+      "label": "max of nl_pct"
+    },
+    "nl_pct_median": {
+      "value": 1.5,
+      "formatted": "1.5",
+      "label": "median of nl_pct"
+    },
+    "ch_pct_sum": {
+      "value": 26.7,
+      "formatted": "26.7",
+      "label": "sum of ch_pct"
+    },
+    "ch_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ch_pct"
+    },
+    "ch_pct_max": {
+      "value": 7.0,
+      "formatted": "7",
+      "label": "max of ch_pct"
+    },
+    "ch_pct_median": {
+      "value": 1.5,
+      "formatted": "1.5",
+      "label": "median of ch_pct"
+    },
+    "other_pct_sum": {
+      "value": 99.8,
+      "formatted": "99.8",
+      "label": "sum of other_pct"
+    },
+    "other_pct_min": {
+      "value": 0.3,
+      "formatted": "0.3",
+      "label": "min of other_pct"
+    },
+    "other_pct_max": {
+      "value": 38.7,
+      "formatted": "38.7",
+      "label": "max of other_pct"
+    },
+    "other_pct_median": {
+      "value": 3.4,
+      "formatted": "3.4",
+      "label": "median of other_pct"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

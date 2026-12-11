@@ -59,16 +59,18 @@ const values = [
   { label: 'Team classification', value: eur(teams.eur) },
   { label: 'Conversion and union tax', value: `${eur(tax)} · total cost ${euro(grand)}` },
 ];
+import res from '../../../analysis/tour-prizes/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Where the Tour's prize money goes"
-  description="The 2025 Tour de France pays €2,305,250 in prizes: 49.4% to the final general classification, 26.1% to stage placings. Read from the ASO regulation."
+  description={`The 2025 Tour de France pays €${F.headline.formatted} in prizes: ${F.share_max.formatted}% to the final general classification, 26.1% to stage placings. Read from the ASO regulation.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-062 · Economy &amp; industry</p>
-      <h1>The Tour pays €2,305,250. Half of it waits for Paris.</h1>
+      <h1>The Tour pays €{F.headline.formatted}. Half of it waits for Paris.</h1>
       <p class="lede">
         The 2025 Tour de France regulation sets out eight prize lines. The final general
         classification takes {gc.share}% of the pot, {eur(gc.eur)}. Stage placings take
@@ -129,7 +131,7 @@ const values = [
         <line class="axis" x1={left} x2={left} y1={top0 - 20} y2={H - 52} />
         <line class="axis" x1={left} x2={right} y1={H - 52} y2={H - 52} />
         <text class="axis-title" x={(left + right) / 2} y={H - 6} text-anchor="middle">
-          Prize money, euro (total €2,305,250)
+          Prize money, euro (total €{F.headline.formatted})
         </text>
         <text class="axis-title" x={left} y={top0 - 34}>Prize category</text>
       </svg>

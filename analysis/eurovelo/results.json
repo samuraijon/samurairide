@@ -22,6 +22,203 @@
     "agg": "n",
     "formatted": "19"
   },
+  "figures": {
+    "n": {
+      "value": 19,
+      "formatted": "19",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 19,
+      "formatted": "19",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 17,
+      "formatted": "17",
+      "label": "table rows"
+    },
+    "relations_sum": {
+      "value": 733.0,
+      "formatted": "733",
+      "label": "sum of relations"
+    },
+    "relations_min": {
+      "value": 12.0,
+      "formatted": "12",
+      "label": "min of relations"
+    },
+    "relations_max": {
+      "value": 148.0,
+      "formatted": "148",
+      "label": "max of relations"
+    },
+    "relations_median": {
+      "value": 25.0,
+      "formatted": "25",
+      "label": "median of relations"
+    },
+    "ways_sum": {
+      "value": 228055.0,
+      "formatted": "228,055",
+      "label": "sum of ways"
+    },
+    "ways_min": {
+      "value": 1848.0,
+      "formatted": "1,848",
+      "label": "min of ways"
+    },
+    "ways_max": {
+      "value": 27093.0,
+      "formatted": "27,093",
+      "label": "max of ways"
+    },
+    "ways_median": {
+      "value": 13856.0,
+      "formatted": "13,856",
+      "label": "median of ways"
+    },
+    "points_sum": {
+      "value": 2425970.0,
+      "formatted": "2,425,970",
+      "label": "sum of points"
+    },
+    "points_min": {
+      "value": 17979.0,
+      "formatted": "17,979",
+      "label": "min of points"
+    },
+    "points_max": {
+      "value": 324996.0,
+      "formatted": "324,996",
+      "label": "max of points"
+    },
+    "points_median": {
+      "value": 141356.0,
+      "formatted": "141,356",
+      "label": "median of points"
+    },
+    "km_sum": {
+      "value": 76598.8,
+      "formatted": "76,598.8",
+      "label": "sum of km"
+    },
+    "km_min": {
+      "value": 550.4,
+      "formatted": "550.4",
+      "label": "min of km"
+    },
+    "km_max": {
+      "value": 9682.3,
+      "formatted": "9,682.3",
+      "label": "max of km"
+    },
+    "km_median": {
+      "value": 4511.0,
+      "formatted": "4,511",
+      "label": "median of km"
+    },
+    "km_drawn_sum": {
+      "value": 73533.2,
+      "formatted": "73,533.2",
+      "label": "sum of km_drawn"
+    },
+    "km_drawn_min": {
+      "value": 528.3,
+      "formatted": "528.3",
+      "label": "min of km_drawn"
+    },
+    "km_drawn_max": {
+      "value": 9304.0,
+      "formatted": "9,304",
+      "label": "max of km_drawn"
+    },
+    "km_drawn_median": {
+      "value": 4345.5,
+      "formatted": "4,345.5",
+      "label": "median of km_drawn"
+    },
+    "min_lat_sum": {
+      "value": 748.0635,
+      "formatted": "748.06",
+      "label": "sum of min_lat"
+    },
+    "min_lat_min": {
+      "value": 34.6355,
+      "formatted": "34.64",
+      "label": "min of min_lat"
+    },
+    "min_lat_max": {
+      "value": 53.891,
+      "formatted": "53.89",
+      "label": "max of min_lat"
+    },
+    "min_lat_median": {
+      "value": 43.5374,
+      "formatted": "43.54",
+      "label": "median of min_lat"
+    },
+    "max_lat_sum": {
+      "value": 961.7552,
+      "formatted": "961.76",
+      "label": "sum of max_lat"
+    },
+    "max_lat_min": {
+      "value": 45.8297,
+      "formatted": "45.83",
+      "label": "min of max_lat"
+    },
+    "max_lat_max": {
+      "value": 70.4795,
+      "formatted": "70.48",
+      "label": "max of max_lat"
+    },
+    "max_lat_median": {
+      "value": 54.356,
+      "formatted": "54.36",
+      "label": "median of max_lat"
+    },
+    "min_lon_sum": {
+      "value": 50.6259,
+      "formatted": "50.63",
+      "label": "sum of min_lon"
+    },
+    "min_lon_min": {
+      "value": -10.3906,
+      "formatted": "-10.39",
+      "label": "min of min_lon"
+    },
+    "min_lon_max": {
+      "value": 19.9654,
+      "formatted": "19.97",
+      "label": "max of min_lon"
+    },
+    "min_lon_median": {
+      "value": 4.5812,
+      "formatted": "4.58",
+      "label": "median of min_lon"
+    },
+    "max_lon_sum": {
+      "value": 345.7471,
+      "formatted": "345.75",
+      "label": "sum of max_lon"
+    },
+    "max_lon_min": {
+      "value": 5.3204,
+      "formatted": "5.32",
+      "label": "min of max_lon"
+    },
+    "max_lon_max": {
+      "value": 37.6245,
+      "formatted": "37.62",
+      "label": "max of max_lon"
+    },
+    "max_lon_median": {
+      "value": 21.1453,
+      "formatted": "21.15",
+      "label": "median of max_lon"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of the 19 EuroVelo routes as published. Complete for EuroVelo; it does not describe national or local routes.",
   "table": {

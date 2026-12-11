@@ -22,6 +22,203 @@
     "agg": "n",
     "formatted": "17"
   },
+  "figures": {
+    "n": {
+      "value": 17,
+      "formatted": "17",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 17,
+      "formatted": "17",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 17,
+      "formatted": "17",
+      "label": "table rows"
+    },
+    "route_sum": {
+      "value": 156.0,
+      "formatted": "156",
+      "label": "sum of route"
+    },
+    "route_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of route"
+    },
+    "route_max": {
+      "value": 19.0,
+      "formatted": "19",
+      "label": "max of route"
+    },
+    "route_median": {
+      "value": 9.0,
+      "formatted": "9",
+      "label": "median of route"
+    },
+    "length_km_sum": {
+      "value": 92560.0,
+      "formatted": "92,560",
+      "label": "sum of length_km"
+    },
+    "length_km_min": {
+      "value": 1145.0,
+      "formatted": "1,145",
+      "label": "min of length_km"
+    },
+    "length_km_max": {
+      "value": 11217.0,
+      "formatted": "11,217",
+      "label": "max of length_km"
+    },
+    "length_km_median": {
+      "value": 5592.0,
+      "formatted": "5,592",
+      "label": "median of length_km"
+    },
+    "partial_no_signs_pct_sum": {
+      "value": 269.0,
+      "formatted": "269",
+      "label": "sum of partial_no_signs_pct"
+    },
+    "partial_no_signs_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of partial_no_signs_pct"
+    },
+    "partial_no_signs_pct_max": {
+      "value": 41.0,
+      "formatted": "41",
+      "label": "max of partial_no_signs_pct"
+    },
+    "partial_no_signs_pct_median": {
+      "value": 15.0,
+      "formatted": "15",
+      "label": "median of partial_no_signs_pct"
+    },
+    "partial_with_signs_pct_sum": {
+      "value": 238.0,
+      "formatted": "238",
+      "label": "sum of partial_with_signs_pct"
+    },
+    "partial_with_signs_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of partial_with_signs_pct"
+    },
+    "partial_with_signs_pct_max": {
+      "value": 37.0,
+      "formatted": "37",
+      "label": "max of partial_with_signs_pct"
+    },
+    "partial_with_signs_pct_median": {
+      "value": 13.0,
+      "formatted": "13",
+      "label": "median of partial_with_signs_pct"
+    },
+    "developed_no_signs_pct_sum": {
+      "value": 291.0,
+      "formatted": "291",
+      "label": "sum of developed_no_signs_pct"
+    },
+    "developed_no_signs_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of developed_no_signs_pct"
+    },
+    "developed_no_signs_pct_max": {
+      "value": 38.0,
+      "formatted": "38",
+      "label": "max of developed_no_signs_pct"
+    },
+    "developed_no_signs_pct_median": {
+      "value": 14.0,
+      "formatted": "14",
+      "label": "median of developed_no_signs_pct"
+    },
+    "developed_with_signs_pct_sum": {
+      "value": 737.0,
+      "formatted": "737",
+      "label": "sum of developed_with_signs_pct"
+    },
+    "developed_with_signs_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of developed_with_signs_pct"
+    },
+    "developed_with_signs_pct_max": {
+      "value": 96.0,
+      "formatted": "96",
+      "label": "max of developed_with_signs_pct"
+    },
+    "developed_with_signs_pct_median": {
+      "value": 38.0,
+      "formatted": "38",
+      "label": "median of developed_with_signs_pct"
+    },
+    "certified_pct_sum": {
+      "value": 73.0,
+      "formatted": "73",
+      "label": "sum of certified_pct"
+    },
+    "certified_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of certified_pct"
+    },
+    "certified_pct_max": {
+      "value": 62.0,
+      "formatted": "62",
+      "label": "max of certified_pct"
+    },
+    "certified_pct_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of certified_pct"
+    },
+    "developed_pct_sum": {
+      "value": 1101.0,
+      "formatted": "1,101",
+      "label": "sum of developed_pct"
+    },
+    "developed_pct_min": {
+      "value": 38.0,
+      "formatted": "38",
+      "label": "min of developed_pct"
+    },
+    "developed_pct_max": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "max of developed_pct"
+    },
+    "developed_pct_median": {
+      "value": 62.0,
+      "formatted": "62",
+      "label": "median of developed_pct"
+    },
+    "unclassified_pct_sum": {
+      "value": 92.0,
+      "formatted": "92",
+      "label": "sum of unclassified_pct"
+    },
+    "unclassified_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of unclassified_pct"
+    },
+    "unclassified_pct_max": {
+      "value": 15.0,
+      "formatted": "15",
+      "label": "max of unclassified_pct"
+    },
+    "unclassified_pct_median": {
+      "value": 5.0,
+      "formatted": "5",
+      "label": "median of unclassified_pct"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of the 17 EuroVelo routes with a built-share measurement. Complete for those routes; not a sample.",
   "table": {

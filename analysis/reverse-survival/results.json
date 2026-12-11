@@ -22,6 +22,243 @@
     "agg": "n",
     "formatted": "51,861"
   },
+  "figures": {
+    "n": {
+      "value": 51861,
+      "formatted": "51,861",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 51861,
+      "formatted": "51,861",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 11,
+      "formatted": "11",
+      "label": "table rows"
+    },
+    "t_sum": {
+      "value": 66.0,
+      "formatted": "66",
+      "label": "sum of t"
+    },
+    "t_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of t"
+    },
+    "t_max": {
+      "value": 11.0,
+      "formatted": "11",
+      "label": "max of t"
+    },
+    "t_median": {
+      "value": 6.0,
+      "formatted": "6",
+      "label": "median of t"
+    },
+    "forward_s_sum": {
+      "value": 2.46591,
+      "formatted": "2.47",
+      "label": "sum of forward_s"
+    },
+    "forward_s_min": {
+      "value": 0.05746,
+      "formatted": "0.06",
+      "label": "min of forward_s"
+    },
+    "forward_s_max": {
+      "value": 0.58568,
+      "formatted": "0.59",
+      "label": "max of forward_s"
+    },
+    "forward_s_median": {
+      "value": 0.17551,
+      "formatted": "0.18",
+      "label": "median of forward_s"
+    },
+    "forward_lo_sum": {
+      "value": 2.42609,
+      "formatted": "2.43",
+      "label": "sum of forward_lo"
+    },
+    "forward_lo_min": {
+      "value": 0.05472,
+      "formatted": "0.05",
+      "label": "min of forward_lo"
+    },
+    "forward_lo_max": {
+      "value": 0.58144,
+      "formatted": "0.58",
+      "label": "max of forward_lo"
+    },
+    "forward_lo_median": {
+      "value": 0.17179,
+      "formatted": "0.17",
+      "label": "median of forward_lo"
+    },
+    "forward_hi_sum": {
+      "value": 2.50575,
+      "formatted": "2.51",
+      "label": "sum of forward_hi"
+    },
+    "forward_hi_min": {
+      "value": 0.0602,
+      "formatted": "0.06",
+      "label": "min of forward_hi"
+    },
+    "forward_hi_max": {
+      "value": 0.58992,
+      "formatted": "0.59",
+      "label": "max of forward_hi"
+    },
+    "forward_hi_median": {
+      "value": 0.17923,
+      "formatted": "0.18",
+      "label": "median of forward_hi"
+    },
+    "forward_at_risk_sum": {
+      "value": 144623.0,
+      "formatted": "144,623",
+      "label": "sum of forward_at_risk"
+    },
+    "forward_at_risk_min": {
+      "value": 981.0,
+      "formatted": "981",
+      "label": "min of forward_at_risk"
+    },
+    "forward_at_risk_max": {
+      "value": 51861.0,
+      "formatted": "51,861",
+      "label": "max of forward_at_risk"
+    },
+    "forward_at_risk_median": {
+      "value": 7441.0,
+      "formatted": "7,441",
+      "label": "median of forward_at_risk"
+    },
+    "forward_events_sum": {
+      "value": 42212.0,
+      "formatted": "42,212",
+      "label": "sum of forward_events"
+    },
+    "forward_events_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of forward_events"
+    },
+    "forward_events_max": {
+      "value": 21487.0,
+      "formatted": "21,487",
+      "label": "max of forward_events"
+    },
+    "forward_events_median": {
+      "value": 1568.0,
+      "formatted": "1,568",
+      "label": "median of forward_events"
+    },
+    "reverse_s_sum": {
+      "value": 2.63977,
+      "formatted": "2.64",
+      "label": "sum of reverse_s"
+    },
+    "reverse_s_min": {
+      "value": 0.08809,
+      "formatted": "0.09",
+      "label": "min of reverse_s"
+    },
+    "reverse_s_max": {
+      "value": 0.60498,
+      "formatted": "0.6",
+      "label": "max of reverse_s"
+    },
+    "reverse_s_median": {
+      "value": 0.18131,
+      "formatted": "0.18",
+      "label": "median of reverse_s"
+    },
+    "reverse_lo_sum": {
+      "value": 2.59764,
+      "formatted": "2.6",
+      "label": "sum of reverse_lo"
+    },
+    "reverse_lo_min": {
+      "value": 0.08474,
+      "formatted": "0.08",
+      "label": "min of reverse_lo"
+    },
+    "reverse_lo_max": {
+      "value": 0.60078,
+      "formatted": "0.6",
+      "label": "max of reverse_lo"
+    },
+    "reverse_lo_median": {
+      "value": 0.17752,
+      "formatted": "0.18",
+      "label": "median of reverse_lo"
+    },
+    "reverse_hi_sum": {
+      "value": 2.68193,
+      "formatted": "2.68",
+      "label": "sum of reverse_hi"
+    },
+    "reverse_hi_min": {
+      "value": 0.09144,
+      "formatted": "0.09",
+      "label": "min of reverse_hi"
+    },
+    "reverse_hi_max": {
+      "value": 0.60919,
+      "formatted": "0.61",
+      "label": "max of reverse_hi"
+    },
+    "reverse_hi_median": {
+      "value": 0.18511,
+      "formatted": "0.19",
+      "label": "median of reverse_hi"
+    },
+    "reverse_at_risk_sum": {
+      "value": 144623.0,
+      "formatted": "144,623",
+      "label": "sum of reverse_at_risk"
+    },
+    "reverse_at_risk_min": {
+      "value": 981.0,
+      "formatted": "981",
+      "label": "min of reverse_at_risk"
+    },
+    "reverse_at_risk_max": {
+      "value": 51861.0,
+      "formatted": "51,861",
+      "label": "max of reverse_at_risk"
+    },
+    "reverse_at_risk_median": {
+      "value": 7441.0,
+      "formatted": "7,441",
+      "label": "median of reverse_at_risk"
+    },
+    "reverse_events_sum": {
+      "value": 40365.0,
+      "formatted": "40,365",
+      "label": "sum of reverse_events"
+    },
+    "reverse_events_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of reverse_events"
+    },
+    "reverse_events_max": {
+      "value": 20486.0,
+      "formatted": "20,486",
+      "label": "max of reverse_events"
+    },
+    "reverse_events_median": {
+      "value": 1397.0,
+      "formatted": "1,397",
+      "label": "median of reverse_events"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

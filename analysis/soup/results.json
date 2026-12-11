@@ -22,6 +22,183 @@
     "agg": "n",
     "formatted": "5,791"
   },
+  "figures": {
+    "n": {
+      "value": 5791,
+      "formatted": "5,791",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 5791,
+      "formatted": "5,791",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 73,
+      "formatted": "73",
+      "label": "table rows"
+    },
+    "n_sum": {
+      "value": 387832.0,
+      "formatted": "387,832",
+      "label": "sum of n"
+    },
+    "n_min": {
+      "value": 4196.0,
+      "formatted": "4,196",
+      "label": "min of n"
+    },
+    "n_max": {
+      "value": 5791.0,
+      "formatted": "5,791",
+      "label": "max of n"
+    },
+    "n_median": {
+      "value": 5788.0,
+      "formatted": "5,788",
+      "label": "median of n"
+    },
+    "rho_sum": {
+      "value": 8.3159,
+      "formatted": "8.32",
+      "label": "sum of rho"
+    },
+    "rho_min": {
+      "value": -0.572,
+      "formatted": "-0.57",
+      "label": "min of rho"
+    },
+    "rho_max": {
+      "value": 0.8824,
+      "formatted": "0.88",
+      "label": "max of rho"
+    },
+    "rho_median": {
+      "value": 0.0455,
+      "formatted": "0.05",
+      "label": "median of rho"
+    },
+    "p_sum": {
+      "value": 13.390701,
+      "formatted": "13.39",
+      "label": "sum of p"
+    },
+    "p_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of p"
+    },
+    "p_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of p"
+    },
+    "p_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of p"
+    },
+    "q_sum": {
+      "value": 14.058444,
+      "formatted": "14.06",
+      "label": "sum of q"
+    },
+    "q_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of q"
+    },
+    "q_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of q"
+    },
+    "q_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of q"
+    },
+    "partial_rho_sum": {
+      "value": 8.2943,
+      "formatted": "8.29",
+      "label": "sum of partial_rho"
+    },
+    "partial_rho_min": {
+      "value": -0.5733,
+      "formatted": "-0.57",
+      "label": "min of partial_rho"
+    },
+    "partial_rho_max": {
+      "value": 0.8832,
+      "formatted": "0.88",
+      "label": "max of partial_rho"
+    },
+    "partial_rho_median": {
+      "value": 0.0461,
+      "formatted": "0.05",
+      "label": "median of partial_rho"
+    },
+    "half1_rho_sum": {
+      "value": 8.8721,
+      "formatted": "8.87",
+      "label": "sum of half1_rho"
+    },
+    "half1_rho_min": {
+      "value": -0.538,
+      "formatted": "-0.54",
+      "label": "min of half1_rho"
+    },
+    "half1_rho_max": {
+      "value": 0.8857,
+      "formatted": "0.89",
+      "label": "max of half1_rho"
+    },
+    "half1_rho_median": {
+      "value": 0.0488,
+      "formatted": "0.05",
+      "label": "median of half1_rho"
+    },
+    "half2_rho_sum": {
+      "value": 7.7968,
+      "formatted": "7.8",
+      "label": "sum of half2_rho"
+    },
+    "half2_rho_min": {
+      "value": -0.6049,
+      "formatted": "-0.6",
+      "label": "min of half2_rho"
+    },
+    "half2_rho_max": {
+      "value": 0.8922,
+      "formatted": "0.89",
+      "label": "max of half2_rho"
+    },
+    "half2_rho_median": {
+      "value": 0.052,
+      "formatted": "0.05",
+      "label": "median of half2_rho"
+    },
+    "perm_p_sum": {
+      "value": 0.0072,
+      "formatted": "0.01",
+      "label": "sum of perm_p"
+    },
+    "perm_p_min": {
+      "value": 0.0001,
+      "formatted": "0",
+      "label": "min of perm_p"
+    },
+    "perm_p_max": {
+      "value": 0.0009,
+      "formatted": "0",
+      "label": "max of perm_p"
+    },
+    "perm_p_median": {
+      "value": 0.0001,
+      "formatted": "0",
+      "label": "median of perm_p"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

@@ -57,11 +57,13 @@ const values = [
   { label: 'France', value: `${france.suppliers} suppliers · ${france.teams} teams` },
   { label: 'Countries with one supplier', value: `${single} of ${countries}` },
 ];
+import res from '../../../analysis/kit-supplier-country/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Which country supplies the peloton's kit"
-  description="One kit supplier in three is Italian. The 2026 peloton's 24 clothing suppliers come from 12 countries; Italy dresses 13 teams."
+  description={`One kit supplier in three is Italian. The 2026 peloton's ${F.headline.formatted} clothing suppliers come from ${F.coverage_countries.formatted} countries; Italy dresses ${F.teams_max.formatted} teams.`}
 >
   <div class="wrap">
     <header class="page-head">

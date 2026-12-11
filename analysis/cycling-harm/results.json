@@ -22,6 +22,223 @@
     "agg": "n",
     "formatted": "22"
   },
+  "figures": {
+    "n": {
+      "value": 22,
+      "formatted": "22",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 22,
+      "formatted": "22",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 22,
+      "formatted": "22",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 44319.0,
+      "formatted": "44,319",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2004.0,
+      "formatted": "2,004",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2025.0,
+      "formatted": "2,025",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2014.5,
+      "formatted": "2,014.5",
+      "label": "median of year"
+    },
+    "killed_sum": {
+      "value": 2434.0,
+      "formatted": "2,434",
+      "label": "sum of killed"
+    },
+    "killed_min": {
+      "value": 79.0,
+      "formatted": "79",
+      "label": "min of killed"
+    },
+    "killed_max": {
+      "value": 148.0,
+      "formatted": "148",
+      "label": "max of killed"
+    },
+    "killed_median": {
+      "value": 108.0,
+      "formatted": "108",
+      "label": "median of killed"
+    },
+    "serious_sum": {
+      "value": 86914.0,
+      "formatted": "86,914",
+      "label": "sum of serious"
+    },
+    "serious_min": {
+      "value": 3206.0,
+      "formatted": "3,206",
+      "label": "min of serious"
+    },
+    "serious_max": {
+      "value": 4782.0,
+      "formatted": "4,782",
+      "label": "max of serious"
+    },
+    "serious_median": {
+      "value": 4107.0,
+      "formatted": "4,107",
+      "label": "median of serious"
+    },
+    "slight_sum": {
+      "value": 289939.0,
+      "formatted": "289,939",
+      "label": "sum of slight"
+    },
+    "slight_min": {
+      "value": 10714.0,
+      "formatted": "10,714",
+      "label": "min of slight"
+    },
+    "slight_max": {
+      "value": 16392.0,
+      "formatted": "16,392",
+      "label": "max of slight"
+    },
+    "slight_median": {
+      "value": 13219.0,
+      "formatted": "13,219",
+      "label": "median of slight"
+    },
+    "all_casualties_sum": {
+      "value": 379287.0,
+      "formatted": "379,287",
+      "label": "sum of all_casualties"
+    },
+    "all_casualties_min": {
+      "value": 14549.0,
+      "formatted": "14,549",
+      "label": "min of all_casualties"
+    },
+    "all_casualties_max": {
+      "value": 21287.0,
+      "formatted": "21,287",
+      "label": "max of all_casualties"
+    },
+    "all_casualties_median": {
+      "value": 16765.5,
+      "formatted": "16,765.5",
+      "label": "median of all_casualties"
+    },
+    "traffic_bn_vehicle_miles_sum": {
+      "value": 74.78,
+      "formatted": "74.78",
+      "label": "sum of traffic_bn_vehicle_miles"
+    },
+    "traffic_bn_vehicle_miles_min": {
+      "value": 2.59,
+      "formatted": "2.59",
+      "label": "min of traffic_bn_vehicle_miles"
+    },
+    "traffic_bn_vehicle_miles_max": {
+      "value": 5.3,
+      "formatted": "5.3",
+      "label": "max of traffic_bn_vehicle_miles"
+    },
+    "traffic_bn_vehicle_miles_median": {
+      "value": 3.365,
+      "formatted": "3.37",
+      "label": "median of traffic_bn_vehicle_miles"
+    },
+    "casualties_per_bn_miles_sum": {
+      "value": 114408.1,
+      "formatted": "114,408.1",
+      "label": "sum of casualties_per_bn_miles"
+    },
+    "casualties_per_bn_miles_min": {
+      "value": 3074.3,
+      "formatted": "3,074.3",
+      "label": "min of casualties_per_bn_miles"
+    },
+    "casualties_per_bn_miles_max": {
+      "value": 6427.8,
+      "formatted": "6,427.8",
+      "label": "max of casualties_per_bn_miles"
+    },
+    "casualties_per_bn_miles_median": {
+      "value": 5552.8,
+      "formatted": "5,552.8",
+      "label": "median of casualties_per_bn_miles"
+    },
+    "ksi_per_bn_miles_sum": {
+      "value": 26665.9,
+      "formatted": "26,665.9",
+      "label": "sum of ksi_per_bn_miles"
+    },
+    "ksi_per_bn_miles_min": {
+      "value": 810.0,
+      "formatted": "810",
+      "label": "min of ksi_per_bn_miles"
+    },
+    "ksi_per_bn_miles_max": {
+      "value": 1382.1,
+      "formatted": "1,382.1",
+      "label": "max of ksi_per_bn_miles"
+    },
+    "ksi_per_bn_miles_median": {
+      "value": 1230.85,
+      "formatted": "1,230.85",
+      "label": "median of ksi_per_bn_miles"
+    },
+    "casualties_per_bn_km_sum": {
+      "value": 71090.0,
+      "formatted": "71,090",
+      "label": "sum of casualties_per_bn_km"
+    },
+    "casualties_per_bn_km_min": {
+      "value": 1910.3,
+      "formatted": "1,910.3",
+      "label": "min of casualties_per_bn_km"
+    },
+    "casualties_per_bn_km_max": {
+      "value": 3994.0,
+      "formatted": "3,994",
+      "label": "max of casualties_per_bn_km"
+    },
+    "casualties_per_bn_km_median": {
+      "value": 3450.35,
+      "formatted": "3,450.35",
+      "label": "median of casualties_per_bn_km"
+    },
+    "ksi_per_bn_km_sum": {
+      "value": 16569.1,
+      "formatted": "16,569.1",
+      "label": "sum of ksi_per_bn_km"
+    },
+    "ksi_per_bn_km_min": {
+      "value": 503.3,
+      "formatted": "503.3",
+      "label": "min of ksi_per_bn_km"
+    },
+    "ksi_per_bn_km_max": {
+      "value": 858.8,
+      "formatted": "858.8",
+      "label": "max of ksi_per_bn_km"
+    },
+    "ksi_per_bn_km_median": {
+      "value": 764.8,
+      "formatted": "764.8",
+      "label": "median of ksi_per_bn_km"
+    }
+  },
   "small_n": true,
   "small_n_note": "Small sample: 22 country-years of reported casualty rates. Rates rest on reported casualties, which are undercounted.",
   "table": {

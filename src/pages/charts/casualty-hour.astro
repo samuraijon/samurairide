@@ -77,11 +77,13 @@ const values = [
   { label: '22:00–05:59, casualties', value: `${nightN.toLocaleString('en-GB')} (${((nightN / total) * 100).toFixed(1)}%)` },
   { label: '22:00–05:59, KSI share', value: `${nightPct.toFixed(1)}% against ${dayKsi.toFixed(1)}% all day` },
 ];
+import res from '../../../analysis/casualty-hour/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="The hour a cyclist is hurt"
-  description="Pedal-cycle casualties in Great Britain in 2023 by hour of day, with the killed-or-seriously-injured share. STATS19, 14,999 casualties."
+  description={`Pedal-cycle casualties in Great Britain in 2023 by hour of day, with the killed-or-seriously-injured share. STATS19, ${F.headline.formatted} casualties.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -192,7 +194,7 @@ const values = [
         </p>
         <h3>The night is worse per casualty</h3>
         <p>
-          22:00 to 05:59 carries {nightN.toLocaleString('en-GB')} casualties
+          22:{F.coverage_no_collision_row.formatted} to 05:59 carries {nightN.toLocaleString('en-GB')} casualties
           ({((nightN / total) * 100).toFixed(1)}% of the year) but {nightPct.toFixed(1)}% of them
           were killed or seriously injured, against {dayKsi.toFixed(1)}% across the whole day. Among
           hours with 300 or more casualties, {hh(worstBig.hour)} has the highest KSI share at

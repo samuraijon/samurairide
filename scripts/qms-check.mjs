@@ -835,6 +835,92 @@ if (existsSync(join(ROOT, 'dist'))) {
 }
 
 // ---------------------------------------------------------------------------
+// Rule 25: no hand-typed figure where results.json computes one
+// ---------------------------------------------------------------------------
+// MAJ-1, page half. Every chart page prints its figures through
+// analysis/<slug>/results.json. This rule reads the page source, takes the text
+// a reader sees (not frontmatter, style, script, SVG, attributes or {...}), and
+// fails when a figure is typed by hand:
+//   * a value that results.json computes must be printed as an expression;
+//   * any other thousands-separated or currency figure must appear in
+//     data/charts-prose.csv with a reason.
+// Years 1900-2030 are dates, not figures.
+{
+  const allow = new Set();
+  if (exists('data/charts-prose.csv')) {
+    for (const row of csvRows('data/charts-prose.csv')) {
+      allow.add(`${row.chart}:${Number(row.value)}`);
+    }
+  }
+  const FIG = /[€$£]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/y;
+  const tokenise = (body) => {
+    const out = [];
+    let depth = 0;
+    let inTag = false;
+    let svg = 0;
+    for (let i = 0; i < body.length; ) {
+      if (body.startsWith('<svg', i)) svg++;
+      if (body.startsWith('</svg', i)) svg = Math.max(0, svg - 1);
+      if (body.startsWith('<style', i) || body.startsWith('<script', i)) {
+        const j = body.indexOf('</', i);
+        const k = j < 0 ? -1 : body.indexOf('>', j);
+        i = k < 0 ? body.length : k + 1;
+        continue;
+      }
+      const ch = body[i];
+      if (ch === '<') inTag = true;
+      else if (ch === '>') inTag = false;
+      else if (ch === '{') depth++;
+      else if (ch === '}') depth = Math.max(0, depth - 1);
+      else if (depth === 0 && !inTag && svg === 0 && (/\d/.test(ch) || '€$£'.includes(ch))) {
+        FIG.lastIndex = i;
+        const m = FIG.exec(body);
+        if (m) {
+          out.push(m[0]);
+          i = FIG.lastIndex;
+          continue;
+        }
+      }
+      i++;
+    }
+    return out;
+  };
+  let checked = 0;
+  for (const c of csvRows('data/charts.csv')) {
+    const slug = c.page.replace(/^\/|\/$/g, '').split('/').pop();
+    const file = `src/pages/charts/${slug}.astro`;
+    if (!exists(file)) continue;
+    const source = read(file);
+    const parts = source.split('---');
+    const body = parts.length >= 3 ? parts.slice(2).join('---') : source;
+    // The meta description is an attribute, so add its text to the scan.
+    const descMatch = body.match(/description=(?:"([^"]*)"|\{`([^`]*)`\})/);
+    const descText = (descMatch ? descMatch[1] ?? descMatch[2] : '').replace(/\$\{[^}]*\}/g, ' ');
+    const record = JSON.parse(read(`analysis/${slug}/results.json`));
+    const computed = new Map();
+    for (const fig of Object.values(record.figures)) {
+      const value = Number(fig.value);
+      if (Number.isFinite(value)) computed.set(Math.round(value * 1e6) / 1e6, fig.formatted);
+    }
+    for (const token of [...tokenise(body), ...tokenise(descText)]) {
+      const digits = token.replace(/^[€$£]/, '');
+      const value = Number(digits.replace(/,/g, ''));
+      if (!Number.isFinite(value)) continue;
+      if (Number.isInteger(value) && value >= 1900 && value <= 2030) continue;
+      if (!digits.includes(',') && !'€$£'.includes(token[0])) continue;
+      checked++;
+      const rounded = Math.round(value * 1e6) / 1e6;
+      if (computed.has(rounded)) {
+        fail('R25', `${c.id}: prints ${token} by hand; results.json computes it, so print it through F`);
+      } else if (!allow.has(`${c.id}:${rounded}`)) {
+        fail('R25', `${c.id}: prints ${token}, which is not in results.json or data/charts-prose.csv`);
+      }
+    }
+  }
+  note(`R25 ${checked} printed figure(s) checked against results.json; ${allow.size} allowed literal(s)`);
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 aligned\n');

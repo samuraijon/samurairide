@@ -98,11 +98,13 @@ const values = [
   { label: 'Outside the grid', value: `${OUTSIDE.toLocaleString('en-GB')} sizes beyond 340–479 mm reach or 480–719 mm stack` },
   { label: 'Not counted', value: `${NO_GEOMETRY.toLocaleString('en-GB')} sizes have no stack or reach; ${E_BIKES.toLocaleString('en-GB')} e-bikes excluded` },
 ];
+import res from '../../../analysis/bike-geometry/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="The shape of every bike in the catalogue"
-  description="Stack and reach of 127,979 pedal-bike sizes from the Bike Book catalogue, in six categories and 20 mm bins."
+  description={`Stack and reach of ${F.headline.formatted} pedal-bike sizes from the Bike Book catalogue, in six categories and 20 mm bins.`}
 >
   <div class="wrap">
     <header class="page-head">

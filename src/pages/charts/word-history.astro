@@ -68,18 +68,20 @@ const values = [...machineRows, ...peopleRows].map((r) => ({
   value: `1900 ${at(r.term, 1900)} · peak ${r.peak.toFixed(2)} · 2019 ${final(r.term)} appearances per million words`,
 }));
 const sorted = [...values].sort((a, b) => a.label.localeCompare(b.label));
+import res from '../../../analysis/word-history/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="When English switched to bike"
-  description="Seven cycling words in 120 years of printed English: bike passes bicycle in 2003, cyclist passes bicyclist in 1978, and the machine word has fallen since 1900."
+  description={`Seven cycling words in ${F.coverage_years.formatted} years of printed English: bike passes bicycle in 2003, cyclist passes bicyclist in 1978, and the machine word has fallen since 1900.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-040 · Culture &amp; history</p>
       <h1>Bike overtook bicycle in 2003. Cyclist overtook bicyclist in 1978.</h1>
       <p class="lede">
-        Seven words, 120 years of printed English, from the Google Books Ngram corpus. The machine
+        Seven words, {F.coverage_years.formatted} years of printed English, from the Google Books Ngram corpus. The machine
         word <em>bicycle</em> has lost share since 1900, when it was at its peak; <em>bike</em> has
         climbed from 0.22 to 9.80 appearances per million words and passed <em>bicycle</em> in
         {cross.bike_above_bicycle.first_year_above}. The person moved earlier: <em>cyclist</em> passed
@@ -196,7 +198,7 @@ const sorted = [...values].sort((a, b) => a.label.localeCompare(b.label));
           Year
         </text>
         <text class="axis-title" x={(leftB + rightB) / 2} y={bottom + 86} text-anchor="middle">
-          Appearances per million words (scale 0–6)
+          Appearances per million words (scale {F.coverage_terms_missing.formatted}–6)
         </text>
       </svg>
     </ChartFrame>

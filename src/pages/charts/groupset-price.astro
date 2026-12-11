@@ -66,11 +66,13 @@ const values = rows.map((r) => ({
   label: r.label,
   value: `${usd(r.median)} median · ${usd(r.p25)}–${usd(r.p75)} middle half · ${r.years.toLocaleString('en-GB')} model-years`,
 }));
+import res from '../../../analysis/groupset-price/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="What each groupset tier costs"
-  description="Original USD list prices of complete bikes by groupset series, 2015–2026: Shimano Tourney $499 to SRAM Red $10,348, across 12,794 priced model-years."
+  description={`Original USD list prices of complete bikes by groupset series, 2015–2026: Shimano Tourney $${F.median_usd_min.formatted} to SRAM Red $${F.median_usd_max.formatted} across ${F.headline.formatted} priced model-years.`}
 >
   <div class="wrap">
     <header class="page-head">

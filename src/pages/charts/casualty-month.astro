@@ -74,11 +74,13 @@ const values = [
   { label: 'Highest KSI share', value: `${worstKsi.name} — ${worstKsi.ksiPct.toFixed(1)}%` },
   { label: 'KSI, all months', value: `${totalKsi.toLocaleString('en-GB')} of ${total.toLocaleString('en-GB')} (${yearKsi.toFixed(1)}%)` },
 ];
+import res from '../../../analysis/casualty-month/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="The month a cyclist is hurt"
-  description="Pedal-cycle casualties in Great Britain in 2023 by month, with the killed-or-seriously-injured share. STATS19, 14,999 casualties."
+  description={`Pedal-cycle casualties in Great Britain in 2023 by month, with the killed-or-seriously-injured share. STATS19, ${F.headline.formatted} casualties.`}
 >
   <div class="wrap">
     <header class="page-head">

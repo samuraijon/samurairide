@@ -22,6 +22,213 @@
     "agg": "n",
     "formatted": "14,999"
   },
+  "figures": {
+    "n": {
+      "value": 14999,
+      "formatted": "14,999",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 14999,
+      "formatted": "14,999",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 70,
+      "formatted": "70",
+      "label": "table rows"
+    },
+    "junction_code_sum": {
+      "value": 980.0,
+      "formatted": "980",
+      "label": "sum of junction_code"
+    },
+    "junction_code_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of junction_code"
+    },
+    "junction_code_max": {
+      "value": 99.0,
+      "formatted": "99",
+      "label": "max of junction_code"
+    },
+    "junction_code_median": {
+      "value": 5.5,
+      "formatted": "5.5",
+      "label": "median of junction_code"
+    },
+    "fatal_sum": {
+      "value": 87.0,
+      "formatted": "87",
+      "label": "sum of fatal"
+    },
+    "fatal_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of fatal"
+    },
+    "fatal_max": {
+      "value": 17.0,
+      "formatted": "17",
+      "label": "max of fatal"
+    },
+    "fatal_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of fatal"
+    },
+    "serious_sum": {
+      "value": 3641.0,
+      "formatted": "3,641",
+      "label": "sum of serious"
+    },
+    "serious_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of serious"
+    },
+    "serious_max": {
+      "value": 956.0,
+      "formatted": "956",
+      "label": "max of serious"
+    },
+    "serious_median": {
+      "value": 7.5,
+      "formatted": "7.5",
+      "label": "median of serious"
+    },
+    "slight_sum": {
+      "value": 11271.0,
+      "formatted": "11,271",
+      "label": "sum of slight"
+    },
+    "slight_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of slight"
+    },
+    "slight_max": {
+      "value": 3425.0,
+      "formatted": "3,425",
+      "label": "max of slight"
+    },
+    "slight_median": {
+      "value": 19.0,
+      "formatted": "19",
+      "label": "median of slight"
+    },
+    "casualties_sum": {
+      "value": 14999.0,
+      "formatted": "14,999",
+      "label": "sum of casualties"
+    },
+    "casualties_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of casualties"
+    },
+    "casualties_max": {
+      "value": 4393.0,
+      "formatted": "4,393",
+      "label": "max of casualties"
+    },
+    "casualties_median": {
+      "value": 27.0,
+      "formatted": "27",
+      "label": "median of casualties"
+    },
+    "share_in_junction_pct_sum": {
+      "value": 1000.01,
+      "formatted": "1,000.01",
+      "label": "sum of share_in_junction_pct"
+    },
+    "share_in_junction_pct_min": {
+      "value": 0.24,
+      "formatted": "0.24",
+      "label": "min of share_in_junction_pct"
+    },
+    "share_in_junction_pct_max": {
+      "value": 87.32,
+      "formatted": "87.32",
+      "label": "max of share_in_junction_pct"
+    },
+    "share_in_junction_pct_median": {
+      "value": 2.415,
+      "formatted": "2.42",
+      "label": "median of share_in_junction_pct"
+    },
+    "ksi_sum": {
+      "value": 3728.0,
+      "formatted": "3,728",
+      "label": "sum of ksi"
+    },
+    "ksi_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ksi"
+    },
+    "ksi_max": {
+      "value": 968.0,
+      "formatted": "968",
+      "label": "max of ksi"
+    },
+    "ksi_median": {
+      "value": 8.0,
+      "formatted": "8",
+      "label": "median of ksi"
+    },
+    "ksi_pct_sum": {
+      "value": 1874.23,
+      "formatted": "1,874.23",
+      "label": "sum of ksi_pct"
+    },
+    "ksi_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ksi_pct"
+    },
+    "ksi_pct_max": {
+      "value": 66.67,
+      "formatted": "66.67",
+      "label": "max of ksi_pct"
+    },
+    "ksi_pct_median": {
+      "value": 26.325,
+      "formatted": "26.32",
+      "label": "median of ksi_pct"
+    },
+    "coverage_casualties": {
+      "value": 14999,
+      "formatted": "14,999",
+      "label": "casualties"
+    },
+    "coverage_junction_types": {
+      "value": 10,
+      "formatted": "10",
+      "label": "junction types"
+    },
+    "coverage_vehicle_groups": {
+      "value": 7,
+      "formatted": "7",
+      "label": "vehicle groups"
+    },
+    "coverage_cells": {
+      "value": 70,
+      "formatted": "70",
+      "label": "cells"
+    },
+    "coverage_casualties_without_junction_code": {
+      "value": 0,
+      "formatted": "0",
+      "label": "casualties without junction code"
+    },
+    "coverage_casualties_without_vehicle_row": {
+      "value": 0,
+      "formatted": "0",
+      "label": "casualties without vehicle row"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

@@ -22,6 +22,163 @@
     "agg": "n",
     "formatted": "51,861"
   },
+  "figures": {
+    "n": {
+      "value": 51861,
+      "formatted": "51,861",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 51861,
+      "formatted": "51,861",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 51861,
+      "formatted": "51,861",
+      "label": "table rows"
+    },
+    "first_year_sum": {
+      "value": 104474347.0,
+      "formatted": "104,474,347",
+      "label": "sum of first_year"
+    },
+    "first_year_min": {
+      "value": 2010.0,
+      "formatted": "2,010",
+      "label": "min of first_year"
+    },
+    "first_year_max": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "max of first_year"
+    },
+    "first_year_median": {
+      "value": 2015.0,
+      "formatted": "2,015",
+      "label": "median of first_year"
+    },
+    "last_year_sum": {
+      "value": 104567109.0,
+      "formatted": "104,567,109",
+      "label": "sum of last_year"
+    },
+    "last_year_min": {
+      "value": 2010.0,
+      "formatted": "2,010",
+      "label": "min of last_year"
+    },
+    "last_year_max": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "max of last_year"
+    },
+    "last_year_median": {
+      "value": 2017.0,
+      "formatted": "2,017",
+      "label": "median of last_year"
+    },
+    "years_seen_sum": {
+      "value": 131040.0,
+      "formatted": "131,040",
+      "label": "sum of years_seen"
+    },
+    "years_seen_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of years_seen"
+    },
+    "years_seen_max": {
+      "value": 11.0,
+      "formatted": "11",
+      "label": "max of years_seen"
+    },
+    "years_seen_median": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "median of years_seen"
+    },
+    "race_years_sum": {
+      "value": 567954.0,
+      "formatted": "567,954",
+      "label": "sum of race_years"
+    },
+    "race_years_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of race_years"
+    },
+    "race_years_max": {
+      "value": 303.0,
+      "formatted": "303",
+      "label": "max of race_years"
+    },
+    "race_years_median": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "median of race_years"
+    },
+    "placements_sum": {
+      "value": 3335367.0,
+      "formatted": "3,335,367",
+      "label": "sum of placements"
+    },
+    "placements_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of placements"
+    },
+    "placements_max": {
+      "value": 2474.0,
+      "formatted": "2,474",
+      "label": "max of placements"
+    },
+    "placements_median": {
+      "value": 9.0,
+      "formatted": "9",
+      "label": "median of placements"
+    },
+    "duration_years_sum": {
+      "value": 144623.0,
+      "formatted": "144,623",
+      "label": "sum of duration_years"
+    },
+    "duration_years_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of duration_years"
+    },
+    "duration_years_max": {
+      "value": 11.0,
+      "formatted": "11",
+      "label": "max of duration_years"
+    },
+    "duration_years_median": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "median of duration_years"
+    },
+    "censored_sum": {
+      "value": 9649.0,
+      "formatted": "9,649",
+      "label": "sum of censored"
+    },
+    "censored_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of censored"
+    },
+    "censored_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of censored"
+    },
+    "censored_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of censored"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

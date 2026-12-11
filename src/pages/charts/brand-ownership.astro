@@ -52,11 +52,13 @@ const values = [
   { label: 'Groups named', value: `${groups.length}` },
   { label: 'Largest group', value: `${groups[0][0]} · ${groups[0][1]} brands` },
 ];
+import res from '../../../analysis/brand-ownership/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Who owns cycling kit brands"
-  description="Twenty-four of the 298 Kit Index brands sit in a named owner group, and the largest of those groups holds four."
+  description={`Twenty-four of the ${F.headline.formatted} Kit Index brands sit in a named owner group, and the largest of those groups holds four.`}
 >
   <div class="wrap">
     <header class="page-head">

@@ -23,6 +23,163 @@
     "agg": "n",
     "formatted": "285"
   },
+  "figures": {
+    "n": {
+      "value": 285,
+      "formatted": "285",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 285,
+      "formatted": "285",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 36,
+      "formatted": "36",
+      "label": "table rows"
+    },
+    "decade_sum": {
+      "value": 70710.0,
+      "formatted": "70,710",
+      "label": "sum of decade"
+    },
+    "decade_min": {
+      "value": 1900.0,
+      "formatted": "1,900",
+      "label": "min of decade"
+    },
+    "decade_max": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "max of decade"
+    },
+    "decade_median": {
+      "value": 1965.0,
+      "formatted": "1,965",
+      "label": "median of decade"
+    },
+    "n_sum": {
+      "value": 285.0,
+      "formatted": "285",
+      "label": "sum of n"
+    },
+    "n_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of n"
+    },
+    "n_max": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "max of n"
+    },
+    "n_median": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "median of n"
+    },
+    "p10_sum": {
+      "value": 1203.56,
+      "formatted": "1,203.56",
+      "label": "sum of p10"
+    },
+    "p10_min": {
+      "value": 22.35,
+      "formatted": "22.35",
+      "label": "min of p10"
+    },
+    "p10_max": {
+      "value": 40.66,
+      "formatted": "40.66",
+      "label": "max of p10"
+    },
+    "p10_median": {
+      "value": 34.89,
+      "formatted": "34.89",
+      "label": "median of p10"
+    },
+    "p25_sum": {
+      "value": 1222.78,
+      "formatted": "1,222.78",
+      "label": "sum of p25"
+    },
+    "p25_min": {
+      "value": 23.37,
+      "formatted": "23.37",
+      "label": "min of p25"
+    },
+    "p25_max": {
+      "value": 41.33,
+      "formatted": "41.33",
+      "label": "max of p25"
+    },
+    "p25_median": {
+      "value": 35.34,
+      "formatted": "35.34",
+      "label": "median of p25"
+    },
+    "median_sum": {
+      "value": 1244.63,
+      "formatted": "1,244.63",
+      "label": "sum of median"
+    },
+    "median_min": {
+      "value": 24.48,
+      "formatted": "24.48",
+      "label": "min of median"
+    },
+    "median_max": {
+      "value": 41.82,
+      "formatted": "41.82",
+      "label": "max of median"
+    },
+    "median_median": {
+      "value": 35.805,
+      "formatted": "35.8",
+      "label": "median of median"
+    },
+    "p75_sum": {
+      "value": 1267.96,
+      "formatted": "1,267.96",
+      "label": "sum of p75"
+    },
+    "p75_min": {
+      "value": 25.58,
+      "formatted": "25.58",
+      "label": "min of p75"
+    },
+    "p75_max": {
+      "value": 42.64,
+      "formatted": "42.64",
+      "label": "max of p75"
+    },
+    "p75_median": {
+      "value": 36.665,
+      "formatted": "36.66",
+      "label": "median of p75"
+    },
+    "p90_sum": {
+      "value": 1291.33,
+      "formatted": "1,291.33",
+      "label": "sum of p90"
+    },
+    "p90_min": {
+      "value": 25.64,
+      "formatted": "25.64",
+      "label": "min of p90"
+    },
+    "p90_max": {
+      "value": 43.62,
+      "formatted": "43.62",
+      "label": "max of p90"
+    },
+    "p90_median": {
+      "value": 37.055,
+      "formatted": "37.05",
+      "label": "median of p90"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

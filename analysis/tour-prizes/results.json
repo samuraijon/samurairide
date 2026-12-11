@@ -17,10 +17,112 @@
   "editorial_data": "no",
   "headline": {
     "label": "total eur",
-    "value": 2305250,
-    "column": "total_eur",
-    "agg": "coverage",
+    "value": 2305250.0,
+    "column": "eur",
+    "agg": "sum",
     "formatted": "2,305,250"
+  },
+  "figures": {
+    "n": {
+      "value": 8,
+      "formatted": "8",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 2305250.0,
+      "formatted": "2,305,250",
+      "label": "total eur"
+    },
+    "table_rows": {
+      "value": 8,
+      "formatted": "8",
+      "label": "table rows"
+    },
+    "rank_sum": {
+      "value": 36.0,
+      "formatted": "36",
+      "label": "sum of rank"
+    },
+    "rank_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of rank"
+    },
+    "rank_max": {
+      "value": 8.0,
+      "formatted": "8",
+      "label": "max of rank"
+    },
+    "rank_median": {
+      "value": 4.5,
+      "formatted": "4.5",
+      "label": "median of rank"
+    },
+    "eur_sum": {
+      "value": 2305250.0,
+      "formatted": "2,305,250",
+      "label": "sum of eur"
+    },
+    "eur_min": {
+      "value": 24000.0,
+      "formatted": "24,000",
+      "label": "min of eur"
+    },
+    "eur_max": {
+      "value": 1138800.0,
+      "formatted": "1,138,800",
+      "label": "max of eur"
+    },
+    "eur_median": {
+      "value": 118750.0,
+      "formatted": "118,750",
+      "label": "median of eur"
+    },
+    "share_sum": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "sum of share"
+    },
+    "share_min": {
+      "value": 1.04,
+      "formatted": "1.04",
+      "label": "min of share"
+    },
+    "share_max": {
+      "value": 49.4,
+      "formatted": "49.4",
+      "label": "max of share"
+    },
+    "share_median": {
+      "value": 5.15,
+      "formatted": "5.15",
+      "label": "median of share"
+    },
+    "coverage_total_eur": {
+      "value": 2305250,
+      "formatted": "2,305,250",
+      "label": "total eur"
+    },
+    "coverage_sum_of_lines": {
+      "value": 2305250,
+      "formatted": "2,305,250",
+      "label": "sum of lines"
+    },
+    "coverage_tax_eur": {
+      "value": 272481,
+      "formatted": "272,481",
+      "label": "tax eur"
+    },
+    "coverage_grand_total_eur": {
+      "value": 2577731,
+      "formatted": "2,577,731",
+      "label": "grand total eur"
+    },
+    "coverage_pdf_pages": {
+      "value": 30,
+      "formatted": "30",
+      "label": "pdf pages"
+    }
   },
   "small_n": true,
   "small_n_note": "Census of the 8 prize lines printed in the 2025 Tour regulation. Complete for that document.",

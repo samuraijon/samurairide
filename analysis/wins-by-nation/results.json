@@ -22,6 +22,123 @@
     "agg": "n",
     "formatted": "9,745"
   },
+  "figures": {
+    "n": {
+      "value": 9745,
+      "formatted": "9,745",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 9745,
+      "formatted": "9,745",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 119,
+      "formatted": "119",
+      "label": "table rows"
+    },
+    "rank_sum": {
+      "value": 7140.0,
+      "formatted": "7,140",
+      "label": "sum of rank"
+    },
+    "rank_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of rank"
+    },
+    "rank_max": {
+      "value": 119.0,
+      "formatted": "119",
+      "label": "max of rank"
+    },
+    "rank_median": {
+      "value": 60.0,
+      "formatted": "60",
+      "label": "median of rank"
+    },
+    "wins_sum": {
+      "value": 9745.0,
+      "formatted": "9,745",
+      "label": "sum of wins"
+    },
+    "wins_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of wins"
+    },
+    "wins_max": {
+      "value": 829.0,
+      "formatted": "829",
+      "label": "max of wins"
+    },
+    "wins_median": {
+      "value": 43.0,
+      "formatted": "43",
+      "label": "median of wins"
+    },
+    "share_pct_sum": {
+      "value": 99.97,
+      "formatted": "99.97",
+      "label": "sum of share_pct"
+    },
+    "share_pct_min": {
+      "value": 0.01,
+      "formatted": "0.01",
+      "label": "min of share_pct"
+    },
+    "share_pct_max": {
+      "value": 8.51,
+      "formatted": "8.51",
+      "label": "max of share_pct"
+    },
+    "share_pct_median": {
+      "value": 0.44,
+      "formatted": "0.44",
+      "label": "median of share_pct"
+    },
+    "cum_share_pct_sum": {
+      "value": 9902.01,
+      "formatted": "9,902.01",
+      "label": "sum of cum_share_pct"
+    },
+    "cum_share_pct_min": {
+      "value": 8.51,
+      "formatted": "8.51",
+      "label": "min of cum_share_pct"
+    },
+    "cum_share_pct_max": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "max of cum_share_pct"
+    },
+    "cum_share_pct_median": {
+      "value": 91.53,
+      "formatted": "91.53",
+      "label": "median of cum_share_pct"
+    },
+    "coverage_race_years": {
+      "value": 9749,
+      "formatted": "9,749",
+      "label": "race years"
+    },
+    "coverage_with_country": {
+      "value": 9745,
+      "formatted": "9,745",
+      "label": "with country"
+    },
+    "coverage_without_country": {
+      "value": 4,
+      "formatted": "4",
+      "label": "without country"
+    },
+    "coverage_countries": {
+      "value": 119,
+      "formatted": "119",
+      "label": "countries"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

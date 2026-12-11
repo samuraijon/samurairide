@@ -22,6 +22,133 @@
     "agg": "n",
     "formatted": "8,094"
   },
+  "figures": {
+    "n": {
+      "value": 8094,
+      "formatted": "8,094",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 8094,
+      "formatted": "8,094",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 7,
+      "formatted": "7",
+      "label": "table rows"
+    },
+    "season_sum": {
+      "value": 14140.0,
+      "formatted": "14,140",
+      "label": "sum of season"
+    },
+    "season_min": {
+      "value": 2017.0,
+      "formatted": "2,017",
+      "label": "min of season"
+    },
+    "season_max": {
+      "value": 2023.0,
+      "formatted": "2,023",
+      "label": "max of season"
+    },
+    "season_median": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "median of season"
+    },
+    "one_day_sum": {
+      "value": 2500.0,
+      "formatted": "2,500",
+      "label": "sum of one_day"
+    },
+    "one_day_min": {
+      "value": 208.0,
+      "formatted": "208",
+      "label": "min of one_day"
+    },
+    "one_day_max": {
+      "value": 530.0,
+      "formatted": "530",
+      "label": "max of one_day"
+    },
+    "one_day_median": {
+      "value": 379.0,
+      "formatted": "379",
+      "label": "median of one_day"
+    },
+    "stage_race_sum": {
+      "value": 5594.0,
+      "formatted": "5,594",
+      "label": "sum of stage_race"
+    },
+    "stage_race_min": {
+      "value": 416.0,
+      "formatted": "416",
+      "label": "min of stage_race"
+    },
+    "stage_race_max": {
+      "value": 1093.0,
+      "formatted": "1,093",
+      "label": "max of stage_race"
+    },
+    "stage_race_median": {
+      "value": 863.0,
+      "formatted": "863",
+      "label": "median of stage_race"
+    },
+    "total_sum": {
+      "value": 8094.0,
+      "formatted": "8,094",
+      "label": "sum of total"
+    },
+    "total_min": {
+      "value": 624.0,
+      "formatted": "624",
+      "label": "min of total"
+    },
+    "total_max": {
+      "value": 1623.0,
+      "formatted": "1,623",
+      "label": "max of total"
+    },
+    "total_median": {
+      "value": 1242.0,
+      "formatted": "1,242",
+      "label": "median of total"
+    },
+    "stage_share_pct_sum": {
+      "value": 482.5,
+      "formatted": "482.5",
+      "label": "sum of stage_share_pct"
+    },
+    "stage_share_pct_min": {
+      "value": 66.7,
+      "formatted": "66.7",
+      "label": "min of stage_share_pct"
+    },
+    "stage_share_pct_max": {
+      "value": 72.4,
+      "formatted": "72.4",
+      "label": "max of stage_share_pct"
+    },
+    "stage_share_pct_median": {
+      "value": 69.5,
+      "formatted": "69.5",
+      "label": "median of stage_share_pct"
+    },
+    "coverage_editions": {
+      "value": 8094,
+      "formatted": "8,094",
+      "label": "editions"
+    },
+    "coverage_seasons": {
+      "value": 7,
+      "formatted": "7",
+      "label": "seasons"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

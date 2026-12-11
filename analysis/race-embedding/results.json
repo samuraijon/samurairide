@@ -23,6 +23,123 @@
     "agg": "n",
     "formatted": "621"
   },
+  "figures": {
+    "n": {
+      "value": 621,
+      "formatted": "621",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 621,
+      "formatted": "621",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 8092,
+      "formatted": "8,092",
+      "label": "table rows"
+    },
+    "pc1_sum": {
+      "value": 0.0003,
+      "formatted": "0",
+      "label": "sum of pc1"
+    },
+    "pc1_min": {
+      "value": -2.5564,
+      "formatted": "-2.56",
+      "label": "min of pc1"
+    },
+    "pc1_max": {
+      "value": 3.3007,
+      "formatted": "3.3",
+      "label": "max of pc1"
+    },
+    "pc1_median": {
+      "value": 0.02025,
+      "formatted": "0.02",
+      "label": "median of pc1"
+    },
+    "pc2_sum": {
+      "value": 0.0036,
+      "formatted": "0",
+      "label": "sum of pc2"
+    },
+    "pc2_min": {
+      "value": -2.9693,
+      "formatted": "-2.97",
+      "label": "min of pc2"
+    },
+    "pc2_max": {
+      "value": 3.3714,
+      "formatted": "3.37",
+      "label": "max of pc2"
+    },
+    "pc2_median": {
+      "value": 0.00475,
+      "formatted": "0",
+      "label": "median of pc2"
+    },
+    "pc3_sum": {
+      "value": -0.0034,
+      "formatted": "-0",
+      "label": "sum of pc3"
+    },
+    "pc3_min": {
+      "value": -3.1551,
+      "formatted": "-3.16",
+      "label": "min of pc3"
+    },
+    "pc3_max": {
+      "value": 4.1356,
+      "formatted": "4.14",
+      "label": "max of pc3"
+    },
+    "pc3_median": {
+      "value": 0.06305,
+      "formatted": "0.06",
+      "label": "median of pc3"
+    },
+    "pc4_sum": {
+      "value": 0.0009,
+      "formatted": "0",
+      "label": "sum of pc4"
+    },
+    "pc4_min": {
+      "value": -3.9824,
+      "formatted": "-3.98",
+      "label": "min of pc4"
+    },
+    "pc4_max": {
+      "value": 3.8361,
+      "formatted": "3.84",
+      "label": "max of pc4"
+    },
+    "pc4_median": {
+      "value": 0.02135,
+      "formatted": "0.02",
+      "label": "median of pc4"
+    },
+    "cluster_sum": {
+      "value": 25727.0,
+      "formatted": "25,727",
+      "label": "sum of cluster"
+    },
+    "cluster_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of cluster"
+    },
+    "cluster_max": {
+      "value": 5.0,
+      "formatted": "5",
+      "label": "max of cluster"
+    },
+    "cluster_median": {
+      "value": 3.0,
+      "formatted": "3",
+      "label": "median of cluster"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

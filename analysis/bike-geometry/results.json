@@ -22,6 +22,153 @@
     "agg": "n",
     "formatted": "127,979"
   },
+  "figures": {
+    "n": {
+      "value": 127979,
+      "formatted": "127,979",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 127979,
+      "formatted": "127,979",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 338,
+      "formatted": "338",
+      "label": "table rows"
+    },
+    "reach_bin_mm_sum": {
+      "value": 135380.0,
+      "formatted": "135,380",
+      "label": "sum of reach_bin_mm"
+    },
+    "reach_bin_mm_min": {
+      "value": 340.0,
+      "formatted": "340",
+      "label": "min of reach_bin_mm"
+    },
+    "reach_bin_mm_max": {
+      "value": 460.0,
+      "formatted": "460",
+      "label": "max of reach_bin_mm"
+    },
+    "reach_bin_mm_median": {
+      "value": 400.0,
+      "formatted": "400",
+      "label": "median of reach_bin_mm"
+    },
+    "stack_bin_mm_sum": {
+      "value": 195020.0,
+      "formatted": "195,020",
+      "label": "sum of stack_bin_mm"
+    },
+    "stack_bin_mm_min": {
+      "value": 480.0,
+      "formatted": "480",
+      "label": "min of stack_bin_mm"
+    },
+    "stack_bin_mm_max": {
+      "value": 700.0,
+      "formatted": "700",
+      "label": "max of stack_bin_mm"
+    },
+    "stack_bin_mm_median": {
+      "value": 580.0,
+      "formatted": "580",
+      "label": "median of stack_bin_mm"
+    },
+    "size_rows_sum": {
+      "value": 117176.0,
+      "formatted": "117,176",
+      "label": "sum of size_rows"
+    },
+    "size_rows_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of size_rows"
+    },
+    "size_rows_max": {
+      "value": 4504.0,
+      "formatted": "4,504",
+      "label": "max of size_rows"
+    },
+    "size_rows_median": {
+      "value": 37.5,
+      "formatted": "37.5",
+      "label": "median of size_rows"
+    },
+    "models_sum": {
+      "value": 109540.0,
+      "formatted": "109,540",
+      "label": "sum of models"
+    },
+    "models_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of models"
+    },
+    "models_max": {
+      "value": 4187.0,
+      "formatted": "4,187",
+      "label": "max of models"
+    },
+    "models_median": {
+      "value": 36.0,
+      "formatted": "36",
+      "label": "median of models"
+    },
+    "coverage_files": {
+      "value": 80413,
+      "formatted": "80,413",
+      "label": "files"
+    },
+    "coverage_pedal_models": {
+      "value": 62075,
+      "formatted": "62,075",
+      "label": "pedal models"
+    },
+    "coverage_size_rows_with_stack_and_reach": {
+      "value": 127979,
+      "formatted": "127,979",
+      "label": "size rows with stack and reach"
+    },
+    "coverage_binned_size_rows": {
+      "value": 117176,
+      "formatted": "117,176",
+      "label": "binned size rows"
+    },
+    "coverage_outside_bin_range": {
+      "value": 10803,
+      "formatted": "10,803",
+      "label": "outside bin range"
+    },
+    "coverage_sizes_without_stack_or_reach": {
+      "value": 75687,
+      "formatted": "75,687",
+      "label": "sizes without stack or reach"
+    },
+    "coverage_e_bikes_excluded": {
+      "value": 13907,
+      "formatted": "13,907",
+      "label": "e bikes excluded"
+    },
+    "coverage_models_without_mapped_category": {
+      "value": 133,
+      "formatted": "133",
+      "label": "models without mapped category"
+    },
+    "coverage_categories": {
+      "value": 6,
+      "formatted": "6",
+      "label": "categories"
+    },
+    "coverage_bins": {
+      "value": 338,
+      "formatted": "338",
+      "label": "bins"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

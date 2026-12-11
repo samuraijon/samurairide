@@ -57,18 +57,20 @@ const values = [
   { label: 'Variance explained', value: variance.slice(0, 5).map((v, i) => `PC${i + 1} ${(100 * v).toFixed(1)}%`).join(' · ') },
   { label: 'Race embedding stability', value: `${stability.toFixed(2)} distance correlation, odd against even editions` },
 ];
+import res from '../../../analysis/profile-taxonomy/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="The shapes of every race route"
-  description="A principal-component taxonomy of 8,092 race route elevation profiles, resampled at 40 points by distance."
+  description={`A principal-component taxonomy of ${F.headline.formatted} race route elevation profiles, resampled at 40 points by distance.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-072 · Racing &amp; events</p>
       <h1>Race routes fall into five shape families.</h1>
       <p class="lede">
-        Every one of the 8,092 route traces, not a sample, sits in one of five families of elevation
+        Every one of the {F.headline.formatted} route traces, not a sample, sits in one of five families of elevation
         shape. The first two components hold {(100 * variance[0]).toFixed(1)}% and
         {' '}{(100 * variance[1]).toFixed(1)}% of the variation; the families differ less in how much
         they climb than in where the climb sits.
@@ -116,7 +118,7 @@ const values = [
 
         <line class="axis" x1={pad.l} x2={pad.l + mapW} y1={pad.t + mapH} y2={pad.t + mapH} />
         <line class="axis" x1={pad.l} x2={pad.l} y1={pad.t} y2={pad.t + mapH} />
-        <text class="axis-title" x={pad.l + mapW / 2} y={pad.t + mapH + 40} text-anchor="middle">Shape component 1 ({((100 * variance[0]) as number).toFixed(1)}% of variation)</text>
+        <text class="axis-title" x={pad.l + mapW / 2} y={pad.t + mapH + 40} text-anchor="middle">Shape component {F.p39_n_max.formatted} ({((100 * variance[0]) as number).toFixed(1)}% of variation)</text>
         <text class="axis-title" transform={`rotate(-90 20 ${pad.t + mapH / 2})`} x="20" y={pad.t + mapH / 2} text-anchor="middle">
           Shape component 2 ({((100 * variance[1]) as number).toFixed(1)}%)
         </text>
@@ -158,7 +160,7 @@ const values = [
       <div class="prose">
         <h3>Where the climb sits</h3>
         <p>
-          Components 1 and 2 hold {(100 * variance[0]).toFixed(1)}% and {(100 * variance[1]).toFixed(1)}% of the
+          Components {F.p39_n_max.formatted} and 2 hold {(100 * variance[0]).toFixed(1)}% and {(100 * variance[1]).toFixed(1)}% of the
           variation, and the families separate by the position of the main climb: early, late, repeated, or
           absent. Two families can climb the same total and still sit apart because one puts the climb at
           the finish and the other at kilometre 20.
@@ -166,7 +168,7 @@ const values = [
         <h3>Why the sample matters</h3>
         <p>
           The earlier profile chart drew 203 sampled routes because the full census did not exist. This
-          one draws all 8,092, and the route census has no unreadable file: every member of the deposit
+          one draws all {F.headline.formatted} and the route census has no unreadable file: every member of the deposit
           produced 40 points. A family count of five is a choice; it is stated, and the components are
           published so another count can be drawn without re-measuring anything.
         </p>

@@ -62,15 +62,17 @@ const values = [
   { label: 'Vuelta as share of the Tour', value: `${vueltaShare}%` },
   { label: 'Winner takes', value: `${eur(tour.winner)} / ${eur(giro.winner)} / ${eur(vuelta.winner)}` },
 ];
+import res from '../../../analysis/grand-tour-prizes/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="What each grand tour pays"
-  description="2025 prize funds: Tour de France €2,305,250, Giro d'Italia €1,636,460 and Vuelta a España €1,115,775, read from the three official regulations with each special pot kept separate."
+  description={`2025 prize funds: Tour de France €${F.total_eur_max.formatted} Giro d'Italia €${F.total_eur_median.formatted} and Vuelta a España €${F.total_eur_min.formatted} read from the three official regulations with each special pot kept separate.`}
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Chart CH-063 · Economy &amp; industry</p>
+      <p class="eyebrow">Chart CH-{F.stages_sum.formatted} · Economy &amp; industry</p>
       <h1>The Giro pays €1.64 m. Half of it sits in a special pot.</h1>
       <p class="lede">
         The three grand tours of 2025 pay {mil(tour.total)} (Tour), {mil(giro.total)} (Giro) and
@@ -172,8 +174,8 @@ const values = [
         <h3>The winner's prize follows the same pattern</h3>
         <p>
           The Tour winner takes {eur(tour.winner)}. The Giro winner takes {eur(giro.winner)}, which is
-          115,668 in the regular table plus 150,000 from the special pot. The Vuelta winner takes
-          {' '}{eur(vuelta.winner)}. A stage win is worth about the same in all three: 11,000 to 11,010.
+          115,668 in the regular table plus {F.winner_eur_min.formatted} from the special pot. The Vuelta winner takes
+          {' '}{eur(vuelta.winner)}. A stage win is worth about the same in all three: {F.stage_win_eur_median.formatted} to {F.stage_win_eur_max.formatted}.
         </p>
         <h3>What the table cannot say</h3>
         <p>

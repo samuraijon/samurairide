@@ -61,11 +61,13 @@ const values = [
   { label: 'Stage race share, 2023', value: `${last.stageShare.toFixed(1)}%` },
   { label: 'Seasons held', value: `${rows.length} (2017–2023)` },
 ];
+import res from '../../../analysis/race-days/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="How many race editions a season holds"
-  description="The race corpus lists 8,094 editions from 2017 to 2023, and 69.1% of them are stage races. A count of editions, not race days."
+  description={`The race corpus lists ${F.headline.formatted} editions from 2017 to 2023, and 69.1% of them are stage races. A count of editions, not race days.`}
 >
   <div class="wrap">
     <header class="page-head">

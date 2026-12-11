@@ -44,11 +44,13 @@ const values = [
   { label: 'Routes above 8%', value: `${(stats.share_over_8 * 100).toFixed(1)}% of ${n}` },
   { label: 'Steepest route', value: `${steepest.route_id} · ${steepest.steepest_km_grade_pct}% at km ${steepest.steepest_km_at_km}` },
 ];
+import res from '../../../analysis/route-steepest/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="What is the steepest kilometre on a race route?"
-  description="The steepest one-kilometre window on 201 sampled professional race routes, as a gradient, with the distribution and the outliers named."
+  description={`The steepest one-kilometre window on ${F.headline.formatted} sampled professional race routes, as a gradient, with the distribution and the outliers named.`}
 >
   <div class="wrap">
     <header class="page-head">

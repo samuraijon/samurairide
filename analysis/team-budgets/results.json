@@ -22,6 +22,223 @@
     "agg": "n",
     "formatted": "4"
   },
+  "figures": {
+    "n": {
+      "value": 4,
+      "formatted": "4",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 4,
+      "formatted": "4",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 4,
+      "formatted": "4",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 8094.0,
+      "formatted": "8,094",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2022.0,
+      "formatted": "2,022",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2025.0,
+      "formatted": "2,025",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2023.5,
+      "formatted": "2,023.5",
+      "label": "median of year"
+    },
+    "turnover_eur_sum": {
+      "value": 33930964.15,
+      "formatted": "33,930,964.15",
+      "label": "sum of turnover_eur"
+    },
+    "turnover_eur_min": {
+      "value": 16750690.64,
+      "formatted": "16,750,690.64",
+      "label": "min of turnover_eur"
+    },
+    "turnover_eur_max": {
+      "value": 17180273.51,
+      "formatted": "17,180,273.51",
+      "label": "max of turnover_eur"
+    },
+    "turnover_eur_median": {
+      "value": 16965482.075,
+      "formatted": "16,965,482.07",
+      "label": "median of turnover_eur"
+    },
+    "operating_income_eur_sum": {
+      "value": 40135074.67,
+      "formatted": "40,135,074.67",
+      "label": "sum of operating_income_eur"
+    },
+    "operating_income_eur_min": {
+      "value": 19245333.67,
+      "formatted": "19,245,333.67",
+      "label": "min of operating_income_eur"
+    },
+    "operating_income_eur_max": {
+      "value": 20889741.0,
+      "formatted": "20,889,741",
+      "label": "max of operating_income_eur"
+    },
+    "operating_income_eur_median": {
+      "value": 20067537.335,
+      "formatted": "20,067,537.34",
+      "label": "median of operating_income_eur"
+    },
+    "operating_charges_eur_sum": {
+      "value": 39994247.44,
+      "formatted": "39,994,247.44",
+      "label": "sum of operating_charges_eur"
+    },
+    "operating_charges_eur_min": {
+      "value": 19247699.11,
+      "formatted": "19,247,699.11",
+      "label": "min of operating_charges_eur"
+    },
+    "operating_charges_eur_max": {
+      "value": 20746548.33,
+      "formatted": "20,746,548.33",
+      "label": "max of operating_charges_eur"
+    },
+    "operating_charges_eur_median": {
+      "value": 19997123.72,
+      "formatted": "19,997,123.72",
+      "label": "median of operating_charges_eur"
+    },
+    "staff_costs_eur_sum": {
+      "value": 33821481.5,
+      "formatted": "33,821,481.5",
+      "label": "sum of staff_costs_eur"
+    },
+    "staff_costs_eur_min": {
+      "value": 7815428.64,
+      "formatted": "7,815,428.64",
+      "label": "min of staff_costs_eur"
+    },
+    "staff_costs_eur_max": {
+      "value": 8762534.1,
+      "formatted": "8,762,534.1",
+      "label": "max of staff_costs_eur"
+    },
+    "staff_costs_eur_median": {
+      "value": 8621759.38,
+      "formatted": "8,621,759.38",
+      "label": "median of staff_costs_eur"
+    },
+    "wages_eur_sum": {
+      "value": 33519307.88,
+      "formatted": "33,519,307.88",
+      "label": "sum of wages_eur"
+    },
+    "wages_eur_min": {
+      "value": 7801723.94,
+      "formatted": "7,801,723.94",
+      "label": "min of wages_eur"
+    },
+    "wages_eur_max": {
+      "value": 8696810.68,
+      "formatted": "8,696,810.68",
+      "label": "max of wages_eur"
+    },
+    "wages_eur_median": {
+      "value": 8510386.63,
+      "formatted": "8,510,386.63",
+      "label": "median of wages_eur"
+    },
+    "social_contributions_eur_sum": {
+      "value": 302173.62,
+      "formatted": "302,173.62",
+      "label": "sum of social_contributions_eur"
+    },
+    "social_contributions_eur_min": {
+      "value": 13704.7,
+      "formatted": "13,704.7",
+      "label": "min of social_contributions_eur"
+    },
+    "social_contributions_eur_max": {
+      "value": 131188.31,
+      "formatted": "131,188.31",
+      "label": "max of social_contributions_eur"
+    },
+    "social_contributions_eur_median": {
+      "value": 78640.305,
+      "formatted": "78,640.3",
+      "label": "median of social_contributions_eur"
+    },
+    "fte_sum": {
+      "value": 162.1,
+      "formatted": "162.1",
+      "label": "sum of fte"
+    },
+    "fte_min": {
+      "value": 36.3,
+      "formatted": "36.3",
+      "label": "min of fte"
+    },
+    "fte_max": {
+      "value": 45.8,
+      "formatted": "45.8",
+      "label": "max of fte"
+    },
+    "fte_median": {
+      "value": 40.0,
+      "formatted": "40",
+      "label": "median of fte"
+    },
+    "staff_cost_per_fte_eur_sum": {
+      "value": 841190.56,
+      "formatted": "841,190.56",
+      "label": "sum of staff_cost_per_fte_eur"
+    },
+    "staff_cost_per_fte_eur_min": {
+      "value": 185833.51,
+      "formatted": "185,833.51",
+      "label": "min of staff_cost_per_fte_eur"
+    },
+    "staff_cost_per_fte_eur_max": {
+      "value": 241392.12,
+      "formatted": "241,392.12",
+      "label": "max of staff_cost_per_fte_eur"
+    },
+    "staff_cost_per_fte_eur_median": {
+      "value": 206982.465,
+      "formatted": "206,982.46",
+      "label": "median of staff_cost_per_fte_eur"
+    },
+    "result_eur_sum": {
+      "value": -346923.75,
+      "formatted": "-346,923.75",
+      "label": "sum of result_eur"
+    },
+    "result_eur_min": {
+      "value": -206592.31,
+      "formatted": "-206,592.31",
+      "label": "min of result_eur"
+    },
+    "result_eur_max": {
+      "value": 4325.04,
+      "formatted": "4,325.04",
+      "label": "max of result_eur"
+    },
+    "result_eur_median": {
+      "value": -72328.24,
+      "formatted": "-72,328.24",
+      "label": "median of result_eur"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of the 4 filed team accounts used. Complete for those filings; one team is not the peloton.",
   "table": {

@@ -57,11 +57,13 @@ const values = [
   { label: 'Countries with 50 or more riders', value: `${held.length} of ${all.length} charted` },
   { label: 'World total of ranked riders, 2019', value: worldRiders.toLocaleString('en-GB') },
 ];
+import res from '../../../analysis/riders-per-million/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="How many road riders each country has"
-  description="Road riders with a ranked finish in 2019, per million people: Luxembourg 144, Belgium 71, Estonia 66. UCI results and World Bank population."
+  description={`Road riders with a ranked finish in 2019, per million people: Luxembourg 144, Belgium 71, Estonia ${F.headline.formatted}. UCI results and World Bank population.`}
 >
   <div class="wrap">
     <header class="page-head">

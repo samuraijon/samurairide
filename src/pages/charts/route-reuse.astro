@@ -70,11 +70,13 @@ const values = groups.flatMap((g, gi) =>
     value: `${counts[gi][bi].toLocaleString('en-GB')} of ${g.rows.length.toLocaleString('en-GB')} pairs (${pct(counts[gi][bi], g.rows.length)}%)`,
   })),
 );
+import res from '../../../analysis/route-reuse/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Does a race reuse its route?"
-  description="Route overlap between consecutive editions of the same race, 2017–2023: one-day races keep a median 54% of their route, stage races keep 0%."
+  description={`Route overlap between consecutive editions of the same race, 2017–2023: one-day races keep a median 54% of their route, stage races keep ${F.stage_min.formatted}%.`}
 >
   <div class="wrap">
     <header class="page-head">

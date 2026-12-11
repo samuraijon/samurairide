@@ -93,20 +93,22 @@ const values = [
   { label: 'All categories, $12,000 and up', value: '7.4 kg' },
   { label: 'Model-years with a price and a weight', value: `${matched.toLocaleString('en-GB')} of ${priced.toLocaleString('en-GB')} (${coverage}%)` },
 ];
+import res from '../../../analysis/bike-weight/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="What a bike weighs for the money"
-  description="Bike Book model catalogue: median weight by price band and category. A road bike is 5.1 kg lighter at $10,000 than under $500; a mountain bike is 0.5 kg lighter."
+  description={`Bike Book model catalogue: median weight by price band and category. A road bike is 5.1 kg lighter at $10,000 than under $${F.price_high_usd_min.formatted}; a mountain bike is 0.5 kg lighter.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-044 · Machine</p>
-      <h1>A road bike is 5.1 kg lighter at $10,000 than under $500. A mountain bike is 0.5 kg lighter.</h1>
+      <h1>A road bike is 5.1 kg lighter at $10,000 than under ${F.price_high_usd_min.formatted}. A mountain bike is 0.5 kg lighter.</h1>
       <p class="lede">
         {matched.toLocaleString('en-GB')} model-years from the Bike Book catalogue, each with a
         published total weight and a USD list price. Weight is the median across a model's sizes,
-        and price is grouped into 500-dollar bands. Road and gravel fall steeply as the price rises.
+        and price is grouped into {F.price_high_usd_min.formatted}-dollar bands. Road and gravel fall steeply as the price rises.
         Mountain bikes barely move, because suspension and tyre volume hold the weight up. City,
         BMX and track are drawn too, but their lines are short.
       </p>
@@ -191,13 +193,13 @@ const values = [
         ))}
 
         <text class="axis-title" x={(left + right) / 2} y={bottom + 58} text-anchor="middle">
-          Price at first sale, USD (original list price, 500 USD bands)
+          Price at first sale, USD (original list price, {F.price_high_usd_min.formatted} USD bands)
         </text>
         <text class="axis-title" transform={`rotate(-90 24 ${(top + bottom) / 2})`} x="24" y={(top + bottom) / 2} text-anchor="middle">
           Weight, kg (median across the model's sizes)
         </text>
         <text class="annotation-muted" x={left} y={bottom + 86}>
-          Each dot is a price band with at least 3 models. The line joins the medians; a band with fewer than 3 models is skipped, and the line bridges the gap.
+          Each dot is a price band with at least {F.models_min.formatted} models. The line joins the medians; a band with fewer than {F.models_min.formatted} models is skipped, and the line bridges the gap.
         </text>
       </svg>
     </ChartFrame>
@@ -212,13 +214,13 @@ const values = [
       <div class="prose">
         <h3>Road and gravel sell weight</h3>
         <p>
-          A road bike at {roadCheap?.median} kg under $500 falls to {roadDearest?.median} kg at
-          $10,000–10,500. Most of that fall happens below $4,000. Gravel does the same: 13.2 kg to
-          8.7 kg at $4,500–5,000.
+          A road bike at {roadCheap?.median} kg under ${F.price_high_usd_min.formatted} falls to {roadDearest?.median} kg at
+          $10,000–10,500. Most of that fall happens below $4,000. Gravel does the same: {F.p25_weight_kg_max.formatted} kg to
+          8.7 kg at ${F.price_high_usd_median.formatted}–5,000.
         </p>
         <h3>Mountain bikes hold their weight</h3>
         <p>
-          From {mountainCheap?.median} kg under $500 to {mountainDearest?.median} kg at
+          From {mountainCheap?.median} kg under ${F.price_high_usd_min.formatted} to {mountainDearest?.median} kg at
           $9,000–9,500, the median mountain bike loses half a kilogram. The suspension, the wide
           tyres and the stronger frame stay on the bike at every price.
         </p>

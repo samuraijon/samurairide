@@ -24,6 +24,103 @@
     "agg": "n",
     "formatted": "285"
   },
+  "figures": {
+    "n": {
+      "value": 285,
+      "formatted": "285",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 285,
+      "formatted": "285",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 188,
+      "formatted": "188",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 371538.0,
+      "formatted": "371,538",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 1909.0,
+      "formatted": "1,909",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2025.0,
+      "formatted": "2,025",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 1978.5,
+      "formatted": "1,978.5",
+      "label": "median of year"
+    },
+    "distance_km_sum": {
+      "value": 653627.6,
+      "formatted": "653,627.6",
+      "label": "sum of distance_km"
+    },
+    "distance_km_min": {
+      "value": 2439.6,
+      "formatted": "2,439.6",
+      "label": "min of distance_km"
+    },
+    "distance_km_max": {
+      "value": 4409.0,
+      "formatted": "4,409",
+      "label": "max of distance_km"
+    },
+    "distance_km_median": {
+      "value": 3456.25,
+      "formatted": "3,456.25",
+      "label": "median of distance_km"
+    },
+    "time_h_sum": {
+      "value": 18685.3667,
+      "formatted": "18,685.37",
+      "label": "sum of time_h"
+    },
+    "time_h_min": {
+      "value": 64.7722,
+      "formatted": "64.77",
+      "label": "min of time_h"
+    },
+    "time_h_max": {
+      "value": 168.7572,
+      "formatted": "168.76",
+      "label": "max of time_h"
+    },
+    "time_h_median": {
+      "value": 95.23,
+      "formatted": "95.23",
+      "label": "median of time_h"
+    },
+    "speed_kmh_sum": {
+      "value": 6702.973,
+      "formatted": "6,702.97",
+      "label": "sum of speed_kmh"
+    },
+    "speed_kmh_min": {
+      "value": 21.676,
+      "formatted": "21.68",
+      "label": "min of speed_kmh"
+    },
+    "speed_kmh_max": {
+      "value": 42.598,
+      "formatted": "42.6",
+      "label": "max of speed_kmh"
+    },
+    "speed_kmh_median": {
+      "value": 36.856,
+      "formatted": "36.86",
+      "label": "median of speed_kmh"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

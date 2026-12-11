@@ -22,6 +22,233 @@
     "agg": "n",
     "formatted": "3,332,678"
   },
+  "figures": {
+    "n": {
+      "value": 3332678,
+      "formatted": "3,332,678",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 3332678,
+      "formatted": "3,332,678",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 11,
+      "formatted": "11",
+      "label": "table rows"
+    },
+    "season_sum": {
+      "value": 22165.0,
+      "formatted": "22,165",
+      "label": "sum of season"
+    },
+    "season_min": {
+      "value": 2010.0,
+      "formatted": "2,010",
+      "label": "min of season"
+    },
+    "season_max": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "max of season"
+    },
+    "season_median": {
+      "value": 2015.0,
+      "formatted": "2,015",
+      "label": "median of season"
+    },
+    "ranked_rows_sum": {
+      "value": 3335363.0,
+      "formatted": "3,335,363",
+      "label": "sum of ranked_rows"
+    },
+    "ranked_rows_min": {
+      "value": 157391.0,
+      "formatted": "157,391",
+      "label": "min of ranked_rows"
+    },
+    "ranked_rows_max": {
+      "value": 388771.0,
+      "formatted": "388,771",
+      "label": "max of ranked_rows"
+    },
+    "ranked_rows_median": {
+      "value": 296908.0,
+      "formatted": "296,908",
+      "label": "median of ranked_rows"
+    },
+    "ages_used_sum": {
+      "value": 3332678.0,
+      "formatted": "3,332,678",
+      "label": "sum of ages_used"
+    },
+    "ages_used_min": {
+      "value": 157315.0,
+      "formatted": "157,315",
+      "label": "min of ages_used"
+    },
+    "ages_used_max": {
+      "value": 388464.0,
+      "formatted": "388,464",
+      "label": "max of ages_used"
+    },
+    "ages_used_median": {
+      "value": 296852.0,
+      "formatted": "296,852",
+      "label": "median of ages_used"
+    },
+    "ages_excluded_sum": {
+      "value": 2685.0,
+      "formatted": "2,685",
+      "label": "sum of ages_excluded"
+    },
+    "ages_excluded_min": {
+      "value": 22.0,
+      "formatted": "22",
+      "label": "min of ages_excluded"
+    },
+    "ages_excluded_max": {
+      "value": 929.0,
+      "formatted": "929",
+      "label": "max of ages_excluded"
+    },
+    "ages_excluded_median": {
+      "value": 95.0,
+      "formatted": "95",
+      "label": "median of ages_excluded"
+    },
+    "coverage_pct_sum": {
+      "value": 1099.4,
+      "formatted": "1,099.4",
+      "label": "sum of coverage_pct"
+    },
+    "coverage_pct_min": {
+      "value": 99.8,
+      "formatted": "99.8",
+      "label": "min of coverage_pct"
+    },
+    "coverage_pct_max": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "max of coverage_pct"
+    },
+    "coverage_pct_median": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "median of coverage_pct"
+    },
+    "median_age_sum": {
+      "value": 272.0,
+      "formatted": "272",
+      "label": "sum of median_age"
+    },
+    "median_age_min": {
+      "value": 24.0,
+      "formatted": "24",
+      "label": "min of median_age"
+    },
+    "median_age_max": {
+      "value": 25.0,
+      "formatted": "25",
+      "label": "max of median_age"
+    },
+    "median_age_median": {
+      "value": 25.0,
+      "formatted": "25",
+      "label": "median of median_age"
+    },
+    "p25_age_sum": {
+      "value": 239.0,
+      "formatted": "239",
+      "label": "sum of p25_age"
+    },
+    "p25_age_min": {
+      "value": 21.0,
+      "formatted": "21",
+      "label": "min of p25_age"
+    },
+    "p25_age_max": {
+      "value": 22.0,
+      "formatted": "22",
+      "label": "max of p25_age"
+    },
+    "p25_age_median": {
+      "value": 22.0,
+      "formatted": "22",
+      "label": "median of p25_age"
+    },
+    "p75_age_sum": {
+      "value": 317.0,
+      "formatted": "317",
+      "label": "sum of p75_age"
+    },
+    "p75_age_min": {
+      "value": 28.0,
+      "formatted": "28",
+      "label": "min of p75_age"
+    },
+    "p75_age_max": {
+      "value": 29.0,
+      "formatted": "29",
+      "label": "max of p75_age"
+    },
+    "p75_age_median": {
+      "value": 29.0,
+      "formatted": "29",
+      "label": "median of p75_age"
+    },
+    "mean_age_sum": {
+      "value": 281.23,
+      "formatted": "281.23",
+      "label": "sum of mean_age"
+    },
+    "mean_age_min": {
+      "value": 24.89,
+      "formatted": "24.89",
+      "label": "min of mean_age"
+    },
+    "mean_age_max": {
+      "value": 25.98,
+      "formatted": "25.98",
+      "label": "max of mean_age"
+    },
+    "mean_age_median": {
+      "value": 25.71,
+      "formatted": "25.71",
+      "label": "median of mean_age"
+    },
+    "coverage_rows_read": {
+      "value": 4466832,
+      "formatted": "4,466,832",
+      "label": "rows read"
+    },
+    "coverage_ranked_rows": {
+      "value": 3335389,
+      "formatted": "3,335,389",
+      "label": "ranked rows"
+    },
+    "coverage_ages_used": {
+      "value": 3332678,
+      "formatted": "3,332,678",
+      "label": "ages used"
+    },
+    "coverage_ages_excluded": {
+      "value": 2685,
+      "formatted": "2,685",
+      "label": "ages excluded"
+    },
+    "coverage_line_median_2010": {
+      "value": 25.0,
+      "formatted": "25",
+      "label": "line median 2010"
+    },
+    "coverage_line_median_2020": {
+      "value": 25.0,
+      "formatted": "25",
+      "label": "line median 2020"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

@@ -46,11 +46,13 @@ const values = shown.map((p) => ({
 }));
 
 const median = stats.median_m_per_100km;
+import res from '../../../analysis/route-profiles/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="How much does a race route climb?"
-  description="Elevation profiles for 203 sampled professional race routes: a median of 1,036 m climbed per 100 km, a flattest tenth under 304, and one route in five above 1,500."
+  description={`Elevation profiles for ${F.headline.formatted} sampled professional race routes: a median of ${F.m_per_100km_median.formatted} m climbed per 100 km, a flattest tenth under 304, and one route in five above 1,500.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -91,7 +93,7 @@ const median = stats.median_m_per_100km;
         aria-label={`Twelve elevation profiles from ${n} sampled routes, on a shared 0 to ${yTop} metre scale. The flattest panel climbs ${shown[0].m_per_100km} metres per 100 kilometres and the hilliest ${shown[shown.length - 1].m_per_100km}. The median across all ${n} routes is ${median} metres per 100 kilometres.`}
       >
         <text class="axis-title" x={padL} y={26}>
-          Elevation (m) · shared scale, 0–{yTop.toLocaleString('en-GB')}
+          Elevation (m) · shared scale, {F.m_per_100km_min.formatted}–{yTop.toLocaleString('en-GB')}
         </text>
         <text class="axis-title" x={W - padR} y={26} text-anchor="end">
           Share of route completed · sorted by ascent per 100 km

@@ -26,11 +26,13 @@ const lists = payload.lists as number;
 const values = curve
   .filter((p) => p.pct_pages % 10 === 0)
   .map((p) => ({ label: `Top ${p.pct_pages}% of pages`, value: `${p.share}% of wikitext bytes` }));
+import res from '../../../analysis/wiki-corpus/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="What the Wikipedia cycling corpus is made of"
-  description="The shape of 7,304 English Wikipedia articles in the cycling categories: the top 10% of pages hold 48% of the text, and half the text sits in 11% of the pages."
+  description={`The shape of ${F.headline.formatted} English Wikipedia articles in the cycling categories: the top 10% of pages hold 48% of the text, and half the text sits in 11% of the pages.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -127,7 +129,7 @@ const values = curve
       <div class="prose">
         <h3>Where the text is</h3>
         <p>
-          The largest single category is not racing at all: 414 articles on doping cases hold 6.6 MB,
+          The largest single category is not racing at all: {F.articles_max.formatted} articles on doping cases hold 6.6 MB,
           more than any other branch. Team stubs (373 pages) and race stubs (311) follow. The corpus
           is broad, and its weight sits in controversy and in short team entries.
         </p>

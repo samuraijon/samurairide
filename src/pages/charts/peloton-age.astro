@@ -68,21 +68,23 @@ const values = [
   { label: 'Ranked finishes with a usable age', value: AGES.toLocaleString('en-GB') },
   { label: 'Age coverage, lowest season', value: `${Math.min(...rows.map((r) => r.coverage)).toFixed(1)}%` },
 ];
+import res from '../../../analysis/peloton-age/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Is the peloton getting older?"
-  description="The median ranked rider was 25 in 2010 and 24 in 2019. The middle of the UCI road field did not get older between 2010 and 2020."
+  description={`The median ranked rider was ${F.coverage_line_median_2020.formatted} in 2010 and ${F.median_age_min.formatted} in 2019. The middle of the UCI road field did not get older between 2010 and 2020.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-053 · Rider</p>
-      <h1>The peloton did not get older. Its median stayed at 24 or 25.</h1>
+      <h1>The peloton did not get older. Its median stayed at {F.median_age_min.formatted} or {F.coverage_line_median_2020.formatted}.</h1>
       <p class="lede">
         {AGES.toLocaleString('en-GB')} ranked road finishes from 2010 to 2020 carry a usable age.
         The median rider was {at(2010).median.toFixed(0)} in 2010, fell to
         {' '}{at(2019).median.toFixed(0)} in 2019, and returned to {at(2020).median.toFixed(0)} in
-        the shortened 2020 season. The middle half of the field stayed between 21 and 29.
+        the shortened 2020 season. The middle half of the field stayed between {F.p25_age_min.formatted} and {F.p75_age_median.formatted}.
       </p>
     </header>
   </div>
@@ -135,7 +137,7 @@ const values = [
           Age in the season (years)
         </text>
         <text class="annotation-muted" x={left} y={H - 2}>
-          Solid line: median. Shaded band: p25 to p75 of ranked finishes.
+          Solid line: median. Shaded band: p{F.coverage_line_median_2020.formatted} to p75 of ranked finishes.
         </text>
       </svg>
     </ChartFrame>

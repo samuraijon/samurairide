@@ -80,11 +80,13 @@ const editionsByTour: Record<string, number> = {
   "Giro d'Italia": 107,
   'Vuelta a España': 80,
 };
+import res from '../../../analysis/decade-speed/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Three grand tours, three decades of speed"
-  description="Decade distribution of winning speed at the Tour de France, Giro d'Italia and Vuelta a España, 1900s–2020s, from 285 editions."
+  description={`Decade distribution of winning speed at the Tour de France, Giro d'Italia and Vuelta a España, 1900s–2020s, from ${F.headline.formatted} editions.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -208,7 +210,7 @@ const editionsByTour: Record<string, number> = {
           The 2010s medians were {previousRows[0].median.toFixed(2)} km/h at the Tour,
           {' '}{previousRows[1].median.toFixed(2)} at the Giro and {previousRows[2].median.toFixed(2)} at the Vuelta.
           The 2020s are {latestRows[0].median.toFixed(2)}, {latestRows[1].median.toFixed(2)} and
-          {' '}{latestRows[2].median.toFixed(2)}. The Tour's 2020s also hold the widest 10–90 range of any
+          {' '}{latestRows[2].median.toFixed(2)}. The Tour's 2020s also hold the widest {F.n_median.formatted}–90 range of any
           recent decade for that race, from {latestRows[0].p10.toFixed(2)} to {latestRows[0].p90.toFixed(2)} km/h,
           because a flat first week and an alpine third week are different races.
         </p>

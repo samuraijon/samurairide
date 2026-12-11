@@ -93,7 +93,8 @@ def stats(rows):
 def fmt(value: float) -> str:
     if abs(value - round(value)) < 1e-9:
         return f"{int(round(value)):,}"
-    return f"{value:,.2f}"
+    # Trim trailing zeros so a printed 49.4% stays 49.4%, not 49.40%.
+    return f"{value:,.2f}".rstrip("0").rstrip(".")
 
 
 def find_meta(chart, metas):
@@ -101,6 +102,32 @@ def find_meta(chart, metas):
         if dt in metas:
             return metas[dt]
     return None
+
+
+def figures(record, st, n_value, headline):
+    """Named values a page may print. Pages read these, never a typed number.
+
+    Names are stable: `n`, `headline`, `<column>_<agg>` for every table column
+    statistic, and `coverage_<key>` for every numeric coverage figure.
+    """
+    out = {
+        "n": {"value": n_value, "formatted": fmt(n_value), "label": "charted units"},
+        "headline": {
+            "value": headline["value"],
+            "formatted": fmt(headline["value"]),
+            "label": headline["label"],
+        },
+        "table_rows": {"value": len(record), "formatted": fmt(len(record)), "label": "table rows"},
+    }
+    for col, s in st.items():
+        key = re.sub(r"[^a-z0-9]+", "_", col.lower())
+        for agg in ("sum", "min", "max", "median"):
+            out[f"{key}_{agg}"] = {
+                "value": s[agg],
+                "formatted": fmt(s[agg]),
+                "label": f"{agg} of {col}",
+            }
+    return out
 
 
 def main() -> None:
@@ -207,6 +234,14 @@ def main() -> None:
             elif col in st and agg in st[col]:
                 headline = {"label": cfg.get("headline_label") or f"Total {col.replace('_', ' ')}", "value": st[col][agg], "column": col, "agg": agg}
         if not headline:
+            # A money column summed from the table wins over a recorded coverage
+            # total, so a change in the data reaches the page without an edit.
+            money = [col for col in st if re.fullmatch(r"(eur|usd|gbp|amount|price|turnover|revenue)", col, re.I)]
+            money.sort(key=lambda col: st[col]["sum"], reverse=True)
+            if money:
+                col = money[0]
+                headline = {"label": f"total {col}", "value": st[col]["sum"], "column": col, "agg": "sum"}
+        if not headline:
             for key, value in ((meta or {}).get("coverage") or {}).items():
                 if isinstance(value, (int, float)) and re.search(r"(total_eur|prize|turnover|revenue|value_added|km)$", key):
                     headline = {"label": key.replace("_", " "), "value": value, "column": key, "agg": "coverage"}
@@ -240,6 +275,7 @@ def main() -> None:
                 **headline,
                 "formatted": fmt(headline["value"]),
             },
+            "figures": figures(rows, st, n_value, headline),
             "small_n": small_n,
             "small_n_note": note if small_n else "",
             "table": {
@@ -254,6 +290,14 @@ def main() -> None:
             "statistics": st,
             "generated_by": "scripts/emit_results.py",
         }
+        for key, value in ((meta or {}).get("coverage") or {}).items():
+            if isinstance(value, (int, float)):
+                record["figures"][f"coverage_{re.sub(r'[^a-z0-9]+', '_', key.lower())}"] = {
+                    "value": value,
+                    "formatted": fmt(value),
+                    "label": key.replace("_", " "),
+                }
+
         d = OUT / chart["page"].strip("/").split("/")[-1]
         d.mkdir(exist_ok=True)
         (d / "results.json").write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

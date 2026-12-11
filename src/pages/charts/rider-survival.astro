@@ -51,18 +51,20 @@ const values = steps.map((row) => ({
   label: `${row.t} year${row.t === 1 ? '' : 's'} · ${row.events} careers ended, ${row.censored} censored`,
   value: `${(row.s * 100).toFixed(1)}% still racing (95% CI ${(row.lo * 100).toFixed(0)}–${(row.hi * 100).toFixed(0)}%) · ${row.at_risk.toLocaleString('en-GB')} at risk`,
 }));
+import res from '../../../analysis/rider-survival/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="How long does a professional road career last?"
-  description="Kaplan-Meier survival of observed career length for 51,861 riders in the UCI road results 2010–2020, with censoring and an at-risk table."
+  description={`Kaplan-Meier survival of observed career length for ${F.headline.formatted} riders in the UCI road results 2010–2020, with censoring and an at-risk table.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-008 · Careers</p>
       <h1>Most riders are here for one season.</h1>
       <p class="lede">
-        Across 3.3 million ranked road placements, 42% of the 51,861 riders who appear at all
+        Across 3.3 million ranked road placements, 42% of the {F.headline.formatted} riders who appear at all
         appear in exactly one year. Half the field is gone within two. But this is a window, not
         a working life — a career that began before 2010 is invisible to it, and a rider still
         racing in 2020 has not finished.

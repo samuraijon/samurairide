@@ -22,6 +22,63 @@
     "agg": "n",
     "formatted": "98"
   },
+  "figures": {
+    "n": {
+      "value": 98,
+      "formatted": "98",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 98,
+      "formatted": "98",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 98,
+      "formatted": "98",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 193049.0,
+      "formatted": "193,049",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 1903.0,
+      "formatted": "1,903",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 1970.5,
+      "formatted": "1,970.5",
+      "label": "median of year"
+    },
+    "speed_kmh_sum": {
+      "value": 3418.95,
+      "formatted": "3,418.95",
+      "label": "sum of speed_kmh"
+    },
+    "speed_kmh_min": {
+      "value": 23.97,
+      "formatted": "23.97",
+      "label": "min of speed_kmh"
+    },
+    "speed_kmh_max": {
+      "value": 43.89,
+      "formatted": "43.89",
+      "label": "max of speed_kmh"
+    },
+    "speed_kmh_median": {
+      "value": 35.885,
+      "formatted": "35.88",
+      "label": "median of speed_kmh"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of 98 Tour editions plus the published winning speeds. Complete for the Tour; it says nothing about other races.",
   "table": {

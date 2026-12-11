@@ -22,6 +22,163 @@
     "agg": "n",
     "formatted": "17"
   },
+  "figures": {
+    "n": {
+      "value": 17,
+      "formatted": "17",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 17,
+      "formatted": "17",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 17,
+      "formatted": "17",
+      "label": "table rows"
+    },
+    "km_sum": {
+      "value": 76598.8,
+      "formatted": "76,598.8",
+      "label": "sum of km"
+    },
+    "km_min": {
+      "value": 550.4,
+      "formatted": "550.4",
+      "label": "min of km"
+    },
+    "km_max": {
+      "value": 9682.3,
+      "formatted": "9,682.3",
+      "label": "max of km"
+    },
+    "km_median": {
+      "value": 4511.0,
+      "formatted": "4,511",
+      "label": "median of km"
+    },
+    "samples_sum": {
+      "value": 201870.0,
+      "formatted": "201,870",
+      "label": "sum of samples"
+    },
+    "samples_min": {
+      "value": 1449.0,
+      "formatted": "1,449",
+      "label": "min of samples"
+    },
+    "samples_max": {
+      "value": 24719.0,
+      "formatted": "24,719",
+      "label": "max of samples"
+    },
+    "samples_median": {
+      "value": 11651.0,
+      "formatted": "11,651",
+      "label": "median of samples"
+    },
+    "ascent_m_sum": {
+      "value": 399612.0,
+      "formatted": "399,612",
+      "label": "sum of ascent_m"
+    },
+    "ascent_m_min": {
+      "value": 2499.0,
+      "formatted": "2,499",
+      "label": "min of ascent_m"
+    },
+    "ascent_m_max": {
+      "value": 76051.0,
+      "formatted": "76,051",
+      "label": "max of ascent_m"
+    },
+    "ascent_m_median": {
+      "value": 17199.0,
+      "formatted": "17,199",
+      "label": "median of ascent_m"
+    },
+    "descent_m_sum": {
+      "value": 399413.0,
+      "formatted": "399,413",
+      "label": "sum of descent_m"
+    },
+    "descent_m_min": {
+      "value": 2683.0,
+      "formatted": "2,683",
+      "label": "min of descent_m"
+    },
+    "descent_m_max": {
+      "value": 75995.0,
+      "formatted": "75,995",
+      "label": "max of descent_m"
+    },
+    "descent_m_median": {
+      "value": 17603.0,
+      "formatted": "17,603",
+      "label": "median of descent_m"
+    },
+    "min_m_sum": {
+      "value": 112.0,
+      "formatted": "112",
+      "label": "sum of min_m"
+    },
+    "min_m_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of min_m"
+    },
+    "min_m_max": {
+      "value": 82.0,
+      "formatted": "82",
+      "label": "max of min_m"
+    },
+    "min_m_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of min_m"
+    },
+    "max_m_sum": {
+      "value": 18039.0,
+      "formatted": "18,039",
+      "label": "sum of max_m"
+    },
+    "max_m_min": {
+      "value": 154.0,
+      "formatted": "154",
+      "label": "min of max_m"
+    },
+    "max_m_max": {
+      "value": 2598.0,
+      "formatted": "2,598",
+      "label": "max of max_m"
+    },
+    "max_m_median": {
+      "value": 904.0,
+      "formatted": "904",
+      "label": "median of max_m"
+    },
+    "ascent_per_km_sum": {
+      "value": 84.5,
+      "formatted": "84.5",
+      "label": "sum of ascent_per_km"
+    },
+    "ascent_per_km_min": {
+      "value": 1.1,
+      "formatted": "1.1",
+      "label": "min of ascent_per_km"
+    },
+    "ascent_per_km_max": {
+      "value": 9.5,
+      "formatted": "9.5",
+      "label": "max of ascent_per_km"
+    },
+    "ascent_per_km_median": {
+      "value": 5.1,
+      "formatted": "5.1",
+      "label": "median of ascent_per_km"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of the 17 EuroVelo routes with a measured climb total. Complete for those routes; no estimate for the rest.",
   "table": {

@@ -22,6 +22,103 @@
     "agg": "n",
     "formatted": "7,304"
   },
+  "figures": {
+    "n": {
+      "value": 7304,
+      "formatted": "7,304",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 7304,
+      "formatted": "7,304",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 1200,
+      "formatted": "1,200",
+      "label": "table rows"
+    },
+    "depth_sum": {
+      "value": 3300.0,
+      "formatted": "3,300",
+      "label": "sum of depth"
+    },
+    "depth_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of depth"
+    },
+    "depth_max": {
+      "value": 3.0,
+      "formatted": "3",
+      "label": "max of depth"
+    },
+    "depth_median": {
+      "value": 3.0,
+      "formatted": "3",
+      "label": "median of depth"
+    },
+    "articles_sum": {
+      "value": 9681.0,
+      "formatted": "9,681",
+      "label": "sum of articles"
+    },
+    "articles_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of articles"
+    },
+    "articles_max": {
+      "value": 414.0,
+      "formatted": "414",
+      "label": "max of articles"
+    },
+    "articles_median": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "median of articles"
+    },
+    "lists_sum": {
+      "value": 267.0,
+      "formatted": "267",
+      "label": "sum of lists"
+    },
+    "lists_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of lists"
+    },
+    "lists_max": {
+      "value": 38.0,
+      "formatted": "38",
+      "label": "max of lists"
+    },
+    "lists_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of lists"
+    },
+    "total_bytes_sum": {
+      "value": 108115200.0,
+      "formatted": "108,115,200",
+      "label": "sum of total_bytes"
+    },
+    "total_bytes_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of total_bytes"
+    },
+    "total_bytes_max": {
+      "value": 6560617.0,
+      "formatted": "6,560,617",
+      "label": "max of total_bytes"
+    },
+    "total_bytes_median": {
+      "value": 10799.0,
+      "formatted": "10,799",
+      "label": "median of total_bytes"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

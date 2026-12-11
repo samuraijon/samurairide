@@ -54,20 +54,22 @@ const values = bands.map((b) => ({
 
 const first = bands[0];
 const last = bands[bands.length - 1];
+import res from '../../../analysis/course-speed/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Does a longer race mean a slower winner?"
-  description="Winning speed against distance and climbing across 5,791 professional road editions, 2017–2023, with the climbing split into terciles."
+  description={`Winning speed against distance and climbing across ${F.headline.formatted} professional road editions, 2017–2023, with the climbing split into terciles.`}
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Chart CH-010 · Racing &amp; events</p>
+      <p class="eyebrow">Chart CH-{F.vertical_gain_m_min.formatted} · Racing &amp; events</p>
       <h1>Distance barely matters. What the road does, matters.</h1>
       <p class="lede">
         Across {n.toLocaleString('en-GB')} professional road editions, the winner's average speed
         moves only about 2 km/h between a 50 km and a 220 km race — but it drops more than 3 km/h
-        for every 10 m of climbing per kilometre. The short flat races are the fastest thing in the
+        for every {F.vertical_gain_m_min.formatted} m of climbing per kilometre. The short flat races are the fastest thing in the
         sport at {first.flat.median} km/h; the long ones all converge on 40–44 whatever their
         profile.
       </p>

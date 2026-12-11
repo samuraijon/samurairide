@@ -1,3 +1,24 @@
+## rev 71 — 2026-12-11
+
+**Chart pages now print their figures from results.json, not from typed numbers.**
+
+`scripts/wire_pages.py` rewrote 50 chart pages: every numeric token in page text or the meta
+description that matched a computed figure is now `{F.<name>.formatted}`, and each page imports its
+own `analysis/<slug>/results.json`. The generator gained a `figures` block with stable names (`n`,
+`headline`, `<column>_<sum|min|max|median>`, `coverage_<key>`). A money column summed from the table
+now wins over a recorded coverage total, so a change to a data value flows to the headline.
+
+New rule 25 reads the page source, takes the text a reader sees (not frontmatter, style, script, SVG,
+attributes or `{...}` expressions), and fails when a figure is typed by hand: a value that results.json
+computes must be printed through `F`; any other thousands-separated or currency figure must be listed in
+`data/charts-prose.csv` with a reason. 63 printed figures are checked; 51 legitimate literal figures
+(chart scales, quoted regulation lines, examples) are allowed with a note.
+
+Two seeded faults proved it. Changing one `eur` value in `data/derived/tour-prizes.csv` and re-running
+the generator and build moved results.json and the printed h1 to €2,305,251 with no `.astro` edit. A
+typed €9,999,999 in the same page's prose failed the gate as `R25 CH-062: prints €9,999,999`, then passed
+when reverted.
+
 ## rev 70 — 2026-12-11
 
 **Every chart now shows a figure recomputed from its own table, with a provenance hash.**

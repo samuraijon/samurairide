@@ -58,16 +58,18 @@ const values = [
   { label: 'The winner', value: '€50,000' },
   { label: "Share of the men's fund", value: `${share}%` },
 ];
+import res from '../../../analysis/femmes-prizes/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Where the women's Tour prize money goes"
-  description="The 2025 Tour de France Femmes pays €259,430 in prizes, plus €4,722 union tax: 11.3% of the men's fund. General classification 45.6%, stages 34.7%. ASO regulation."
+  description={`The 2025 Tour de France Femmes pays €${F.coverage_summary_eur.formatted} in prizes, plus €${F.coverage_tax_eur.formatted} union tax: 11.3% of the men's fund. General classification ${F.share_max.formatted}%, stages 34.7%. ASO regulation.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-065 · Economy &amp; industry</p>
-      <h1>The women's Tour pays €259,430. That is 11% of the men's fund.</h1>
+      <h1>The women's Tour pays €{F.coverage_summary_eur.formatted}. That is 11% of the men's fund.</h1>
       <p class="lede">
         The 2025 Tour de France Femmes sets {eur(summary)} in prizes, plus a 1.82% union tax of
         {' '}{eur(tax)}, so the regulation totals {eur(total)}. The men's Tour pays
@@ -128,7 +130,7 @@ const values = [
         <line class="axis" x1={left} x2={left} y1={top0 - 20} y2={H - 52} />
         <line class="axis" x1={left} x2={right} y1={H - 52} y2={H - 52} />
         <text class="axis-title" x={(left + right) / 2} y={H - 6} text-anchor="middle">
-          Prize money, euro (total €259,430)
+          Prize money, euro (total €{F.coverage_summary_eur.formatted})
         </text>
         <text class="axis-title" x={left} y={top0 - 34}>Prize category</text>
       </svg>

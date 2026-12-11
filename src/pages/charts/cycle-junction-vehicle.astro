@@ -76,11 +76,13 @@ const values = junctionOrder.flatMap((code) =>
     value: `${c.casualties.toLocaleString('en-GB')} casualties · ${c.share}% of that junction type · ${c.ksiPct}% killed or seriously injured`,
   })),
 );
+import res from '../../../analysis/cycle-junction-vehicle/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="What hits a cyclist at each junction"
-  description="Pedal-cycle casualties in Great Britain, 2023: at roundabouts 87% were hit by a car; at junctions of more than four arms 12.6% were hit by a van or lorry."
+  description={`Pedal-cycle casualties in Great Britain, 2023: at roundabouts ${F.fatal_sum.formatted}% were hit by a car; at junctions of more than four arms 12.6% were hit by a van or lorry.`}
 >
   <div class="wrap">
     <header class="page-head">

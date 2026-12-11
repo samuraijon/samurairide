@@ -81,11 +81,13 @@ const values = [
   })),
   { label: '1900s to 2000s', value: `Belgium ${overallShare('Belgium').toFixed(1)}% · Italy ${overallShare('Italy').toFixed(1)}% · France ${overallShare('France').toFixed(1)}% of ${totalKnown.toLocaleString('en-GB')} placed riders with a nationality` },
 ];
+import res from '../../../analysis/monument-nations/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Who takes the monument top-ten places"
-  description="Nationality of the top-ten finishers at the five men's monuments, by decade, 1900s to 2000s, from 478 editions and 4,043 placings with a recorded nationality."
+  description={`Nationality of the top-ten finishers at the five men's monuments, by decade, 1900s to 2000s, from ${F.editions_sum.formatted} editions and ${F.headline.formatted} placings with a recorded nationality.`}
 >
   <div class="wrap">
     <header class="page-head">

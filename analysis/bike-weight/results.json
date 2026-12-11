@@ -22,6 +22,168 @@
     "agg": "n",
     "formatted": "7,224"
   },
+  "figures": {
+    "n": {
+      "value": 7224,
+      "formatted": "7,224",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 7224,
+      "formatted": "7,224",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 86,
+      "formatted": "86",
+      "label": "table rows"
+    },
+    "price_low_usd_sum": {
+      "value": 408000.0,
+      "formatted": "408,000",
+      "label": "sum of price_low_usd"
+    },
+    "price_low_usd_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of price_low_usd"
+    },
+    "price_low_usd_max": {
+      "value": 12000.0,
+      "formatted": "12,000",
+      "label": "max of price_low_usd"
+    },
+    "price_low_usd_median": {
+      "value": 4250.0,
+      "formatted": "4,250",
+      "label": "median of price_low_usd"
+    },
+    "price_high_usd_sum": {
+      "value": 426000.0,
+      "formatted": "426,000",
+      "label": "sum of price_high_usd"
+    },
+    "price_high_usd_min": {
+      "value": 500.0,
+      "formatted": "500",
+      "label": "min of price_high_usd"
+    },
+    "price_high_usd_max": {
+      "value": 12000.0,
+      "formatted": "12,000",
+      "label": "max of price_high_usd"
+    },
+    "price_high_usd_median": {
+      "value": 4500.0,
+      "formatted": "4,500",
+      "label": "median of price_high_usd"
+    },
+    "models_sum": {
+      "value": 7208.0,
+      "formatted": "7,208",
+      "label": "sum of models"
+    },
+    "models_min": {
+      "value": 3.0,
+      "formatted": "3",
+      "label": "min of models"
+    },
+    "models_max": {
+      "value": 784.0,
+      "formatted": "784",
+      "label": "max of models"
+    },
+    "models_median": {
+      "value": 40.0,
+      "formatted": "40",
+      "label": "median of models"
+    },
+    "median_weight_kg_sum": {
+      "value": 916.1,
+      "formatted": "916.1",
+      "label": "sum of median_weight_kg"
+    },
+    "median_weight_kg_min": {
+      "value": 6.6,
+      "formatted": "6.6",
+      "label": "min of median_weight_kg"
+    },
+    "median_weight_kg_max": {
+      "value": 14.8,
+      "formatted": "14.8",
+      "label": "max of median_weight_kg"
+    },
+    "median_weight_kg_median": {
+      "value": 10.55,
+      "formatted": "10.55",
+      "label": "median of median_weight_kg"
+    },
+    "p25_weight_kg_sum": {
+      "value": 837.8,
+      "formatted": "837.8",
+      "label": "sum of p25_weight_kg"
+    },
+    "p25_weight_kg_min": {
+      "value": 6.3,
+      "formatted": "6.3",
+      "label": "min of p25_weight_kg"
+    },
+    "p25_weight_kg_max": {
+      "value": 13.2,
+      "formatted": "13.2",
+      "label": "max of p25_weight_kg"
+    },
+    "p25_weight_kg_median": {
+      "value": 9.7,
+      "formatted": "9.7",
+      "label": "median of p25_weight_kg"
+    },
+    "p75_weight_kg_sum": {
+      "value": 1001.0,
+      "formatted": "1,001",
+      "label": "sum of p75_weight_kg"
+    },
+    "p75_weight_kg_min": {
+      "value": 6.9,
+      "formatted": "6.9",
+      "label": "min of p75_weight_kg"
+    },
+    "p75_weight_kg_max": {
+      "value": 18.3,
+      "formatted": "18.3",
+      "label": "max of p75_weight_kg"
+    },
+    "p75_weight_kg_median": {
+      "value": 11.55,
+      "formatted": "11.55",
+      "label": "median of p75_weight_kg"
+    },
+    "coverage_model_years_with_price_and_weight": {
+      "value": 7224,
+      "formatted": "7,224",
+      "label": "model years with price and weight"
+    },
+    "coverage_model_years_with_usd_price": {
+      "value": 18973,
+      "formatted": "18,973",
+      "label": "model years with usd price"
+    },
+    "coverage_share_with_weight_pct": {
+      "value": 38.1,
+      "formatted": "38.1",
+      "label": "share with weight pct"
+    },
+    "coverage_rows": {
+      "value": 86,
+      "formatted": "86",
+      "label": "rows"
+    },
+    "coverage_categories": {
+      "value": 6,
+      "formatted": "6",
+      "label": "categories"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

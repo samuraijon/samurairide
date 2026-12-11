@@ -22,6 +22,148 @@
     "agg": "n",
     "formatted": "66"
   },
+  "figures": {
+    "n": {
+      "value": 66,
+      "formatted": "66",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 66,
+      "formatted": "66",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 108,
+      "formatted": "108",
+      "label": "table rows"
+    },
+    "population_sum": {
+      "value": 4807074860.0,
+      "formatted": "4,807,074,860",
+      "label": "sum of population"
+    },
+    "population_min": {
+      "value": 64107.0,
+      "formatted": "64,107",
+      "label": "min of population"
+    },
+    "population_max": {
+      "value": 1407745000.0,
+      "formatted": "1,407,745,000",
+      "label": "max of population"
+    },
+    "population_median": {
+      "value": 10696726.0,
+      "formatted": "10,696,726",
+      "label": "median of population"
+    },
+    "riders_2019_sum": {
+      "value": 14971.0,
+      "formatted": "14,971",
+      "label": "sum of riders_2019"
+    },
+    "riders_2019_min": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "min of riders_2019"
+    },
+    "riders_2019_max": {
+      "value": 1194.0,
+      "formatted": "1,194",
+      "label": "max of riders_2019"
+    },
+    "riders_2019_median": {
+      "value": 74.0,
+      "formatted": "74",
+      "label": "median of riders_2019"
+    },
+    "riders_per_million_sum": {
+      "value": 2156.92,
+      "formatted": "2,156.92",
+      "label": "sum of riders_per_million"
+    },
+    "riders_per_million_min": {
+      "value": 0.05,
+      "formatted": "0.05",
+      "label": "min of riders_per_million"
+    },
+    "riders_per_million_max": {
+      "value": 452.37,
+      "formatted": "452.37",
+      "label": "max of riders_per_million"
+    },
+    "riders_per_million_median": {
+      "value": 7.375,
+      "formatted": "7.38",
+      "label": "median of riders_per_million"
+    },
+    "riders_window_sum": {
+      "value": 50371.0,
+      "formatted": "50,371",
+      "label": "sum of riders_window"
+    },
+    "riders_window_min": {
+      "value": 14.0,
+      "formatted": "14",
+      "label": "min of riders_window"
+    },
+    "riders_window_max": {
+      "value": 4322.0,
+      "formatted": "4,322",
+      "label": "max of riders_window"
+    },
+    "riders_window_median": {
+      "value": 235.0,
+      "formatted": "235",
+      "label": "median of riders_window"
+    },
+    "window_per_million_sum": {
+      "value": 5865.92,
+      "formatted": "5,865.92",
+      "label": "sum of window_per_million"
+    },
+    "window_per_million_min": {
+      "value": 0.29,
+      "formatted": "0.29",
+      "label": "min of window_per_million"
+    },
+    "window_per_million_max": {
+      "value": 920.34,
+      "formatted": "920.34",
+      "label": "max of window_per_million"
+    },
+    "window_per_million_median": {
+      "value": 21.46,
+      "formatted": "21.46",
+      "label": "median of window_per_million"
+    },
+    "coverage_rows_read": {
+      "value": 4466832,
+      "formatted": "4,466,832",
+      "label": "rows read"
+    },
+    "coverage_road_rows_2019": {
+      "value": 388773,
+      "formatted": "388,773",
+      "label": "road rows 2019"
+    },
+    "coverage_countries_with_riders": {
+      "value": 155,
+      "formatted": "155",
+      "label": "countries with riders"
+    },
+    "coverage_countries_charted": {
+      "value": 108,
+      "formatted": "108",
+      "label": "countries charted"
+    },
+    "coverage_world_rider_total_2019": {
+      "value": 14971,
+      "formatted": "14,971",
+      "label": "world rider total 2019"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of 66 countries with 50 or more ranked riders in 2019. Complete above that threshold by construction.",
   "table": {

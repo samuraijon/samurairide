@@ -22,6 +22,153 @@
     "agg": "n",
     "formatted": "4,828"
   },
+  "figures": {
+    "n": {
+      "value": 4828,
+      "formatted": "4,828",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 4828,
+      "formatted": "4,828",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 17,
+      "formatted": "17",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 34306.0,
+      "formatted": "34,306",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2010.0,
+      "formatted": "2,010",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2018.0,
+      "formatted": "2,018",
+      "label": "median of year"
+    },
+    "matched_groups_sum": {
+      "value": 3258.0,
+      "formatted": "3,258",
+      "label": "sum of matched_groups"
+    },
+    "matched_groups_min": {
+      "value": 39.0,
+      "formatted": "39",
+      "label": "min of matched_groups"
+    },
+    "matched_groups_max": {
+      "value": 337.0,
+      "formatted": "337",
+      "label": "max of matched_groups"
+    },
+    "matched_groups_median": {
+      "value": 182.0,
+      "formatted": "182",
+      "label": "median of matched_groups"
+    },
+    "median_change_pct_sum": {
+      "value": 24.93,
+      "formatted": "24.93",
+      "label": "sum of median_change_pct"
+    },
+    "median_change_pct_min": {
+      "value": -0.8,
+      "formatted": "-0.8",
+      "label": "min of median_change_pct"
+    },
+    "median_change_pct_max": {
+      "value": 9.76,
+      "formatted": "9.76",
+      "label": "max of median_change_pct"
+    },
+    "median_change_pct_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of median_change_pct"
+    },
+    "index_sum": {
+      "value": 1912.2,
+      "formatted": "1,912.2",
+      "label": "sum of index"
+    },
+    "index_min": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "min of index"
+    },
+    "index_max": {
+      "value": 127.2,
+      "formatted": "127.2",
+      "label": "max of index"
+    },
+    "index_median": {
+      "value": 106.3,
+      "formatted": "106.3",
+      "label": "median of index"
+    },
+    "coverage_files": {
+      "value": 80413,
+      "formatted": "80,413",
+      "label": "files"
+    },
+    "coverage_complete_pedal_models": {
+      "value": 55260,
+      "formatted": "55,260",
+      "label": "complete pedal models"
+    },
+    "coverage_model_years_with_usd_price": {
+      "value": 23677,
+      "formatted": "23,677",
+      "label": "model years with usd price"
+    },
+    "coverage_groups_kept": {
+      "value": 761,
+      "formatted": "761",
+      "label": "groups kept"
+    },
+    "coverage_groups_dropped_under_4_years": {
+      "value": 4332,
+      "formatted": "4,332",
+      "label": "groups dropped under 4 years"
+    },
+    "coverage_group_years_used": {
+      "value": 4828,
+      "formatted": "4,828",
+      "label": "group years used"
+    },
+    "coverage_links_with_data": {
+      "value": 17,
+      "formatted": "17",
+      "label": "links with data"
+    },
+    "coverage_years": {
+      "value": 17,
+      "formatted": "17",
+      "label": "years"
+    },
+    "coverage_median_link_change_pct": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median link change pct"
+    },
+    "coverage_share_of_groups_rising_pct": {
+      "value": 73.7,
+      "formatted": "73.7",
+      "label": "share of groups rising pct"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

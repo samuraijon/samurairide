@@ -22,6 +22,123 @@
     "agg": "n",
     "formatted": "98"
   },
+  "figures": {
+    "n": {
+      "value": 98,
+      "formatted": "98",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 98,
+      "formatted": "98",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 98,
+      "formatted": "98",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 193049.0,
+      "formatted": "193,049",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 1903.0,
+      "formatted": "1,903",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 1970.5,
+      "formatted": "1,970.5",
+      "label": "median of year"
+    },
+    "distance_km_sum": {
+      "value": 409203.1,
+      "formatted": "409,203.1",
+      "label": "sum of distance_km"
+    },
+    "distance_km_min": {
+      "value": 2428.0,
+      "formatted": "2,428",
+      "label": "min of distance_km"
+    },
+    "distance_km_max": {
+      "value": 5745.0,
+      "formatted": "5,745",
+      "label": "max of distance_km"
+    },
+    "distance_km_median": {
+      "value": 4103.5,
+      "formatted": "4,103.5",
+      "label": "median of distance_km"
+    },
+    "time_s_sum": {
+      "value": 44220592.0,
+      "formatted": "44,220,592",
+      "label": "sum of time_s"
+    },
+    "time_s_min": {
+      "value": 266186.0,
+      "formatted": "266,186",
+      "label": "min of time_s"
+    },
+    "time_s_max": {
+      "value": 859465.0,
+      "formatted": "859,465",
+      "label": "max of time_s"
+    },
+    "time_s_median": {
+      "value": 414096.5,
+      "formatted": "414,096.5",
+      "label": "median of time_s"
+    },
+    "speed_kmh_sum": {
+      "value": 3418.95,
+      "formatted": "3,418.95",
+      "label": "sum of speed_kmh"
+    },
+    "speed_kmh_min": {
+      "value": 23.97,
+      "formatted": "23.97",
+      "label": "min of speed_kmh"
+    },
+    "speed_kmh_max": {
+      "value": 43.89,
+      "formatted": "43.89",
+      "label": "max of speed_kmh"
+    },
+    "speed_kmh_median": {
+      "value": 35.885,
+      "formatted": "35.88",
+      "label": "median of speed_kmh"
+    },
+    "age_sum": {
+      "value": 2711.0,
+      "formatted": "2,711",
+      "label": "sum of age"
+    },
+    "age_min": {
+      "value": 19.0,
+      "formatted": "19",
+      "label": "min of age"
+    },
+    "age_max": {
+      "value": 36.0,
+      "formatted": "36",
+      "label": "max of age"
+    },
+    "age_median": {
+      "value": 28.0,
+      "formatted": "28",
+      "label": "median of age"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of all 98 men's Tour editions, 1903-2026. Not a sample, so no sampling error applies; it is complete for this race.",
   "table": {

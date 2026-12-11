@@ -22,6 +22,163 @@
     "agg": "n",
     "formatted": "3,335,389"
   },
+  "figures": {
+    "n": {
+      "value": 3335389,
+      "formatted": "3,335,389",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 3335389,
+      "formatted": "3,335,389",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 11,
+      "formatted": "11",
+      "label": "table rows"
+    },
+    "season_sum": {
+      "value": 22165.0,
+      "formatted": "22,165",
+      "label": "sum of season"
+    },
+    "season_min": {
+      "value": 2010.0,
+      "formatted": "2,010",
+      "label": "min of season"
+    },
+    "season_max": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "max of season"
+    },
+    "season_median": {
+      "value": 2015.0,
+      "formatted": "2,015",
+      "label": "median of season"
+    },
+    "ranked_riders_sum": {
+      "value": 131040.0,
+      "formatted": "131,040",
+      "label": "sum of ranked_riders"
+    },
+    "ranked_riders_min": {
+      "value": 9649.0,
+      "formatted": "9,649",
+      "label": "min of ranked_riders"
+    },
+    "ranked_riders_max": {
+      "value": 15344.0,
+      "formatted": "15,344",
+      "label": "max of ranked_riders"
+    },
+    "ranked_riders_median": {
+      "value": 10974.0,
+      "formatted": "10,974",
+      "label": "median of ranked_riders"
+    },
+    "riders_won_sum": {
+      "value": 16974.0,
+      "formatted": "16,974",
+      "label": "sum of riders_won"
+    },
+    "riders_won_min": {
+      "value": 986.0,
+      "formatted": "986",
+      "label": "min of riders_won"
+    },
+    "riders_won_max": {
+      "value": 2183.0,
+      "formatted": "2,183",
+      "label": "max of riders_won"
+    },
+    "riders_won_median": {
+      "value": 1431.0,
+      "formatted": "1,431",
+      "label": "median of riders_won"
+    },
+    "share_pct_sum": {
+      "value": 141.52,
+      "formatted": "141.52",
+      "label": "sum of share_pct"
+    },
+    "share_pct_min": {
+      "value": 10.22,
+      "formatted": "10.22",
+      "label": "min of share_pct"
+    },
+    "share_pct_max": {
+      "value": 14.23,
+      "formatted": "14.23",
+      "label": "max of share_pct"
+    },
+    "share_pct_median": {
+      "value": 13.15,
+      "formatted": "13.15",
+      "label": "median of share_pct"
+    },
+    "wins_total_sum": {
+      "value": 312787.0,
+      "formatted": "312,787",
+      "label": "sum of wins_total"
+    },
+    "wins_total_min": {
+      "value": 18560.0,
+      "formatted": "18,560",
+      "label": "min of wins_total"
+    },
+    "wins_total_max": {
+      "value": 34269.0,
+      "formatted": "34,269",
+      "label": "max of wins_total"
+    },
+    "wins_total_median": {
+      "value": 28252.0,
+      "formatted": "28,252",
+      "label": "median of wins_total"
+    },
+    "coverage_rows_read": {
+      "value": 4466832,
+      "formatted": "4,466,832",
+      "label": "rows read"
+    },
+    "coverage_road_rows": {
+      "value": 3605643,
+      "formatted": "3,605,643",
+      "label": "road rows"
+    },
+    "coverage_road_rows_in_window": {
+      "value": 3335393,
+      "formatted": "3,335,393",
+      "label": "road rows in window"
+    },
+    "coverage_ranked_rows": {
+      "value": 3335389,
+      "formatted": "3,335,389",
+      "label": "ranked rows"
+    },
+    "coverage_distinct_riders": {
+      "value": 51861,
+      "formatted": "51,861",
+      "label": "distinct riders"
+    },
+    "coverage_distinct_winners_2010_2020": {
+      "value": 7534,
+      "formatted": "7,534",
+      "label": "distinct winners 2010 2020"
+    },
+    "coverage_share_pct_2010_2020": {
+      "value": 14.53,
+      "formatted": "14.53",
+      "label": "share pct 2010 2020"
+    },
+    "coverage_age_reference_year": {
+      "value": 2021,
+      "formatted": "2,021",
+      "label": "age reference year"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

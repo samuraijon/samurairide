@@ -73,11 +73,13 @@ const values = [
   { label: 'Groups dropped, under 4 priced years', value: DROPPED.toLocaleString('en-GB') },
   { label: '2026 index, partial year', value: last.index.toFixed(1) },
 ];
+import res from '../../../analysis/price-index/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="The same bike, twenty years on"
-  description="A chained same-model price index from 55,260 complete pedal bikes: the median model is 27% dearer in 2025 than in 2010."
+  description={`A chained same-model price index from ${F.coverage_complete_pedal_models.formatted} complete pedal bikes: the median model is 27% dearer in 2025 than in 2010.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -85,7 +87,7 @@ const values = [
       <h1>A model costs about a quarter more than in 2010.</h1>
       <p class="lede">
         {GROUP_TOTAL.toLocaleString('en-GB')} model groups, each compared only with itself. The index
-        starts at 100 in 2010 and reaches {y2025.index.toFixed(1)} in 2025, so the same model asks
+        starts at {F.index_min.formatted} in 2010 and reaches {y2025.index.toFixed(1)} in 2025, so the same model asks
         {' '}{rise.toFixed(1)}% more. Almost all of the rise came in two years: +6.4% in 2021 and
         +9.8% in 2022. Since then the median group has held its price, and {RISING}% of groups are
         dearer at their last price than at their first.
@@ -128,7 +130,7 @@ const values = [
         ))}
 
         <line x1={left} x2={right} y1={y(100)} y2={y(100)} stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 5" opacity="0.4" />
-        <text class="annotation-muted" x={right} y={y(100) - 8} text-anchor="end">2010 = 100</text>
+        <text class="annotation-muted" x={right} y={y(100) - 8} text-anchor="end">2010 = {F.index_min.formatted}</text>
 
         <path d={linePath} fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" />
 
@@ -143,7 +145,7 @@ const values = [
         <text class="mono" x={x(2025) + 12} y={y(y2025.index) + 20} style="font-size:12px;fill:var(--ink)">{y2025.index.toFixed(1)}</text>
 
         <text class="axis-title" x={(left + right) / 2} y={H - 58} text-anchor="middle">Model year</text>
-        <text class="axis-title" transform={`rotate(-90 ${left - 52} ${(top + bottom) / 2})`} x={left - 52} y={(top + bottom) / 2} text-anchor="middle">Price index, 2010 = 100</text>
+        <text class="axis-title" transform={`rotate(-90 ${left - 52} ${(top + bottom) / 2})`} x={left - 52} y={(top + bottom) / 2} text-anchor="middle">Price index, 2010 = {F.index_min.formatted}</text>
         <text class="annotation-muted" x={left} y={H - 26}>Dot size: groups priced in both years of that link. The line is chained from those matched changes. 2026 is partial.</text>
       </svg>
     </ChartFrame>
@@ -174,7 +176,7 @@ const values = [
         <p>
           It cannot say what one bicycle cost to build, or what a rider paid. A renamed model starts
           again as a new group, and a group that skips a year misses that link. The early links rest
-          on 39 to 222 groups; the later ones on 148 to 337. The table is a catalogue record in USD
+          on {F.matched_groups_min.formatted} to 222 groups; the later ones on 148 to {F.matched_groups_max.formatted}. The table is a catalogue record in USD
           list prices, and 2026 is partial.
         </p>
       </div>

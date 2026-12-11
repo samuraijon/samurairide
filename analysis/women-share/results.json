@@ -25,6 +25,183 @@
     "agg": "n",
     "formatted": "3"
   },
+  "figures": {
+    "n": {
+      "value": 3,
+      "formatted": "3",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 3,
+      "formatted": "3",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 3,
+      "formatted": "3",
+      "label": "table rows"
+    },
+    "men_eur_sum": {
+      "value": 5057485.0,
+      "formatted": "5,057,485",
+      "label": "sum of men_eur"
+    },
+    "men_eur_min": {
+      "value": 1115775.0,
+      "formatted": "1,115,775",
+      "label": "min of men_eur"
+    },
+    "men_eur_max": {
+      "value": 2305250.0,
+      "formatted": "2,305,250",
+      "label": "max of men_eur"
+    },
+    "men_eur_median": {
+      "value": 1636460.0,
+      "formatted": "1,636,460",
+      "label": "median of men_eur"
+    },
+    "women_eur_sum": {
+      "value": 640450.0,
+      "formatted": "640,450",
+      "label": "sum of women_eur"
+    },
+    "women_eur_min": {
+      "value": 131020.0,
+      "formatted": "131,020",
+      "label": "min of women_eur"
+    },
+    "women_eur_max": {
+      "value": 259430.0,
+      "formatted": "259,430",
+      "label": "max of women_eur"
+    },
+    "women_eur_median": {
+      "value": 250000.0,
+      "formatted": "250,000",
+      "label": "median of women_eur"
+    },
+    "women_share_pct_sum": {
+      "value": 38.27,
+      "formatted": "38.27",
+      "label": "sum of women_share_pct"
+    },
+    "women_share_pct_min": {
+      "value": 11.25,
+      "formatted": "11.25",
+      "label": "min of women_share_pct"
+    },
+    "women_share_pct_max": {
+      "value": 15.28,
+      "formatted": "15.28",
+      "label": "max of women_share_pct"
+    },
+    "women_share_pct_median": {
+      "value": 11.74,
+      "formatted": "11.74",
+      "label": "median of women_share_pct"
+    },
+    "gap_eur_sum": {
+      "value": 4417035.0,
+      "formatted": "4,417,035",
+      "label": "sum of gap_eur"
+    },
+    "gap_eur_min": {
+      "value": 984755.0,
+      "formatted": "984,755",
+      "label": "min of gap_eur"
+    },
+    "gap_eur_max": {
+      "value": 2045820.0,
+      "formatted": "2,045,820",
+      "label": "max of gap_eur"
+    },
+    "gap_eur_median": {
+      "value": 1386460.0,
+      "formatted": "1,386,460",
+      "label": "median of gap_eur"
+    },
+    "women_days_sum": {
+      "value": 24.0,
+      "formatted": "24",
+      "label": "sum of women_days"
+    },
+    "women_days_min": {
+      "value": 7.0,
+      "formatted": "7",
+      "label": "min of women_days"
+    },
+    "women_days_max": {
+      "value": 9.0,
+      "formatted": "9",
+      "label": "max of women_days"
+    },
+    "women_days_median": {
+      "value": 8.0,
+      "formatted": "8",
+      "label": "median of women_days"
+    },
+    "men_days_sum": {
+      "value": 63.0,
+      "formatted": "63",
+      "label": "sum of men_days"
+    },
+    "men_days_min": {
+      "value": 21.0,
+      "formatted": "21",
+      "label": "min of men_days"
+    },
+    "men_days_max": {
+      "value": 21.0,
+      "formatted": "21",
+      "label": "max of men_days"
+    },
+    "men_days_median": {
+      "value": 21.0,
+      "formatted": "21",
+      "label": "median of men_days"
+    },
+    "women_per_day_eur_sum": {
+      "value": 78793.0,
+      "formatted": "78,793",
+      "label": "sum of women_per_day_eur"
+    },
+    "women_per_day_eur_min": {
+      "value": 18717.0,
+      "formatted": "18,717",
+      "label": "min of women_per_day_eur"
+    },
+    "women_per_day_eur_max": {
+      "value": 31250.0,
+      "formatted": "31,250",
+      "label": "max of women_per_day_eur"
+    },
+    "women_per_day_eur_median": {
+      "value": 28826.0,
+      "formatted": "28,826",
+      "label": "median of women_per_day_eur"
+    },
+    "men_per_day_eur_sum": {
+      "value": 240833.0,
+      "formatted": "240,833",
+      "label": "sum of men_per_day_eur"
+    },
+    "men_per_day_eur_min": {
+      "value": 53132.0,
+      "formatted": "53,132",
+      "label": "min of men_per_day_eur"
+    },
+    "men_per_day_eur_max": {
+      "value": 109774.0,
+      "formatted": "109,774",
+      "label": "max of men_per_day_eur"
+    },
+    "men_per_day_eur_median": {
+      "value": 77927.0,
+      "formatted": "77,927",
+      "label": "median of men_per_day_eur"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of the 3 women's grand tour funds for 2025. Complete for the three races.",
   "table": {

@@ -66,16 +66,18 @@ const values = [
   { label: 'Systems with a launch date', value: `${total}` },
   { label: 'Marked discontinued', value: `${closed} of ${total}` },
 ];
+import res from '../../../analysis/bike-share/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="When did bike-share boom?"
-  description="Bicycle-sharing systems launched per year from the Wikipedia list: 57 in 2010, 63 in 2013, 18 in 2024 and 2 in 2025. Wikipedia, CC BY-SA 4.0."
+  description={`Bicycle-sharing systems launched per year from the Wikipedia list: ${F.coverage_countries.formatted} in 2010, ${F.launched_max.formatted} in 2013, 18 in 2024 and 2 in 2025. Wikipedia, CC BY-SA 4.0.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-061 · Places, routes &amp; touring</p>
-      <h1>Bike-share started 63 systems in 2013. It started 2 in 2025.</h1>
+      <h1>Bike-share started {F.launched_max.formatted} systems in 2013. It started 2 in 2025.</h1>
       <p class="lede">
         The Wikipedia list of bicycle-sharing systems has {rowsTotal} rows. {total} of them carry a
         launch year. This chart counts those rows by year and splits each year into the systems the

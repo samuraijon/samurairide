@@ -54,11 +54,13 @@ const values = rows.map((r) => ({
   label: `${r.label} · 2023`,
   value: `${r.total.toLocaleString('en-GB')} casualties · ${r.fatal} killed · ${r.serious.toLocaleString('en-GB')} serious · ${r.slight.toLocaleString('en-GB')} slight · ${pct(r.ksi, r.total)}% killed or seriously injured`,
 }));
+import res from '../../../analysis/cycle-collisions/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="What hits a cyclist?"
-  description="What the other vehicle was in 14,999 pedal-cycle casualties in Great Britain, 2023: 78% involved a car or taxi, and crashes with no motor vehicle had the highest share of serious injury."
+  description={`What the other vehicle was in ${F.headline.formatted} pedal-cycle casualties in Great Britain, 2023: 78% involved a car or taxi, and crashes with no motor vehicle had the highest share of serious injury.`}
 >
   <div class="wrap">
     <header class="page-head">

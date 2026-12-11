@@ -22,6 +22,163 @@
     "agg": "n",
     "formatted": "572"
   },
+  "figures": {
+    "n": {
+      "value": 572,
+      "formatted": "572",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 572,
+      "formatted": "572",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 60,
+      "formatted": "60",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 119730.0,
+      "formatted": "119,730",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 1966.0,
+      "formatted": "1,966",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2025.0,
+      "formatted": "2,025",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 1995.5,
+      "formatted": "1,995.5",
+      "label": "median of year"
+    },
+    "launched_sum": {
+      "value": 572.0,
+      "formatted": "572",
+      "label": "sum of launched"
+    },
+    "launched_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of launched"
+    },
+    "launched_max": {
+      "value": 63.0,
+      "formatted": "63",
+      "label": "max of launched"
+    },
+    "launched_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of launched"
+    },
+    "closed_sum": {
+      "value": 109.0,
+      "formatted": "109",
+      "label": "sum of closed"
+    },
+    "closed_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of closed"
+    },
+    "closed_max": {
+      "value": 22.0,
+      "formatted": "22",
+      "label": "max of closed"
+    },
+    "closed_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of closed"
+    },
+    "running_sum": {
+      "value": 463.0,
+      "formatted": "463",
+      "label": "sum of running"
+    },
+    "running_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of running"
+    },
+    "running_max": {
+      "value": 58.0,
+      "formatted": "58",
+      "label": "max of running"
+    },
+    "running_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of running"
+    },
+    "countries_sum": {
+      "value": 243.0,
+      "formatted": "243",
+      "label": "sum of countries"
+    },
+    "countries_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of countries"
+    },
+    "countries_max": {
+      "value": 20.0,
+      "formatted": "20",
+      "label": "max of countries"
+    },
+    "countries_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of countries"
+    },
+    "coverage_rows_in_table": {
+      "value": 898,
+      "formatted": "898",
+      "label": "rows in table"
+    },
+    "coverage_charted_from": {
+      "value": 1966,
+      "formatted": "1,966",
+      "label": "charted from"
+    },
+    "coverage_rows_with_year": {
+      "value": 572,
+      "formatted": "572",
+      "label": "rows with year"
+    },
+    "coverage_rows_without_year": {
+      "value": 326,
+      "formatted": "326",
+      "label": "rows without year"
+    },
+    "coverage_countries": {
+      "value": 57,
+      "formatted": "57",
+      "label": "countries"
+    },
+    "coverage_closed_total": {
+      "value": 109,
+      "formatted": "109",
+      "label": "closed total"
+    },
+    "coverage_first_year": {
+      "value": 1966,
+      "formatted": "1,966",
+      "label": "first year"
+    },
+    "coverage_last_year": {
+      "value": 2025,
+      "formatted": "2,025",
+      "label": "last year"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

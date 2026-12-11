@@ -22,6 +22,123 @@
     "agg": "n",
     "formatted": "14,999"
   },
+  "figures": {
+    "n": {
+      "value": 14999,
+      "formatted": "14,999",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 14999,
+      "formatted": "14,999",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 7,
+      "formatted": "7",
+      "label": "table rows"
+    },
+    "fatal_sum": {
+      "value": 87.0,
+      "formatted": "87",
+      "label": "sum of fatal"
+    },
+    "fatal_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of fatal"
+    },
+    "fatal_max": {
+      "value": 40.0,
+      "formatted": "40",
+      "label": "max of fatal"
+    },
+    "fatal_median": {
+      "value": 7.0,
+      "formatted": "7",
+      "label": "median of fatal"
+    },
+    "serious_sum": {
+      "value": 3641.0,
+      "formatted": "3,641",
+      "label": "sum of serious"
+    },
+    "serious_min": {
+      "value": 67.0,
+      "formatted": "67",
+      "label": "min of serious"
+    },
+    "serious_max": {
+      "value": 2625.0,
+      "formatted": "2,625",
+      "label": "max of serious"
+    },
+    "serious_median": {
+      "value": 91.0,
+      "formatted": "91",
+      "label": "median of serious"
+    },
+    "slight_sum": {
+      "value": 11271.0,
+      "formatted": "11,271",
+      "label": "sum of slight"
+    },
+    "slight_min": {
+      "value": 137.0,
+      "formatted": "137",
+      "label": "min of slight"
+    },
+    "slight_max": {
+      "value": 9086.0,
+      "formatted": "9,086",
+      "label": "max of slight"
+    },
+    "slight_median": {
+      "value": 257.0,
+      "formatted": "257",
+      "label": "median of slight"
+    },
+    "total_sum": {
+      "value": 14999.0,
+      "formatted": "14,999",
+      "label": "sum of total"
+    },
+    "total_min": {
+      "value": 210.0,
+      "formatted": "210",
+      "label": "min of total"
+    },
+    "total_max": {
+      "value": 11751.0,
+      "formatted": "11,751",
+      "label": "max of total"
+    },
+    "total_median": {
+      "value": 325.0,
+      "formatted": "325",
+      "label": "median of total"
+    },
+    "ksi_sum": {
+      "value": 3728.0,
+      "formatted": "3,728",
+      "label": "sum of ksi"
+    },
+    "ksi_min": {
+      "value": 68.0,
+      "formatted": "68",
+      "label": "min of ksi"
+    },
+    "ksi_max": {
+      "value": 2665.0,
+      "formatted": "2,665",
+      "label": "max of ksi"
+    },
+    "ksi_median": {
+      "value": 98.0,
+      "formatted": "98",
+      "label": "median of ksi"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

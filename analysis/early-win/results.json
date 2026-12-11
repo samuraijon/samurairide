@@ -22,6 +22,158 @@
     "agg": "n",
     "formatted": "51,861"
   },
+  "figures": {
+    "n": {
+      "value": 51861,
+      "formatted": "51,861",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 51861,
+      "formatted": "51,861",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 4,
+      "formatted": "4",
+      "label": "table rows"
+    },
+    "riders_sum": {
+      "value": 51861.0,
+      "formatted": "51,861",
+      "label": "sum of riders"
+    },
+    "riders_min": {
+      "value": 18.0,
+      "formatted": "18",
+      "label": "min of riders"
+    },
+    "riders_max": {
+      "value": 44327.0,
+      "formatted": "44,327",
+      "label": "max of riders"
+    },
+    "riders_median": {
+      "value": 3758.0,
+      "formatted": "3,758",
+      "label": "median of riders"
+    },
+    "median_career_years_sum": {
+      "value": 14.0,
+      "formatted": "14",
+      "label": "sum of median_career_years"
+    },
+    "median_career_years_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of median_career_years"
+    },
+    "median_career_years_max": {
+      "value": 7.0,
+      "formatted": "7",
+      "label": "max of median_career_years"
+    },
+    "median_career_years_median": {
+      "value": 3.0,
+      "formatted": "3",
+      "label": "median of median_career_years"
+    },
+    "p25_career_years_sum": {
+      "value": 9.0,
+      "formatted": "9",
+      "label": "sum of p25_career_years"
+    },
+    "p25_career_years_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of p25_career_years"
+    },
+    "p25_career_years_max": {
+      "value": 4.0,
+      "formatted": "4",
+      "label": "max of p25_career_years"
+    },
+    "p25_career_years_median": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "median of p25_career_years"
+    },
+    "p75_career_years_sum": {
+      "value": 23.0,
+      "formatted": "23",
+      "label": "sum of p75_career_years"
+    },
+    "p75_career_years_min": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "min of p75_career_years"
+    },
+    "p75_career_years_max": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "max of p75_career_years"
+    },
+    "p75_career_years_median": {
+      "value": 5.5,
+      "formatted": "5.5",
+      "label": "median of p75_career_years"
+    },
+    "share_5plus_pct_sum": {
+      "value": 149.0,
+      "formatted": "149",
+      "label": "sum of share_5plus_pct"
+    },
+    "share_5plus_pct_min": {
+      "value": 5.6,
+      "formatted": "5.6",
+      "label": "min of share_5plus_pct"
+    },
+    "share_5plus_pct_max": {
+      "value": 72.7,
+      "formatted": "72.7",
+      "label": "max of share_5plus_pct"
+    },
+    "share_5plus_pct_median": {
+      "value": 35.35,
+      "formatted": "35.35",
+      "label": "median of share_5plus_pct"
+    },
+    "still_active_2020_pct_sum": {
+      "value": 108.6,
+      "formatted": "108.6",
+      "label": "sum of still_active_2020_pct"
+    },
+    "still_active_2020_pct_min": {
+      "value": 14.7,
+      "formatted": "14.7",
+      "label": "min of still_active_2020_pct"
+    },
+    "still_active_2020_pct_max": {
+      "value": 50.0,
+      "formatted": "50",
+      "label": "max of still_active_2020_pct"
+    },
+    "still_active_2020_pct_median": {
+      "value": 21.95,
+      "formatted": "21.95",
+      "label": "median of still_active_2020_pct"
+    },
+    "coverage_careers": {
+      "value": 51861,
+      "formatted": "51,861",
+      "label": "careers"
+    },
+    "coverage_winners_in_window": {
+      "value": 7534,
+      "formatted": "7,534",
+      "label": "winners in window"
+    },
+    "coverage_winners_not_in_dt011": {
+      "value": 0,
+      "formatted": "0",
+      "label": "winners not in DT011"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

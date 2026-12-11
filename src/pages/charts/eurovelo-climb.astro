@@ -41,11 +41,13 @@ const values = climb.map((r) => ({
   label: `${r.route} · ${r.km.toLocaleString('en-GB')} km`,
   value: `${r.perKm} m/km (${r.ascent.toLocaleString('en-GB')} m, high point ${r.max} m)`,
 }));
+import res from '../../../analysis/eurovelo-climb/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="How much each EuroVelo route climbs"
-  description="Climbing per kilometre for the 17 EuroVelo routes, measured from the OpenStreetMap lines against a free digital elevation model."
+  description={`Climbing per kilometre for the ${F.headline.formatted} EuroVelo routes, measured from the OpenStreetMap lines against a free digital elevation model.`}
 >
   <div class="wrap">
     <header class="page-head">

@@ -22,6 +22,43 @@
     "agg": "n",
     "formatted": "213"
   },
+  "figures": {
+    "n": {
+      "value": 213,
+      "formatted": "213",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 213,
+      "formatted": "213",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 213,
+      "formatted": "213",
+      "label": "table rows"
+    },
+    "views_sum": {
+      "value": 8122439.0,
+      "formatted": "8,122,439",
+      "label": "sum of views"
+    },
+    "views_min": {
+      "value": 1692.0,
+      "formatted": "1,692",
+      "label": "min of views"
+    },
+    "views_max": {
+      "value": 449915.0,
+      "formatted": "449,915",
+      "label": "max of views"
+    },
+    "views_median": {
+      "value": 12394.0,
+      "formatted": "12,394",
+      "label": "median of views"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

@@ -23,6 +23,243 @@
     "agg": "n",
     "formatted": "5,791"
   },
+  "figures": {
+    "n": {
+      "value": 5791,
+      "formatted": "5,791",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 5791,
+      "formatted": "5,791",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 5791,
+      "formatted": "5,791",
+      "label": "table rows"
+    },
+    "season_sum": {
+      "value": 11698750.0,
+      "formatted": "11,698,750",
+      "label": "sum of season"
+    },
+    "season_min": {
+      "value": 2017.0,
+      "formatted": "2,017",
+      "label": "min of season"
+    },
+    "season_max": {
+      "value": 2023.0,
+      "formatted": "2,023",
+      "label": "max of season"
+    },
+    "season_median": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "median of season"
+    },
+    "distance_km_sum": {
+      "value": 889459.059,
+      "formatted": "889,459.06",
+      "label": "sum of distance_km"
+    },
+    "distance_km_min": {
+      "value": 40.013,
+      "formatted": "40.01",
+      "label": "min of distance_km"
+    },
+    "distance_km_max": {
+      "value": 299.0,
+      "formatted": "299",
+      "label": "max of distance_km"
+    },
+    "distance_km_median": {
+      "value": 157.847,
+      "formatted": "157.85",
+      "label": "median of distance_km"
+    },
+    "speed_kmh_sum": {
+      "value": 240208.49,
+      "formatted": "240,208.49",
+      "label": "sum of speed_kmh"
+    },
+    "speed_kmh_min": {
+      "value": 22.14,
+      "formatted": "22.14",
+      "label": "min of speed_kmh"
+    },
+    "speed_kmh_max": {
+      "value": 58.71,
+      "formatted": "58.71",
+      "label": "max of speed_kmh"
+    },
+    "speed_kmh_median": {
+      "value": 41.61,
+      "formatted": "41.61",
+      "label": "median of speed_kmh"
+    },
+    "course_climb_per_km_sum": {
+      "value": 66028.77,
+      "formatted": "66,028.77",
+      "label": "sum of course_climb_per_km"
+    },
+    "course_climb_per_km_min": {
+      "value": 0.08,
+      "formatted": "0.08",
+      "label": "min of course_climb_per_km"
+    },
+    "course_climb_per_km_max": {
+      "value": 64.2,
+      "formatted": "64.2",
+      "label": "max of course_climb_per_km"
+    },
+    "course_climb_per_km_median": {
+      "value": 10.55,
+      "formatted": "10.55",
+      "label": "median of course_climb_per_km"
+    },
+    "gp_distance_km_sum": {
+      "value": 889344.318,
+      "formatted": "889,344.32",
+      "label": "sum of gp_distance_km"
+    },
+    "gp_distance_km_min": {
+      "value": 11.449,
+      "formatted": "11.45",
+      "label": "min of gp_distance_km"
+    },
+    "gp_distance_km_max": {
+      "value": 299.025,
+      "formatted": "299.02",
+      "label": "max of gp_distance_km"
+    },
+    "gp_distance_km_median": {
+      "value": 157.621,
+      "formatted": "157.62",
+      "label": "median of gp_distance_km"
+    },
+    "gp_ascent_m_sum": {
+      "value": 9766284.8,
+      "formatted": "9,766,284.8",
+      "label": "sum of gp_ascent_m"
+    },
+    "gp_ascent_m_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of gp_ascent_m"
+    },
+    "gp_ascent_m_max": {
+      "value": 5787.6,
+      "formatted": "5,787.6",
+      "label": "max of gp_ascent_m"
+    },
+    "gp_ascent_m_median": {
+      "value": 1591.5,
+      "formatted": "1,591.5",
+      "label": "median of gp_ascent_m"
+    },
+    "gp_climb_per_km_sum": {
+      "value": 63883.3,
+      "formatted": "63,883.3",
+      "label": "sum of gp_climb_per_km"
+    },
+    "gp_climb_per_km_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of gp_climb_per_km"
+    },
+    "gp_climb_per_km_max": {
+      "value": 51.4,
+      "formatted": "51.4",
+      "label": "max of gp_climb_per_km"
+    },
+    "gp_climb_per_km_median": {
+      "value": 10.5,
+      "formatted": "10.5",
+      "label": "median of gp_climb_per_km"
+    },
+    "share_ge6_sum": {
+      "value": 294.479,
+      "formatted": "294.48",
+      "label": "sum of share_ge6"
+    },
+    "share_ge6_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of share_ge6"
+    },
+    "share_ge6_max": {
+      "value": 0.3946,
+      "formatted": "0.39",
+      "label": "max of share_ge6"
+    },
+    "share_ge6_median": {
+      "value": 0.0319,
+      "formatted": "0.03",
+      "label": "median of share_ge6"
+    },
+    "share_ge8_sum": {
+      "value": 128.9572,
+      "formatted": "128.96",
+      "label": "sum of share_ge8"
+    },
+    "share_ge8_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of share_ge8"
+    },
+    "share_ge8_max": {
+      "value": 0.2911,
+      "formatted": "0.29",
+      "label": "max of share_ge8"
+    },
+    "share_ge8_median": {
+      "value": 0.0087,
+      "formatted": "0.01",
+      "label": "median of share_ge8"
+    },
+    "steepest_1km_pct_sum": {
+      "value": 42765.86,
+      "formatted": "42,765.86",
+      "label": "sum of steepest_1km_pct"
+    },
+    "steepest_1km_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of steepest_1km_pct"
+    },
+    "steepest_1km_pct_max": {
+      "value": 28.1,
+      "formatted": "28.1",
+      "label": "max of steepest_1km_pct"
+    },
+    "steepest_1km_pct_median": {
+      "value": 7.56,
+      "formatted": "7.56",
+      "label": "median of steepest_1km_pct"
+    },
+    "steepest_5km_pct_sum": {
+      "value": 22408.08,
+      "formatted": "22,408.08",
+      "label": "sum of steepest_5km_pct"
+    },
+    "steepest_5km_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of steepest_5km_pct"
+    },
+    "steepest_5km_pct_max": {
+      "value": 15.61,
+      "formatted": "15.61",
+      "label": "max of steepest_5km_pct"
+    },
+    "steepest_5km_pct_median": {
+      "value": 3.4,
+      "formatted": "3.4",
+      "label": "median of steepest_5km_pct"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

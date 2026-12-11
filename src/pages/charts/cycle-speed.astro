@@ -54,11 +54,13 @@ const values = rows.map((r) => ({
   label: `${r.limit} mph · 2023`,
   value: `${r.total.toLocaleString('en-GB')} casualties · ${r.fatal} killed · ${r.serious.toLocaleString('en-GB')} serious · ${r.slight.toLocaleString('en-GB')} slight · ${pct(r.ksi, r.total)}% killed or seriously injured`,
 }));
+import res from '../../../analysis/cycle-speed/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Does the speed limit change the injury?"
-  description="Pedal-cycle casualties by posted speed limit in Great Britain, 2023: 59% are on 30 mph roads, but the share killed or seriously injured rises from 20% at 20 mph to 44% at 60 mph."
+  description={`Pedal-cycle casualties by posted speed limit in Great Britain, 2023: 59% are on ${F.slight_min.formatted} mph roads, but the share killed or seriously injured rises from ${F.speed_limit_mph_min.formatted}% at ${F.speed_limit_mph_min.formatted} mph to 44% at 60 mph.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -66,10 +68,10 @@ const values = rows.map((r) => ({
       <h1>The faster the road, the worse the injury. On a 60 mph road, two in five hurt cyclists are killed or seriously injured.</h1>
       <p class="lede">
         Police in Great Britain recorded {all.toLocaleString('en-GB')} pedal-cycle casualties in 2023.
-        {thirty.total.toLocaleString('en-GB')} of them ({pct(thirty.total, all)}%) were on a 30 mph road
-        and {urban.total.toLocaleString('en-GB')} ({pct(urban.total, all)}%) on a 20 mph road. But the
+        {thirty.total.toLocaleString('en-GB')} of them ({pct(thirty.total, all)}%) were on a {F.slight_min.formatted} mph road
+        and {urban.total.toLocaleString('en-GB')} ({pct(urban.total, all)}%) on a {F.speed_limit_mph_min.formatted} mph road. But the
         share killed or seriously injured rises with the posted limit: {pct(urban.ksi, urban.total)}% at
-        20 mph, {pct(thirty.ksi, thirty.total)}% at 30, and {pct(sixty.ksi, sixty.total)}% at 60. The
+        {F.speed_limit_mph_min.formatted} mph, {pct(thirty.ksi, thirty.total)}% at {F.slight_min.formatted} and {pct(sixty.ksi, sixty.total)}% at 60. The
         60 mph roads hold {pct(sixty.total, all)}% of the casualties and {pct(sixty.ksi, ksiAll)}% of
         the killed and seriously injured.
       </p>

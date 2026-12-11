@@ -95,11 +95,13 @@ const values = [
     ];
   }),
 ];
+import res from '../../../analysis/bike-fit/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Stack and reach: gravel is not a road bike with fat tyres"
-  description="The fit of 59,919 road, gravel and cyclocross size rows from Bike Book: gravel frames carry 40 mm more stack at the same reach, on a shared scale."
+  description={`The fit of ${F.headline.formatted} road, gravel and cyclocross size rows from Bike Book: gravel frames carry 40 mm more stack at the same reach, on a shared scale.`}
 >
   <div class="wrap">
     <header class="page-head">

@@ -52,11 +52,13 @@ const values = races.map((r) => ({
   label: r.title,
   value: `${r.speed.toFixed(1)} km/h · ${r.climb.toFixed(1)} m/km · ${r.n} editions`,
 }));
+import res from '../../../analysis/race-gradient/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="One race, one gradient, one speed"
-  description="337 professional road races, each plotted once: median winning speed against median climbing per kilometre measured from the route's GPX trace."
+  description={`${F.headline.formatted} professional road races, each plotted once: median winning speed against median climbing per kilometre measured from the route's GPX trace.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -156,7 +158,7 @@ const values = races.map((r) => ({
       <div class="prose">
         <h3>Editions are not independent</h3>
         <p>
-          A race that runs a hard route does so every year, so plotting 5,791 editions would count
+          A race that runs a hard route does so every year, so plotting {F.table_rows.formatted} editions would count
           the same parcours twenty times and make the pattern look tighter than it is. One dot per
           race is the conservative view, and the dot size shows how much evidence is behind it.
         </p>

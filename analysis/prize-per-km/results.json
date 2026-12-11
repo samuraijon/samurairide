@@ -22,6 +22,103 @@
     "agg": "n",
     "formatted": "7"
   },
+  "figures": {
+    "n": {
+      "value": 7,
+      "formatted": "7",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 7,
+      "formatted": "7",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 7,
+      "formatted": "7",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 14148.0,
+      "formatted": "14,148",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2014.0,
+      "formatted": "2,014",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2025.0,
+      "formatted": "2,025",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2021.0,
+      "formatted": "2,021",
+      "label": "median of year"
+    },
+    "total_eur_sum": {
+      "value": 12135845.0,
+      "formatted": "12,135,845",
+      "label": "sum of total_eur"
+    },
+    "total_eur_min": {
+      "value": 1115775.0,
+      "formatted": "1,115,775",
+      "label": "min of total_eur"
+    },
+    "total_eur_max": {
+      "value": 2305250.0,
+      "formatted": "2,305,250",
+      "label": "max of total_eur"
+    },
+    "total_eur_median": {
+      "value": 1636460.0,
+      "formatted": "1,636,460",
+      "label": "median of total_eur"
+    },
+    "distance_km_sum": {
+      "value": 23428.6,
+      "formatted": "23,428.6",
+      "label": "sum of distance_km"
+    },
+    "distance_km_min": {
+      "value": 3166.8,
+      "formatted": "3,166.8",
+      "label": "min of distance_km"
+    },
+    "distance_km_max": {
+      "value": 3445.5,
+      "formatted": "3,445.5",
+      "label": "max of distance_km"
+    },
+    "distance_km_median": {
+      "value": 3366.0,
+      "formatted": "3,366",
+      "label": "median of distance_km"
+    },
+    "eur_per_km_sum": {
+      "value": 3617.2,
+      "formatted": "3,617.2",
+      "label": "sum of eur_per_km"
+    },
+    "eur_per_km_min": {
+      "value": 340.4,
+      "formatted": "340.4",
+      "label": "min of eur_per_km"
+    },
+    "eur_per_km_max": {
+      "value": 698.2,
+      "formatted": "698.2",
+      "label": "max of eur_per_km"
+    },
+    "eur_per_km_median": {
+      "value": 475.3,
+      "formatted": "475.3",
+      "label": "median of eur_per_km"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of 7 grand tour prize-per-kilometre values. Complete for the races held.",
   "table": {

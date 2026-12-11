@@ -22,6 +22,628 @@
     "agg": "n",
     "formatted": "69,456"
   },
+  "figures": {
+    "n": {
+      "value": 69456,
+      "formatted": "69,456",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 69456,
+      "formatted": "69,456",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 15,
+      "formatted": "15",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 30285.0,
+      "formatted": "30,285",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2012.0,
+      "formatted": "2,012",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2019.0,
+      "formatted": "2,019",
+      "label": "median of year"
+    },
+    "models_sum": {
+      "value": 69456.0,
+      "formatted": "69,456",
+      "label": "sum of models"
+    },
+    "models_min": {
+      "value": 2388.0,
+      "formatted": "2,388",
+      "label": "min of models"
+    },
+    "models_max": {
+      "value": 19695.0,
+      "formatted": "19,695",
+      "label": "max of models"
+    },
+    "models_median": {
+      "value": 3828.0,
+      "formatted": "3,828",
+      "label": "median of models"
+    },
+    "model_years_sum": {
+      "value": 69456.0,
+      "formatted": "69,456",
+      "label": "sum of model_years"
+    },
+    "model_years_min": {
+      "value": 2388.0,
+      "formatted": "2,388",
+      "label": "min of model_years"
+    },
+    "model_years_max": {
+      "value": 19695.0,
+      "formatted": "19,695",
+      "label": "max of model_years"
+    },
+    "model_years_median": {
+      "value": 3828.0,
+      "formatted": "3,828",
+      "label": "median of model_years"
+    },
+    "brake_models_sum": {
+      "value": 56645.0,
+      "formatted": "56,645",
+      "label": "sum of brake_models"
+    },
+    "brake_models_min": {
+      "value": 1912.0,
+      "formatted": "1,912",
+      "label": "min of brake_models"
+    },
+    "brake_models_max": {
+      "value": 15095.0,
+      "formatted": "15,095",
+      "label": "max of brake_models"
+    },
+    "brake_models_median": {
+      "value": 3188.0,
+      "formatted": "3,188",
+      "label": "median of brake_models"
+    },
+    "disc_hydraulic_sum": {
+      "value": 30577.0,
+      "formatted": "30,577",
+      "label": "sum of disc_hydraulic"
+    },
+    "disc_hydraulic_min": {
+      "value": 752.0,
+      "formatted": "752",
+      "label": "min of disc_hydraulic"
+    },
+    "disc_hydraulic_max": {
+      "value": 8801.0,
+      "formatted": "8,801",
+      "label": "max of disc_hydraulic"
+    },
+    "disc_hydraulic_median": {
+      "value": 1907.0,
+      "formatted": "1,907",
+      "label": "median of disc_hydraulic"
+    },
+    "disc_mechanical_sum": {
+      "value": 5097.0,
+      "formatted": "5,097",
+      "label": "sum of disc_mechanical"
+    },
+    "disc_mechanical_min": {
+      "value": 169.0,
+      "formatted": "169",
+      "label": "min of disc_mechanical"
+    },
+    "disc_mechanical_max": {
+      "value": 1225.0,
+      "formatted": "1,225",
+      "label": "max of disc_mechanical"
+    },
+    "disc_mechanical_median": {
+      "value": 271.0,
+      "formatted": "271",
+      "label": "median of disc_mechanical"
+    },
+    "rim_sum": {
+      "value": 16005.0,
+      "formatted": "16,005",
+      "label": "sum of rim"
+    },
+    "rim_min": {
+      "value": 683.0,
+      "formatted": "683",
+      "label": "min of rim"
+    },
+    "rim_max": {
+      "value": 3055.0,
+      "formatted": "3,055",
+      "label": "max of rim"
+    },
+    "rim_median": {
+      "value": 877.0,
+      "formatted": "877",
+      "label": "median of rim"
+    },
+    "brake_other_sum": {
+      "value": 4966.0,
+      "formatted": "4,966",
+      "label": "sum of brake_other"
+    },
+    "brake_other_min": {
+      "value": 124.0,
+      "formatted": "124",
+      "label": "min of brake_other"
+    },
+    "brake_other_max": {
+      "value": 2014.0,
+      "formatted": "2,014",
+      "label": "max of brake_other"
+    },
+    "brake_other_median": {
+      "value": 222.0,
+      "formatted": "222",
+      "label": "median of brake_other"
+    },
+    "disc_hydraulic_pct_sum": {
+      "value": 772.2,
+      "formatted": "772.2",
+      "label": "sum of disc_hydraulic_pct"
+    },
+    "disc_hydraulic_pct_min": {
+      "value": 32.9,
+      "formatted": "32.9",
+      "label": "min of disc_hydraulic_pct"
+    },
+    "disc_hydraulic_pct_max": {
+      "value": 64.8,
+      "formatted": "64.8",
+      "label": "max of disc_hydraulic_pct"
+    },
+    "disc_hydraulic_pct_median": {
+      "value": 57.0,
+      "formatted": "57",
+      "label": "median of disc_hydraulic_pct"
+    },
+    "disc_mechanical_pct_sum": {
+      "value": 138.3,
+      "formatted": "138.3",
+      "label": "sum of disc_mechanical_pct"
+    },
+    "disc_mechanical_pct_min": {
+      "value": 7.7,
+      "formatted": "7.7",
+      "label": "min of disc_mechanical_pct"
+    },
+    "disc_mechanical_pct_max": {
+      "value": 11.4,
+      "formatted": "11.4",
+      "label": "max of disc_mechanical_pct"
+    },
+    "disc_mechanical_pct_median": {
+      "value": 9.2,
+      "formatted": "9.2",
+      "label": "median of disc_mechanical_pct"
+    },
+    "rim_pct_sum": {
+      "value": 472.3,
+      "formatted": "472.3",
+      "label": "sum of rim_pct"
+    },
+    "rim_pct_min": {
+      "value": 19.8,
+      "formatted": "19.8",
+      "label": "min of rim_pct"
+    },
+    "rim_pct_max": {
+      "value": 50.2,
+      "formatted": "50.2",
+      "label": "max of rim_pct"
+    },
+    "rim_pct_median": {
+      "value": 29.4,
+      "formatted": "29.4",
+      "label": "median of rim_pct"
+    },
+    "material_models_sum": {
+      "value": 69456.0,
+      "formatted": "69,456",
+      "label": "sum of material_models"
+    },
+    "material_models_min": {
+      "value": 2388.0,
+      "formatted": "2,388",
+      "label": "min of material_models"
+    },
+    "material_models_max": {
+      "value": 19695.0,
+      "formatted": "19,695",
+      "label": "max of material_models"
+    },
+    "material_models_median": {
+      "value": 3828.0,
+      "formatted": "3,828",
+      "label": "median of material_models"
+    },
+    "carbon_sum": {
+      "value": 19238.0,
+      "formatted": "19,238",
+      "label": "sum of carbon"
+    },
+    "carbon_min": {
+      "value": 523.0,
+      "formatted": "523",
+      "label": "min of carbon"
+    },
+    "carbon_max": {
+      "value": 5096.0,
+      "formatted": "5,096",
+      "label": "max of carbon"
+    },
+    "carbon_median": {
+      "value": 1141.0,
+      "formatted": "1,141",
+      "label": "median of carbon"
+    },
+    "aluminum_sum": {
+      "value": 29652.0,
+      "formatted": "29,652",
+      "label": "sum of aluminum"
+    },
+    "aluminum_min": {
+      "value": 1015.0,
+      "formatted": "1,015",
+      "label": "min of aluminum"
+    },
+    "aluminum_max": {
+      "value": 6938.0,
+      "formatted": "6,938",
+      "label": "max of aluminum"
+    },
+    "aluminum_median": {
+      "value": 1664.0,
+      "formatted": "1,664",
+      "label": "median of aluminum"
+    },
+    "steel_sum": {
+      "value": 14965.0,
+      "formatted": "14,965",
+      "label": "sum of steel"
+    },
+    "steel_min": {
+      "value": 497.0,
+      "formatted": "497",
+      "label": "min of steel"
+    },
+    "steel_max": {
+      "value": 5190.0,
+      "formatted": "5,190",
+      "label": "max of steel"
+    },
+    "steel_median": {
+      "value": 729.0,
+      "formatted": "729",
+      "label": "median of steel"
+    },
+    "material_other_sum": {
+      "value": 5601.0,
+      "formatted": "5,601",
+      "label": "sum of material_other"
+    },
+    "material_other_min": {
+      "value": 135.0,
+      "formatted": "135",
+      "label": "min of material_other"
+    },
+    "material_other_max": {
+      "value": 2471.0,
+      "formatted": "2,471",
+      "label": "max of material_other"
+    },
+    "material_other_median": {
+      "value": 223.0,
+      "formatted": "223",
+      "label": "median of material_other"
+    },
+    "carbon_pct_sum": {
+      "value": 415.0,
+      "formatted": "415",
+      "label": "sum of carbon_pct"
+    },
+    "carbon_pct_min": {
+      "value": 19.7,
+      "formatted": "19.7",
+      "label": "min of carbon_pct"
+    },
+    "carbon_pct_max": {
+      "value": 35.5,
+      "formatted": "35.5",
+      "label": "max of carbon_pct"
+    },
+    "carbon_pct_median": {
+      "value": 28.8,
+      "formatted": "28.8",
+      "label": "median of carbon_pct"
+    },
+    "aluminum_pct_sum": {
+      "value": 679.2,
+      "formatted": "679.2",
+      "label": "sum of aluminum_pct"
+    },
+    "aluminum_pct_min": {
+      "value": 35.2,
+      "formatted": "35.2",
+      "label": "min of aluminum_pct"
+    },
+    "aluminum_pct_max": {
+      "value": 55.0,
+      "formatted": "55",
+      "label": "max of aluminum_pct"
+    },
+    "aluminum_pct_median": {
+      "value": 46.3,
+      "formatted": "46.3",
+      "label": "median of aluminum_pct"
+    },
+    "steel_pct_sum": {
+      "value": 303.8,
+      "formatted": "303.8",
+      "label": "sum of steel_pct"
+    },
+    "steel_pct_min": {
+      "value": 15.9,
+      "formatted": "15.9",
+      "label": "min of steel_pct"
+    },
+    "steel_pct_max": {
+      "value": 26.4,
+      "formatted": "26.4",
+      "label": "max of steel_pct"
+    },
+    "steel_pct_median": {
+      "value": 19.5,
+      "formatted": "19.5",
+      "label": "median of steel_pct"
+    },
+    "gear_models_sum": {
+      "value": 54128.0,
+      "formatted": "54,128",
+      "label": "sum of gear_models"
+    },
+    "gear_models_min": {
+      "value": 1943.0,
+      "formatted": "1,943",
+      "label": "min of gear_models"
+    },
+    "gear_models_max": {
+      "value": 13802.0,
+      "formatted": "13,802",
+      "label": "max of gear_models"
+    },
+    "gear_models_median": {
+      "value": 3023.0,
+      "formatted": "3,023",
+      "label": "median of gear_models"
+    },
+    "twelve_speed_sum": {
+      "value": 13647.0,
+      "formatted": "13,647",
+      "label": "sum of twelve_speed"
+    },
+    "twelve_speed_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of twelve_speed"
+    },
+    "twelve_speed_max": {
+      "value": 5495.0,
+      "formatted": "5,495",
+      "label": "max of twelve_speed"
+    },
+    "twelve_speed_median": {
+      "value": 658.0,
+      "formatted": "658",
+      "label": "median of twelve_speed"
+    },
+    "eleven_plus_sum": {
+      "value": 22194.0,
+      "formatted": "22,194",
+      "label": "sum of eleven_plus"
+    },
+    "eleven_plus_min": {
+      "value": 3.0,
+      "formatted": "3",
+      "label": "min of eleven_plus"
+    },
+    "eleven_plus_max": {
+      "value": 7120.0,
+      "formatted": "7,120",
+      "label": "max of eleven_plus"
+    },
+    "eleven_plus_median": {
+      "value": 1373.0,
+      "formatted": "1,373",
+      "label": "median of eleven_plus"
+    },
+    "twelve_speed_pct_sum": {
+      "value": 290.1,
+      "formatted": "290.1",
+      "label": "sum of twelve_speed_pct"
+    },
+    "twelve_speed_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of twelve_speed_pct"
+    },
+    "twelve_speed_pct_max": {
+      "value": 46.9,
+      "formatted": "46.9",
+      "label": "max of twelve_speed_pct"
+    },
+    "twelve_speed_pct_median": {
+      "value": 18.4,
+      "formatted": "18.4",
+      "label": "median of twelve_speed_pct"
+    },
+    "eleven_plus_pct_sum": {
+      "value": 550.1,
+      "formatted": "550.1",
+      "label": "sum of eleven_plus_pct"
+    },
+    "eleven_plus_pct_min": {
+      "value": 0.1,
+      "formatted": "0.1",
+      "label": "min of eleven_plus_pct"
+    },
+    "eleven_plus_pct_max": {
+      "value": 54.8,
+      "formatted": "54.8",
+      "label": "max of eleven_plus_pct"
+    },
+    "eleven_plus_pct_median": {
+      "value": 43.7,
+      "formatted": "43.7",
+      "label": "median of eleven_plus_pct"
+    },
+    "wheel_models_sum": {
+      "value": 64475.0,
+      "formatted": "64,475",
+      "label": "sum of wheel_models"
+    },
+    "wheel_models_min": {
+      "value": 2139.0,
+      "formatted": "2,139",
+      "label": "min of wheel_models"
+    },
+    "wheel_models_max": {
+      "value": 18139.0,
+      "formatted": "18,139",
+      "label": "max of wheel_models"
+    },
+    "wheel_models_median": {
+      "value": 3600.0,
+      "formatted": "3,600",
+      "label": "median of wheel_models"
+    },
+    "wheel_700_sum": {
+      "value": 40436.0,
+      "formatted": "40,436",
+      "label": "sum of wheel_700"
+    },
+    "wheel_700_min": {
+      "value": 1134.0,
+      "formatted": "1,134",
+      "label": "min of wheel_700"
+    },
+    "wheel_700_max": {
+      "value": 12630.0,
+      "formatted": "12,630",
+      "label": "max of wheel_700"
+    },
+    "wheel_700_median": {
+      "value": 2113.0,
+      "formatted": "2,113",
+      "label": "median of wheel_700"
+    },
+    "wheel_650b_sum": {
+      "value": 10762.0,
+      "formatted": "10,762",
+      "label": "sum of wheel_650b"
+    },
+    "wheel_650b_min": {
+      "value": 18.0,
+      "formatted": "18",
+      "label": "min of wheel_650b"
+    },
+    "wheel_650b_max": {
+      "value": 3064.0,
+      "formatted": "3,064",
+      "label": "max of wheel_650b"
+    },
+    "wheel_650b_median": {
+      "value": 711.0,
+      "formatted": "711",
+      "label": "median of wheel_650b"
+    },
+    "wheel_700_pct_sum": {
+      "value": 903.6,
+      "formatted": "903.6",
+      "label": "sum of wheel_700_pct"
+    },
+    "wheel_700_pct_min": {
+      "value": 53.0,
+      "formatted": "53",
+      "label": "min of wheel_700_pct"
+    },
+    "wheel_700_pct_max": {
+      "value": 69.6,
+      "formatted": "69.6",
+      "label": "max of wheel_700_pct"
+    },
+    "wheel_700_pct_median": {
+      "value": 58.9,
+      "formatted": "58.9",
+      "label": "median of wheel_700_pct"
+    },
+    "wheel_650b_pct_sum": {
+      "value": 240.5,
+      "formatted": "240.5",
+      "label": "sum of wheel_650b_pct"
+    },
+    "wheel_650b_pct_min": {
+      "value": 0.7,
+      "formatted": "0.7",
+      "label": "min of wheel_650b_pct"
+    },
+    "wheel_650b_pct_max": {
+      "value": 25.1,
+      "formatted": "25.1",
+      "label": "max of wheel_650b_pct"
+    },
+    "wheel_650b_pct_median": {
+      "value": 18.5,
+      "formatted": "18.5",
+      "label": "median of wheel_650b_pct"
+    },
+    "coverage_bike_files": {
+      "value": 62208,
+      "formatted": "62,208",
+      "label": "bike files"
+    },
+    "coverage_model_years": {
+      "value": 69456,
+      "formatted": "69,456",
+      "label": "model years"
+    },
+    "coverage_years": {
+      "value": 15,
+      "formatted": "15",
+      "label": "years"
+    },
+    "coverage_first_year": {
+      "value": 2012,
+      "formatted": "2,012",
+      "label": "first year"
+    },
+    "coverage_last_year": {
+      "value": 2026,
+      "formatted": "2,026",
+      "label": "last year"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

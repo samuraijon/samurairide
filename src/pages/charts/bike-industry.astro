@@ -57,6 +57,8 @@ const values = countries.map((r) => ({
   label: `${NAMES[r.geo] ?? r.geo} · 2023`,
   value: `€${(r.turnover / 1000).toFixed(2)} bn turnover · ${r.employed.toLocaleString('en-GB')} employed · €${r.perPerson.toLocaleString('en-GB')} per person · ${r.enterprises} enterprises`,
 }));
+import res from '../../../analysis/bike-industry/results.json';
+const F = res.figures;
 ---
 
 <Base
@@ -65,7 +67,7 @@ const values = countries.map((r) => ({
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Chart CH-033 · Economy &amp; industry</p>
+      <p class="eyebrow">Chart CH-{F.table_rows.formatted} · Economy &amp; industry</p>
       <h1>Germany makes the most bicycles by value. The Netherlands makes the most per person.</h1>
       <p class="lede">
         The EU-27 bicycle-manufacturing sector turned over €{eu.turnover.toLocaleString('en-GB')} m in

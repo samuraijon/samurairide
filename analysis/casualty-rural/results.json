@@ -22,6 +22,193 @@
     "agg": "n",
     "formatted": "14,999"
   },
+  "figures": {
+    "n": {
+      "value": 14999,
+      "formatted": "14,999",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 14999,
+      "formatted": "14,999",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 3,
+      "formatted": "3",
+      "label": "table rows"
+    },
+    "fatal_sum": {
+      "value": 87.0,
+      "formatted": "87",
+      "label": "sum of fatal"
+    },
+    "fatal_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of fatal"
+    },
+    "fatal_max": {
+      "value": 50.0,
+      "formatted": "50",
+      "label": "max of fatal"
+    },
+    "fatal_median": {
+      "value": 37.0,
+      "formatted": "37",
+      "label": "median of fatal"
+    },
+    "serious_sum": {
+      "value": 3641.0,
+      "formatted": "3,641",
+      "label": "sum of serious"
+    },
+    "serious_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of serious"
+    },
+    "serious_max": {
+      "value": 2753.0,
+      "formatted": "2,753",
+      "label": "max of serious"
+    },
+    "serious_median": {
+      "value": 888.0,
+      "formatted": "888",
+      "label": "median of serious"
+    },
+    "slight_sum": {
+      "value": 11271.0,
+      "formatted": "11,271",
+      "label": "sum of slight"
+    },
+    "slight_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of slight"
+    },
+    "slight_max": {
+      "value": 9722.0,
+      "formatted": "9,722",
+      "label": "max of slight"
+    },
+    "slight_median": {
+      "value": 1549.0,
+      "formatted": "1,549",
+      "label": "median of slight"
+    },
+    "casualties_sum": {
+      "value": 14999.0,
+      "formatted": "14,999",
+      "label": "sum of casualties"
+    },
+    "casualties_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of casualties"
+    },
+    "casualties_max": {
+      "value": 12512.0,
+      "formatted": "12,512",
+      "label": "max of casualties"
+    },
+    "casualties_median": {
+      "value": 2487.0,
+      "formatted": "2,487",
+      "label": "median of casualties"
+    },
+    "ksi_sum": {
+      "value": 3728.0,
+      "formatted": "3,728",
+      "label": "sum of ksi"
+    },
+    "ksi_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ksi"
+    },
+    "ksi_max": {
+      "value": 2790.0,
+      "formatted": "2,790",
+      "label": "max of ksi"
+    },
+    "ksi_median": {
+      "value": 938.0,
+      "formatted": "938",
+      "label": "median of ksi"
+    },
+    "ksi_pct_sum": {
+      "value": 60.02,
+      "formatted": "60.02",
+      "label": "sum of ksi_pct"
+    },
+    "ksi_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ksi_pct"
+    },
+    "ksi_pct_max": {
+      "value": 37.72,
+      "formatted": "37.72",
+      "label": "max of ksi_pct"
+    },
+    "ksi_pct_median": {
+      "value": 22.3,
+      "formatted": "22.3",
+      "label": "median of ksi_pct"
+    },
+    "share_pct_sum": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "sum of share_pct"
+    },
+    "share_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of share_pct"
+    },
+    "share_pct_max": {
+      "value": 83.42,
+      "formatted": "83.42",
+      "label": "max of share_pct"
+    },
+    "share_pct_median": {
+      "value": 16.58,
+      "formatted": "16.58",
+      "label": "median of share_pct"
+    },
+    "coverage_casualties": {
+      "value": 14999,
+      "formatted": "14,999",
+      "label": "casualties"
+    },
+    "coverage_missing_hour": {
+      "value": 0,
+      "formatted": "0",
+      "label": "missing hour"
+    },
+    "coverage_missing_month": {
+      "value": 0,
+      "formatted": "0",
+      "label": "missing month"
+    },
+    "coverage_unknown_area": {
+      "value": 0,
+      "formatted": "0",
+      "label": "unknown area"
+    },
+    "coverage_no_collision_row": {
+      "value": 0,
+      "formatted": "0",
+      "label": "no collision row"
+    },
+    "coverage_year": {
+      "value": 2023,
+      "formatted": "2,023",
+      "label": "year"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

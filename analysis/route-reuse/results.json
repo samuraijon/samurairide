@@ -22,6 +22,183 @@
     "agg": "n",
     "formatted": "3,945"
   },
+  "figures": {
+    "n": {
+      "value": 3945,
+      "formatted": "3,945",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 3945,
+      "formatted": "3,945",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 3945,
+      "formatted": "3,945",
+      "label": "table rows"
+    },
+    "season_from_sum": {
+      "value": 7966608.0,
+      "formatted": "7,966,608",
+      "label": "sum of season_from"
+    },
+    "season_from_min": {
+      "value": 2017.0,
+      "formatted": "2,017",
+      "label": "min of season_from"
+    },
+    "season_from_max": {
+      "value": 2022.0,
+      "formatted": "2,022",
+      "label": "max of season_from"
+    },
+    "season_from_median": {
+      "value": 2019.0,
+      "formatted": "2,019",
+      "label": "median of season_from"
+    },
+    "season_to_sum": {
+      "value": 7971521.0,
+      "formatted": "7,971,521",
+      "label": "sum of season_to"
+    },
+    "season_to_min": {
+      "value": 2018.0,
+      "formatted": "2,018",
+      "label": "min of season_to"
+    },
+    "season_to_max": {
+      "value": 2023.0,
+      "formatted": "2,023",
+      "label": "max of season_to"
+    },
+    "season_to_median": {
+      "value": 2021.0,
+      "formatted": "2,021",
+      "label": "median of season_to"
+    },
+    "gap_years_sum": {
+      "value": 4913.0,
+      "formatted": "4,913",
+      "label": "sum of gap_years"
+    },
+    "gap_years_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of gap_years"
+    },
+    "gap_years_max": {
+      "value": 6.0,
+      "formatted": "6",
+      "label": "max of gap_years"
+    },
+    "gap_years_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of gap_years"
+    },
+    "cells_from_sum": {
+      "value": 526569.0,
+      "formatted": "526,569",
+      "label": "sum of cells_from"
+    },
+    "cells_from_min": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "min of cells_from"
+    },
+    "cells_from_max": {
+      "value": 386.0,
+      "formatted": "386",
+      "label": "max of cells_from"
+    },
+    "cells_from_median": {
+      "value": 142.0,
+      "formatted": "142",
+      "label": "median of cells_from"
+    },
+    "cells_to_sum": {
+      "value": 525390.0,
+      "formatted": "525,390",
+      "label": "sum of cells_to"
+    },
+    "cells_to_min": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "min of cells_to"
+    },
+    "cells_to_max": {
+      "value": 386.0,
+      "formatted": "386",
+      "label": "max of cells_to"
+    },
+    "cells_to_median": {
+      "value": 142.0,
+      "formatted": "142",
+      "label": "median of cells_to"
+    },
+    "shared_cells_sum": {
+      "value": 142837.0,
+      "formatted": "142,837",
+      "label": "sum of shared_cells"
+    },
+    "shared_cells_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of shared_cells"
+    },
+    "shared_cells_max": {
+      "value": 324.0,
+      "formatted": "324",
+      "label": "max of shared_cells"
+    },
+    "shared_cells_median": {
+      "value": 4.0,
+      "formatted": "4",
+      "label": "median of shared_cells"
+    },
+    "jaccard_sum": {
+      "value": 1080.701,
+      "formatted": "1,080.7",
+      "label": "sum of jaccard"
+    },
+    "jaccard_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of jaccard"
+    },
+    "jaccard_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of jaccard"
+    },
+    "jaccard_median": {
+      "value": 0.0173,
+      "formatted": "0.02",
+      "label": "median of jaccard"
+    },
+    "stage_sum": {
+      "value": 2814.0,
+      "formatted": "2,814",
+      "label": "sum of stage"
+    },
+    "stage_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of stage"
+    },
+    "stage_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of stage"
+    },
+    "stage_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of stage"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

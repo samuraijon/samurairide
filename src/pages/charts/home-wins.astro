@@ -32,6 +32,8 @@ const values = rows.map((r) => ({
   label: `${r.label} · n=${r.race_years}`,
   value: `${(r.home_share * 100).toFixed(1)}% (95% CI ${(r.ci_low * 100).toFixed(0)}–${(r.ci_high * 100).toFixed(0)}%)`,
 }));
+import res from '../../../analysis/home-wins/results.json';
+const F = res.figures;
 ---
 
 <Base
@@ -43,8 +45,8 @@ const values = rows.map((r) => ({
       <p class="eyebrow">Chart CH-007 · Racing &amp; events</p>
       <h1>The bigger the race, the less the map matters.</h1>
       <p class="lede">
-        In 6,925 professional road race-years, a rider from the race's own country won 34% of the
-        time. At Class 1 one-day races it was 51%; at WorldTour one-days 17%; at the World
+        In {F.headline.formatted} professional road race-years, a rider from the race's own country won 34% of the
+        time. At Class {F.race_years_min.formatted} one-day races it was 51%; at WorldTour one-days 17%; at the World
         Championships 6%. Field composition moves with class, and nationality with it.
       </p>
     </header>

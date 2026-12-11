@@ -22,6 +22,123 @@
     "agg": "n",
     "formatted": "24"
   },
+  "figures": {
+    "n": {
+      "value": 24,
+      "formatted": "24",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 24,
+      "formatted": "24",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 12,
+      "formatted": "12",
+      "label": "table rows"
+    },
+    "suppliers_sum": {
+      "value": 24.0,
+      "formatted": "24",
+      "label": "sum of suppliers"
+    },
+    "suppliers_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of suppliers"
+    },
+    "suppliers_max": {
+      "value": 8.0,
+      "formatted": "8",
+      "label": "max of suppliers"
+    },
+    "suppliers_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of suppliers"
+    },
+    "teams_sum": {
+      "value": 35.0,
+      "formatted": "35",
+      "label": "sum of teams"
+    },
+    "teams_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of teams"
+    },
+    "teams_max": {
+      "value": 13.0,
+      "formatted": "13",
+      "label": "max of teams"
+    },
+    "teams_median": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "median of teams"
+    },
+    "supplier_share_pct_sum": {
+      "value": 100.01,
+      "formatted": "100.01",
+      "label": "sum of supplier_share_pct"
+    },
+    "supplier_share_pct_min": {
+      "value": 4.17,
+      "formatted": "4.17",
+      "label": "min of supplier_share_pct"
+    },
+    "supplier_share_pct_max": {
+      "value": 33.33,
+      "formatted": "33.33",
+      "label": "max of supplier_share_pct"
+    },
+    "supplier_share_pct_median": {
+      "value": 4.17,
+      "formatted": "4.17",
+      "label": "median of supplier_share_pct"
+    },
+    "team_share_pct_sum": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "sum of team_share_pct"
+    },
+    "team_share_pct_min": {
+      "value": 2.86,
+      "formatted": "2.86",
+      "label": "min of team_share_pct"
+    },
+    "team_share_pct_max": {
+      "value": 37.14,
+      "formatted": "37.14",
+      "label": "max of team_share_pct"
+    },
+    "team_share_pct_median": {
+      "value": 5.71,
+      "formatted": "5.71",
+      "label": "median of team_share_pct"
+    },
+    "coverage_supplier_team_rows": {
+      "value": 40,
+      "formatted": "40",
+      "label": "supplier team rows"
+    },
+    "coverage_suppliers": {
+      "value": 24,
+      "formatted": "24",
+      "label": "suppliers"
+    },
+    "coverage_teams": {
+      "value": 35,
+      "formatted": "35",
+      "label": "teams"
+    },
+    "coverage_countries": {
+      "value": 12,
+      "formatted": "12",
+      "label": "countries"
+    }
+  },
   "small_n": true,
   "small_n_note": "Small sample: 24 clothing suppliers dressing 35 teams in 2026. Census of the 2026 peloton's recorded suppliers.",
   "table": {

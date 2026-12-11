@@ -22,6 +22,123 @@
     "agg": "n",
     "formatted": "37,017"
   },
+  "figures": {
+    "n": {
+      "value": 37017,
+      "formatted": "37,017",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 37017,
+      "formatted": "37,017",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 144,
+      "formatted": "144",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 289952.0,
+      "formatted": "289,952",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2000.0,
+      "formatted": "2,000",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2013.5,
+      "formatted": "2,013.5",
+      "label": "median of year"
+    },
+    "models_sum": {
+      "value": 41364.0,
+      "formatted": "41,364",
+      "label": "sum of models"
+    },
+    "models_min": {
+      "value": 5.0,
+      "formatted": "5",
+      "label": "min of models"
+    },
+    "models_max": {
+      "value": 3816.0,
+      "formatted": "3,816",
+      "label": "max of models"
+    },
+    "models_median": {
+      "value": 142.5,
+      "formatted": "142.5",
+      "label": "median of models"
+    },
+    "median_tyre_mm_sum": {
+      "value": 5824.5,
+      "formatted": "5,824.5",
+      "label": "sum of median_tyre_mm"
+    },
+    "median_tyre_mm_min": {
+      "value": 23.0,
+      "formatted": "23",
+      "label": "min of median_tyre_mm"
+    },
+    "median_tyre_mm_max": {
+      "value": 61.0,
+      "formatted": "61",
+      "label": "max of median_tyre_mm"
+    },
+    "median_tyre_mm_median": {
+      "value": 39.0,
+      "formatted": "39",
+      "label": "median of median_tyre_mm"
+    },
+    "p25_tyre_mm_sum": {
+      "value": 5401.0,
+      "formatted": "5,401",
+      "label": "sum of p25_tyre_mm"
+    },
+    "p25_tyre_mm_min": {
+      "value": 23.0,
+      "formatted": "23",
+      "label": "min of p25_tyre_mm"
+    },
+    "p25_tyre_mm_max": {
+      "value": 57.0,
+      "formatted": "57",
+      "label": "max of p25_tyre_mm"
+    },
+    "p25_tyre_mm_median": {
+      "value": 35.0,
+      "formatted": "35",
+      "label": "median of p25_tyre_mm"
+    },
+    "p75_tyre_mm_sum": {
+      "value": 6344.0,
+      "formatted": "6,344",
+      "label": "sum of p75_tyre_mm"
+    },
+    "p75_tyre_mm_min": {
+      "value": 23.0,
+      "formatted": "23",
+      "label": "min of p75_tyre_mm"
+    },
+    "p75_tyre_mm_max": {
+      "value": 64.0,
+      "formatted": "64",
+      "label": "max of p75_tyre_mm"
+    },
+    "p75_tyre_mm_median": {
+      "value": 47.0,
+      "formatted": "47",
+      "label": "median of p75_tyre_mm"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

@@ -22,6 +22,103 @@
     "agg": "n",
     "formatted": "59,919"
   },
+  "figures": {
+    "n": {
+      "value": 59919,
+      "formatted": "59,919",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 59919,
+      "formatted": "59,919",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 139,
+      "formatted": "139",
+      "label": "table rows"
+    },
+    "reach_bin_mm_sum": {
+      "value": 56240.0,
+      "formatted": "56,240",
+      "label": "sum of reach_bin_mm"
+    },
+    "reach_bin_mm_min": {
+      "value": 340.0,
+      "formatted": "340",
+      "label": "min of reach_bin_mm"
+    },
+    "reach_bin_mm_max": {
+      "value": 480.0,
+      "formatted": "480",
+      "label": "max of reach_bin_mm"
+    },
+    "reach_bin_mm_median": {
+      "value": 400.0,
+      "formatted": "400",
+      "label": "median of reach_bin_mm"
+    },
+    "stack_bin_mm_sum": {
+      "value": 81280.0,
+      "formatted": "81,280",
+      "label": "sum of stack_bin_mm"
+    },
+    "stack_bin_mm_min": {
+      "value": 480.0,
+      "formatted": "480",
+      "label": "min of stack_bin_mm"
+    },
+    "stack_bin_mm_max": {
+      "value": 720.0,
+      "formatted": "720",
+      "label": "max of stack_bin_mm"
+    },
+    "stack_bin_mm_median": {
+      "value": 580.0,
+      "formatted": "580",
+      "label": "median of stack_bin_mm"
+    },
+    "size_rows_sum": {
+      "value": 59919.0,
+      "formatted": "59,919",
+      "label": "sum of size_rows"
+    },
+    "size_rows_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of size_rows"
+    },
+    "size_rows_max": {
+      "value": 3641.0,
+      "formatted": "3,641",
+      "label": "max of size_rows"
+    },
+    "size_rows_median": {
+      "value": 60.0,
+      "formatted": "60",
+      "label": "median of size_rows"
+    },
+    "models_sum": {
+      "value": 55618.0,
+      "formatted": "55,618",
+      "label": "sum of models"
+    },
+    "models_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of models"
+    },
+    "models_max": {
+      "value": 3450.0,
+      "formatted": "3,450",
+      "label": "max of models"
+    },
+    "models_median": {
+      "value": 55.0,
+      "formatted": "55",
+      "label": "median of models"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

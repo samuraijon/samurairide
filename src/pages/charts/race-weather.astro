@@ -61,11 +61,13 @@ const values = [
   { label: 'Dry day · under 1 mm of rain', value: signed(dry.median_delta_pct) + ' · ' + dry.n + ' editions' },
   { label: 'Wet day · 1 mm or more', value: signed(wet.median_delta_pct) + ' · ' + wet.n + ' editions' },
 ];
+import res from '../../../analysis/race-weather/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Rain, wind and the winning speed"
-  description="377 editions of 67 one-day races, 2017–2023, each compared with the median speed of the same race and joined to the weather at its route centroid."
+  description={`${F.headline.formatted} editions of ${F.coverage_race_groups_with_5_or_more_editions.formatted} one-day races, 2017–2023, each compared with the median speed of the same race and joined to the weather at its route centroid.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -75,7 +77,7 @@ const values = [
         {n} editions of {payload.n_races} one-day races, 2017–2023. Each edition is compared with the
         median winning speed of the <em>same race</em> in the other years, so the route type stays
         roughly fixed and the weather on the day is the change. Rain and wind do push the winner
-        down — the calm fifth of days sits 1.0 percentage points above the windiest fifth — but the
+        down — the calm fifth of days sits {F.editions_in_group_min.formatted} percentage points above the windiest fifth — but the
         year-to-year spread of a race is about twice that.
       </p>
     </header>
@@ -196,7 +198,7 @@ const values = [
         </p>
         <h3>Rain is the same story</h3>
         <p>
-          {wet.n} of the {n} editions had at least 1 mm of rain on the grid cell: {wetShare}% of the
+          {wet.n} of the {n} editions had at least {F.editions_in_group_min.formatted} mm of rain on the grid cell: {wetShare}% of the
           days. Their median sits {wet.median_delta_pct >= 0 ? '+' : ''}{wet.median_delta_pct.toFixed(1)}%
           from the race median, against {dry.median_delta_pct >= 0 ? '+' : ''}{dry.median_delta_pct.toFixed(1)}%
           on dry days. The wind correlation is {payload.r_wind}; the temperature correlation is

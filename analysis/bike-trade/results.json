@@ -22,6 +22,178 @@
     "agg": "n",
     "formatted": "37"
   },
+  "figures": {
+    "n": {
+      "value": 37,
+      "formatted": "37",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 37,
+      "formatted": "37",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 37,
+      "formatted": "37",
+      "label": "table rows"
+    },
+    "exports_usd_sum": {
+      "value": 8767596423.0,
+      "formatted": "8,767,596,423",
+      "label": "sum of exports_usd"
+    },
+    "exports_usd_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of exports_usd"
+    },
+    "exports_usd_max": {
+      "value": 2599500152.0,
+      "formatted": "2,599,500,152",
+      "label": "max of exports_usd"
+    },
+    "exports_usd_median": {
+      "value": 60955195.0,
+      "formatted": "60,955,195",
+      "label": "median of exports_usd"
+    },
+    "imports_usd_sum": {
+      "value": 6469566112.0,
+      "formatted": "6,469,566,112",
+      "label": "sum of imports_usd"
+    },
+    "imports_usd_min": {
+      "value": 3367727.0,
+      "formatted": "3,367,727",
+      "label": "min of imports_usd"
+    },
+    "imports_usd_max": {
+      "value": 1251063386.0,
+      "formatted": "1,251,063,386",
+      "label": "max of imports_usd"
+    },
+    "imports_usd_median": {
+      "value": 41954300.0,
+      "formatted": "41,954,300",
+      "label": "median of imports_usd"
+    },
+    "balance_usd_sum": {
+      "value": 2298030314.0,
+      "formatted": "2,298,030,314",
+      "label": "sum of balance_usd"
+    },
+    "balance_usd_min": {
+      "value": -1108117772.0,
+      "formatted": "-1,108,117,772",
+      "label": "min of balance_usd"
+    },
+    "balance_usd_max": {
+      "value": 2371881911.0,
+      "formatted": "2,371,881,911",
+      "label": "max of balance_usd"
+    },
+    "balance_usd_median": {
+      "value": -7101213.0,
+      "formatted": "-7,101,213",
+      "label": "median of balance_usd"
+    },
+    "exports_kg_sum": {
+      "value": 658253215.0,
+      "formatted": "658,253,215",
+      "label": "sum of exports_kg"
+    },
+    "exports_kg_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of exports_kg"
+    },
+    "exports_kg_max": {
+      "value": 484285294.0,
+      "formatted": "484,285,294",
+      "label": "max of exports_kg"
+    },
+    "exports_kg_median": {
+      "value": 1141345.0,
+      "formatted": "1,141,345",
+      "label": "median of exports_kg"
+    },
+    "imports_kg_sum": {
+      "value": 181030908.0,
+      "formatted": "181,030,908",
+      "label": "sum of imports_kg"
+    },
+    "imports_kg_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of imports_kg"
+    },
+    "imports_kg_max": {
+      "value": 35625623.0,
+      "formatted": "35,625,623",
+      "label": "max of imports_kg"
+    },
+    "imports_kg_median": {
+      "value": 2269665.0,
+      "formatted": "2,269,665",
+      "label": "median of imports_kg"
+    },
+    "export_usd_per_kg_sum": {
+      "value": 890.73,
+      "formatted": "890.73",
+      "label": "sum of export_usd_per_kg"
+    },
+    "export_usd_per_kg_min": {
+      "value": 4.37,
+      "formatted": "4.37",
+      "label": "min of export_usd_per_kg"
+    },
+    "export_usd_per_kg_max": {
+      "value": 82.23,
+      "formatted": "82.23",
+      "label": "max of export_usd_per_kg"
+    },
+    "export_usd_per_kg_median": {
+      "value": 22.81,
+      "formatted": "22.81",
+      "label": "median of export_usd_per_kg"
+    },
+    "import_usd_per_kg_sum": {
+      "value": 870.51,
+      "formatted": "870.51",
+      "label": "sum of import_usd_per_kg"
+    },
+    "import_usd_per_kg_min": {
+      "value": 2.16,
+      "formatted": "2.16",
+      "label": "min of import_usd_per_kg"
+    },
+    "import_usd_per_kg_max": {
+      "value": 83.97,
+      "formatted": "83.97",
+      "label": "max of import_usd_per_kg"
+    },
+    "import_usd_per_kg_median": {
+      "value": 23.52,
+      "formatted": "23.52",
+      "label": "median of import_usd_per_kg"
+    },
+    "coverage_reporters_requested": {
+      "value": 38,
+      "formatted": "38",
+      "label": "reporters requested"
+    },
+    "coverage_reporters_with_data": {
+      "value": 37,
+      "formatted": "37",
+      "label": "reporters with data"
+    },
+    "coverage_records": {
+      "value": 73,
+      "formatted": "73",
+      "label": "records"
+    }
+  },
   "small_n": true,
   "small_n_note": "Small sample: 37 Comtrade reporters for HS 8712 in 2023. Values are as reported; not a world total.",
   "table": {

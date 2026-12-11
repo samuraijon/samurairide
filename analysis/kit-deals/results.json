@@ -22,6 +22,163 @@
     "agg": "n",
     "formatted": "102"
   },
+  "figures": {
+    "n": {
+      "value": 102,
+      "formatted": "102",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 102,
+      "formatted": "102",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 15,
+      "formatted": "15",
+      "label": "table rows"
+    },
+    "years_running_sum": {
+      "value": 72.4,
+      "formatted": "72.4",
+      "label": "sum of years_running"
+    },
+    "years_running_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of years_running"
+    },
+    "years_running_max": {
+      "value": 18.0,
+      "formatted": "18",
+      "label": "max of years_running"
+    },
+    "years_running_median": {
+      "value": 4.0,
+      "formatted": "4",
+      "label": "median of years_running"
+    },
+    "at_risk_sum": {
+      "value": 499.0,
+      "formatted": "499",
+      "label": "sum of at_risk"
+    },
+    "at_risk_min": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "min of at_risk"
+    },
+    "at_risk_max": {
+      "value": 102.0,
+      "formatted": "102",
+      "label": "max of at_risk"
+    },
+    "at_risk_median": {
+      "value": 25.0,
+      "formatted": "25",
+      "label": "median of at_risk"
+    },
+    "events_sum": {
+      "value": 65.0,
+      "formatted": "65",
+      "label": "sum of events"
+    },
+    "events_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of events"
+    },
+    "events_max": {
+      "value": 22.0,
+      "formatted": "22",
+      "label": "max of events"
+    },
+    "events_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of events"
+    },
+    "censored_sum": {
+      "value": 34.0,
+      "formatted": "34",
+      "label": "sum of censored"
+    },
+    "censored_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of censored"
+    },
+    "censored_max": {
+      "value": 11.0,
+      "formatted": "11",
+      "label": "max of censored"
+    },
+    "censored_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of censored"
+    },
+    "survival_sum": {
+      "value": 5.9036,
+      "formatted": "5.9",
+      "label": "sum of survival"
+    },
+    "survival_min": {
+      "value": 0.0532,
+      "formatted": "0.05",
+      "label": "min of survival"
+    },
+    "survival_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of survival"
+    },
+    "survival_median": {
+      "value": 0.3595,
+      "formatted": "0.36",
+      "label": "median of survival"
+    },
+    "ci_low_sum": {
+      "value": 4.4888,
+      "formatted": "4.49",
+      "label": "sum of ci_low"
+    },
+    "ci_low_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ci_low"
+    },
+    "ci_low_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of ci_low"
+    },
+    "ci_low_median": {
+      "value": 0.249,
+      "formatted": "0.25",
+      "label": "median of ci_low"
+    },
+    "ci_high_sum": {
+      "value": 7.3542,
+      "formatted": "7.35",
+      "label": "sum of ci_high"
+    },
+    "ci_high_min": {
+      "value": 0.1419,
+      "formatted": "0.14",
+      "label": "min of ci_high"
+    },
+    "ci_high_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of ci_high"
+    },
+    "ci_high_median": {
+      "value": 0.4701,
+      "formatted": "0.47",
+      "label": "median of ci_high"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

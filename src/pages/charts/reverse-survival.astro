@@ -61,18 +61,20 @@ const values = [
   { label: 'Riders in the table', value: `${n.toLocaleString('en-GB')} · 9,649 still active in 2020` },
 ];
 const gap1 = 100 * (at(1).reverse - at(1).forward);
+import res from '../../../analysis/reverse-survival/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Careers read from the end backwards"
-  description="Two Kaplan–Meier curves for the same 51,861 riders: one anchored on a debut, one on a last season, 2010–2020."
+  description={`Two Kaplan–Meier curves for the same ${F.headline.formatted} riders: one anchored on a debut, one on a last season, 2010–2020.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-070 · Racing &amp; events</p>
       <h1>The ten-year window barely bends the career curve.</h1>
       <p class="lede">
-        Reading the same 51,861 careers from their last season backwards gives a curve
+        Reading the same {F.headline.formatted} careers from their last season backwards gives a curve
         {gap1.toFixed(1)} points above the forward one at one year and the same two-year median. The
         truncation at the window's edge is real, but it is small next to the shape of the curve.
       </p>

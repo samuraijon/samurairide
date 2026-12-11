@@ -61,11 +61,13 @@ const values = [
   { label: 'Race-years with a winner country', value: placed.toLocaleString('en-GB') },
   { label: 'Race-years with no country recorded', value: `${noCountry}` },
 ];
+import res from '../../../analysis/wins-by-nation/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Which country wins the most road races"
-  description="Race-years won by country in the UCI road calendar, 2010–2020: Italy 829, the Netherlands 800, France 614. A calendar of races, not a medal table."
+  description={`Race-years won by country in the UCI road calendar, 2010–2020: Italy ${F.wins_max.formatted} the Netherlands 800, France 614. A calendar of races, not a medal table.`}
 >
   <div class="wrap">
     <header class="page-head">

@@ -22,6 +22,93 @@
     "agg": "n",
     "formatted": "122"
   },
+  "figures": {
+    "n": {
+      "value": 122,
+      "formatted": "122",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 122,
+      "formatted": "122",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 122,
+      "formatted": "122",
+      "label": "table rows"
+    },
+    "start_year_sum": {
+      "value": 246388.0,
+      "formatted": "246,388",
+      "label": "sum of start_year"
+    },
+    "start_year_min": {
+      "value": 1996.0,
+      "formatted": "1,996",
+      "label": "min of start_year"
+    },
+    "start_year_max": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "max of start_year"
+    },
+    "start_year_median": {
+      "value": 2021.5,
+      "formatted": "2,021.5",
+      "label": "median of start_year"
+    },
+    "active_from_sum": {
+      "value": 246398.0,
+      "formatted": "246,398",
+      "label": "sum of active_from"
+    },
+    "active_from_min": {
+      "value": 2000.0,
+      "formatted": "2,000",
+      "label": "min of active_from"
+    },
+    "active_from_max": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "max of active_from"
+    },
+    "active_from_median": {
+      "value": 2021.5,
+      "formatted": "2,021.5",
+      "label": "median of active_from"
+    },
+    "active_to_sum": {
+      "value": 246952.0,
+      "formatted": "246,952",
+      "label": "sum of active_to"
+    },
+    "active_to_min": {
+      "value": 2010.0,
+      "formatted": "2,010",
+      "label": "min of active_to"
+    },
+    "active_to_max": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "max of active_to"
+    },
+    "active_to_median": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "median of active_to"
+    },
+    "coverage_sponsor_statements_without_start": {
+      "value": 91,
+      "formatted": "91",
+      "label": "sponsor statements without start"
+    },
+    "coverage_censored_statements": {
+      "value": 76,
+      "formatted": "76",
+      "label": "censored statements"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

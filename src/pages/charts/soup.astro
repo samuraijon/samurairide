@@ -76,18 +76,20 @@ const values = [
   { label: 'Weakest pair', value: `${weakest.x} × ${weakest.y}: ρ ${weakest.rho.toFixed(3)}, q ${weakest.q.toFixed(2)}` },
   { label: 'Pairs that are exactly zero', value: `${constant.length} · all involve finish rate, which is constant in this deposit` },
 ];
+import res from '../../../analysis/soup/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="The Soup: what moves with what"
-  description="A pre-registered rank screen of 73 race-edition pairs, 2017–2023, with BH control, permutation null, a season control and a split-half test."
+  description={`A pre-registered rank screen of ${F.table_rows.formatted} race-edition pairs, 2017–2023, with BH control, permutation null, a season control and a split-half test.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-071 · Racing &amp; events</p>
       <h1>Most parcours pairs move together, and one variable never moves at all.</h1>
       <p class="lede">
-        A pre-registered screen of 73 pairs across 5,791 race-editions. {hits.length} pass a
+        A pre-registered screen of {F.table_rows.formatted} pairs across {F.headline.formatted} race-editions. {hits.length} pass a
         false-discovery control, and the largest are all measures of climbing: share at 6% or
         steeper against the steepest kilometre reaches ρ {strongest.rho.toFixed(2)}. The screen says
         the parcours variables are one family, not thirteen independent facts. It also found that
@@ -202,7 +204,7 @@ const values = [
         <h3>It finds the family, not the cause</h3>
         <p>
           The strongest pair, {strongest.x} against {strongest.y}, is two measurements of the same
-          climb profile. The screen's value is the size of that redundancy: {hits.length} of 73 pairs
+          climb profile. The screen's value is the size of that redundancy: {hits.length} of {F.table_rows.formatted} pairs
           pass, so a later model can keep one climbing measure instead of five and lose almost
           nothing. It also flags what does <em>not</em> move: distance against paved share, and
           cobbles against speed, both sit at ρ under 0.03.

@@ -22,6 +22,143 @@
     "agg": "n",
     "formatted": "10"
   },
+  "figures": {
+    "n": {
+      "value": 10,
+      "formatted": "10",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 10,
+      "formatted": "10",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 33,
+      "formatted": "33",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 66726.0,
+      "formatted": "66,726",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2021.0,
+      "formatted": "2,021",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2023.0,
+      "formatted": "2,023",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2022.0,
+      "formatted": "2,022",
+      "label": "median of year"
+    },
+    "turnover_meur_sum": {
+      "value": 59476.16,
+      "formatted": "59,476.16",
+      "label": "sum of turnover_meur"
+    },
+    "turnover_meur_min": {
+      "value": 105.22,
+      "formatted": "105.22",
+      "label": "min of turnover_meur"
+    },
+    "turnover_meur_max": {
+      "value": 11000.0,
+      "formatted": "11,000",
+      "label": "max of turnover_meur"
+    },
+    "turnover_meur_median": {
+      "value": 663.56,
+      "formatted": "663.56",
+      "label": "median of turnover_meur"
+    },
+    "value_added_meur_sum": {
+      "value": 11049.69,
+      "formatted": "11,049.69",
+      "label": "sum of value_added_meur"
+    },
+    "value_added_meur_min": {
+      "value": 21.19,
+      "formatted": "21.19",
+      "label": "min of value_added_meur"
+    },
+    "value_added_meur_max": {
+      "value": 2600.0,
+      "formatted": "2,600",
+      "label": "max of value_added_meur"
+    },
+    "value_added_meur_median": {
+      "value": 150.4,
+      "formatted": "150.4",
+      "label": "median of value_added_meur"
+    },
+    "employed_sum": {
+      "value": 211924.0,
+      "formatted": "211,924",
+      "label": "sum of employed"
+    },
+    "employed_min": {
+      "value": 270.0,
+      "formatted": "270",
+      "label": "min of employed"
+    },
+    "employed_max": {
+      "value": 40000.0,
+      "formatted": "40,000",
+      "label": "max of employed"
+    },
+    "employed_median": {
+      "value": 2731.0,
+      "formatted": "2,731",
+      "label": "median of employed"
+    },
+    "enterprises_sum": {
+      "value": 13395.0,
+      "formatted": "13,395",
+      "label": "sum of enterprises"
+    },
+    "enterprises_min": {
+      "value": 32.0,
+      "formatted": "32",
+      "label": "min of enterprises"
+    },
+    "enterprises_max": {
+      "value": 2440.0,
+      "formatted": "2,440",
+      "label": "max of enterprises"
+    },
+    "enterprises_median": {
+      "value": 211.0,
+      "formatted": "211",
+      "label": "median of enterprises"
+    },
+    "turnover_per_employed_eur_sum": {
+      "value": 9874043.0,
+      "formatted": "9,874,043",
+      "label": "sum of turnover_per_employed_eur"
+    },
+    "turnover_per_employed_eur_min": {
+      "value": 124721.0,
+      "formatted": "124,721",
+      "label": "min of turnover_per_employed_eur"
+    },
+    "turnover_per_employed_eur_max": {
+      "value": 746222.0,
+      "formatted": "746,222",
+      "label": "max of turnover_per_employed_eur"
+    },
+    "turnover_per_employed_eur_median": {
+      "value": 281364.0,
+      "formatted": "281,364",
+      "label": "median of turnover_per_employed_eur"
+    }
+  },
   "small_n": true,
   "small_n_note": "Small sample: 10 European producer countries in the industry table. Descriptive of those ten, not of Europe.",
   "table": {

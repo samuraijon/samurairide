@@ -22,6 +22,83 @@
     "agg": "n",
     "formatted": "6"
   },
+  "figures": {
+    "n": {
+      "value": 6,
+      "formatted": "6",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 6,
+      "formatted": "6",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 7,
+      "formatted": "7",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 14148.0,
+      "formatted": "14,148",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2014.0,
+      "formatted": "2,014",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2025.0,
+      "formatted": "2,025",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2021.0,
+      "formatted": "2,021",
+      "label": "median of year"
+    },
+    "total_eur_sum": {
+      "value": 12135845.0,
+      "formatted": "12,135,845",
+      "label": "sum of total_eur"
+    },
+    "total_eur_min": {
+      "value": 1115775.0,
+      "formatted": "1,115,775",
+      "label": "min of total_eur"
+    },
+    "total_eur_max": {
+      "value": 2305250.0,
+      "formatted": "2,305,250",
+      "label": "max of total_eur"
+    },
+    "total_eur_median": {
+      "value": 1636460.0,
+      "formatted": "1,636,460",
+      "label": "median of total_eur"
+    },
+    "special_eur_sum": {
+      "value": 1323650.0,
+      "formatted": "1,323,650",
+      "label": "sum of special_eur"
+    },
+    "special_eur_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of special_eur"
+    },
+    "special_eur_max": {
+      "value": 768950.0,
+      "formatted": "768,950",
+      "label": "max of special_eur"
+    },
+    "special_eur_median": {
+      "value": 10000.0,
+      "formatted": "10,000",
+      "label": "median of special_eur"
+    }
+  },
   "small_n": true,
   "small_n_note": "Census of 6 grand tour prize years held as regulations. Complete for those years; missing years are not interpolated.",
   "table": {

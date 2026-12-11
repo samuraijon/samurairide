@@ -51,18 +51,20 @@ const values = bars.map(([country, n]) => ({
   label: country,
   value: `${n} brands · ${((n / total) * 100).toFixed(1)}%`,
 }));
+import res from '../../../analysis/brand-origins/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="Where cycling kit brands come from"
-  description="The country of origin of 298 cycling clothing and equipment brands in the Kit Index, led by the USA, the UK and Italy."
+  description={`The country of origin of ${F.headline.formatted} cycling clothing and equipment brands in the Kit Index, led by the USA, the UK and Italy.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-012 · Kit</p>
       <h1>Kit is worn everywhere. Its brands come from a few places.</h1>
       <p class="lede">
-        The Kit Index lists 298 brands. Nearly all of them have a country: {withCountry.length} of
+        The Kit Index lists {F.headline.formatted} brands. Nearly all of them have a country: {withCountry.length} of
         {' '}{total}. The USA, the UK and Italy account for {share}% between them, and the top five
         countries for more than half. What the index does not carry is where the factories are —
         this is the address on the label, not the address of the sewing floor.

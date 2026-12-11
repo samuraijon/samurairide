@@ -22,6 +22,143 @@
     "agg": "n",
     "formatted": "14,539"
   },
+  "figures": {
+    "n": {
+      "value": 14539,
+      "formatted": "14,539",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 14539,
+      "formatted": "14,539",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 8,
+      "formatted": "8",
+      "label": "table rows"
+    },
+    "fatal_sum": {
+      "value": 87.0,
+      "formatted": "87",
+      "label": "sum of fatal"
+    },
+    "fatal_min": {
+      "value": 6.0,
+      "formatted": "6",
+      "label": "min of fatal"
+    },
+    "fatal_max": {
+      "value": 17.0,
+      "formatted": "17",
+      "label": "max of fatal"
+    },
+    "fatal_median": {
+      "value": 11.5,
+      "formatted": "11.5",
+      "label": "median of fatal"
+    },
+    "serious_sum": {
+      "value": 3604.0,
+      "formatted": "3,604",
+      "label": "sum of serious"
+    },
+    "serious_min": {
+      "value": 84.0,
+      "formatted": "84",
+      "label": "min of serious"
+    },
+    "serious_max": {
+      "value": 667.0,
+      "formatted": "667",
+      "label": "max of serious"
+    },
+    "serious_median": {
+      "value": 529.5,
+      "formatted": "529.5",
+      "label": "median of serious"
+    },
+    "slight_sum": {
+      "value": 10848.0,
+      "formatted": "10,848",
+      "label": "sum of slight"
+    },
+    "slight_min": {
+      "value": 124.0,
+      "formatted": "124",
+      "label": "min of slight"
+    },
+    "slight_max": {
+      "value": 2608.0,
+      "formatted": "2,608",
+      "label": "max of slight"
+    },
+    "slight_median": {
+      "value": 1467.5,
+      "formatted": "1,467.5",
+      "label": "median of slight"
+    },
+    "total_sum": {
+      "value": 14539.0,
+      "formatted": "14,539",
+      "label": "sum of total"
+    },
+    "total_min": {
+      "value": 215.0,
+      "formatted": "215",
+      "label": "min of total"
+    },
+    "total_max": {
+      "value": 3266.0,
+      "formatted": "3,266",
+      "label": "max of total"
+    },
+    "total_median": {
+      "value": 1969.0,
+      "formatted": "1,969",
+      "label": "median of total"
+    },
+    "male_sum": {
+      "value": 11706.0,
+      "formatted": "11,706",
+      "label": "sum of male"
+    },
+    "male_min": {
+      "value": 186.0,
+      "formatted": "186",
+      "label": "min of male"
+    },
+    "male_max": {
+      "value": 2464.0,
+      "formatted": "2,464",
+      "label": "max of male"
+    },
+    "male_median": {
+      "value": 1627.5,
+      "formatted": "1,627.5",
+      "label": "median of male"
+    },
+    "female_sum": {
+      "value": 2697.0,
+      "formatted": "2,697",
+      "label": "sum of female"
+    },
+    "female_min": {
+      "value": 29.0,
+      "formatted": "29",
+      "label": "min of female"
+    },
+    "female_max": {
+      "value": 750.0,
+      "formatted": "750",
+      "label": "max of female"
+    },
+    "female_median": {
+      "value": 329.0,
+      "formatted": "329",
+      "label": "median of female"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

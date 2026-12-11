@@ -22,6 +22,83 @@
     "agg": "n",
     "formatted": "840"
   },
+  "figures": {
+    "n": {
+      "value": 840,
+      "formatted": "840",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 840,
+      "formatted": "840",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 840,
+      "formatted": "840",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 1645980.0,
+      "formatted": "1,645,980",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 1900.0,
+      "formatted": "1,900",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2019.0,
+      "formatted": "2,019",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 1959.5,
+      "formatted": "1,959.5",
+      "label": "median of year"
+    },
+    "per_million_sum": {
+      "value": 1197.0127,
+      "formatted": "1,197.01",
+      "label": "sum of per_million"
+    },
+    "per_million_min": {
+      "value": 0.0113,
+      "formatted": "0.01",
+      "label": "min of per_million"
+    },
+    "per_million_max": {
+      "value": 12.038,
+      "formatted": "12.04",
+      "label": "max of per_million"
+    },
+    "per_million_median": {
+      "value": 0.3134,
+      "formatted": "0.31",
+      "label": "median of per_million"
+    },
+    "coverage_terms": {
+      "value": 7,
+      "formatted": "7",
+      "label": "terms"
+    },
+    "coverage_terms_missing": {
+      "value": 0,
+      "formatted": "0",
+      "label": "terms missing"
+    },
+    "coverage_years": {
+      "value": 120,
+      "formatted": "120",
+      "label": "years"
+    },
+    "coverage_values": {
+      "value": 840,
+      "formatted": "840",
+      "label": "values"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

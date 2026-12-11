@@ -22,6 +22,103 @@
     "agg": "n",
     "formatted": "201"
   },
+  "figures": {
+    "n": {
+      "value": 201,
+      "formatted": "201",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 201,
+      "formatted": "201",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 201,
+      "formatted": "201",
+      "label": "table rows"
+    },
+    "distance_km_sum": {
+      "value": 27362.96,
+      "formatted": "27,362.96",
+      "label": "sum of distance_km"
+    },
+    "distance_km_min": {
+      "value": 2.77,
+      "formatted": "2.77",
+      "label": "min of distance_km"
+    },
+    "distance_km_max": {
+      "value": 243.43,
+      "formatted": "243.43",
+      "label": "max of distance_km"
+    },
+    "distance_km_median": {
+      "value": 148.64,
+      "formatted": "148.64",
+      "label": "median of distance_km"
+    },
+    "steepest_km_gain_m_sum": {
+      "value": 13933.0,
+      "formatted": "13,933",
+      "label": "sum of steepest_km_gain_m"
+    },
+    "steepest_km_gain_m_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of steepest_km_gain_m"
+    },
+    "steepest_km_gain_m_max": {
+      "value": 176.0,
+      "formatted": "176",
+      "label": "max of steepest_km_gain_m"
+    },
+    "steepest_km_gain_m_median": {
+      "value": 71.0,
+      "formatted": "71",
+      "label": "median of steepest_km_gain_m"
+    },
+    "steepest_km_grade_pct_sum": {
+      "value": 1393.22,
+      "formatted": "1,393.22",
+      "label": "sum of steepest_km_grade_pct"
+    },
+    "steepest_km_grade_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of steepest_km_grade_pct"
+    },
+    "steepest_km_grade_pct_max": {
+      "value": 17.6,
+      "formatted": "17.6",
+      "label": "max of steepest_km_grade_pct"
+    },
+    "steepest_km_grade_pct_median": {
+      "value": 7.14,
+      "formatted": "7.14",
+      "label": "median of steepest_km_grade_pct"
+    },
+    "steepest_km_at_km_sum": {
+      "value": 12608.6,
+      "formatted": "12,608.6",
+      "label": "sum of steepest_km_at_km"
+    },
+    "steepest_km_at_km_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of steepest_km_at_km"
+    },
+    "steepest_km_at_km_max": {
+      "value": 191.9,
+      "formatted": "191.9",
+      "label": "max of steepest_km_at_km"
+    },
+    "steepest_km_at_km_median": {
+      "value": 59.5,
+      "formatted": "59.5",
+      "label": "median of steepest_km_at_km"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

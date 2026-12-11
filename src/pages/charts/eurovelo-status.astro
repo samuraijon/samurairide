@@ -52,11 +52,13 @@ const values = routes.map((r) => ({
   label: `EV${r.route} · ${r.name}`,
   value: `${r.developed}% developed · ${r.km.toLocaleString('en-GB')} km${r.unclassified ? ` · ${r.unclassified}% unclassified` : ''}`,
 }));
+import res from '../../../analysis/eurovelo-status/results.json';
+const F = res.figures;
 ---
 
 <Base
   title="How much of EuroVelo is actually built?"
-  description="Developed share of all 17 EuroVelo routes in the ECF 2026 status report: 59.6% of 92,560 km, route by route."
+  description={`Developed share of all ${F.headline.formatted} EuroVelo routes in the ECF 2026 status report: 59.6% of ${F.length_km_sum.formatted} km, route by route.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -66,7 +68,7 @@ const values = routes.map((r) => ({
         The ECF’s 2026 status report puts the network at 92,558 km. Weighted by the route lengths in
         its own table, {developedKm.toLocaleString('en-GB', { maximumFractionDigits: 0 })} km —
         {developedShare.toFixed(1)}% — is developed, which matches the report’s “60%” headline. The
-        spread is the story: EV15 Rhine is fully developed, while EV2 Capitals is at
+        spread is the story: EV{F.unclassified_pct_max.formatted} Rhine is fully developed, while EV2 Capitals is at
         {routes[routes.length - 1].developed}%.
       </p>
     </header>

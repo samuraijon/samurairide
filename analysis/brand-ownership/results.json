@@ -22,6 +22,63 @@
     "agg": "n",
     "formatted": "298"
   },
+  "figures": {
+    "n": {
+      "value": 298,
+      "formatted": "298",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 298,
+      "formatted": "298",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 298,
+      "formatted": "298",
+      "label": "table rows"
+    },
+    "price_rows_sum": {
+      "value": 8.0,
+      "formatted": "8",
+      "label": "sum of price_rows"
+    },
+    "price_rows_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of price_rows"
+    },
+    "price_rows_max": {
+      "value": 4.0,
+      "formatted": "4",
+      "label": "max of price_rows"
+    },
+    "price_rows_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of price_rows"
+    },
+    "team_contracts_sum": {
+      "value": 40.0,
+      "formatted": "40",
+      "label": "sum of team_contracts"
+    },
+    "team_contracts_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of team_contracts"
+    },
+    "team_contracts_max": {
+      "value": 4.0,
+      "formatted": "4",
+      "label": "max of team_contracts"
+    },
+    "team_contracts_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of team_contracts"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {

@@ -65,6 +65,8 @@ const values = [
   { label: 'Exports, all reporters', value: `$${(totalExports / 1e9).toFixed(2)} bn` },
   { label: 'Imports, all reporters', value: `$${(totalImports / 1e9).toFixed(2)} bn` },
 ];
+import res from '../../../analysis/bike-trade/results.json';
+const F = res.figures;
 ---
 
 <Base
@@ -111,7 +113,7 @@ const values = [
         aria-label={`Bicycle trade balance 2023: China plus ${(china.balance / 1e9).toFixed(2)} billion dollars, Taiwan plus ${(rows.find((r) => r.iso3 === 'TWN')!.balance / 1e9).toFixed(2)}, United States minus ${(Math.abs(usa.balance) / 1e9).toFixed(2)}.`}
       >
         <line x1={mid} x2={mid} y1={top0 - 10} y2={H - 40} stroke="var(--line)" stroke-width="1" />
-        <text class="annotation-muted" x={mid} y={top0 - 24} text-anchor="middle">0</text>
+        <text class="annotation-muted" x={mid} y={top0 - 24} text-anchor="middle">{F.imports_kg_min.formatted}</text>
         <text class="annotation-muted" x={mid - 10} y={top0 - 40} text-anchor="end">surplus →</text>
         <text class="annotation-muted" x={mid + 10} y={top0 - 40} text-anchor="start">← deficit</text>
 

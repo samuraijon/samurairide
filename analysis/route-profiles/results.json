@@ -22,6 +22,103 @@
     "agg": "n",
     "formatted": "203"
   },
+  "figures": {
+    "n": {
+      "value": 203,
+      "formatted": "203",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 203,
+      "formatted": "203",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 203,
+      "formatted": "203",
+      "label": "table rows"
+    },
+    "distance_km_sum": {
+      "value": 27365.6,
+      "formatted": "27,365.6",
+      "label": "sum of distance_km"
+    },
+    "distance_km_min": {
+      "value": 0.7,
+      "formatted": "0.7",
+      "label": "min of distance_km"
+    },
+    "distance_km_max": {
+      "value": 243.4,
+      "formatted": "243.4",
+      "label": "max of distance_km"
+    },
+    "distance_km_median": {
+      "value": 148.5,
+      "formatted": "148.5",
+      "label": "median of distance_km"
+    },
+    "ascent_m_sum": {
+      "value": 290351.0,
+      "formatted": "290,351",
+      "label": "sum of ascent_m"
+    },
+    "ascent_m_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ascent_m"
+    },
+    "ascent_m_max": {
+      "value": 4054.0,
+      "formatted": "4,054",
+      "label": "max of ascent_m"
+    },
+    "ascent_m_median": {
+      "value": 1327.0,
+      "formatted": "1,327",
+      "label": "median of ascent_m"
+    },
+    "m_per_100km_sum": {
+      "value": 225181.0,
+      "formatted": "225,181",
+      "label": "sum of m_per_100km"
+    },
+    "m_per_100km_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of m_per_100km"
+    },
+    "m_per_100km_max": {
+      "value": 10337.0,
+      "formatted": "10,337",
+      "label": "max of m_per_100km"
+    },
+    "m_per_100km_median": {
+      "value": 1036.0,
+      "formatted": "1,036",
+      "label": "median of m_per_100km"
+    },
+    "max_ele_m_sum": {
+      "value": 123910.0,
+      "formatted": "123,910",
+      "label": "sum of max_ele_m"
+    },
+    "max_ele_m_min": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "min of max_ele_m"
+    },
+    "max_ele_m_max": {
+      "value": 3428.0,
+      "formatted": "3,428",
+      "label": "max of max_ele_m"
+    },
+    "max_ele_m_median": {
+      "value": 385.0,
+      "formatted": "385",
+      "label": "median of max_ele_m"
+    }
+  },
   "small_n": false,
   "small_n_note": "",
   "table": {
