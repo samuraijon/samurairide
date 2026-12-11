@@ -32,7 +32,11 @@ const all = parseCsv(raw).map((r) => ({
 
 const tour = all.filter((r) => r.race === 'Tour de France').sort((a, b) => a.year - b.year);
 const vuelta = all.filter((r) => r.race === 'Vuelta a España').sort((a, b) => a.year - b.year);
-const giro = all.find((r) => r.race === "Giro d'Italia")!;
+const giroSeries = all.filter((r) => r.race === "Giro d'Italia").sort((a, b) => a.year - b.year);
+const giro14 = giroSeries[0];
+const giro25 = giroSeries[giroSeries.length - 1];
+const giroChange = giro25.total - giro14.total;
+const giroPct = (100 * giroChange) / giro14.total;
 const tour19 = tour[0];
 const tour25 = tour[tour.length - 1];
 const vuelta19 = vuelta[0];
@@ -49,10 +53,10 @@ const right = W - 150;
 const top = 54;
 const bottom = H - 78;
 const maxY = 2500000;
-const x = (year: number) => left + ((year - 2019) / 6) * (right - left);
+const x = (year: number) => left + ((year - 2014) / 11) * (right - left);
 const y = (v: number) => bottom - (v / maxY) * (bottom - top);
 const yTicks = [0, 500000, 1000000, 1500000, 2000000, 2500000];
-const xTicks = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
+const xTicks = [2014, 2016, 2018, 2020, 2022, 2024, 2025];
 const mil = (n: number) => `€${(n / 1e6).toFixed(2)} m`;
 const eur = (n: number) => `€${n.toLocaleString('en-GB')}`;
 const signed = (n: number) => `${n >= 0 ? '+' : '−'}${eur(Math.abs(n))}`;
@@ -63,7 +67,9 @@ const values = [
   { label: 'Tour 2025', value: eur(tour25.total) },
   { label: 'Tour change, 2019 to 2025', value: `${signed(tourChange)} (${tourPct.toFixed(1)}%)` },
   { label: 'Vuelta change, 2019 to 2025', value: `${signed(vueltaChange)} (${vueltaPct.toFixed(1)}%)` },
-  { label: 'Giro 2025', value: `${eur(giro.total)} · one year only` },
+  { label: 'Giro 2014', value: eur(giro14.total) },
+  { label: 'Giro 2025', value: eur(giro25.total) },
+  { label: 'Giro change, 2014 to 2025', value: `${signed(giroChange)} (${giroPct.toFixed(1)}%)` },
 ];
 ---
 
@@ -76,11 +82,11 @@ const values = [
       <p class="eyebrow">Chart CH-064 · Economy &amp; industry</p>
       <h1>The Tour pays €13,550 more than in 2019. That is 0.6% in six years.</h1>
       <p class="lede">
-        Six official regulations, three races, one finding: the prize funds barely move. The Tour
+        Seven official regulations, three races, one finding: the prize funds barely move. The Tour
         went from {eur(tour19.total)} in 2019 to {eur(tour25.total)} in 2025, a rise of
-        {' '}{tourPct.toFixed(1)}%. The Vuelta fell {Math.abs(vueltaPct).toFixed(1)}%, from
-        {' '}{eur(vuelta19.total)} to {eur(vuelta25.total)}. The Giro has one year only, because no
-        official 2019 or 2021 regulation was found.
+        {' '}{tourPct.toFixed(1)}%.         The Vuelta fell {Math.abs(vueltaPct).toFixed(1)}%, from
+        {' '}{eur(vuelta19.total)} to {eur(vuelta25.total)}. The Giro rose
+        {' '}{giroPct.toFixed(1)}% since 2014, from {eur(giro14.total)} to {eur(giro25.total)}.
       </p>
     </header>
   </div>
@@ -92,22 +98,22 @@ const values = [
       data-source-id="SRC-036"
       data-licence="ASO and RCS copyright; official facts"
       data-n={all.length}
-      kicker={`6 editions · 2019–2025 · ${all.length} official PDFs`}
-      title="Prize fund of the grand tours, 2019 to 2025"
-      source="ASO and RCS regulations: Tour 2019, 2021, 2025; Vuelta 2019, 2025; Giro 2025"
+      kicker={`${all.length} editions · 2014–2025 · ${all.length} official PDFs`}
+      title="Prize fund of the grand tours, 2014 to 2025"
+      source="ASO and RCS regulations: Tour 2019, 2021, 2025; Vuelta 2019, 2025; Giro 2014, 2025"
       sourceUrl="https://netstorage.lequipe.fr/ASO/cycling_tdf/rules-reglement-tour-de-france-2019.pdf"
       licence="ASO and RCS copyright; figures cited, PDFs not republished"
       n={all.length}
-      method="One row per race and edition, read from the organiser's regulation. Each document's prize lines must sum to the total printed in the same document: Tour eight lines, Vuelta thirteen, Giro regular plus special. A mismatch stops the recipe. The Giro 2019 and 2021 regulations were not found on an official host, so those years are absent, not estimated. The derived table is data/derived/prize-series.csv."
+      method="One row per race and edition, read from the organiser's regulation. Each document's prize lines must sum to the total printed in the same document: Tour eight lines, Vuelta thirteen, Giro regular plus special. A mismatch stops the recipe. The Giro has 2014 and 2025 only: its 2019 and 2021 regulations were not found, so those years are absent, not estimated. The 2014 Giro total is 867,510 regular + 432,900 riders' special + 77,800 teams' special. The derived table is data/derived/prize-series.csv."
       dataDate="2026-12-11"
-      caveat={`<b>Cash, not real terms.</b> These are the figures printed in each regulation, before tax and team shares, and they are not adjusted for prices: a flat cash fund buys less in 2025 than in 2019. The Giro line has one point, so it shows a level, not a trend. The women's tours are not in this table.`}
+      caveat={`<b>Cash, not real terms.</b> These are the figures printed in each regulation, before tax and team shares, and they are not adjusted for prices: a flat cash fund buys less in 2025 than in 2019. The Giro has two points eleven years apart, so it shows a direction, not a yearly trend; its 2019 and 2021 editions are missing. The women's tours are not in this table.`}
       values={values}
     >
       <svg
         class="chart-svg"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Prize funds: Tour ${tour19.total} in 2019, ${tour[1].total} in 2021 and ${tour25.total} in 2025; Vuelta ${vuelta19.total} and ${vuelta25.total}; Giro ${giro.total} in 2025.`}
+        aria-label={`Prize funds: Tour ${tour19.total} in 2019, ${tour[1].total} in 2021 and ${tour25.total} in 2025; Vuelta ${vuelta19.total} and ${vuelta25.total}; Giro ${giro14.total} in 2014 and ${giro25.total} in 2025.`}
       >
         {yTicks.map((t) => (
           <g>
@@ -146,14 +152,20 @@ const values = [
             <text class="annotation-muted" x={x(r.year) + (i === 0 ? 10 : 0)} y={y(r.total) + 24} text-anchor={i === 0 ? 'start' : 'middle'}>{mil(r.total)}</text>
           </g>
         ))}
-        <g>
-          <circle cx={x(giro.year)} cy={y(giro.total)} r="6" fill="var(--green)">
-            <title>{`Giro ${giro.year}: ${eur(giro.total)}`}</title>
-          </circle>
-          <text class="annotation-muted" x={x(giro.year) - 12} y={y(giro.total) - 14} text-anchor="end">
-            Giro {mil(giro.total)} (2025 only)
-          </text>
-        </g>
+        <polyline
+          points={giroSeries.map((r) => `${x(r.year)},${y(r.total)}`).join(' ')}
+          fill="none" stroke="var(--green)" stroke-width="3" stroke-linejoin="round"
+        />
+        {giroSeries.map((r, i) => (
+          <g>
+            <circle cx={x(r.year)} cy={y(r.total)} r="6" fill="var(--green)">
+              <title>{`Giro ${r.year}: ${eur(r.total)}`}</title>
+            </circle>
+            <text class="annotation-muted" x={x(r.year) + (i === 0 ? 10 : 0)} y={y(r.total) - 14} text-anchor={i === 0 ? 'start' : 'middle'}>
+              Giro {mil(r.total)}
+            </text>
+          </g>
+        ))}
 
         <line class="axis" x1={left} x2={right} y1={bottom} y2={bottom} />
         <line class="axis" x1={left} x2={left} y1={top - 10} y2={bottom} />
@@ -163,8 +175,8 @@ const values = [
           <text class="annotation-muted" x="24" y="4">Tour de France</text>
           <line x1="150" x2="166" y1="0" y2="0" stroke="var(--orange)" stroke-width="3" />
           <text class="annotation-muted" x="174" y="4">Vuelta a España</text>
-          <circle cx="300" cy="0" r="5" fill="var(--green)" />
-          <text class="annotation-muted" x="312" y="4">Giro d'Italia (one year)</text>
+          <line x1="300" x2="316" y1="0" y2="0" stroke="var(--green)" stroke-width="3" />
+          <text class="annotation-muted" x="324" y="4">Giro d'Italia</text>
         </g>
 
         <text class="axis-title" x={(left + right) / 2} y={H - 16} text-anchor="middle">Edition year</text>
@@ -191,8 +203,9 @@ const values = [
         <h3>The Vuelta moved by −0.4%</h3>
         <p>
           {eur(vuelta19.total)} in 2019 and {eur(vuelta25.total)} in 2025, a fall of
-          {' '}{eur(Math.abs(vueltaChange))}. The Giro's 2025 fund, {eur(giro.total)}, is the largest
-          single change in the table, but with one year it cannot show a trend.
+          {' '}{eur(Math.abs(vueltaChange))}. The Giro rose {giroPct.toFixed(1)}% since 2014:
+          {eur(giro14.total)} then, {eur(giro25.total)} now. The 2014 fund put 432,900 in a riders'
+          special pot and 77,800 in a teams' pot; 2025 keeps one special pot of 768,950.
         </p>
         <h3>What the table cannot say</h3>
         <p>

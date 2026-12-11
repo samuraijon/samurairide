@@ -2,6 +2,17 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 59 — 2026-12-11
+
+**The Giro gets a second point, from its 2014 regulation.** The 2014 RCS regulation is hosted by
+Gazzetta, the organiser's publisher, so it counts as the organiser's own copy. It prints
+867,510 regular prizes, 432,900 in a riders' special pot and 77,800 in a teams' pot, for
+1,378,210 in total.
+
+`DT-072`/`CH-064` now runs 2014–2025: the Giro rose 18.7% (1,378,210 to 1,636,460), the Tour
+0.6% and the Vuelta fell 0.4%. The Giro's 2019 and 2021 editions are still absent, and the
+chart says so instead of drawing a yearly trend.
+
 ## rev 58 — 2026-12-11
 
 **The women's Tour, from its own regulation.** `DT-073`/`CH-065` reads section 8 of the 2025

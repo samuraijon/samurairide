@@ -8,10 +8,10 @@ Held editions, all official:
 
   Tour    2019, 2021, 2025   ASO regulations
   Vuelta  2019, 2025         ASO regulations
-  Giro    2025               RCS regulation
+  Giro    2014, 2025         RCS regulations (2014 hosted by Gazzetta)
 
-The Giro's 2019 and 2021 regulations were not found on an official host, so the
-Giro has one year and is drawn as a single point. No figure is estimated.
+The Giro's 2019 and 2021 regulations were not found, so those years are absent
+and the Giro line joins 2014 to 2025. No figure is estimated.
 
 Every document is checked against its own printed total: the Tour's eight lines,
 the Vuelta's thirteen lines, the Giro's regular plus special summary. A mismatch
@@ -40,7 +40,7 @@ TOUR_FILES = {
     2025: "tdf25-reglement-fr-en.pdf",
 }
 VUELTA_FILES = {2019: "ve19-reglamento-fr.pdf", 2025: "12-lv25-reglamento-ingles-tecnico-v6.pdf"}
-GIRO_FILES = {2025: "giro25-regolamento.pdf"}
+GIRO_FILES = {2014: "giro14-regolamento-ing.pdf", 2025: "giro25-regolamento.pdf"}
 
 TOUR_LINES = [
     "CLASSEMENT DES ÉTAPES",
@@ -112,9 +112,17 @@ def vuelta(year: int) -> dict[str, object]:
 def giro(year: int) -> dict[str, object]:
     path = RAW / GIRO_FILES[year]
     text = text_of(path)
-    tail = text[text.find("RIEPILOGO DEI PREMI"):]
-    totals = [euro(m) for m in re.findall(r"Totale €\s*([\d.]+)", tail)]
-    regular, special, total = totals[0], totals[1], totals[2]
+    if "RIEPILOGO DEI PREMI" in text:
+        tail = text[text.find("RIEPILOGO DEI PREMI"):]
+        totals = [euro(m) for m in re.findall(r"Totale €\s*([\d.]+)", tail)]
+        regular, special, total = totals[0], totals[1], totals[2]
+    else:
+        block = text[text.find("Riders’ Regular Prizes"):][:400]
+        amounts = [euro(m) for m in re.findall(r"€\s*([\d,]+)", block)]
+        if len(amounts) < 4:
+            raise SystemExit(f"Giro {year}: overall block not parsed")
+        regular, total = amounts[0], amounts[-1]
+        special = amounts[1] + amounts[2]
     if regular + special != total:
         raise SystemExit(f"Giro {year}: {regular}+{special} != {total}")
     return {"race": "Giro d'Italia", "year": year, "total_eur": total,

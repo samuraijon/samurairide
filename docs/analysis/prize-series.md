@@ -4,20 +4,21 @@ Chart CH-064, table DT-072, sources SRC-036, retrievals DS-011 and DS-012.
 
 ## What is held
 
-| Race | 2019 | 2021 | 2025 |
-|---|---|---|---|
-| Tour de France | 2,291,700 | 2,288,450 | 2,305,250 |
-| Vuelta a España | 1,120,000 | – | 1,115,775 |
-| Giro d'Italia | – | – | 1,636,460 |
+| Race | 2014 | 2019 | 2021 | 2025 |
+|---|---|---|---|---|
+| Tour de France | – | 2,291,700 | 2,288,450 | 2,305,250 |
+| Vuelta a España | – | 1,120,000 | – | 1,115,775 |
+| Giro d'Italia | 1,378,210 | – | – | 1,636,460 |
 
-Six official regulations, each read from the organiser's own PDF. The Tour rose
-€13,550 (+0.6%) in six years; the Vuelta fell €4,225 (−0.4%).
+Seven official regulations, each read from the organiser's own PDF. The Tour rose
+€13,550 (+0.6%) in six years; the Vuelta fell €4,225 (−0.4%); the Giro rose
+€258,250 (+18.7%) since 2014.
 
 ## The gap, stated
 
-No official RCS regulation for the 2019 or 2021 Giro was found. The Giro therefore
-has one point, 2025, and the chart draws it as a single dot, not a line. No figure
-is estimated to fill the gap.
+No RCS regulation for the 2019 or 2021 Giro was found. The Giro therefore has 2014
+(the official RCS regulation hosted by Gazzetta) and 2025, and the chart joins them
+with a line. No figure is estimated to fill the gap; the line spans eleven years.
 
 ## Checks in the recipe
 
@@ -28,6 +29,7 @@ is estimated to fill the gap.
 - Tour 2025: eight lines sum to €2,305,250.
 - Vuelta 2019: thirteen lines sum to €1,120,000.
 - Vuelta 2025: thirteen lines sum to €1,115,775.
+- Giro 2014: 867,510 regular + 432,900 riders' special + 77,800 teams' special = €1,378,210.
 - Giro 2025: 867,510 regular + 768,950 special = €1,636,460.
 
 ## What it says
