@@ -60,7 +60,7 @@ window over the same 203-route sample). Nothing in the catalogue is now waiting 
 |---|---|
 | D1 The Soup | the variable dictionary must be committed **before** the run (§16 pre-registration); running a screen before freezing the variables is the thing that rule exists to prevent |
 | D2 entry fee × field age | no entry-fee data and no amateur field ages |
-| D3 quantile speed law | distances are now held in `DT-024`; the quantile fit is not drawn |
+| D3 quantile speed law | tested 2026-12-11 and **not drawn**: on the 73 editions since 2000 (distance 2,893–3,676 km) the p10 and median slopes are 0.0 km/h per 100 km (bootstrap intervals 0.0 to 0.5 and 0.0 to 0.0), so a separate quantile chart would restate `CH-010` on a narrower sample. It waits for a wider distance range with an era control, not for a fit |
 | D4 bike price × rider age | no dataset carries both; blocked by the plan itself |
 
 ### E. Money
