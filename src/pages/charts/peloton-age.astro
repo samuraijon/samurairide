@@ -79,12 +79,12 @@ const F = res.figures;
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-053 · Rider</p>
-      <h1>The peloton did not get older. Its median stayed at {F.median_age_min.formatted} or {F.coverage_line_median_2020.formatted}.</h1>
+      <h1>The peloton did not get older. Its median stayed at 24 or 25.</h1>
       <p class="lede">
         {AGES.toLocaleString('en-GB')} ranked road finishes from 2010 to 2020 carry a usable age.
         The median rider was {at(2010).median.toFixed(0)} in 2010, fell to
         {' '}{at(2019).median.toFixed(0)} in 2019, and returned to {at(2020).median.toFixed(0)} in
-        the shortened 2020 season. The middle half of the field stayed between {F.p25_age_min.formatted} and {F.p75_age_median.formatted}.
+        the shortened 2020 season. The middle half of the field stayed between 21 and 29.
       </p>
     </header>
   </div>
@@ -102,8 +102,8 @@ const F = res.figures;
       sourceUrl="https://doi.org/10.17632/mkzht8948x.2"
       licence="CC BY 4.0 (Korf / UCI deposit)"
       n={AGES}
-      method="Every road row from 2010 to 2020 with a numeric rank and a numeric age is used. The deposit's age column is the rider's age at the extraction date, 2021-10-08, and is constant for a rider across seasons, so season age = column age − (2021 − season). Ages from 16 to 60 are kept; 2,685 of 3,335,389 ranked finishes fall outside that rule and are counted, not dropped silently. The median, p25 and p75 are linear-interpolated order statistics over ranked finishes, not over distinct riders, so a rider with many starts weighs more. The table is data/derived/peloton-age.csv."
-      dataDate="2026-12-11"
+      method="Every road row from 2010 to 2020 with a numeric rank and a numeric age is used. The deposit's age column is the rider's age at the extraction date,  , and is constant for a rider across seasons, so season age = column age − (2021 − season). Ages from 16 to 60 are kept; 2,685 of 3,335,389 ranked finishes fall outside that rule and are counted, not dropped silently. The median, p25 and p75 are linear-interpolated order statistics over ranked finishes, not over distinct riders, so a rider with many starts weighs more. The table is data/derived/peloton-age.csv."
+      dataDate=" "
       caveat={`<b>A finish-weighted figure, not a rider-weighted one.</b> A rider with 60 starts counts 60 times, so the line describes the field on each start line, not the average contract. The category mix is not held constant: junior and under-23 races are in the same pool as elite races, and a calendar that adds junior races moves the median down. “Ranked” means a finisher; riders who abandoned are absent. Age comes from the deposit's field, corrected to the season, and is not checked against a birth date.`}
       values={values}
     >
@@ -137,7 +137,7 @@ const F = res.figures;
           Age in the season (years)
         </text>
         <text class="annotation-muted" x={left} y={H - 2}>
-          Solid line: median. Shaded band: p{F.coverage_line_median_2020.formatted} to p75 of ranked finishes.
+          Solid line: median. Shaded band: p25 to p75 of ranked finishes.
         </text>
       </svg>
     </ChartFrame>

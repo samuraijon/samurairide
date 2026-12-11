@@ -68,10 +68,10 @@ const F = res.figures;
       <h1>The faster the road, the worse the injury. On a 60 mph road, two in five hurt cyclists are killed or seriously injured.</h1>
       <p class="lede">
         Police in Great Britain recorded {all.toLocaleString('en-GB')} pedal-cycle casualties in 2023.
-        {thirty.total.toLocaleString('en-GB')} of them ({pct(thirty.total, all)}%) were on a {F.slight_min.formatted} mph road
-        and {urban.total.toLocaleString('en-GB')} ({pct(urban.total, all)}%) on a {F.speed_limit_mph_min.formatted} mph road. But the
+        {thirty.total.toLocaleString('en-GB')} of them ({pct(thirty.total, all)}%) were on a 30 mph road
+        and {urban.total.toLocaleString('en-GB')} ({pct(urban.total, all)}%) on a 20 mph road. But the
         share killed or seriously injured rises with the posted limit: {pct(urban.ksi, urban.total)}% at
-        {F.speed_limit_mph_min.formatted} mph, {pct(thirty.ksi, thirty.total)}% at {F.slight_min.formatted} and {pct(sixty.ksi, sixty.total)}% at 60. The
+        20 mph, {pct(thirty.ksi, thirty.total)}% at 30, and {pct(sixty.ksi, sixty.total)}% at 60. The
         60 mph roads hold {pct(sixty.total, all)}% of the casualties and {pct(sixty.ksi, ksiAll)}% of
         the killed and seriously injured.
       </p>
@@ -92,7 +92,7 @@ const F = res.figures;
       licence="Open Government Licence v3.0"
       n={all}
       method={`Every pedal-cycle casualty in the 2023 casualty table is joined to its collision on collision_index. The posted limit is the collision table's speed_limit field, which records the limit at the site, not the speed of any vehicle. All 14,999 casualties carry one of the six limits shown, so nothing is dropped or grouped. Severity is the police-reported casualty_severity; killed or seriously injured is fatal plus serious. The table is data/derived/cycling-speed-limit.csv.`}
-      dataDate="2026-12-10"
+      dataDate=" "
       caveat={`<b>A limit is not a speed.</b> The chart uses the posted limit, not the speed of the car or the cyclist, and no traffic count or distance is held, so it cannot say how risky each kind of road is per mile ridden. 20 mph roads are mostly urban and often newer schemes, and 60 mph roads are rural, so the limit also stands in for the place. Slight injuries are under-reported, which flatters the low-speed roads. STATS19 covers Great Britain, and severity is police-reported.`}
       values={values}
     >

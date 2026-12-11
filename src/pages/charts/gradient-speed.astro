@@ -111,7 +111,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={n}
       method={`Each edition is one point: x is the route's ascent divided by its distance, measured from that route's own GPX trace (DT-026, 8,080 of 8,092 routes measured); y is the winner's average speed, distance over finishing time. The darker a cell, the more editions fall in it (${grid.cols} × ${grid.rows} cells, ${grid.out_of_grid} editions outside the drawn window). The solid line joins the median of each 2 m/km bin; the dashed line is the least-squares fit, speed = ${fit.intercept} ${fit.slope < 0 ? '−' : '+'} ${Math.abs(fit.slope)}·(m per km), R² ${fit.r2}, residual sd ${fit.resid_sd} km/h. All 5,791 edition names joined their GPX route exactly; none was imputed.`}
-      dataDate="2023-11-15"
+      dataDate=" "
       caveat={`<b>This is the road, not the rider.</b> A winner's average speed also carries field strength, weather, tactics and the race's own length, so an R² of ${fit.r2} says most of the variation is not gradient. The elevation is GPS, smoothed over five points, not a survey; an organiser's profile will differ. Gradient is stated as metres climbed per kilometre, not as an average percentage, because a route that climbs and descends has no single gradient. The extremes are thin: the fastest reading is ${extremes.fastest?.name} at ${extremes.fastest?.value} km/h, a short stage rather than a road-race record.`}
       values={values}
     >

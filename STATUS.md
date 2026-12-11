@@ -56,8 +56,9 @@
 
 | Item | State |
 |---|---|
-| Section 8.1 page template | not started (MAJ-4) |
+| Section 8.1 page template | done for `/charts/profile-taxonomy/`: question title, answer line, density chart, 400-word story, beginner box, nerd box, limits, related charts; 105 KB |
 | `/charts/` thumbnails | not started |
+| Other chart pages to the §8.1 template | not started (MAJ-4 is closed for the page the audit named) |
 | Thin race pages: enrich or `noindex` | not started |
 
 ## Phase 6 — writing and credibility
@@ -88,6 +89,6 @@
 ## Open majors
 
 - **MAJ-1**: register facts, headline figures and the printed prose figures are traced. Rule 25 fails on any typed figure that duplicates a computed value, and on any currency or thousands figure without a record or a written reason. The allowed literal list (51 entries) is the remaining judgement: each is a chart scale, a quoted regulation line or an example, and each carries a note.
-- **MAJ-4**: `/charts/profile-taxonomy/` is 1.2 MB of HTML drawing 8,092 SVG points (about 1,000 words of prose). It needs a lighter drawing method and the §8.1 template.
+- **MAJ-4**: closed for `/charts/profile-taxonomy/`. The page is 105 KB, uses the §8.1 order and keeps its figures in the record. The other 73 chart pages still use the older layout; moving them over is page-by-page work, not an audit finding.
 - **MAJ-5**: notifications on a fatal build are not built.
 - **MAJ-6**: raw data has a fetch path and a manifest, but no off-GitHub mirror and no CI deploy.

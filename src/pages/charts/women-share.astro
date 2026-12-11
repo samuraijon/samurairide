@@ -71,7 +71,7 @@ const F = res.figures;
 
 <Base
   title="What the women's races pay"
-  description={`In 2025 the three women's grand tours paid 11% to 15% of the men's funds: Tour de France Femmes €${F.women_eur_max.formatted} of €${F.men_eur_max.formatted} Giro d'Italia Women €${F.women_eur_median.formatted} of €${F.men_eur_median.formatted} La Vuelta Femenina €${F.women_eur_min.formatted} of €${F.men_eur_min.formatted}. Official ASO and RCS regulations.`}
+  description={`In 2025 the three women's grand tours paid 11% to 15% of the men's funds: Tour de France Femmes €${F.women_eur_max.formatted} of €${F.men_eur_max.formatted}, Giro d'Italia Women €${F.women_eur_median.formatted} of €${F.men_eur_median.formatted}, La Vuelta Femenina €${F.women_eur_min.formatted} of €${F.men_eur_min.formatted}. Official ASO and RCS regulations.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -101,7 +101,7 @@ const F = res.figures;
       licence="ASO and RCS copyright; figures cited, PDFs not republished"
       n={all.length}
       method="Three rows, one per race. Men's totals come from DT-071, read from the 2025 Tour, Giro and Vuelta regulations. Women's Tour total comes from DT-073, which checks its seven lines and the 1.82% tax. Giro Women total comes from DT-075, which checks fourteen article-30 lines against the printed 250,000. Vuelta Femenina total is rebuilt in this recipe from 7 stage columns at 6,360 and nine classification columns (71,000 general, 4,500 points, 4,500 mountain, 4,500 teams, 500 young, 500 Spanish, 500 combative, 500 Cima), and must equal the printed TOTAL FINAL of 131,020. The recipe stops on any mismatch. The derived table is data/derived/women-share.csv. The 2024 Giro Women fund comes from DT-077: article 28 of the 2024 roadbook prints the same fourteen amounts and the same printed total of 250,000, and the recipe stops unless every line matches the 2025 table."
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>A share, not a rate.</b> The women’s races are shorter: nine days for the Tour, eight for the Giro, seven for the Vuelta, against 21 for the men. Per racing day the gap narrows to about a quarter to two-fifths, but it does not close. Figures are before tax and team shares. The Giro Women prints one total, with no separate union tax line; the ASO races print a tax line. The 2024 Giro Women roadbook prints the same fourteen amounts and the same €250,000, so the RCS race did not change its fund between the two years.`}
       values={values}
     >
@@ -176,7 +176,7 @@ const F = res.figures;
         <h3>The day count explains part of the gap</h3>
         <p>
           The women’s Tour runs {tour.womenDays} days and pays {eur(tour.womenPerDay)} a day; the men’s
-          race runs {F.men_days_median.formatted} and pays {eur(tour.menPerDay)}. The Giro pairs {eur(giro.womenPerDay)} with
+          race runs 21 and pays {eur(tour.menPerDay)}. The Giro pairs {eur(giro.womenPerDay)} with
           {' '}{eur(giro.menPerDay)}, and the Vuelta {eur(vuelta.womenPerDay)} with
           {' '}{eur(vuelta.menPerDay)}. Shorter races need smaller funds, so the per-day comparison is
           fairer than the total. Even so, the women’s rates run from a quarter to two-fifths of the

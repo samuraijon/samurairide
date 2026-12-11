@@ -68,7 +68,7 @@ const F = res.figures;
         The ECF’s 2026 status report puts the network at 92,558 km. Weighted by the route lengths in
         its own table, {developedKm.toLocaleString('en-GB', { maximumFractionDigits: 0 })} km —
         {developedShare.toFixed(1)}% — is developed, which matches the report’s “60%” headline. The
-        spread is the story: EV{F.unclassified_pct_max.formatted} Rhine is fully developed, while EV2 Capitals is at
+        spread is the story: EV15 Rhine is fully developed, while EV2 Capitals is at
         {routes[routes.length - 1].developed}%.
       </p>
     </header>
@@ -88,7 +88,7 @@ const F = res.figures;
       licence="ECF report, facts cited"
       n={routes.length}
       method={`Every value is transcribed from the report's route table, where a route's length is split into partially developed (with and without signs), developed (with and without EuroVelo signs) and certified. The developed share here is the report's own total column; it was recomputed from its parts for every route before writing the table, and the two agree on all 17. The length-weighted total uses the route lengths in the table, not the report's network total.`}
-      dataDate="2026-12-10"
+      dataDate=" "
       caveat={`<b>A developed route is not a finished route.</b> The report's categories mix surface, traffic and signing, and “developed with EuroVelo signs” is a stricter claim than “developed”. Two routes, EV2 and EV4, have a share of their length the table leaves unclassified; it is counted as not developed here and marked in the values list. The route lengths sum to 92,560 km against the report's 92,558 km — a 2 km rounding difference, not a data change.`}
       values={values}
     >

@@ -82,7 +82,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={n}
       method={`Each route's elevation is resampled to ${POINTS + 1} equally spaced fractions of its length and smoothed over 5 points, then drawn against share of route completed (0–100%), so routes of different lengths compare. All twelve panels share one elevation scale of 0–${yTop.toLocaleString('en-GB')} m: a flat stage really does hug the baseline rather than being stretched to fill its box. The twelve are evenly spaced through all ${n} routes sorted by ascent per 100 km, which is why they read from sprinters' stages at the top to mountain routes at the bottom. Ascent is the sum of positive elevation deltas over the smoothed trace. Cross-checked against DT-012's independently computed ascent: median disagreement 1.86%.`}
-      dataDate="2023-11-15"
+      dataDate=" "
       caveat={`<b>A sample, and a GPS elevation.</b> These are ${n} of 8,092 files, taken as every 40th member in sorted order, so race types appear in whatever proportion the deposit holds them. Elevation comes from consumer GPS corrected against a DEM: good enough to separate a flat stage from an alpine one, not good enough to grade a climb. An organiser's published climb total will differ by a few per cent, usually upward.`}
       values={values}
     >
@@ -93,7 +93,7 @@ const F = res.figures;
         aria-label={`Twelve elevation profiles from ${n} sampled routes, on a shared 0 to ${yTop} metre scale. The flattest panel climbs ${shown[0].m_per_100km} metres per 100 kilometres and the hilliest ${shown[shown.length - 1].m_per_100km}. The median across all ${n} routes is ${median} metres per 100 kilometres.`}
       >
         <text class="axis-title" x={padL} y={26}>
-          Elevation (m) · shared scale, {F.m_per_100km_min.formatted}–{yTop.toLocaleString('en-GB')}
+          Elevation (m) · shared scale, 0–{yTop.toLocaleString('en-GB')}
         </text>
         <text class="axis-title" x={W - padR} y={26} text-anchor="end">
           Share of route completed · sorted by ascent per 100 km

@@ -80,7 +80,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={n}
       method={`For each route the trace is walked once; from every point we take the first point at least 1.0 km further along and record the elevation difference, keeping the largest. Elevation is smoothed over 5 points first, because raw GPS noise manufactures 12% "climbs" on flat roads. Descents are ignored: this is the steepest climb, not the steepest absolute gradient. Same deterministic sample as the geometry and profile work — ${payload.sample}. ${payload.skipped} routes were skipped because they were too short to contain a 1 km window.`}
-      dataDate="2023-11-15"
+      dataDate=" "
       caveat={`<b>This is a DEM estimate, not a sign at the roadside.</b> An organiser's gradient sign measures a surveyed segment chosen for drama; this measures whatever the single steepest kilometre in the smoothed trace happens to be, which is usually a short ramp. Expect this figure to disagree with the official one in both directions. The sample is 201 of 8,092 routes, so a route not drawn here is not a route without a steep kilometre — it is a route not sampled.`}
       values={values}
     >

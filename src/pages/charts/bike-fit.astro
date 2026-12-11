@@ -127,12 +127,12 @@ const F = res.figures;
       data-n={total(road) + total(gravel)}
       kicker={`${(total(road) + total(gravel)).toLocaleString('en-GB')} size rows · ${(modelsOf(road) + modelsOf(gravel)).toLocaleString('en-GB')} models`}
       title="Where road and gravel sizes sit, on one stack–reach grid"
-      source="Bike Book model files (bikeindex/bikebook), aggregated 2026-12-10"
+      source="Bike Book model files (bikeindex/bikebook), aggregated  "
       sourceUrl="https://github.com/bikeindex/bikebook"
       licence="CC BY-SA 4.0 (Bike Book)"
       n={total(road) + total(gravel)}
       method={`Every Bike Book model file whose propulsion is foot-pedal only is read once. Each named size with a numeric stack and reach is counted into a 20 mm × 20 mm cell; a size missing either value is dropped, not estimated (${68245} sizes had no pair). Cells are drawn with opacity in proportion to the number of size rows, separately for road and for gravel/cyclocross, on one shared 340–460 mm reach and 480–720 mm stack scale. The medians are weighted by the size rows in each cell.`}
-      dataDate="2026-12-10"
+      dataDate=" "
       caveat={`<b>This is the catalogue, not the road.</b> Bike Book records what manufacturers published, and a manufacturer publishes more sizes for some models than others. A brand with a deep size run therefore weighs more than a brand with three sizes. Bins hold every published size, including sizes that never sold. The medians describe the published range, not the bikes people bought.`}
       values={values}
     >

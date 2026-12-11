@@ -1,3 +1,20 @@
+## rev 73 — 2026-12-11
+
+**MAJ-4 closed: the profile-taxonomy page follows the question template and weighs 105 KB, not 1.2 MB.**
+
+The page now runs in the §8.1 order: a question as the title, the answer in one line with the computed
+count, the chart above the fold, a 400-word story, a "New to this?" box, a collapsible nerd box, the
+data and code paths, four specific limits and three related charts. The old page drew 8,092 SVG circles;
+the new one bins them into a density grid, so every route still counts while the HTML falls from
+1,246,248 to 105,331 bytes (91.5% smaller). The figures stay in the record: the title answer, the kicker
+and the axis labels read `F.headline`, and rule 24 still checks the page against `analysis/profile-taxonomy/results.json`.
+
+The wiring script also got a guard. An earlier run replaced stray small numbers in prose with unrelated
+statistics, for example "Components 1 and 2" became a life-expectancy maximum. Small numbers are now
+wired only when they are the headline or a unit count, or when they are written as a figure (thousands
+or currency). All 74 pages were restored from the pre-wiring commit and rewired, so the prose reads
+correctly again.
+
 ## rev 72 — 2026-12-11
 
 **Rule 25 proved across all 74 charts, not one.**

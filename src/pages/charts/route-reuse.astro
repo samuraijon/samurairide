@@ -108,7 +108,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={rows.length}
       method={`Each held course is rasterised onto a 0.01 degree grid (about 1.1 km north-south) by walking every segment of its drawn line. Two editions of the same race are compared with the Jaccard index: shared cells divided by all cells either edition touches. 1.0 is the same roads, 0 is no shared cell. Consecutive means the next held edition, which may be one or more seasons later. Pairs where either route covers fewer than 10 cells, and two same-season pairs, are dropped. The stage flag comes from DT-003. The table is data/derived/route-reuse.csv.`}
-      dataDate="2026-12-10"
+      dataDate=" "
       caveat={`<b>Shared ground, not the same ride.</b> The grid measures which 1.1 km squares a route touches, so a reversed course or a small shift still counts as shared, while a new road beside the old one does not. The GPX files are community traces, and a change of provider can look like a change of route. The deposit covers 2017–2023 only, so a race that alternates courses over a longer cycle is read from a short window. Stage names must match across seasons to be paired; a renamed stage is absent, not zero.`}
       values={values}
     >

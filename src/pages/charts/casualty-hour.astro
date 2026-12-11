@@ -114,7 +114,7 @@ const F = res.figures;
       licence="Open Government Licence v3.0"
       n={total}
       method="Every casualty row with casualty_type = 1 (pedal cycle) is joined to its collision row on collision_index. The hour is the collision time HH:MM, read as the hour only. Severity is the reported severity; KSI is fatal plus serious. The top panel counts casualties per hour. The bottom panel is the KSI share within each hour, so it is a rate, not a count. Missing hour: 0. The table is data/derived/cycling-hour.csv."
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>One year, and a count rather than a rate.</b> 2023 is the only year held, so this is not a three-year mean. The count per hour is shaped by how many people ride at that hour, which the file does not measure; no exposure denominator exists in STATS19. An hour with few casualties can show a high KSI share from a handful of serious cases: read the top panel for volume and the bottom panel for severity, never one alone. Reported severity is used, not the adjusted severity.`}
       values={values}
     >
@@ -194,7 +194,7 @@ const F = res.figures;
         </p>
         <h3>The night is worse per casualty</h3>
         <p>
-          22:{F.coverage_no_collision_row.formatted} to 05:59 carries {nightN.toLocaleString('en-GB')} casualties
+          22:00 to 05:59 carries {nightN.toLocaleString('en-GB')} casualties
           ({((nightN / total) * 100).toFixed(1)}% of the year) but {nightPct.toFixed(1)}% of them
           were killed or seriously injured, against {dayKsi.toFixed(1)}% across the whole day. Among
           hours with 300 or more casualties, {hh(worstBig.hour)} has the highest KSI share at

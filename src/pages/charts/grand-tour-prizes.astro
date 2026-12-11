@@ -68,11 +68,11 @@ const F = res.figures;
 
 <Base
   title="What each grand tour pays"
-  description={`2025 prize funds: Tour de France €${F.total_eur_max.formatted} Giro d'Italia €${F.total_eur_median.formatted} and Vuelta a España €${F.total_eur_min.formatted} read from the three official regulations with each special pot kept separate.`}
+  description={`2025 prize funds: Tour de France €${F.total_eur_max.formatted}, Giro d'Italia €${F.total_eur_median.formatted} and Vuelta a España €${F.total_eur_min.formatted}, read from the three official regulations with each special pot kept separate.`}
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Chart CH-{F.stages_sum.formatted} · Economy &amp; industry</p>
+      <p class="eyebrow">Chart CH-063 · Economy &amp; industry</p>
       <h1>The Giro pays €1.64 m. Half of it sits in a special pot.</h1>
       <p class="lede">
         The three grand tours of 2025 pay {mil(tour.total)} (Tour), {mil(giro.total)} (Giro) and
@@ -98,7 +98,7 @@ const F = res.figures;
       licence="ASO and RCS copyright; figures cited, PDFs not republished"
       n={all.length}
       method="One row per race. Tour: seven core summary lines plus the 24,000 special bonus line, checked against the printed total of 2,305,250. Giro: the regulation's own summary, 'regolamentari' 867,510 and 'speciali' 768,950, checked against 1,636,460. Vuelta: the 13 summary lines checked against 1,115,775; it has no special pot. The recipe stops on any mismatch. The derived table is data/derived/grand-tour-prizes.csv."
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>Three pots, built three ways.</b> The Tour's special line (24,000) is small and not winner-specific. The Giro's special pot is a second layer published in a separate article, and the winner's 265,668 includes 150,000 of it. The Vuelta has no special layer, so its bar is one colour. All figures are before tax and before the team shares the money. The women's tours are not in this table.`}
       values={values}
     >

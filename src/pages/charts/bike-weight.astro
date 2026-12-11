@@ -129,7 +129,7 @@ const F = res.figures;
       licence="CC BY-SA 4.0 (Bike Book)"
       n={matched}
       method={`Every model file marked type=bike, propulsion exactly foot-pedal and model_configuration complete is read. Weight is sizes[].geometry.total_weight, the total vehicle weight at that size in kilograms; sizes between 4 and 40 kg are kept and the model-year takes their median. Price is the original MSRP for that model year, stored in cents and divided by 100. Only USD rows from 2015 to 2026 between $100 and $30,000 are used, because no exchange rate is stated. Price bands are $500 wide from 0, with the last band open at $12,000. A band is drawn only where at least 3 models carry both a price and a weight. The table is data/derived/bike-weight-price.csv.`}
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>This is a catalogue figure, not a measured build.</b> The weight is the maker's published total for one size, and the page takes the median across sizes. Only ${coverage}% of USD-priced model-years carry a weight, so the chart describes the weighed part of the catalogue. E-bikes and framesets are excluded, and no exchange rate is used. Price is the original list price, not a street price. The cheapest and dearest bands hold few models, and track has only 32 models in total, so its line must not carry a claim on its own. There is no sales figure anywhere: a light bike is not a popular bike.`}
       values={values}
     >
@@ -199,7 +199,7 @@ const F = res.figures;
           Weight, kg (median across the model's sizes)
         </text>
         <text class="annotation-muted" x={left} y={bottom + 86}>
-          Each dot is a price band with at least {F.models_min.formatted} models. The line joins the medians; a band with fewer than {F.models_min.formatted} models is skipped, and the line bridges the gap.
+          Each dot is a price band with at least 3 models. The line joins the medians; a band with fewer than 3 models is skipped, and the line bridges the gap.
         </text>
       </svg>
     </ChartFrame>
@@ -215,7 +215,7 @@ const F = res.figures;
         <h3>Road and gravel sell weight</h3>
         <p>
           A road bike at {roadCheap?.median} kg under ${F.price_high_usd_min.formatted} falls to {roadDearest?.median} kg at
-          $10,000–10,500. Most of that fall happens below $4,000. Gravel does the same: {F.p25_weight_kg_max.formatted} kg to
+          $10,000–10,500. Most of that fall happens below $4,000. Gravel does the same: 13.2 kg to
           8.7 kg at ${F.price_high_usd_median.formatted}–5,000.
         </p>
         <h3>Mountain bikes hold their weight</h3>

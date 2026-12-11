@@ -109,7 +109,7 @@ const F = res.figures;
       licence="CC BY-SA 4.0 (Bike Book)"
       n={GROUP_YEARS}
       method={`Every Bike Book model with type bike, propulsion exactly foot-pedal and model_configuration complete is read. A group is its model_group, or its model name when model_group is empty. For each group and year the median USD list price is taken, after the stored cents are divided by 100, for 2010–2026 and $100–30,000. A group stays only if it has a priced year in four or more distinct years. The index is chained: for each pair of consecutive years, the median price change is taken across the groups priced in both years, and that change is carried into the index. A group missing from either year is absent from that link. 2010 is the base, set to 100. The table is data/derived/bike-price-index.csv.`}
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>A group is a marketing family, not one bike.</b> A model that changes its name starts a new group. Only groups priced in both years enter a link, so the matched count moves: ${y2025.matched} groups in the 2025 link. These are USD list prices: no discount, tax or exchange rate is applied. E-bikes and framesets are excluded. The median year-to-year change is ${MEDIAN_LINK.toFixed(1)}% because many groups hold one price for a year or more; the line is flat after 2022 for that reason. 2026 is a partial year.`}
       values={values}
     >
@@ -176,7 +176,7 @@ const F = res.figures;
         <p>
           It cannot say what one bicycle cost to build, or what a rider paid. A renamed model starts
           again as a new group, and a group that skips a year misses that link. The early links rest
-          on {F.matched_groups_min.formatted} to 222 groups; the later ones on 148 to {F.matched_groups_max.formatted}. The table is a catalogue record in USD
+          on 39 to 222 groups; the later ones on 148 to {F.matched_groups_max.formatted}. The table is a catalogue record in USD
           list prices, and 2026 is partial.
         </p>
       </div>

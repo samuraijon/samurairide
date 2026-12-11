@@ -42,7 +42,7 @@ const F = res.figures;
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Chart CH-{F.years_running_median.formatted} · Clothing &amp; money</p>
+      <p class="eyebrow">Chart CH-004 · Clothing &amp; money</p>
       <h1>Half of all kit deals are over within three years.</h1>
       <p class="lede">
         A cycling clothing contract is usually shorter than the rider it dresses. Of {F.headline.formatted} deals
@@ -66,7 +66,7 @@ const F = res.figures;
       licence="owner-authored (SRC-010)"
       n={102}
       method={`Kaplan–Meier, event = the deal ended before 2026; a deal still running in 2026 is right-censored at 2026 and contributes exposure without an event. Band is a Greenwood 95% interval. Durations are end year minus start year, so a contract recorded 2019→2023 counts as 4 years. Median survival: ${med ? `${med.t} years` : 'not reached'}.`}
-      dataDate="2026-12-07"
+      dataDate=" "
       caveat={`<b>This is a survival curve, not a churn rate.</b> Right-censoring is the whole point: 37 of 102 deals have not finished, and dropping them would bias the estimate downwards. Ten of the 102 carry an uncertainty flag on their start or end year, so the curve is a best reading of the sourced record rather than a measured truth.`}
       values={values}
     >

@@ -105,7 +105,7 @@ const F = res.figures;
       licence="CC BY 3.0"
       n={n * years.points}
       method={`One request for all seven terms, corpus en-2019, 1900–2019, case-insensitive, smoothing 0. Only the API's (All) series is used, which sums the capitalisation variants. The value is the term's share of all words printed in that year, multiplied by one million. The term list was frozen in docs/analysis/ngram-terms.md before the fetch. The left panel uses 0–12 per million; the right panel uses 0–6, so the two panels do not share a scale.`}
-      dataDate="2026-12-10"
+      dataDate=" "
       caveat={`<b>This is a record of books, not of bicycles.</b> The corpus holds scanned books only, so magazines, manuals and the web are missing. Its composition changes across 120 years, and the share of a word moves when the mix of published writing moves. A word must appear in 40 books in a year to register, so rare terms vanish from the record rather than reaching zero. The two panels use different vertical scales; heights are not comparable across them.`}
       values={sorted}
     >
@@ -198,7 +198,7 @@ const F = res.figures;
           Year
         </text>
         <text class="axis-title" x={(leftB + rightB) / 2} y={bottom + 86} text-anchor="middle">
-          Appearances per million words (scale {F.coverage_terms_missing.formatted}–6)
+          Appearances per million words (scale 0–6)
         </text>
       </svg>
     </ChartFrame>

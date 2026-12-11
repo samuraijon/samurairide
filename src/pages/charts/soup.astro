@@ -89,7 +89,7 @@ const F = res.figures;
       <p class="eyebrow">Chart CH-071 · Racing &amp; events</p>
       <h1>Most parcours pairs move together, and one variable never moves at all.</h1>
       <p class="lede">
-        A pre-registered screen of {F.table_rows.formatted} pairs across {F.headline.formatted} race-editions. {hits.length} pass a
+        A pre-registered screen of 73 pairs across {F.headline.formatted} race-editions. {hits.length} pass a
         false-discovery control, and the largest are all measures of climbing: share at 6% or
         steeper against the steepest kilometre reaches ρ {strongest.rho.toFixed(2)}. The screen says
         the parcours variables are one family, not thirteen independent facts. It also found that
@@ -112,7 +112,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={5791}
       method={`Unit is the race-edition. The 13 variables and five definitional exclusions were committed in docs/analysis/soup-dictionary.md before the run. Spearman ρ on complete pairs, Fisher-z p, Benjamini–Hochberg at q = 0.05 across all 73 tests. Every passing pair and every pair with |ρ| above the tenth largest got a 10,000-shuffle permutation null (all reported pairs reached p = 0.0001, i.e. no shuffle matched the observed value). Partial Spearman controls for season by rank residualisation; the split-half compares 2017–2019 with 2020–2023. Bar colour separates passing pairs from nulls.`}
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>A screen, not a cause.</b> Correlations among route measurements are expected: a hilly route, a high finish and a steep kilometre are three views of one thing. The screen cannot say which variable moves speed; it only shows that the family is entangled. No causal claim is made. The finish-rate variable is constant because the deposit's finishers column equals its starters column on every row, so its ρ = 0 is a property of the data, not a finding about racing.`}
       values={values}
     >
@@ -204,7 +204,7 @@ const F = res.figures;
         <h3>It finds the family, not the cause</h3>
         <p>
           The strongest pair, {strongest.x} against {strongest.y}, is two measurements of the same
-          climb profile. The screen's value is the size of that redundancy: {hits.length} of {F.table_rows.formatted} pairs
+          climb profile. The screen's value is the size of that redundancy: {hits.length} of 73 pairs
           pass, so a later model can keep one climbing measure instead of five and lose almost
           nothing. It also flags what does <em>not</em> move: distance against paved share, and
           cobbles against speed, both sit at ρ under 0.03.

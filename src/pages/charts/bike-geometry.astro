@@ -134,7 +134,7 @@ const F = res.figures;
       licence="CC BY-SA 4.0 (Bike Book)"
       n={TOTAL_SIZES}
       method={`Every JSON model with type "bike", propulsion exactly foot-pedal and a mapped activity is read once. Each named size with both stack and reach is taken as one size row, then binned at 20 mm. Reach bins run 340–479 mm, stack bins 480–719 mm. A row is one category and one cell, with the size count and the count of distinct Bike Book model ids. Medians are computed on the raw size rows, not on the bins. The table is data/derived/bike-geometry-all.csv, built by scripts/bikebook_geometry_all.py.`}
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>This is a catalogue, not a market.</b> A cell with many sizes is a model line with many sizes, not a popular bike. ${NO_GEOMETRY.toLocaleString('en-GB')} size rows have no stack or reach and are absent; ${OUTSIDE.toLocaleString('en-GB')} fall outside the grid and are counted, not moved to an edge. Stack and reach are measured by each maker, so a 20 mm bin is coarser than the difference between two brands. E-bikes (${E_BIKES.toLocaleString('en-GB')} models) are excluded. The catalogue mixes 30 years of models and every country in it.`}
       values={values}
     >

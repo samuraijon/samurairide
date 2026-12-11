@@ -125,6 +125,14 @@ def rewrite_text_nodes(body: str, record, ranked) -> tuple[str, int]:
             token = m.group(0)
             value = to_float(token)
             name = ranked.get(value) if value is not None and not is_year(value) else None
+            # Only the headline, a unit count, or a figure-sized number (>=100 or
+            # written with thousands/currency) is wired. A stray "1" or "3" in
+            # prose must not turn into some unrelated statistic.
+            if name and record['figures'][name]['value'] not in (None,):
+                magnitude = abs(float(record['figures'][name]['value']))
+                is_figure = (',' in token) or token[:1] in '€$£'
+                if name not in ('headline', 'n') and magnitude < 100 and not is_figure:
+                    name = None
             if name:
                 out.append("{F.%s.formatted}" % name)
                 replaced += 1

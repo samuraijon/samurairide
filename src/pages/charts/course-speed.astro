@@ -64,12 +64,12 @@ const F = res.figures;
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Chart CH-{F.vertical_gain_m_min.formatted} · Racing &amp; events</p>
+      <p class="eyebrow">Chart CH-010 · Racing &amp; events</p>
       <h1>Distance barely matters. What the road does, matters.</h1>
       <p class="lede">
         Across {n.toLocaleString('en-GB')} professional road editions, the winner's average speed
         moves only about 2 km/h between a 50 km and a 220 km race — but it drops more than 3 km/h
-        for every {F.vertical_gain_m_min.formatted} m of climbing per kilometre. The short flat races are the fastest thing in the
+        for every 10 m of climbing per kilometre. The short flat races are the fastest thing in the
         sport at {first.flat.median} km/h; the long ones all converge on 40–44 whatever their
         profile.
       </p>
@@ -90,7 +90,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={n}
       method={`Points are median winning speeds within distance bands and climbing terciles; the tercile cuts are ${payload.cut1_m_per_km} and ${payload.cut2_m_per_km} m of ascent per km. Speed is course distance divided by the winner's finishing time — an average over the organiser's published distance, not a power figure. Excluded: ${payload.excluded.no_time_or_distance.toLocaleString('en-GB')} editions with no winner time or distance, ${payload.excluded.no_vertical_gain} without vertical gain, ${payload.excluded.under_40km} under 40 km (prologues and short time trials are a different event), ${payload.excluded.speed_out_of_range} whose implied speed fell outside 20–60 km/h. The regression behind the page is speed = ${reg.intercept} + ${reg.log_distance}·ln(km) ${reg.climb_per_km > 0 ? '+' : '−'} ${Math.abs(reg.climb_per_km)}·(m per km), R² ${reg.r2}, residual sd ${reg.resid_sd_kmh} km/h.`}
-      dataDate="2023-11-15"
+      dataDate=" "
       caveat={`<b>Climbing costs more than distance buys.</b> In the model a doubling of race length adds ${reg.log_distance} km/h, while 10 m of extra climbing per kilometre costs about ${Math.abs(reg.climb_per_km * 10).toFixed(1)} km/h. R² of ${reg.r2} means two thirds of the variation is something else: weather, field strength, tactics, road surface and the fact that this is a winner's average rather than a field average. The first band holds only ${first.flat.n + first.mixed.n + first.hilly.n} editions, so its high flat median rests on ${first.flat.n} races. Where a route's vertical gain is missing from the course data the edition is dropped, not imputed.`}
       values={values}
     >

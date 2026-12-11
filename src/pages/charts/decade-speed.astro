@@ -116,7 +116,7 @@ const F = res.figures;
       licence="CC BY-SA 4.0"
       n={n}
       method={`Each horizontal mark is one race-decade: the line spans the 10th to 90th percentile of winning speed, the thick bar the 25th to 75th, the dot the median. Percentiles are linear-interpolated order statistics, not a fitted distribution, so a decade with one edition collapses to a single point. ${n} editions in total; the 1912 Giro is excluded because it was decided by team classification and has no individual winner. A decade a race did not run is blank, not zero.`}
-      dataDate="2025-09-14"
+      dataDate=" "
       caveat={`<b>Small samples at the edges.</b> The Tour's 1900s rest on ${byTour('Tour de France')[0].n} editions and the Giro's 1900s on one, so their boxes are points rather than distributions. The 2020s cover 2020–2026, include the COVID-shortened 2020 season, and hold six or seven editions per race. Speed is as-ran distance over the winner's finishing time: it describes the race, not the effort, the field or the climbing.`}
       values={values}
     >
@@ -210,7 +210,7 @@ const F = res.figures;
           The 2010s medians were {previousRows[0].median.toFixed(2)} km/h at the Tour,
           {' '}{previousRows[1].median.toFixed(2)} at the Giro and {previousRows[2].median.toFixed(2)} at the Vuelta.
           The 2020s are {latestRows[0].median.toFixed(2)}, {latestRows[1].median.toFixed(2)} and
-          {' '}{latestRows[2].median.toFixed(2)}. The Tour's 2020s also hold the widest {F.n_median.formatted}–90 range of any
+          {' '}{latestRows[2].median.toFixed(2)}. The Tour's 2020s also hold the widest 10–90 range of any
           recent decade for that race, from {latestRows[0].p10.toFixed(2)} to {latestRows[0].p90.toFixed(2)} km/h,
           because a flat first week and an alpine third week are different races.
         </p>

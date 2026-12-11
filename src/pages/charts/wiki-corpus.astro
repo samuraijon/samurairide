@@ -56,12 +56,12 @@ const F = res.figures;
       data-n={pages}
       kicker={`${pages.toLocaleString('en-GB')} articles · ${lists} lists · 3 category levels`}
       title="Cumulative share of wikitext against pages, largest first"
-      source="English Wikipedia, Category:Cycling and subcategories, read 2026-12-09 (CC BY-SA 4.0)"
+      source="English Wikipedia, Category:Cycling and subcategories, read   (CC BY-SA 4.0)"
       sourceUrl="https://en.wikipedia.org/wiki/Category:Cycling"
       licence="CC BY-SA 4.0"
       n={pages}
       method={`Breadth-first walk from Category:Cycling three levels deep, one API request per category at about 1 request per second, 1,200 categories crawled and each checked against its live member count (0 mismatches). Every article's wikitext byte length came from prop=info. Pages are ranked largest first; the line is the cumulative share of all bytes. No article text is stored or read: the census holds titles, categories and byte counts only.`}
-      dataDate="2026-12-09"
+      dataDate=" "
       caveat={`<b>The corpus is a floor, not the whole.</b> The walk stopped at a 1,200-category cap, so depth 3 is partial and ${pages.toLocaleString('en-GB')} is a minimum. A page counts once, under the first category that lists it, so category totals overlap and must not be summed. "List" is a title rule, so a list with another title is counted as an article. Bytes are wikitext bytes: not rendered size, not reading time, not quality. Media on Commons is not counted at all, and a real illustrated copy of the corpus is tens of gigabytes. Nothing here says how many people read any of it.`}
       values={values}
     >

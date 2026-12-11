@@ -72,7 +72,7 @@ const F = res.figures;
 
 <Base
   title="What each groupset tier costs"
-  description={`Original USD list prices of complete bikes by groupset series, 2015–2026: Shimano Tourney $${F.median_usd_min.formatted} to SRAM Red $${F.median_usd_max.formatted} across ${F.headline.formatted} priced model-years.`}
+  description={`Original USD list prices of complete bikes by groupset series, 2015–2026: Shimano Tourney $${F.median_usd_min.formatted} to SRAM Red $${F.median_usd_max.formatted}, across ${F.headline.formatted} priced model-years.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -102,7 +102,7 @@ const F = res.figures;
       licence="CC BY-SA 4.0 (Bike Book)"
       n={n}
       method={`Every Bike Book model with type bike, propulsion exactly foot-pedal and model_configuration complete, and at least one original list price in USD between 2015 and 2026. The price is stored in cents and divided by 100. A model-year is one model and one year with a USD price between 100 and 30,000 dollars. The groupset label is the manufacturer and series stated on the model, trimmed; a series stays only with 100 or more priced model-years. The bar runs from the 25th to the 75th percentile and the line marks the median. Percentiles are linear-interpolated order statistics. The table is data/derived/bike-groupset-price.csv.`}
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>These are list prices, not what anyone paid.</b> A bike with Shimano 105 can cost more than a bike with Ultegra because the frame, wheels and year differ, and the table does not control for them. The series label is what the catalogue records, and a series changes over the years: an 11-speed 105 and a 12-speed 105 share one row. E-bikes, framesets and non-USD prices are excluded, so this is the US list market.`}
       values={values}
     >

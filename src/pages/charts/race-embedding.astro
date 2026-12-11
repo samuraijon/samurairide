@@ -103,7 +103,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={races.length}
       method={`Each race is the mean position of its editions on the first three profile components, then embedded with a second PCA and drawn on its first two axes. Only races with at least four editions and at least two in each odd/even half are kept, so the stability test is defined on exactly the plotted set. Stability is the Spearman correlation of 20,000 pairwise distances between an embedding built from odd years and one built from even years. Axes are in component standard deviations; the absolute position has no meaning, only relative distance.`}
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>Half a fingerprint.</b> A stability of ${stability.toFixed(2)} means roughly a third of the distance ordering survives resampling the editions. Most races in the deposit have one or two editions, and stage races enter as separate stages, so a stage's position is not its race's. Read the map as families of route shape, not as a ranking of races or a measure of difficulty.`}
       values={values}
     >
@@ -139,7 +139,7 @@ const F = res.figures;
 
         <line class="axis" x1={pad.l} x2={pad.l + mapW} y1={pad.t + mapH} y2={pad.t + mapH} />
         <line class="axis" x1={pad.l} x2={pad.l} y1={pad.t} y2={pad.t + mapH} />
-        <text class="axis-title" x={pad.l + mapW / 2} y={pad.t + mapH + 42} text-anchor="middle">Embedding axis {F.cluster_min.formatted} (standard deviations)</text>
+        <text class="axis-title" x={pad.l + mapW / 2} y={pad.t + mapH + 42} text-anchor="middle">Embedding axis 1 (standard deviations)</text>
         <text class="axis-title" transform={`rotate(-90 20 ${pad.t + mapH / 2})`} x="20" y={pad.t + mapH / 2} text-anchor="middle">
           Embedding axis 2 (standard deviations)
         </text>

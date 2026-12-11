@@ -77,7 +77,7 @@ const F = res.figures;
         {n} editions of {payload.n_races} one-day races, 2017–2023. Each edition is compared with the
         median winning speed of the <em>same race</em> in the other years, so the route type stays
         roughly fixed and the weather on the day is the change. Rain and wind do push the winner
-        down — the calm fifth of days sits {F.editions_in_group_min.formatted} percentage points above the windiest fifth — but the
+        down — the calm fifth of days sits 1.0 percentage points above the windiest fifth — but the
         year-to-year spread of a race is about twice that.
       </p>
     </header>
@@ -97,7 +97,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={n}
       method={`One point and one date per edition: the route centroid from DT-016 on the result date from DT-018, UTC. The weather is the daily maximum wind speed, the daily rain sum and the daily mean temperature. The vertical axis is the edition's winning speed minus the median winning speed of the same race, as a share of that median. Only races with five or more editions are drawn, which gives ${payload.n_races} races; the full table holds ${payload.n_published} one-day editions. Wind fifths are cut at 10.1, 14.1, 18.2 and 23.4 km/h.`}
-      dataDate="2026-12-10"
+      dataDate=" "
       caveat={`<b>The weather is at one point, for one day.</b> The archive is a reanalysis grid of about 9–25 km, not a station at the finish line, and a daily maximum is not the wind at race hour. Wet means 1 mm of rain or more on that grid cell, which is not rain on the whole course. The field, the route and the tactics change between editions of the same race, and none of them is controlled here.`}
       values={values}
     >
@@ -198,7 +198,7 @@ const F = res.figures;
         </p>
         <h3>Rain is the same story</h3>
         <p>
-          {wet.n} of the {n} editions had at least {F.editions_in_group_min.formatted} mm of rain on the grid cell: {wetShare}% of the
+          {wet.n} of the {n} editions had at least 1 mm of rain on the grid cell: {wetShare}% of the
           days. Their median sits {wet.median_delta_pct >= 0 ? '+' : ''}{wet.median_delta_pct.toFixed(1)}%
           from the race median, against {dry.median_delta_pct >= 0 ? '+' : ''}{dry.median_delta_pct.toFixed(1)}%
           on dry days. The wind correlation is {payload.r_wind}; the temperature correlation is

@@ -86,7 +86,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={n}
       method={`Kaplan-Meier on observed career length, duration = last year with a ranked road result − first year + 1. A rider whose last year is 2020 is right-censored; everyone else is an event at their last observed year. The Greenwood 95% interval is drawn as a shaded band, but at this sample size it is narrower than the stroke — 0.85 percentage points at year 1 — so it reads as a line rather than a ribbon. ${n.toLocaleString('en-GB')} riders, ${(n - censored).toLocaleString('en-GB')} observed career ends, ${censored.toLocaleString('en-GB')} censored.`}
-      dataDate="2021-10-08"
+      dataDate=" "
       caveat={`<b>This is a within-window estimate, not the length of a professional career.</b> The deposit starts in 2010, so a rider who turned professional in 2004 is left-truncated: the window sees only the tail of that career. The identity key is (name, country) because the deposit carries no rider id, so a nationality change or a respelled name splits one rider in two. One appearance is not proof of a full season: a single result in 2013 and nothing after may be a retirement, a move to track, or a gap in the file.`}
       values={values}
     >

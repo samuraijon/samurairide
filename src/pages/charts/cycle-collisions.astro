@@ -92,7 +92,7 @@ const F = res.figures;
       licence="Open Government Licence v3.0"
       n={all}
       method={`The 14,999 pedal-cycle casualty rows for 2023 are joined to the vehicle table on collision_index and vehicle_reference, which names the cyclist's own vehicle. Every other vehicle row in the same collision is counted as the other vehicle; other pedal cycles are not, so a solo fall and a bike-bike crash both sit under "no motor vehicle". Vehicle types are grouped from the DfT vehicle_type code: car or taxi (8, 9), van or lorry (19, 20, 21, 98), motorcycle (2-5, 97), bus or coach (11), and other or unknown for the rest. Two or more motor vehicles is its own group. The table is data/derived/cycling-other-vehicle.csv.`}
-      dataDate="2026-12-10"
+      dataDate=" "
       caveat={`<b>The row is not the fault.</b> The vehicle table records what was in the collision, not who caused it. A police record with no other vehicle can be a solo fall, a bike-bike crash, or a driver who left the scene, and slight injuries are under-reported, so the high severity share of that small group may be inflated. Severity is police-reported and adjusted by DfT in some forces. STATS19 covers Great Britain. No distance, traffic or ridership denominator is used, so this shows what cyclists were hurt with, not the risk of each vehicle type.`}
       values={values}
     >

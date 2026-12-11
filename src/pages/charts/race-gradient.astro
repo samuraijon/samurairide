@@ -89,7 +89,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={races.length}
       method={`Editions are grouped by race title, with the year and stage suffix removed and apostrophe variants merged, so "Valle d'Aosta" and "Valle dAosta" are one race. A race enters when at least five of its editions have both a winner's time and a measured gradient from the route's own GPX trace. Each dot's position is the median across those editions; its size is the edition count. ${races.length} races qualify, covering ${n.toLocaleString('en-GB')} editions. Races with four or fewer editions are left off rather than drawn as a claim.`}
-      dataDate="2023-11-15"
+      dataDate=" "
       caveat={`<b>The dot size is the caveat.</b> A race with five editions can land anywhere; the largest dots carry twenty or more. Individual time trials sit high for a reason that is not gradient — ${fastest.title} averages ${fastest.speed.toFixed(1)} km/h on ${fastest.climb.toFixed(1)} m/km — so the top-right of the cloud includes event types the road races do not. Gradient is GPS elevation, smoothed, not a survey. The slowest dot, ${slowest.title} at ${slowest.speed.toFixed(1)} km/h, is a one-day classic where the winner sat up rather than a route effect.`}
       values={values}
     >

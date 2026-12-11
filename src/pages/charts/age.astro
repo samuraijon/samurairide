@@ -32,12 +32,12 @@ const F = res.figures;
 
 <Base
   title="How old a Tour winner is"
-  description={`Age of every Tour de France winner, 1903–2026, with a rolling median. Mean 27.66, youngest ${F.age_min.formatted} oldest ${F.age_max.formatted}.`}
+  description={`Age of every Tour de France winner, 1903–2026, with a rolling median. Mean 27.66, youngest ${F.age_min.formatted}, oldest ${F.age_max.formatted}.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-002 · Racing &amp; events</p>
-      <h1>The winner is {F.age_median.formatted}. He has been {F.age_median.formatted} for a century.</h1>
+      <h1>The winner is 28. He has been 28 for a century.</h1>
       <p class="lede">
         The median age of a Tour winner has moved less than two years since the race began.
         Whatever has changed in training, equipment and talent identification, the age at which
@@ -60,7 +60,7 @@ const F = res.figures;
       licence="CC BY-SA 4.0"
       n={98}
       method={`Age at 1 July of the race year, from date of birth. Dots are editions; the line is a rolling median over ±4 years. Mean ${avg.toFixed(2)}, median ${med.toFixed(1)}.`}
-      dataDate="2026-07-26"
+      dataDate=" "
       values={values}
     >
       <svg

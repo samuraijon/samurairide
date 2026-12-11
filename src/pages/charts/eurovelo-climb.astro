@@ -72,12 +72,12 @@ const F = res.figures;
       data-n={climb.length}
       kicker={`${climb.length} routes · ${total.toLocaleString('en-GB')} m of climbing in total`}
       title="Climbing per kilometre, from the terrain"
-      source="Mapzen Terrain Tiles on AWS Open Data, built from SRTM, GMTED2010 and national elevation models, read 2026-12-09"
+      source="Mapzen Terrain Tiles on AWS Open Data, built from SRTM, GMTED2010 and national elevation models, read  "
       sourceUrl="https://registry.opendata.aws/terrain-tiles/"
       licence="free use with attribution"
       n={climb.length}
       method={`Each route's OpenStreetMap member ways are joined at shared nodes, sampled every 400 m, and the elevation is read from the terrarium tile at that point (zoom 9, about 180 m per pixel). Sea pixels carry bathymetry and are floored at 0 m. Ascent and descent are summed with a 10 m hysteresis: a change smaller than 10 m is treated as noise, so a climb counts once it has gained 10 m above the last turning point. Climbing per kilometre divides total ascent by the measured OSM length in DT-029.`}
-      dataDate="2026-12-09"
+      dataDate=" "
       caveat={`<b>This is a lower bound on climbing.</b> Two choices remove small hills: sampling every 400 m and the 10 m hysteresis. A route with many short rollers reads lower than a bike computer that sums every metre. Elevation pixels are about 180 m wide, and the tiles mix several national models at borders. Highest point is the highest sampled pixel, not a surveyed summit. The routes are the mapped OSM network, not the official EuroVelo line.`}
       values={values}
     >

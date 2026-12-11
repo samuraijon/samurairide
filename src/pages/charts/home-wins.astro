@@ -46,7 +46,7 @@ const F = res.figures;
       <h1>The bigger the race, the less the map matters.</h1>
       <p class="lede">
         In {F.headline.formatted} professional road race-years, a rider from the race's own country won 34% of the
-        time. At Class {F.race_years_min.formatted} one-day races it was 51%; at WorldTour one-days 17%; at the World
+        time. At Class 1 one-day races it was 51%; at WorldTour one-days 17%; at the World
         Championships 6%. Field composition moves with class, and nationality with it.
       </p>
     </header>
@@ -66,7 +66,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={6925}
       method={`A race-year is a whole race with its stages pooled, not a stage. Home win = the winner's country equals the race's location country. National championships are excluded: they are contested only by that country's riders, so a home win there is a tautology. Bars are shares with Wilson 95% intervals. A logistic model on class, sex, category and year, trained on 2010–2017 and tested on 2018–2020, scores Brier ${model.brier_model_test.toFixed(4)} against a base-rate null of ${model.brier_null_test.toFixed(4)} — ${model.brier_improvement_pct}% better, AUC ${model.auc_test.toFixed(3)}.`}
-      dataDate="2021-10-08"
+      dataDate=" "
       caveat={`<b>Nationality is not residence, and a race's country is not its field.</b> The deposit gives the winner's nationality and the race's location; it does not give starters, so it cannot say how many locals entered. A low share at WorldTour level is consistent with a more international field, a stronger foreign field, or both. The model's ${model.brier_improvement_pct}% gain over the base rate is real but modest: class tells you something, not everything.`}
       values={values}
     >

@@ -64,12 +64,12 @@ const F = res.figures;
 
 <Base
   title="Where the women's Tour prize money goes"
-  description={`The 2025 Tour de France Femmes pays €${F.coverage_summary_eur.formatted} in prizes, plus €${F.coverage_tax_eur.formatted} union tax: 11.3% of the men's fund. General classification ${F.share_max.formatted}%, stages 34.7%. ASO regulation.`}
+  description={`The 2025 Tour de France Femmes pays €${F.headline.formatted} in prizes, plus €${F.coverage_tax_eur.formatted} union tax: 11.3% of the men's fund. General classification ${F.share_max.formatted}%, stages 34.7%. ASO regulation.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-065 · Economy &amp; industry</p>
-      <h1>The women's Tour pays €{F.coverage_summary_eur.formatted}. That is 11% of the men's fund.</h1>
+      <h1>The women's Tour pays €{F.headline.formatted}. That is 11% of the men's fund.</h1>
       <p class="lede">
         The 2025 Tour de France Femmes sets {eur(summary)} in prizes, plus a 1.82% union tax of
         {' '}{eur(tax)}, so the regulation totals {eur(total)}. The men's Tour pays
@@ -93,7 +93,7 @@ const F = res.figures;
       licence="ASO copyright; figures cited, PDF not republished"
       n={all.length}
       method="Amounts read from section 8 of the 2025 ASO regulation. The seven lines must sum to the printed general summary of 259,430; the summary plus the 1.82% tax (4,722) must equal the printed total of 264,152. The recipe stops on a mismatch. The derived table is data/derived/femmes-prizes.csv."
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>Eleven per cent, not equal pay.</b> The women's fund is ${share}% of the men's, and the race is nine days against 21, so the gap per racing day is smaller but still wide: ${eur(Math.round(summary / 9))} against €109,774. Prize money is before tax and team shares. The Giro Women and the Vuelta Femenina set their own funds and are not in this table.`}
       values={values}
     >
@@ -130,7 +130,7 @@ const F = res.figures;
         <line class="axis" x1={left} x2={left} y1={top0 - 20} y2={H - 52} />
         <line class="axis" x1={left} x2={right} y1={H - 52} y2={H - 52} />
         <text class="axis-title" x={(left + right) / 2} y={H - 6} text-anchor="middle">
-          Prize money, euro (total €{F.coverage_summary_eur.formatted})
+          Prize money, euro (total €{F.headline.formatted})
         </text>
         <text class="axis-title" x={left} y={top0 - 34}>Prize category</text>
       </svg>

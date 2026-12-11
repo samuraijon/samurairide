@@ -67,7 +67,7 @@ const F = res.figures;
 
 <Base
   title="Which country wins the most road races"
-  description={`Race-years won by country in the UCI road calendar, 2010–2020: Italy ${F.wins_max.formatted} the Netherlands 800, France 614. A calendar of races, not a medal table.`}
+  description={`Race-years won by country in the UCI road calendar, 2010–2020: Italy ${F.wins_max.formatted}, the Netherlands 800, France 614. A calendar of races, not a medal table.`}
 >
   <div class="wrap">
     <header class="page-head">
@@ -97,7 +97,7 @@ const F = res.figures;
       licence="CC BY 4.0"
       n={placed}
       method="Every road race-year in the UCI deposit from 2010 to 2020 is counted once, grouped by the winner's country. A race-year is one competition in one season, so a grand tour is one unit and its stages are pooled. Only rows with a country enter; four with no country are counted and left out. The top twelve countries are drawn, and the remaining countries are pooled into one bar. The table is data/derived/wins-by-nation.csv."
-      dataDate="2026-12-11"
+      dataDate=" "
       caveat={`<b>This is a calendar, not a medal table.</b> The deposit lists races, so a country that hosts many small races can out-count a country that wins big ones. A grand tour is one race-year because the deposit has no stage field, so eight stage wins and one overall win look the same. There is no starter count, so the chart cannot give a win rate. The four rows without a country are excluded, not guessed.`}
       values={values}
     >

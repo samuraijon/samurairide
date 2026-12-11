@@ -81,8 +81,6 @@ const values = [
   { label: 'Still active in 2020, never won', value: `${never.active.toFixed(1)}%` },
   { label: 'Riders in the window', value: total.toLocaleString('en-GB') },
 ];
-import res from '../../../analysis/early-win/results.json';
-const F = res.figures;
 ---
 
 <Base
@@ -95,7 +93,7 @@ const F = res.figures;
       <h1>A win marks a longer career. The age of the first win mostly follows from the window.</h1>
       <p class="lede">
         Of {total.toLocaleString('en-GB')} riders in the 2010–2020 record, the
-        {' '}{young.riders.toLocaleString('en-GB')} who first won at {F.p75_career_years_sum.formatted} or younger were seen for a
+        {' '}{young.riders.toLocaleString('en-GB')} who first won at 23 or younger were seen for a
         median of {young.median} seasons. The {older.riders.toLocaleString('en-GB')} who first won at
         24 or older were seen for {older.median}. The {never.riders.toLocaleString('en-GB')} who
         never won were seen for {never.median}. Winning matters here; the age split is largely a
