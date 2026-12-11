@@ -38,6 +38,10 @@
 | Small-sample disclosure | 23 of 23 | each sub-100 chart carries a written `small_n_note`; the page prints it under the caption |
 | Raw fetch path | done | `scripts/fetch_raw.py`, `make fetch`, `data/manifests/raw-inputs.json` (59 inputs, hash-checked) |
 | Reproduce from a clean clone | done | `make results && make build && make check` |
+| Page figures sourced from results.json | done | 50 pages rewired by `scripts/wire_pages.py`; h1, frame line, prose and meta description print `F.<name>.formatted` |
+| Gate fails on a hand-typed figure | done | rule 25: 63 printed figures checked, 51 allowed literals in `data/charts-prose.csv` with reasons |
+| Seeded data change reaches the page | done | one `eur` value +1 → results and h1 became €2,305,251 with no `.astro` edit |
+| Seeded contradiction fails | done | typed €9,999,999 → `R25 CH-062: prints €9,999,999` |
 
 ## Phase 1 — core data build
 
@@ -82,7 +86,7 @@
 
 ## Open majors
 
-- **MAJ-1**: register facts and headline figures are traced. Numbers inside prose are still written in the `.astro` files; moving each one into `figures` is the rest of CA-101.
+- **MAJ-1**: register facts, headline figures and the printed prose figures are traced. Rule 25 fails on any typed figure that duplicates a computed value, and on any currency or thousands figure without a record or a written reason. The allowed literal list (51 entries) is the remaining judgement: each is a chart scale, a quoted regulation line or an example, and each carries a note.
 - **MAJ-4**: `/charts/profile-taxonomy/` is 1.2 MB of HTML drawing 8,092 SVG points (about 1,000 words of prose). It needs a lighter drawing method and the §8.1 template.
 - **MAJ-5**: notifications on a fatal build are not built.
 - **MAJ-6**: raw data has a fetch path and a manifest, but no off-GitHub mirror and no CI deploy.
