@@ -10,9 +10,47 @@
   ],
   "licence": "CC BY 3.0",
   "n": 840,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Seven terms across 1900-2019 in the Google Books English 2019 corpus; share of all words per year, case-insensitive, smoothing 0",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 840,
+    "column": null,
+    "agg": "n",
+    "formatted": "840"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/ngram-cycling.csv",
+    "rows": 840,
+    "sha256": "bdf0eef33ac6128687626e8f8c609db3f89f21a2386bd55a5ac4c73e16abf842",
+    "recipe": "scripts/ngram_terms.py",
+    "inputs": [
+      {
+        "id": "SRC-033",
+        "path": "https://books.google.com/ngrams/datasets"
+      }
+    ],
+    "recorded_sha256": "bdf0eef33ac6128687626e8f8c609db3f89f21a2386bd55a5ac4c73e16abf842",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 1645980.0,
+      "min": 1900.0,
+      "max": 2019.0,
+      "median": 1959.5
+    },
+    "per_million": {
+      "sum": 1197.0127,
+      "min": 0.0113,
+      "max": 12.038,
+      "median": 0.3134
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

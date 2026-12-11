@@ -10,9 +10,61 @@
   ],
   "licence": "ASO copyright; official facts",
   "n": 8,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Eight prize lines from the 2025 ASO regulation summary, checked against the printed total of €2,305,250; tax reported separately, not charted",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "total eur",
+    "value": 2305250,
+    "column": "total_eur",
+    "agg": "coverage",
+    "formatted": "2,305,250"
+  },
+  "small_n": true,
+  "small_n_note": "Census of the 8 prize lines printed in the 2025 Tour regulation. Complete for that document.",
+  "table": {
+    "path": "data/derived/tour-prizes.csv",
+    "rows": 8,
+    "sha256": "d1835f8b8ba4eeda9626a3db2c8ccfa3282ba0d847ff6e6238414d9fccf5f156",
+    "recipe": "scripts/tour_prizes.py",
+    "inputs": [
+      {
+        "id": "DS-011",
+        "path": "data/raw/regulations/tdf25-reglement-fr-en.pdf"
+      },
+      {
+        "id": "DS-011",
+        "path": "data/raw/regulations/giro25-regolamento.pdf"
+      },
+      {
+        "id": "DS-011",
+        "path": "data/raw/regulations/12-lv25-reglamento-ingles-tecnico-v6.pdf"
+      }
+    ],
+    "recorded_sha256": "d1835f8b8ba4eeda9626a3db2c8ccfa3282ba0d847ff6e6238414d9fccf5f156",
+    "hash_matches": true
+  },
+  "statistics": {
+    "rank": {
+      "sum": 36.0,
+      "min": 1.0,
+      "max": 8.0,
+      "median": 4.5
+    },
+    "eur": {
+      "sum": 2305250.0,
+      "min": 24000.0,
+      "max": 1138800.0,
+      "median": 118750.0
+    },
+    "share": {
+      "sum": 100.0,
+      "min": 1.04,
+      "max": 49.4,
+      "median": 5.15
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

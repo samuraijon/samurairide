@@ -10,9 +10,59 @@
   ],
   "licence": "CC BY-SA 4.0 (Bike Book)",
   "n": 4828,
+  "n_basis": "coverage:group_years_used",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Chained same-model price index, 2010 = 100, from 761 model groups priced in four or more years; each link uses only groups priced in both years",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 4828,
+    "column": null,
+    "agg": "n",
+    "formatted": "4,828"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/bike-price-index.csv",
+    "rows": 17,
+    "sha256": "cc680e8df7431771b6400eac696b9460451c798213875649bcd69a37748d3c3a",
+    "recipe": "scripts/bikebook_price_index.py",
+    "inputs": [
+      {
+        "id": "SRC-023",
+        "path": "https://github.com/bikeindex/bikebook"
+      }
+    ],
+    "recorded_sha256": "cc680e8df7431771b6400eac696b9460451c798213875649bcd69a37748d3c3a",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 34306.0,
+      "min": 2010.0,
+      "max": 2026.0,
+      "median": 2018.0
+    },
+    "matched_groups": {
+      "sum": 3258.0,
+      "min": 39.0,
+      "max": 337.0,
+      "median": 182.0
+    },
+    "median_change_pct": {
+      "sum": 24.93,
+      "min": -0.8,
+      "max": 9.76,
+      "median": 0.0
+    },
+    "index": {
+      "sum": 1912.2,
+      "min": 100.0,
+      "max": 127.2,
+      "median": 106.3
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

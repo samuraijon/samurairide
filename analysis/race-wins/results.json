@@ -10,9 +10,77 @@
   ],
   "licence": "CC BY 4.0 (Korf / UCI deposit)",
   "n": 3335389,
+  "n_basis": "coverage:ranked_rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Distinct winners among distinct ranked riders per season, 2010-2020; identity (fullname, country); 7,534 of 51,861 riders won at least once",
   "editorial_data": "Winner identity is (fullname, country), the deposit own key; riders who never won stay in the denominator; the page draws the season share, not the count alone.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 3335389,
+    "column": null,
+    "agg": "n",
+    "formatted": "3,335,389"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/rider-wins.csv",
+    "rows": 11,
+    "sha256": "a92a7d5e600de4037a7e05a9430f693b3550045e440c7eefa5fa04908100d2ce",
+    "recipe": "scripts/uci_rider_stats.py",
+    "inputs": [
+      {
+        "id": "SRC-012",
+        "path": "https://doi.org/10.17632/mkzht8948x.2"
+      },
+      {
+        "id": "DS-006",
+        "path": "data/raw/uci/results_2021_10_08.csv"
+      },
+      {
+        "id": "DT-011",
+        "path": "data/derived/rider-careers.csv"
+      },
+      {
+        "id": "DT-008",
+        "path": "data/derived/uci-road-coverage.csv"
+      }
+    ],
+    "recorded_sha256": "a92a7d5e600de4037a7e05a9430f693b3550045e440c7eefa5fa04908100d2ce",
+    "hash_matches": true
+  },
+  "statistics": {
+    "season": {
+      "sum": 22165.0,
+      "min": 2010.0,
+      "max": 2020.0,
+      "median": 2015.0
+    },
+    "ranked_riders": {
+      "sum": 131040.0,
+      "min": 9649.0,
+      "max": 15344.0,
+      "median": 10974.0
+    },
+    "riders_won": {
+      "sum": 16974.0,
+      "min": 986.0,
+      "max": 2183.0,
+      "median": 1431.0
+    },
+    "share_pct": {
+      "sum": 141.52,
+      "min": 10.22,
+      "max": 14.23,
+      "median": 13.15
+    },
+    "wins_total": {
+      "sum": 312787.0,
+      "min": 18560.0,
+      "max": 34269.0,
+      "median": 28252.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

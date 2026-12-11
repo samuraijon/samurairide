@@ -10,9 +10,65 @@
   ],
   "licence": "CC BY-SA 4.0 (Wikipedia)",
   "n": 572,
+  "n_basis": "sum:launched",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Rows of the Wikipedia list of bicycle-sharing systems with a launch year, counted by year and split by the page's discontinued marker, 2001-2025; 327 rows without a date are excluded and the count is a floor",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 572,
+    "column": null,
+    "agg": "n",
+    "formatted": "572"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/bike-share-launches.csv",
+    "rows": 60,
+    "sha256": "85193a0e56edf898a07a38295a8383da067a4548a189fccff2f781d12236ad16",
+    "recipe": "scripts/bike_share_wikipedia.py",
+    "inputs": [
+      {
+        "id": "DS-010",
+        "path": "data/raw/wikipedia/bike-share-list.json"
+      }
+    ],
+    "recorded_sha256": "85193a0e56edf898a07a38295a8383da067a4548a189fccff2f781d12236ad16",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 119730.0,
+      "min": 1966.0,
+      "max": 2025.0,
+      "median": 1995.5
+    },
+    "launched": {
+      "sum": 572.0,
+      "min": 0.0,
+      "max": 63.0,
+      "median": 1.0
+    },
+    "closed": {
+      "sum": 109.0,
+      "min": 0.0,
+      "max": 22.0,
+      "median": 0.0
+    },
+    "running": {
+      "sum": 463.0,
+      "min": 0.0,
+      "max": 58.0,
+      "median": 0.0
+    },
+    "countries": {
+      "sum": 243.0,
+      "min": 0.0,
+      "max": 20.0,
+      "median": 1.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

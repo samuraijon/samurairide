@@ -10,9 +10,59 @@
   ],
   "licence": "CC BY-SA 4.0 (Bike Book)",
   "n": 59919,
+  "n_basis": "sum:size_rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "20 mm bins of every road and gravel size with both stack and reach; shared scale across panels; weighted medians",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 59919,
+    "column": null,
+    "agg": "n",
+    "formatted": "59,919"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/bike-fit.csv",
+    "rows": 139,
+    "sha256": "5acc07d38ee0c9b93ee0d462caf9b767199f45b6a51e505f7c23726d5309e64e",
+    "recipe": "scripts/bikebook_ingest.py",
+    "inputs": [
+      {
+        "id": "SRC-023",
+        "path": "vehicle_models/*/*/*.json"
+      }
+    ],
+    "recorded_sha256": "5acc07d38ee0c9b93ee0d462caf9b767199f45b6a51e505f7c23726d5309e64e",
+    "hash_matches": true
+  },
+  "statistics": {
+    "reach_bin_mm": {
+      "sum": 56240.0,
+      "min": 340.0,
+      "max": 480.0,
+      "median": 400.0
+    },
+    "stack_bin_mm": {
+      "sum": 81280.0,
+      "min": 480.0,
+      "max": 720.0,
+      "median": 580.0
+    },
+    "size_rows": {
+      "sum": 59919.0,
+      "min": 1.0,
+      "max": 3641.0,
+      "median": 60.0
+    },
+    "models": {
+      "sum": 55618.0,
+      "min": 1.0,
+      "max": 3450.0,
+      "median": 55.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

@@ -10,9 +10,41 @@
   ],
   "licence": "CC0 (Wikimedia pageview data)",
   "n": 213,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Monthly per-article pageviews from the Wikimedia API, no smoothing; 2026 incomplete",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 213,
+    "column": null,
+    "agg": "n",
+    "formatted": "213"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/pageviews.csv",
+    "rows": 213,
+    "sha256": "2302ff41989dad9b17fcc8d9fabf0470c7555d73d19fdbc214ea70fa88fdc277",
+    "recipe": "scripts/pageviews.py",
+    "inputs": [
+      {
+        "id": "SRC-026",
+        "path": "Wikimedia REST pageviews API, 3 articles"
+      }
+    ],
+    "recorded_sha256": "2302ff41989dad9b17fcc8d9fabf0470c7555d73d19fdbc214ea70fa88fdc277",
+    "hash_matches": true
+  },
+  "statistics": {
+    "views": {
+      "sum": 8122439.0,
+      "min": 1692.0,
+      "max": 449915.0,
+      "median": 12394.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

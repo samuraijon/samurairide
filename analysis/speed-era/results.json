@@ -10,9 +10,52 @@
   ],
   "licence": "cited figures (SRC-011) + CC BY-SA 4.0 (DT-001)",
   "n": 98,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Tour winner speed from DT-001 recomputed as distance/time; published period-3 and period-4 asymptotic mean speeds from El Helou et al. 2010 drawn as era segments; medians by era reported",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 98,
+    "column": null,
+    "agg": "n",
+    "formatted": "98"
+  },
+  "small_n": true,
+  "small_n_note": "Census of 98 Tour editions plus the published winning speeds. Complete for the Tour; it says nothing about other races.",
+  "table": {
+    "path": "data/derived/tour-speed-era.csv",
+    "rows": 98,
+    "sha256": "7bbd6ac2d30e704ebb82070bd8b764b26ab473541bd07df748fa45034af46083",
+    "recipe": "scripts/tour_speed_era.py",
+    "inputs": [
+      {
+        "id": "DT-001",
+        "path": "data/derived/tour-winners.csv"
+      },
+      {
+        "id": "SRC-011",
+        "doi": "10.1080/02640411003739654",
+        "note": "two published asymptotes only; no table or figure reproduced"
+      }
+    ],
+    "recorded_sha256": "7bbd6ac2d30e704ebb82070bd8b764b26ab473541bd07df748fa45034af46083",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 193049.0,
+      "min": 1903.0,
+      "max": 2026.0,
+      "median": 1970.5
+    },
+    "speed_kmh": {
+      "sum": 3418.95,
+      "min": 23.97,
+      "max": 43.89,
+      "median": 35.885
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

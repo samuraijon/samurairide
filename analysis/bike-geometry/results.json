@@ -10,9 +10,59 @@
   ],
   "licence": "CC BY-SA 4.0 (Bike Book)",
   "n": 127979,
+  "n_basis": "coverage:size_rows_with_stack_and_reach",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Every pedal-bike size with stack and reach, binned at 20 mm, one panel per category; 117,176 sizes fall inside the grid and 10,803 outside are counted",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 127979,
+    "column": null,
+    "agg": "n",
+    "formatted": "127,979"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/bike-geometry-all.csv",
+    "rows": 338,
+    "sha256": "0b54e06a755e84ecda7e1b853dc15651ca96237106b07615d1e2b543224ad09a",
+    "recipe": "scripts/bikebook_geometry_all.py",
+    "inputs": [
+      {
+        "id": "SRC-023",
+        "path": "https://github.com/bikeindex/bikebook"
+      }
+    ],
+    "recorded_sha256": "0b54e06a755e84ecda7e1b853dc15651ca96237106b07615d1e2b543224ad09a",
+    "hash_matches": true
+  },
+  "statistics": {
+    "reach_bin_mm": {
+      "sum": 135380.0,
+      "min": 340.0,
+      "max": 460.0,
+      "median": 400.0
+    },
+    "stack_bin_mm": {
+      "sum": 195020.0,
+      "min": 480.0,
+      "max": 700.0,
+      "median": 580.0
+    },
+    "size_rows": {
+      "sum": 117176.0,
+      "min": 1.0,
+      "max": 4504.0,
+      "median": 37.5
+    },
+    "models": {
+      "sum": 109540.0,
+      "min": 1.0,
+      "max": 4187.0,
+      "median": 36.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

@@ -10,9 +10,53 @@
   ],
   "licence": "CC0",
   "n": 122,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Sponsor statements from Wikidata (P859) on team items, with start (P580) and end (P582) qualifiers. A sponsor is active in a season when start <= season and end is empty or >= season; an empty end is right-censored and counted. Mean and median sponsors per team-season, with the number of teams held printed for each season. 91 statements had no start date and are excluded, not placed.",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 122,
+    "column": null,
+    "agg": "n",
+    "formatted": "122"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/team-sponsors.csv",
+    "rows": 122,
+    "sha256": "191bc54379a454f4df8cdf6277eddf825a909f1a50c3c43c2c9669c0ebd51f77",
+    "recipe": "scripts/team_sponsors.py",
+    "inputs": [
+      {
+        "id": "SRC-017",
+        "path": "https://query.wikidata.org/"
+      }
+    ],
+    "recorded_sha256": "191bc54379a454f4df8cdf6277eddf825a909f1a50c3c43c2c9669c0ebd51f77",
+    "hash_matches": true
+  },
+  "statistics": {
+    "start_year": {
+      "sum": 246388.0,
+      "min": 1996.0,
+      "max": 2026.0,
+      "median": 2021.5
+    },
+    "active_from": {
+      "sum": 246398.0,
+      "min": 2000.0,
+      "max": 2026.0,
+      "median": 2021.5
+    },
+    "active_to": {
+      "sum": 246952.0,
+      "min": 2010.0,
+      "max": 2026.0,
+      "median": 2026.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

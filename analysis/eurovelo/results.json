@@ -10,9 +10,89 @@
   ],
   "licence": "ODbL 1.0",
   "n": 19,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "19 EuroVelo routes exist; the geometry table holds the 17 with a measured track.",
   "method": "Every EuroVelo route relation carrying ref EV1 to EV19 and network=icn, geometry read from the Overpass API on 2026-12-09. Member ways de-duplicated per route and measured with haversine on the full geometry; the drawn copy is simplified to 300 m per way and the difference is stored per route. Total network length and length per route plotted, plus a map of the same lines.",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 19,
+    "column": null,
+    "agg": "n",
+    "formatted": "19"
+  },
+  "small_n": true,
+  "small_n_note": "Census of the 19 EuroVelo routes as published. Complete for EuroVelo; it does not describe national or local routes.",
+  "table": {
+    "path": "data/derived/eurovelo-routes.csv",
+    "rows": 17,
+    "sha256": "a2ea1f976447ac6fbc5ce35ca27d9680249a533a817baa0b7bfce1da4ef9ab33",
+    "recipe": "scripts/eurovelo.py",
+    "inputs": [
+      {
+        "id": "SRC-018",
+        "path": "https://overpass-api.de/api/interpreter"
+      }
+    ],
+    "recorded_sha256": "a2ea1f976447ac6fbc5ce35ca27d9680249a533a817baa0b7bfce1da4ef9ab33",
+    "hash_matches": true
+  },
+  "statistics": {
+    "relations": {
+      "sum": 733.0,
+      "min": 12.0,
+      "max": 148.0,
+      "median": 25.0
+    },
+    "ways": {
+      "sum": 228055.0,
+      "min": 1848.0,
+      "max": 27093.0,
+      "median": 13856.0
+    },
+    "points": {
+      "sum": 2425970.0,
+      "min": 17979.0,
+      "max": 324996.0,
+      "median": 141356.0
+    },
+    "km": {
+      "sum": 76598.8,
+      "min": 550.4,
+      "max": 9682.3,
+      "median": 4511.0
+    },
+    "km_drawn": {
+      "sum": 73533.2,
+      "min": 528.3,
+      "max": 9304.0,
+      "median": 4345.5
+    },
+    "min_lat": {
+      "sum": 748.0635,
+      "min": 34.6355,
+      "max": 53.891,
+      "median": 43.5374
+    },
+    "max_lat": {
+      "sum": 961.7552,
+      "min": 45.8297,
+      "max": 70.4795,
+      "median": 54.356
+    },
+    "min_lon": {
+      "sum": 50.6259,
+      "min": -10.3906,
+      "max": 19.9654,
+      "median": 4.5812
+    },
+    "max_lon": {
+      "sum": 345.7471,
+      "min": 5.3204,
+      "max": 37.6245,
+      "median": 21.1453
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

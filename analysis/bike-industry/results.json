@@ -10,9 +10,71 @@
   ],
   "licence": "Eurostat, free reuse with attribution",
   "n": 10,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "10 producer countries are charted; the industry table holds 33 country-year rows over 11 countries.",
   "method": "Turnover and employment by country, 2023, NACE C30.92; turnover per person computed",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 10,
+    "column": null,
+    "agg": "n",
+    "formatted": "10"
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: 10 European producer countries in the industry table. Descriptive of those ten, not of Europe.",
+  "table": {
+    "path": "data/derived/bike-industry.csv",
+    "rows": 33,
+    "sha256": "0670bf7f6afcdf603f17d5c5849cecd8d9d14cc46117d355f966a5810bd4c141",
+    "recipe": "scripts/bike_industry.py",
+    "inputs": [
+      {
+        "id": "SRC-028",
+        "path": "Eurostat sbs_ovw_act, NACE C3092"
+      }
+    ],
+    "recorded_sha256": "0670bf7f6afcdf603f17d5c5849cecd8d9d14cc46117d355f966a5810bd4c141",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 66726.0,
+      "min": 2021.0,
+      "max": 2023.0,
+      "median": 2022.0
+    },
+    "turnover_meur": {
+      "sum": 59476.16,
+      "min": 105.22,
+      "max": 11000.0,
+      "median": 663.56
+    },
+    "value_added_meur": {
+      "sum": 11049.69,
+      "min": 21.19,
+      "max": 2600.0,
+      "median": 150.4
+    },
+    "employed": {
+      "sum": 211924.0,
+      "min": 270.0,
+      "max": 40000.0,
+      "median": 2731.0
+    },
+    "enterprises": {
+      "sum": 13395.0,
+      "min": 32.0,
+      "max": 2440.0,
+      "median": 211.0
+    },
+    "turnover_per_employed_eur": {
+      "sum": 9874043.0,
+      "min": 124721.0,
+      "max": 746222.0,
+      "median": 281364.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

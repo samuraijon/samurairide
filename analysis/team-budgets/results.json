@@ -10,9 +10,96 @@
   ],
   "licence": "NBB terms; official facts",
   "n": 4,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Staff costs and average FTE from the four filed annual accounts of Captains of Cycling, 2022-2025; cost per FTE derived; no imputation for abbreviated years",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 4,
+    "column": null,
+    "agg": "n",
+    "formatted": "4"
+  },
+  "small_n": true,
+  "small_n_note": "Census of the 4 filed team accounts used. Complete for those filings; one team is not the peloton.",
+  "table": {
+    "path": "data/derived/team-budgets.csv",
+    "rows": 4,
+    "sha256": "d26388b6cf25c02b37a8725db159002b762318438a11ff8a0fd0696332af84b3",
+    "recipe": "scripts/team_budgets.py",
+    "inputs": [
+      {
+        "id": "SRC-042",
+        "path": "NBB Consult annual-accounts CSV exports, enterprise 0478242662",
+        "url": "https://consult.cbso.nbb.be/consult-enterprise/0478242662"
+      }
+    ],
+    "recorded_sha256": "d26388b6cf25c02b37a8725db159002b762318438a11ff8a0fd0696332af84b3",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 8094.0,
+      "min": 2022.0,
+      "max": 2025.0,
+      "median": 2023.5
+    },
+    "turnover_eur": {
+      "sum": 33930964.15,
+      "min": 16750690.64,
+      "max": 17180273.51,
+      "median": 16965482.075
+    },
+    "operating_income_eur": {
+      "sum": 40135074.67,
+      "min": 19245333.67,
+      "max": 20889741.0,
+      "median": 20067537.335
+    },
+    "operating_charges_eur": {
+      "sum": 39994247.44,
+      "min": 19247699.11,
+      "max": 20746548.33,
+      "median": 19997123.72
+    },
+    "staff_costs_eur": {
+      "sum": 33821481.5,
+      "min": 7815428.64,
+      "max": 8762534.1,
+      "median": 8621759.38
+    },
+    "wages_eur": {
+      "sum": 33519307.88,
+      "min": 7801723.94,
+      "max": 8696810.68,
+      "median": 8510386.63
+    },
+    "social_contributions_eur": {
+      "sum": 302173.62,
+      "min": 13704.7,
+      "max": 131188.31,
+      "median": 78640.305
+    },
+    "fte": {
+      "sum": 162.1,
+      "min": 36.3,
+      "max": 45.8,
+      "median": 40.0
+    },
+    "staff_cost_per_fte_eur": {
+      "sum": 841190.56,
+      "min": 185833.51,
+      "max": 241392.12,
+      "median": 206982.465
+    },
+    "result_eur": {
+      "sum": -346923.75,
+      "min": -206592.31,
+      "max": 4325.04,
+      "median": -72328.24
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

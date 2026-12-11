@@ -10,9 +10,137 @@
   ],
   "licence": "CC BY 4.0",
   "n": 377,
+  "n_basis": "coverage:editions_in_those_groups",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "377 editions of 67 one-day races, 2017-2023, each against its own race median speed and the weather at the route centroid",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 377,
+    "column": null,
+    "agg": "n",
+    "formatted": "377"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/race-weather.csv",
+    "rows": 1655,
+    "sha256": "6aafc4afe52dfe42407b8137c121240cb44e44e03c72b9805fb99146c7fccaf1",
+    "recipe": "scripts/race_weather.py",
+    "inputs": [
+      {
+        "id": "DT-003",
+        "path": "data/derived/corpus.csv"
+      },
+      {
+        "id": "DT-016",
+        "path": "data/derived/route-census.csv"
+      },
+      {
+        "id": "DT-018",
+        "path": "data/derived/edition-dates.csv"
+      },
+      {
+        "id": "SRC-032",
+        "path": "https://archive-api.open-meteo.com/v1/archive"
+      }
+    ],
+    "recorded_sha256": "6aafc4afe52dfe42407b8137c121240cb44e44e03c72b9805fb99146c7fccaf1",
+    "hash_matches": true
+  },
+  "statistics": {
+    "season": {
+      "sum": 3343460.0,
+      "min": 2017.0,
+      "max": 2023.0,
+      "median": 2020.0
+    },
+    "month": {
+      "sum": 9958.0,
+      "min": 1.0,
+      "max": 11.0,
+      "median": 6.0
+    },
+    "lat": {
+      "sum": 72714.1418,
+      "min": -41.4727,
+      "max": 65.6349,
+      "median": 47.747
+    },
+    "lon": {
+      "sum": 14597.4446,
+      "min": -116.4968,
+      "max": 176.8365,
+      "median": 5.5016
+    },
+    "distance_km": {
+      "sum": 239794.159,
+      "min": 0.584,
+      "max": 299.0,
+      "median": 168.333
+    },
+    "winner_time_s": {
+      "sum": 20660159.0,
+      "min": 63.0,
+      "max": 26323.0,
+      "median": 14252.0
+    },
+    "speed_kmh": {
+      "sum": 70660.5,
+      "min": 22.14,
+      "max": 57.97,
+      "median": 42.47
+    },
+    "race_median_kmh": {
+      "sum": 70673.13,
+      "min": 22.14,
+      "max": 57.81,
+      "median": 42.59
+    },
+    "speed_delta_pct": {
+      "sum": -8.92,
+      "min": -41.24,
+      "max": 25.0,
+      "median": 0.0
+    },
+    "editions_in_group": {
+      "sum": 4963.0,
+      "min": 1.0,
+      "max": 7.0,
+      "median": 3.0
+    },
+    "temp_c": {
+      "sum": 25757.3,
+      "min": -4.5,
+      "max": 33.0,
+      "median": 15.9
+    },
+    "rain_mm": {
+      "sum": 4169.7,
+      "min": 0.0,
+      "max": 118.2,
+      "median": 0.2
+    },
+    "wind_kmh": {
+      "sum": 28256.6,
+      "min": 4.9,
+      "max": 50.0,
+      "median": 16.1
+    },
+    "wind_dir_deg": {
+      "sum": 305283.0,
+      "min": 0.0,
+      "max": 360.0,
+      "median": 197.0
+    },
+    "grid_elevation_m": {
+      "sum": 382061.0,
+      "min": -2.0,
+      "max": 2940.0,
+      "median": 122.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

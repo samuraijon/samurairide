@@ -10,9 +10,69 @@
   ],
   "licence": "UN Comtrade copyright; official facts + CC BY 4.0 (World Bank)",
   "n": 36,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Import net weight of HS 8712 per 1,000 people, 2023, over World Bank population; 36 countries; entry ports lead",
   "editorial_data": "Net weight, not value, is the numerator, so a heavy cheap bike counts like a light expensive one; per 1,000 people over World Bank population; entry-port countries lead because goods are recorded where they clear customs.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 36,
+    "column": null,
+    "agg": "n",
+    "formatted": "36"
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: 36 countries with import weight and a population series. Descriptive; entry ports distort the ranking.",
+  "table": {
+    "path": "data/derived/bike-imports.csv",
+    "rows": 36,
+    "sha256": "80caddeb5a07c4856b56c5a6b8da91497ad836e29c8662569b790f43c52511e5",
+    "recipe": "scripts/trade_bikes.py",
+    "inputs": [
+      {
+        "id": "DS-009",
+        "path": "data/raw/comtrade/bicycles-2023.json"
+      },
+      {
+        "id": "DS-008",
+        "path": "data/raw/worldbank/population.json"
+      }
+    ],
+    "recorded_sha256": "80caddeb5a07c4856b56c5a6b8da91497ad836e29c8662569b790f43c52511e5",
+    "hash_matches": true
+  },
+  "statistics": {
+    "population": {
+      "sum": 3976613017.0,
+      "min": 552747.0,
+      "max": 1438069596.0,
+      "median": 10471991.5
+    },
+    "imports_usd": {
+      "sum": 6442327427.0,
+      "min": 3367727.0,
+      "max": 1251063386.0,
+      "median": 49883775.5
+    },
+    "imports_kg": {
+      "sum": 178497643.0,
+      "min": 0.0,
+      "max": 35625623.0,
+      "median": 2142950.5
+    },
+    "kg_per_1000_people": {
+      "sum": 14125.9,
+      "min": 0.0,
+      "max": 1838.3,
+      "median": 289.8
+    },
+    "usd_per_person": {
+      "sum": 334.09,
+      "min": 0.01,
+      "max": 43.52,
+      "median": 5.39
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

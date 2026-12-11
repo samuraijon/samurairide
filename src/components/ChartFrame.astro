@@ -32,6 +32,12 @@ const {
 // The first eight numbers stay in view; a long edition list folds away.
 const shown = values.slice(0, 8);
 const restValues = values.slice(8);
+
+// The computed line and the small-sample note come from analysis/<slug>/results.json,
+// never from the page. A page can print its own prose; it cannot choose this figure.
+const results = import.meta.glob<Record<string, any>>('../../analysis/*/results.json', { eager: true, import: 'default' });
+const chartId = (rest as Record<string, unknown>)['data-chart'];
+const record = Object.values(results).find((r) => r.chart === chartId);
 ---
 
 <figure class="chart-frame chart-hero" {...rest}>
@@ -52,6 +58,15 @@ const restValues = values.slice(8);
       <b> Licence</b> = {licence} · <b>Data</b> = {dataDate}
     </p>
     <p class="meta"><b>Method:</b> {method}</p>
+    {record && (
+      <p class="computed" data-computed="true">
+        <b>Computed from the data:</b> {record.headline.label} = {record.headline.formatted} · table
+        sha256 {String(record.table.sha256).slice(0, 12)}… · {record.table.rows} table row(s)
+      </p>
+    )}
+    {record?.small_n && (
+      <p class="caveat small-n" data-small-n="true"><b>Small sample.</b> {record.small_n_note}</p>
+    )}
   </figcaption>
 
   {values.length > 0 && (

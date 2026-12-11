@@ -12,9 +12,59 @@
   ],
   "licence": "CC BY-SA 4.0",
   "n": 285,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "285 is the count of Tour, Giro and Vuelta editions held; the charted table carries the 188 editions with a recorded winner and time.",
   "method": "Winning speed = distance / time from edition infoboxes; median of editions within +/-5 years; 1912 Giro excluded (team classification)",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 285,
+    "column": null,
+    "agg": "n",
+    "formatted": "285"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/grand-tours.csv",
+    "rows": 188,
+    "sha256": "fe230cad90d24e98063135358e4df13cd45f9b107f646fd0b7145b6182840986",
+    "recipe": "scripts/wiki_grand_tours.py",
+    "inputs": [
+      {
+        "id": "SRC-015",
+        "path": "https://en.wikipedia.org/wiki/Giro_d%27Italia"
+      }
+    ],
+    "recorded_sha256": "fe230cad90d24e98063135358e4df13cd45f9b107f646fd0b7145b6182840986",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 371538.0,
+      "min": 1909.0,
+      "max": 2025.0,
+      "median": 1978.5
+    },
+    "distance_km": {
+      "sum": 653627.6,
+      "min": 2439.6,
+      "max": 4409.0,
+      "median": 3456.25
+    },
+    "time_h": {
+      "sum": 18685.3667,
+      "min": 64.7722,
+      "max": 168.7572,
+      "median": 95.23
+    },
+    "speed_kmh": {
+      "sum": 6702.973,
+      "min": 21.676,
+      "max": 42.598,
+      "median": 36.856
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

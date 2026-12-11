@@ -10,9 +10,65 @@
   ],
   "licence": "CC0 (GoldenCheetah OpenData)",
   "n": 626,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "626 athletes contribute a mean-max curve; the table draws 5 duration rows.",
   "method": "Best W/kg per rider at five durations, median and p10-p90 across riders, one activity shard",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 626,
+    "column": null,
+    "agg": "n",
+    "formatted": "626"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/rider-power.csv",
+    "rows": 5,
+    "sha256": "4453b03cbfc50b81a8abe5f33d43dfcca8431ecc8b14afcffe38b3eef0fa7184",
+    "recipe": "scripts/riders_power.py",
+    "inputs": [
+      {
+        "id": "SRC-027",
+        "path": "GoldenCheetah OpenData activities parquet shard 0000"
+      }
+    ],
+    "recorded_sha256": "4453b03cbfc50b81a8abe5f33d43dfcca8431ecc8b14afcffe38b3eef0fa7184",
+    "hash_matches": true
+  },
+  "statistics": {
+    "duration_s": {
+      "sum": 5165.0,
+      "min": 5.0,
+      "max": 3600.0,
+      "median": 300.0
+    },
+    "athletes": {
+      "sum": 3111.0,
+      "min": 612.0,
+      "max": 626.0,
+      "median": 625.0
+    },
+    "median_wkg": {
+      "sum": 30.19,
+      "min": 3.26,
+      "max": 12.44,
+      "median": 4.41
+    },
+    "p10_wkg": {
+      "sum": 19.38,
+      "min": 2.23,
+      "max": 7.2,
+      "median": 3.1
+    },
+    "p90_wkg": {
+      "sum": 44.31,
+      "min": 4.42,
+      "max": 19.22,
+      "median": 6.19
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

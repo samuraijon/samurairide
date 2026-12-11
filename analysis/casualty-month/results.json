@@ -10,9 +10,87 @@
   ],
   "licence": "Open Government Licence v3.0",
   "n": 14999,
+  "n_basis": "sum:casualties",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Pedal-cycle casualties in 2023 by month, drawn per calendar day and with the KSI share; one year, so no three-year mean",
   "editorial_data": "Month buckets are calendar months of 2023, with the per-day rate beside the count because month length differs; single year, so seasonal claims are labelled provisional.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 14999,
+    "column": null,
+    "agg": "n",
+    "formatted": "14,999"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/cycling-month.csv",
+    "rows": 12,
+    "sha256": "9eada60326cb902404c9149d96562b77fdffe730374ee261ce2fb75f532bbf3c",
+    "recipe": "scripts/stats19_time.py",
+    "inputs": [
+      {
+        "id": "SRC-029",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+      },
+      {
+        "id": "SRC-030",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv"
+      }
+    ],
+    "recorded_sha256": "9eada60326cb902404c9149d96562b77fdffe730374ee261ce2fb75f532bbf3c",
+    "hash_matches": true
+  },
+  "statistics": {
+    "bucket": {
+      "sum": 78.0,
+      "min": 1.0,
+      "max": 12.0,
+      "median": 6.5
+    },
+    "fatal": {
+      "sum": 87.0,
+      "min": 3.0,
+      "max": 14.0,
+      "median": 6.5
+    },
+    "serious": {
+      "sum": 3641.0,
+      "min": 195.0,
+      "max": 401.0,
+      "median": 308.0
+    },
+    "slight": {
+      "sum": 11271.0,
+      "min": 695.0,
+      "max": 1302.0,
+      "median": 909.5
+    },
+    "casualties": {
+      "sum": 14999.0,
+      "min": 897.0,
+      "max": 1711.0,
+      "median": 1235.5
+    },
+    "ksi": {
+      "sum": 3728.0,
+      "min": 202.0,
+      "max": 409.0,
+      "median": 313.5
+    },
+    "ksi_pct": {
+      "sum": 295.95,
+      "min": 21.24,
+      "max": 29.08,
+      "median": 24.355
+    },
+    "share_pct": {
+      "sum": 99.99,
+      "min": 5.98,
+      "max": 11.41,
+      "median": 8.235
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

@@ -10,9 +10,71 @@
   ],
   "licence": "CC BY-SA 4.0 (Bike Book)",
   "n": 23419,
+  "n_basis": "coverage:model_years_in_a_cell",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Median within-category-and-year price ratio for five features (carbon, 12-speed, disc, electronic, 700c) against their base, using cells with 5+ models on each side; a contrast, not a causal effect",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 23419,
+    "column": null,
+    "agg": "n",
+    "formatted": "23,419"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/bike-price-gap.csv",
+    "rows": 5,
+    "sha256": "fec70992bbc4b42885ae6445ba2465f1fbee8e01bc1a8d922d91e6df59948731",
+    "recipe": "scripts/bikebook_price_gap.py",
+    "inputs": [
+      {
+        "id": "SRC-023",
+        "path": "https://github.com/bikeindex/bikebook"
+      }
+    ],
+    "recorded_sha256": "fec70992bbc4b42885ae6445ba2465f1fbee8e01bc1a8d922d91e6df59948731",
+    "hash_matches": true
+  },
+  "statistics": {
+    "cells": {
+      "sum": 220.0,
+      "min": 28.0,
+      "max": 63.0,
+      "median": 37.0
+    },
+    "has_models": {
+      "sum": 33992.0,
+      "min": 2815.0,
+      "max": 10988.0,
+      "median": 7021.0
+    },
+    "base_models": {
+      "sum": 34830.0,
+      "min": 2653.0,
+      "max": 10183.0,
+      "median": 7578.0
+    },
+    "median_ratio_pct": {
+      "sum": 1357.3,
+      "min": 110.2,
+      "max": 345.5,
+      "median": 288.5
+    },
+    "p25_ratio_pct": {
+      "sum": 1082.3,
+      "min": 90.5,
+      "max": 281.6,
+      "median": 245.0
+    },
+    "p75_ratio_pct": {
+      "sum": 2541.0,
+      "min": 166.7,
+      "max": 916.9,
+      "median": 420.6
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

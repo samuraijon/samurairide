@@ -10,9 +10,83 @@
   ],
   "licence": "Open Government Licence v3.0",
   "n": 14999,
+  "n_basis": "sum:casualties",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Pedal-cycle casualties in Great Britain 2023 by junction_detail_historic and the other vehicle in the collision; 70 cells, each a share of its junction type",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 14999,
+    "column": null,
+    "agg": "n",
+    "formatted": "14,999"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/cycling-junction-vehicle.csv",
+    "rows": 70,
+    "sha256": "c3233b4c13c7b9b005c4e6922cb862a121b35e97e8f9a30303d5b8f6c935657f",
+    "recipe": "scripts/stats19_junction_vehicle.py",
+    "inputs": [
+      {
+        "id": "SRC-030",
+        "path": "https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data"
+      }
+    ],
+    "recorded_sha256": "c3233b4c13c7b9b005c4e6922cb862a121b35e97e8f9a30303d5b8f6c935657f",
+    "hash_matches": true
+  },
+  "statistics": {
+    "junction_code": {
+      "sum": 980.0,
+      "min": 0.0,
+      "max": 99.0,
+      "median": 5.5
+    },
+    "fatal": {
+      "sum": 87.0,
+      "min": 0.0,
+      "max": 17.0,
+      "median": 0.0
+    },
+    "serious": {
+      "sum": 3641.0,
+      "min": 0.0,
+      "max": 956.0,
+      "median": 7.5
+    },
+    "slight": {
+      "sum": 11271.0,
+      "min": 1.0,
+      "max": 3425.0,
+      "median": 19.0
+    },
+    "casualties": {
+      "sum": 14999.0,
+      "min": 1.0,
+      "max": 4393.0,
+      "median": 27.0
+    },
+    "share_in_junction_pct": {
+      "sum": 1000.01,
+      "min": 0.24,
+      "max": 87.32,
+      "median": 2.415
+    },
+    "ksi": {
+      "sum": 3728.0,
+      "min": 0.0,
+      "max": 968.0,
+      "median": 8.0
+    },
+    "ksi_pct": {
+      "sum": 1874.23,
+      "min": 0.0,
+      "max": 66.67,
+      "median": 26.325
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

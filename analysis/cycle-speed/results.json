@@ -10,9 +10,75 @@
   ],
   "licence": "Open Government Licence v3.0",
   "n": 14999,
+  "n_basis": "sum:total",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Pedal-cycle casualties by the posted speed limit at the collision site, Great Britain 2023; all 14,999 casualties carry one of the six limits",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 14999,
+    "column": null,
+    "agg": "n",
+    "formatted": "14,999"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/cycling-speed-limit.csv",
+    "rows": 6,
+    "sha256": "c316e7e517677fa6e46ea3509310931365b0f41a384776ceb2d6390907c4f634",
+    "recipe": "scripts/stats19_speed_limit.py",
+    "inputs": [
+      {
+        "id": "SRC-030",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+      },
+      {
+        "id": "SRC-030",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv"
+      }
+    ],
+    "recorded_sha256": "c316e7e517677fa6e46ea3509310931365b0f41a384776ceb2d6390907c4f634",
+    "hash_matches": true
+  },
+  "statistics": {
+    "speed_limit_mph": {
+      "sum": 270.0,
+      "min": 20.0,
+      "max": 70.0,
+      "median": 45.0
+    },
+    "fatal": {
+      "sum": 87.0,
+      "min": 2.0,
+      "max": 32.0,
+      "median": 10.5
+    },
+    "serious": {
+      "sum": 3641.0,
+      "min": 19.0,
+      "max": 2144.0,
+      "median": 265.5
+    },
+    "slight": {
+      "sum": 11271.0,
+      "min": 30.0,
+      "max": 6746.0,
+      "median": 459.5
+    },
+    "total": {
+      "sum": 14999.0,
+      "min": 51.0,
+      "max": 8922.0,
+      "median": 743.5
+    },
+    "ksi": {
+      "sum": 3728.0,
+      "min": 21.0,
+      "max": 2176.0,
+      "median": 284.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

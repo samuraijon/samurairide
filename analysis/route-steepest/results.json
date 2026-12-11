@@ -10,9 +10,59 @@
   ],
   "licence": "CC BY 4.0",
   "n": 201,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Steepest 1 km window per route from the 203-route GPX sample; elevation smoothed over 5 points; descents ignored; histogram in 1 percentage-point bins; median 7.14%, p90 11.14%, max 17.6%",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 201,
+    "column": null,
+    "agg": "n",
+    "formatted": "201"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/route-steepest.csv",
+    "rows": 201,
+    "sha256": "66453ed67a14472adf43fe54772b02055ccc7c48a5fd7af18aee8c947115188d",
+    "recipe": "scripts/route_steepest.py",
+    "inputs": [
+      {
+        "id": "DS-005",
+        "path": "data/raw/ugent/gpx_files.zip"
+      }
+    ],
+    "recorded_sha256": "66453ed67a14472adf43fe54772b02055ccc7c48a5fd7af18aee8c947115188d",
+    "hash_matches": true
+  },
+  "statistics": {
+    "distance_km": {
+      "sum": 27362.96,
+      "min": 2.77,
+      "max": 243.43,
+      "median": 148.64
+    },
+    "steepest_km_gain_m": {
+      "sum": 13933.0,
+      "min": 0.0,
+      "max": 176.0,
+      "median": 71.0
+    },
+    "steepest_km_grade_pct": {
+      "sum": 1393.22,
+      "min": 0.0,
+      "max": 17.6,
+      "median": 7.14
+    },
+    "steepest_km_at_km": {
+      "sum": 12608.6,
+      "min": 0.0,
+      "max": 191.9,
+      "median": 59.5
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

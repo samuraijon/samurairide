@@ -13,9 +13,103 @@
   ],
   "licence": "ASO and RCS copyright; official facts",
   "n": 3,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "2025 men’s and women’s funds at all three grand tours: men’s totals from DT-071, women’s Tour from DT-073, Giro Women from DT-075 (14 lines checked against the printed 250,000), Vuelta Femenina rebuilt from its stage and classification columns and checked against the printed 131,020; the 2024 Giro Women fund is checked separately in DT-077 and prints the same fourteen amounts",
   "editorial_data": "Each printed fund total was checked against its regulation before the chart; the Vuelta Femenina figure was rebuilt from the stage columns; a 2024 reprint only confirms the 14 lines.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 3,
+    "column": null,
+    "agg": "n",
+    "formatted": "3"
+  },
+  "small_n": true,
+  "small_n_note": "Census of the 3 women's grand tour funds for 2025. Complete for the three races.",
+  "table": {
+    "path": "data/derived/women-share.csv",
+    "rows": 3,
+    "sha256": "5ea441019f4af6e09fbf2a15d23752fbea274bfcbcf2a7a13a2a19f985c25e8b",
+    "recipe": "scripts/women_share.py",
+    "inputs": [
+      {
+        "id": "DS-014",
+        "path": "data/raw/regulations/lvf25-reglamento.pdf"
+      },
+      {
+        "id": "DS-013",
+        "path": "data/raw/regulations/tdff25-reglement-en.pdf"
+      },
+      {
+        "id": "DS-015",
+        "path": "data/raw/regulations/giro-women25-quadri.pdf"
+      },
+      {
+        "id": "DT-071",
+        "path": "data/derived/grand-tour-prizes.csv"
+      },
+      {
+        "id": "DT-073",
+        "path": "data/derived/femmes-prizes.csv"
+      },
+      {
+        "id": "DT-075",
+        "path": "data/derived/giro-women-prizes.csv"
+      }
+    ],
+    "recorded_sha256": "5ea441019f4af6e09fbf2a15d23752fbea274bfcbcf2a7a13a2a19f985c25e8b",
+    "hash_matches": true
+  },
+  "statistics": {
+    "men_eur": {
+      "sum": 5057485.0,
+      "min": 1115775.0,
+      "max": 2305250.0,
+      "median": 1636460.0
+    },
+    "women_eur": {
+      "sum": 640450.0,
+      "min": 131020.0,
+      "max": 259430.0,
+      "median": 250000.0
+    },
+    "women_share_pct": {
+      "sum": 38.27,
+      "min": 11.25,
+      "max": 15.28,
+      "median": 11.74
+    },
+    "gap_eur": {
+      "sum": 4417035.0,
+      "min": 984755.0,
+      "max": 2045820.0,
+      "median": 1386460.0
+    },
+    "women_days": {
+      "sum": 24.0,
+      "min": 7.0,
+      "max": 9.0,
+      "median": 8.0
+    },
+    "men_days": {
+      "sum": 63.0,
+      "min": 21.0,
+      "max": 21.0,
+      "median": 21.0
+    },
+    "women_per_day_eur": {
+      "sum": 78793.0,
+      "min": 18717.0,
+      "max": 31250.0,
+      "median": 28826.0
+    },
+    "men_per_day_eur": {
+      "sum": 240833.0,
+      "min": 53132.0,
+      "max": 109774.0,
+      "median": 77927.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

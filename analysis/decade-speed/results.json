@@ -11,9 +11,81 @@
   ],
   "licence": "CC BY-SA 4.0",
   "n": 285,
+  "n_basis": "sum:n",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Decade distribution from DT-025: linear-interpolated p10/p25/median/p75/p90 per race-decade, one panel per grand tour; 1912 Giro excluded (team classification)",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 285,
+    "column": null,
+    "agg": "n",
+    "formatted": "285"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/decade-speed.csv",
+    "rows": 36,
+    "sha256": "f6d3a6174cd7cdc743d52b6172d505a14100692c7200a6e550ed664a98145f23",
+    "recipe": "scripts/decade_speed.py",
+    "inputs": [
+      {
+        "id": "DT-001",
+        "path": "data/derived/tour-winners.csv"
+      },
+      {
+        "id": "DT-024",
+        "path": "data/derived/grand-tours.csv"
+      }
+    ],
+    "recorded_sha256": "f6d3a6174cd7cdc743d52b6172d505a14100692c7200a6e550ed664a98145f23",
+    "hash_matches": true
+  },
+  "statistics": {
+    "decade": {
+      "sum": 70710.0,
+      "min": 1900.0,
+      "max": 2020.0,
+      "median": 1965.0
+    },
+    "n": {
+      "sum": 285.0,
+      "min": 1.0,
+      "max": 10.0,
+      "median": 10.0
+    },
+    "p10": {
+      "sum": 1203.56,
+      "min": 22.35,
+      "max": 40.66,
+      "median": 34.89
+    },
+    "p25": {
+      "sum": 1222.78,
+      "min": 23.37,
+      "max": 41.33,
+      "median": 35.34
+    },
+    "median": {
+      "sum": 1244.63,
+      "min": 24.48,
+      "max": 41.82,
+      "median": 35.805
+    },
+    "p75": {
+      "sum": 1267.96,
+      "min": 25.58,
+      "max": 42.64,
+      "median": 36.665
+    },
+    "p90": {
+      "sum": 1291.33,
+      "min": 25.64,
+      "max": 43.62,
+      "median": 37.055
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

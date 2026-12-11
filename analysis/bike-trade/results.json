@@ -10,9 +10,81 @@
   ],
   "licence": "UN Comtrade copyright; official facts",
   "n": 37,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Exports minus imports of HS 8712, 2023, 37 reporters; values as reported; raw extract not published; a trade balance, not a market",
   "editorial_data": "Values are as reported to Comtrade, not adjusted for re-exports; the page calls the result a trade balance, not a market size, and the raw extract is not published.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 37,
+    "column": null,
+    "agg": "n",
+    "formatted": "37"
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: 37 Comtrade reporters for HS 8712 in 2023. Values are as reported; not a world total.",
+  "table": {
+    "path": "data/derived/bike-trade.csv",
+    "rows": 37,
+    "sha256": "68d480c39531c1d4939904c14bd32382c66026180f73a1281204bd5d1e7a7fe7",
+    "recipe": "scripts/trade_bikes.py",
+    "inputs": [
+      {
+        "id": "DS-009",
+        "path": "data/raw/comtrade/bicycles-2023.json"
+      },
+      {
+        "id": "DS-008",
+        "path": "data/raw/worldbank/population.json"
+      }
+    ],
+    "recorded_sha256": "68d480c39531c1d4939904c14bd32382c66026180f73a1281204bd5d1e7a7fe7",
+    "hash_matches": true
+  },
+  "statistics": {
+    "exports_usd": {
+      "sum": 8767596423.0,
+      "min": 0.0,
+      "max": 2599500152.0,
+      "median": 60955195.0
+    },
+    "imports_usd": {
+      "sum": 6469566112.0,
+      "min": 3367727.0,
+      "max": 1251063386.0,
+      "median": 41954300.0
+    },
+    "balance_usd": {
+      "sum": 2298030314.0,
+      "min": -1108117772.0,
+      "max": 2371881911.0,
+      "median": -7101213.0
+    },
+    "exports_kg": {
+      "sum": 658253215.0,
+      "min": 0.0,
+      "max": 484285294.0,
+      "median": 1141345.0
+    },
+    "imports_kg": {
+      "sum": 181030908.0,
+      "min": 0.0,
+      "max": 35625623.0,
+      "median": 2269665.0
+    },
+    "export_usd_per_kg": {
+      "sum": 890.73,
+      "min": 4.37,
+      "max": 82.23,
+      "median": 22.81
+    },
+    "import_usd_per_kg": {
+      "sum": 870.51,
+      "min": 2.16,
+      "max": 83.97,
+      "median": 23.52
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

@@ -10,9 +10,45 @@
   ],
   "licence": "owner-authored (all rights held by owner)",
   "n": 284,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Team-seasons from the Kit Index colour spans, 72 men's and 49 women's; 13 colour names folded into the 12 families the index publishes; equal men/women panels on a shared 0-100% and 2010-2026 axis, one waffle square per recorded team, a 35-team season-by-season timeline, and small multiples of every family; sourced spans solid, editorial hatched",
   "editorial_data": "yes",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 284,
+    "column": null,
+    "agg": "n",
+    "formatted": "284"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/colour-teams.csv",
+    "rows": 284,
+    "sha256": "6852ddef64d55de77b9fcae45f287e6ceffb85884febaa70aff02ab312748ec9",
+    "recipe": "scripts/colour_families.py",
+    "inputs": [
+      {
+        "id": "SRC-010",
+        "path": "data/derived/kit-team-colours.csv"
+      },
+      {
+        "id": "SRC-010",
+        "path": "data/derived/kit-women-colours.csv"
+      }
+    ],
+    "recorded_sha256": "6852ddef64d55de77b9fcae45f287e6ceffb85884febaa70aff02ab312748ec9",
+    "hash_matches": true
+  },
+  "statistics": {
+    "season": {
+      "sum": 573605.0,
+      "min": 2010.0,
+      "max": 2026.0,
+      "median": 2020.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

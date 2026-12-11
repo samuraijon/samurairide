@@ -10,9 +10,101 @@
   ],
   "licence": "CC BY 4.0 (Korf / UCI deposit)",
   "n": 3332678,
+  "n_basis": "sum:ages_used",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Median and p25/p75 of season age per ranked finish, 2010-2020; the deposit's age is age at extraction, so season age = column age - (2021 - season); 2,685 finishes excluded",
   "editorial_data": "Season age is rebuilt from the deposit extraction-age column and the season year; 2,685 finishes without a usable age are excluded and the exclusion is printed on the page.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 3332678,
+    "column": null,
+    "agg": "n",
+    "formatted": "3,332,678"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/peloton-age.csv",
+    "rows": 11,
+    "sha256": "cb2e0588fd5ba753d34a58a52ff489aec4238762df82973e75cb7aa8a520c2f4",
+    "recipe": "scripts/uci_rider_stats.py",
+    "inputs": [
+      {
+        "id": "SRC-012",
+        "path": "https://doi.org/10.17632/mkzht8948x.2"
+      },
+      {
+        "id": "DS-006",
+        "path": "data/raw/uci/results_2021_10_08.csv"
+      },
+      {
+        "id": "DT-011",
+        "path": "data/derived/rider-careers.csv"
+      },
+      {
+        "id": "DT-008",
+        "path": "data/derived/uci-road-coverage.csv"
+      }
+    ],
+    "recorded_sha256": "cb2e0588fd5ba753d34a58a52ff489aec4238762df82973e75cb7aa8a520c2f4",
+    "hash_matches": true
+  },
+  "statistics": {
+    "season": {
+      "sum": 22165.0,
+      "min": 2010.0,
+      "max": 2020.0,
+      "median": 2015.0
+    },
+    "ranked_rows": {
+      "sum": 3335363.0,
+      "min": 157391.0,
+      "max": 388771.0,
+      "median": 296908.0
+    },
+    "ages_used": {
+      "sum": 3332678.0,
+      "min": 157315.0,
+      "max": 388464.0,
+      "median": 296852.0
+    },
+    "ages_excluded": {
+      "sum": 2685.0,
+      "min": 22.0,
+      "max": 929.0,
+      "median": 95.0
+    },
+    "coverage_pct": {
+      "sum": 1099.4,
+      "min": 99.8,
+      "max": 100.0,
+      "median": 100.0
+    },
+    "median_age": {
+      "sum": 272.0,
+      "min": 24.0,
+      "max": 25.0,
+      "median": 25.0
+    },
+    "p25_age": {
+      "sum": 239.0,
+      "min": 21.0,
+      "max": 22.0,
+      "median": 22.0
+    },
+    "p75_age": {
+      "sum": 317.0,
+      "min": 28.0,
+      "max": 29.0,
+      "median": 29.0
+    },
+    "mean_age": {
+      "sum": 281.23,
+      "min": 24.89,
+      "max": 25.98,
+      "median": 25.71
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

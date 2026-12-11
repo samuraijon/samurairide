@@ -11,9 +11,105 @@
   ],
   "licence": "CC BY 4.0",
   "n": 5791,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Gradient measured from each route's own GPX trace (ascent / distance); winner speed from DT-014; 30x24 density grid, 2 m/km binned medians and least-squares fit; 5,791 of 5,791 edition names joined exactly, none imputed",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 5791,
+    "column": null,
+    "agg": "n",
+    "formatted": "5,791"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/gradient-speed.csv",
+    "rows": 5791,
+    "sha256": "3215f242e45b50dfdcaaf9034b984f8e45712f5811cbaa4e289e450cbad5fb8a",
+    "recipe": "scripts/gradient_speed.py",
+    "inputs": [
+      {
+        "id": "DT-026",
+        "path": "data/derived/route-gradient.csv"
+      },
+      {
+        "id": "DT-014",
+        "path": "data/derived/course-speed.csv"
+      }
+    ],
+    "recorded_sha256": "3215f242e45b50dfdcaaf9034b984f8e45712f5811cbaa4e289e450cbad5fb8a",
+    "hash_matches": true
+  },
+  "statistics": {
+    "season": {
+      "sum": 11698750.0,
+      "min": 2017.0,
+      "max": 2023.0,
+      "median": 2020.0
+    },
+    "distance_km": {
+      "sum": 889459.059,
+      "min": 40.013,
+      "max": 299.0,
+      "median": 157.847
+    },
+    "speed_kmh": {
+      "sum": 240208.49,
+      "min": 22.14,
+      "max": 58.71,
+      "median": 41.61
+    },
+    "course_climb_per_km": {
+      "sum": 66028.77,
+      "min": 0.08,
+      "max": 64.2,
+      "median": 10.55
+    },
+    "gp_distance_km": {
+      "sum": 889344.318,
+      "min": 11.449,
+      "max": 299.025,
+      "median": 157.621
+    },
+    "gp_ascent_m": {
+      "sum": 9766284.8,
+      "min": 0.0,
+      "max": 5787.6,
+      "median": 1591.5
+    },
+    "gp_climb_per_km": {
+      "sum": 63883.3,
+      "min": 0.0,
+      "max": 51.4,
+      "median": 10.5
+    },
+    "share_ge6": {
+      "sum": 294.479,
+      "min": 0.0,
+      "max": 0.3946,
+      "median": 0.0319
+    },
+    "share_ge8": {
+      "sum": 128.9572,
+      "min": 0.0,
+      "max": 0.2911,
+      "median": 0.0087
+    },
+    "steepest_1km_pct": {
+      "sum": 42765.86,
+      "min": 0.0,
+      "max": 28.1,
+      "median": 7.56
+    },
+    "steepest_5km_pct": {
+      "sum": 22408.08,
+      "min": 0.0,
+      "max": 15.61,
+      "median": 3.4
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

@@ -1,0 +1,657 @@
+{
+  "note": "Raw inputs recorded by the derived-table recipes. Rebuild with `make fetch`.",
+  "count": 59,
+  "inputs": [
+    {
+      "path": "2026-EuroVelo-Route-development-status-report.pdf",
+      "datasets": [
+        "DT-036"
+      ],
+      "url": "",
+      "sha256": null,
+      "bytes": null,
+      "status": "missing"
+    },
+    {
+      "path": "DfT pedal cycle factsheet 2025, Table 1",
+      "datasets": [
+        "DT-037"
+      ],
+      "url": "",
+      "sha256": null,
+      "bytes": null,
+      "status": "missing"
+    },
+    {
+      "path": "Eurostat sbs_ovw_act, NACE C3092",
+      "datasets": [
+        "DT-041"
+      ],
+      "url": "",
+      "sha256": null,
+      "bytes": null,
+      "status": "missing"
+    },
+    {
+      "path": "GoldenCheetah OpenData activities parquet shard 0000",
+      "datasets": [
+        "DT-040"
+      ],
+      "url": "",
+      "sha256": null,
+      "bytes": null,
+      "status": "missing"
+    },
+    {
+      "path": "NBB Consult annual-accounts CSV exports, enterprise 0478242662",
+      "datasets": [
+        "DT-085"
+      ],
+      "url": "https://consult.cbso.nbb.be/consult-enterprise/0478242662",
+      "sha256": null,
+      "bytes": null,
+      "status": "missing",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "path": "Wikimedia REST pageviews API, 3 articles",
+      "datasets": [
+        "DT-039"
+      ],
+      "url": "",
+      "sha256": null,
+      "bytes": null,
+      "status": "missing"
+    },
+    {
+      "path": "data/derived/corpus.csv",
+      "datasets": [
+        "DT-014",
+        "DT-023",
+        "DT-046",
+        "DT-064",
+        "DT-082",
+        "DT-083",
+        "DT-084"
+      ],
+      "url": "",
+      "sha256": "1d5b61f2ca1a28b41f3d6bc23bfa189440fdede37cb010423dfff62dea4d9d11",
+      "bytes": 920942,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/course-speed.csv",
+      "datasets": [
+        "DT-027"
+      ],
+      "url": "",
+      "sha256": "bf6a2440bdae0950503f00e4c7a84d491fa9ac89bb4d60b4c09b5d2ebb0a5cd3",
+      "bytes": 477237,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/edition-dates.csv",
+      "datasets": [
+        "DT-046"
+      ],
+      "url": "",
+      "sha256": "cce8a9688bbf37f3d0d270ce53d308985bea37e56e87b3b279daeffe392bd2fd",
+      "bytes": 449343,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/eurovelo-routes.csv",
+      "datasets": [
+        "DT-033"
+      ],
+      "url": "",
+      "sha256": "a2ea1f976447ac6fbc5ce35ca27d9680249a533a817baa0b7bfce1da4ef9ab33",
+      "bytes": 1729,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/femmes-prizes.csv",
+      "datasets": [
+        "DT-074"
+      ],
+      "url": "",
+      "sha256": "f448a95fbf9a3013fd88b9998f145d1ad637be5f8ff585d4a3abf06ed76de1b5",
+      "bytes": 311,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/giro-women-prizes.csv",
+      "datasets": [
+        "DT-074",
+        "DT-077"
+      ],
+      "url": "",
+      "sha256": "9f2ea466c9e5785610c02f5bcb93be0183a37424b5bc44746a07415910d4e91c",
+      "bytes": 734,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/gradient-speed.csv",
+      "datasets": [
+        "DT-082"
+      ],
+      "url": "",
+      "sha256": "3215f242e45b50dfdcaaf9034b984f8e45712f5811cbaa4e289e450cbad5fb8a",
+      "bytes": 865125,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/grand-tour-prizes.csv",
+      "datasets": [
+        "DT-074"
+      ],
+      "url": "",
+      "sha256": "1c15ce50f7c9b9b00a9ad5fc352b148aff3c36755c7c8f0535f8e31740b1f641",
+      "bytes": 335,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/grand-tours.csv",
+      "datasets": [
+        "DT-025",
+        "DT-078"
+      ],
+      "url": "",
+      "sha256": "fe230cad90d24e98063135358e4df13cd45f9b107f646fd0b7145b6182840986",
+      "bytes": 31459,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-brands.csv",
+      "datasets": [
+        "DT-022",
+        "DT-045",
+        "DT-065"
+      ],
+      "url": "",
+      "sha256": "da07d3d49b0c157ce55a34ceede0ab1abfb6a895c040dc368bf04f31cfc1be48",
+      "bytes": 6917,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-national-deals.csv",
+      "datasets": [
+        "DT-065"
+      ],
+      "url": "",
+      "sha256": "8625397f3a4691f5306d8b0e57eaef573bdb9fd186cd31624093aa402dae4ef9",
+      "bytes": 502,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-owners.csv",
+      "datasets": [
+        "DT-022"
+      ],
+      "url": "",
+      "sha256": "c5bd59cbe672d8534b80f336af77adb82fc7e926abbd408a7b12e10515ce9f5f",
+      "bytes": 921,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-prices.csv",
+      "datasets": [
+        "DT-022"
+      ],
+      "url": "",
+      "sha256": "30f92416c5066c3202beed6af94d2d4373f9d4549aa98ef87ee783a030efc618",
+      "bytes": 332,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-team-colours.csv",
+      "datasets": [
+        "DT-019"
+      ],
+      "url": "",
+      "sha256": "d39df892e974ebc3ca006d3db4c702766d18f84b0fd95444505b8aa2370b1bbc",
+      "bytes": 3881,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-team-suppliers.csv",
+      "datasets": [
+        "DT-022",
+        "DT-065"
+      ],
+      "url": "",
+      "sha256": "540d6e3de4de0c85f1da775057d9733658c018a0dc64f3716d65c322c6f7b3ca",
+      "bytes": 1640,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-women-colours.csv",
+      "datasets": [
+        "DT-019"
+      ],
+      "url": "",
+      "sha256": "9e0f8793983813ec5ac39c738e14d33769ad6be320e0d293fb1a356975f378fe",
+      "bytes": 2871,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/pre2010-top10.csv",
+      "datasets": [
+        "DT-079"
+      ],
+      "url": "",
+      "sha256": "b687d3946a96a414ffc67d869e9a4688278aa6e2f0c07f07b32bb0b2126a7438",
+      "bytes": 785538,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/prize-series.csv",
+      "datasets": [
+        "DT-078"
+      ],
+      "url": "",
+      "sha256": "547bc0c2c19f5b83d0b4ee5e6463daaba0ea5bddb3fd7868a492543f9ff1995d",
+      "bytes": 474,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/rider-careers.csv",
+      "datasets": [
+        "DT-060",
+        "DT-061",
+        "DT-062",
+        "DT-080"
+      ],
+      "url": "",
+      "sha256": "22e8eff978ce2518e0225e26c1b9cb370e57799a191b6cefbac65a4cf4b4a245",
+      "bytes": 2726353,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/route-census.csv",
+      "datasets": [
+        "DT-021",
+        "DT-023",
+        "DT-046"
+      ],
+      "url": "",
+      "sha256": "7364cf3edad7a9d300ad3315f374a935c0cc85f2d49a1812346f33c7c96b32cb",
+      "bytes": 1466137,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/route-elevation-profiles.csv",
+      "datasets": [
+        "DT-083"
+      ],
+      "url": "",
+      "sha256": "1252ff35bc11a39b36e7a1cf72edaf43366e080993b417859714db3fd55e1504",
+      "bytes": 4470876,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/route-gradient.csv",
+      "datasets": [
+        "DT-027"
+      ],
+      "url": "",
+      "sha256": "50ca4511e3add7c630f2732fdda091e3f9b301b34f86853c463f130eed43018d",
+      "bytes": 1508758,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/route-polylines.json",
+      "datasets": [
+        "DT-021",
+        "DT-023"
+      ],
+      "url": "",
+      "sha256": "e8b3746c516817175cc6b28b8543eb50b9efb3a2cd8ca6b21f5f5b1b543d7eab",
+      "bytes": 4793998,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/route-profile-pcs.csv",
+      "datasets": [
+        "DT-084"
+      ],
+      "url": "",
+      "sha256": "39fa3b75bd77c7f37e058c422f8dbc416249d44467e9cb25c0821dcda7c3a3f3",
+      "bytes": 813736,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/sportive-events.csv",
+      "datasets": [
+        "DT-030"
+      ],
+      "url": "",
+      "sha256": "d4225013b47bf0f3cdc254718fd66fd003822dc3efe12b5c85570f2f89c126aa",
+      "bytes": 6043,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/tour-winners.csv",
+      "datasets": [
+        "DT-009",
+        "DT-025",
+        "DT-078"
+      ],
+      "url": "",
+      "sha256": "86e14d4f45a8840628663fc1f700cf89e324af9cafd915650840228ab921aa04",
+      "bytes": 17242,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/uci-road-coverage.csv",
+      "datasets": [
+        "DT-060",
+        "DT-061",
+        "DT-062"
+      ],
+      "url": "",
+      "sha256": "7e21799a9e4bc1fb05b052c7245d37178afa1c58c96d5b104ad1368cd3477ae1",
+      "bytes": 588,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/uci-road-race-years.csv",
+      "datasets": [
+        "DT-010",
+        "DT-011",
+        "DT-063"
+      ],
+      "url": "",
+      "sha256": "38b83f6e5c4a9c11ffb5955d08033297cb653e40faf443778569e6a8bf9c3244",
+      "bytes": 1643328,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/women-share.csv",
+      "datasets": [
+        "DT-076"
+      ],
+      "url": "",
+      "sha256": "5ea441019f4af6e09fbf2a15d23752fbea274bfcbcf2a7a13a2a19f985c25e8b",
+      "bytes": 392,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/comtrade/bicycles-2023.json",
+      "datasets": [
+        "DT-067",
+        "DT-068"
+      ],
+      "url": "",
+      "sha256": "1d7c4949b93168b4dc8f9d4fb7111b032361dcc7d576566520fc347bef129f9a",
+      "bytes": 83838,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/osm-eurovelo",
+      "datasets": [
+        "DT-033"
+      ],
+      "url": "",
+      "sha256": null,
+      "bytes": 128520704,
+      "status": "present-directory",
+      "files": 17,
+      "sample": [
+        "data/raw/osm-eurovelo/ev1.json",
+        "data/raw/osm-eurovelo/ev10.json",
+        "data/raw/osm-eurovelo/ev11.json",
+        "data/raw/osm-eurovelo/ev12.json",
+        "data/raw/osm-eurovelo/ev13.json"
+      ]
+    },
+    {
+      "path": "data/raw/regulations/12-lv25-reglamento-ingles-tecnico-v6.pdf",
+      "datasets": [
+        "DT-070",
+        "DT-071",
+        "DT-072"
+      ],
+      "url": "",
+      "sha256": "e10f5f42ce9b9b7aad34b889036fa5701fd84d2c9e8509d1ba479f9ae4f8f80f",
+      "bytes": 2825247,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/giro-women24-quadri.pdf",
+      "datasets": [
+        "DT-077"
+      ],
+      "url": "",
+      "sha256": "8881027464e6e48cf8d09f83b49f61175dd271e5a04fd1f21da8f28b69bbf5e7",
+      "bytes": 26053370,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/giro-women25-quadri.pdf",
+      "datasets": [
+        "DT-074",
+        "DT-075"
+      ],
+      "url": "",
+      "sha256": "9574065bff80a086e214f44f6c1a4ede16f550ebedab4ac604bbca6c3d376ae9",
+      "bytes": 39679304,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/giro14-regolamento-ing.pdf",
+      "datasets": [
+        "DT-072"
+      ],
+      "url": "",
+      "sha256": "8e9bde7f35647e68a7d11f3413214aedc2c14a7f4f2230d849b5c24d9d3b8e6e",
+      "bytes": 494020,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/giro25-regolamento.pdf",
+      "datasets": [
+        "DT-070",
+        "DT-071",
+        "DT-072"
+      ],
+      "url": "",
+      "sha256": "1f348d42ad7a49259ac9c9c1a7588fc2a780ed81ff81f43c1684bffb042da200",
+      "bytes": 5865685,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/lve24-reglamento-es.pdf",
+      "datasets": [
+        "DT-076"
+      ],
+      "url": "",
+      "sha256": "5393b95b1df0d6ba511404bb48703728a995cd7e565e2f5f4cffd64482f0a18a",
+      "bytes": 4614150,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/lvf24-rules.pdf",
+      "datasets": [
+        "DT-076"
+      ],
+      "url": "",
+      "sha256": "0253c5fbb601cc5dff6f2a8d6f9f313db99951d14db9dfd4ada667618b762f9d",
+      "bytes": 712689,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/lvf25-reglamento.pdf",
+      "datasets": [
+        "DT-074"
+      ],
+      "url": "",
+      "sha256": "33de5392414273cc6c0714e83d18d9e3f4a7615e835c7947cd0269bcdf59ab84",
+      "bytes": 2983410,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/rules-reglement-tour-de-france-2019.pdf",
+      "datasets": [
+        "DT-072"
+      ],
+      "url": "",
+      "sha256": "bc910da6e629181468a282d9fe86f3a7b7ff27693d4ff48e4628a955b55e3cc4",
+      "bytes": 2292508,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/tdf-2021-reglement.pdf",
+      "datasets": [
+        "DT-072"
+      ],
+      "url": "",
+      "sha256": "a0c07e6bfb196d60a994d0343b9c1e7b857eaddd5e65d1d45f5aee22da320205",
+      "bytes": 3605759,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/tdf24-reglement-fr-en.pdf",
+      "datasets": [
+        "DT-076"
+      ],
+      "url": "",
+      "sha256": "4e798f27c4a9e06a57f2196b2a81f3997b8221d4c8103aac0e9db97dd9b86bdb",
+      "bytes": 1391410,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/tdf25-reglement-fr-en.pdf",
+      "datasets": [
+        "DT-070",
+        "DT-071",
+        "DT-072"
+      ],
+      "url": "",
+      "sha256": "53647ed16275e1b0122882fe095145d3db2a372d06385ed548859cc6e05f0967",
+      "bytes": 1386601,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/tdff24-reglement-fr.pdf",
+      "datasets": [
+        "DT-076"
+      ],
+      "url": "",
+      "sha256": "826631d5468a66d113632fcf4cac468033b961e8397db1bea5031c30d27cb7fd",
+      "bytes": 76767,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/tdff25-reglement-en.pdf",
+      "datasets": [
+        "DT-073",
+        "DT-074"
+      ],
+      "url": "",
+      "sha256": "4590750a3604b01b52f4e811f3cb976332c305c4591629525aed5beedce3de3a",
+      "bytes": 91947,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/regulations/ve19-reglamento-fr.pdf",
+      "datasets": [
+        "DT-072"
+      ],
+      "url": "",
+      "sha256": "7a5d5cf77ef5274f658b4ae2b9bacef254e60a6c1e12881c90564c726d4e07ad",
+      "bytes": 2854347,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/uci/results_2021_10_08.csv",
+      "datasets": [
+        "DT-007",
+        "DT-008",
+        "DT-011",
+        "DT-060",
+        "DT-061",
+        "DT-062",
+        "DT-063",
+        "DT-066"
+      ],
+      "url": "",
+      "sha256": "9c2e62ffc03ab1879cc6ad0bcc29391bd5de8773821b04d32e434074528ebcdb",
+      "bytes": 727417652,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/ugent/gpx_files.zip",
+      "datasets": [
+        "DT-012",
+        "DT-013",
+        "DT-015",
+        "DT-016",
+        "DT-017",
+        "DT-026",
+        "DT-064",
+        "DT-081"
+      ],
+      "url": "",
+      "sha256": "d3c83163deebe4304dd1e1b5fa42750e78ae31ec2cf49805010d7bb78e099003",
+      "bytes": 402527012,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/ugent/race_results_2017_2023.csv",
+      "datasets": [
+        "DT-003",
+        "DT-018"
+      ],
+      "url": "",
+      "sha256": "faf0e8375175ca7f45bcce7af8d9a973bad8478d6f863df7d410dbb6786125ef",
+      "bytes": 76292032,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/ugent/structured_course_data.csv",
+      "datasets": [
+        "DT-003",
+        "DT-014"
+      ],
+      "url": "",
+      "sha256": "99ba6b18e1fbb4789237e368cfad4fe64d325fe08773f9f9b1f46dcbfec4c3fc",
+      "bytes": 966661,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/wikipedia/bike-share-list.json",
+      "datasets": [
+        "DT-069"
+      ],
+      "url": "",
+      "sha256": "882b0aef739798cd307de2269f1bd51fe40c4fc3e8c118ef53e61ce9b2fc42b6",
+      "bytes": 415300,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/worldbank/population.json",
+      "datasets": [
+        "DT-066",
+        "DT-067",
+        "DT-068"
+      ],
+      "url": "",
+      "sha256": "80b092fc2062c10dac986daf6c94c5717bd162fb5392f66319f5b6d22ea08573",
+      "bytes": 267655,
+      "status": "present"
+    },
+    {
+      "path": "vehicle_models/*/*/*.json",
+      "datasets": [
+        "DT-034",
+        "DT-035",
+        "DT-038"
+      ],
+      "url": "",
+      "sha256": null,
+      "bytes": null,
+      "status": "missing"
+    }
+  ]
+}

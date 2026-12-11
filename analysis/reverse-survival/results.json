@@ -10,9 +10,101 @@
   ],
   "licence": "CC BY 4.0",
   "n": 51861,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "51,861 ranked riders form the denominator; the survival table holds 11 time points.",
   "method": "Kaplan-Meier on career length read forwards from the debut and backwards from the last season; same riders and durations; Greenwood 95% bands",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 51861,
+    "column": null,
+    "agg": "n",
+    "formatted": "51,861"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/career-reverse.csv",
+    "rows": 11,
+    "sha256": "fcf09dd395a7f16f2b7465dbc709d4625f3d2160df5602a4b71482d716b95e94",
+    "recipe": "scripts/reverse_survival.py",
+    "inputs": [
+      {
+        "id": "DT-011",
+        "path": "data/derived/rider-careers.csv"
+      }
+    ],
+    "recorded_sha256": "fcf09dd395a7f16f2b7465dbc709d4625f3d2160df5602a4b71482d716b95e94",
+    "hash_matches": true
+  },
+  "statistics": {
+    "t": {
+      "sum": 66.0,
+      "min": 1.0,
+      "max": 11.0,
+      "median": 6.0
+    },
+    "forward_s": {
+      "sum": 2.46591,
+      "min": 0.05746,
+      "max": 0.58568,
+      "median": 0.17551
+    },
+    "forward_lo": {
+      "sum": 2.42609,
+      "min": 0.05472,
+      "max": 0.58144,
+      "median": 0.17179
+    },
+    "forward_hi": {
+      "sum": 2.50575,
+      "min": 0.0602,
+      "max": 0.58992,
+      "median": 0.17923
+    },
+    "forward_at_risk": {
+      "sum": 144623.0,
+      "min": 981.0,
+      "max": 51861.0,
+      "median": 7441.0
+    },
+    "forward_events": {
+      "sum": 42212.0,
+      "min": 0.0,
+      "max": 21487.0,
+      "median": 1568.0
+    },
+    "reverse_s": {
+      "sum": 2.63977,
+      "min": 0.08809,
+      "max": 0.60498,
+      "median": 0.18131
+    },
+    "reverse_lo": {
+      "sum": 2.59764,
+      "min": 0.08474,
+      "max": 0.60078,
+      "median": 0.17752
+    },
+    "reverse_hi": {
+      "sum": 2.68193,
+      "min": 0.09144,
+      "max": 0.60919,
+      "median": 0.18511
+    },
+    "reverse_at_risk": {
+      "sum": 144623.0,
+      "min": 981.0,
+      "max": 51861.0,
+      "median": 7441.0
+    },
+    "reverse_events": {
+      "sum": 40365.0,
+      "min": 0.0,
+      "max": 20486.0,
+      "median": 1397.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

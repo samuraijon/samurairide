@@ -10,9 +10,69 @@
   ],
   "licence": "CC BY-SA 4.0",
   "n": 98,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Age at 1 July of the race year, from date of birth. Dots are editions; the line is a rolling median over ±4 years. 98 editions, 1903-2026.",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 98,
+    "column": null,
+    "agg": "n",
+    "formatted": "98"
+  },
+  "small_n": true,
+  "small_n_note": "Census of all 98 men's Tour editions, 1903-2026. Complete for this race; riders outside the Tour are not covered.",
+  "table": {
+    "path": "data/derived/tour-winners.csv",
+    "rows": 98,
+    "sha256": "86e14d4f45a8840628663fc1f700cf89e324af9cafd915650840228ab921aa04",
+    "recipe": "scripts/build_tour_data.py",
+    "inputs": [
+      {
+        "id": "DS-001",
+        "sha256": "bd1946424bd0956821d77b3d51bde20858573e9c9a82892f75fa951fe564e1ec"
+      },
+      {
+        "id": "DS-002",
+        "note": "Wikidata API query; responses not archived"
+      }
+    ],
+    "recorded_sha256": "86e14d4f45a8840628663fc1f700cf89e324af9cafd915650840228ab921aa04",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 193049.0,
+      "min": 1903.0,
+      "max": 2026.0,
+      "median": 1970.5
+    },
+    "distance_km": {
+      "sum": 409203.1,
+      "min": 2428.0,
+      "max": 5745.0,
+      "median": 4103.5
+    },
+    "time_s": {
+      "sum": 44220592.0,
+      "min": 266186.0,
+      "max": 859465.0,
+      "median": 414096.5
+    },
+    "speed_kmh": {
+      "sum": 3418.95,
+      "min": 23.97,
+      "max": 43.89,
+      "median": 35.885
+    },
+    "age": {
+      "sum": 2711.0,
+      "min": 19.0,
+      "max": 36.0,
+      "median": 28.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

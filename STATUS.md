@@ -7,8 +7,8 @@
 
 1. Ask, **stop**, wait for the owner's yes **in a later message** before any change outside the repo files: visibility, default branch, deploy keys, DNS, hosting.
 2. Pushing to `handbook/main` after a phase is normal work (brief rule 9). Pushing to `main` is not.
-3. Read `git rev-parse HEAD` immediately before writing a report. A stale commit is a finding.
-4. No summary until a phase's checks pass. Give a count and a next step, not "in progress".
+3. Read `git rev-parse HEAD` immediately before writing a report.
+4. No summary until a phase's checks pass. Give a count and a next step.
 5. Save state here before the context fills.
 
 ## Phase 0 — clean, restructure, audit cycle
@@ -23,7 +23,21 @@
 | British English | done | rule 21 scans page prose; 0 findings |
 | `make build` / gate pass | done | build 9,938 pages; `node scripts/qms-check.mjs` exits 0 with 0 warnings |
 | `STATUS.md` | done | this file |
-| Pushed to `handbook/main` | done | see the commit that adds this file |
+| Pushed to `handbook/main` | done | commit `a3ad6ae` |
+
+## Traceability pass — MAJ-1 (headline half) and MAJ-2
+
+| Item | State | Evidence |
+|---|---|---|
+| Every chart traced to a table | done | `analysis/<slug>/results.json`, 74 of 74 |
+| Table hash recorded and checked | done | `table.sha256` plus the recipe's `output_sha256`; rule 24 recomputes both |
+| `n` recomputed from data | 60 of 74 | `n_basis` = `sum:<column>`, `rows`, `coverage:<key>` or `count:<col>=<value>` |
+| `n` published as an aggregate | 14 of 74 | `n_basis: aggregate` with a written `n_note`; no silent pass |
+| Headline statistic recomputed | done | money-like coverage totals, otherwise the charted-unit count; all column sums, mins, maxes and medians stay in `statistics` |
+| Page shows the computed figure | done | `ChartFrame` reads `results.json`; rule 24 fails when the built page does not show the value, the hash prefix and the small-sample note |
+| Small-sample disclosure | 23 of 23 | each sub-100 chart carries a written `small_n_note`; the page prints it under the caption |
+| Raw fetch path | done | `scripts/fetch_raw.py`, `make fetch`, `data/manifests/raw-inputs.json` (59 inputs, hash-checked) |
+| Reproduce from a clean clone | done | `make results && make build && make check` |
 
 ## Phase 1 — core data build
 
@@ -49,15 +63,26 @@
 | Methods page to §25 | done (`/method/`) |
 | Credits, licences, changelog pages | credits exists; changelog page not built |
 
+## Decisions recorded
+
+- **Small samples (MAJ-2):** the brief allows two routes, a complete census or a disclosed small sample. Every sub-100 chart stays published with a written note that says which it is. No data was padded, no chart was withheld, and no `n` was changed to reach 100.
+- **`n` that cannot be rebuilt from an aggregate table:** the record says `n_recomputed: false` and carries the recipe's own explanation. 60 of 74 are rebuilt from the table itself.
+- **Headline:** a figure the page must show, written by the generator, not by the page.
+
+## Owner actions (not engineering; placeholders stand)
+
+| Item | Where | State |
+|---|---|---|
+| Postal address for the imprint | `/imprint/` | placeholder live |
+| KvK number, VAT number | `/imprint/` | placeholder live |
+| CI deploy target | Phase 7 | not chosen; the owner must pick a host |
+| AdSense timing and consent platform | Phase 7 | ads off by default; rule 23 blocks them until trust pages and CMP are ready |
+| Archive the old `main` branch | repo settings | untouched; needs the owner's yes |
+| Raw-data mirror (Hugging Face or a release asset) | MAJ-6 | needs the owner's yes for where it lives |
+
 ## Open majors
 
-- **MAJ-1**: the register record of all 74 charts is now traced (`analysis/<slug>/results.json`, rule 24). The numbers printed in prose are still written inside the pages; moving them into `figures` is the rest of CA-101.
-- **MAJ-2**: 23 charts have n < 100 and 13 have n < 20. Needs Tier 0 data or a census justification (Phase 1).
-- **MAJ-4**: `/charts/profile-taxonomy/` is 1.2 MB of HTML because it draws 8,092 SVG points. It is not 69,159 words of prose: the audit's figure came from counting tag text, and the corrected count is about 1,000 words. The page still needs a lighter drawing method and the §8.1 template.
-- **MAJ-5**: rules 19–24 exist. Severity levels print (FATAL/WARN). CI notifications and the issue-on-failure job are not built.
-- **MAJ-6**: raw data still has no fetch path from a clean clone. `make fetch`, the raw mirror, the default-branch change and CI deploy each need the owner's yes.
-
-## Blocked on the owner
-
-- A street or postal address, KvK and VAT numbers for `/imprint/` (placeholders are live).
-- Yes/no on: raw-data mirror, CI deploy target, AdSense timing, default-branch archive.
+- **MAJ-1**: register facts and headline figures are traced. Numbers inside prose are still written in the `.astro` files; moving each one into `figures` is the rest of CA-101.
+- **MAJ-4**: `/charts/profile-taxonomy/` is 1.2 MB of HTML drawing 8,092 SVG points (about 1,000 words of prose). It needs a lighter drawing method and the §8.1 template.
+- **MAJ-5**: notifications on a fatal build are not built.
+- **MAJ-6**: raw data has a fetch path and a manifest, but no off-GitHub mirror and no CI deploy.

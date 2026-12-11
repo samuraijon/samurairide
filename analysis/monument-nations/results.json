@@ -10,9 +10,137 @@
   ],
   "licence": "CC BY-SA 4.0",
   "n": 4043,
+  "n_basis": "sum:with_nationality",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Nationality share of top-ten placings at the five men's monuments by decade; DT-020 cleaned by DT-079 (at least five placings per race-year, ranks 1-10, blanks excluded); top-ten ceiling, 576 of 4,649 monument rows have no nationality",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 4043,
+    "column": null,
+    "agg": "n",
+    "formatted": "4,043"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/monument-nations.csv",
+    "rows": 11,
+    "sha256": "16cf44c55426f7106737f9fc473c113ee326661d9b87a4630c760445835e1746",
+    "recipe": "scripts/monument_nations.py",
+    "inputs": [
+      {
+        "id": "DT-020",
+        "path": "data/derived/pre2010-top10.csv"
+      }
+    ],
+    "recorded_sha256": "16cf44c55426f7106737f9fc473c113ee326661d9b87a4630c760445835e1746",
+    "hash_matches": true
+  },
+  "statistics": {
+    "decade": {
+      "sum": 21450.0,
+      "min": 1900.0,
+      "max": 2000.0,
+      "median": 1950.0
+    },
+    "editions": {
+      "sum": 478.0,
+      "min": 18.0,
+      "max": 50.0,
+      "median": 49.0
+    },
+    "placings": {
+      "sum": 4607.0,
+      "min": 167.0,
+      "max": 500.0,
+      "median": 467.0
+    },
+    "with_nationality": {
+      "sum": 4043.0,
+      "min": 117.0,
+      "max": 499.0,
+      "median": 464.0
+    },
+    "nations": {
+      "sum": 130.0,
+      "min": 5.0,
+      "max": 28.0,
+      "median": 8.0
+    },
+    "be": {
+      "sum": 1787.0,
+      "min": 27.0,
+      "max": 268.0,
+      "median": 176.0
+    },
+    "it": {
+      "sum": 884.0,
+      "min": 0.0,
+      "max": 169.0,
+      "median": 95.0
+    },
+    "fr": {
+      "sum": 553.0,
+      "min": 12.0,
+      "max": 97.0,
+      "median": 48.0
+    },
+    "nl": {
+      "sum": 243.0,
+      "min": 0.0,
+      "max": 70.0,
+      "median": 7.0
+    },
+    "ch": {
+      "sum": 114.0,
+      "min": 0.0,
+      "max": 34.0,
+      "median": 2.0
+    },
+    "other": {
+      "sum": 462.0,
+      "min": 1.0,
+      "max": 193.0,
+      "median": 12.0
+    },
+    "be_pct": {
+      "sum": 517.6,
+      "min": 14.0,
+      "max": 80.4,
+      "median": 49.6
+    },
+    "it_pct": {
+      "sum": 198.1,
+      "min": 0.0,
+      "max": 34.8,
+      "median": 21.1
+    },
+    "fr_pct": {
+      "sum": 205.7,
+      "min": 2.4,
+      "max": 71.8,
+      "median": 12.2
+    },
+    "nl_pct": {
+      "sum": 52.2,
+      "min": 0.0,
+      "max": 14.8,
+      "median": 1.5
+    },
+    "ch_pct": {
+      "sum": 26.7,
+      "min": 0.0,
+      "max": 7.0,
+      "median": 1.5
+    },
+    "other_pct": {
+      "sum": 99.8,
+      "min": 0.3,
+      "max": 38.7,
+      "median": 3.4
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

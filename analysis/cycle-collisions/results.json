@@ -10,9 +10,73 @@
   ],
   "licence": "Open Government Licence v3.0",
   "n": 14999,
+  "n_basis": "sum:total",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Other vehicle read from the vehicle table for every pedal-cycle casualty, 2023; the cyclist's own vehicle row is excluded and other pedal cycles are not counted, so a solo fall or bike-bike crash sits under no motor vehicle",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 14999,
+    "column": null,
+    "agg": "n",
+    "formatted": "14,999"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/cycling-other-vehicle.csv",
+    "rows": 7,
+    "sha256": "e7fc57cc42c6cbc1ad5fd193a629fa89bc882fefa5ba0c8b99ff60655a5736d6",
+    "recipe": "scripts/stats19_other_vehicle.py",
+    "inputs": [
+      {
+        "id": "SRC-030",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+      },
+      {
+        "id": "SRC-030",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv"
+      },
+      {
+        "id": "SRC-030",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2023.csv"
+      }
+    ],
+    "recorded_sha256": "e7fc57cc42c6cbc1ad5fd193a629fa89bc882fefa5ba0c8b99ff60655a5736d6",
+    "hash_matches": true
+  },
+  "statistics": {
+    "fatal": {
+      "sum": 87.0,
+      "min": 1.0,
+      "max": 40.0,
+      "median": 7.0
+    },
+    "serious": {
+      "sum": 3641.0,
+      "min": 67.0,
+      "max": 2625.0,
+      "median": 91.0
+    },
+    "slight": {
+      "sum": 11271.0,
+      "min": 137.0,
+      "max": 9086.0,
+      "median": 257.0
+    },
+    "total": {
+      "sum": 14999.0,
+      "min": 210.0,
+      "max": 11751.0,
+      "median": 325.0
+    },
+    "ksi": {
+      "sum": 3728.0,
+      "min": 68.0,
+      "max": 2665.0,
+      "median": 98.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

@@ -10,9 +10,87 @@
   ],
   "licence": "Open Government Licence v3.0",
   "n": 14999,
+  "n_basis": "sum:casualties",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Pedal-cycle casualties in Great Britain, 2023, by hour of collision; KSI share within each hour; 14,999 casualties, 0 with a missing hour",
   "editorial_data": "Hour buckets are the STATS19 collision hour as recorded, not a derived time of day; KSI share is shown within each hour so the count peak is not read as risk. One year only: no multi-year mean.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 14999,
+    "column": null,
+    "agg": "n",
+    "formatted": "14,999"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/cycling-hour.csv",
+    "rows": 24,
+    "sha256": "c12c6aa5e3cba8d778dbbb7505fab59edf083231e1a28e230c30baa188948d28",
+    "recipe": "scripts/stats19_time.py",
+    "inputs": [
+      {
+        "id": "SRC-029",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+      },
+      {
+        "id": "SRC-030",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv"
+      }
+    ],
+    "recorded_sha256": "c12c6aa5e3cba8d778dbbb7505fab59edf083231e1a28e230c30baa188948d28",
+    "hash_matches": true
+  },
+  "statistics": {
+    "bucket": {
+      "sum": 276.0,
+      "min": 0.0,
+      "max": 23.0,
+      "median": 11.5
+    },
+    "fatal": {
+      "sum": 87.0,
+      "min": 0.0,
+      "max": 9.0,
+      "median": 4.0
+    },
+    "serious": {
+      "sum": 3641.0,
+      "min": 10.0,
+      "max": 330.0,
+      "median": 179.5
+    },
+    "slight": {
+      "sum": 11271.0,
+      "min": 23.0,
+      "max": 1130.0,
+      "median": 496.0
+    },
+    "casualties": {
+      "sum": 14999.0,
+      "min": 38.0,
+      "max": 1421.0,
+      "median": 702.0
+    },
+    "ksi": {
+      "sum": 3728.0,
+      "min": 10.0,
+      "max": 336.0,
+      "median": 185.5
+    },
+    "ksi_pct": {
+      "sum": 649.61,
+      "min": 20.2,
+      "max": 41.03,
+      "median": 25.505
+    },
+    "share_pct": {
+      "sum": 99.99,
+      "min": 0.25,
+      "max": 9.47,
+      "median": 4.68
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

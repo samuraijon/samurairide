@@ -10,9 +10,89 @@
   ],
   "licence": "ECF report, facts cited",
   "n": 17,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Developed share per route from the ECF 2026 table; length-weighted total uses the table lengths",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 17,
+    "column": null,
+    "agg": "n",
+    "formatted": "17"
+  },
+  "small_n": true,
+  "small_n_note": "Census of the 17 EuroVelo routes with a built-share measurement. Complete for those routes; not a sample.",
+  "table": {
+    "path": "data/derived/eurovelo-status.csv",
+    "rows": 17,
+    "sha256": "3a462d834be3e959037896a3a6e647a1a384ecf3b588f3c1572f8d97be298eed",
+    "recipe": "scripts/eurovelo_status.py",
+    "inputs": [
+      {
+        "id": "SRC-024",
+        "path": "2026-EuroVelo-Route-development-status-report.pdf"
+      }
+    ],
+    "recorded_sha256": "3a462d834be3e959037896a3a6e647a1a384ecf3b588f3c1572f8d97be298eed",
+    "hash_matches": true
+  },
+  "statistics": {
+    "route": {
+      "sum": 156.0,
+      "min": 1.0,
+      "max": 19.0,
+      "median": 9.0
+    },
+    "length_km": {
+      "sum": 92560.0,
+      "min": 1145.0,
+      "max": 11217.0,
+      "median": 5592.0
+    },
+    "partial_no_signs_pct": {
+      "sum": 269.0,
+      "min": 0.0,
+      "max": 41.0,
+      "median": 15.0
+    },
+    "partial_with_signs_pct": {
+      "sum": 238.0,
+      "min": 0.0,
+      "max": 37.0,
+      "median": 13.0
+    },
+    "developed_no_signs_pct": {
+      "sum": 291.0,
+      "min": 0.0,
+      "max": 38.0,
+      "median": 14.0
+    },
+    "developed_with_signs_pct": {
+      "sum": 737.0,
+      "min": 0.0,
+      "max": 96.0,
+      "median": 38.0
+    },
+    "certified_pct": {
+      "sum": 73.0,
+      "min": 0.0,
+      "max": 62.0,
+      "median": 0.0
+    },
+    "developed_pct": {
+      "sum": 1101.0,
+      "min": 38.0,
+      "max": 100.0,
+      "median": 62.0
+    },
+    "unclassified_pct": {
+      "sum": 92.0,
+      "min": 0.0,
+      "max": 15.0,
+      "median": 5.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

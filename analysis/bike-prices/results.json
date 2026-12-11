@@ -10,9 +10,65 @@
   ],
   "licence": "CC BY-SA 4.0 (Bike Book)",
   "n": 26096,
+  "n_basis": "sum:models",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Median original US MSRP by model year and category, USD only, minimum 10 models per group",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 26096,
+    "column": null,
+    "agg": "n",
+    "formatted": "26,096"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/bike-prices.csv",
+    "rows": 92,
+    "sha256": "15a5fe0044e54967b5aca3e2a0bf4bcaf33a0028868b02410591ae6c6d9e5935",
+    "recipe": "scripts/bikebook_ingest.py",
+    "inputs": [
+      {
+        "id": "SRC-023",
+        "path": "vehicle_models/*/*/*.json"
+      }
+    ],
+    "recorded_sha256": "15a5fe0044e54967b5aca3e2a0bf4bcaf33a0028868b02410591ae6c6d9e5935",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 185655.0,
+      "min": 2010.0,
+      "max": 2026.0,
+      "median": 2018.0
+    },
+    "models": {
+      "sum": 26096.0,
+      "min": 11.0,
+      "max": 2619.0,
+      "median": 157.0
+    },
+    "median_usd": {
+      "sum": 164921.0,
+      "min": 329.0,
+      "max": 5500.0,
+      "median": 1749.5
+    },
+    "p25_usd": {
+      "sum": 88810.0,
+      "min": 100.0,
+      "max": 3300.0,
+      "median": 815.0
+    },
+    "p75_usd": {
+      "sum": 275882.0,
+      "min": 435.0,
+      "max": 8199.0,
+      "median": 3299.5
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

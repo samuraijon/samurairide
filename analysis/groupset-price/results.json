@@ -10,9 +10,89 @@
   ],
   "licence": "CC BY-SA 4.0 (Bike Book)",
   "n": 12794,
+  "n_basis": "sum:model_years",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Median, p25 and p75 USD list price of complete pedal bikes by groupset series, 2015-2026; series with 100 or more priced model-years",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 12794,
+    "column": null,
+    "agg": "n",
+    "formatted": "12,794"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/bike-groupset-price.csv",
+    "rows": 32,
+    "sha256": "82e22ef317ca565157ba09067f24c8dfb08580f88a8031648cf6a2f1d40db664",
+    "recipe": "scripts/bikebook_groupset_price.py",
+    "inputs": [
+      {
+        "id": "SRC-023",
+        "path": "https://github.com/bikeindex/bikebook"
+      }
+    ],
+    "recorded_sha256": "82e22ef317ca565157ba09067f24c8dfb08580f88a8031648cf6a2f1d40db664",
+    "hash_matches": true
+  },
+  "statistics": {
+    "models": {
+      "sum": 10984.0,
+      "min": 84.0,
+      "max": 955.0,
+      "median": 234.5
+    },
+    "model_years": {
+      "sum": 12794.0,
+      "min": 112.0,
+      "max": 1134.0,
+      "median": 275.0
+    },
+    "median_usd": {
+      "sum": 120038.0,
+      "min": 499.0,
+      "max": 10348.0,
+      "median": 2750.0
+    },
+    "p25_usd": {
+      "sum": 96861.0,
+      "min": 396.0,
+      "max": 8199.0,
+      "median": 2099.5
+    },
+    "p75_usd": {
+      "sum": 145876.0,
+      "min": 600.0,
+      "max": 12699.0,
+      "median": 3630.5
+    },
+    "min_usd": {
+      "sum": 42081.0,
+      "min": 180.0,
+      "max": 5200.0,
+      "median": 949.0
+    },
+    "max_usd": {
+      "sum": 271564.0,
+      "min": 1340.0,
+      "max": 25000.0,
+      "median": 7311.0
+    },
+    "first_year": {
+      "sum": 64516.0,
+      "min": 2015.0,
+      "max": 2025.0,
+      "median": 2015.0
+    },
+    "last_year": {
+      "sum": 64832.0,
+      "min": 2026.0,
+      "max": 2026.0,
+      "median": 2026.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

@@ -10,9 +10,59 @@
   ],
   "licence": "CC BY-SA 4.0 (Bike Book)",
   "n": 88777,
+  "n_basis": "coverage:model_years",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "E-bike share of model-years by year and category, 2012-2026; an e-bike is a model whose propulsion contains pedal-assist",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 88777,
+    "column": null,
+    "agg": "n",
+    "formatted": "88,777"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/bike-ebike.csv",
+    "rows": 105,
+    "sha256": "ec846b35f2fd59c49f959eaecb118574dedea4e727e892061c7b8277fd9433da",
+    "recipe": "scripts/bikebook_ebike.py",
+    "inputs": [
+      {
+        "id": "SRC-023",
+        "path": "https://github.com/bikeindex/bikebook"
+      }
+    ],
+    "recorded_sha256": "ec846b35f2fd59c49f959eaecb118574dedea4e727e892061c7b8277fd9433da",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 211995.0,
+      "min": 2012.0,
+      "max": 2026.0,
+      "median": 2019.0
+    },
+    "models": {
+      "sum": 177554.0,
+      "min": 18.0,
+      "max": 27501.0,
+      "median": 741.0
+    },
+    "ebike_models": {
+      "sum": 38982.0,
+      "min": 0.0,
+      "max": 7880.0,
+      "median": 27.0
+    },
+    "share_pct": {
+      "sum": 1177.26,
+      "min": 0.0,
+      "max": 50.61,
+      "median": 2.3
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

@@ -10,9 +10,59 @@
   ],
   "licence": "CC BY-SA 4.0",
   "n": 7304,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "7,304 is the census count of cycling articles the recipe read; the table aggregates them into 1,200 category rows.",
   "method": "Breadth-first census of English Wikipedia Category:Cycling three levels deep: 1,200 categories, 7,304 articles, 76.7 MB of wikitext. Pages ranked largest first, cumulative share of bytes plotted. Each category count checked against live prop=categoryinfo, 0 mismatches. Category totals overlap and are never summed.",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 7304,
+    "column": null,
+    "agg": "n",
+    "formatted": "7,304"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/wiki-cycling-census.csv",
+    "rows": 1200,
+    "sha256": "13033799baf6fb2f39ea31f59d315fe024d22c20fad5deaf915658fd93e34761",
+    "recipe": "scripts/wiki_corpus_shape.py",
+    "inputs": [
+      {
+        "id": "SRC-020",
+        "path": "https://en.wikipedia.org/w/api.php"
+      }
+    ],
+    "recorded_sha256": "13033799baf6fb2f39ea31f59d315fe024d22c20fad5deaf915658fd93e34761",
+    "hash_matches": true
+  },
+  "statistics": {
+    "depth": {
+      "sum": 3300.0,
+      "min": 0.0,
+      "max": 3.0,
+      "median": 3.0
+    },
+    "articles": {
+      "sum": 9681.0,
+      "min": 0.0,
+      "max": 414.0,
+      "median": 2.0
+    },
+    "lists": {
+      "sum": 267.0,
+      "min": 0.0,
+      "max": 38.0,
+      "median": 0.0
+    },
+    "total_bytes": {
+      "sum": 108115200.0,
+      "min": 0.0,
+      "max": 6560617.0,
+      "median": 10799.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

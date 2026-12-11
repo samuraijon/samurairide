@@ -10,9 +10,91 @@
   ],
   "licence": "ASO and RCS copyright; official facts",
   "n": 3,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "2025 prize funds from the three regulations, each split into core fund and separately published special pot and checked against the document's printed total",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "total eur",
+    "value": 5057485,
+    "column": "total_eur",
+    "agg": "coverage",
+    "formatted": "5,057,485"
+  },
+  "small_n": true,
+  "small_n_note": "Census of the 3 grand tour prize funds for 2025. Complete for the three races; no sampling.",
+  "table": {
+    "path": "data/derived/grand-tour-prizes.csv",
+    "rows": 3,
+    "sha256": "1c15ce50f7c9b9b00a9ad5fc352b148aff3c36755c7c8f0535f8e31740b1f641",
+    "recipe": "scripts/grand_tour_prizes.py",
+    "inputs": [
+      {
+        "id": "DS-011",
+        "path": "data/raw/regulations/tdf25-reglement-fr-en.pdf"
+      },
+      {
+        "id": "DS-011",
+        "path": "data/raw/regulations/giro25-regolamento.pdf"
+      },
+      {
+        "id": "DS-011",
+        "path": "data/raw/regulations/12-lv25-reglamento-ingles-tecnico-v6.pdf"
+      }
+    ],
+    "recorded_sha256": "1c15ce50f7c9b9b00a9ad5fc352b148aff3c36755c7c8f0535f8e31740b1f641",
+    "hash_matches": true
+  },
+  "statistics": {
+    "core_eur": {
+      "sum": 4264535.0,
+      "min": 867510.0,
+      "max": 2281250.0,
+      "median": 1115775.0
+    },
+    "special_eur": {
+      "sum": 792950.0,
+      "min": 0.0,
+      "max": 768950.0,
+      "median": 24000.0
+    },
+    "total_eur": {
+      "sum": 5057485.0,
+      "min": 1115775.0,
+      "max": 2305250.0,
+      "median": 1636460.0
+    },
+    "winner_eur": {
+      "sum": 915668.0,
+      "min": 150000.0,
+      "max": 500000.0,
+      "median": 265668.0
+    },
+    "stage_win_eur": {
+      "sum": 33010.0,
+      "min": 11000.0,
+      "max": 11010.0,
+      "median": 11000.0
+    },
+    "stages": {
+      "sum": 63.0,
+      "min": 21.0,
+      "max": 21.0,
+      "median": 21.0
+    },
+    "special_share": {
+      "sum": 48.0,
+      "min": 0.0,
+      "max": 47.0,
+      "median": 1.0
+    },
+    "total_per_stage": {
+      "sum": 240833.0,
+      "min": 53132.0,
+      "max": 109774.0,
+      "median": 77927.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

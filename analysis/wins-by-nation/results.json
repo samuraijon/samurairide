@@ -10,9 +10,63 @@
   ],
   "licence": "CC BY 4.0",
   "n": 9745,
+  "n_basis": "sum:wins",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Road race-years won by winner country, 2010-2020; a grand tour is one race-year; top 12 drawn and 107 countries pooled; 4 rows without a country excluded",
   "editorial_data": "A grand tour counts once per season, not once per stage; the top 12 countries are drawn and the other 107 are pooled so the tail is visible without noise.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 9745,
+    "column": null,
+    "agg": "n",
+    "formatted": "9,745"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/wins-by-nation.csv",
+    "rows": 119,
+    "sha256": "6003a2b22fad9f5effeb4b8910c2ae59c793562c5b776cb3bc14e66eebe6e1dc",
+    "recipe": "scripts/race_season.py",
+    "inputs": [
+      {
+        "id": "DT-007",
+        "path": "data/derived/uci-road-race-years.csv"
+      },
+      {
+        "id": "DS-006",
+        "path": "data/raw/uci/results_2021_10_08.csv"
+      }
+    ],
+    "recorded_sha256": "6003a2b22fad9f5effeb4b8910c2ae59c793562c5b776cb3bc14e66eebe6e1dc",
+    "hash_matches": true
+  },
+  "statistics": {
+    "rank": {
+      "sum": 7140.0,
+      "min": 1.0,
+      "max": 119.0,
+      "median": 60.0
+    },
+    "wins": {
+      "sum": 9745.0,
+      "min": 1.0,
+      "max": 829.0,
+      "median": 43.0
+    },
+    "share_pct": {
+      "sum": 99.97,
+      "min": 0.01,
+      "max": 8.51,
+      "median": 0.44
+    },
+    "cum_share_pct": {
+      "sum": 9902.01,
+      "min": 8.51,
+      "max": 100.0,
+      "median": 91.53
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

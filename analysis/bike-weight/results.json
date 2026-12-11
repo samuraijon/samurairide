@@ -10,9 +10,71 @@
   ],
   "licence": "CC BY-SA 4.0 (Bike Book)",
   "n": 7224,
+  "n_basis": "coverage:model_years_with_price_and_weight",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Median total weight per model-year (sizes[].geometry.total_weight, kg) in 500 USD price bands by category; 38.1% of USD-priced model-years carry a weight",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 7224,
+    "column": null,
+    "agg": "n",
+    "formatted": "7,224"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/bike-weight-price.csv",
+    "rows": 86,
+    "sha256": "e8d40d7627de7e333923c5d122c16df4ebd1b21bae7f76795642195115ff7c64",
+    "recipe": "scripts/bikebook_weight_price.py",
+    "inputs": [
+      {
+        "id": "SRC-023",
+        "path": "https://github.com/bikeindex/bikebook"
+      }
+    ],
+    "recorded_sha256": "e8d40d7627de7e333923c5d122c16df4ebd1b21bae7f76795642195115ff7c64",
+    "hash_matches": true
+  },
+  "statistics": {
+    "price_low_usd": {
+      "sum": 408000.0,
+      "min": 0.0,
+      "max": 12000.0,
+      "median": 4250.0
+    },
+    "price_high_usd": {
+      "sum": 426000.0,
+      "min": 500.0,
+      "max": 12000.0,
+      "median": 4500.0
+    },
+    "models": {
+      "sum": 7208.0,
+      "min": 3.0,
+      "max": 784.0,
+      "median": 40.0
+    },
+    "median_weight_kg": {
+      "sum": 916.1,
+      "min": 6.6,
+      "max": 14.8,
+      "median": 10.55
+    },
+    "p25_weight_kg": {
+      "sum": 837.8,
+      "min": 6.3,
+      "max": 13.2,
+      "median": 9.7
+    },
+    "p75_weight_kg": {
+      "sum": 1001.0,
+      "min": 6.9,
+      "max": 18.3,
+      "median": 11.55
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

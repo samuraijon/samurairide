@@ -10,9 +10,69 @@
   ],
   "licence": "CC BY 4.0",
   "n": 8094,
+  "n_basis": "sum:total",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Editions per season 2017-2023 split one-day and stage race; counts editions, not race days (no stage count or date held); 2017 coverage thin and 2020 a COVID season",
   "editorial_data": "Editions, not race days, are the unit because the deposit holds no stage count or date; 2017 coverage is thin and 2020 is a COVID season, both marked on the page.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 8094,
+    "column": null,
+    "agg": "n",
+    "formatted": "8,094"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/race-days.csv",
+    "rows": 7,
+    "sha256": "e9b9bff9a59c4a05ce75a323f29b93d3432e63294a3aec4cf348f64791d2ba3f",
+    "recipe": "scripts/race_season.py",
+    "inputs": [
+      {
+        "id": "DT-003",
+        "path": "data/derived/corpus.csv"
+      },
+      {
+        "id": "DS-004",
+        "path": "data/raw/ugent/gpx_files.zip"
+      }
+    ],
+    "recorded_sha256": "e9b9bff9a59c4a05ce75a323f29b93d3432e63294a3aec4cf348f64791d2ba3f",
+    "hash_matches": true
+  },
+  "statistics": {
+    "season": {
+      "sum": 14140.0,
+      "min": 2017.0,
+      "max": 2023.0,
+      "median": 2020.0
+    },
+    "one_day": {
+      "sum": 2500.0,
+      "min": 208.0,
+      "max": 530.0,
+      "median": 379.0
+    },
+    "stage_race": {
+      "sum": 5594.0,
+      "min": 416.0,
+      "max": 1093.0,
+      "median": 863.0
+    },
+    "total": {
+      "sum": 8094.0,
+      "min": 624.0,
+      "max": 1623.0,
+      "median": 1242.0
+    },
+    "stage_share_pct": {
+      "sum": 482.5,
+      "min": 66.7,
+      "max": 72.4,
+      "median": 69.5
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

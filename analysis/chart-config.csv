@@ -1,0 +1,75 @@
+chart,table,n_rule,headline_col,headline_agg,headline_label,small_n_note,n_note
+CH-001,data/derived/tour-winners.csv,rows,,,,"Census of all 98 men's Tour editions, 1903-2026. Not a sample, so no sampling error applies; it is complete for this race.",
+CH-002,data/derived/tour-winners.csv,rows,,,,"Census of all 98 men's Tour editions, 1903-2026. Complete for this race; riders outside the Tour are not covered.",
+CH-003,data/derived/tour-winners.csv,rows,,,,"Census of all 98 men's Tour editions, 1903-2026. Winning span exists only for repeat winners, so the unit is the edition.",
+CH-005,data/derived/colour-teams.csv,rows,,,,,
+CH-006,data/derived/tour-speed-era.csv,rows,,,,Census of 98 Tour editions plus the published winning speeds. Complete for the Tour; it says nothing about other races.,
+CH-007,data/derived/home-wins-by-class.csv,sum:race_years,,,,,
+CH-008,data/derived/rider-careers.csv,rows,,,,,
+CH-009,data/derived/route-profiles.csv,rows,,,,,
+CH-010,data/derived/course-speed.csv,rows,,,,,
+CH-011,data/derived/route-steepest.csv,rows,,,,,
+CH-012,data/derived/brand-profiles.csv,rows,,,,,
+CH-014,data/derived/brand-profiles.csv,rows,,,,,
+CH-016,data/derived/decade-speed.csv,sum:n,,,,,
+CH-017,data/derived/gradient-speed.csv,rows,,,,,
+CH-019,data/derived/team-sponsors.csv,rows,,,,,
+CH-020,data/derived/team-sponsors.csv,rows,,,,,
+CH-022,data/derived/sportive-field.csv,rows,,,,"Small sample: 9 gran fondo fields with a published field size. Read the spread, not a population average.",
+CH-025,data/derived/kit-atlas.csv,rows,,,,,
+CH-024,data/derived/eurovelo-terrain.csv,rows,,,,Census of the 17 EuroVelo routes with a measured climb total. Complete for those routes; no estimate for the rest.,
+CH-026,data/derived/bike-fit.csv,sum:size_rows,,,,,
+CH-028,data/derived/eurovelo-status.csv,rows,,,,Census of the 17 EuroVelo routes with a built-share measurement. Complete for those routes; not a sample.,
+CH-029,data/derived/cycling-harm.csv,rows,,,,"Small sample: 22 country-years of reported casualty rates. Rates rest on reported casualties, which are undercounted.",
+CH-030,data/derived/bike-prices.csv,sum:models,,,,,
+CH-031,data/derived/pageviews.csv,rows,,,,,
+CH-034,data/derived/cycling-casualties.csv,sum:total,,,,,
+CH-035,data/derived/cycling-other-vehicle.csv,sum:total,,,,,
+CH-036,data/derived/route-reuse.csv,rows,,,,,
+CH-037,data/derived/cycling-speed-limit.csv,sum:total,,,,,
+CH-038,data/derived/race-weather.csv,coverage:editions_in_those_groups,,,,,
+CH-039,data/derived/cycling-junction.csv,sum:casualties,,,,,
+CH-040,data/derived/ngram-cycling.csv,rows,,,,,
+CH-041,data/derived/cycling-junction-vehicle.csv,sum:casualties,,,,,
+CH-042,data/derived/bike-geometry-all.csv,coverage:size_rows_with_stack_and_reach,,,,,
+CH-043,data/derived/bike-groupset-price.csv,sum:model_years,,,,,
+CH-044,data/derived/bike-weight-price.csv,coverage:model_years_with_price_and_weight,,,,,
+CH-045,data/derived/bike-change.csv,sum:models,,,,,
+CH-046,data/derived/bike-price-index.csv,coverage:group_years_used,,,,,
+CH-047,data/derived/bike-ebike.csv,coverage:model_years,,,,,
+CH-048,data/derived/bike-price-gap.csv,coverage:model_years_in_a_cell,,,,,
+CH-049,data/derived/cycling-hour.csv,sum:casualties,,,,,
+CH-050,data/derived/cycling-month.csv,sum:casualties,,,,,
+CH-051,data/derived/cycling-rural.csv,sum:casualties,,,,,
+CH-052,data/derived/rider-wins.csv,coverage:ranked_rows,,,,,
+CH-053,data/derived/peloton-age.csv,sum:ages_used,,,,,
+CH-054,data/derived/early-win.csv,sum:riders,,,,,
+CH-055,data/derived/wins-by-nation.csv,sum:wins,,,,,
+CH-056,data/derived/race-days.csv,sum:total,,,,,
+CH-057,data/derived/kit-supplier-country.csv,sum:suppliers,,,,Small sample: 24 clothing suppliers dressing 35 teams in 2026. Census of the 2026 peloton's recorded suppliers.,
+CH-059,data/derived/bike-trade.csv,rows,,,,Small sample: 37 Comtrade reporters for HS 8712 in 2023. Values are as reported; not a world total.,
+CH-060,data/derived/bike-imports.csv,rows,,,,Small sample: 36 countries with import weight and a population series. Descriptive; entry ports distort the ranking.,
+CH-061,data/derived/bike-share-launches.csv,sum:launched,,,,,
+CH-062,data/derived/tour-prizes.csv,rows,,,,Census of the 8 prize lines printed in the 2025 Tour regulation. Complete for that document.,
+CH-063,data/derived/grand-tour-prizes.csv,rows,,,,Census of the 3 grand tour prize funds for 2025. Complete for the three races; no sampling.,
+CH-065,data/derived/femmes-prizes.csv,rows,,,,Census of the 7 prize lines printed in the 2025 women's Tour regulation. Complete for that document.,
+CH-066,data/derived/women-share.csv,rows,,,,Census of the 3 women's grand tour funds for 2025. Complete for the three races.,
+CH-067,data/derived/women-series.csv,rows,,,,"Census of 4 race-year pairs (men and women, 2024 and 2025). Complete for those editions.",
+CH-068,data/derived/prize-per-km.csv,rows,,,,Census of 7 grand tour prize-per-kilometre values. Complete for the races held.,
+CH-069,data/derived/monument-nations.csv,sum:with_nationality,,,,,
+CH-072,data/derived/route-elevation-profiles.csv,rows,,,,,
+CH-074,data/derived/team-budgets.csv,rows,,,,Census of the 4 filed team accounts used. Complete for those filings; one team is not the peloton.,
+CH-004,data/derived/deal-survival.csv,aggregate,,,,,n=87 is the count of kit deals the recipe followed; the survival table holds 15 time rows.
+CH-013,,aggregate,,,,,57 brands carry a founding year across the profile and founding tables; the profile table alone holds 40 dated and 298 profiled brands.
+CH-015,,aggregate,,,,,"285 is the count of Tour, Giro and Vuelta editions held; the charted table carries the 188 editions with a recorded winner and time."
+CH-018,,aggregate,,,,,"337 is the count of race seasons matched to a measured route after the join; the table keeps all 5,791 matched seasons."
+CH-021,,aggregate,,,,,19 EuroVelo routes exist; the geometry table holds the 17 with a measured track.
+CH-023,,aggregate,,,,,"7,304 is the census count of cycling articles the recipe read; the table aggregates them into 1,200 category rows."
+CH-027,,aggregate,,,,,"37,017 bike model-years are summarised into 144 year-by-category cells; the cells are the published aggregate."
+CH-032,,aggregate,,,,,626 athletes contribute a mean-max curve; the table draws 5 duration rows.
+CH-033,,aggregate,,,,,10 producer countries are charted; the industry table holds 33 country-year rows over 11 countries.
+CH-058,,aggregate,,,,,66 countries hold 50 or more ranked road riders in 2019; the table lists all 108 countries with a population series.
+CH-064,,aggregate,,,,,6 grand tour prize regulations are held with a printed total; the table also holds the 2014 Giro for context.
+CH-070,,aggregate,,,,,"51,861 ranked riders form the denominator; the survival table holds 11 time points."
+CH-073,,aggregate,,,,,"621 race editions form the embedding; the table holds all 8,092 route editions."
+CH-071,,aggregate,,,,,"5,791 routes feed the 73 grid cells; each cell carries its own n."

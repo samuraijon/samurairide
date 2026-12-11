@@ -10,9 +10,59 @@
   ],
   "licence": "owner-authored (all rights held by owner)",
   "n": 298,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Brand-to-owner-group join from the Kit Index owner table; 18 groups own 24 brands, 274 brands carry no recorded group",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 298,
+    "column": null,
+    "agg": "n",
+    "formatted": "298"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/brand-profiles.csv",
+    "rows": 298,
+    "sha256": "15cdedabdf391e9bdb044eefe38612028a74dd72e463176e2feb7d2c082ff95c",
+    "recipe": "scripts/brand_profiles.py",
+    "inputs": [
+      {
+        "id": "DT-004",
+        "path": "data/derived/kit-brands.csv"
+      },
+      {
+        "id": "DT-004",
+        "path": "data/derived/kit-owners.csv"
+      },
+      {
+        "id": "DT-004",
+        "path": "data/derived/kit-team-suppliers.csv"
+      },
+      {
+        "id": "DT-004",
+        "path": "data/derived/kit-prices.csv"
+      }
+    ],
+    "recorded_sha256": "15cdedabdf391e9bdb044eefe38612028a74dd72e463176e2feb7d2c082ff95c",
+    "hash_matches": true
+  },
+  "statistics": {
+    "price_rows": {
+      "sum": 8.0,
+      "min": 0.0,
+      "max": 4.0,
+      "median": 0.0
+    },
+    "team_contracts": {
+      "sum": 40.0,
+      "min": 0.0,
+      "max": 4.0,
+      "median": 0.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

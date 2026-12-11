@@ -10,9 +10,83 @@
   ],
   "licence": "Open Government Licence v3.0",
   "n": 14999,
+  "n_basis": "sum:casualties",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Pedal-cycle casualties by junction_detail_historic in Great Britain 2023; 10 junction types, KSI share per type",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 14999,
+    "column": null,
+    "agg": "n",
+    "formatted": "14,999"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/cycling-junction.csv",
+    "rows": 10,
+    "sha256": "3c12e5707ca4c741cb9b9f9890c5e8f241e4aadae7fafb5540467917ce201b68",
+    "recipe": "scripts/stats19_junction.py",
+    "inputs": [
+      {
+        "id": "SRC-030",
+        "path": "https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data"
+      }
+    ],
+    "recorded_sha256": "3c12e5707ca4c741cb9b9f9890c5e8f241e4aadae7fafb5540467917ce201b68",
+    "hash_matches": true
+  },
+  "statistics": {
+    "junction_code": {
+      "sum": 140.0,
+      "min": 0.0,
+      "max": 99.0,
+      "median": 5.5
+    },
+    "fatal": {
+      "sum": 87.0,
+      "min": 0.0,
+      "max": 41.0,
+      "median": 2.5
+    },
+    "serious": {
+      "sum": 3641.0,
+      "min": 29.0,
+      "max": 1262.0,
+      "median": 151.5
+    },
+    "slight": {
+      "sum": 11271.0,
+      "min": 64.0,
+      "max": 4189.0,
+      "median": 556.0
+    },
+    "casualties": {
+      "sum": 14999.0,
+      "min": 98.0,
+      "max": 5476.0,
+      "median": 707.5
+    },
+    "share_pct": {
+      "sum": 99.99,
+      "min": 0.65,
+      "max": 36.51,
+      "median": 4.715
+    },
+    "ksi": {
+      "sum": 3728.0,
+      "min": 29.0,
+      "max": 1287.0,
+      "median": 153.0
+    },
+    "ksi_pct": {
+      "sum": 234.99,
+      "min": 9.12,
+      "max": 34.69,
+      "median": 23.605
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

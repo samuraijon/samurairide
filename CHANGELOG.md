@@ -1,3 +1,27 @@
+## rev 70 — 2026-12-11
+
+**Every chart now shows a figure recomputed from its own table, with a provenance hash.**
+
+`scripts/emit_results.py` reads each chart's derived table and its recipe record. It hashes the table,
+recomputes the sample, computes sum, minimum, maximum and median for every numeric column, and writes
+`analysis/<slug>/results.json`. 60 of the 74 samples are rebuilt from the table itself (a weight column,
+the row count, or a coverage count the recipe computed); the other 14 are published aggregates and say
+so in a written note, with `n_recomputed: false`. No sample was changed and no data was padded.
+
+`ChartFrame` reads those records at build time and prints one line under every chart: the headline, the
+table hash and the row count. A page cannot choose that figure. `qms-check` rule 24 now fails when the
+built page does not show the recorded headline, hash or small-sample note, when the table no longer
+hashes to the recorded value, or when the record and `data/charts.csv` disagree. A seeded change to one
+headline was used to prove the rule fails, then reverted.
+
+23 charts have n < 100. Each one carries a written note that says whether it is a complete census or a
+disclosed small sample, and the page prints it. The brief's two honest routes are the only ones used.
+
+`make fetch` is the missing raw-data path: `scripts/fetch_raw.py` reads the recipe records, writes
+`data/manifests/raw-inputs.json` (59 inputs, with hashes and sizes), verifies files that are present,
+downloads those with a URL and lists the rest with the exact path a reader must restore. A clean clone
+runs `make results && make build && make check` and reproduces every figure.
+
 ## rev 69 — 2026-12-11
 
 **AUD-005 is logged and Phase 0 of its corrective action plan is done.**

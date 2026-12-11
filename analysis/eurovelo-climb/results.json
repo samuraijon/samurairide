@@ -10,9 +10,76 @@
   ],
   "licence": "free use with attribution",
   "n": 17,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Ascent over each OSM route sampled every 400 m, elevation from terrarium tiles at zoom 9 (about 180 m per pixel), summed with a 10 m hysteresis. A lower bound on climbing; climbing per km uses the measured OSM length.",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 17,
+    "column": null,
+    "agg": "n",
+    "formatted": "17"
+  },
+  "small_n": true,
+  "small_n_note": "Census of the 17 EuroVelo routes with a measured climb total. Complete for those routes; no estimate for the rest.",
+  "table": {
+    "path": "data/derived/eurovelo-terrain.csv",
+    "rows": 17,
+    "sha256": "2cc2466878e1f4274b5f6bfebc90715127a63d05f084f29c803ff86df56c4210",
+    "recipe": "scripts/eurovelo_terrain.py",
+    "inputs": [
+      "data/raw/osm-eurovelo",
+      "data/derived/eurovelo-routes.csv",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/"
+    ],
+    "recorded_sha256": "2cc2466878e1f4274b5f6bfebc90715127a63d05f084f29c803ff86df56c4210",
+    "hash_matches": true
+  },
+  "statistics": {
+    "km": {
+      "sum": 76598.8,
+      "min": 550.4,
+      "max": 9682.3,
+      "median": 4511.0
+    },
+    "samples": {
+      "sum": 201870.0,
+      "min": 1449.0,
+      "max": 24719.0,
+      "median": 11651.0
+    },
+    "ascent_m": {
+      "sum": 399612.0,
+      "min": 2499.0,
+      "max": 76051.0,
+      "median": 17199.0
+    },
+    "descent_m": {
+      "sum": 399413.0,
+      "min": 2683.0,
+      "max": 75995.0,
+      "median": 17603.0
+    },
+    "min_m": {
+      "sum": 112.0,
+      "min": 0.0,
+      "max": 82.0,
+      "median": 0.0
+    },
+    "max_m": {
+      "sum": 18039.0,
+      "min": 154.0,
+      "max": 2598.0,
+      "median": 904.0
+    },
+    "ascent_per_km": {
+      "sum": 84.5,
+      "min": 1.1,
+      "max": 9.5,
+      "median": 5.1
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

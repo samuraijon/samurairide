@@ -10,9 +10,83 @@
   ],
   "licence": "CC BY 4.0 (Korf / UCI deposit)",
   "n": 51861,
+  "n_basis": "sum:riders",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Seasons seen by age at first win, 2010-2020: 23 or younger, 24 or older, never won; left truncation and right censoring stated",
   "editorial_data": "Age at first win is binned at 23 and 24; the page names left truncation (deposit starts 2010) and right censoring (2020) instead of reading the gap as a career effect.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 51861,
+    "column": null,
+    "agg": "n",
+    "formatted": "51,861"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/early-win.csv",
+    "rows": 4,
+    "sha256": "9cec0b30913d807b23601fdd6b5a99f4b874968ed0041463a16d83d0714db13b",
+    "recipe": "scripts/uci_rider_stats.py",
+    "inputs": [
+      {
+        "id": "SRC-012",
+        "path": "https://doi.org/10.17632/mkzht8948x.2"
+      },
+      {
+        "id": "DS-006",
+        "path": "data/raw/uci/results_2021_10_08.csv"
+      },
+      {
+        "id": "DT-011",
+        "path": "data/derived/rider-careers.csv"
+      },
+      {
+        "id": "DT-008",
+        "path": "data/derived/uci-road-coverage.csv"
+      }
+    ],
+    "recorded_sha256": "9cec0b30913d807b23601fdd6b5a99f4b874968ed0041463a16d83d0714db13b",
+    "hash_matches": true
+  },
+  "statistics": {
+    "riders": {
+      "sum": 51861.0,
+      "min": 18.0,
+      "max": 44327.0,
+      "median": 3758.0
+    },
+    "median_career_years": {
+      "sum": 14.0,
+      "min": 1.0,
+      "max": 7.0,
+      "median": 3.0
+    },
+    "p25_career_years": {
+      "sum": 9.0,
+      "min": 1.0,
+      "max": 4.0,
+      "median": 2.0
+    },
+    "p75_career_years": {
+      "sum": 23.0,
+      "min": 2.0,
+      "max": 10.0,
+      "median": 5.5
+    },
+    "share_5plus_pct": {
+      "sum": 149.0,
+      "min": 5.6,
+      "max": 72.7,
+      "median": 35.35
+    },
+    "still_active_2020_pct": {
+      "sum": 108.6,
+      "min": 14.7,
+      "max": 50.0,
+      "median": 21.95
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

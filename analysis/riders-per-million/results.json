@@ -10,9 +10,69 @@
   ],
   "licence": "CC BY 4.0 (UCI deposit + World Bank)",
   "n": 66,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "66 countries hold 50 or more ranked road riders in 2019; the table lists all 108 countries with a population series.",
   "method": "Distinct 2019 road riders by (name, country) over World Bank 2019 population; IOC-to-ISO3 map explicit; 66 countries with 50+ riders drawn; Taiwan excluded for lack of a population series",
   "editorial_data": "Riders are distinct (name, country) pairs; the IOC-to-ISO3 map is explicit in the script; only countries with 50 or more riders are drawn, and Taiwan is left out for lack of a population series.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 66,
+    "column": null,
+    "agg": "n",
+    "formatted": "66"
+  },
+  "small_n": true,
+  "small_n_note": "Census of 66 countries with 50 or more ranked riders in 2019. Complete above that threshold by construction.",
+  "table": {
+    "path": "data/derived/riders-per-million.csv",
+    "rows": 108,
+    "sha256": "20a680c9c3d30c9c8e86a3f997b210a6d14de09979ce12f1a65c2a9f5a974504",
+    "recipe": "scripts/riders_per_million.py",
+    "inputs": [
+      {
+        "id": "DS-006",
+        "path": "data/raw/uci/results_2021_10_08.csv"
+      },
+      {
+        "id": "DS-008",
+        "path": "data/raw/worldbank/population.json"
+      }
+    ],
+    "recorded_sha256": "20a680c9c3d30c9c8e86a3f997b210a6d14de09979ce12f1a65c2a9f5a974504",
+    "hash_matches": true
+  },
+  "statistics": {
+    "population": {
+      "sum": 4807074860.0,
+      "min": 64107.0,
+      "max": 1407745000.0,
+      "median": 10696726.0
+    },
+    "riders_2019": {
+      "sum": 14971.0,
+      "min": 2.0,
+      "max": 1194.0,
+      "median": 74.0
+    },
+    "riders_per_million": {
+      "sum": 2156.92,
+      "min": 0.05,
+      "max": 452.37,
+      "median": 7.375
+    },
+    "riders_window": {
+      "sum": 50371.0,
+      "min": 14.0,
+      "max": 4322.0,
+      "median": 235.0
+    },
+    "window_per_million": {
+      "sum": 5865.92,
+      "min": 0.29,
+      "max": 920.34,
+      "median": 21.46
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

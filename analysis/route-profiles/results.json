@@ -10,9 +10,59 @@
   ],
   "licence": "CC BY 4.0",
   "n": 203,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Elevation resampled to 101 points per route with 5-point smoothing; median and 10-90th percentile bands; ascent per 100 km over the smoothed GPS/DEM trace; cross-checked against DT-012 ascent (median disagreement 1.86%); deterministic 203-route sample of 8,092 files",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 203,
+    "column": null,
+    "agg": "n",
+    "formatted": "203"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/route-profiles.csv",
+    "rows": 203,
+    "sha256": "151330b9be204fa3bb78a7a3a6c06986881d0153298a577c6da87c2bc6cfe0ed",
+    "recipe": "scripts/route_profiles.py",
+    "inputs": [
+      {
+        "id": "DS-005",
+        "path": "data/raw/ugent/gpx_files.zip"
+      }
+    ],
+    "recorded_sha256": "151330b9be204fa3bb78a7a3a6c06986881d0153298a577c6da87c2bc6cfe0ed",
+    "hash_matches": true
+  },
+  "statistics": {
+    "distance_km": {
+      "sum": 27365.6,
+      "min": 0.7,
+      "max": 243.4,
+      "median": 148.5
+    },
+    "ascent_m": {
+      "sum": 290351.0,
+      "min": 0.0,
+      "max": 4054.0,
+      "median": 1327.0
+    },
+    "m_per_100km": {
+      "sum": 225181.0,
+      "min": 0.0,
+      "max": 10337.0,
+      "median": 1036.0
+    },
+    "max_ele_m": {
+      "sum": 123910.0,
+      "min": 2.0,
+      "max": 3428.0,
+      "median": 385.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

@@ -10,9 +10,91 @@
   ],
   "licence": "CC BY 4.0",
   "n": 3945,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Jaccard of 0.01 degree grid cells between consecutive held editions of the same race, 2017-2023; one-day and stage races split; pairs under 10 cells and same-season pairs dropped",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 3945,
+    "column": null,
+    "agg": "n",
+    "formatted": "3,945"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/route-reuse.csv",
+    "rows": 3945,
+    "sha256": "fe9a4b7db2c69d94e57bd7a85d5365f5c9dea0bfeaa086ff3be2eb09f7e1b9eb",
+    "recipe": "scripts/route_reuse.py",
+    "inputs": [
+      {
+        "id": "SRC-013",
+        "path": "data/derived/route-polylines.json"
+      },
+      {
+        "id": "SRC-013",
+        "path": "data/derived/route-census.csv"
+      },
+      {
+        "id": "SRC-013",
+        "path": "data/derived/corpus.csv"
+      }
+    ],
+    "recorded_sha256": "fe9a4b7db2c69d94e57bd7a85d5365f5c9dea0bfeaa086ff3be2eb09f7e1b9eb",
+    "hash_matches": true
+  },
+  "statistics": {
+    "season_from": {
+      "sum": 7966608.0,
+      "min": 2017.0,
+      "max": 2022.0,
+      "median": 2019.0
+    },
+    "season_to": {
+      "sum": 7971521.0,
+      "min": 2018.0,
+      "max": 2023.0,
+      "median": 2021.0
+    },
+    "gap_years": {
+      "sum": 4913.0,
+      "min": 1.0,
+      "max": 6.0,
+      "median": 1.0
+    },
+    "cells_from": {
+      "sum": 526569.0,
+      "min": 10.0,
+      "max": 386.0,
+      "median": 142.0
+    },
+    "cells_to": {
+      "sum": 525390.0,
+      "min": 10.0,
+      "max": 386.0,
+      "median": 142.0
+    },
+    "shared_cells": {
+      "sum": 142837.0,
+      "min": 0.0,
+      "max": 324.0,
+      "median": 4.0
+    },
+    "jaccard": {
+      "sum": 1080.701,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0173
+    },
+    "stage": {
+      "sum": 2814.0,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 1.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

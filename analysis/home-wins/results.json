@@ -10,9 +10,69 @@
   ],
   "licence": "CC BY 4.0",
   "n": 6925,
+  "n_basis": "sum:race_years",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Home win = winner country equals race location; national championships excluded; Wilson 95% intervals by UCI class; logistic model on class, sex, category and year trained 2010-2017, tested 2018-2020, Brier 0.2004 vs null 0.2116",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 6925,
+    "column": null,
+    "agg": "n",
+    "formatted": "6,925"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/home-wins-by-class.csv",
+    "rows": 28,
+    "sha256": "c34b25af8d586133c87673e394e1564c2d81e0ec01a9a3b73d8b15dafc587446",
+    "recipe": "scripts/home_wins.py",
+    "inputs": [
+      {
+        "id": "DT-007",
+        "path": "data/derived/uci-road-race-years.csv"
+      },
+      {
+        "id": "DS-006",
+        "doi": "10.17632/mkzht8948x.2"
+      }
+    ],
+    "recorded_sha256": "c34b25af8d586133c87673e394e1564c2d81e0ec01a9a3b73d8b15dafc587446",
+    "hash_matches": true
+  },
+  "statistics": {
+    "race_years": {
+      "sum": 6925.0,
+      "min": 1.0,
+      "max": 1352.0,
+      "median": 68.0
+    },
+    "home_wins": {
+      "sum": 2378.0,
+      "min": 0.0,
+      "max": 580.0,
+      "median": 10.0
+    },
+    "home_share": {
+      "sum": 5.5181,
+      "min": 0.0,
+      "max": 0.5063,
+      "median": 0.1783
+    },
+    "ci_low": {
+      "sum": 3.8566,
+      "min": 0.0,
+      "max": 0.4769,
+      "median": 0.09635
+    },
+    "ci_high": {
+      "sum": 10.5104,
+      "min": 0.1155,
+      "max": 0.7935,
+      "median": 0.3489
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

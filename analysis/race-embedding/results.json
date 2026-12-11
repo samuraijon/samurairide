@@ -11,9 +11,69 @@
   ],
   "licence": "CC BY 4.0",
   "n": 621,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "621 race editions form the embedding; the table holds all 8,092 route editions.",
   "method": "Races with at least four editions embedded by mean profile components; stability from an odd/even split, distance correlation 0.324",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 621,
+    "column": null,
+    "agg": "n",
+    "formatted": "621"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/route-profile-pcs.csv",
+    "rows": 8092,
+    "sha256": "39fa3b75bd77c7f37e058c422f8dbc416249d44467e9cb25c0821dcda7c3a3f3",
+    "recipe": "scripts/profile_taxonomy.py",
+    "inputs": [
+      {
+        "id": "DT-081",
+        "path": "data/derived/route-elevation-profiles.csv"
+      },
+      {
+        "id": "DT-003",
+        "path": "data/derived/corpus.csv"
+      }
+    ],
+    "recorded_sha256": "39fa3b75bd77c7f37e058c422f8dbc416249d44467e9cb25c0821dcda7c3a3f3",
+    "hash_matches": true
+  },
+  "statistics": {
+    "pc1": {
+      "sum": 0.0003,
+      "min": -2.5564,
+      "max": 3.3007,
+      "median": 0.02025
+    },
+    "pc2": {
+      "sum": 0.0036,
+      "min": -2.9693,
+      "max": 3.3714,
+      "median": 0.00475
+    },
+    "pc3": {
+      "sum": -0.0034,
+      "min": -3.1551,
+      "max": 4.1356,
+      "median": 0.06305
+    },
+    "pc4": {
+      "sum": 0.0009,
+      "min": -3.9824,
+      "max": 3.8361,
+      "median": 0.02135
+    },
+    "cluster": {
+      "sum": 25727.0,
+      "min": 1.0,
+      "max": 5.0,
+      "median": 3.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

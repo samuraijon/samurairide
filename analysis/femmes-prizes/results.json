@@ -10,9 +10,53 @@
   ],
   "licence": "ASO copyright; official facts",
   "n": 7,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Seven prize lines from the 2025 Tour de France Femmes regulation, checked against the printed summary and the 1.82% union tax; compared with the men's fund",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "total eur",
+    "value": 264152,
+    "column": "total_eur",
+    "agg": "coverage",
+    "formatted": "264,152"
+  },
+  "small_n": true,
+  "small_n_note": "Census of the 7 prize lines printed in the 2025 women's Tour regulation. Complete for that document.",
+  "table": {
+    "path": "data/derived/femmes-prizes.csv",
+    "rows": 7,
+    "sha256": "f448a95fbf9a3013fd88b9998f145d1ad637be5f8ff585d4a3abf06ed76de1b5",
+    "recipe": "scripts/femmes_prizes.py",
+    "inputs": [
+      {
+        "id": "DS-013",
+        "path": "data/raw/regulations/tdff25-reglement-en.pdf"
+      }
+    ],
+    "recorded_sha256": "f448a95fbf9a3013fd88b9998f145d1ad637be5f8ff585d4a3abf06ed76de1b5",
+    "hash_matches": true
+  },
+  "statistics": {
+    "rank": {
+      "sum": 28.0,
+      "min": 1.0,
+      "max": 7.0,
+      "median": 4.0
+    },
+    "eur": {
+      "sum": 259430.0,
+      "min": 6500.0,
+      "max": 118300.0,
+      "median": 10350.0
+    },
+    "share": {
+      "sum": 100.0,
+      "min": 2.51,
+      "max": 45.6,
+      "median": 3.99
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

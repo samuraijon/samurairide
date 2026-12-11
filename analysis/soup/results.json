@@ -10,9 +10,87 @@
   ],
   "licence": "CC BY 4.0",
   "n": 5791,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "5,791 routes feed the 73 grid cells; each cell carries its own n.",
   "method": "Pre-registered Spearman screen of 73 pairs over 5,791 race-editions; BH q=0.05; 10,000-shuffle permutation on every passing pair; partial for season; 2017-2019 against 2020-2023 split-half",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 5791,
+    "column": null,
+    "agg": "n",
+    "formatted": "5,791"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/soup.csv",
+    "rows": 73,
+    "sha256": "f64c58e817506241407e338e54089e5ccd429eb1aa6b464ee35c58b5656ab79a",
+    "recipe": "scripts/soup.py",
+    "inputs": [
+      {
+        "id": "DT-003",
+        "path": "data/derived/corpus.csv"
+      },
+      {
+        "id": "DT-027",
+        "path": "data/derived/gradient-speed.csv"
+      }
+    ],
+    "recorded_sha256": "f64c58e817506241407e338e54089e5ccd429eb1aa6b464ee35c58b5656ab79a",
+    "hash_matches": true
+  },
+  "statistics": {
+    "n": {
+      "sum": 387832.0,
+      "min": 4196.0,
+      "max": 5791.0,
+      "median": 5788.0
+    },
+    "rho": {
+      "sum": 8.3159,
+      "min": -0.572,
+      "max": 0.8824,
+      "median": 0.0455
+    },
+    "p": {
+      "sum": 13.390701,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "q": {
+      "sum": 14.058444,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "partial_rho": {
+      "sum": 8.2943,
+      "min": -0.5733,
+      "max": 0.8832,
+      "median": 0.0461
+    },
+    "half1_rho": {
+      "sum": 8.8721,
+      "min": -0.538,
+      "max": 0.8857,
+      "median": 0.0488
+    },
+    "half2_rho": {
+      "sum": 7.7968,
+      "min": -0.6049,
+      "max": 0.8922,
+      "median": 0.052
+    },
+    "perm_p": {
+      "sum": 0.0072,
+      "min": 0.0001,
+      "max": 0.0009,
+      "median": 0.0001
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

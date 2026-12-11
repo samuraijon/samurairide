@@ -10,9 +10,53 @@
   ],
   "licence": "facts, cited per event",
   "n": 9,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Participant figures for 9 of 13 sportive and gran fondo events checked by hand on 2026-12-09. Each figure is classified as official (organiser or timing partner) or secondary (re-index or press report), and the measure is named: started riders, finishers, timed finishers or participants. Four events with no citable number are absent, not estimated.",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 9,
+    "column": null,
+    "agg": "n",
+    "formatted": "9"
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: 9 gran fondo fields with a published field size. Read the spread, not a population average.",
+  "table": {
+    "path": "data/derived/sportive-field.csv",
+    "rows": 9,
+    "sha256": "0cc9a0fbd5de6554eb2524c40ece1efdc973fac021634e92358cf30ba7f4477e",
+    "recipe": "scripts/sportive_field.py",
+    "inputs": [
+      {
+        "id": "SRC-019",
+        "path": "data/derived/sportive-events.csv"
+      }
+    ],
+    "recorded_sha256": "0cc9a0fbd5de6554eb2524c40ece1efdc973fac021634e92358cf30ba7f4477e",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 18234.0,
+      "min": 2026.0,
+      "max": 2026.0,
+      "median": 2026.0
+    },
+    "km": {
+      "sum": 1594.0,
+      "min": 130.0,
+      "max": 312.0,
+      "median": 188.5
+    },
+    "n": {
+      "sum": 100916.0,
+      "min": 1200.0,
+      "max": 35000.0,
+      "median": 8500.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

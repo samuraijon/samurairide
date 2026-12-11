@@ -10,9 +10,69 @@
   ],
   "licence": "CC BY 4.0",
   "n": 5791,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Median winning speed by distance band and climbing tercile; tercile cuts 8.04 and 13.42 m/km; exclusions 1,812 no time, 13 no gain, 463 under 40 km, 15 out of 20-60 km/h; regression speed ~ ln(distance) + climb per km, R2 0.318",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 5791,
+    "column": null,
+    "agg": "n",
+    "formatted": "5,791"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/course-speed.csv",
+    "rows": 5791,
+    "sha256": "bf6a2440bdae0950503f00e4c7a84d491fa9ac89bb4d60b4c09b5d2ebb0a5cd3",
+    "recipe": "scripts/course_speed.py",
+    "inputs": [
+      {
+        "id": "DT-003",
+        "path": "data/derived/corpus.csv"
+      },
+      {
+        "id": "DS-004",
+        "path": "data/raw/ugent/structured_course_data.csv"
+      }
+    ],
+    "recorded_sha256": "bf6a2440bdae0950503f00e4c7a84d491fa9ac89bb4d60b4c09b5d2ebb0a5cd3",
+    "hash_matches": true
+  },
+  "statistics": {
+    "season": {
+      "sum": 11698750.0,
+      "min": 2017.0,
+      "max": 2023.0,
+      "median": 2020.0
+    },
+    "distance_km": {
+      "sum": 889459.059,
+      "min": 40.013,
+      "max": 299.0,
+      "median": 157.847
+    },
+    "vertical_gain_m": {
+      "sum": 10070200.0,
+      "min": 10.0,
+      "max": 8410.0,
+      "median": 1610.0
+    },
+    "climb_m_per_km": {
+      "sum": 66028.77,
+      "min": 0.08,
+      "max": 64.2,
+      "median": 10.55
+    },
+    "speed_kmh": {
+      "sum": 240208.49,
+      "min": 22.14,
+      "max": 58.71,
+      "median": 41.61
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

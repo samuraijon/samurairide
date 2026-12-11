@@ -790,6 +790,46 @@ if (existsSync(join(ROOT, 'dist'))) {
     if (declaredN !== null && declaredN.trim() !== c.n.trim()) {
       fail('R24', `${c.id}: page data-n is "${declaredN}", data/charts.csv says ${c.n}`);
     }
+
+    // The table must still hash to the value the record carries.
+    if (rec.table?.path) {
+      const tablePath = rec.table.path;
+      if (!exists(tablePath)) fail('R24', `${c.id}: table ${tablePath} is missing`);
+      else {
+        const actual = createHash('sha256').update(readFileSync(join(ROOT, tablePath))).digest('hex');
+        if (rec.table.sha256 !== actual) {
+          fail('R24', `${c.id}: ${tablePath} changed since results.json was written; run scripts/emit_results.py`);
+        }
+        if (rec.table.recorded_sha256 && rec.table.recorded_sha256 !== actual) {
+          fail('R24', `${c.id}: ${tablePath} does not match the recipe's recorded hash`);
+        }
+      }
+    }
+    if (!rec.headline?.formatted) fail('R24', `${c.id}: results.json carries no computed headline`);
+    if (rec.n < 100 && !rec.small_n_note) fail('R24', `${c.id}: n=${rec.n} < 100 and no small-sample note`);
+
+    // The built page must show the computed figure, the table hash prefix and,
+    // when the sample is small, the note. This is where a page that prints its
+    // own number instead of the record's number is caught.
+    const distPage = join('dist', c.page.replace(/^\/|\/$/g, ''), 'index.html');
+    if (exists(distPage)) {
+      const html = read(distPage)
+        .replace(/&#39;|&#x27;/g, "'")
+        .replace(/&quot;|&#34;/g, '"')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>');
+      if (!html.includes('Computed from the data:')) fail('R24', `${c.id}: built page has no computed-figure line`);
+      if (rec.headline?.formatted && !html.includes(rec.headline.formatted)) {
+        fail('R24', `${c.id}: built page does not show its headline ${rec.headline.formatted}`);
+      }
+      if (rec.table?.sha256 && !html.includes(rec.table.sha256.slice(0, 12))) {
+        fail('R24', `${c.id}: built page does not show its table hash`);
+      }
+      if (rec.n < 100 && rec.small_n_note && !html.includes(rec.small_n_note.slice(0, 40))) {
+        fail('R24', `${c.id}: built page does not show its small-sample note`);
+      }
+    }
   }
   note(`R24 ${byChart.size} results.json record(s) for ${charts.length} charts, all matching the register`);
 }

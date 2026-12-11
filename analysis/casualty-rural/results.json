@@ -10,9 +10,81 @@
   ],
   "licence": "Open Government Licence v3.0",
   "n": 14999,
+  "n_basis": "sum:casualties",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Pedal-cycle casualties in 2023 split urban and rural; each bar is a share of its own total (casualties, KSI, deaths); no exposure denominator",
   "editorial_data": "Urban/rural uses the STATS19 urban-rural flag; each bar is a share within its own total, and the page says there is no exposure denominator, so shares are not risks.",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 14999,
+    "column": null,
+    "agg": "n",
+    "formatted": "14,999"
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/cycling-rural.csv",
+    "rows": 3,
+    "sha256": "553225634fa4cc1ebc942fc056af453140d946d5b72a5dd79b29f45731e22faf",
+    "recipe": "scripts/stats19_time.py",
+    "inputs": [
+      {
+        "id": "SRC-029",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv"
+      },
+      {
+        "id": "SRC-030",
+        "path": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv"
+      }
+    ],
+    "recorded_sha256": "553225634fa4cc1ebc942fc056af453140d946d5b72a5dd79b29f45731e22faf",
+    "hash_matches": true
+  },
+  "statistics": {
+    "fatal": {
+      "sum": 87.0,
+      "min": 0.0,
+      "max": 50.0,
+      "median": 37.0
+    },
+    "serious": {
+      "sum": 3641.0,
+      "min": 0.0,
+      "max": 2753.0,
+      "median": 888.0
+    },
+    "slight": {
+      "sum": 11271.0,
+      "min": 0.0,
+      "max": 9722.0,
+      "median": 1549.0
+    },
+    "casualties": {
+      "sum": 14999.0,
+      "min": 0.0,
+      "max": 12512.0,
+      "median": 2487.0
+    },
+    "ksi": {
+      "sum": 3728.0,
+      "min": 0.0,
+      "max": 2790.0,
+      "median": 938.0
+    },
+    "ksi_pct": {
+      "sum": 60.02,
+      "min": 0.0,
+      "max": 37.72,
+      "median": 22.3
+    },
+    "share_pct": {
+      "sum": 100.0,
+      "min": 0.0,
+      "max": 83.42,
+      "median": 16.58
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

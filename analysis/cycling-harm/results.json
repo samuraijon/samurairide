@@ -10,9 +10,95 @@
   ],
   "licence": "OGL v3 (DfT)",
   "n": 22,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
   "method": "Counts by severity divided by the DfT pedal cycle traffic denominator; no smoothing or modelling",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 22,
+    "column": null,
+    "agg": "n",
+    "formatted": "22"
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: 22 country-years of reported casualty rates. Rates rest on reported casualties, which are undercounted.",
+  "table": {
+    "path": "data/derived/cycling-harm.csv",
+    "rows": 22,
+    "sha256": "360812fa10dc33054af9dbafa82e563e189a62068f59fa27da3577e8ee506723",
+    "recipe": "scripts/cycling_harm.py",
+    "inputs": [
+      {
+        "id": "SRC-025",
+        "path": "DfT pedal cycle factsheet 2025, Table 1"
+      }
+    ],
+    "recorded_sha256": "360812fa10dc33054af9dbafa82e563e189a62068f59fa27da3577e8ee506723",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 44319.0,
+      "min": 2004.0,
+      "max": 2025.0,
+      "median": 2014.5
+    },
+    "killed": {
+      "sum": 2434.0,
+      "min": 79.0,
+      "max": 148.0,
+      "median": 108.0
+    },
+    "serious": {
+      "sum": 86914.0,
+      "min": 3206.0,
+      "max": 4782.0,
+      "median": 4107.0
+    },
+    "slight": {
+      "sum": 289939.0,
+      "min": 10714.0,
+      "max": 16392.0,
+      "median": 13219.0
+    },
+    "all_casualties": {
+      "sum": 379287.0,
+      "min": 14549.0,
+      "max": 21287.0,
+      "median": 16765.5
+    },
+    "traffic_bn_vehicle_miles": {
+      "sum": 74.78,
+      "min": 2.59,
+      "max": 5.3,
+      "median": 3.365
+    },
+    "casualties_per_bn_miles": {
+      "sum": 114408.1,
+      "min": 3074.3,
+      "max": 6427.8,
+      "median": 5552.8
+    },
+    "ksi_per_bn_miles": {
+      "sum": 26665.9,
+      "min": 810.0,
+      "max": 1382.1,
+      "median": 1230.85
+    },
+    "casualties_per_bn_km": {
+      "sum": 71090.0,
+      "min": 1910.3,
+      "max": 3994.0,
+      "median": 3450.35
+    },
+    "ksi_per_bn_km": {
+      "sum": 16569.1,
+      "min": 503.3,
+      "max": 858.8,
+      "median": 764.8
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

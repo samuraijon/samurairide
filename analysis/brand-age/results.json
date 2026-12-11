@@ -12,9 +12,59 @@
   ],
   "licence": "owner-authored (SRC-010) + CC0 (SRC-031)",
   "n": 57,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "57 brands carry a founding year across the profile and founding tables; the profile table alone holds 40 dated and 298 profiled brands.",
   "method": "Founding year from the Kit Index or an exact-name Wikidata inception statement; 57 of 298 brands dated (19.1%), the other 241 counted as undated rather than estimated",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 57,
+    "column": null,
+    "agg": "n",
+    "formatted": "57"
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: 57 brands with a founding year in the Kit Index. Treat the age pattern as descriptive, not as a rate for all brands.",
+  "table": {
+    "path": "data/derived/brand-profiles.csv",
+    "rows": 298,
+    "sha256": "15cdedabdf391e9bdb044eefe38612028a74dd72e463176e2feb7d2c082ff95c",
+    "recipe": "scripts/brand_profiles.py",
+    "inputs": [
+      {
+        "id": "DT-004",
+        "path": "data/derived/kit-brands.csv"
+      },
+      {
+        "id": "DT-004",
+        "path": "data/derived/kit-owners.csv"
+      },
+      {
+        "id": "DT-004",
+        "path": "data/derived/kit-team-suppliers.csv"
+      },
+      {
+        "id": "DT-004",
+        "path": "data/derived/kit-prices.csv"
+      }
+    ],
+    "recorded_sha256": "15cdedabdf391e9bdb044eefe38612028a74dd72e463176e2feb7d2c082ff95c",
+    "hash_matches": true
+  },
+  "statistics": {
+    "price_rows": {
+      "sum": 8.0,
+      "min": 0.0,
+      "max": 4.0,
+      "median": 0.0
+    },
+    "team_contracts": {
+      "sum": 40.0,
+      "min": 0.0,
+      "max": 4.0,
+      "median": 0.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }

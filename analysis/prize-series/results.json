@@ -10,9 +10,77 @@
   ],
   "licence": "ASO and RCS copyright; official facts",
   "n": 6,
+  "n_basis": "aggregate",
+  "n_recomputed": false,
+  "n_note": "6 grand tour prize regulations are held with a printed total; the table also holds the 2014 Giro for context.",
   "method": "Six official regulations, one row per edition; each document's lines checked against its printed total; Giro 2019/2021 absent for lack of an official PDF",
   "editorial_data": "no",
-  "figures": {},
-  "generated_by": "scripts/emit_results.py",
-  "generated_from": "data/charts.csv"
+  "headline": {
+    "label": "charted units",
+    "value": 6,
+    "column": null,
+    "agg": "n",
+    "formatted": "6"
+  },
+  "small_n": true,
+  "small_n_note": "Census of 6 grand tour prize years held as regulations. Complete for those years; missing years are not interpolated.",
+  "table": {
+    "path": "data/derived/prize-series.csv",
+    "rows": 7,
+    "sha256": "547bc0c2c19f5b83d0b4ee5e6463daaba0ea5bddb3fd7868a492543f9ff1995d",
+    "recipe": "scripts/prize_series.py",
+    "inputs": [
+      {
+        "id": "DS-011",
+        "path": "data/raw/regulations/12-lv25-reglamento-ingles-tecnico-v6.pdf"
+      },
+      {
+        "id": "DS-012",
+        "path": "data/raw/regulations/giro14-regolamento-ing.pdf"
+      },
+      {
+        "id": "DS-011",
+        "path": "data/raw/regulations/giro25-regolamento.pdf"
+      },
+      {
+        "id": "DS-012",
+        "path": "data/raw/regulations/rules-reglement-tour-de-france-2019.pdf"
+      },
+      {
+        "id": "DS-012",
+        "path": "data/raw/regulations/tdf-2021-reglement.pdf"
+      },
+      {
+        "id": "DS-011",
+        "path": "data/raw/regulations/tdf25-reglement-fr-en.pdf"
+      },
+      {
+        "id": "DS-012",
+        "path": "data/raw/regulations/ve19-reglamento-fr.pdf"
+      }
+    ],
+    "recorded_sha256": "547bc0c2c19f5b83d0b4ee5e6463daaba0ea5bddb3fd7868a492543f9ff1995d",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 14148.0,
+      "min": 2014.0,
+      "max": 2025.0,
+      "median": 2021.0
+    },
+    "total_eur": {
+      "sum": 12135845.0,
+      "min": 1115775.0,
+      "max": 2305250.0,
+      "median": 1636460.0
+    },
+    "special_eur": {
+      "sum": 1323650.0,
+      "min": 0.0,
+      "max": 768950.0,
+      "median": 10000.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
 }
