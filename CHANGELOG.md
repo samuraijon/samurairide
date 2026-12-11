@@ -1,3 +1,13 @@
+## rev 72 — 2026-12-11
+
+**Rule 25 proved across all 74 charts, not one.**
+
+`scripts/tamper_r25.py` injects each chart's own headline into its `<h1>` as a plain literal, for all
+74 pages at once, and runs the gate once. The result is 74 R25 errors naming 74 charts, and the gate
+returns to exit 0 after `git checkout -- src/pages/charts`. The rule now catches the headline whatever
+its size, so a small-sample count such as 12 cannot pass; ISO dates and identifiers such as EV12 are
+skipped, and small non-headline numbers are not treated as figures.
+
 ## rev 71 — 2026-12-11
 
 **Chart pages now print their figures from results.json, not from typed numbers.**

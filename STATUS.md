@@ -42,6 +42,7 @@
 | Gate fails on a hand-typed figure | done | rule 25: 63 printed figures checked, 51 allowed literals in `data/charts-prose.csv` with reasons |
 | Seeded data change reaches the page | done | one `eur` value +1 → results and h1 became €2,305,251 with no `.astro` edit |
 | Seeded contradiction fails | done | typed €9,999,999 → `R25 CH-062: prints €9,999,999` |
+| Rule 25 covers all 74 charts | done | `scripts/tamper_r25.py`: 74 injected headlines → 74 R25 errors naming 74 charts; revert → exit 0 |
 
 ## Phase 1 — core data build
 
