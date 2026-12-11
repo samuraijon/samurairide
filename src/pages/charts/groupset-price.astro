@@ -118,7 +118,7 @@ const values = rows.map((r) => ({
         ))}
 
         <text class="annotation-muted" x={labelW} y={top - 26} text-anchor="end">Groupset series</text>
-        <text class="annotation-muted" x={nW} y={top - 26} text-anchor="end">model-years</text>
+        <text class="annotation-muted" x={nW} y={top - 26} text-anchor="end">n</text>
         <text class="annotation-muted" x={plotRight} y={top - 26} text-anchor="end">median</text>
 
         {rows.map((r, i) => {
@@ -152,7 +152,7 @@ const values = rows.map((r) => ({
           Groupset series, ordered by median price
         </text>
         <text class="annotation-muted" x={plotLeft} y={H - 6}>
-          Bar: 25th to 75th percentile. Line: median. Price is the original USD list price, not a transaction price.
+          Bar: 25th to 75th percentile. Line: median. n is model-years. Price is the original USD list price, not a transaction price.
         </text>
       </svg>
     </ChartFrame>
