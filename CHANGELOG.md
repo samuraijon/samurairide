@@ -2,6 +2,28 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 61 — 2026-12-11
+
+**The Giro Women joins the chart, from the organiser's own roadbook.** RCS Sport hosts
+the 2025 *I Quadri della Corsa* on giroditaliawomen.it. Article 30 prints fourteen
+prize lines and a summary total of €250,000; `DT-075` reads them in order and stops on
+any mismatch.
+
+`DT-074`/`CH-066` now compares all three women's grand tours with the men's of the same
+year:
+
+- Tour: 259,430 against 2,305,250, 11.3%
+- Giro: 250,000 against 1,636,460, 15.3%
+- Vuelta: 131,020 against 1,115,775, 11.7%
+
+Per racing day: 28,826 against 109,774 (Tour), 31,250 against 77,927 (Giro) and 18,717
+against 53,132 (Vuelta). The Giro is the closest at 40.1%. Its inside shape differs from
+the ASO races: 40% to the final general classification and 32% to the eight stage
+arrivals, with four classification finals at 10,000 each.
+
+The chart's "missing race" caveat is removed, and the branch note, study and TODO are
+updated. No press figure was needed.
+
 ## rev 60 — 2026-12-11
 
 **La Vuelta Femenina joins the women's side.** ASO hosts the 2025 Vuelta Femenina

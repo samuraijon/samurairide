@@ -44,7 +44,7 @@ total (€264,152). A mismatch stops the recipe.
 1. One edition. A trend needs earlier women's regulations.
 2. Before tax and team shares. The union tax is a cost, not a prize.
 3. Nine days against 21, so the raw ratio overstates the gap per day.
-4. The Giro Women and the Vuelta Femenina are not held.
+4. The Giro Women and the Vuelta Femenina are held and charted in CH-066; they are not in this table.
 5. The PDF is not published; only derived figures are, cited to ASO.
 
 ## Reproduce

@@ -630,6 +630,11 @@ export const branches: Branch[] = [
         name: 'Tour de France Femmes 2025 prize money',
         note: 'Seven prize lines from the ASO regulation, €259,430 plus €4,722 union tax: general classification 45.6%, stages 34.7%. The fund is 11.3% of the men’s, and the winner takes €50,000 against €500,000.',
       },
+      {
+        id: 'DT-075',
+        name: 'Giro d’Italia Women 2025 prize money',
+        note: 'Fourteen lines from article 30 of the RCS roadbook, summing to the printed €250,000: final general classification 40%, stage arrivals 32%. No separate union tax line is printed.',
+      },
     ],
     charts: [
       { id: 'CH-033', title: 'Where Europe’s bicycles are made', href: '/charts/bike-industry/' },
@@ -645,10 +650,10 @@ export const branches: Branch[] = [
     gaps: [
       'Manufacturing and trade are now both held (DT-041, DT-067, DT-068), but retail prices and sales volumes are not: a trade balance is not a market, and NACE 30.92 includes invalid carriages.',
       'The trade figures are a small UN Comtrade extract, cited as official facts; the raw records are not published, so a reader cannot re-tally them without a Comtrade account.',
-      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. The series runs 2014–2025, with the Giro at 2014 and 2025 only. Both ASO women’s funds are held for 2025 and charted against the men’s; the Giro Women prize table is still missing.',
+      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. The series runs 2014–2025, with the Giro at 2014 and 2025 only. All three women’s funds are held for 2025 and charted against the men’s: Tour 11.3%, Giro 15.3%, Vuelta 11.7%. The series covers both sexes but only one women’s year.',
     ],
     nextStep:
-      'Find the Giro 2019 and 2021 regulations on an official RCS host, then add the Giro Women and Vuelta Femenina funds, so the series covers both sexes and all three races.',
+      'Find the Giro 2019 and 2021 regulations on an official RCS host, then read the 2024 women’s regulations, so the women’s share has more than one year.',
   },
 ];
 

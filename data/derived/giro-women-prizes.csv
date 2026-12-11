@@ -1,0 +1,15 @@
+rank,key,category,eur,share
+1,gc_final,Final general classification,100000,40.0
+2,stages,"Stage arrivals (8 x 10,000)",80000,32.0
+3,points_final,Final points classification,10000,4.0
+4,mountains_final,Final mountains classification,10000,4.0
+5,young_final,Final young rider,10000,4.0
+6,teams_final,Final team classification (time),10000,4.0
+7,sprints_final,Final intermediates,9025,3.61
+8,combative_final,Final combative,6500,2.6
+9,gc_daily,Daily general classification,4000,1.6
+10,combative_daily,Daily combative,3500,1.4
+11,points_daily,Daily points classification,2000,0.8
+12,young_daily,Daily young rider,2000,0.8
+13,mountains_daily,Daily mountains classification,1750,0.7
+14,sprints_daily,Daily intermediates (7 x 175),1225,0.49

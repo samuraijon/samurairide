@@ -125,6 +125,18 @@ not the organiser, so those years stay open.
 | Race | File | Holds |
 |---|---|---|
 | Tour de France Femmes 2025 | `tdff25-reglement-en.pdf` | seven prize lines, €259,430 + €4,722 tax |
+| Vuelta Femenina 2025 | `lvf25-reglamento.pdf` | nine classification columns and seven stage columns, total €131,020 |
+| Giro d'Italia Women 2025 | `giro-women25-quadri.pdf` | article 30 summary, fourteen lines, total €250,000 |
 
-ASO hosts it. Hashed in `DS-013`. The Giro Women and Vuelta Femenina regulations were not
-looked for yet; they are the open gap on the women's side.
+ASO hosts the first two (hashed in `DS-013` and `DS-014`). RCS Sport hosts the Giro Women
+roadbook on the race's own site (hashed in `DS-015`): the file is the full *I Quadri della
+Corsa*, 194 pages, and the prize summary is on page 177. This closes the women's side: all
+three women's grand tour funds are now held and charted in `CH-066`.
+
+The Giro Women roadbook is large (40 MB) and half of it is start-list and route material, not
+regulations. The recipe reads only the summary block, so the extra pages cost nothing at run
+time. A 2024 roadbook was found on a CloudFront URL with the same fourteen lines and the same
+total, but the host's ownership is not confirmed, so that copy is not registered or cited.
+
+The next women's gap is a second year. The 2024 Tour Femmes and Vuelta Femenina regulations
+were not fetched in this pass.
