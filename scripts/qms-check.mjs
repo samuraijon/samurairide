@@ -872,7 +872,13 @@ if (existsSync(join(ROOT, 'dist'))) {
       else if (ch === '>') inTag = false;
       else if (ch === '{') depth++;
       else if (ch === '}') depth = Math.max(0, depth - 1);
-      else if (depth === 0 && !inTag && svg === 0 && (/\d/.test(ch) || '€$£'.includes(ch))) {
+      else if (
+        depth === 0 &&
+        !inTag &&
+        svg === 0 &&
+        (/\d/.test(ch) || '€$£'.includes(ch)) &&
+        !/[A-Za-z]/.test(body[i - 1] ?? '')
+      ) {
         FIG.lastIndex = i;
         const m = FIG.exec(body);
         if (m) {
