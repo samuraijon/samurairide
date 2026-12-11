@@ -362,6 +362,31 @@ export const branches: Branch[] = [
         name: 'Mass-participation field sizes',
         note: '13 sportives and gran fondos checked by hand; 9 publish a citable number, from 1,200 to 35,000. Six figures are official, three secondary; the measure differs by event.',
       },
+      {
+        id: 'DT-080',
+        name: 'Careers read forwards and backwards',
+        note: '11 steps on the same 51,861 careers, 2010–2020: forward and reverse Kaplan–Meier. Both medians are 2 years; the reverse curve sits 1.9 points above the forward one at year one.',
+      },
+      {
+        id: 'DT-081',
+        name: 'Every route elevation profile',
+        note: '8,092 routes resampled at 40 points by distance, 0 skipped and 0 modelled: the census C2 needed, not the 203-route sample.',
+      },
+      {
+        id: 'DT-082',
+        name: 'The Soup pair screen',
+        note: '73 pre-registered pairs over 5,791 editions, 2017–2023: 55 pass BH q=0.05, every passing pair survives 10,000 shuffles, and 10 nulls are zero because finishers equals starters on every corpus row.',
+      },
+      {
+        id: 'DT-083',
+        name: 'Route shape components and families',
+        note: '8,092 routes x 4 components and one of five k-means families; PC1–PC5 hold 19.6/16.8/11.3/5.9/5.2% of the variation.',
+      },
+      {
+        id: 'DT-084',
+        name: 'Race embedding by route shape',
+        note: '621 races with at least four editions and two per odd/even half; the embedding reproduces odd-to-even distances at 0.324, published as a partial failure.',
+      },
     ],
     charts: [
       { id: 'CH-001', title: 'Winning speed and route length, 1903–2026', href: '/charts/speed/' },
@@ -380,6 +405,10 @@ export const branches: Branch[] = [
       { id: 'CH-055', title: 'Which country wins the most road races', href: '/charts/wins-by-nation/' },
       { id: 'CH-056', title: 'How many race editions a season holds', href: '/charts/race-days/' },
       { id: 'CH-069', title: 'Who takes the monument top-ten places', href: '/charts/monument-nations/' },
+      { id: 'CH-070', title: 'The window barely bends the career curve', href: '/charts/reverse-survival/' },
+      { id: 'CH-071', title: 'The Soup: what moves with what', href: '/charts/soup/' },
+      { id: 'CH-072', title: 'Race routes fall into five shape families', href: '/charts/profile-taxonomy/' },
+      { id: 'CH-073', title: 'A race’s shape is only half a fingerprint', href: '/charts/race-embedding/' },
     ],
     pages: [
       { label: 'Every race title and edition', href: '/races/' },
@@ -391,7 +420,7 @@ export const branches: Branch[] = [
     ],
     gaps: [
       'Pre-2010 placements are held at top-ten depth only (DT-020): 4,868 placings from 513 editions, with the field beyond tenth simply absent from the source. The women’s record is 22 editions — enough for a winners list, not a decade trend. The monuments now carry a nationality series (DT-079, CH-069) after a written cleaning rule; the top-ten ceiling, not the ranks, is what still limits that chart.',
-      'The UCI deposit has no stage or date field and no starters — only finishers are ranked, so a DNF hazard cannot be estimated (B4).',
+      'The UCI deposit has no stage or date field and no starters — only finishers are ranked, so a DNF hazard cannot be estimated (B4). The row now carries a written disposition naming each source and its URL rather than an open block.',
       'Mass participation is held as 13 hand-checked events with field sizes, not as a route layer: 6 offer an official GPX, but every one is a free download with no stated redistribution licence, so no sportive geometry is published. Participation by age, sex or home town is not published by any organiser checked.',
       'Route reuse is measured on the drawn line at 1.1 km cells, so a reversed or slightly shifted course reads as shared and a new road beside the old one does not. Direction, surface and exact road are not compared, and the deposit covers 2017–2023 only.',
     ],
@@ -656,6 +685,16 @@ export const branches: Branch[] = [
         name: 'Women’s prize share, 2024–2025',
         note: 'Four ASO regulations for 2024 and DT-074 for 2025: the Tour Femmes share rose from 10.73% to 11.25% and the Vuelta Femenina fell from 12.27% to 11.74%. The funds moved with the stage count; the share moved by half a point.',
       },
+      {
+        id: 'SRC-042',
+        name: 'NBB Consult: filed annual accounts',
+        note: 'The Central Balance Sheet Office’s public consultation, read through its CSV export. Its API answers 403 to scripts, but the page renders in a browser and exports each deposit. Entity 0478242662, Captains of Cycling CV.',
+      },
+      {
+        id: 'DT-085',
+        name: 'Captains of Cycling filed accounts, 2022–2025',
+        note: 'Four deposits, read by rubric: staff costs €8.76m / €8.73m / €8.51m / €7.82m on 36.3 / 39.6 / 45.8 / 40.4 FTE. Cost per FTE fell 19.9%. Turnover is filed only in the full model, 2024–2025.',
+      },
     ],
     charts: [
       { id: 'CH-033', title: 'Where Europe’s bicycles are made', href: '/charts/bike-industry/' },
@@ -666,6 +705,7 @@ export const branches: Branch[] = [
       { id: 'CH-066', title: 'What the women’s races pay', href: '/charts/women-share/' },
       { id: 'CH-067', title: 'Did the women’s prize share change?', href: '/charts/women-series/' },
       { id: 'CH-068', title: 'What a kilometre of grand tour pays', href: '/charts/prize-per-km/' },
+      { id: 'CH-074', title: 'A team’s filed accounts: staff pay per head', href: '/charts/team-budgets/' },
       { id: 'CH-059', title: 'Does Europe make its own bikes?', href: '/charts/bike-trade/' },
       { id: 'CH-060', title: 'How much bicycle arrives per person', href: '/charts/bike-imports/' },
     ],
@@ -673,10 +713,10 @@ export const branches: Branch[] = [
     gaps: [
       'Manufacturing and trade are now both held (DT-041, DT-067, DT-068), but retail prices and sales volumes are not: a trade balance is not a market, and NACE 30.92 includes invalid carriages.',
       'The trade figures are a small UN Comtrade extract, cited as official facts; the raw records are not published, so a reader cannot re-tally them without a Comtrade account.',
-      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. The series runs 2014–2025, with the Giro at 2014 and 2025 only. All three women’s funds are held for 2025 and charted against the men’s: Tour 11.3%, Giro 15.3%, Vuelta 11.7%. The Tour and Vuelta are also held for 2024, and their share moved by half a point. The Giro Women is held for 2024 as well, and it prints the same fourteen lines and the same €250,000 as 2025, so its fund did not move. Its share still has one year, because no 2024 men’s Giro regulation was found.',
+      'Two team-years are held from two registers: Tour Racing Ltd FY2025 (SRC-005) and Captains of Cycling 2022–2025 (DT-085, SRC-042). A cross-team comparison still needs a legal-entity map per season, because teams change companies as well as names; CH-074 charts one company and says so. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. The series runs 2014–2025, with the Giro at 2014 and 2025 only. All three women’s funds are held for 2025 and charted against the men’s: Tour 11.3%, Giro 15.3%, Vuelta 11.7%. The Tour and Vuelta are also held for 2024, and their share moved by half a point. The Giro Women is held for 2024 as well, and it prints the same fourteen lines and the same €250,000 as 2025, so its fund did not move. Its share still has one year, because no 2024 men’s Giro regulation was found.',
     ],
     nextStep:
-      'Find the men’s Giro regulations for 2019, 2021 and 2024 on an RCS host or its CDN, so the men’s series fills three missing years and the women’s Giro can enter the share series. The RCS roadbook CDN held the 2021 and 2024 men’s Garibaldi, but a Garibaldi prints no prize article; it is the separate Regolamento that does.',
+      'Find the men’s Giro regulations for 2019, 2021 and 2024 on an RCS host or its CDN, so the men’s series fills three missing years and the women’s Giro can enter the share series. The archive queries and the live host have now been checked and are recorded row by row in the catalogue, so the next attempt should start from an RCS contact rather than another crawl. Second: add a second team’s filed accounts (a different company number) to turn DT-085 into a comparison.',
   },
 ];
 

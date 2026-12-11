@@ -1,0 +1,29 @@
+{
+  "id": "DT-082",
+  "path": "data/derived/soup.csv",
+  "recipe": "scripts/soup.py",
+  "inputs": [
+    {
+      "id": "DT-003",
+      "path": "data/derived/corpus.csv"
+    },
+    {
+      "id": "DT-027",
+      "path": "data/derived/gradient-speed.csv"
+    }
+  ],
+  "output_sha256": "f64c58e817506241407e338e54089e5ccd429eb1aa6b464ee35c58b5656ab79a",
+  "rows": 73,
+  "generated": "2026-12-11",
+  "licence": "CC BY 4.0 (inherited from DT-003 and DT-027)",
+  "dictionary": "docs/analysis/soup-dictionary.md (committed 1a450f3 before the run)",
+  "rules": [
+    "unit is the race-edition, 5,791 editions with a course and a winning time",
+    "73 testable pairs; the five definitional exclusions are fixed in the dictionary",
+    "Spearman rho on complete pairs, Fisher z p, Benjamini-Hochberg q=0.05",
+    "10,000-shuffle permutation null on every BH hit and the ten largest absolute rho",
+    "partial Spearman controls for season by rank residualisation",
+    "split-half 2017-2019 against 2020-2023; unstable when the sign flips or a half is below 0.10",
+    "descriptive only: no causal claim is made from a correlation, however large"
+  ]
+}

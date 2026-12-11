@@ -1,3 +1,34 @@
+## rev 66 — 2026-12-11
+
+**The catalogue closes. Every one of the 42 studies is now a chart or a written refusal.**
+
+Five rows that the catalogue called blocked are built, each by the route the previous pass had not
+tried. B3 read the career table backwards instead of forward: same 51,861 riders and the same
+durations, only the event flag changed, and the reverse curve sits 1.9 points above the forward one
+at year one with the median at two years both ways (`CH-070`). C2 and C3 needed the full census that
+did not exist: all 8,092 GPX routes resampled at 40 points, 0 skipped, then discrete FPCA and k-means
+on three components for five shape families (`CH-072`), and 621 races embedded by mean shape with an
+odd/even stability of 0.324, published as a partial failure (`CH-073`). D1 ran only after its
+dictionary was committed (`1a450f3`): 55 of 73 pairs pass BH at q = 0.05 and every passing pair
+survives 10,000 shuffles (`CH-071`).
+
+E4 was not blocked by data at all. The NBB's API answers 403, but the public consultation page
+renders and exports each deposit as CSV; four filed years of Captains of Cycling were read rubric by
+rubric, with a recipe that stops if 1021 + 1022 does not equal 1023 (`CH-074`). Staff costs fell
+10.8% while FTE rose 11.3%, so cost per head fell 19.9%. E5, E6, E7 remain unbuildable and now say so
+with their sources named.
+
+The Soup exposed a defect rather than hiding it: `finishers` equals `starters` on all 6,378 corpus
+rows, so finish rate is constant and ten of its correlations are zero by construction. The
+dictionary was not edited after the run; the page reports the zero and the reason.
+
+The other 17 rows carry a disposition with what the row would have measured, the sources and years
+searched with URLs, and why each failed. `qms-check` rule 15 now refuses a `Blocked` section, counts
+the disposition rows into the total of 42, and fails any disposition without a source URL or still
+described as blocked.
+
+Charts 69 → 74. Catalogue: 25 executed, 0 executable, 17 dispositions, 0 blocked.
+
 # Changelog
 
 All published changes. Corrections are listed as corrections, not as improvements.

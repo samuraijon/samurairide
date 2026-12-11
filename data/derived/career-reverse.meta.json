@@ -1,0 +1,22 @@
+{
+  "id": "DT-080",
+  "path": "data/derived/career-reverse.csv",
+  "recipe": "scripts/reverse_survival.py",
+  "inputs": [
+    {
+      "id": "DT-011",
+      "path": "data/derived/rider-careers.csv"
+    }
+  ],
+  "output_sha256": "fcf09dd395a7f16f2b7465dbc709d4625f3d2160df5602a4b71482d716b95e94",
+  "rows": 11,
+  "generated": "2026-12-11",
+  "licence": "CC BY 4.0 (inherited from DS-006)",
+  "rules": [
+    "rider identity, window and duration_years are exactly DT-011's; this table adds no riders",
+    "forward curve: event = last_year < 2020, censored = last_year == 2020",
+    "reverse curve: event = first_year > 2010, censored = first_year == 2010",
+    "Kaplan-Meier on integer years, Greenwood 95% interval, no smoothing",
+    "the two curves are the same riders read from opposite ends, not two samples"
+  ]
+}

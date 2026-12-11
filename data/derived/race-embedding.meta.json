@@ -1,0 +1,24 @@
+{
+ "id": "DT-084",
+ "path": "data/derived/race-embedding.csv",
+ "recipe": "scripts/profile_taxonomy.py",
+ "inputs": [
+  {
+   "id": "DT-083",
+   "path": "data/derived/route-profile-pcs.csv"
+  },
+  {
+   "id": "DT-003",
+   "path": "data/derived/corpus.csv"
+  }
+ ],
+ "output_sha256": "f4422028cdc4fdb782c1e463c63f1f2138ebe9611f20b9bdb220c57be1279b16",
+ "rows": 621,
+ "generated": "2026-12-11",
+ "licence": "CC BY 4.0 (inherited from DS-005 and DS-004)",
+ "rules": [
+  "race = mean component position of its 2017-2023 editions; a race name is the route id with the year removed",
+  "only races with at least 4 editions and at least 2 in each odd/even half are embedded (621 races)",
+  "stability = Spearman correlation of 20,000 pairwise distances between odd-year and even-year embeddings"
+ ]
+}

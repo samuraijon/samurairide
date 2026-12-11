@@ -1,0 +1,233 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/soup.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const NAME: Record<string, string> = {
+  distance_km: 'Distance',
+  vertical_gain_m: 'Total climb',
+  climb_per_km: 'Climb per km',
+  lowest_m: 'Lowest point',
+  highest_m: 'Highest point',
+  pct_paved: 'Paved share',
+  pct_cobbles: 'Cobbled share',
+  starters: 'Starters',
+  finishers: 'Finishers',
+  finish_rate: 'Finish rate',
+  speed_kmh: 'Winning speed',
+  share_ge6: 'Share at 6% or steeper',
+  steepest_1km_pct: 'Steepest kilometre',
+};
+
+const all = parseCsv(raw).map((r) => ({
+  x: NAME[r.x] ?? r.x,
+  y: NAME[r.y] ?? r.y,
+  n: Number(r.n),
+  rho: Number(r.rho),
+  q: Number(r.q),
+  partial: Number(r.partial_rho),
+  half1: Number(r.half1_rho),
+  half2: Number(r.half2_rho),
+  stable: r.stable === 'yes',
+  perm: r.perm_p ? Number(r.perm_p) : null,
+}));
+
+const hits = all.filter((r) => r.q < 0.05);
+const nulls = all.filter((r) => r.q >= 0.05);
+const sorted = [...all].sort((a, b) => b.rho - a.rho);
+const shown = [...sorted.slice(0, 10), ...sorted.slice(-10)].sort((a, b) => b.rho - a.rho);
+const strongest = sorted[0];
+const weakest = sorted.reduce((a, b) => (Math.abs(b.rho) < Math.abs(a.rho) ? b : a));
+const constant = nulls.filter((r) => r.rho === 0);
+
+const W = 960;
+const left = 330;
+const right = W - 96;
+const top = 58;
+const rowH = 26;
+const H = top + shown.length * rowH + 92;
+const x = (v: number) => left + ((v + 1) / 2) * (right - left);
+
+const values = [
+  { label: 'Tests run', value: `${all.length} pairs after five fixed exclusions` },
+  { label: 'Pairs that pass BH (q < 0.05)', value: `${hits.length} of ${all.length}` },
+  { label: 'Strongest pair', value: `${strongest.x} × ${strongest.y}: ρ ${strongest.rho.toFixed(3)}, p ${strongest.perm?.toFixed(4)}` },
+  { label: 'Weakest pair', value: `${weakest.x} × ${weakest.y}: ρ ${weakest.rho.toFixed(3)}, q ${weakest.q.toFixed(2)}` },
+  { label: 'Pairs that are exactly zero', value: `${constant.length} · all involve finish rate, which is constant in this deposit` },
+];
+---
+
+<Base
+  title="The Soup: what moves with what"
+  description="A pre-registered rank screen of 73 race-edition pairs, 2017–2023, with BH control, permutation null, a season control and a split-half test."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-071 · Racing &amp; events</p>
+      <h1>Most parcours pairs move together, and one variable never moves at all.</h1>
+      <p class="lede">
+        A pre-registered screen of 73 pairs across 5,791 race-editions. {hits.length} pass a
+        false-discovery control, and the largest are all measures of climbing: share at 6% or
+        steeper against the steepest kilometre reaches ρ {strongest.rho.toFixed(2)}. The screen says
+        the parcours variables are one family, not thirteen independent facts. It also found that
+        finish rate is a constant in this deposit.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-071"
+      data-dt="DT-082"
+      data-source-id="SRC-013"
+      data-licence="CC BY 4.0"
+      data-n={5791}
+      kicker={`73 pairs · 5,791 editions · 10,000 shuffles per passing pair`}
+      title="The ten strongest positive and ten strongest negative pairs"
+      source="UGent corpus (DS-003/DS-004): route census DT-003 and gradient census DT-027, screened in DT-082"
+      sourceUrl="https://figshare.com/articles/dataset/Cycling_Analytics_Data_Sets/24566542"
+      licence="CC BY 4.0"
+      n={5791}
+      method={`Unit is the race-edition. The 13 variables and five definitional exclusions were committed in docs/analysis/soup-dictionary.md before the run. Spearman ρ on complete pairs, Fisher-z p, Benjamini–Hochberg at q = 0.05 across all 73 tests. Every passing pair and every pair with |ρ| above the tenth largest got a 10,000-shuffle permutation null (all reported pairs reached p = 0.0001, i.e. no shuffle matched the observed value). Partial Spearman controls for season by rank residualisation; the split-half compares 2017–2019 with 2020–2023. Bar colour separates passing pairs from nulls.`}
+      dataDate="2026-12-11"
+      caveat={`<b>A screen, not a cause.</b> Correlations among route measurements are expected: a hilly route, a high finish and a steep kilometre are three views of one thing. The screen cannot say which variable moves speed; it only shows that the family is entangled. No causal claim is made. The finish-rate variable is constant because the deposit's finishers column equals its starters column on every row, so its ρ = 0 is a property of the data, not a finding about racing.`}
+      values={values}
+    >
+      <svg class="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Twenty strongest pairs. The strongest is ${strongest.x} against ${strongest.y} at rho ${strongest.rho}.`}>
+        {[-1, -0.5, 0, 0.5, 1].map((t) => (
+          <g>
+            <line class="grid" x1={x(t)} x2={x(t)} y1={top - 8} y2={top + shown.length * rowH} />
+            <text class="annotation-muted" x={x(t)} y={top + shown.length * rowH + 20} text-anchor="middle">{t}</text>
+          </g>
+        ))}
+
+        {shown.map((r, i) => {
+          const y0 = top + i * rowH;
+          const passing = r.q < 0.05;
+          const colour = !passing ? '#9aa4b2' : r.rho >= 0 ? 'var(--accent)' : 'var(--orange)';
+          const x0 = x(0);
+          const x1 = x(r.rho);
+          return (
+            <g>
+              <text class="annotation-muted" x={left - 12} y={y0 + 14} text-anchor="end" font-size="11">
+                {r.x} × {r.y}
+              </text>
+              <rect
+                x={Math.min(x0, x1)}
+                y={y0 + 5}
+                width={Math.max(1.2, Math.abs(x1 - x0))}
+                height="12"
+                rx="2"
+                fill={colour}
+                opacity={passing ? 0.85 : 0.5}
+              >
+                <title>{`${r.x} × ${r.y}: rho ${r.rho.toFixed(3)}, q ${r.q.toExponential(1)}, n ${r.n}`}</title>
+              </rect>
+              <text class="annotation-muted" x={r.rho >= 0 ? x1 + 6 : x1 - 6} y={y0 + 15} text-anchor={r.rho >= 0 ? 'start' : 'end'} font-size="10">
+                {r.rho.toFixed(2)}
+              </text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={right} y1={top + shown.length * rowH + 4} y2={top + shown.length * rowH + 4} />
+        <line class="axis" x1={x(0)} x2={x(0)} y1={top - 8} y2={top + shown.length * rowH + 4} />
+        <text class="axis-title" x={(left + right) / 2} y={H - 34} text-anchor="middle">Spearman ρ</text>
+        <text class="axis-title" x={left - 12} y={top - 24} text-anchor="end">Variable pair</text>
+
+        <g transform={`translate(${left},28)`}>
+          <rect x="0" y="-7" width="12" height="12" rx="2" fill="var(--accent)" />
+          <text class="annotation-muted" x="18" y="4">positive, passes BH</text>
+          <rect x="170" y="-7" width="12" height="12" rx="2" fill="var(--orange)" />
+          <text class="annotation-muted" x="188" y="4">negative, passes BH</text>
+          <rect x="350" y="-7" width="12" height="12" rx="2" fill="#9aa4b2" />
+          <text class="annotation-muted" x="368" y="4">null (q ≥ 0.05)</text>
+        </g>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The nulls panel</h2>
+        <p>Eighteen pairs did not survive the false-discovery control. They are shown, not hidden.</p>
+      </div>
+      <div class="panel-list" style="margin-top:28px">
+        {nulls.sort((a, b) => Math.abs(b.rho) - Math.abs(a.rho)).map((r) => (
+          <div class="panel-row">
+            <span>{r.x} × {r.y}</span>
+            <span class="num">ρ {r.rho.toFixed(3)} · q {r.q.toFixed(2)} · n {r.n.toLocaleString('en-GB')}</span>
+          </div>
+        ))}
+      </div>
+      <p class="lede" style="margin-top:18px;font-size:15px">
+        Ten of the eighteen are exactly zero because <b>finish rate is a constant</b> in this
+        deposit: the corpus's finishers column equals its starters column on all 6,378 rows. The
+        variable cannot correlate with anything, and its zero is a defect of the source, not a
+        result about racing. That is logged, and the dictionary is left frozen so the next version
+        is a new run rather than a quiet edit.
+      </p>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What a rank screen is for</h2>
+      </div>
+      <div class="prose">
+        <h3>It finds the family, not the cause</h3>
+        <p>
+          The strongest pair, {strongest.x} against {strongest.y}, is two measurements of the same
+          climb profile. The screen's value is the size of that redundancy: {hits.length} of 73 pairs
+          pass, so a later model can keep one climbing measure instead of five and lose almost
+          nothing. It also flags what does <em>not</em> move: distance against paved share, and
+          cobbles against speed, both sit at ρ under 0.03.
+        </p>
+        <h3>The control did nothing, and that is useful</h3>
+        <p>
+          Partial correlations controlling for season differ from the raw ones by less than 0.01
+          everywhere. The record covers seven seasons and the route variables do not drift inside it,
+          so the season cannot explain the family. A screen run over a century would need the control
+          to work much harder.
+        </p>
+        <h3>What this page cannot say</h3>
+        <p>
+          It cannot say that climbing slows a race, that a high finish causes a small field, or that
+          any pair would hold outside 2017–2023. It is a pre-registered description of one corpus,
+          with the nulls and the defect published beside the hits.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/gradient-speed/">What gradient does to winning speed →</a>
+    </div>
+  </div>
+</Base>

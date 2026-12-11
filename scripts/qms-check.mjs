@@ -313,7 +313,7 @@ if (exists(cataloguePath)) {
   const sections = {};
   let current = null;
   for (const line of read(cataloguePath).split(/\r?\n/)) {
-    const head = line.match(/^## (Executed|Executable from data already held|Blocked)[^\d(]*\((\d+)\)/);
+    const head = line.match(/^## (Executed|Executable from data already held|Disposition[^\d(]*|Blocked)[^\d(]*\((\d+)\)/);
     if (head) { current = head[1]; sections[current] = { heading: Number(head[2]), rows: [] }; continue; }
     if (/^## /.test(line)) { current = null; continue; }
     if (!current || !/^\|/.test(line)) continue;
@@ -325,23 +325,38 @@ if (exists(cataloguePath)) {
   const blocked = sections['Blocked'];
   const executed = sections['Executed'];
   const executable = sections['Executable from data already held'];
-  if (!executed || !executable || !blocked) {
-    fail('R15', 'catalogue-status.md is missing one of the three state sections');
+  const dispositionKey = Object.keys(sections).find((k) => k.startsWith('Disposition'));
+  const disposition = dispositionKey ? sections[dispositionKey] : null;
+  if (!executed || !executable || (!blocked && !disposition)) {
+    fail('R15', 'catalogue-status.md is missing a state section (executed, executable or disposition)');
   } else {
+    // A closed catalogue has no "Blocked" section. If one reappears, the row is unresolved.
+    if (blocked) fail('R15', `catalogue still has a Blocked section with ${blocked.rows.length} row(s)`);
     for (const [name, s] of Object.entries(sections)) {
       if (s.heading !== s.rows.length) {
         fail('R15', `catalogue "${name}" heading says ${s.heading}, the table has ${s.rows.length} rows`);
       }
     }
-    const total = executed.rows.length + executable.rows.length + blocked.rows.length;
+    const total =
+      executed.rows.length + executable.rows.length + (blocked ? blocked.rows.length : 0) + (disposition ? disposition.rows.length : 0);
     if (total !== 42) fail('R15', `catalogue rows total ${total}, not 42`);
+    // Every disposition must name a source with a URL and say what it would have measured.
+    // A bare "blocked" note is the state this catalogue exists to remove.
+    for (const row of disposition ? disposition.rows : []) {
+      if (!/https?:\/\//.test(row.line)) fail('R15', `disposition "${row.first}" names no source URL`);
+      const cells = row.line.split('|').map((s) => s.trim());
+      if (cells.length < 5 || !cells[2] || !cells[4]) fail('R15', `disposition "${row.first}" is not complete`);
+      if (/\bblocked\b/i.test(cells[4])) fail('R15', `disposition "${row.first}" is still described as blocked`);
+    }
     const chartIds = new Set(csvRows('data/charts.csv').map((c) => c.id));
     for (const row of executed.rows) {
       const id = (row.line.match(/CH-\d+/) || [])[0];
       if (!id) fail('R15', `executed study "${row.first}" names no chart`);
       else if (!chartIds.has(id)) fail('R15', `executed study "${row.first}" names ${id}, which is not registered`);
     }
-    note(`R15 catalogue ${executed.rows.length} executed, ${executable.rows.length} executable, ${blocked.rows.length} blocked`);
+    note(
+      `R15 catalogue ${executed.rows.length} executed, ${executable.rows.length} executable, ${disposition ? disposition.rows.length : 0} dispositions`,
+    );
   }
 }
 

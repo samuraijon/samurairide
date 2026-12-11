@@ -1,0 +1,23 @@
+{
+  "id": "DT-081",
+  "path": "data/derived/route-elevation-profiles.csv",
+  "recipe": "pipeline/routes/elevation_profiles.py",
+  "inputs": [
+    {
+      "id": "DS-005",
+      "path": "data/raw/ugent/gpx_files.zip"
+    }
+  ],
+  "output_sha256": "1252ff35bc11a39b36e7a1cf72edaf43366e080993b417859714db3fd55e1504",
+  "rows": 8092,
+  "generated": "2026-12-11",
+  "licence": "CC BY 4.0 (inherited from DS-005)",
+  "rules": [
+    "every readable GPX member resampled at 40 points by cumulative haversine distance",
+    "elevation read from each trkpt; a missing ele is filled from its neighbour, never from a model",
+    "p00_n-p39_n are min-max normalised, so shape survives and scale does not",
+    "p00_m-p39_m keep metres, so a flat route and an alpine route differ in scale",
+    "a trace with no elevation at all is skipped and counted, never flattened to zero"
+  ],
+  "skipped": []
+}

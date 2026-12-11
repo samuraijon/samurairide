@@ -9,7 +9,7 @@ import { summary } from '../../lib/tour';
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">All eight branches · 69 charts</p>
+      <p class="eyebrow">All eight branches · 74 charts</p>
       <h1>The charts, and the ones we cannot draw yet.</h1>
       <p class="lede">
         Every chart the held data supports end to end: a licensed source, a documented inclusion
@@ -22,6 +22,71 @@ import { summary } from '../../lib/tour';
   <section class="section">
     <div class="wrap">
       <div class="card-grid">
+        <a class="card" href="/charts/team-budgets/">
+          <span class="num">CH-074</span>
+          <h3>A team's filed accounts</h3>
+          <p>
+            Captains of Cycling filed €7.82m of staff costs across 40.4 full-time equivalents in
+            2025. Cost per head fell 20% since 2022 while the staff grew.
+          </p>
+          <div class="card-foot">
+            <span class="big">€193k<small> · staff cost per FTE, 2025</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/race-embedding/">
+          <span class="num">CH-073</span>
+          <h3>A race's shape is only half a fingerprint</h3>
+          <p>
+            621 races placed by the mean shape of their routes. Splitting odd and even editions
+            reproduces the distances between races at only 0.32.
+          </p>
+          <div class="card-foot">
+            <span class="big">0.32<small> · odd-even stability, 621 races</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/profile-taxonomy/">
+          <span class="num">CH-072</span>
+          <h3>Race routes fall into five shape families</h3>
+          <p>
+            All 8,092 route traces, not a sample, sorted by where the climbing sits rather than by
+            how much of it there is.
+          </p>
+          <div class="card-foot">
+            <span class="big">8,092<small> routes · five shape families</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/soup/">
+          <span class="num">CH-071</span>
+          <h3>The Soup: what moves with what</h3>
+          <p>
+            55 of 73 pre-registered parcours pairs pass a false-discovery control, and all the
+            strongest are climbing measures. One variable is constant in the deposit.
+          </p>
+          <div class="card-foot">
+            <span class="big">0.88<small> · steepest km against share at 6%</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/reverse-survival/">
+          <span class="num">CH-070</span>
+          <h3>The window barely bends the career curve</h3>
+          <p>
+            Reading the same 51,861 careers backwards moves the curve by under two points and
+            leaves the median at two years.
+          </p>
+          <div class="card-foot">
+            <span class="big">+1.9<small> points · reverse against forward, year one</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
         <a class="card" href="/charts/monument-nations/">
           <span class="num">CH-069</span>
           <h3>Who takes the monument top-ten places</h3>
@@ -919,40 +984,41 @@ import { summary } from '../../lib/tour';
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Blocked, and named</h2>
-        <p>A blocked chart is a result. It is shown, not hidden.</p>
+        <h2>Unbuilt, and named</h2>
+        <p>A chart that cannot be drawn is a result too. It is shown, with the sources that failed.</p>
       </div>
       <div class="card-grid">
         <div class="card is-blocked">
-          <span class="num">Blocked</span>
-          <h3>Men vs women prize money</h3>
+          <span class="num">No chart</span>
+          <h3>DNF hazard</h3>
           <p>
-            Needs a dated prize schedule per race and year. The UCI regulations fix the mechanism
-            and some totals, but the per-race scales are published by organisers, not in bulk.
+            Needs starters and non-finishers per edition. The UCI results archive has no DNF flag:
+            a non-finisher is simply absent from the file.
           </p>
         </div>
         <div class="card is-blocked">
-          <span class="num">Blocked</span>
-          <h3>Stage-level results, all eras</h3>
+          <span class="num">No chart</span>
+          <h3>Crashes per race-year</h3>
           <p>
-            No open bulk source across 1903–2026. Open for 2017–23 via the UGent dataset; the rest
-            needs organiser facts or a ProCyclingStats licence.
+            Needs crash counts with an exposure denominator. Results record who finished; road
+            casualty data records public roads. Neither counts crashes in a race.
           </p>
         </div>
         <div class="card is-blocked">
-          <span class="num">Blocked</span>
-          <h3>Doping: caught vs not</h3>
+          <span class="num">No chart</span>
+          <h3>Time-trial pacing</h3>
           <p>
-            No clean denominator of tests and positives by era. Descriptive sanction counts only,
-            and only when the source is verified.
+            Needs second-by-second power for identified time trials. The held power shard keeps
+            five peak values per rider and no activity files.
           </p>
         </div>
       </div>
       <p class="lede" style="margin-top:28px;font-size:15px">
-        These three are the shape of the block, not the whole of it: the analysis catalogue carries
-        42 studies, <b>17 executed</b>, <b>0 executable from data already held</b> and the rest blocked
-        with the missing thing named row by row. The rest of the gap is gridded by branch — who holds
-        data, who holds only a gap — on <a href="/branches/">the eight branches</a>.
+        These three are the shape of the gap, not the whole of it: the analysis catalogue carries
+        42 studies, <b>25 executed</b>, <b>0 executable from data already held</b> and <b>17 written
+        dispositions</b>, each naming what it would have measured, the sources and years searched and
+        why they failed. The rest of the gap is gridded by branch — who holds data, who holds only a
+        gap — on <a href="/branches/">the eight branches</a>.
       </p>
     </div>
   </section>

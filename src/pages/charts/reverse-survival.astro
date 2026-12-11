@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/career-reverse.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  t: Number(r.t),
+  forward: Number(r.forward_s),
+  forwardLo: Number(r.forward_lo),
+  forwardHi: Number(r.forward_hi),
+  reverse: Number(r.reverse_s),
+  reverseLo: Number(r.reverse_lo),
+  reverseHi: Number(r.reverse_hi),
+  atRisk: Number(r.forward_at_risk),
+}));
+
+const n = 51861;
+const at = (t: number) => rows.find((r) => r.t === t)!;
+const median = 2;
+const W = 960;
+const H = 470;
+const M = { l: 64, r: 28, t: 40, b: 56 };
+const plotW = W - M.l - M.r;
+const plotH = H - M.t - M.b;
+const x = (t: number) => M.l + ((t - 1) / 10) * plotW;
+const y = (s: number) => M.t + (1 - s) * plotH;
+const path = (key: 'forward' | 'reverse') =>
+  rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${x(r.t).toFixed(1)},${y(r[key]).toFixed(1)}`).join(' ');
+const band = (lo: 'forwardLo' | 'reverseLo', hi: 'forwardHi' | 'reverseHi') =>
+  rows.map((r) => `${x(r.t).toFixed(1)},${y(r[lo]).toFixed(1)}`).join(' ') +
+  ' ' +
+  [...rows].reverse().map((r) => `${x(r.t).toFixed(1)},${y(r[hi]).toFixed(1)}`).join(' ');
+
+const values = [
+  { label: 'Median, forward curve', value: `${median} years` },
+  { label: 'Median, reverse curve', value: `${median} years` },
+  { label: 'Share still in a career at 1 year', value: `${(100 * at(1).forward).toFixed(1)}% forward · ${(100 * at(1).reverse).toFixed(1)}% reverse` },
+  { label: 'Share at 3 years', value: `${(100 * at(3).forward).toFixed(1)}% forward · ${(100 * at(3).reverse).toFixed(1)}% reverse` },
+  { label: 'Share at 5 years', value: `${(100 * at(5).forward).toFixed(1)}% forward · ${(100 * at(5).reverse).toFixed(1)}% reverse` },
+  { label: 'Riders in the table', value: `${n.toLocaleString('en-GB')} · 9,649 still active in 2020` },
+];
+const gap1 = 100 * (at(1).reverse - at(1).forward);
+---
+
+<Base
+  title="Careers read from the end backwards"
+  description="Two Kaplan–Meier curves for the same 51,861 riders: one anchored on a debut, one on a last season, 2010–2020."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-070 · Racing &amp; events</p>
+      <h1>The ten-year window barely bends the career curve.</h1>
+      <p class="lede">
+        Reading the same 51,861 careers from their last season backwards gives a curve
+        {gap1.toFixed(1)} points above the forward one at one year and the same two-year median. The
+        truncation at the window's edge is real, but it is small next to the shape of the curve.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-070"
+      data-dt="DT-080"
+      data-source-id="SRC-012"
+      data-licence="CC BY 4.0"
+      data-n={n}
+      kicker={`${n.toLocaleString('en-GB')} riders · 2010–2020 · two readings of one table`}
+      title="Career survival read forwards and backwards"
+      source="UCI road results 2010–2020 (DS-006), rider careers in DT-011, reverse curve in DT-080"
+      sourceUrl="https://www.nature.com/articles/s41597-021-00962-3"
+      licence="CC BY 4.0"
+      n={n}
+      method={`Kaplan–Meier on career length in whole years, with Greenwood 95% bands. Forward: a rider's clock starts at the first season in the window; a rider still racing in 2020 is censored. Reverse: the clock starts at the last season and runs backwards; a rider whose first season is 2010 is censored because the career may have begun earlier. Same riders, same durations, opposite anchors. Riders are identified by name and country because the deposit has no rider id.`}
+      dataDate="2026-12-11"
+      caveat={`<b>One window, not a lifetime.</b> The record covers 2010–2020, so a career that began in 2005 or ended in 2023 is seen only in part. A rider who left the road for track or cyclocross looks retired. The near-equality of the two curves says the window is long compared with the median career; it does not say professional careers last two years.`}
+      values={values}
+    >
+      <svg class="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Two career survival curves. At one year the forward curve is ${(100 * at(1).forward).toFixed(1)} percent and the reverse curve ${(100 * at(1).reverse).toFixed(1)} percent.`}>
+        {[0, 0.25, 0.5, 0.75, 1].map((s) => (
+          <g>
+            <line class="grid" x1={M.l} x2={W - M.r} y1={y(s)} y2={y(s)} />
+            <text class="annotation-muted" x={M.l - 10} y={y(s) + 4} text-anchor="end">{Math.round(s * 100)}%</text>
+          </g>
+        ))}
+
+        <polygon points={band('forwardLo', 'forwardHi')} fill="var(--accent)" opacity="0.12" />
+        <polygon points={band('reverseLo', 'reverseHi')} fill="var(--green)" opacity="0.12" />
+        <path d={path('forward')} fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" />
+        <path d={path('reverse')} fill="none" stroke="var(--green)" stroke-width="3" stroke-linejoin="round" />
+
+        {rows.map((r) => (
+          <g>
+            <circle cx={x(r.t)} cy={y(r.forward)} r="3" fill="var(--accent)">
+              <title>{`Forward: ${(100 * r.forward).toFixed(1)}% at ${r.t} year(s), ${r.atRisk.toLocaleString('en-GB')} at risk`}</title>
+            </circle>
+            <circle cx={x(r.t)} cy={y(r.reverse)} r="3" fill="var(--green)">
+              <title>{`Reverse: ${(100 * r.reverse).toFixed(1)}% at ${r.t} year(s), ${r.atRisk.toLocaleString('en-GB')} at risk`}</title>
+            </circle>
+            <text class="annotation-muted" x={x(r.t)} y={M.t + plotH + 22} text-anchor="middle">{r.t}</text>
+          </g>
+        ))}
+
+        <line class="axis" x1={M.l} x2={W - M.r} y1={M.t + plotH} y2={M.t + plotH} />
+        <line class="axis" x1={M.l} x2={M.l} y1={M.t} y2={M.t + plotH} />
+        <text class="axis-title" x={M.l} y={M.t - 14}>Share of riders still in a career (%)</text>
+        <text class="axis-title" x={W - M.r} y={M.t + plotH + 44} text-anchor="end">Years from the anchor season</text>
+
+        <g transform={`translate(${W - M.r - 250}, ${M.t + 10})`}>
+          <line x1="0" x2="20" y1="0" y2="0" stroke="var(--accent)" stroke-width="3" />
+          <text class="annotation-muted" x="28" y="4">Forward from the debut</text>
+          <line x1="0" x2="20" y1="22" y2="22" stroke="var(--green)" stroke-width="3" />
+          <text class="annotation-muted" x="28" y="26">Reverse from the last season</text>
+        </g>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What the second curve tests</h2>
+      </div>
+      <div class="prose">
+        <h3>The bias is small, and now measured</h3>
+        <p>
+          A rider seen in 2010 may have begun years earlier, and a fixed window counts long careers
+          more often than short ones. Anchoring on the last season treats the debut as the event and
+          the window edge as the censor, which reverses that bias. The reverse curve sits
+          {gap1.toFixed(1)} points higher at one year and {Math.abs(100 * (at(3).reverse - at(3).forward)).toFixed(1)} points higher
+          at three. The median does not move.
+        </p>
+        <h3>What the gap would have to be</h3>
+        <p>
+          If careers were long relative to the window, the two curves would separate sharply and the
+          forward median would rise when read backwards. They do not. The two-year median is a
+          property of this ten-year record; it is not a claim that a professional road career lasts
+          two years.
+        </p>
+        <h3>What this chart cannot tell you</h3>
+        <p>
+          It cannot follow a single rider out of the window, and it cannot separate retirement from
+          a move to another discipline. Rider identity is a name-and-country pair, so a nationality
+          change or a spelling variant splits one career into two.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/rider-survival/">How long does a road career last? →</a>
+    </div>
+  </div>
+</Base>

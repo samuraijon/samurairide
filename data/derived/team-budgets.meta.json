@@ -1,0 +1,23 @@
+{
+  "id": "DT-085",
+  "path": "data/derived/team-budgets.csv",
+  "recipe": "scripts/team_budgets.py",
+  "inputs": [
+    {
+      "id": "SRC-042",
+      "path": "NBB Consult annual-accounts CSV exports, enterprise 0478242662",
+      "url": "https://consult.cbso.nbb.be/consult-enterprise/0478242662"
+    }
+  ],
+  "output_sha256": "d26388b6cf25c02b37a8725db159002b762318438a11ff8a0fd0696332af84b3",
+  "rows": 4,
+  "generated": "2026-12-11",
+  "licence": "NBB public consultation; derived figures only",
+  "rules": [
+    "one row per filed accounting year, 2022-2025",
+    "rubric 1023 is total staff costs and equals 1021 plus 1022",
+    "rubric 1003 is average full-time equivalents",
+    "turnover (70) and operating income (70/76A) exist only in the full model, 2024-2025",
+    "no value is imputed for a rubric the deposit does not carry"
+  ]
+}

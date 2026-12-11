@@ -1,0 +1,14 @@
+editions 5,791
+pairs 73, BH hits 55, permuted 55
+share_ge6 x steepest_1km_pct: rho 0.8824 n 5791 q 0.00e+00 partial 0.8832 halves 0.8857/0.8796 yes perm 0.0001
+climb_per_km x share_ge6: rho 0.8783 n 5791 q 0.00e+00 partial 0.8785 halves 0.8636/0.8922 yes perm 0.0001
+vertical_gain_m x share_ge6: rho 0.8279 n 5791 q 0.00e+00 partial 0.8294 halves 0.8171/0.8397 yes perm 0.0001
+climb_per_km x steepest_1km_pct: rho 0.7885 n 5791 q 0.00e+00 partial 0.7884 halves 0.7829/0.7927 yes perm 0.0001
+vertical_gain_m x steepest_1km_pct: rho 0.7836 n 5791 q 0.00e+00 partial 0.7836 halves 0.7803/0.786 yes perm 0.0001
+climb_per_km x highest_m: rho 0.7033 n 5788 q 0.00e+00 partial 0.7034 halves 0.6759/0.7275 yes perm 0.0001
+highest_m x share_ge6: rho 0.6735 n 5788 q 0.00e+00 partial 0.6745 halves 0.6695/0.6785 yes perm 0.0001
+lowest_m x highest_m: rho 0.6675 n 5391 q 0.00e+00 partial 0.6678 halves 0.6693/0.6657 yes perm 0.0001
+highest_m x steepest_1km_pct: rho 0.662 n 5788 q 0.00e+00 partial 0.662 halves 0.6663/0.6571 yes perm 0.0001
+vertical_gain_m x highest_m: rho 0.6451 n 5788 q 0.00e+00 partial 0.6451 halves 0.6245/0.6629 yes perm 0.0001
+climb_per_km x speed_kmh: rho -0.572 n 5791 q 0.00e+00 partial -0.5733 halves -0.538/-0.6049 yes perm 0.0001
+speed_kmh x share_ge6: rho -0.5504 n 5791 q 0.00e+00 partial -0.5535 halves -0.5337/-0.5728 yes perm 0.0001

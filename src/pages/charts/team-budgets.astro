@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/team-budgets.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length && r[0] !== '').map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  year: Number(r.year),
+  staff: Number(r.staff_costs_eur),
+  fte: Number(r.fte),
+  perFte: Number(r.staff_cost_per_fte_eur),
+  income: r.operating_income_eur ? Number(r.operating_income_eur) : null,
+  turnover: r.turnover_eur ? Number(r.turnover_eur) : null,
+  deposit: r.deposit,
+}));
+
+const first = rows[0];
+const last = rows[rows.length - 1];
+const peak = rows.reduce((a, b) => (b.perFte > a.perFte ? b : a));
+const eur = (v: number) => `€${(v / 1e6).toFixed(2)}m`;
+const k = (v: number) => `€${Math.round(v / 1000).toLocaleString('en-GB')}k`;
+
+const W = 960;
+const left = 96;
+const right = W - 58;
+const top = 46;
+const base = 392;
+const maxV = 260000;
+const y = (v: number) => base - (v / maxV) * (base - top);
+const slot = (right - left) / rows.length;
+
+const values = [
+  { label: 'Staff costs, 2022', value: `${eur(first.staff)} · ${first.fte.toFixed(1)} FTE` },
+  { label: 'Staff costs, 2025', value: `${eur(last.staff)} · ${last.fte.toFixed(1)} FTE` },
+  { label: 'Cost per FTE, 2022 → 2025', value: `${k(first.perFte)} → ${k(last.perFte)} · down ${(100 * (1 - last.perFte / first.perFte)).toFixed(1)}%` },
+  { label: 'Operating income, 2025', value: `${eur(last.income ?? 0)} (turnover ${eur(last.turnover ?? 0)})` },
+  { label: 'Headcount change', value: `${first.fte.toFixed(1)} → ${last.fte.toFixed(1)} FTE · up ${(100 * (last.fte / first.fte - 1)).toFixed(1)}%` },
+];
+---
+
+<Base
+  title="A team's filed accounts: staff pay per head"
+  description="Four years of Captains of Cycling's filed annual accounts from the National Bank of Belgium: staff costs, headcount and the cost per full-time equivalent."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-074 · Economy of the sport</p>
+      <h1>The wage bill fell while the staff grew.</h1>
+      <p class="lede">
+        Captains of Cycling, the company behind Soudal Quick-Step, filed staff costs of
+        {eur(first.staff)} across {first.fte.toFixed(1)} full-time equivalents in 2022 and
+        {eur(last.staff)} across {last.fte.toFixed(1)} in 2025. Cost per head fell
+        {(100 * (1 - last.perFte / first.perFte)).toFixed(0)}% while headcount rose
+        {(100 * (last.fte / first.fte - 1)).toFixed(0)}%. These are the company's own filings, not
+        press estimates.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-074"
+      data-dt="DT-085"
+      data-source-id="SRC-042"
+      data-licence="NBB public consultation"
+      data-n={4}
+      kicker="One team · four filed years · official register"
+      title="Staff cost per full-time equivalent"
+      source="National Bank of Belgium, Central Balance Sheet Office: Captains of Cycling CV, enterprise 0478242662, deposits 2022–2025"
+      sourceUrl="https://consult.cbso.nbb.be/consult-enterprise/0478242662"
+      licence="Public consultation; derived figures only"
+      n={4}
+      method={`Rubrics from the official Belgian annual-accounts model, read from each deposit's CSV export: 1023 total staff costs, 1021 remuneration plus 1022 employer social contributions (the two sum to 1023 in all four years), 1003 average full-time equivalents, 70 turnover, 70/76A total operating income. The 2022 and 2023 deposits are the abbreviated model and carry no turnover or operating income; nothing is imputed for them. Bars show 1023 / 1003.`}
+      dataDate="2026-12-11"
+      caveat={`<b>One company, not the sport.</b> Captains of Cycling is one WorldTour operator; other teams are separate legal entities with different structures, and some pay riders through personal companies rather than payroll, so a low staff-cost line is not a low wage bill. The 2022 and 2023 filings do not publish turnover. This page cannot be read as the cost of a WorldTour season.`}
+      values={values}
+    >
+      <svg class="chart-svg" viewBox={`0 0 ${W} 476`} role="img" aria-label="Staff cost per full-time equivalent for Captains of Cycling, 2022 to 2025, falling from 241 thousand to 193 thousand euro.">
+        {[0, 100000, 200000].map((t) => (
+          <g>
+            <line class="grid" x1={left} x2={right} y1={y(t)} y2={y(t)} />
+            <text class="annotation-muted" x={left - 10} y={y(t) + 4} text-anchor="end">€{(t / 1000).toFixed(0)}k</text>
+          </g>
+        ))}
+
+        {rows.map((r, i) => {
+          const cx = left + slot * (i + 0.5);
+          const bw = Math.min(96, slot * 0.52);
+          return (
+            <g>
+              <rect
+                x={cx - bw / 2}
+                y={y(r.perFte)}
+                width={bw}
+                height={base - y(r.perFte)}
+                rx="3"
+                fill={i === rows.length - 1 ? 'var(--accent)' : 'var(--accent-soft, #c9b8ff)'}
+              >
+                <title>{`${r.year}: ${k(r.perFte)} per FTE, staff costs ${eur(r.staff)}, ${r.fte.toFixed(1)} FTE`}</title>
+              </rect>
+              <text class="value-label" x={cx} y={y(r.perFte) - 10} text-anchor="middle">{k(r.perFte)}</text>
+              <text class="annotation-muted" x={cx} y={base + 20} text-anchor="middle">{r.year}</text>
+              <text class="annotation-muted" x={cx} y={base + 38} text-anchor="middle" font-size="10">
+                {r.fte.toFixed(1)} FTE
+              </text>
+              <text class="annotation-muted" x={cx} y={base + 54} text-anchor="middle" font-size="10">
+                {eur(r.staff)}
+              </text>
+            </g>
+          );
+        })}
+
+        <line class="axis" x1={left} x2={right} y1={base} y2={base} />
+        <text class="axis-title" x={(left + right) / 2} y={470} text-anchor="middle">Staff cost per full-time equivalent</text>
+        <text class="axis-title" x={left - 10} y={top - 22} text-anchor="start">Cost per FTE</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What a filing adds</h2>
+      </div>
+      <div class="prose">
+        <h3>The number is audited, the headline is not</h3>
+        <p>
+          Team budgets are usually quoted from press briefings with no document behind them. A
+          deposit at the Central Balance Sheet Office is a filed, signed account. It is narrower —
+          one company, with its own boundaries — but it can be checked line by line, which is the
+          whole point of this handbook.
+        </p>
+        <h3>The per-head figure is the finding</h3>
+        <p>
+          Falling cost per head while headcount rises is consistent with a shift toward more staff on
+          lower pay, or with the departure of a few very large salaries. The filing cannot separate
+          those two stories: it publishes one total and one headcount, not a distribution. That limit
+          is stated rather than resolved.
+        </p>
+        <h3>What is missing by design</h3>
+        <p>
+          The 2022 and 2023 deposits are abbreviated, so turnover and operating income are absent.
+          The 2024 and 2025 deposits are full, giving {eur(rows[2].income ?? 0)} and
+          {eur(last.income ?? 0)} of operating income. Nothing has been back-filled from press
+          reports to make a longer line.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/prize-money/">What races pay →</a>
+    </div>
+  </div>
+</Base>

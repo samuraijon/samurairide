@@ -1,0 +1,191 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/route-profile-pcs.csv?raw';
+import meta from '../../../data/derived/taxonomy-summary.json';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const routes = parseCsv(raw).map((r) => ({
+  race: r.race,
+  pc1: Number(r.pc1),
+  pc2: Number(r.pc2),
+  cluster: Number(r.cluster),
+}));
+const clusters = (meta.cluster_profiles as { cluster: number; n: number; mean: number[] }[]).sort(
+  (a, b) => a.cluster - b.cluster,
+);
+const variance = meta.variance_share as number[];
+const stability = meta.race_embedding_stability as number;
+
+const COLOURS = ['#7a2cf0', '#e6008f', '#ff6a00', '#0aa66b', '#1b3a8a'];
+const W = 960;
+const H = 660;
+const pad = { l: 62, r: 26, t: 48, b: 44 };
+const mapW = W - pad.l - pad.r;
+const mapH = 396;
+const x1 = (v: number) => pad.l + ((v + 3.2) / 6.4) * mapW;
+const y2 = (v: number) => pad.t + (1 - (v + 3.2) / 6.4) * mapH;
+const miniTop = pad.t + mapH + 96;
+const miniW = 150;
+const miniH = 96;
+
+const values = [
+  ...clusters.map((c) => ({
+    label: `Cluster ${c.cluster}`,
+    value: `${c.n.toLocaleString('en-GB')} routes · mean normalised profile drawn`,
+  })),
+  { label: 'Variance explained', value: variance.slice(0, 5).map((v, i) => `PC${i + 1} ${(100 * v).toFixed(1)}%`).join(' · ') },
+  { label: 'Race embedding stability', value: `${stability.toFixed(2)} distance correlation, odd against even editions` },
+];
+---
+
+<Base
+  title="The shapes of every race route"
+  description="A principal-component taxonomy of 8,092 race route elevation profiles, resampled at 40 points by distance."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-072 · Racing &amp; events</p>
+      <h1>Race routes fall into five shape families.</h1>
+      <p class="lede">
+        Every one of the 8,092 route traces, not a sample, sits in one of five families of elevation
+        shape. The first two components hold {(100 * variance[0]).toFixed(1)}% and
+        {' '}{(100 * variance[1]).toFixed(1)}% of the variation; the families differ less in how much
+        they climb than in where the climb sits.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-072"
+      data-dt="DT-081;DT-083"
+      data-source-id="SRC-013"
+      data-licence="CC BY 4.0"
+      data-n={routes.length}
+      kicker={`${routes.length.toLocaleString('en-GB')} routes · 40 points each · 5 families`}
+      title="Route profile shape in two components, with each family's mean profile"
+      source="UGent GPX deposit (DS-005), profiles DT-081, principal components DT-083"
+      sourceUrl="https://figshare.com/articles/dataset/Cycling_Analytics_Data_Sets/24566542"
+      licence="CC BY 4.0"
+      n={routes.length}
+      method={`Discrete functional PCA: each trace is resampled at 40 points by cumulative distance, min-max normalised and centred; the principal components are the eigenvectors of the 40×40 covariance. The scatter uses the first two components, scaled to unit variance. The five families are k-means on the first three components (20 restarts, fixed seed). The small panels below draw each family's mean normalised profile: vertical axis 0–1 of that route's own elevation range, horizontal axis 0–100% of route distance. No spline basis is fitted, so this is the discrete form of FPCA.`}
+      dataDate="2026-12-11"
+      caveat={`<b>Shape, not difficulty.</b> Normalising each route to its own range removes the metres, so a 300 m hill route and a 2,000 m alpine route can share a family. The families describe where climbing happens along the route, not how hard the race is. A route traced at lower point density is resampled, not re-measured.`}
+      values={values}
+    >
+      <svg class="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Scatter of ${routes.length} route profiles by their first two shape components, coloured into five families, with the mean profile of each family below.`}>
+        {[-3, -1.5, 0, 1.5, 3].map((t) => (
+          <g>
+            <line class="grid" x1={x1(t)} x2={x1(t)} y1={pad.t} y2={pad.t + mapH} />
+            <text class="annotation-muted" x={x1(t)} y={pad.t + mapH + 20} text-anchor="middle">{t}</text>
+          </g>
+        ))}
+        {[-3, -1.5, 0, 1.5, 3].map((t) => (
+          <g>
+            <line class="grid" x1={pad.l} x2={pad.l + mapW} y1={y2(t)} y2={y2(t)} />
+            <text class="annotation-muted" x={pad.l - 10} y={y2(t) + 4} text-anchor="end">{t}</text>
+          </g>
+        ))}
+
+        {routes.map((r, i) => (
+          <circle cx={x1(r.pc1)} cy={y2(r.pc2)} r="1.7" fill={COLOURS[(r.cluster - 1) % 5]} opacity="0.4">
+            <title>{`${r.race} · family ${r.cluster}`}</title>
+          </circle>
+        ))}
+
+        <line class="axis" x1={pad.l} x2={pad.l + mapW} y1={pad.t + mapH} y2={pad.t + mapH} />
+        <line class="axis" x1={pad.l} x2={pad.l} y1={pad.t} y2={pad.t + mapH} />
+        <text class="axis-title" x={pad.l + mapW / 2} y={pad.t + mapH + 40} text-anchor="middle">Shape component 1 ({((100 * variance[0]) as number).toFixed(1)}% of variation)</text>
+        <text class="axis-title" transform={`rotate(-90 20 ${pad.t + mapH / 2})`} x="20" y={pad.t + mapH / 2} text-anchor="middle">
+          Shape component 2 ({((100 * variance[1]) as number).toFixed(1)}%)
+        </text>
+
+        <g transform={`translate(${pad.l}, ${pad.t - 18})`}>
+          {clusters.map((c, i) => (
+            <g transform={`translate(${i * 168}, 0)`}>
+              <circle cx="5" cy="0" r="5" fill={COLOURS[i]} />
+              <text class="annotation-muted" x="16" y="4">Family {c.cluster} · {c.n.toLocaleString('en-GB')}</text>
+            </g>
+          ))}
+        </g>
+
+        {clusters.map((c, i) => {
+          const x0 = pad.l + i * (miniW + 26);
+          const pts = c.mean
+            .map((v, k) => `${(x0 + (k / 39) * miniW).toFixed(1)},${(miniTop + miniH - v * miniH).toFixed(1)}`)
+            .join(' ');
+          return (
+            <g>
+              <rect x={x0} y={miniTop} width={miniW} height={miniH} fill="none" stroke="var(--line-soft)" />
+              <polyline points={pts} fill="none" stroke={COLOURS[i]} stroke-width="2.4" />
+              <text class="annotation-muted" x={x0} y={miniTop + miniH + 16}>Family {c.cluster}</text>
+              <text class="annotation-muted" x={x0} y={miniTop + miniH + 30}>0–100% of route</text>
+            </g>
+          );
+        })}
+        <text class="axis-title" x={pad.l} y={miniTop - 12}>Mean normalised elevation, five families</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>What a shape family is, and is not</h2>
+      </div>
+      <div class="prose">
+        <h3>Where the climb sits</h3>
+        <p>
+          Components 1 and 2 hold {(100 * variance[0]).toFixed(1)}% and {(100 * variance[1]).toFixed(1)}% of the
+          variation, and the families separate by the position of the main climb: early, late, repeated, or
+          absent. Two families can climb the same total and still sit apart because one puts the climb at
+          the finish and the other at kilometre 20.
+        </p>
+        <h3>Why the sample matters</h3>
+        <p>
+          The earlier profile chart drew 203 sampled routes because the full census did not exist. This
+          one draws all 8,092, and the route census has no unreadable file: every member of the deposit
+          produced 40 points. A family count of five is a choice; it is stated, and the components are
+          published so another count can be drawn without re-measuring anything.
+        </p>
+        <h3>What this chart cannot say</h3>
+        <p>
+          It cannot rank difficulty, because each route is normalised to its own elevation range. It
+          cannot date a route: a 2017 and a 2023 edition of the same race are two points. And the race
+          embedding that uses these components is only partly stable ({stability.toFixed(2)} distance
+          correlation between odd and even editions), so the components describe editions more
+          reliably than they describe races.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/race-embedding/">Where each race sits by shape →</a>
+    </div>
+  </div>
+</Base>

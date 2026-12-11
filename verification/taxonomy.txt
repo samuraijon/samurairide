@@ -1,0 +1,8 @@
+profiles 8,092; races 621; clusters 5
+variance share PC1-PC5: 19.6%, 16.8%, 11.3%, 5.9%, 5.2%
+embedding stability (odd vs even editions, distance rho): 0.324
+cluster 1: 1,130 routes
+cluster 2: 1,625 routes
+cluster 3: 2,091 routes
+cluster 4: 1,156 routes
+cluster 5: 2,090 routes

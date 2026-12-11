@@ -1,9 +1,32 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 65. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 66. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
-## Done this pass
+## Done this pass (rev 66)
+
+- **The catalogue is closed.** Five rows the previous pass called blocked are charts: B3 read the
+  career table backwards (CH-070), C2 and C3 on a census of all 8,092 profiles (CH-072, CH-073),
+  D1 after its dictionary was committed (CH-071), and E4 from four filed years at the NBB (CH-074).
+  E1, E2 and F1 are recorded as executed against charts already shipped. The other 17 rows carry
+  a disposition naming what they would have measured, the sources and years searched with URLs,
+  and why each failed. `qms-check` rule 15 now refuses a `Blocked` section and requires a URL in
+  every disposition. No chart count changed by hand: 69 → 74, 25 executed, 17 dispositions.
+
+- **The NBB register is not closed.** The API returns 403, which an earlier pass read as proof that
+  the filed accounts were unreachable. The public consultation page renders in a browser and
+  exports each deposit as CSV; four years of Captains of Cycling were read rubric by rubric
+  (`DT-085`), and the recipe stops if 1021 + 1022 does not equal 1023.
+
+## Next
+
+- Add a second team's filed accounts, by company number, so `DT-085` becomes a comparison rather
+  than one company.
+- Replace the constant `finishers` column in the corpus, or drop finish rate from the next Soup
+  dictionary; the current run reports its zero honestly.
+- Ingest the full 107 GB GoldenCheetah deposit before attempting H2/H3.
+
+## Done earlier this day (rev 62–65)
 
 - **The monuments, after a written cleaning rule (A6).** The catalogue called DT-020 contaminated.
   It was not: all 4,868 rows carry a numeric rank and a rider. What it lacked was a rule. DT-079

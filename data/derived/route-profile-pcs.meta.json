@@ -1,0 +1,24 @@
+{
+ "id": "DT-083",
+ "path": "data/derived/route-profile-pcs.csv",
+ "recipe": "scripts/profile_taxonomy.py",
+ "inputs": [
+  {
+   "id": "DT-081",
+   "path": "data/derived/route-elevation-profiles.csv"
+  },
+  {
+   "id": "DT-003",
+   "path": "data/derived/corpus.csv"
+  }
+ ],
+ "output_sha256": "39fa3b75bd77c7f37e058c422f8dbc416249d44467e9cb25c0821dcda7c3a3f3",
+ "rows": 8092,
+ "generated": "2026-12-11",
+ "licence": "CC BY 4.0 (inherited from DS-005 and DS-004)",
+ "rules": [
+  "discrete FPCA: 40-point min-max normalised profiles, centred, principal components of the covariance",
+  "no spline basis and no rotation; components are the covariance eigenvectors in profile space",
+  "k-means on the first three standardised components, k=5, 20 restarts, fixed seed"
+ ]
+}

@@ -2362,8 +2362,8 @@ export const branchNotes: Record<string, BranchNote> = {
   },
   'economy-industry': {
     background: 'Money in cycling is mostly private: team budgets, supplier contracts and race fees. Only fragments are public.',
-    priorArt: 'Company filings are public in some countries. One team-year is held: Ineos Grenadiers FY2025, with 47.47 million pounds of turnover and 35 staff.',
-    gap: 'One team-year is not a market. Prize schedules, team budgets and trade data are named or partially held, not joined.',
+    priorArt: 'Company filings are public in some countries. Two are held and read by rubric: Ineos Grenadiers FY2025, with 47.47 million pounds of turnover and 35 staff, and Captains of Cycling 2022–2025, with 7.82 million euro of staff costs on 40.4 FTE in the last year.',
+    gap: 'Two team-years are not a market. Prize schedules and trade data are held; a cross-team budget comparison still needs a legal-entity map for every season, so only one company is charted.',
   },
 };
 
