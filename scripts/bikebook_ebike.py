@@ -32,7 +32,7 @@ OUT = ROOT / "data" / "derived" / "bike-ebike.csv"
 RAW = pathlib.Path(
     sys.argv[1]
     if len(sys.argv) > 1
-    else "/tmp/bikebook-src/repo/vehicle_models"
+    else str(ROOT / "data/raw/bikebook/vehicle_models")
 )
 
 CATEGORY = {

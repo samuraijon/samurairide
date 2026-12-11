@@ -36,7 +36,7 @@ OUT = ROOT / "data" / "derived" / "bike-weight-price.csv"
 META = ROOT / "data" / "derived" / "bike-weight-price.meta.json"
 VERIFY = ROOT / "verification" / "bike-weight-price.txt"
 RAW = pathlib.Path(
-    sys.argv[1] if len(sys.argv) > 1 else "/tmp/bikebook-src/repo/vehicle_models"
+    sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "data/raw/bikebook/vehicle_models")
 )
 
 CATEGORY = {

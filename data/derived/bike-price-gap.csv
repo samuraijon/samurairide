@@ -1,0 +1,6 @@
+feature,has_label,base_label,cells,has_models,base_models,median_ratio_pct,p25_ratio_pct,p75_ratio_pct
+carbon frame,carbon,aluminium,57,7021,7787,345.5,281.6,420.6
+hydraulic disc,hydraulic disc,rim brakes,63,10988,7578,288.5,213.0,916.9
+twelve speeds,12 speeds,11 or fewer,28,5577,6629,328.7,252.2,721.8
+700c wheels,700c,650b,35,7591,2653,110.2,90.5,166.7
+electronic groupset,electronic,mechanical,37,2815,10183,284.4,245.0,315.0

@@ -1,0 +1,11 @@
+DT-056 like-for-like price gap - verification
+generated 2026-12-11
+rows 5
+sha256 fec70992bbc4b42885ae6445ba2465f1fbee8e01bc1a8d922d91e6df59948731
+priced model-years 23643; model-years in a cell 23419
+carbon frame           cells= 57 has= 7021 base= 7787 median=345.5% p25=281.6% p75=420.6%
+hydraulic disc         cells= 63 has=10988 base= 7578 median=288.5% p25=213.0% p75=916.9%
+twelve speeds          cells= 28 has= 5577 base= 6629 median=328.7% p25=252.2% p75=721.8%
+700c wheels            cells= 35 has= 7591 base= 2653 median=110.2% p25=90.5% p75=166.7%
+electronic groupset    cells= 37 has= 2815 base=10183 median=284.4% p25=245.0% p75=315.0%
+RESULT: PASS

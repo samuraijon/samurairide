@@ -33,7 +33,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = pathlib.Path(
-    sys.argv[1] if len(sys.argv) > 1 else "/tmp/bikebook-src/repo/vehicle_models"
+    sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "data/raw/bikebook/vehicle_models")
 )
 OUT = ROOT / "data" / "derived" / "bike-change.csv"
 META = ROOT / "data" / "derived" / "bike-change.meta.json"

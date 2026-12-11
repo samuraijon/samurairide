@@ -7,4 +7,13 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
+  // The raw data mirror holds 80,000+ files. Watching it exhausts the file
+  // watcher limit and kills the dev server, so it stays out of the watcher.
+  vite: {
+    server: {
+      watch: {
+        ignored: ['**/data/raw/**'],
+      },
+    },
+  },
 });

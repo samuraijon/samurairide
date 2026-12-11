@@ -100,6 +100,11 @@ export const branches: Branch[] = [
         name: 'E-bike share of model-years',
         note: '105 rows over 88,777 model-years, 2012–2026: 62,075 pedal and 13,896 e-bike models. The all-bike share rose from 1.2% to 33.0% by 2025. Bike Book, CC BY-SA 4.0.',
       },
+      {
+        id: 'DT-056',
+        name: 'Like-for-like price gap by feature',
+        note: 'Five features compared inside 220 category-year cells with at least 5 models a side: carbon 345%, 12-speed 329%, hydraulic disc 289%, electronic 284%, 700c 110%. A catalogue contrast, not a causal effect. Bike Book, CC BY-SA 4.0.',
+      },
     ],
     charts: [
       { id: 'CH-026', title: 'Stack and reach by category', href: '/charts/bike-fit/' },
@@ -111,6 +116,7 @@ export const branches: Branch[] = [
       { id: 'CH-045', title: 'How the modern bike changed', href: '/charts/bike-change/' },
       { id: 'CH-046', title: 'What one model costs over time', href: '/charts/price-index/' },
       { id: 'CH-047', title: 'The rise of the e-bike', href: '/charts/ebike-share/' },
+      { id: 'CH-048', title: 'What a feature adds to a bike price', href: '/charts/price-gap/' },
     ],
     pages: [],
     gaps: [

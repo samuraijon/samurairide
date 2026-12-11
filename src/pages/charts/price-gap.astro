@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import rowsRaw from '../../../data/derived/bike-price-gap.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(rowsRaw)
+  .map((r) => ({
+    feature: r.feature,
+    has: r.has_label,
+    base: r.base_label,
+    cells: Number(r.cells),
+    hasModels: Number(r.has_models),
+    baseModels: Number(r.base_models),
+    median: Number(r.median_ratio_pct),
+    p25: Number(r.p25_ratio_pct),
+    p75: Number(r.p75_ratio_pct),
+  }))
+  .sort((a, b) => b.median - a.median);
+
+const N = 23419;
+const totalCells = rows.reduce((s, r) => s + r.cells, 0);
+const carbon = rows.find((r) => r.feature === 'carbon frame')!;
+const disc = rows.find((r) => r.feature === 'hydraulic disc')!;
+const gears = rows.find((r) => r.feature === 'twelve speeds')!;
+const wheels = rows.find((r) => r.feature === '700c wheels')!;
+const electronic = rows.find((r) => r.feature === 'electronic groupset')!;
+
+const W = 1000;
+const labelW = 236;
+const plotLeft = 256;
+const plotRight = 902;
+const top = 96;
+const rowH = 56;
+const H = top + rows.length * rowH + 92;
+
+const MIN = 80;
+const MAX = 1000;
+const x = (v: number) => plotLeft + (Math.log(v / MIN) / Math.log(MAX / MIN)) * (plotRight - plotLeft);
+const TICKS = [80, 100, 150, 200, 300, 500, 1000];
+
+const values = [
+  { label: 'Carbon frame against aluminium', value: `${carbon.median.toFixed(1)}% · ${carbon.cells} category-years` },
+  { label: 'Twelve speeds against eleven or fewer', value: `${gears.median.toFixed(1)}% · ${gears.cells} category-years` },
+  { label: 'Hydraulic disc against rim brakes', value: `${disc.median.toFixed(1)}% · ${disc.cells} category-years` },
+  { label: 'Electronic groupset against mechanical', value: `${electronic.median.toFixed(1)}% · ${electronic.cells} category-years` },
+  { label: '700c wheels against 650b', value: `${wheels.median.toFixed(1)}% · ${wheels.cells} category-years` },
+  { label: 'Model-years in at least one comparison', value: N.toLocaleString('en-GB') },
+  { label: 'Category-year cells across the five pairs', value: totalCells.toLocaleString('en-GB') },
+  { label: 'Carbon bikes / aluminium bikes compared', value: `${carbon.hasModels.toLocaleString('en-GB')} / ${carbon.baseModels.toLocaleString('en-GB')}` },
+  { label: 'Hydraulic disc bikes / rim brake bikes', value: `${disc.hasModels.toLocaleString('en-GB')} / ${disc.baseModels.toLocaleString('en-GB')}` },
+  { label: 'Widest middle half', value: `hydraulic disc, ${disc.p25.toFixed(0)}–${disc.p75.toFixed(0)}%` },
+];
+---
+
+<Base
+  title="What each bike feature adds to the list price"
+  description="Bike Book catalogue, 2010-2026: inside the same category and year, a carbon bike lists at 345% of an aluminium one, a 700c bike at 110% of a 650b one."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-048 · Machine</p>
+      <h1>In the same category and year, a carbon bike lists at almost three and a half times an aluminium one.</h1>
+      <p class="lede">
+        {N.toLocaleString('en-GB')} complete pedal-bike model-years, 2010–2026, compared inside a
+        category and a model year. A ratio of 100 means the two sides list at the same price. Carbon
+        against aluminium is {carbon.median.toFixed(0)}; twelve speeds against eleven or fewer is
+        {gears.median.toFixed(0)}; hydraulic disc against rim is {disc.median.toFixed(0)}. The wheel
+        pair is the only close one: 700c lists at {wheels.median.toFixed(0)} against 650b.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-048"
+      data-dt="DT-056"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={N}
+      kicker={`${N.toLocaleString('en-GB')} model-years · ${totalCells} category-year cells · 5 pairs`}
+      title="What a feature marks, inside one category and one year"
+      source="Bike Book (bikeindex/bikebook), complete pedal-bike model files"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={N}
+      method={`Every Bike Book model with type bike, propulsion exactly foot-pedal and model_configuration complete is read. A model-year enters with a USD list price from 2010 to 2026, between 100 and 30,000 dollars after cents are divided by 100. A cell is one category (road, gravel, mountain, city, BMX, track) and one model year. A feature is counted only when both sides of the cell hold at least five models. The ratio is the median price of the "has" side divided by the median price of the base side, times 100. The row takes the median ratio across its cells, with the 25th and 75th percentile. The table is data/derived/bike-price-gap.csv.`}
+      dataDate="2026-12-11"
+      caveat={`<b>This is not the price of a feature.</b> A carbon bike usually also has a better groupset, wheels and finishing kit, and a hydraulic-disc bike is usually a newer model. The chart compares the bikes that carry a feature with the bikes that do not, inside one category and year; it does not hold the rest of the build fixed. List prices only, USD only, no discount, tax or exchange rate. E-bikes and framesets are excluded, and 2026 is a partial year. The wide disc interval shows that a few cells are extreme.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Median list-price ratio inside a category and year. Carbon frame ${carbon.median} percent, twelve speeds ${gears.median} percent, hydraulic disc ${disc.median} percent, electronic groupset ${electronic.median} percent, 700c wheels ${wheels.median} percent; 100 is parity.`}
+      >
+        {TICKS.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top - 14} y2={top + rows.length * rowH - 18} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={top + rows.length * rowH + 12} text-anchor="middle">{t}%</text>
+          </g>
+        ))}
+        <line x1={x(100)} x2={x(100)} y1={top - 14} y2={top + rows.length * rowH - 18} stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" />
+        <text class="annotation-muted" x={x(100)} y={top - 26} text-anchor="middle">parity</text>
+
+        {rows.map((r, i) => {
+          const y = top + i * rowH;
+          const mid = y + rowH / 2 - 6;
+          return (
+            <g>
+              <title>{`${r.feature}: ${r.has} against ${r.base} · median ${r.median}% · middle half ${r.p25}–${r.p75}% · ${r.cells} category-years`}</title>
+              <text class="annotation" x={labelW} y={mid + 5} text-anchor="end">{r.feature}</text>
+              <text class="annotation-muted" x={labelW} y={mid + 23} text-anchor="end">{r.has} vs {r.base}</text>
+              <line x1={x(r.p25)} x2={x(r.p75)} y1={mid} y2={mid} stroke="var(--accent)" stroke-width="10" stroke-linecap="round" opacity="0.24" />
+              <circle cx={x(r.median)} cy={mid} r="6" fill="var(--accent)" />
+              <text class="mono" x={plotRight + 12} y={mid + 4} style="font-size:13px;fill:var(--ink)">{r.median.toFixed(1)}%</text>
+              <text class="annotation-muted" x={plotRight + 12} y={mid + 20}>{r.cells} cells</text>
+            </g>
+          );
+        })}
+
+        <text class="axis-title" x={(plotLeft + plotRight) / 2} y={H - 34} text-anchor="middle">
+          Median list-price ratio, base = 100, log scale
+        </text>
+        <text class="axis-title" x={16} y={top + (rows.length * rowH) / 2} text-anchor="middle" transform={`rotate(-90 16 ${top + (rows.length * rowH) / 2})`}>
+          Feature compared
+        </text>
+        <text class="annotation-muted" x={plotLeft} y={H - 10}>
+          Bar: 25th to 75th percentile across cells. Dot: median. A ratio above 100 means the feature marks a dearer bike.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A label carries more than one part</h2>
+      </div>
+      <div class="prose">
+        <h3>Carbon is the clearest tier marker</h3>
+        <p>
+          Inside the same category and year, a carbon bike lists at {carbon.median.toFixed(0)}% of an
+          aluminium one, on {carbon.hasModels.toLocaleString('en-GB')} carbon and
+          {carbon.baseModels.toLocaleString('en-GB')} aluminium model-years. That is a tier gap, not
+          a frame price: the carbon model almost always brings a better groupset and wheels.
+        </p>
+        <h3>Gears and motors mark the same ladder</h3>
+        <p>
+          Twelve speeds list at {gears.median.toFixed(0)}% of eleven or fewer, and an electronic
+          groupset at {electronic.median.toFixed(0)}% of a mechanical one. These three markers move
+          together because they describe the same kind of bike, not because each part is sold on its
+          own.
+        </p>
+        <h3>The wheel size is not a price ladder</h3>
+        <p>
+          700c lists at {wheels.median.toFixed(0)}% of 650b, with a middle half from
+          {wheels.p25.toFixed(0)}% to {wheels.p75.toFixed(0)}%. The small wheel is not a cheaper
+          version of the same bike; it is a different design, used for smaller frames and wider tyres.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          It cannot say what a feature costs to add, because the rest of the build moves with it.
+          A fair test would hold the frame, the model group and the year fixed. The wide disc interval
+          ({disc.p25.toFixed(0)}–{disc.p75.toFixed(0)}%) shows that the size of the gap depends on the
+          cell, and a few cells rest on small groups.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/groupset-price/">What a groupset costs →</a>
+    </div>
+  </div>
+</Base>

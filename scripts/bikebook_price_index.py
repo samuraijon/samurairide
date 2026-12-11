@@ -41,7 +41,7 @@ OUT = ROOT / "data" / "derived" / "bike-price-index.csv"
 RAW = Path(
     sys.argv[1]
     if len(sys.argv) > 1
-    else "/tmp/bikebook-src/repo/vehicle_models"
+    else str(ROOT / "data/raw/bikebook/vehicle_models")
 )
 LICENCE = "CC BY-SA 4.0 (Bike Book)"
 FIRST_YEAR, LAST_YEAR = 2010, 2026

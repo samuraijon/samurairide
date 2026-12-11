@@ -1,9 +1,16 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 50. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 51. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
+
+- **Bike Book on disk.** The full checkout is mirrored at `data/raw/bikebook/vehicle_models`
+  (701 MB, 80,413 files, gitignored) and registered as `DS-007`; every Bike Book script now reads
+  the mirror by default, so no table depends on `/tmp` any more.
+- **Feature price gap.** CH-048 (DT-056) compares five features with their base inside a category
+  and year: carbon 345%, 12-speed 329%, disc 289%, electronic 284%, 700c 110%. 220 cells over
+  23,419 model-years; a catalogue contrast, not a causal effect.
 
 - **Bike Book, second pass.** CH-046 is a chained same-model price index (DT-054): 761 groups,
   4,828 group-years, 127.2 in 2025 against 100 in 2010, with +6.38% in 2021 and +9.76% in 2022.

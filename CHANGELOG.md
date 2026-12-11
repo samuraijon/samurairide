@@ -2,6 +2,19 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 51 — 2026-12-11
+
+**The price of a feature, and the catalogue on disk.** `DT-056` / `CH-048` compares five features
+with their base inside the same category and model year, over 220 cells and 23,419 model-years. A
+carbon frame sits at 345% of an aluminium one (57 cells), 12-speed at 329% of 11 or fewer (28),
+hydraulic disc at 289% of rim (63), an electronic groupset at 284% of mechanical (37) and 700c at
+110% of 650b (35). The page calls this a catalogue contrast: the feature travels with a better
+spec, so the ratio is a tier, not a part price.
+
+The full Bike Book checkout is now mirrored at `data/raw/bikebook/vehicle_models` (701 MB, 80,413
+files, gitignored, registered as `DS-007`). Every `scripts/bikebook_*.py` default now reads the
+mirror instead of `/tmp`, so the seven tables can be rebuilt after the temporary copy is gone.
+
 ## rev 50 — 2026-12-11
 
 **One model's price, and the e-bike's rise.** Two more charts from the full Bike Book catalogue.

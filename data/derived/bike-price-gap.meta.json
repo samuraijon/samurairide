@@ -1,0 +1,31 @@
+{
+  "id": "DT-056",
+  "path": "data/derived/bike-price-gap.csv",
+  "recipe": "scripts/bikebook_price_gap.py",
+  "inputs": [
+    {
+      "id": "SRC-023",
+      "path": "https://github.com/bikeindex/bikebook"
+    }
+  ],
+  "output_sha256": "fec70992bbc4b42885ae6445ba2465f1fbee8e01bc1a8d922d91e6df59948731",
+  "rows": 5,
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "generated": "2026-12-11",
+  "rules": [
+    "type=bike, propulsion exactly ['foot-pedal'], model_configuration='complete'",
+    "USD list price only, 2010-2026, 100-30000 after cents / 100",
+    "a cell is one category and one model year; each side needs 5 or more models",
+    "ratio = median(has) / median(base) * 100 inside the cell",
+    "the feature row is the median ratio across its cells, with p25 and p75",
+    "a model with both 622 and 584 wheels is left out of the wheel pair",
+    "e-bikes, framesets and non-USD prices are excluded"
+  ],
+  "coverage": {
+    "files": 80413,
+    "priced_model_years": 23643,
+    "model_years_in_a_cell": 23419,
+    "features": 5,
+    "cells": 220
+  }
+}

@@ -31,7 +31,7 @@ DERIVED = ROOT / "data" / "derived"
 RAW = Path(
     sys.argv[1]
     if len(sys.argv) > 1
-    else "/tmp/bikebook-src/bikebook-main/vehicle_models"
+    else str(ROOT / "data/raw/bikebook/vehicle_models")
 )
 
 # Bike Book's activity names, grouped so a chart can say what it compares.

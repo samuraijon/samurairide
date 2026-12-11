@@ -1538,6 +1538,49 @@ export const chartStudies: Record<string, ChartStudy> = {
       'One in three bicycle models listed in 2025 was an e-bike, but the change is concentrated in city bikes; road, BMX and track remain pedal-driven.',
   },
 
+  '/charts/price-gap/': {
+    background:
+      'A bike price rises with many parts at once. Comparing a carbon bike with an aluminium one across the whole catalogue would mix the frame with the groupset, the wheels and the year. Holding the category and the year fixed removes part of that mix.',
+    priorArt:
+      'CH-030 prices bikes by year and category; CH-043 prices groupset series; CH-046 follows one model over time. None of them compares one feature with its base inside the same category and year.',
+    gap:
+      'A shopper is told that carbon costs more but not how much more, like for like. A single model pair cannot answer it, and a whole-catalogue average is confounded by spec.',
+    problem:
+      'The feature is not sold alone. A carbon bike usually also carries a better groupset and dearer wheels, so the gap measures a tier as much as a material. The page must say so and must not call the ratio a feature price.',
+    aim:
+      'Measure the median price ratio of five features against their base inside a category and model year, and state the cell count and the spread.',
+    objectives: [
+      'Keep complete pedal bikes with a USD list price from 2010 to 2026 and a mapped category.',
+      'Split each category-year cell into has and base for five feature pairs.',
+      'Keep a cell only with at least 5 models on each side.',
+      'Take the median price ratio inside each cell, then the median and quartiles across cells.',
+      'State that this is a catalogue contrast, not a causal effect.',
+    ],
+    hypothesis:
+      'If a feature marks a tier rather than a part, the carbon, 12-speed and disc gaps should all be large and similar, and the wheel-size gap should be small.',
+    axes:
+      'Vertical: five features. Horizontal: price ratio of the feature against its base, in percent on a log scale from 80 to 1,000, where 100 means no difference. Bar = 25th to 75th percentile; line = median.',
+    derivation:
+      'Every Bike Book model with type bike, propulsion exactly foot-pedal and model_configuration complete is read. A model-year enters with a USD list price from 2010 to 2026 between $100 and $30,000 and a mapped category. For each feature, each category-year cell is split into has and base; a cell stays only with 5 or more models on each side. The ratio is the cell median of the has side divided by the cell median of the base side, times 100. The feature row is the median ratio across its cells with p25 and p75. The table is data/derived/bike-price-gap.csv.',
+    limits:
+      'A catalogue contrast, not a causal effect: the feature travels with other parts, so a carbon bike is usually also better equipped. A cell median rests on at least 5 models a side, and the disc interval is wide (p25 213%, p75 917%). USD list prices only, no discounts or exchange rates. E-bikes, framesets and non-USD prices are excluded. 2026 is partial.',
+    results: [
+      'Carbon frame against aluminium: 345.5% (p25–p75 281.6–420.6) over 57 cells.',
+      'Twelve speeds against eleven or fewer: 328.7% (252.2–721.8) over 28 cells.',
+      'Hydraulic disc against rim: 288.5% (213.0–916.9) over 63 cells.',
+      'Electronic groupset against mechanical: 284.4% (245.0–315.0) over 37 cells.',
+      '700c against 650b: 110.2% (90.5–166.7) over 35 cells.',
+    ],
+    discussion: [
+      'The first four gaps are large and close together, which fits a tier rather than four independent parts.',
+      'The wheel-size gap is small, so 650b is not a cheaper class of bike in this catalogue.',
+      'The wide disc interval says the disc label covers very different bikes, from cheap city models to race machines.',
+      'Without spec controls, no part of the gap can be assigned to the feature alone.',
+    ],
+    conclusion:
+      'Inside the same category and year, a carbon, 12-speed, disc or electronic bike costs about three times its base; a 650b bike costs about the same as a 700c one. The feature marks a tier, not a price.',
+  },
+
   '/charts/cycle-junction-vehicle/': {
     background:
       'Two questions about a hurt cyclist are usually asked apart: where the collision happened, and what it happened with. STATS19 codes both for the same casualty, so the pair can be counted together.',
