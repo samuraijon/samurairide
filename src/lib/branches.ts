@@ -636,6 +636,11 @@ export const branches: Branch[] = [
         note: 'Fourteen lines from article 30 of the RCS roadbook, summing to the printed €250,000: final general classification 40%, stage arrivals 32%. No separate union tax line is printed.',
       },
       {
+        id: 'DT-077',
+        name: 'Giro d’Italia Women 2024 prize money by category',
+        note: 'Fourteen lines from article 28 of the 2024 RCS roadbook, summing to the printed €250,000: final general classification 40%, stage arrivals 32%. The same fourteen amounts as 2025, to the euro.',
+      },
+      {
         id: 'DT-076',
         name: 'Women’s prize share, 2024–2025',
         note: 'Four ASO regulations for 2024 and DT-074 for 2025: the Tour Femmes share rose from 10.73% to 11.25% and the Vuelta Femenina fell from 12.27% to 11.74%. The funds moved with the stage count; the share moved by half a point.',
@@ -656,10 +661,10 @@ export const branches: Branch[] = [
     gaps: [
       'Manufacturing and trade are now both held (DT-041, DT-067, DT-068), but retail prices and sales volumes are not: a trade balance is not a market, and NACE 30.92 includes invalid carriages.',
       'The trade figures are a small UN Comtrade extract, cited as official facts; the raw records are not published, so a reader cannot re-tally them without a Comtrade account.',
-      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. The series runs 2014–2025, with the Giro at 2014 and 2025 only. All three women’s funds are held for 2025 and charted against the men’s: Tour 11.3%, Giro 15.3%, Vuelta 11.7%. The Tour and Vuelta are also held for 2024, and their share moved by half a point. The Giro Women has one year only, because no 2024 copy is citable from an organiser host.',
+      'One team-year is held; E4 team budgets needs an NBB XBRL parser and a per-season legal-entity map before any cross-team comparison. All three 2025 prize regulations are held as PDFs and all three are charted, each split into its core fund and its separately published special pot, so the pots are comparable. The series runs 2014–2025, with the Giro at 2014 and 2025 only. All three women’s funds are held for 2025 and charted against the men’s: Tour 11.3%, Giro 15.3%, Vuelta 11.7%. The Tour and Vuelta are also held for 2024, and their share moved by half a point. The Giro Women is held for 2024 as well, and it prints the same fourteen lines and the same €250,000 as 2025, so its fund did not move. Its share still has one year, because no 2024 men’s Giro regulation was found.',
     ],
     nextStep:
-      'Find the Giro 2019 and 2021 regulations on an official RCS host, and a 2024 Giro Women roadbook on an RCS host, so the men’s series fills its two missing years and the women’s series covers all three races.',
+      'Find the men’s Giro regulations for 2019, 2021 and 2024 on an RCS host or its CDN, so the men’s series fills three missing years and the women’s Giro can enter the share series. The RCS roadbook CDN held the 2021 and 2024 men’s Garibaldi, but a Garibaldi prints no prize article; it is the separate Regolamento that does.',
   },
 ];
 

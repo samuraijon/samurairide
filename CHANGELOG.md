@@ -2,6 +2,23 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 63 — 2026-12-11
+
+**The Giro Women 2024, from the organiser's CDN.** RCS serves the 2024 *I Quadri
+della Corsa* on `d3g42de5vbfx19.cloudfront.net`, the same roadbook host and
+folder as the 2021 and 2024 men's Garibaldi. The downloaded copy is byte-identical
+to the file held here, so `SRC-041`/`DS-018` now cite it.
+
+`DT-077` rereads article 28: fourteen lines, a printed total of €250,000, and the
+same fourteen amounts as the 2025 table in DT-075, to the euro. The recipe stops
+if any line differs, so "unchanged" is a checked fact. `CH-066` cites the new
+table and says so on the page.
+
+What the search did not find: the men's Giro regulations for 2019, 2021 and 2024.
+The roadbook CDN has the Garibaldi for 2021 and 2024, and a Garibaldi prints the
+route, not the prize article; the 2021 Garibaldi is also a scan with no text
+layer. The Giro share therefore stays at 2025 only, and the branch says why.
+
 ## rev 62 — 2026-12-11
 
 **A second year for the women's share.** ASO hosts the 2024 Tour, Tour Femmes,

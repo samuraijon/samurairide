@@ -1,9 +1,17 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 62. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 63. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
+
+- **The Giro Women 2024, from the RCS CDN.** The 2024 *I Quadri della Corsa* sits on
+  `d3g42de5vbfx19.cloudfront.net`, the roadbook CDN that also serves the 2021 and 2024 men's
+  Garibaldi. The copy is byte-identical to the file held here. Article 28 prints fourteen lines
+  and the printed total of €250,000; DT-077 rereads them and stops unless they equal the 2025
+  lines in DT-075. They do, to the euro, so the RCS race did not change its fund. CH-066 now
+  cites the 2024 table; the Giro share stays at one year because no 2024 men's Giro regulation
+  was found.
 
 - **Two years of the women's share.** ASO hosts the 2024 Tour, Tour Femmes, Vuelta and Vuelta
   Femenina regulations. DT-076 checks each printed total and CH-067 draws the share: Tour Femmes

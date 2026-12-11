@@ -36,8 +36,35 @@ calendar, not a new policy.
 | Vuelta, women | €17,172 | €18,717 |
 | Vuelta, men | €53,322 | €53,132 |
 
+## The Giro Women, both years
+
+The 2024 Giro d'Italia Women roadbook is now held and citable: RCS hosts it on
+its roadbook CDN, the same host that serves the 2021 and 2024 men's Garibaldi.
+Article 28 prints fourteen prize lines and a summary total of €250,000. DT-077
+reads them in order and stops unless they sum to the printed total.
+
+| Giro Women | 2024 | 2025 |
+|---|---:|---:|
+| Stage arrivals (8 × 10,000) | €80,000 | €80,000 |
+| Final general classification | €100,000 | €100,000 |
+| Two daily jerseys (GC, points) | €6,000 | €6,000 |
+| Final classifications (points, K, young, teams) | €40,000 | €40,000 |
+| Intermediates (daily and final) | €10,250 | €10,250 |
+| Combativity (daily and final) | €10,000 | €10,000 |
+| **Total** | **€250,000** | **€250,000** |
+
+Every one of the fourteen amounts is identical, so the RCS race did not change
+its fund between the two years. Its two totals form no share here, because the
+2024 men's Giro regulation was not found: the roadbook CDN carries the Garibaldi
+for 2021 and 2024, and a Garibaldi prints no prize article. The separate
+Regolamento does, and only the 2014, 2025 and 2026 copies have been found.
+
+The 2025 Giro share is drawn in CH-066: €250,000 against the men's €1,636,460,
+or 15.3%.
+
 ## Limits
 
-Two races, two years, before tax and team shares. The Giro Women is absent: only
-its 2025 edition has a file this project can cite from an organiser host. A
-longer trend needs the 2019–2023 regulations of both races.
+Two races for the share, two years, before tax and team shares. The Giro Women
+is held for both years but stays out of the share series: its 2024 men's fund is
+missing, so the chart would compare a 2024 women's fund with a 2025 men's fund.
+A longer trend needs the 2019–2023 regulations of all three races.

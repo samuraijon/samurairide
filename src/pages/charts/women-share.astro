@@ -60,6 +60,7 @@ const values = [
   { label: 'Tour de France Femmes', value: `${eur(tour.women)} · ${tour.share.toFixed(1)}% of the men’s ${mil(tour.men)}` },
   { label: 'Giro d’Italia Women', value: `${eur(giro.women)} · ${giro.share.toFixed(1)}% of the men’s ${mil(giro.men)}` },
   { label: 'La Vuelta Femenina', value: `${eur(vuelta.women)} · ${vuelta.share.toFixed(1)}% of the men’s ${mil(vuelta.men)}` },
+  { label: 'Giro d’Italia Women, 2024', value: `€250,000 · the same fourteen lines as 2025` },
   { label: 'Women’s share, range', value: `11.3% – 15.3% across the three races` },
   { label: 'Per racing day, women', value: `${eur(tour.womenPerDay)} (Tour) · ${eur(giro.womenPerDay)} (Giro) · ${eur(vuelta.womenPerDay)} (Vuelta)` },
   { label: 'Per racing day, men', value: `${eur(tour.menPerDay)} (Tour) · ${eur(giro.menPerDay)} (Giro) · ${eur(vuelta.menPerDay)} (Vuelta)` },
@@ -87,8 +88,8 @@ const values = [
   <div class="wrap">
     <ChartFrame
       data-chart="CH-066"
-      data-dt="DT-074"
-      data-source-id="SRC-038;SRC-039"
+      data-dt="DT-074;DT-077"
+      data-source-id="SRC-038;SRC-039;SRC-041"
       data-licence="ASO and RCS copyright; official facts"
       data-n={all.length}
       kicker={`3 races · 2025 · 2 organisers · 6 regulations`}
@@ -97,9 +98,9 @@ const values = [
       sourceUrl="https://www.giroditaliawomen.it/wp-content/uploads/2025/06/u7B5PLo0WAhTmn1XiJDG_300625-020820.pdf"
       licence="ASO and RCS copyright; figures cited, PDFs not republished"
       n={all.length}
-      method="Three rows, one per race. Men's totals come from DT-071, read from the 2025 Tour, Giro and Vuelta regulations. Women's Tour total comes from DT-073, which checks its seven lines and the 1.82% tax. Giro Women total comes from DT-075, which checks fourteen article-30 lines against the printed 250,000. Vuelta Femenina total is rebuilt in this recipe from 7 stage columns at 6,360 and nine classification columns (71,000 general, 4,500 points, 4,500 mountain, 4,500 teams, 500 young, 500 Spanish, 500 combative, 500 Cima), and must equal the printed TOTAL FINAL of 131,020. The recipe stops on any mismatch. The derived table is data/derived/women-share.csv."
+      method="Three rows, one per race. Men's totals come from DT-071, read from the 2025 Tour, Giro and Vuelta regulations. Women's Tour total comes from DT-073, which checks its seven lines and the 1.82% tax. Giro Women total comes from DT-075, which checks fourteen article-30 lines against the printed 250,000. Vuelta Femenina total is rebuilt in this recipe from 7 stage columns at 6,360 and nine classification columns (71,000 general, 4,500 points, 4,500 mountain, 4,500 teams, 500 young, 500 Spanish, 500 combative, 500 Cima), and must equal the printed TOTAL FINAL of 131,020. The recipe stops on any mismatch. The derived table is data/derived/women-share.csv. The 2024 Giro Women fund comes from DT-077: article 28 of the 2024 roadbook prints the same fourteen amounts and the same printed total of 250,000, and the recipe stops unless every line matches the 2025 table."
       dataDate="2026-12-11"
-      caveat={`<b>A share, not a rate.</b> The women’s races are shorter: nine days for the Tour, eight for the Giro, seven for the Vuelta, against 21 for the men. Per racing day the gap narrows to about a quarter to two-fifths, but it does not close. Figures are before tax and team shares. The Giro Women prints one total, with no separate union tax line; the ASO races print a tax line.`}
+      caveat={`<b>A share, not a rate.</b> The women’s races are shorter: nine days for the Tour, eight for the Giro, seven for the Vuelta, against 21 for the men. Per racing day the gap narrows to about a quarter to two-fifths, but it does not close. Figures are before tax and team shares. The Giro Women prints one total, with no separate union tax line; the ASO races print a tax line. The 2024 Giro Women roadbook prints the same fourteen amounts and the same €250,000, so the RCS race did not change its fund between the two years.`}
       values={values}
     >
       <svg
@@ -181,9 +182,11 @@ const values = [
         </p>
         <h3>What the table cannot say</h3>
         <p>
-          It cannot say what a rider keeps: teams share prizes and tax applies. It cannot show a
-          trend, because only the 2025 editions are read. And the Giro Women fund is a single
-          printed total, so this chart cannot split it by category.
+          It cannot say what a rider keeps: teams share prizes and tax applies. It shows one year
+          for each race, so it cannot show a trend. And it draws the funds, not their internal
+          splits; those sit in DT-073, DT-075 and DT-077. The Giro Women printed the same fourteen
+          lines and the same total in 2024, so its fund did not move between the two years. The
+          men's Giro 2024 fund is not held, so no 2024 ratio can be formed.
         </p>
       </div>
     </div>

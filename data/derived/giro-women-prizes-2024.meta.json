@@ -1,0 +1,32 @@
+{
+  "id": "DT-077",
+  "path": "data/derived/giro-women-prizes-2024.csv",
+  "recipe": "scripts/giro_women_2024.py",
+  "inputs": [
+    {
+      "id": "DS-018",
+      "path": "data/raw/regulations/giro-women24-quadri.pdf"
+    },
+    {
+      "id": "DT-075",
+      "path": "data/derived/giro-women-prizes.csv"
+    }
+  ],
+  "output_sha256": "9f2ea466c9e5785610c02f5bcb93be0183a37424b5bc44746a07415910d4e91c",
+  "rows": 14,
+  "licence": "RCS copyright; official facts (figures cited, PDF not republished)",
+  "generated": "2026-12-11",
+  "rules": [
+    "fourteen prize lines from article 28 of the 2024 RCS roadbook",
+    "the lines must match the printed amounts in order and sum to the printed 250,000, or the recipe stops",
+    "the fourteen amounts must equal the 2025 lines in DT-075, or the recipe stops"
+  ],
+  "coverage": {
+    "edition": "Giro d'Italia Women 2024, 8 stages",
+    "summary_page": 151,
+    "total_eur": 250000,
+    "sha256": "8881027464e6e48cf8d09f83b49f61175dd271e5a04fd1f21da8f28b69bbf5e7",
+    "identical_to_2025": true,
+    "note": "No separate union tax line is printed; the fund is the total the organiser states."
+  }
+}
