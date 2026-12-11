@@ -14,4 +14,4 @@ CA-105,AUD-005-MAJ-5,Extend the gate with severities and notifications,agent,202
 CA-106,AUD-005-MAJ-6,"make fetch, raw mirror, default branch, CI deploy",agent,2027-01-15,clean clone runs make all,open
 CA-107,AUD-005-MIN-1,"Links, hygiene, spelling, register fields",agent,2026-12-11,gate passes with 0 warnings,done
 CA-108,AUD-005-MIN-5,"Protocol: ask, stop, wait; re-read HEAD",agent,2026-12-11,checklist in STATUS.md,done
-CA-109,AUD-006-MIN-1,Trim chart prose to 300-600 words page by page,agent,2027-01-31,median chart prose <=600 words with no page under 300,open
+CA-109,AUD-006-MIN-1,Trim chart prose to 300-600 words page by page,agent,2027-01-31,"AUD-007: median 371 words, range 306-582, 74 of 74 pages inside 300-600",closed

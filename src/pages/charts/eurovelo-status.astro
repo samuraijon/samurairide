@@ -134,4 +134,30 @@ const F = res.figures;
       </svg>
     </ChartFrame>
   </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Read the bars, not the headline</h2>
+      </div>
+      <div class="prose">
+        <h3>A weighted average hides the spread</h3>
+        <p>
+          The 60% figure is length-weighted, so a long route near completion counts for more than a
+          short one at zero. {fully.length} routes sit above 75% and carry
+          {fully.reduce((sum, r) => sum + r.km, 0).toLocaleString('en-GB')} km of the
+          {totalKm.toLocaleString('en-GB')} km in the table; {low.length} sit under half. A rider
+          plans on the ranked bars, because a route at 40% can still be continuous where it is used.
+        </p>
+        <h3>Developed is not finished</h3>
+        <p>
+          The report's categories mix surface, traffic and signing, so a high share does not promise
+          a quiet road, and two routes leave part of their length unclassified. The bars show each
+          route's own developed share, not the network average, because a rider chooses one route at
+          a time and the average says nothing about the one in front of them.
+        </p>
+      </div>
+    </div>
+  </section>
 </Base>

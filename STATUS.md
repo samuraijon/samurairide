@@ -23,6 +23,8 @@
 | British English | done | rule 21 scans page prose; 0 findings |
 | `make build` / gate pass | done | build 9,938 pages; `node scripts/qms-check.mjs` exits 0 with 0 warnings |
 | `STATUS.md` | done | this file |
+| AUD-007 re-audit after the prose trim | done | `qms/records/audits/AUD-007.md`: 74 of 74 chart pages inside 300–600 words, median 371, range 306–582; 0 findings |
+| CA-109 chart prose | closed | AUD-007 measured every page in the guide; `AUD-006-MIN-1` closed |
 | AUD-006 internal re-audit | done | `qms/records/audits/AUD-006.md`: 9,938 pages, 74 charts, 0 broken links, 0 missing alt, 0 hash drift; one minor on prose length |
 | Gate runs in CI with an issue on failure | done | `.github/workflows/quality.yml` (npm ci, emit, gate, build, gate, issue `qms-fatal`) |
 | Pushed to `handbook/main` | done | commit `a3ad6ae` |

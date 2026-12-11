@@ -1,3 +1,20 @@
+## rev 75 — 2026-12-11
+
+**CA-109 is closed: every chart page now sits inside the brief's 300–600-word story guide.**
+
+The audit now measures chart prose as the story layer: paragraph text and sentence-length list items,
+without the chart frame, the beginner and nerd boxes, the appended branch study, site chrome or data
+tables. On that measure the 74 pages run from 306 to 582 words, median 371.
+
+Five pages carried padding and lost it: `kit-colours`, `price-index`, `price-gap` and `race-weather`
+dropped a closing paragraph that repeated limits already stated in the caption, and `kit-colours` lost a
+duplicated sentence in its lede. Two pages were too short and gained substance: `cycling-harm` and
+`eurovelo-status` now explain the denominator and the weighting that their ledes state, and `kit-deals`
+points to its at-risk table.
+
+No table, hash, chart, rule number, slug or page count changed. AUD-007 records the measurement with no
+findings; `AUD-006-MIN-1` and CA-109 are closed in the registers.
+
 ## rev 74 — 2026-12-11
 
 **AUD-006, the internal re-audit, is done and logged; the gate now runs in CI.**

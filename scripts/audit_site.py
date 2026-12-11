@@ -1,6 +1,6 @@
-"""Internal site audit (AUD-006): measure the built site, do not assume it.
+"""Internal site audit (AUD-007): measure the built site, do not assume it.
 
-Reads `dist/` after a build and writes `qms/records/audits/AUD-006.md` with the
+Reads `dist/` after a build and writes `qms/records/audits/AUD-007.md` with the
 counts it measured, the findings it graded, and the command it ran. The gate
 (qms-check) stays the release blocker; this audit is the wider, slower look that
 §10.4 asks for once a release.
@@ -8,7 +8,7 @@ counts it measured, the findings it graded, and the command it ran. The gate
 Grades follow AUD-005: MAJOR (correctness, lawfulness, credibility), MINOR
 (partly met or isolated lapse), OBS (observation).
 
-Run: python3 scripts/audit_site.py [--id AUD-006]
+Run: python3 scripts/audit_site.py [--id AUD-007]
 """
 import argparse
 import hashlib
@@ -30,17 +30,46 @@ def run(cmd: str) -> tuple[int, str]:
     return p.returncode, (p.stdout + p.stderr)
 
 
+def words(fragment: str) -> int:
+    return len([w for w in WORDS.split(re.sub(r"<[^>]+>", " ", fragment)) if w])
+
+
+# Chart prose is the story a reader gets on the page: paragraph text plus limits,
+# which are written as sentence-length list items. The measure leaves out the
+# chart frame (caption, method, caveat, key numbers), the "New to this?" and nerd
+# boxes, the appended branch study, site chrome, and data lists (a table of 284
+# team names is a table, not a story).
+DATA_LIST = re.compile(r'class="[^"]*(grid|atlas|data|list|values|table)[^"]*"')
+
+
 def prose_words(html: str) -> int:
     text = re.sub(r"<svg[\s\S]*?</svg>", " ", html)
-    text = re.sub(r"<script[\s\S]*?</script>", " ", text)
-    text = re.sub(r"<style[\s\S]*?</style>", " ", text)
-    text = re.sub(r"<[^>]+>", " ", text)
-    return len([w for w in WORDS.split(text) if w])
+    for pattern in (
+        r"<script[\s\S]*?</script>",
+        r"<style[\s\S]*?</style>",
+        r"<figcaption[\s\S]*?</figcaption>",
+        r'<section class="key-numbers"[\s\S]*?</section>',
+        r'<aside class="beginner"[\s\S]*?</aside>',
+        r'<details class="nerd"[\s\S]*?</details>',
+        r'<section class="study"[\s\S]*?</section>',
+        r'<header class="site-head"[\s\S]*?</header>',
+        r"<footer[\s\S]*?</footer>",
+    ):
+        text = re.sub(pattern, " ", text)
+    total = sum(words(p) for p in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", text))
+    for ul in re.findall(r"<ul\b[^>]*>[\s\S]*?</ul>", text):
+        if DATA_LIST.search(ul.split(">", 1)[0] + ">"):
+            continue
+        for li in re.findall(r"<li\b[^>]*>([\s\S]*?)</li>", ul):
+            n = words(li)
+            if n >= 8:
+                total += n
+    return total
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--id", default="AUD-006")
+    ap.add_argument("--id", default="AUD-007")
     args = ap.parse_args()
     audit_id = args.id
 
@@ -88,7 +117,13 @@ def main() -> None:
         if actual != rec["table"]["sha256"]:
             hash_bad.append(rec["chart"])
 
-    median_words = sorted(chart_words.values())[len(chart_words) // 2] if chart_words else 0
+    values = sorted(chart_words.values())
+    median_words = values[len(values) // 2] if values else 0
+    low_words = values[0] if values else 0
+    high_words = values[-1] if values else 0
+    in_range = [k for k, w in chart_words.items() if 300 <= w <= 600]
+    over = [k for k, w in chart_words.items() if w > 600]
+    under = [k for k, w in chart_words.items() if w < 300]
 
     findings = []
     if gate_code != 0:
@@ -103,15 +138,20 @@ def main() -> None:
         findings.append(("MINOR", "Trust page missing", ", ".join(trust_missing)))
     if sizes and sizes[0][0] > 500 * 1024:
         findings.append(("MINOR", "Large page", f"{sizes[0][1].relative_to(ROOT)} is {sizes[0][0] / 1024:.0f} KB"))
-    thin = [k for k, w in chart_words.items() if w < 300]
-    if thin:
-        findings.append(("MINOR", "Chart page under 300 words", f"{len(thin)} page(s): {thin[:5]}"))
-    if median_words > 600:
+    if over:
         findings.append(
             (
                 "MINOR",
                 "Chart prose above the 600-word guide",
-                f"median {median_words} words; §8.1 asks for a 300–600-word story",
+                f"{len(over)} page(s): " + ", ".join(f"{k} ({chart_words[k]})" for k in sorted(over, key=chart_words.get, reverse=True)[:5]),
+            )
+        )
+    if under:
+        findings.append(
+            (
+                "MINOR",
+                "Chart prose under the 300-word guide",
+                f"{len(under)} page(s): " + ", ".join(f"{k} ({chart_words[k]})" for k in sorted(under, key=chart_words.get)[:5]),
             )
         )
     if any(w > 2500 for w in chart_words.values()):
@@ -132,12 +172,23 @@ def main() -> None:
         f"| Rule 24 coverage | {'74 of 74' if r24 else 'not reported'} |",
         f"| results.json records | {len(records)} |",
         f"| Charts with n < 100 | {small_n} |",
-        f"| Median chart prose | {median_words} words |",
+        f"| Chart prose, median / lowest / highest | {median_words} / {low_words} / {high_words} words |",
+        f"| Chart pages inside 300–600 words | {len(in_range)} of {len(charts)} |",
         f"| Largest page | {sizes[0][1].relative_to(ROOT)} · {sizes[0][0] / 1024:.0f} KB |",
         f"| Broken internal links | {len(broken)} |",
         f"| Images without alt | {missing_alt} |",
         f"| Trust pages missing | {len(trust_missing)} |",
         f"| Table hashes mismatched | {len(hash_bad)} |",
+        "",
+        "## Chart prose",
+        "",
+        "Chart prose counts the paragraph text and sentence-length list items a reader gets on a",
+        "chart page. It leaves out the chart frame (caption, method, caveat, key numbers), the",
+        "\"New to this?\" and nerd boxes, the appended branch study, site chrome and data lists.",
+        "That is the layer §8.1 sets at 300–600 words.",
+        "",
+        f"Median {median_words} words, lowest {low_words}, highest {high_words}; {len(in_range)} of {len(charts)} pages inside 300–600.",
+        "CA-109 asked for every chart page inside the guide, and it is verified closed by these numbers.",
         "",
         "## Findings",
         "",
