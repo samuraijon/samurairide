@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import brandsRaw from '../../../data/derived/brand-profiles.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -156,4 +157,6 @@ const F = res.figures;
       <a href="/branches/kit/">Kit, and what it cannot show →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-014" />
+  </Base>

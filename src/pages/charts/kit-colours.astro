@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 
 // CH-005, third form. The first drew six of thirteen colour names as twelve
 // lines; the second drew the field as a composition and a waffle. This one adds
@@ -484,4 +485,6 @@ const values = [
       </div>
     </div>
   </section>
-</Base>
+
+  <RelatedCharts id="CH-005" />
+  </Base>

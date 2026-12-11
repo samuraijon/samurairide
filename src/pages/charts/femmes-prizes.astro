@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/femmes-prizes.csv?raw';
 import meta from '../../../data/derived/femmes-prizes.meta.json';
 
@@ -172,4 +173,6 @@ const F = res.figures;
       <a href="/charts/tour-prizes/">How the men's Tour splits its €2.3 m →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-065" />
+  </Base>

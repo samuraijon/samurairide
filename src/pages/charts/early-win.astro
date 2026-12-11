@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/early-win.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -198,4 +199,6 @@ const values = [
       <a href="/charts/rider-survival/">How long does a pro career last? →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-054" />
+  </Base>

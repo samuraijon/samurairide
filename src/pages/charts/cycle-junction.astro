@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import junctionRaw from '../../../data/derived/cycling-junction.csv?raw';
 import { linear } from '../../lib/svg';
 
@@ -260,4 +261,6 @@ const values = rows.map((r) => ({
       <a href="/charts/cycle-speed/">Does the speed limit change the injury? →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-039" />
+  </Base>

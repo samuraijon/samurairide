@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import cellsRaw from '../../../data/derived/bike-geometry-all.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -255,4 +256,6 @@ const F = res.figures;
       <a href="/charts/bike-fit/">Stack and reach by category, road and gravel →</a>
     </div>
   </div>
+
+  <RelatedCharts id="CH-042" />
 </Base>

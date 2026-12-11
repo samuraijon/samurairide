@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/cycling-rural.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -208,7 +209,9 @@ const values = [
       <a href="/charts/cycle-speed/">Does a higher speed limit mean worse harm? →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-051" />
+  </Base>
 
 <style>
   .legend {

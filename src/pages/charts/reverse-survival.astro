@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/career-reverse.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -177,4 +178,6 @@ const F = res.figures;
       <a href="/charts/rider-survival/">How long does a road career last? →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-070" />
+  </Base>

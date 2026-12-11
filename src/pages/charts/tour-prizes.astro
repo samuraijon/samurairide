@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/tour-prizes.csv?raw';
 import meta from '../../../data/derived/tour-prizes.meta.json';
 
@@ -174,4 +175,6 @@ const F = res.figures;
       <a href="/charts/bike-trade/">Does Europe make its own bikes? →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-062" />
+  </Base>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import powerRaw from '../../../data/derived/rider-power.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -139,4 +140,6 @@ const F = res.figures;
       </svg>
     </ChartFrame>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-032" />
+  </Base>

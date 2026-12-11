@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import payload from '../../../data/derived/sportive-field.json';
 
 interface Ev {
@@ -190,4 +191,6 @@ const values = events.map((e) => ({
       fill: var(--ink);
     }
   </style>
-</Base>
+
+  <RelatedCharts id="CH-022" />
+  </Base>

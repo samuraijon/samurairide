@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 
 // CH-025, the wide kit record. The Kit Index holds 284 team-seasons from one
 // owner-built source; this page holds the Wikimedia census beside it: every
@@ -388,4 +389,6 @@ const values = familyCounts.map((f) => ({
     .atlas-empty { color: var(--muted); margin-top: 16px; }
     [hidden] { display: none !important; }
   </style>
-</Base>
+
+  <RelatedCharts id="CH-025" />
+  </Base>

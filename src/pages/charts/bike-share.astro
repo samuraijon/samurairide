@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/bike-share-launches.csv?raw';
 import meta from '../../../data/derived/bike-share-launches.meta.json';
 
@@ -193,4 +194,6 @@ const F = res.figures;
       <a href="/charts/">All the charts →</a>
     </div>
   </div>
+
+  <RelatedCharts id="CH-061" />
 </Base>

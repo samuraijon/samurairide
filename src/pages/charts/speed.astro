@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import { editions, linearFit, cleanName } from '../../lib/tour';
 import { linear, linePath } from '../../lib/svg';
 
@@ -159,4 +160,6 @@ const values = rows.map((r) => ({
       <a href="/charts/age/">How old a Tour winner is →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-001" />
+  </Base>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import payload from '../../../data/derived/race-weather.json';
 import { linear, linePath } from '../../lib/svg';
 
@@ -214,4 +215,6 @@ const F = res.figures;
       <a href="/charts/route-reuse/">Does a race reuse its route? →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-038" />
+  </Base>

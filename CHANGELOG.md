@@ -1,3 +1,23 @@
+## rev 78 — 2026-12-11
+
+**Phase 5 layout work is done: one chart layout, thumbnails, and race pages with a story.**
+
+Every chart page now ends the same way. The caption keeps the source, method and hash; the caveat sits
+in a labelled **Limits** block, and a **Related charts** block links three neighbouring register rows.
+`profile-taxonomy` was already in that order; the other 73 pages now match it, built with two shared
+components rather than per-page markup.
+
+`/charts/` cards carry a thumbnail drawn from each chart's own `results.json`: the range of the charted
+value with its median marked. Two charts record no numeric column, and their thumbnail says so instead
+of drawing a shape.
+
+Race pages gained "What this record covers" and "Limits", counted from the same deposit rows; 1,740 race
+pages now run 312–465 words. Edition pages gained "Where this edition sits" and "Limits"; 8,094 pages run
+398–482 words. `/races/all/` explains how the A–Z list is built.
+
+The internal audit now measures all of it: limits and related blocks per chart page, thumbnails on the
+index, and minimum words for race and edition pages. AUD-010: 0 findings.
+
 ## rev 77 — 2026-12-11
 
 **A changelog page now sits with the trust pages.**

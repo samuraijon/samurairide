@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/team-budgets.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -175,4 +176,6 @@ const values = [
       <a href="/charts/tour-prizes/">What races pay →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-074" />
+  </Base>

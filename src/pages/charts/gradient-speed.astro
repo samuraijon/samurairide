@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import payload from '../../../data/derived/gradient-speed.json';
 import { linear } from '../../lib/svg';
 
@@ -209,4 +210,6 @@ const F = res.figures;
       <a href="/charts/race-gradient/">One race, one gradient, one speed →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-017" />
+  </Base>

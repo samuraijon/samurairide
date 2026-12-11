@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import casRaw from '../../../data/derived/cycling-casualties.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -137,4 +138,6 @@ const values = rows.map((r) => ({
       </svg>
     </ChartFrame>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-034" />
+  </Base>

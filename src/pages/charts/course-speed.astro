@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import payload from '../../../data/derived/course-speed.json';
 
 interface Cell {
@@ -185,4 +186,6 @@ const F = res.figures;
       <a href="/charts/route-steepest/">What is the steepest kilometre on a race route? →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-010" />
+  </Base>

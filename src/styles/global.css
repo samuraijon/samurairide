@@ -555,3 +555,27 @@ details.more-values .value-list { margin-top: 12px; }
 .table td:nth-child(n + 2), .table th:nth-child(n + 2) { text-align: right; }
 .table.sportive td:last-child, .table.sportive th:last-child { text-align: left; padding-left: 18px; }
 .table.licence td:nth-child(n + 2), .table.licence th:nth-child(n + 2) { text-align: left; }
+
+/* Chart page tail: limits block and related charts (Phase 5 layout). */
+.limits {
+  margin: 18px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.limits-head {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.related-grid {
+  margin-top: 18px;
+}
+.thumb {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  margin: 10px 0 12px;
+}

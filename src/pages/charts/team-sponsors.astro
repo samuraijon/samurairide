@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import payload from '../../../data/derived/team-sponsors.json';
 
 interface Season {
@@ -152,4 +153,6 @@ const rise = last.mean - first.mean;
       <a href="/charts/sponsor-churn/">How often do sponsors join and leave? →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-019" />
+  </Base>

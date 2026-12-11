@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/route-profile-pcs.csv?raw';
 import meta from '../../../data/derived/taxonomy-summary.json';
 import res from '../../../analysis/profile-taxonomy/results.json';
@@ -278,7 +279,9 @@ const values = [
       <a href="/charts/gradient-speed/">What gradient does to speed →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-072" />
+  </Base>
 
 <style>
   .answer {

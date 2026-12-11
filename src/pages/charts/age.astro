@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import { editions, rollingMedian, mean, median, cleanName, summary } from '../../lib/tour';
 import { linear, linePath } from '../../lib/svg';
 
@@ -61,6 +62,7 @@ const F = res.figures;
       n={98}
       method={`Age at 1 July of the race year, from date of birth. Dots are editions; the line is a rolling median over ±4 years. Mean ${avg.toFixed(2)}, median ${med.toFixed(1)}.`}
       dataDate=" "
+      caveat={`<b>Age at one date, not a career.</b> Age is taken at 1 July of the race year from the rider's birth date, so a winner born in June and one born in December are measured at the same point. Editions are plotted, and the line is a rolling median over four editions each side, which smooths the field rather than the calendar: an unraced year does not move the line. A winner with no recorded birth date would be absent from the chart, not guessed.`}
       values={values}
     >
       <svg
@@ -140,4 +142,6 @@ const F = res.figures;
       <a href="/charts/winners/">How long winners keep winning →</a>
     </div>
   </div>
+
+  <RelatedCharts id="CH-002" />
 </Base>

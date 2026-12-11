@@ -20,6 +20,11 @@ const distances = editions.map((e) => e.distanceKm).filter((v): v is number => v
 const medianKm = distances.length ? distances[Math.floor(distances.length / 2)] : null;
 const drawn = editions.filter((e) => drawableLine(e.name) !== null).length;
 const totalGain = editions.reduce((acc, e) => acc + (e.gainM ?? 0), 0);
+const oneDay = editions.filter((e) => !e.isStage).length;
+const stages = editions.length - oneDay;
+const share = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
+const resultShare = share(withResults.length, editions.length);
+const routeShare = share(drawn, editions.length);
 ---
 
 <Base
@@ -81,6 +86,42 @@ const totalGain = editions.reduce((acc, e) => acc + (e.gainM ?? 0), 0);
         (geometry). Total climbing across these editions:{' '}
         {Math.round(totalGain).toLocaleString('en-GB')} m. A dash means the field is not held, not zero.
       </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What this record covers</h2>
+        <p>Counted from the same deposit rows the table above draws.</p>
+      </div>
+      <div class="prose">
+        <p>
+          {editions.length} editions are held for {race.title}, {seasons[0]}–{seasons[seasons.length - 1]}:
+          {oneDay} one-day race{oneDay === 1 ? '' : 's'} and {stages} stage{stages === 1 ? '' : 's'}.
+          {withResults.length} of the {editions.length} carry a winner's time, {resultShare}% of the
+          record, and {drawn} have a route trace that passed the tolerance test, {routeShare}%.
+          {medianKm ? `The median distance is ${Math.round(medianKm)} km.` : ''} A missing result or a
+          missing route is counted here as absent, not filled from another source.
+        </p>
+        <p>
+          The dates come from the deposit's own result rows. Where the deposit lists one date for a whole
+          stage race, its stages share that date, so a stage page can show the same day as its parent
+          race. That is a property of the source, and it is why the date column repeats on some rows.
+        </p>
+      </div>
+
+      <div class="section-head">
+        <h2>Limits</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><b>Period.</b> The pro corpus covers 2017–2023. A race held before or after those years is not in this table, and its absence is not a statement that it did not run.</li>
+          <li><b>Names.</b> Rows use the deposit's titles. When two editions share a name, the page says “shared name” and draws no route rather than guess which course was used.</li>
+          <li><b>Climbing.</b> Gain is the figure the deposit records. It is not recomputed from the drawn line, so it does not inherit the line's simplification error.</li>
+          <li><b>Routes.</b> A drawn line is the deposit's trace passed through the R2 check at 0.40 km median and 0.71 km maximum deviation. A line that failed the check is marked, not silently redrawn.</li>
+        </ul>
+      </div>
     </div>
   </section>
 

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import land from '../../../data/geo/europe-50m.json';
 
 // CH-021, second form. The first drew 461,963 points into one SVG: the page then
@@ -882,4 +883,6 @@ const values = routes.map((r) => ({
       idle(() => ensure(2));
     });
   </script>
-</Base>
+
+  <RelatedCharts id="CH-021" />
+  </Base>

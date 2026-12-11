@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import indexRaw from '../../../data/derived/bike-price-index.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -182,4 +183,6 @@ const F = res.figures;
       <a href="/charts/bike-prices/">What does a bike cost? Median list price by year →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-046" />
+  </Base>

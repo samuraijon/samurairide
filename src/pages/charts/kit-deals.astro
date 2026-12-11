@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import { linear } from '../../lib/svg';
 
 const rows = fs.readFileSync('data/derived/deal-survival.csv', 'utf8').trim().split('\n').slice(1).map((l) => {
@@ -131,7 +132,9 @@ const F = res.figures;
       </div>
     </div>
   </section>
-</Base>
+
+  <RelatedCharts id="CH-004" />
+  </Base>
 
 <style>
   .risk-table {

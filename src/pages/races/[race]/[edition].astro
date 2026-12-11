@@ -38,6 +38,18 @@ const time = winnerTime(edition.winnerSeconds);
 // spaces before its commas and full stop.
 const course = `${edition.distanceKm ? `${edition.distanceKm.toFixed(1)} km` : 'Distance not held'}${edition.gainM !== null ? `, ${Math.round(edition.gainM).toLocaleString('en-GB')} m of climbing` : ''}${speed ? `, won at ${speed.toFixed(1)} km/h` : ''}.`;
 const lede = `${dates ? `${dates}. ` : ''}${course} ${edition.isStage ? 'A stage of a longer race.' : 'A one-day race.'}`;
+
+// How this edition sits among the race's other editions, from the same rows the
+// race page tables. The comparison is a count and a median, not a rank.
+const raceEditions = race.editions;
+const raceDistances = raceEditions
+  .map((e) => e.distanceKm)
+  .filter((v): v is number => v !== null)
+  .sort((a, b) => a - b);
+const raceMedianKm = raceDistances.length
+  ? raceDistances[Math.floor(raceDistances.length / 2)]
+  : null;
+const withTimes = raceEditions.filter((e) => e.winnerSeconds !== null).length;
 const fields: [string, string][] = [
   ['Result date', dates || '—'],
   ['Distance', edition.distanceKm ? `${edition.distanceKm.toFixed(1)} km` : '—'],
@@ -135,6 +147,37 @@ const fields: [string, string][] = [
           <a href={`/map/#r-${slugify(edition.name)}`}>Find this route on the map</a> ·
           <a href={`/races/${race.slug}/`}>All {race.title} editions</a>
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where this edition sits</h2>
+        <p>Compared with the other editions the deposit holds for the same race.</p>
+      </div>
+      <div class="prose">
+        <p>
+          {race.title} holds {raceEditions.length} edition{raceEditions.length === 1 ? '' : 's'} in the
+          deposit, {withTimes} with a winner's time.
+          {raceMedianKm ? `The median distance across them is ${Math.round(raceMedianKm)} km.` : ''}
+          {edition.distanceKm ? ` This edition ran ${edition.distanceKm.toFixed(1)} km.` : ' This edition has no recorded distance.'}
+          The date, distance and climbing above are the deposit's own fields; where a field is absent
+          the page shows a dash and does not borrow a value from a neighbouring edition.
+        </p>
+      </div>
+
+      <div class="section-head">
+        <h2>Limits</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><b>One row, one edition.</b> The page describes the record for this edition only. A stage of a stage race is a row of its own, and its parent race holds the rest.</li>
+          <li><b>Course.</b> Distance and climbing are as the deposit records them. They are not recomputed from the drawn line, and a route that failed the tolerance test is marked rather than redrawn.</li>
+          <li><b>Time.</b> A winner's average is distance over the recorded time. It is an average for the whole course, not a speed at any point on it.</li>
+          <li><b>Period.</b> The pro corpus covers 2017–2023. An edition outside those years is not in the deposit, and that absence means not held, not not run.</li>
+        </ul>
       </div>
     </div>
   </section>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import payload from '../../../data/derived/ngram-cycling.json';
 import { linear, linePath } from '../../lib/svg';
 
@@ -243,4 +244,6 @@ const F = res.figures;
       <a href="/charts/wiki-corpus/">What the Wikipedia cycling corpus is made of →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-040" />
+  </Base>

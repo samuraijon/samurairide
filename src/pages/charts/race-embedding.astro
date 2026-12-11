@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/race-embedding.csv?raw';
 import meta from '../../../data/derived/taxonomy-summary.json';
 
@@ -184,4 +185,6 @@ const F = res.figures;
       <a href="/charts/profile-taxonomy/">The shapes of every race route →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-073" />
+  </Base>

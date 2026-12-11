@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import brandsRaw from '../../../data/derived/brand-profiles.csv?raw';
 import foundingRaw from '../../../data/derived/brand-founding.csv?raw';
 
@@ -227,4 +228,6 @@ const values = [
       <a href="/charts/brand-ownership/">Who owns the brands →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-013" />
+  </Base>

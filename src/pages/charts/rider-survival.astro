@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import { linear, linePath } from '../../lib/svg';
 import payload from '../../../data/derived/rider-survival.json';
 
@@ -191,4 +192,6 @@ const F = res.figures;
       <a href="/charts/home-wins/">Do locals win local races? →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-008" />
+  </Base>

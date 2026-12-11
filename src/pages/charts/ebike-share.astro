@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/bike-ebike.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -221,4 +222,6 @@ const values = [
       <a href="/charts/bike-change/">How the modern bike changed: brakes, gears, materials →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-047" />
+  </Base>

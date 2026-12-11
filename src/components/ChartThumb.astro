@@ -1,0 +1,58 @@
+---
+import fs from 'node:fs';
+
+// A small preview of the chart's own data: the range of the charted value, with
+// a tick at its median. The numbers come from analysis/<slug>/results.json, so a
+// thumbnail cannot show a shape the chart does not have. The first numeric
+// column that is not an identifier or a year is used.
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+
+const res = JSON.parse(fs.readFileSync(`analysis/${slug}/results.json`, 'utf8'));
+const stats = (res.statistics ?? {}) as Record<string, { min?: number; max?: number; median?: number }>;
+const pick = Object.keys(stats).find((key) => {
+  const s = stats[key];
+  return (
+    !/^(year|id|season|edition|n)$/i.test(key) &&
+    Number.isFinite(s?.min) &&
+    Number.isFinite(s?.max) &&
+    Number.isFinite(s?.median) &&
+    s.max !== s.min
+  );
+});
+
+const W = 132;
+const H = 34;
+let x = (_v: number) => 0;
+let label = '';
+let has = false;
+if (pick) {
+  const s = stats[pick];
+  const lo = s.min as number;
+  const hi = s.max as number;
+  x = (v: number) => 6 + ((v - lo) / (hi - lo)) * (W - 12);
+  label = pick.replace(/_/g, ' ');
+  has = true;
+}
+const chartLabel = res.chart ?? '';
+---
+
+<svg
+  class="thumb"
+  data-thumb={chartLabel}
+  viewBox={`0 0 ${W} ${H}`}
+  role="img"
+  aria-label={has ? `Range of ${label} in this chart, from ${stats[pick!].min} to ${stats[pick!].max}, median ${stats[pick!].median}` : `No numeric range recorded for ${chartLabel}`}
+>
+  <line x1="6" x2={W - 6} y1={H - 12} y2={H - 12} stroke="var(--line)" stroke-width="1" />
+  {has && (
+    <g>
+      <line x1={x(stats[pick!].min as number)} x2={x(stats[pick!].max as number)} y1={H - 12} y2={H - 12} stroke="var(--accent)" stroke-width="6" stroke-linecap="round" opacity="0.35" />
+      <line x1={x(stats[pick!].median as number)} x2={x(stats[pick!].median as number)} y1={H - 21} y2={H - 3} stroke="var(--accent)" stroke-width="2" />
+      <text x="6" y="10" fill="var(--muted)" font-size="8.5">{label} · range, median marked</text>
+    </g>
+  )}
+  {!has && <text x="6" y="10" fill="var(--muted)" font-size="8.5">No numeric range</text>}
+</svg>

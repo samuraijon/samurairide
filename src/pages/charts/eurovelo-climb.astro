@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 
 // CH-024: the hilliness that route length hides. Ascent per kilometre from a free
 // DEM, on the same routes as CH-021. A lower bound, stated as one.
@@ -166,4 +167,6 @@ const F = res.figures;
       fill: var(--ink);
     }
   </style>
-</Base>
+
+  <RelatedCharts id="CH-024" />
+  </Base>

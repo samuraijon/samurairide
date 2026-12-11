@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import viewsRaw from '../../../data/derived/pageviews.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -159,4 +160,6 @@ const values = series.map((s) => ({
       </svg>
     </ChartFrame>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-031" />
+  </Base>

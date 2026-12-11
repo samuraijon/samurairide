@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import payload from '../../../data/derived/decade-speed.json';
 import { linear } from '../../lib/svg';
 
@@ -237,4 +238,6 @@ const F = res.figures;
       <a href="/charts/grand-tours/">Three grand tours, three winning speeds →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-016" />
+  </Base>

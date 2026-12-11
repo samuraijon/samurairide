@@ -80,6 +80,13 @@ def main() -> None:
     charts = sorted((DIST / "charts").glob("*/index.html"))
     sizes = sorted(((p.stat().st_size, p) for p in pages), reverse=True)
     chart_words = {p.parent.name: prose_words(p.read_text(errors="ignore")) for p in charts}
+    chart_pages_html = {p.parent.name: p.read_text(errors="ignore") for p in charts}
+    index_html = (DIST / "charts" / "index.html").read_text(errors="ignore") if (DIST / "charts" / "index.html").exists() else ""
+    thumbs = index_html.count("data-thumb")
+    race_pages = sorted((DIST / "races").glob("*/index.html"))
+    race_words = {p.parent.name: prose_words(p.read_text(errors="ignore")) for p in race_pages}
+    edition_pages = sorted((DIST / "races").glob("*/*/index.html"))
+    edition_words = [prose_words(p.read_text(errors="ignore")) for p in edition_pages]
 
     gate_code, gate_out = run("node scripts/qms-check.mjs")
     r24 = "R24" in gate_out and "74 results.json record(s) for 74 charts" in gate_out
@@ -138,6 +145,16 @@ def main() -> None:
         findings.append(("MINOR", "Trust page missing", ", ".join(trust_missing)))
     if sizes and sizes[0][0] > 500 * 1024:
         findings.append(("MINOR", "Large page", f"{sizes[0][1].relative_to(ROOT)} is {sizes[0][0] / 1024:.0f} KB"))
+    no_layout = [k for k, h in chart_pages_html.items() if "data-limits" not in h or "data-related" not in h]
+    if no_layout:
+        findings.append(("MINOR", "Chart page missing the limits or related block", f"{len(no_layout)} page(s): {no_layout[:5]}"))
+    if thumbs < len(charts):
+        findings.append(("MINOR", "Chart index missing thumbnails", f"{thumbs} thumbnail(s) for {len(charts)} charts"))
+    thin_races = [k for k, w in race_words.items() if w < 300]
+    if thin_races:
+        findings.append(("MINOR", "Race page under 300 words", f"{len(thin_races)} page(s): {thin_races[:5]}"))
+    if edition_words and min(edition_words) < 300:
+        findings.append(("MINOR", "Edition page under 300 words", f"lowest {min(edition_words)} words"))
     if over:
         findings.append(
             (
@@ -174,6 +191,10 @@ def main() -> None:
         f"| Charts with n < 100 | {small_n} |",
         f"| Chart prose, median / lowest / highest | {median_words} / {low_words} / {high_words} words |",
         f"| Chart pages inside 300–600 words | {len(in_range)} of {len(charts)} |",
+        f"| Chart pages with limits + related blocks | {len(charts) - len(no_layout)} of {len(charts)} |",
+        f"| /charts/ thumbnails | {thumbs} of {len(charts)} |",
+        f"| Race pages, lowest words | {min(race_words.values()) if race_words else 0} |",
+        f"| Edition pages, lowest words | {min(edition_words) if edition_words else 0} |",
         f"| Largest page | {sizes[0][1].relative_to(ROOT)} · {sizes[0][0] / 1024:.0f} KB |",
         f"| Broken internal links | {len(broken)} |",
         f"| Images without alt | {missing_alt} |",

@@ -52,7 +52,12 @@ const record = Object.values(results).find((r) => r.chart === chartId);
   </div>
 
   <figcaption class="chart-caption">
-    {caveat && <p class="caveat" set:html={caveat} />}
+    {caveat && (
+      <div class="limits" data-limits="true">
+        <p class="limits-head"><b>Limits</b></p>
+        <p class="caveat" set:html={caveat} />
+      </div>
+    )}
     <p>
       <b>Source:</b> <a href={sourceUrl}>{source}</a> · <b>n</b> = {n} ·
       <b> Licence</b> = {licence} · <b>Data</b> = {dataDate}

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import winsRaw from '../../../data/derived/wins-by-nation.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -170,4 +171,6 @@ const F = res.figures;
       <a href="/charts/race-days/">How many race editions a season holds →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-055" />
+  </Base>

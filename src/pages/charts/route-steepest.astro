@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import payload from '../../../data/derived/route-steepest.json';
 
 interface RouteRow {
@@ -191,4 +192,6 @@ const F = res.figures;
       <a href="/charts/">All charts →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-011" />
+  </Base>

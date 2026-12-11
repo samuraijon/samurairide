@@ -1,0 +1,60 @@
+---
+import fs from 'node:fs';
+
+// Three charts next to this one in the register, so every chart page ends the
+// same way: story, limits, related charts. The ids are real register rows; the
+// titles and links come from data/charts.csv, not from the page.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field || row.length) { row.push(field.replace(/\r$/, '')); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows
+    .filter((r) => r.length === head.length)
+    .map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(fs.readFileSync('data/charts.csv', 'utf8'));
+const num = (chartId: string) => Number(chartId.replace(/\D/g, ''));
+const here = num(id);
+const related = rows
+  .filter((r) => r.id !== id)
+  .sort((a, b) => Math.abs(num(a.id) - here) - Math.abs(num(b.id) - here))
+  .slice(0, 3);
+---
+
+<section class="section related" data-related="true">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Related charts</h2>
+      <p>Neighbouring charts in the register, each with its own source, method and limits.</p>
+    </div>
+    <div class="card-grid related-grid">
+      {related.map((r) => (
+        <a class="card" href={r.page}>
+          <span class="num">{r.id}</span>
+          <h3>{r.title}</h3>
+          <div class="card-foot"><span class="arrow">→</span></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

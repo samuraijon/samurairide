@@ -62,9 +62,9 @@
 | Item | State |
 |---|---|
 | Section 8.1 page template | done for `/charts/profile-taxonomy/`: question title, answer line, density chart, 400-word story, beginner box, nerd box, limits, related charts; 105 KB |
-| `/charts/` thumbnails | not started |
-| Other chart pages to the §8.1 template | not started (MAJ-4 is closed for the page the audit named) |
-| Thin race pages: enrich or `noindex` | not started |
+| `/charts/` thumbnails | done | one range thumbnail per card, drawn from `analysis/<slug>/results.json`; 74 of 74 (AUD-010) |
+| Other chart pages to the §8.1 template | done | 74 of 74 carry the order question → answer → chart → story → limits → related; `ChartFrame` limits block and `RelatedCharts` (AUD-010) |
+| Thin race pages: enrich or `noindex` | done | race template and edition template gained record and limits sections; lowest page 312 words, edition 398 (AUD-010) |
 
 ## Phase 6 — writing and credibility
 

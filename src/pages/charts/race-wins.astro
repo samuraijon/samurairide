@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/rider-wins.csv?raw';
 import metaRaw from '../../../data/derived/rider-wins.meta.json?raw';
 
@@ -185,4 +186,6 @@ const values = [
       <a href="/charts/peloton-age/">Is the peloton getting older? →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-052" />
+  </Base>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import rowsRaw from '../../../data/derived/bike-price-gap.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -190,4 +191,6 @@ const values = [
       <a href="/charts/groupset-price/">What a groupset costs →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-048" />
+  </Base>

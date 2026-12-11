@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/cycling-hour.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -216,4 +217,6 @@ const F = res.figures;
       <a href="/charts/casualty-rural/">Rural roads, few casualties and most of the deaths →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-049" />
+  </Base>

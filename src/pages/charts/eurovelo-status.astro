@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import statusRaw from '../../../data/derived/eurovelo-status.csv?raw';
 
 function parseCsv(text: string): Record<string, string>[] {
@@ -160,4 +161,6 @@ const F = res.figures;
       </div>
     </div>
   </section>
-</Base>
+
+  <RelatedCharts id="CH-028" />
+  </Base>

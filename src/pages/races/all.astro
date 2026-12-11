@@ -57,6 +57,29 @@ const editionCount = races.reduce((acc, r) => acc + r.editions.length, 0);
   </div>
 
   <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How this list is built</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Each row is one race title, with its editions counted from the same deposit the race pages
+          use. A title is the deposit's string with the year and the stage number removed, so a stage
+          joins the race it belongs to and a one-day race keeps its own name. The letter groups follow
+          the title as written, which is why accented and unaccented spellings can sit in different
+          places.
+        </p>
+        <p>
+          The count beside a title is the number of editions held, not the number ever run. The corpus
+          covers 2017–2023: a race outside those years is absent from this list, and that absence means
+          the deposit does not hold it. Search matches any part of a title and runs in the browser; no
+          query is sent anywhere.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap" id="race-index">
       {letters.map((letter, i) => (
         <details class="race-letter" id={`letter-${letter}`} open={i === 0}>

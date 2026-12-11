@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import payload from '../../../data/derived/home-wins.json';
 
 interface Row {
@@ -174,4 +175,6 @@ const F = res.figures;
       <a href="/charts/speed/">Winning speed vs route length, 1903–2026 →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-007" />
+  </Base>

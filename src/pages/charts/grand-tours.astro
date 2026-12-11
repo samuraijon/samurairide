@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
 import payload from '../../../data/derived/grand-tours.json';
 import { editions as tourRows, cleanName } from '../../lib/tour';
 import { linear, linePath } from '../../lib/svg';
@@ -239,4 +240,6 @@ const n = all.length;
       <a href="/charts/speed/">Winning speed and route length at the Tour →</a>
     </div>
   </div>
-</Base>
+
+  <RelatedCharts id="CH-015" />
+  </Base>
