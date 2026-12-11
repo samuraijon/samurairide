@@ -892,7 +892,9 @@ if (existsSync(join(ROOT, 'dist'))) {
     if (!exists(file)) continue;
     const source = read(file);
     const parts = source.split('---');
-    const body = parts.length >= 3 ? parts.slice(2).join('---') : source;
+    let body = parts.length >= 3 ? parts.slice(2).join('---') : source;
+    // ISO dates are dates, not figures; mask them before tokenising.
+    body = body.replace(/\d{4}-\d{2}-\d{2}/g, ' ');
     // The meta description is an attribute, so add its text to the scan.
     const descMatch = body.match(/description=(?:"([^"]*)"|\{`([^`]*)`\})/);
     const descText = (descMatch ? descMatch[1] ?? descMatch[2] : '').replace(/\$\{[^}]*\}/g, ' ');
@@ -907,12 +909,18 @@ if (existsSync(join(ROOT, 'dist'))) {
       const value = Number(digits.replace(/,/g, ''));
       if (!Number.isFinite(value)) continue;
       if (Number.isInteger(value) && value >= 1900 && value <= 2030) continue;
+      const rounded = Math.round(value * 1e6) / 1e6;
+      // A literal that equals a computed value is always a duplicate, whatever
+      // its size: the page must print it through F. The allowlist only covers
+      // figures that are not computed (chart scales, quoted lines, examples).
+      if (computed.has(rounded)) {
+        checked++;
+        fail('R25', `${c.id}: prints ${token} by hand; results.json computes it, so print it through F`);
+        continue;
+      }
       if (!digits.includes(',') && !'€$£'.includes(token[0])) continue;
       checked++;
-      const rounded = Math.round(value * 1e6) / 1e6;
-      if (computed.has(rounded)) {
-        fail('R25', `${c.id}: prints ${token} by hand; results.json computes it, so print it through F`);
-      } else if (!allow.has(`${c.id}:${rounded}`)) {
+      if (!allow.has(`${c.id}:${rounded}`)) {
         fail('R25', `${c.id}: prints ${token}, which is not in results.json or data/charts-prose.csv`);
       }
     }

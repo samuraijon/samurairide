@@ -152,6 +152,7 @@ def main() -> None:
             continue
         head, front, body = parts
         record, ranked = figures_for(slug)
+        body = re.sub(r"\d{4}-\d{2}-\d{2}", " ", body)
         new_body = rewrite_description(body, record, ranked)
         new_body, n = rewrite_text_nodes(new_body, record, ranked)
         if n == 0 and new_body == body:
