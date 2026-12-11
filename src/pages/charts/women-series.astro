@@ -1,0 +1,176 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import raw from '../../../data/derived/women-series.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw).map((r) => ({
+  year: Number(r.year),
+  race: r.race,
+  women: Number(r.women_eur),
+  men: Number(r.men_eur),
+  share: Number(r.share_pct),
+  womenDays: Number(r.women_days),
+  womenPerDay: Number(r.women_per_day_eur),
+}));
+
+const tour = all.filter((r) => r.race === 'Tour de France');
+const vuelta = all.filter((r) => r.race === 'Vuelta a España');
+const t24 = tour.find((r) => r.year === 2024)!;
+const t25 = tour.find((r) => r.year === 2025)!;
+const v24 = vuelta.find((r) => r.year === 2024)!;
+const v25 = vuelta.find((r) => r.year === 2025)!;
+const eur = (n: number) => `€${n.toLocaleString('en-GB')}`;
+
+const W = 1000;
+const H = 560;
+const left = 96;
+const right = 720;
+const top = 120;
+const base = 420;
+const x = (year: number) => (year === 2024 ? 260 : 620);
+const y = (share: number) => base - ((share - 10) / 3) * (base - top);
+const ticks = [10, 11, 12, 13];
+
+const values = [
+  { label: 'Tour de France Femmes, 2024', value: `${eur(t24.women)} of ${eur(t24.men)} · ${t24.share.toFixed(1)}%` },
+  { label: 'Tour de France Femmes, 2025', value: `${eur(t25.women)} of ${eur(t25.men)} · ${t25.share.toFixed(1)}%` },
+  { label: 'La Vuelta Femenina, 2024', value: `${eur(v24.women)} of ${eur(v24.men)} · ${v24.share.toFixed(1)}%` },
+  { label: 'La Vuelta Femenina, 2025', value: `${eur(v25.women)} of ${eur(v25.men)} · ${v25.share.toFixed(1)}%` },
+  { label: 'Change in the share, Tour', value: `+${(t25.share - t24.share).toFixed(2)} points` },
+  { label: 'Change in the share, Vuelta', value: `${(v25.share - v24.share).toFixed(2).replace('-', '−')} points` },
+];
+---
+
+<Base
+  title="Did the women's prize share change?"
+  description="The women's share of the men's prize fund barely moved in 2025: the Tour de France Femmes went from 10.7% to 11.3% and La Vuelta Femenina from 12.3% to 11.7%, from eight ASO regulations."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-067 · Economy &amp; industry</p>
+      <h1>The women’s share held at about an eighth in both years.</h1>
+      <p class="lede">
+        The Tour de France Femmes paid {t24.share.toFixed(1)}% of the men’s fund in 2024 and
+        {' '}{t25.share.toFixed(1)}% in 2025. La Vuelta Femenina paid {v24.share.toFixed(1)}% and
+        {' '}{v25.share.toFixed(1)}%. The funds themselves moved with the calendar: the Tour added a
+        stage, the Vuelta lost one. The share stayed within half a point.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-067"
+      data-dt="DT-076"
+      data-source-id="SRC-036;SRC-037;SRC-038;SRC-040"
+      data-licence="ASO copyright; official facts"
+      data-n={all.length}
+      kicker={`2 races · 2 editions · 8 regulations · 2024–2025`}
+      title="Women’s prize fund as a share of the men’s, 2024 and 2025"
+      source="ASO, Règlement du Tour de France 2024 and 2025; ASO, Règlement du Tour de France Femmes 2024 and 2025; ASO, Reglamento de La Vuelta 2024 and 2025; ASO, Reglamento de La Vuelta Femenina 2024 and 2025"
+      sourceUrl="https://storage-aso.lequipe.fr/ASO/cycling_tdf/tdf24-reglement-fr-en.pdf"
+      licence="ASO copyright; figures cited, PDFs not republished"
+      n={all.length}
+      method="Four 2024 regulations were read and each printed total checked before any ratio was formed: the Tour's 2,301,200 and its 272,002 tax, the women's Tour's 246,860 plus 4,493 tax, the Vuelta's 1,119,760 rebuilt from its eleven prize lines, and the Vuelta Femenina's 137,380 rebuilt from 8 stage columns and 9 classification columns. The 2025 figures come from DT-074, which checks its own sources. The derived table is data/derived/women-series.csv."
+      dataDate="2026-12-11"
+      caveat={`<b>A share, not a rate.</b> Stage counts changed between the years: the women’s Tour ran 8 days then 9, the Vuelta Femenina 8 then 7. The funds moved with those calendars, so the share is the comparable figure. Per racing day the women earned ${eur(t24.womenPerDay)} then ${eur(t25.womenPerDay)} at the Tour, and ${eur(v24.womenPerDay)} then ${eur(v25.womenPerDay)} at the Vuelta. Figures are before tax and team shares. The Giro Women is not here: only its 2025 edition has a citable organiser file, and it is charted in CH-066.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Women's share of the men's fund: Tour de France ${t24.share}% in 2024 and ${t25.share}% in 2025; Vuelta ${v24.share}% in 2024 and ${v25.share}% in 2025.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line x1={left} x2={right} y1={y(t)} y2={y(t)} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={left - 14} y={y(t) + 4} text-anchor="end">{t}%</text>
+          </g>
+        ))}
+
+        <text class="annotation-muted" x={x(2024)} y={base + 44} text-anchor="middle">2024</text>
+        <text class="annotation-muted" x={x(2025)} y={base + 44} text-anchor="middle">2025</text>
+
+        {[{ series: tour, colour: 'var(--accent)', a: t24, b: t25, name: 'Tour de France Femmes' },
+          { series: vuelta, colour: 'var(--accent-2)', a: v24, b: v25, name: 'La Vuelta Femenina' }].map((s) => (
+          <g>
+            <line x1={x(2024)} y1={y(s.a.share)} x2={x(2025)} y2={y(s.b.share)} stroke={s.colour} stroke-width="3" opacity="0.85" />
+            <circle cx={x(2024)} cy={y(s.a.share)} r="7" fill={s.colour} />
+            <circle cx={x(2025)} cy={y(s.b.share)} r="7" fill={s.colour} />
+            <text class="annotation" x={x(2024) - 18} y={y(s.a.share) + 4} text-anchor="end">
+              {s.a.share.toFixed(1)}% · {eur(s.a.women)}
+            </text>
+            <text class="annotation" x={x(2025) + 18} y={y(s.b.share) + 4}>
+              {s.b.share.toFixed(1)}% · {eur(s.b.women)}
+            </text>
+            <text class="annotation-muted" x={right + 40} y={y(s.b.share) + 4}>{s.name}</text>
+          </g>
+        ))}
+
+        <line class="axis" x1={left} x2={right} y1={top - 20} y2={top - 20} />
+        <line class="axis" x1={left} x2={left} y1={top - 20} y2={base} />
+        <text class="axis-title" x={left} y={top - 34}>Share of the men’s fund, %</text>
+        <text class="axis-title" x={(left + right) / 2} y={H - 24} text-anchor="middle">Edition</text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A stable share, a moving fund</h2>
+      </div>
+      <div class="prose">
+        <h3>The fund follows the stage count</h3>
+        <p>
+          The women’s Tour rose from {eur(t24.women)} to {eur(t25.women)} when it added a ninth
+          stage, and La Vuelta Femenina fell from {eur(v24.women)} to {eur(v25.women)} when it lost
+          one. Neither change is a decision about the share: the men’s funds barely moved, and the
+          ratio stayed between {v25.share.toFixed(1)}% and {v24.share.toFixed(1)}%.
+        </p>
+        <h3>Two organisers, one band</h3>
+        <p>
+          These are two ASO races, so the test is internal: one organiser, two years, and the same
+          narrow band. That matches the 2025 picture across all three women’s grand tours in
+          CH-066, where the share ran from 11.3% to 15.3% once the RCS race joined.
+        </p>
+        <h3>What the chart cannot say</h3>
+        <p>
+          It cannot show a long trend: two editions are read. It cannot say what a rider keeps,
+          because teams share prizes and tax applies. And it leaves out the Giro Women, whose 2024
+          file this project could not cite from an organiser host.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/women-share/">What all three women’s races pay →</a>
+    </div>
+  </div>
+</Base>

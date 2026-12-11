@@ -1,9 +1,15 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-11, after rev 61. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 62. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
+
+- **Two years of the women's share.** ASO hosts the 2024 Tour, Tour Femmes, Vuelta and Vuelta
+  Femenina regulations. DT-076 checks each printed total and CH-067 draws the share: Tour Femmes
+  10.73% to 11.25%, Vuelta Femenina 12.27% to 11.74%. Both moved by half a point while the funds
+  moved in opposite directions with the stage count. The Giro Women 2024 is still not cited: the
+  only copy found sits on a CDN whose ownership is unconfirmed.
 
 - **The Giro Women, from the RCS roadbook.** RCS Sport hosts the 2025 *I Quadri della Corsa* on
   giroditaliawomen.it; article 30 prints fourteen prize lines and a total of €250,000. DT-075

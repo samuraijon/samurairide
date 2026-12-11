@@ -88,6 +88,37 @@ export const chartStudies: Record<string, ChartStudy> = {
     ],
     conclusion: 'All three women’s grand tours pay between a ninth and a sixth of the men’s fund, and a shorter calendar explains only part of it.',
   },
+  '/charts/women-series/': {
+    background:
+      'ASO publishes a prize schedule in every race regulation. Reading the 2024 and 2025 editions of the same two women’s races shows whether the share of the men’s fund moves when the calendar changes.',
+    priorArt:
+      'The 2025 snapshot across three women’s races is CH-066. The 2024 Tour Femmes and Vuelta Femenina regulations were held as PDFs (DS-017) and were not yet parsed.',
+    gap:
+      'One year cannot separate a budget rule from a one-off. A second year of the same races tests whether the share is stable.',
+    problem: 'Did the women’s share of the men’s prize fund change between 2024 and 2025?',
+    aim: 'Read the four 2024 ASO regulations, check each printed total, and compare the share with the 2025 figures.',
+    objectives: [
+      'Read and check the Tour, Tour Femmes, Vuelta and Vuelta Femenina totals for 2024.',
+      'Rebuild the Vuelta and Vuelta Femenina totals from their own lines.',
+      'Compare the share with DT-074 for 2025 and state the per-day rate.',
+    ],
+    hypothesis: 'The share will stay within about one point, because the funds are set as a fraction of the men’s budget.',
+    axes: 'Category axis: edition year, 2024 and 2025. Value axis: women’s fund as a share of the men’s, in per cent.',
+    derivation:
+      'Four ASO 2024 regulations checked by scripts/women_series.py, plus DT-074 for 2025; women-series.csv (DT-076).',
+    limits:
+      'Two races, two years, before tax and team shares. The Giro Women is absent because only its 2025 edition has a citable organiser file. Stage counts changed, so the share is the comparable figure.',
+    results: [
+      'The Tour Femmes share rose from 10.73% (246,860 of 2,301,200) to 11.25% (259,430 of 2,305,250).',
+      'The Vuelta Femenina share fell from 12.27% (137,380 of 1,119,760) to 11.74% (131,020 of 1,115,775).',
+      'Both changes are half a point, while the funds moved by thousands of euro in opposite directions.',
+    ],
+    discussion: [
+      'A stable share in two years and two races supports the budget-rule reading from CH-066.',
+      'The fund follows the stage count: the Tour added a stage and rose, the Vuelta lost one and fell.',
+    ],
+    conclusion: 'The women’s share held at about an eighth of the men’s fund in both years, whatever the stage count.',
+  },
   '/charts/prize-series/': {
     background:
       'A prize fund is set before each edition and printed in the regulation. Comparing editions shows whether the money grows with the sport.',

@@ -2,6 +2,22 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 62 — 2026-12-11
+
+**A second year for the women's share.** ASO hosts the 2024 Tour, Tour Femmes,
+Vuelta and Vuelta Femenina regulations. `DT-076` checks each printed total, then
+sets the women's fund against the men's for 2024 and 2025:
+
+- Tour Femmes: 10.73% (246,860 of 2,301,200) to 11.25% (259,430 of 2,305,250)
+- Vuelta Femenina: 12.27% (137,380 of 1,119,760) to 11.74% (131,020 of 1,115,775)
+
+Both shares moved by half a point while the funds moved in opposite directions,
+because the Tour added a stage and the Vuelta lost one. `CH-067` draws the two
+lines; `CH-066` stays the 2025 snapshot across all three races.
+
+The Giro Women 2024 is still not cited: the only copy found sits on a CDN whose
+ownership is unconfirmed. The branch note and study say so.
+
 ## rev 61 — 2026-12-11
 
 **The Giro Women joins the chart, from the organiser's own roadbook.** RCS Sport hosts

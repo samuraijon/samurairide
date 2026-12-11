@@ -1,0 +1,51 @@
+{
+  "id": "DT-076",
+  "path": "data/derived/women-series.csv",
+  "recipe": "scripts/women_series.py",
+  "inputs": [
+    {
+      "id": "DS-016",
+      "path": "data/raw/regulations/tdf24-reglement-fr-en.pdf"
+    },
+    {
+      "id": "DS-016",
+      "path": "data/raw/regulations/lve24-reglamento-es.pdf"
+    },
+    {
+      "id": "DS-017",
+      "path": "data/raw/regulations/tdff24-reglement-fr.pdf"
+    },
+    {
+      "id": "DS-017",
+      "path": "data/raw/regulations/lvf24-rules.pdf"
+    },
+    {
+      "id": "DT-074",
+      "path": "data/derived/women-share.csv"
+    }
+  ],
+  "output_sha256": "e6de2f9e8bcfe7709a7d29dc1e2a6430a873555e42f572355bc7e3e090e0069f",
+  "rows": 4,
+  "licence": "ASO copyright; derived figures from official facts",
+  "generated": "2026-12-11",
+  "rules": [
+    "2024 totals read from four ASO regulations and checked against each printed total",
+    "Vuelta 2024 rebuilt from its eleven premios lines; Vuelta Femenina 2024 from 8 stage columns and 9 classification columns",
+    "2025 figures from DT-074, the same races and organiser",
+    "share = women's fund / men's fund of the same race and year, before tax and team shares"
+  ],
+  "coverage": {
+    "2024": {
+      "tour_men": 2301200,
+      "tour_femmes": 246860,
+      "vuelta_men": 1119760,
+      "vuelta_femenina": 137380
+    },
+    "sha256": {
+      "tdf24": "4e798f27c4a9e06a57f2196b2a81f3997b8221d4c8103aac0e9db97dd9b86bdb",
+      "tdff24": "826631d5468a66d113632fcf4cac468033b961e8397db1bea5031c30d27cb7fd",
+      "lve24": "5393b95b1df0d6ba511404bb48703728a995cd7e565e2f5f4cffd64482f0a18a",
+      "lvf24": "0253c5fbb601cc5dff6f2a8d6f9f313db99951d14db9dfd4ada667618b762f9d"
+    }
+  }
+}

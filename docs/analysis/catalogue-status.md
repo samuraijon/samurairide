@@ -71,9 +71,9 @@ window over the same 203-route sample). Nothing in the catalogue is now waiting 
 
 | Study | Missing prerequisite |
 |---|---|
-| E1 prize by race and year | a dated prize schedule per race; organisers publish these as PDFs, not as data |
-| E2 men vs women prize gap | the same schedules for both fields |
-| E3 prize €/km | E1 plus race distance |
+| E1 prize by race and year | **partly executed** as `CH-064`/`DT-072`: seven men's editions 2014–2025. The Giro 2019 and 2021 are still open because no organiser-hosted file was found |
+| E2 men vs women prize gap | **executed** as `CH-066`/`DT-074` (three races, 2025) and `CH-067`/`DT-076` (two races, 2024–2025) |
+| E3 prize €/km | E1 plus race distance; distances are held in `DT-024`, so the women's 2025 pair could be drawn |
 | E4 team budgets from filed accounts | one team-year held (`SRC-005`); the rest needs an NBB XBRL parser and a per-season entity map |
 | E5 press estimate vs filed accounts | E4 |
 | E6 wage bill vs UCI points | E4 plus UCI rankings (not held) |
