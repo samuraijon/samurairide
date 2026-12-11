@@ -1,0 +1,625 @@
+year,counter_site_id,counter_site,domain_name,domain_id,latitude,longitude,days,total_counts,mean_daily,source_id,licence
+2019,100003358,Fuß- & Radtunnel Südportal - Derendinger Allee,Stadt Tübingen,667,48.518,9.04806,365,1340490,3672.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100003359,Unterführung Steinlach/Karlstraße Südseite - Steinlachallee,Stadt Tübingen,667,48.515434,9.058865,365,2522035,6909.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100004165,Erbprinzenstraße,Stadt Karlsruhe,752,49.0072864,8.4027153,365,1906726,5223.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100004595,Wiwilibrücke,Stadt Freiburg,751,47.995213,7.8407526,365,3531065,9674.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100008949,Berliner Platz,Stadt Lörrach,3938,47.61974,7.65936,365,205048,561.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100012161,Plöck,Stadt Heidelberg,4206,49.40913,8.698543,365,1861825,5100.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100012608,Gaisbergstraße,Stadt Heidelberg,4206,49.406723,8.69424,365,1572333,4307.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100013034,Mannheimer Straße,Stadt Heidelberg,4206,49.4118,8.65914,365,736780,2018.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100013246,Renzstraße,Stadt Mannheim,4197,49.49027,8.481114,365,1249501,3423.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100013457,Barometer Kirchheim u. Teck,Stadt Kirchheim Unter Teck,4138,48.64519,9.451567,365,412244,1129.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100017862,Taubenheimstr. von Kursaal,Landeshauptstadt Stuttgart,607,48.8053582624478,9.226311008519307,365,47258,129.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100025372,FR3 Eschholzstr. / Egonstr.,Stadt Freiburg,751,47.999683,7.83709,365,1061501,2908.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100026408,Neckartalradweg Hirschau - parallel L371,Stadt Tübingen,667,48.50357,9.02496,365,282694,774.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100026599,Jungbuschbrücke,Stadt Mannheim,4197,49.49716705552479,8.459196598269047,365,407814,1117.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100027946,Route Nord,Stadt Heilbronn,4100,49.1459166479812,9.21454602107269,365,8731,23.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100027947,Route Süd,Stadt Heilbronn,4100,49.1277314850945,9.21714361843206,365,78599,215.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100034882,König-Karls-Brücke,Landeshauptstadt Stuttgart,607,48.79912609299229,9.210372161982697,365,1015433,2782.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100034894,Böblinger Straße,Landeshauptstadt Stuttgart,607,48.74668,9.13559,365,330145,904.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100035363,Waiblinger Str. Ri. Wilhelmsplatz,Landeshauptstadt Stuttgart,607,48.80511,9.22625,365,53015,145.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100036542,Hauptstraße neu,Stadt Offenburg,750,48.46799,7.94231,365,253938,695.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100037257,Kurt-Schumacher-Brücke Süd (Hafenstr.),Stadt Mannheim,4197,49.49048318113125,8.456591129931805,365,30532,83.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100037408,Hardware für Waiblinger-/ Taubenheimstr.,Landeshauptstadt Stuttgart,607,48.80502,9.22649,365,92920,254.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100038858,Untere Hartmattenstraße / Hauptfriedhof,Stadt Lörrach,3938,47.61852887926996,7.672214845402785,365,383581,1050.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100041999,Alleenstraße,Stadt Ludwigsburg,6011,48.89318853889096,9.192943238836945,365,872691,2390.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100042486,Taubenheimstraße,Landeshauptstadt Stuttgart,607,48.804909684344075,9.226946272791574,365,90984,249.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100042487,Waiblinger Straße,Landeshauptstadt Stuttgart,607,48.80513535517377,9.225987627445804,365,102209,280.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100042618,Lindenhofüberführung,Stadt Mannheim,4197,49.47992130234137,8.465398387292735,365,286976,786.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100042619,Neckarauer Übergang -Schwetzinger Str.,Stadt Mannheim,4197,49.47192734170764,8.484181165695192,365,365296,1000.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100042620,Schlosspark Lindenhof (Richtung Jugendherberge),Stadt Mannheim,4197,49.48163244019696,8.460354660790884,365,466094,1277.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100042621,Kurt-Schumacher-Brücke Nord (Akademiestr),Stadt Mannheim,4197,49.49176840375131,8.457699614096843,365,445290,1220.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100043759,Konrad-Adenauer-Brücke,Stadt Mannheim,4197,49.48159000893829,8.457515535299478,365,759854,2081.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100043761,Kurpfalzbrücke,Stadt Mannheim,4197,49.49409911382334,8.472162512948664,365,1868761,5119.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100046462,Herosepark,Stadt Konstanz,6456,47.66936,9.17467,365,3456630,9470.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100048811,Ernst-Walz-Brücke Querschnitt,Stadt Heidelberg,4206,49.40953402601704,8.676711154365599,365,3030675,8303.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100048812,Thedor-Heuss-Brücke Querschnitt,Stadt Heidelberg,4206,49.41179170458847,8.692717007248563,365,3272568,8965.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100048813,Rohrbacher Straße Querschnitt,Stadt Heidelberg,4206,49.397682399063164,8.689534722556413,365,1212656,3322.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100048814,Liebermannstraße,Stadt Heidelberg,4206,49.396327404063875,8.688098472233529,365,1400587,3837.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100049883,Schlierbacher Landstraße,Stadt Heidelberg,4206,49.414704846474805,8.71839594333201,334,230827,691.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100049901,Ziegelhäuser Landstraße,Stadt Heidelberg,4206,49.41925887156788,8.725964292061843,334,317205,949.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100050750,Kurfürstenanlage Querschnitt,Stadt Heidelberg,4206,49.406487543497484,8.68846627824381,334,518166,1551.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100056852,05 RV Eissporthalle,Stadt Ravensburg,7802,47.7933,9.61543,34,5560,163.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100056853,06 Meersburger Brücke abwärts,Stadt Ravensburg,7802,47.78255792377975,9.60396822197144,34,7703,226.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100056854,07 Meersburger Brücke aufwärts,Ravensburg Tws Gmbh & Co. Kg,7116,47.78236168083926,9.602486523685213,34,7477,219.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100056855,08 RV Bahnhofstr.,Stadt Ravensburg,7802,47.78530891015364,9.607066512107851,34,1220,35.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,100060133,Römerstraße,Landkreis Böblingen,6811,48.7116,9.0814,216,141307,654.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,300018445,Marbacher Straße - Neckarbrücke,Stadt Ludwigsburg,6011,48.907326013939354,9.219095706939699,280,93202,332.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,300018447,Marbacher Straße - Favoritepark,Stadt Ludwigsburg,6011,48.902491745557704,9.195814132690431,365,395044,1082.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,300066823,Neckarufer,Stadt Heilbronn,4100,49.139652,9.214609,365,726171,1989.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2019,300069339,FR2 Güterbahn Süd / Ferd.-Weiß-Str.,Stadt Freiburg,751,47.998592,7.8220816,365,870060,2383.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100003358,Fuß- & Radtunnel Südportal - Derendinger Allee,Stadt Tübingen,667,48.518,9.04806,366,1317605,3600.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100003359,Unterführung Steinlach/Karlstraße Südseite - Steinlachallee,Stadt Tübingen,667,48.515434,9.058865,366,2205297,6025.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100004165,Erbprinzenstraße,Stadt Karlsruhe,752,49.0072864,8.4027153,366,1776496,4853.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100004595,Wiwilibrücke,Stadt Freiburg,751,47.995213,7.8407526,366,3079861,8414.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100008949,Berliner Platz,Stadt Lörrach,3938,47.61974,7.65936,366,201994,551.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100012161,Plöck,Stadt Heidelberg,4206,49.40913,8.698543,366,1281515,3501.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100012608,Gaisbergstraße,Stadt Heidelberg,4206,49.406723,8.69424,366,1402280,3831.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100013034,Mannheimer Straße,Stadt Heidelberg,4206,49.4118,8.65914,366,801215,2189.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100013246,Renzstraße,Stadt Mannheim,4197,49.49027,8.481114,366,1274654,3482.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100013457,Barometer Kirchheim u. Teck,Stadt Kirchheim Unter Teck,4138,48.64519,9.451567,366,401654,1097.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100017862,Taubenheimstr. von Kursaal,Landeshauptstadt Stuttgart,607,48.8053582624478,9.226311008519307,366,56102,153.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100025372,FR3 Eschholzstr. / Egonstr.,Stadt Freiburg,751,47.999683,7.83709,366,1001329,2735.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100026408,Neckartalradweg Hirschau - parallel L371,Stadt Tübingen,667,48.50357,9.02496,366,362937,991.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100026599,Jungbuschbrücke,Stadt Mannheim,4197,49.49716705552479,8.459196598269047,366,421788,1152.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100027946,Route Nord,Stadt Heilbronn,4100,49.1459166479812,9.21454602107269,366,106386,290.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100027947,Route Süd,Stadt Heilbronn,4100,49.1277314850945,9.21714361843206,348,69688,200.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100034882,König-Karls-Brücke,Landeshauptstadt Stuttgart,607,48.79912609299229,9.210372161982697,366,1397342,3817.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100034894,Böblinger Straße,Landeshauptstadt Stuttgart,607,48.74668,9.13559,366,417418,1140.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100035363,Waiblinger Str. Ri. Wilhelmsplatz,Landeshauptstadt Stuttgart,607,48.80511,9.22625,366,68261,186.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100036542,Hauptstraße neu,Stadt Offenburg,750,48.46799,7.94231,238,16369,68.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100037257,Kurt-Schumacher-Brücke Süd (Hafenstr.),Stadt Mannheim,4197,49.49048318113125,8.456591129931805,366,30953,84.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100037408,Hardware für Waiblinger-/ Taubenheimstr.,Landeshauptstadt Stuttgart,607,48.80502,9.22649,366,116551,318.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100038858,Untere Hartmattenstraße / Hauptfriedhof,Stadt Lörrach,3938,47.61852887926996,7.672214845402785,366,389733,1064.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100041999,Alleenstraße,Stadt Ludwigsburg,6011,48.89318853889096,9.192943238836945,366,810672,2215.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100042486,Taubenheimstraße,Landeshauptstadt Stuttgart,607,48.804909684344075,9.226946272791574,366,106127,290.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100042487,Waiblinger Straße,Landeshauptstadt Stuttgart,607,48.80513535517377,9.225987627445804,366,134787,368.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100042618,Lindenhofüberführung,Stadt Mannheim,4197,49.47992130234137,8.465398387292735,366,201579,550.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100042619,Neckarauer Übergang -Schwetzinger Str.,Stadt Mannheim,4197,49.47192734170764,8.484181165695192,366,350293,957.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100042620,Schlosspark Lindenhof (Richtung Jugendherberge),Stadt Mannheim,4197,49.48163244019696,8.460354660790884,366,514095,1404.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100042621,Kurt-Schumacher-Brücke Nord (Akademiestr),Stadt Mannheim,4197,49.49176840375131,8.457699614096843,366,438708,1198.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100043759,Konrad-Adenauer-Brücke,Stadt Mannheim,4197,49.48159000893829,8.457515535299478,366,789949,2158.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100043761,Kurpfalzbrücke,Stadt Mannheim,4197,49.49409911382334,8.472162512948664,366,1806502,4935.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100046462,Herosepark,Stadt Konstanz,6456,47.66936,9.17467,366,2958268,8082.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100048811,Ernst-Walz-Brücke Querschnitt,Stadt Heidelberg,4206,49.40953402601704,8.676711154365599,366,2481898,6781.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100048812,Thedor-Heuss-Brücke Querschnitt,Stadt Heidelberg,4206,49.41179170458847,8.692717007248563,366,2612674,7138.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100048813,Rohrbacher Straße Querschnitt,Stadt Heidelberg,4206,49.397682399063164,8.689534722556413,366,1010478,2760.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100048814,Liebermannstraße,Stadt Heidelberg,4206,49.396327404063875,8.688098472233529,366,1409004,3849.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100049883,Schlierbacher Landstraße,Stadt Heidelberg,4206,49.414704846474805,8.71839594333201,366,282731,772.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100049901,Ziegelhäuser Landstraße,Stadt Heidelberg,4206,49.41925887156788,8.725964292061843,335,327286,977.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100050750,Kurfürstenanlage Querschnitt,Stadt Heidelberg,4206,49.406487543497484,8.68846627824381,366,481300,1315.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100056769,Hardtstraße,Stadt Heidelberg,4206,49.3886384101731,8.676692652778558,335,543636,1622.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100056770,Bahnstadtpromenade,Stadt Heidelberg,4206,49.39770881177102,8.672678949737529,335,864250,2579.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100056850,03 WGT Krankenhaus Ost,Ravensburg Tws Gmbh & Co. Kg,7116,47.80081747027417,9.632134790175131,318,117399,369.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100056851,04 WGT Krankenhaus West,Ravensburg Tws Gmbh & Co. Kg,7116,47.80105,9.632,318,191047,600.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100056852,05 RV Eissporthalle,Stadt Ravensburg,7802,47.7933,9.61543,366,101444,277.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100056853,06 Meersburger Brücke abwärts,Stadt Ravensburg,7802,47.78255792377975,9.60396822197144,366,139126,380.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100056854,07 Meersburger Brücke aufwärts,Ravensburg Tws Gmbh & Co. Kg,7116,47.78236168083926,9.602486523685213,366,150160,410.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100056855,08 RV Bahnhofstr.,Stadt Ravensburg,7802,47.78530891015364,9.607066512107851,366,71022,194.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100057246,Blautal Lupferbrücke,Stadt Ulm,7152,48.4008931,9.9576309,350,265517,758.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100059184,Berliner Straße Querschnitt,Stadt Heidelberg,4206,49.42197166293551,8.677004169311507,335,217668,649.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100059187,Eppelheimer Str. Querschnitt,Stadt Heidelberg,4206,49.40470762611589,8.64976028739517,335,249738,745.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100060100,Samaraweg,Landeshauptstadt Stuttgart,607,48.80734,9.18612,192,300439,1564.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100060133,Römerstraße,Landkreis Böblingen,6811,48.7116,9.0814,366,270810,739.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100061257,Waldburgstraße,Landeshauptstadt Stuttgart,607,48.716494,9.08652,157,109896,700.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100061633,Kremmlerstraße,Landeshauptstadt Stuttgart,607,48.739821,9.152228,122,103430,847.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100061648,Kirchheimer Straße,Landeshauptstadt Stuttgart,607,48.740003,9.226692,122,85082,697.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100062943,Stuttgarter Straße,Landeshauptstadt Stuttgart,607,48.8115094776975,9.167497239565906,122,46818,383.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100062945,Solitudestraße,Landeshauptstadt Stuttgart,607,48.806686810669746,9.104345440864565,122,56062,459.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100063203,Am Kräherwald,Landeshauptstadt Stuttgart,607,48.78424,9.147031,122,48769,399.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100063204,Inselstraße,Landeshauptstadt Stuttgart,607,48.779637,9.248607,141,154513,1095.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100063205,Neckartalstraße,Landeshauptstadt Stuttgart,607,48.826,9.21488,122,65702,538.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100063206,Lautenschlager Straße,Landeshauptstadt Stuttgart,607,48.78027,9.17741,158,183861,1163.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100063225,Tübinger Straße,Landeshauptstadt Stuttgart,607,48.76976122395633,9.172275119691045,157,357116,2274.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,100064303,Neckarbogen,Stadt Heilbronn,4100,49.1469,9.2106,72,33441,464.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,300014392,Schlieffenstraße,Stadt Ludwigsburg,6011,48.89376701735068,9.164308905601503,37,8295,224.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,300014706,Fuchshof,Stadt Ludwigsburg,6011,48.89027528881407,9.219911098480226,25,9745,389.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,300014757,K 1077 Radschnellweg Böblingen-Ehningen,Landkreis Böblingen,6811,48.6737828326875,8.9748752117157,11,1106,100.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,300014844,01 / 02 WGT Doggenriedstraße,Ravensburg Tws Gmbh & Co. Kg,7116,47.81064893394001,9.648069441318514,15,870,58.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,300014866,Seestraße,Stadt Ludwigsburg,6011,48.8895134247259,9.190567731857302,14,1831,130.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,300015196,Radweg am Kocher,Stadtverwaltung Aalen,7555,48.83199093956435,10.09872078895569,8,163,20.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,300018445,Marbacher Straße - Neckarbrücke,Stadt Ludwigsburg,6011,48.907326013939354,9.219095706939699,366,139060,379.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,300018447,Marbacher Straße - Favoritepark,Stadt Ludwigsburg,6011,48.902491745557704,9.195814132690431,366,458159,1251.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,300066823,Neckarufer,Stadt Heilbronn,4100,49.139652,9.214609,366,734849,2007.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2020,300069339,FR2 Güterbahn Süd / Ferd.-Weiß-Str.,Stadt Freiburg,751,47.998592,7.8220816,366,597195,1631.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100003358,Fuß- & Radtunnel Südportal - Derendinger Allee,Stadt Tübingen,667,48.518,9.04806,365,1339489,3669.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100003359,Unterführung Steinlach/Karlstraße Südseite - Steinlachallee,Stadt Tübingen,667,48.515434,9.058865,365,2136574,5853.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100004165,Erbprinzenstraße,Stadt Karlsruhe,752,49.0072864,8.4027153,365,1638479,4489.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100004595,Wiwilibrücke,Stadt Freiburg,751,47.995213,7.8407526,365,3056632,8374.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100008949,Berliner Platz,Stadt Lörrach,3938,47.61974,7.65936,365,181488,497.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100012161,Plöck,Stadt Heidelberg,4206,49.40913,8.698543,126,278706,2212.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100012608,Gaisbergstraße,Stadt Heidelberg,4206,49.406723,8.69424,365,1402108,3841.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100013034,Mannheimer Straße,Stadt Heidelberg,4206,49.4118,8.65914,365,729497,1998.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100013246,Renzstraße,Stadt Mannheim,4197,49.49027,8.481114,365,1206132,3304.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100013457,Barometer Kirchheim u. Teck,Stadt Kirchheim Unter Teck,4138,48.64519,9.451567,365,346733,950.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100017862,Taubenheimstr. von Kursaal,Landeshauptstadt Stuttgart,607,48.8053582624478,9.226311008519307,365,51206,140.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100025372,FR3 Eschholzstr. / Egonstr.,Stadt Freiburg,751,47.999683,7.83709,365,955572,2618.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100026408,Neckartalradweg Hirschau - parallel L371,Stadt Tübingen,667,48.50357,9.02496,257,236530,920.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100026599,Jungbuschbrücke,Stadt Mannheim,4197,49.49716705552479,8.459196598269047,365,397467,1089.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100027946,Route Nord,Stadt Heilbronn,4100,49.1459166479812,9.21454602107269,365,103921,284.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100027947,Route Süd,Stadt Heilbronn,4100,49.1277314850945,9.21714361843206,365,67330,184.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100034882,König-Karls-Brücke,Landeshauptstadt Stuttgart,607,48.79912609299229,9.210372161982697,365,1139815,3122.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100034894,Böblinger Straße,Landeshauptstadt Stuttgart,607,48.74668,9.13559,365,380523,1042.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100035363,Waiblinger Str. Ri. Wilhelmsplatz,Landeshauptstadt Stuttgart,607,48.80511,9.22625,365,57721,158.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100036542,Hauptstraße neu,Stadt Offenburg,750,48.46799,7.94231,365,0,0.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100037257,Kurt-Schumacher-Brücke Süd (Hafenstr.),Stadt Mannheim,4197,49.49048318113125,8.456591129931805,365,24609,67.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100037408,Hardware für Waiblinger-/ Taubenheimstr.,Landeshauptstadt Stuttgart,607,48.80502,9.22649,363,96457,265.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100038858,Untere Hartmattenstraße / Hauptfriedhof,Stadt Lörrach,3938,47.61852887926996,7.672214845402785,365,372537,1020.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100041999,Alleenstraße,Stadt Ludwigsburg,6011,48.89318853889096,9.192943238836945,365,800338,2192.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100042486,Taubenheimstraße,Landeshauptstadt Stuttgart,607,48.804909684344075,9.226946272791574,365,96213,263.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100042487,Waiblinger Straße,Landeshauptstadt Stuttgart,607,48.80513535517377,9.225987627445804,365,109171,299.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100042618,Lindenhofüberführung,Stadt Mannheim,4197,49.47992130234137,8.465398387292735,365,183978,504.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100042619,Neckarauer Übergang -Schwetzinger Str.,Stadt Mannheim,4197,49.47192734170764,8.484181165695192,365,325916,892.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100042620,Schlosspark Lindenhof (Richtung Jugendherberge),Stadt Mannheim,4197,49.48163244019696,8.460354660790884,365,429735,1177.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100042621,Kurt-Schumacher-Brücke Nord (Akademiestr),Stadt Mannheim,4197,49.49176840375131,8.457699614096843,365,377607,1034.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100043759,Konrad-Adenauer-Brücke,Stadt Mannheim,4197,49.48159000893829,8.457515535299478,365,665299,1822.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100043761,Kurpfalzbrücke,Stadt Mannheim,4197,49.49409911382334,8.472162512948664,365,1680538,4604.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100046462,Herosepark,Stadt Konstanz,6456,47.66936,9.17467,361,2570459,7120.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100048811,Ernst-Walz-Brücke Querschnitt,Stadt Heidelberg,4206,49.40953402601704,8.676711154365599,365,2399743,6574.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100048812,Thedor-Heuss-Brücke Querschnitt,Stadt Heidelberg,4206,49.41179170458847,8.692717007248563,365,2594475,7108.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100048813,Rohrbacher Straße Querschnitt,Stadt Heidelberg,4206,49.397682399063164,8.689534722556413,365,1002187,2745.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100048814,Liebermannstraße,Stadt Heidelberg,4206,49.396327404063875,8.688098472233529,365,1371933,3758.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100049883,Schlierbacher Landstraße,Stadt Heidelberg,4206,49.414704846474805,8.71839594333201,365,300993,824.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100049901,Ziegelhäuser Landstraße,Stadt Heidelberg,4206,49.41925887156788,8.725964292061843,365,311047,852.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100050750,Kurfürstenanlage Querschnitt,Stadt Heidelberg,4206,49.406487543497484,8.68846627824381,365,455170,1247.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100056769,Hardtstraße,Stadt Heidelberg,4206,49.3886384101731,8.676692652778558,365,569101,1559.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100056770,Bahnstadtpromenade,Stadt Heidelberg,4206,49.39770881177102,8.672678949737529,365,975699,2673.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100056850,03 WGT Krankenhaus Ost,Ravensburg Tws Gmbh & Co. Kg,7116,47.80081747027417,9.632134790175131,365,124323,340.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100056851,04 WGT Krankenhaus West,Ravensburg Tws Gmbh & Co. Kg,7116,47.80105,9.632,365,191984,526.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100056852,05 RV Eissporthalle,Stadt Ravensburg,7802,47.7933,9.61543,365,105872,290.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100056853,06 Meersburger Brücke abwärts,Stadt Ravensburg,7802,47.78255792377975,9.60396822197144,365,135974,372.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100056854,07 Meersburger Brücke aufwärts,Ravensburg Tws Gmbh & Co. Kg,7116,47.78236168083926,9.602486523685213,365,146396,401.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100056855,08 RV Bahnhofstr.,Stadt Ravensburg,7802,47.78530891015364,9.607066512107851,365,119849,328.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100057246,Blautal Lupferbrücke,Stadt Ulm,7152,48.4008931,9.9576309,365,332370,910.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100059184,Berliner Straße Querschnitt,Stadt Heidelberg,4206,49.42197166293551,8.677004169311507,365,231297,633.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100059187,Eppelheimer Str. Querschnitt,Stadt Heidelberg,4206,49.40470762611589,8.64976028739517,365,275348,754.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100060100,Samaraweg,Landeshauptstadt Stuttgart,607,48.80734,9.18612,365,446569,1223.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100060133,Römerstraße,Landkreis Böblingen,6811,48.7116,9.0814,365,224267,614.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100061257,Waldburgstraße,Landeshauptstadt Stuttgart,607,48.716494,9.08652,365,144373,395.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100061633,Kremmlerstraße,Landeshauptstadt Stuttgart,607,48.739821,9.152228,365,224826,616.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100061648,Kirchheimer Straße,Landeshauptstadt Stuttgart,607,48.740003,9.226692,365,226565,620.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100062943,Stuttgarter Straße,Landeshauptstadt Stuttgart,607,48.8115094776975,9.167497239565906,365,132951,364.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100062945,Solitudestraße,Landeshauptstadt Stuttgart,607,48.806686810669746,9.104345440864565,365,146218,400.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100063203,Am Kräherwald,Landeshauptstadt Stuttgart,607,48.78424,9.147031,365,132293,362.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100063204,Inselstraße,Landeshauptstadt Stuttgart,607,48.779637,9.248607,365,305935,838.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100063205,Neckartalstraße,Landeshauptstadt Stuttgart,607,48.826,9.21488,365,198151,542.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100063206,Lautenschlager Straße,Landeshauptstadt Stuttgart,607,48.78027,9.17741,365,372566,1020.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100063225,Tübinger Straße,Landeshauptstadt Stuttgart,607,48.76976122395633,9.172275119691045,365,831515,2278.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,100064303,Neckarbogen,Stadt Heilbronn,4100,49.1469,9.2106,365,280520,768.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300014392,Schlieffenstraße,Stadt Ludwigsburg,6011,48.89376701735068,9.164308905601503,365,144788,396.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300014706,Fuchshof,Stadt Ludwigsburg,6011,48.89027528881407,9.219911098480226,365,264407,724.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300014757,K 1077 Radschnellweg Böblingen-Ehningen,Landkreis Böblingen,6811,48.6737828326875,8.9748752117157,365,133951,367.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300014844,01 / 02 WGT Doggenriedstraße,Ravensburg Tws Gmbh & Co. Kg,7116,47.81064893394001,9.648069441318514,263,48179,183.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300014866,Seestraße,Stadt Ludwigsburg,6011,48.8895134247259,9.190567731857302,365,131514,360.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300015196,Radweg am Kocher,Stadtverwaltung Aalen,7555,48.83199093956435,10.09872078895569,365,69423,190.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300015452,Schlossstraße,Stadt Ludwigsburg,6011,48.90022430906293,9.194172620773317,337,375389,1113.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300015457,Kesseläcker (Verl. Nussackerweg),Stadt Ludwigsburg,6011,48.90177238337826,9.171904921531679,351,93086,265.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300015458,Zugwiesen,Stadt Ludwigsburg,6011,48.90932869563591,9.240982532501222,337,296439,879.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300015617,Bismarckstraße,Stadt Ludwigsburg,6011,48.89866,9.18156,326,202862,622.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300015618,Solitudeallee,Stadt Ludwigsburg,6011,48.883562725714086,9.182724952697756,352,177827,505.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300016792,Bahnhaltepunkt Fürstenberg,Stadt Konstanz,6456,47.677375,9.162819,250,673315,2693.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300016793,Bahnhaltepunkt Petershausen,Stadt Konstanz,6456,47.673801,9.173952,250,601346,2405.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300017238,Tübinger Tor,Stadt Reutlingen,7581,48.49084982246364,9.20907497406006,235,359122,1528.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300017241,Charlottenstraße,Stadt Reutlingen,7581,48.49432670109974,9.22031879425049,235,92695,394.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300017242,Konrad-Adenauer-Straße,Stadt Reutlingen,7581,48.492179,9.200207,235,104969,446.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300017243,Metzgerstraße,Stadt Reutlingen,7581,48.490971,9.214631,235,119924,510.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300017245,Bellinostraße,Stadt Reutlingen,7581,48.48606,9.20877,235,152707,649.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300017246,Hindenburgstraße,Stadt Reutlingen,7581,48.487629,9.213277,235,143137,609.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300017247,Moltkestraße,Stadt Reutlingen,7581,48.490048,9.200935,235,49736,211.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300017248,Unter den Linden,Stadt Reutlingen,7581,48.49532,9.20736,235,214148,911.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300018442,Aldinger Straße,Stadt Ludwigsburg,6011,48.88313941250021,9.21056628227234,351,97277,277.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300018443,Bottwartalstraße,Stadt Ludwigsburg,6011,48.90348261474315,9.198206663131716,339,257644,760.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300018445,Marbacher Straße - Neckarbrücke,Stadt Ludwigsburg,6011,48.907326013939354,9.219095706939699,365,123570,338.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300018447,Marbacher Straße - Favoritepark,Stadt Ludwigsburg,6011,48.902491745557704,9.195814132690431,365,425036,1164.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300019805,Königinallee,Stadt Ludwigsburg,6011,48.88483617136294,9.206655621528627,332,140781,424.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300020056,Friedrich-Ebert-Straße,Stadt Ludwigsburg,6011,48.89303342189355,9.206430315971376,332,578215,1741.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300020139,Backnang (Plattenwald) - Oppenweiler Straße (K1897),Landratsamt Rems-Murr-Kreis,7959,48.95925,9.46632,102,8814,86.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300020140,Kirchberg an der Murr - Marbacher Straße (K1834) ,Landratsamt Rems-Murr-Kreis,7959,48.951324,9.30785,102,7447,73.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300020143,Weinstadt (Beutelsbach) - Schorndorfer Straße - K1866,Landratsamt Rems-Murr-Kreis,7959,48.814838,9.389305,101,34699,343.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300066823,Neckarufer,Stadt Heilbronn,4100,49.139652,9.214609,365,605615,1659.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2021,300069339,FR2 Güterbahn Süd / Ferd.-Weiß-Str.,Stadt Freiburg,751,47.998592,7.8220816,365,932006,2553.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100003358,Fuß- & Radtunnel Südportal - Derendinger Allee,Stadt Tübingen,667,48.518,9.04806,365,1511213,4140.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100003359,Unterführung Steinlach/Karlstraße Südseite - Steinlachallee,Stadt Tübingen,667,48.515434,9.058865,365,2577903,7062.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100004165,Erbprinzenstraße,Stadt Karlsruhe,752,49.0072864,8.4027153,357,1612135,4515.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100004595,Wiwilibrücke,Stadt Freiburg,751,47.995213,7.8407526,365,3692407,10116.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100008949,Berliner Platz,Stadt Lörrach,3938,47.61974,7.65936,365,216328,592.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100012161,Plöck,Stadt Heidelberg,4206,49.40913,8.698543,303,1212079,4000.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100012608,Gaisbergstraße,Stadt Heidelberg,4206,49.406723,8.69424,365,1770580,4850.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100013034,Mannheimer Straße,Stadt Heidelberg,4206,49.4118,8.65914,365,762974,2090.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100013246,Renzstraße,Stadt Mannheim,4197,49.49027,8.481114,365,1427665,3911.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100013457,Barometer Kirchheim u. Teck,Stadt Kirchheim Unter Teck,4138,48.64519,9.451567,365,428089,1172.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100017862,Taubenheimstr. von Kursaal,Landeshauptstadt Stuttgart,607,48.8053582624478,9.226311008519307,365,54111,148.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100025372,FR3 Eschholzstr. / Egonstr.,Stadt Freiburg,751,47.999683,7.83709,365,1179340,3231.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100026408,Neckartalradweg Hirschau - parallel L371,Stadt Tübingen,667,48.50357,9.02496,365,331067,907.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100026599,Jungbuschbrücke,Stadt Mannheim,4197,49.49716705552479,8.459196598269047,365,451793,1237.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100027946,Route Nord,Stadt Heilbronn,4100,49.1459166479812,9.21454602107269,365,120224,329.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100027947,Route Süd,Stadt Heilbronn,4100,49.1277314850945,9.21714361843206,365,83454,228.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100034882,König-Karls-Brücke,Landeshauptstadt Stuttgart,607,48.79912609299229,9.210372161982697,365,1122956,3076.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100034894,Böblinger Straße,Landeshauptstadt Stuttgart,607,48.74668,9.13559,365,417868,1144.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100035363,Waiblinger Str. Ri. Wilhelmsplatz,Landeshauptstadt Stuttgart,607,48.80511,9.22625,365,61127,167.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100036542,Hauptstraße neu,Stadt Offenburg,750,48.46799,7.94231,365,247777,678.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100037257,Kurt-Schumacher-Brücke Süd (Hafenstr.),Stadt Mannheim,4197,49.49048318113125,8.456591129931805,365,19146,52.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100037408,Hardware für Waiblinger-/ Taubenheimstr.,Landeshauptstadt Stuttgart,607,48.80502,9.22649,354,106758,301.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100038858,Untere Hartmattenstraße / Hauptfriedhof,Stadt Lörrach,3938,47.61852887926996,7.672214845402785,365,431927,1183.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100041999,Alleenstraße,Stadt Ludwigsburg,6011,48.89318853889096,9.192943238836945,365,1006798,2758.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100042486,Taubenheimstraße,Landeshauptstadt Stuttgart,607,48.804909684344075,9.226946272791574,365,101621,278.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100042487,Waiblinger Straße,Landeshauptstadt Stuttgart,607,48.80513535517377,9.225987627445804,365,120375,329.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100042618,Lindenhofüberführung,Stadt Mannheim,4197,49.47992130234137,8.465398387292735,365,510877,1399.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100042619,Neckarauer Übergang -Schwetzinger Str.,Stadt Mannheim,4197,49.47192734170764,8.484181165695192,365,419702,1149.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100042620,Schlosspark Lindenhof (Richtung Jugendherberge),Stadt Mannheim,4197,49.48163244019696,8.460354660790884,365,540383,1480.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100042621,Kurt-Schumacher-Brücke Nord (Akademiestr),Stadt Mannheim,4197,49.49176840375131,8.457699614096843,365,466646,1278.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100043759,Konrad-Adenauer-Brücke,Stadt Mannheim,4197,49.48159000893829,8.457515535299478,365,780290,2137.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100043761,Kurpfalzbrücke,Stadt Mannheim,4197,49.49409911382334,8.472162512948664,365,2005999,5495.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100046462,Herosepark,Stadt Konstanz,6456,47.66936,9.17467,365,3265977,8947.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100048811,Ernst-Walz-Brücke Querschnitt,Stadt Heidelberg,4206,49.40953402601704,8.676711154365599,365,2824759,7739.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100048812,Thedor-Heuss-Brücke Querschnitt,Stadt Heidelberg,4206,49.41179170458847,8.692717007248563,365,3009944,8246.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100048813,Rohrbacher Straße Querschnitt,Stadt Heidelberg,4206,49.397682399063164,8.689534722556413,365,1159879,3177.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100048814,Liebermannstraße,Stadt Heidelberg,4206,49.396327404063875,8.688098472233529,365,1609855,4410.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100049883,Schlierbacher Landstraße,Stadt Heidelberg,4206,49.414704846474805,8.71839594333201,131,90409,690.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100049901,Ziegelhäuser Landstraße,Stadt Heidelberg,4206,49.41925887156788,8.725964292061843,145,98312,678.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100050750,Kurfürstenanlage Querschnitt,Stadt Heidelberg,4206,49.406487543497484,8.68846627824381,365,508791,1393.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100056769,Hardtstraße,Stadt Heidelberg,4206,49.3886384101731,8.676692652778558,345,593940,1721.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100056770,Bahnstadtpromenade,Stadt Heidelberg,4206,49.39770881177102,8.672678949737529,334,867084,2596.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100056850,03 WGT Krankenhaus Ost,Ravensburg Tws Gmbh & Co. Kg,7116,47.80081747027417,9.632134790175131,212,75939,358.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100056851,04 WGT Krankenhaus West,Ravensburg Tws Gmbh & Co. Kg,7116,47.80105,9.632,267,166606,624.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100056852,05 RV Eissporthalle,Stadt Ravensburg,7802,47.7933,9.61543,195,52900,271.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100056853,06 Meersburger Brücke abwärts,Stadt Ravensburg,7802,47.78255792377975,9.60396822197144,261,112442,430.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100056854,07 Meersburger Brücke aufwärts,Ravensburg Tws Gmbh & Co. Kg,7116,47.78236168083926,9.602486523685213,365,195833,536.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100056855,08 RV Bahnhofstr.,Stadt Ravensburg,7802,47.78530891015364,9.607066512107851,262,154349,589.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100057246,Blautal Lupferbrücke,Stadt Ulm,7152,48.4008931,9.9576309,344,400212,1163.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100059184,Berliner Straße Querschnitt,Stadt Heidelberg,4206,49.42197166293551,8.677004169311507,346,255323,737.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100059187,Eppelheimer Str. Querschnitt,Stadt Heidelberg,4206,49.40470762611589,8.64976028739517,365,329646,903.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100060100,Samaraweg,Landeshauptstadt Stuttgart,607,48.80734,9.18612,365,512064,1402.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100060133,Römerstraße,Landkreis Böblingen,6811,48.7116,9.0814,365,232134,636.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100061257,Waldburgstraße,Landeshauptstadt Stuttgart,607,48.716494,9.08652,365,157140,430.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100061633,Kremmlerstraße,Landeshauptstadt Stuttgart,607,48.739821,9.152228,365,253755,695.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100061648,Kirchheimer Straße,Landeshauptstadt Stuttgart,607,48.740003,9.226692,365,227037,622.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100062943,Stuttgarter Straße,Landeshauptstadt Stuttgart,607,48.8115094776975,9.167497239565906,365,169979,465.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100062945,Solitudestraße,Landeshauptstadt Stuttgart,607,48.806686810669746,9.104345440864565,365,165575,453.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100063203,Am Kräherwald,Landeshauptstadt Stuttgart,607,48.78424,9.147031,365,154599,423.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100063204,Inselstraße,Landeshauptstadt Stuttgart,607,48.779637,9.248607,365,338760,928.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100063205,Neckartalstraße,Landeshauptstadt Stuttgart,607,48.826,9.21488,365,210178,575.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100063206,Lautenschlager Straße,Landeshauptstadt Stuttgart,607,48.78027,9.17741,365,453108,1241.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100063225,Tübinger Straße,Landeshauptstadt Stuttgart,607,48.76976122395633,9.172275119691045,365,890510,2439.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,100064303,Neckarbogen,Stadt Heilbronn,4100,49.1469,9.2106,365,318259,871.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300014392,Schlieffenstraße,Stadt Ludwigsburg,6011,48.89376701735068,9.164308905601503,305,123865,406.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300014706,Fuchshof,Stadt Ludwigsburg,6011,48.89027528881407,9.219911098480226,365,317395,869.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300014757,K 1077 Radschnellweg Böblingen-Ehningen,Landkreis Böblingen,6811,48.6737828326875,8.9748752117157,365,151093,414.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300014844,01 / 02 WGT Doggenriedstraße,Ravensburg Tws Gmbh & Co. Kg,7116,47.81064893394001,9.648069441318514,60,8420,140.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300014866,Seestraße,Stadt Ludwigsburg,6011,48.8895134247259,9.190567731857302,356,168193,472.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300015196,Radweg am Kocher,Stadtverwaltung Aalen,7555,48.83199093956435,10.09872078895569,365,107526,294.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300015452,Schlossstraße,Stadt Ludwigsburg,6011,48.90022430906293,9.194172620773317,365,471643,1292.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300015457,Kesseläcker (Verl. Nussackerweg),Stadt Ludwigsburg,6011,48.90177238337826,9.171904921531679,365,106994,293.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300015458,Zugwiesen,Stadt Ludwigsburg,6011,48.90932869563591,9.240982532501222,365,290557,796.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300015617,Bismarckstraße,Stadt Ludwigsburg,6011,48.89866,9.18156,365,250803,687.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300015618,Solitudeallee,Stadt Ludwigsburg,6011,48.883562725714086,9.182724952697756,349,197594,566.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300016792,Bahnhaltepunkt Fürstenberg,Stadt Konstanz,6456,47.677375,9.162819,365,1059511,2902.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300016793,Bahnhaltepunkt Petershausen,Stadt Konstanz,6456,47.673801,9.173952,365,1114635,3053.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300017238,Tübinger Tor,Stadt Reutlingen,7581,48.49084982246364,9.20907497406006,365,582089,1594.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300017241,Charlottenstraße,Stadt Reutlingen,7581,48.49432670109974,9.22031879425049,365,182527,500.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300017242,Konrad-Adenauer-Straße,Stadt Reutlingen,7581,48.492179,9.200207,365,170665,467.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300017243,Metzgerstraße,Stadt Reutlingen,7581,48.490971,9.214631,365,186812,511.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300017245,Bellinostraße,Stadt Reutlingen,7581,48.48606,9.20877,365,310335,850.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300017246,Hindenburgstraße,Stadt Reutlingen,7581,48.487629,9.213277,365,250193,685.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300017247,Moltkestraße,Stadt Reutlingen,7581,48.490048,9.200935,365,75785,207.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300017248,Unter den Linden,Stadt Reutlingen,7581,48.49532,9.20736,365,320784,878.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300018442,Aldinger Straße,Stadt Ludwigsburg,6011,48.88313941250021,9.21056628227234,365,114214,312.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300018443,Bottwartalstraße,Stadt Ludwigsburg,6011,48.90348261474315,9.198206663131716,365,319950,876.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300018445,Marbacher Straße - Neckarbrücke,Stadt Ludwigsburg,6011,48.907326013939354,9.219095706939699,365,132777,363.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300018447,Marbacher Straße - Favoritepark,Stadt Ludwigsburg,6011,48.902491745557704,9.195814132690431,365,498696,1366.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300019805,Königinallee,Stadt Ludwigsburg,6011,48.88483617136294,9.206655621528627,365,168929,462.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300020056,Friedrich-Ebert-Straße,Stadt Ludwigsburg,6011,48.89303342189355,9.206430315971376,365,842240,2307.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300020139,Backnang (Plattenwald) - Oppenweiler Straße (K1897),Landratsamt Rems-Murr-Kreis,7959,48.95925,9.46632,365,56383,154.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300020140,Kirchberg an der Murr - Marbacher Straße (K1834) ,Landratsamt Rems-Murr-Kreis,7959,48.951324,9.30785,365,57924,158.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300020143,Weinstadt (Beutelsbach) - Schorndorfer Straße - K1866,Landratsamt Rems-Murr-Kreis,7959,48.814838,9.389305,365,164121,449.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300024049,Fahrradunterführung Romeiasstraße,Stadt Singen,8270,47.760784135690606,8.849986195564272,235,60457,257.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300026106,Robert-Franck-Allee Stadtauswärts,Stadt Ludwigsburg,6011,48.887238344817604,9.200690388679506,160,26878,168.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300026107,Robert-Franck-Allee stadteinwärts,Stadt Ludwigsburg,6011,48.887315946147545,9.200642108917238,164,45586,278.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300028766,Martin-Luther-Straße,Stadt Ludwigsburg,6011,48.89617228848256,9.17989253997803,58,21382,368.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300029573,Korb (K1912),Landratsamt Rems-Murr-Kreis,7959,48.854137,9.355443,19,253,13.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300029574,Urbach - Schorndorf (K 1881),Landratsamt Rems-Murr-Kreis,7959,48.80715557529007,9.55338502481027,19,1395,73.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300029583,Hohnweiler - Oberweissach (K 1838),Landratsamt Rems-Murr-Kreis,7959,48.928053,9.513254,16,401,25.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300029584,Unterweissach (K1907),Landratsamt Rems-Murr-Kreis,7959,48.926946,9.465984,16,354,22.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300029585,Höfen - Hertmannsweiler (K 1851),Landratsamt Rems-Murr-Kreis,7959,48.880026,9.424672,16,79,4.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300033853,Feudenheimstr. stadtauswärts,Stadt Mannheim,4197,49.48873329321872,8.513210378587246,17,3312,194.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300034898,Luzenbergstr.,Stadt Mannheim,4197,49.51437950394198,8.473093919456005,17,5302,311.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300066823,Neckarufer,Stadt Heilbronn,4100,49.139652,9.214609,365,697266,1910.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2022,300069339,FR2 Güterbahn Süd / Ferd.-Weiß-Str.,Stadt Freiburg,751,47.998592,7.8220816,365,1179985,3232.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100003358,Fuß- & Radtunnel Südportal - Derendinger Allee,Stadt Tübingen,667,48.518,9.04806,364,1587080,4360.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100003359,Unterführung Steinlach/Karlstraße Südseite - Steinlachallee,Stadt Tübingen,667,48.515434,9.058865,365,2588338,7091.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100004165,Erbprinzenstraße,Stadt Karlsruhe,752,49.0072864,8.4027153,362,1637095,4522.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100004595,Wiwilibrücke,Stadt Freiburg,751,47.995213,7.8407526,365,3722488,10198.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100008949,Berliner Platz,Stadt Lörrach,3938,47.61974,7.65936,362,216069,596.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100012161,Plöck,Stadt Heidelberg,4206,49.40913,8.698543,365,1474616,4040.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100012608,Gaisbergstraße,Stadt Heidelberg,4206,49.406723,8.69424,365,1886236,5167.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100013034,Mannheimer Straße,Stadt Heidelberg,4206,49.4118,8.65914,365,46,0.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100013246,Renzstraße,Stadt Mannheim,4197,49.49027,8.481114,365,1425396,3905.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100013457,Barometer Kirchheim u. Teck,Stadt Kirchheim Unter Teck,4138,48.64519,9.451567,365,408042,1117.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100017862,Taubenheimstr. von Kursaal,Landeshauptstadt Stuttgart,607,48.8053582624478,9.226311008519307,365,142103,389.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100025372,FR3 Eschholzstr. / Egonstr.,Stadt Freiburg,751,47.999683,7.83709,365,1181560,3237.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100026408,Neckartalradweg Hirschau - parallel L371,Stadt Tübingen,667,48.50357,9.02496,365,316980,868.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100026599,Jungbuschbrücke,Stadt Mannheim,4197,49.49716705552479,8.459196598269047,365,416456,1141.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100027946,Route Nord,Stadt Heilbronn,4100,49.1459166479812,9.21454602107269,365,114435,313.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100027947,Route Süd,Stadt Heilbronn,4100,49.1277314850945,9.21714361843206,365,79860,218.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100034882,König-Karls-Brücke,Landeshauptstadt Stuttgart,607,48.79912609299229,9.210372161982697,365,1160001,3178.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100034894,Böblinger Straße,Landeshauptstadt Stuttgart,607,48.74668,9.13559,365,425474,1165.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100035363,Waiblinger Str. Ri. Wilhelmsplatz,Landeshauptstadt Stuttgart,607,48.80511,9.22625,365,58801,161.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100036542,Hauptstraße neu,Stadt Offenburg,750,48.46799,7.94231,62,23460,378.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100037257,Kurt-Schumacher-Brücke Süd (Hafenstr.),Stadt Mannheim,4197,49.49048318113125,8.456591129931805,365,143172,392.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100037408,Hardware für Waiblinger-/ Taubenheimstr.,Landeshauptstadt Stuttgart,607,48.80502,9.22649,364,109229,300.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100038858,Untere Hartmattenstraße / Hauptfriedhof,Stadt Lörrach,3938,47.61852887926996,7.672214845402785,365,433134,1186.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100041999,Alleenstraße,Stadt Ludwigsburg,6011,48.89318853889096,9.192943238836945,365,975170,2671.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100042486,Taubenheimstraße,Landeshauptstadt Stuttgart,607,48.804909684344075,9.226946272791574,365,194888,533.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100042487,Waiblinger Straße,Landeshauptstadt Stuttgart,607,48.80513535517377,9.225987627445804,365,115245,315.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100042618,Lindenhofüberführung,Stadt Mannheim,4197,49.47992130234137,8.465398387292735,352,209910,596.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100042619,Neckarauer Übergang -Schwetzinger Str.,Stadt Mannheim,4197,49.47192734170764,8.484181165695192,365,369847,1013.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100042620,Schlosspark Lindenhof (Richtung Jugendherberge),Stadt Mannheim,4197,49.48163244019696,8.460354660790884,365,499395,1368.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100042621,Kurt-Schumacher-Brücke Nord (Akademiestr),Stadt Mannheim,4197,49.49176840375131,8.457699614096843,365,281603,771.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100043759,Konrad-Adenauer-Brücke,Stadt Mannheim,4197,49.48159000893829,8.457515535299478,365,810331,2220.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100043761,Kurpfalzbrücke,Stadt Mannheim,4197,49.49409911382334,8.472162512948664,365,1986547,5442.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100046462,Herosepark,Stadt Konstanz,6456,47.66936,9.17467,365,3357531,9198.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100048811,Ernst-Walz-Brücke Querschnitt,Stadt Heidelberg,4206,49.40953402601704,8.676711154365599,365,2823235,7734.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100048812,Thedor-Heuss-Brücke Querschnitt,Stadt Heidelberg,4206,49.41179170458847,8.692717007248563,365,2981284,8167.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100048813,Rohrbacher Straße Querschnitt,Stadt Heidelberg,4206,49.397682399063164,8.689534722556413,365,544478,1491.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100048814,Liebermannstraße,Stadt Heidelberg,4206,49.396327404063875,8.688098472233529,307,109306,356.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100049883,Schlierbacher Landstraße,Stadt Heidelberg,4206,49.414704846474805,8.71839594333201,3,0,0.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100049901,Ziegelhäuser Landstraße,Stadt Heidelberg,4206,49.41925887156788,8.725964292061843,25,0,0.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100050750,Kurfürstenanlage Querschnitt,Stadt Heidelberg,4206,49.406487543497484,8.68846627824381,365,358677,982.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100056769,Hardtstraße,Stadt Heidelberg,4206,49.3886384101731,8.676692652778558,195,338589,1736.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100056770,Bahnstadtpromenade,Stadt Heidelberg,4206,49.39770881177102,8.672678949737529,26,0,0.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100056850,03 WGT Krankenhaus Ost,Ravensburg Tws Gmbh & Co. Kg,7116,47.80081747027417,9.632134790175131,352,153381,435.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100056851,04 WGT Krankenhaus West,Ravensburg Tws Gmbh & Co. Kg,7116,47.80105,9.632,365,238849,654.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100056852,05 RV Eissporthalle,Stadt Ravensburg,7802,47.7933,9.61543,365,124455,341.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100056853,06 Meersburger Brücke abwärts,Stadt Ravensburg,7802,47.78255792377975,9.60396822197144,340,149803,440.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100056854,07 Meersburger Brücke aufwärts,Ravensburg Tws Gmbh & Co. Kg,7116,47.78236168083926,9.602486523685213,365,189604,519.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100056855,08 RV Bahnhofstr.,Stadt Ravensburg,7802,47.78530891015364,9.607066512107851,365,244427,669.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100057246,Blautal Lupferbrücke,Stadt Ulm,7152,48.4008931,9.9576309,356,410716,1153.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100059184,Berliner Straße Querschnitt,Stadt Heidelberg,4206,49.42197166293551,8.677004169311507,365,271644,744.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100059187,Eppelheimer Str. Querschnitt,Stadt Heidelberg,4206,49.40470762611589,8.64976028739517,365,268971,736.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100060100,Samaraweg,Landeshauptstadt Stuttgart,607,48.80734,9.18612,365,494982,1356.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100060133,Römerstraße,Landkreis Böblingen,6811,48.7116,9.0814,365,228239,625.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100061257,Waldburgstraße,Landeshauptstadt Stuttgart,607,48.716494,9.08652,365,157159,430.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100061633,Kremmlerstraße,Landeshauptstadt Stuttgart,607,48.739821,9.152228,365,257052,704.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100061648,Kirchheimer Straße,Landeshauptstadt Stuttgart,607,48.740003,9.226692,365,224741,615.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100062943,Stuttgarter Straße,Landeshauptstadt Stuttgart,607,48.8115094776975,9.167497239565906,365,176035,482.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100062945,Solitudestraße,Landeshauptstadt Stuttgart,607,48.806686810669746,9.104345440864565,365,145463,398.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100063203,Am Kräherwald,Landeshauptstadt Stuttgart,607,48.78424,9.147031,365,148213,406.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100063204,Inselstraße,Landeshauptstadt Stuttgart,607,48.779637,9.248607,365,342875,939.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100063205,Neckartalstraße,Landeshauptstadt Stuttgart,607,48.826,9.21488,365,166101,455.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100063206,Lautenschlager Straße,Landeshauptstadt Stuttgart,607,48.78027,9.17741,365,483800,1325.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100063225,Tübinger Straße,Landeshauptstadt Stuttgart,607,48.76976122395633,9.172275119691045,365,979918,2684.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,100064303,Neckarbogen,Stadt Heilbronn,4100,49.1469,9.2106,365,319125,874.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300014392,Schlieffenstraße,Stadt Ludwigsburg,6011,48.89376701735068,9.164308905601503,365,156633,429.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300014706,Fuchshof,Stadt Ludwigsburg,6011,48.89027528881407,9.219911098480226,365,309637,848.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300014757,K 1077 Radschnellweg Böblingen-Ehningen,Landkreis Böblingen,6811,48.6737828326875,8.9748752117157,365,157732,432.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300014844,01 / 02 WGT Doggenriedstraße,Ravensburg Tws Gmbh & Co. Kg,7116,47.81064893394001,9.648069441318514,341,82331,241.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300014866,Seestraße,Stadt Ludwigsburg,6011,48.8895134247259,9.190567731857302,365,186956,512.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300015196,Radweg am Kocher,Stadtverwaltung Aalen,7555,48.83199093956435,10.09872078895569,327,94033,287.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300015452,Schlossstraße,Stadt Ludwigsburg,6011,48.90022430906293,9.194172620773317,365,459907,1260.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300015457,Kesseläcker (Verl. Nussackerweg),Stadt Ludwigsburg,6011,48.90177238337826,9.171904921531679,365,97877,268.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300015458,Zugwiesen,Stadt Ludwigsburg,6011,48.90932869563591,9.240982532501222,365,286594,785.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300015617,Bismarckstraße,Stadt Ludwigsburg,6011,48.89866,9.18156,365,237110,649.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300015618,Solitudeallee,Stadt Ludwigsburg,6011,48.883562725714086,9.182724952697756,365,202865,555.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300016792,Bahnhaltepunkt Fürstenberg,Stadt Konstanz,6456,47.677375,9.162819,365,1189014,3257.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300016793,Bahnhaltepunkt Petershausen,Stadt Konstanz,6456,47.673801,9.173952,365,1171769,3210.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300017238,Tübinger Tor,Stadt Reutlingen,7581,48.49084982246364,9.20907497406006,365,579513,1587.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300017241,Charlottenstraße,Stadt Reutlingen,7581,48.49432670109974,9.22031879425049,365,228104,624.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300017242,Konrad-Adenauer-Straße,Stadt Reutlingen,7581,48.492179,9.200207,365,168957,462.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300017243,Metzgerstraße,Stadt Reutlingen,7581,48.490971,9.214631,365,190798,522.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300017245,Bellinostraße,Stadt Reutlingen,7581,48.48606,9.20877,365,251788,689.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300017246,Hindenburgstraße,Stadt Reutlingen,7581,48.487629,9.213277,365,267939,734.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300017247,Moltkestraße,Stadt Reutlingen,7581,48.490048,9.200935,365,73686,201.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300017248,Unter den Linden,Stadt Reutlingen,7581,48.49532,9.20736,365,321776,881.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300018442,Aldinger Straße,Stadt Ludwigsburg,6011,48.88313941250021,9.21056628227234,365,117413,321.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300018443,Bottwartalstraße,Stadt Ludwigsburg,6011,48.90348261474315,9.198206663131716,365,326880,895.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300018445,Marbacher Straße - Neckarbrücke,Stadt Ludwigsburg,6011,48.907326013939354,9.219095706939699,365,144674,396.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300018447,Marbacher Straße - Favoritepark,Stadt Ludwigsburg,6011,48.902491745557704,9.195814132690431,365,490631,1344.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300019805,Königinallee,Stadt Ludwigsburg,6011,48.88483617136294,9.206655621528627,365,159670,437.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300020056,Friedrich-Ebert-Straße,Stadt Ludwigsburg,6011,48.89303342189355,9.206430315971376,365,787206,2156.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300020139,Backnang (Plattenwald) - Oppenweiler Straße (K1897),Landratsamt Rems-Murr-Kreis,7959,48.95925,9.46632,365,54958,150.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300020140,Kirchberg an der Murr - Marbacher Straße (K1834) ,Landratsamt Rems-Murr-Kreis,7959,48.951324,9.30785,365,56264,154.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300020143,Weinstadt (Beutelsbach) - Schorndorfer Straße - K1866,Landratsamt Rems-Murr-Kreis,7959,48.814838,9.389305,365,151548,415.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300024049,Fahrradunterführung Romeiasstraße,Stadt Singen,8270,47.760784135690606,8.849986195564272,365,205803,563.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300026106,Robert-Franck-Allee Stadtauswärts,Stadt Ludwigsburg,6011,48.887238344817604,9.200690388679506,365,64851,177.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300026107,Robert-Franck-Allee stadteinwärts,Stadt Ludwigsburg,6011,48.887315946147545,9.200642108917238,365,109488,300.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300028766,Martin-Luther-Straße,Stadt Ludwigsburg,6011,48.89617228848256,9.17989253997803,365,167232,458.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300029573,Korb (K1912),Landratsamt Rems-Murr-Kreis,7959,48.854137,9.355443,365,18634,51.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300029574,Urbach - Schorndorf (K 1881),Landratsamt Rems-Murr-Kreis,7959,48.80715557529007,9.55338502481027,365,64459,176.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300029583,Hohnweiler - Oberweissach (K 1838),Landratsamt Rems-Murr-Kreis,7959,48.928053,9.513254,365,26195,71.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300029584,Unterweissach (K1907),Landratsamt Rems-Murr-Kreis,7959,48.926946,9.465984,365,25133,68.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300029585,Höfen - Hertmannsweiler (K 1851),Landratsamt Rems-Murr-Kreis,7959,48.880026,9.424672,365,8678,23.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300030648,Radbrücke Mitte - Wöhrdstraße,Stadt Tübingen,667,48.5178,9.06091,312,812271,2603.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300031079,Alte Rheinbrücke,Stadt Konstanz,6456,47.6670175692813,9.179161638021471,284,1697434,5976.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300031088,Friedrichstraße,Stadt Konstanz,6456,47.6741409,9.1838452,284,829111,2919.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300033010,Mundenhofer Str. / Mundenhof,Stadt Freiburg,751,48.00799,7.7802444,221,122178,552.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300033441,Wernerstraße,Stadt Ludwigsburg,6011,48.895584,9.17941,165,109844,665.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300033853,Feudenheimstr. stadtauswärts,Stadt Mannheim,4197,49.48873329321872,8.513210378587246,365,188194,515.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300033855,Feudenheimerstr. stadteinwärts,Stadt Mannheim,4197,49.48904,8.51371,341,188942,554.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300034898,Luzenbergstr.,Stadt Mannheim,4197,49.51437950394198,8.473093919456005,365,251548,689.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300034899,B38. RI. AUS,Stadt Mannheim,4197,49.5029295,8.4976733,341,245000,718.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300034900,Theodor-Heuss-Anlage. RI. IN.,Stadt Mannheim,4197,49.4778835,8.5039119,341,175387,514.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300034901,Theodor-Heuss-Anlage. RI. AUS,Stadt Mannheim,4197,49.4777099,8.5036877,341,111484,326.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300034976,Fernmeldeturm.,Stadt Mannheim,4197,49.48678,8.49342,341,598898,1756.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300036571,Hohenzollernstraße Stadteinwärts,Stadt Ludwigsburg,6011,48.88377,9.1906,83,7526,90.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300036572,Hohenzollernstraße Stadtauswärts,Stadt Ludwigsburg,6011,48.88377,9.19063,83,9675,116.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300037764,Murger Weg / RheinRadWeg,Stadt Bad Säckingen,8953,47.5597234,7.9627443,40,8874,221.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300037773,Bündtenweg - Wallbach / RheinRadWeg,Stadt Bad Säckingen,8953,47.5747946,7.9113886,40,3110,77.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038186,Schöllhütte - Ebni (L 1120),Landratsamt Rems-Murr-Kreis,7959,48.92376,9.584773,19,234,12.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038205,Berglen - Erlenhof (K 1915),Landratsamt Rems-Murr-Kreis,7959,48.85560168784329,9.458814114332199,18,1170,65.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038212,Murrhardt - Fornsbach (L 1066),Landratsamt Rems-Murr-Kreis,7959,48.970707,9.6322,19,773,40.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038214,Birkenweisbuch - Schornbach (K 1916),Landratsamt Rems-Murr-Kreis,7959,48.835323,9.50217,18,275,15.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038236,Nellmersbach - Erbstetten (K 1846),Landratsamt Rems-Murr-Kreis,7959,48.914461322817054,9.400096047174886,17,349,20.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038243,Erbstetten - Burgstall (K 1906),Landratsamt Rems-Murr-Kreis,7959,48.923052,9.377255,17,494,29.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038305,Rienharz - Welzheim (K 1887),Landratsamt Rems-Murr-Kreis,7959,48.86889,9.646162,14,207,14.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038313,Hellershof - Cronhütte (K 1892),Landratsamt Rems-Murr-Kreis,7959,48.90954,9.690665,14,128,9.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038352,Schmiden - Sommerrain (K1910),Landratsamt Rems-Murr-Kreis,7959,48.825623,9.251395,13,605,46.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038366,Neustadt - Waiblingen (K1909),Landratsamt Rems-Murr-Kreis,7959,48.84449,9.317443,13,147,11.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038412,Beutelsbach - (Aichwald) Aichelberg (K 1864),Landratsamt Rems-Murr-Kreis,7959,48.7937,9.391913,12,351,29.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300038417,Grunbach - Buoch (K 1913),Landratsamt Rems-Murr-Kreis,7959,48.83138677420919,9.407580874540146,12,171,14.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300066823,Neckarufer,Stadt Heilbronn,4100,49.139652,9.214609,365,661258,1811.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2023,300069339,FR2 Güterbahn Süd / Ferd.-Weiß-Str.,Stadt Freiburg,751,47.998592,7.8220816,365,1329024,3641.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100003358,Fuß- & Radtunnel Südportal - Derendinger Allee,Stadt Tübingen,667,48.518,9.04806,366,1756386,4798.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100003359,Unterführung Steinlach/Karlstraße Südseite - Steinlachallee,Stadt Tübingen,667,48.515434,9.058865,366,2537655,6933.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100004165,Erbprinzenstraße,Stadt Karlsruhe,752,49.0072864,8.4027153,364,1544817,4244.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100004595,Wiwilibrücke,Stadt Freiburg,751,47.995213,7.8407526,366,3570158,9754.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100008949,Berliner Platz,Stadt Lörrach,3938,47.61974,7.65936,366,211470,577.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100012161,Plöck,Stadt Heidelberg,4206,49.40913,8.698543,366,1259189,3440.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100012608,Gaisbergstraße,Stadt Heidelberg,4206,49.406723,8.69424,305,887310,2909.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100013034,Mannheimer Straße,Stadt Heidelberg,4206,49.4118,8.65914,366,250637,684.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100013246,Renzstraße,Stadt Mannheim,4197,49.49027,8.481114,366,1305969,3568.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100013457,Barometer Kirchheim u. Teck,Stadt Kirchheim Unter Teck,4138,48.64519,9.451567,366,309369,845.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100017862,Taubenheimstr. von Kursaal,Landeshauptstadt Stuttgart,607,48.8053582624478,9.226311008519307,366,42919,117.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100025372,FR3 Eschholzstr. / Egonstr.,Stadt Freiburg,751,47.999683,7.83709,366,1195187,3265.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100026408,Neckartalradweg Hirschau - parallel L371,Stadt Tübingen,667,48.50357,9.02496,291,148732,511.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100026599,Jungbuschbrücke,Stadt Mannheim,4197,49.49716705552479,8.459196598269047,266,271284,1019.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100027946,Route Nord,Stadt Heilbronn,4100,49.1459166479812,9.21454602107269,366,139033,379.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100027947,Route Süd,Stadt Heilbronn,4100,49.1277314850945,9.21714361843206,366,76229,208.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100034882,König-Karls-Brücke,Landeshauptstadt Stuttgart,607,48.79912609299229,9.210372161982697,366,958377,2618.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100034894,Böblinger Straße,Landeshauptstadt Stuttgart,607,48.74668,9.13559,366,445901,1218.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100035363,Waiblinger Str. Ri. Wilhelmsplatz,Landeshauptstadt Stuttgart,607,48.80511,9.22625,366,58498,159.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100037257,Kurt-Schumacher-Brücke Süd (Hafenstr.),Stadt Mannheim,4197,49.49048318113125,8.456591129931805,366,27949,76.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100037408,Hardware für Waiblinger-/ Taubenheimstr.,Landeshauptstadt Stuttgart,607,48.80502,9.22649,366,105065,287.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100038858,Untere Hartmattenstraße / Hauptfriedhof,Stadt Lörrach,3938,47.61852887926996,7.672214845402785,366,408155,1115.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100041999,Alleenstraße,Stadt Ludwigsburg,6011,48.89318853889096,9.192943238836945,366,933335,2550.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100042486,Taubenheimstraße,Landeshauptstadt Stuttgart,607,48.804909684344075,9.226946272791574,366,96091,262.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100042487,Waiblinger Straße,Landeshauptstadt Stuttgart,607,48.80513535517377,9.225987627445804,366,110391,301.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100042618,Lindenhofüberführung,Stadt Mannheim,4197,49.47992130234137,8.465398387292735,366,550590,1504.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100042619,Neckarauer Übergang -Schwetzinger Str.,Stadt Mannheim,4197,49.47192734170764,8.484181165695192,366,371837,1015.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100042620,Schlosspark Lindenhof (Richtung Jugendherberge),Stadt Mannheim,4197,49.48163244019696,8.460354660790884,366,488581,1334.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100042621,Kurt-Schumacher-Brücke Nord (Akademiestr),Stadt Mannheim,4197,49.49176840375131,8.457699614096843,366,442206,1208.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100043759,Konrad-Adenauer-Brücke,Stadt Mannheim,4197,49.48159000893829,8.457515535299478,366,787718,2152.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100043761,Kurpfalzbrücke,Stadt Mannheim,4197,49.49409911382334,8.472162512948664,366,1647032,4500.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100046462,Herosepark,Stadt Konstanz,6456,47.66936,9.17467,366,3431797,9376.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100048811,Ernst-Walz-Brücke Querschnitt,Stadt Heidelberg,4206,49.40953402601704,8.676711154365599,366,2645165,7227.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100048812,Thedor-Heuss-Brücke Querschnitt,Stadt Heidelberg,4206,49.41179170458847,8.692717007248563,366,2894731,7909.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100048813,Rohrbacher Straße Querschnitt,Stadt Heidelberg,4206,49.397682399063164,8.689534722556413,366,287271,784.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100048814,Liebermannstraße,Stadt Heidelberg,4206,49.396327404063875,8.688098472233529,366,0,0.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100049883,Schlierbacher Landstraße,Stadt Heidelberg,4206,49.414704846474805,8.71839594333201,4,0,0.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100049901,Ziegelhäuser Landstraße,Stadt Heidelberg,4206,49.41925887156788,8.725964292061843,19,0,0.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100050750,Kurfürstenanlage Querschnitt,Stadt Heidelberg,4206,49.406487543497484,8.68846627824381,184,146701,797.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100056769,Hardtstraße,Stadt Heidelberg,4206,49.3886384101731,8.676692652778558,121,199519,1648.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100056770,Bahnstadtpromenade,Stadt Heidelberg,4206,49.39770881177102,8.672678949737529,88,164089,1864.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100056850,03 WGT Krankenhaus Ost,Ravensburg Tws Gmbh & Co. Kg,7116,47.80081747027417,9.632134790175131,366,148678,406.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100056851,04 WGT Krankenhaus West,Ravensburg Tws Gmbh & Co. Kg,7116,47.80105,9.632,314,179782,572.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100056852,05 RV Eissporthalle,Stadt Ravensburg,7802,47.7933,9.61543,366,120933,330.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100056853,06 Meersburger Brücke abwärts,Stadt Ravensburg,7802,47.78255792377975,9.60396822197144,366,168042,459.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100056854,07 Meersburger Brücke aufwärts,Ravensburg Tws Gmbh & Co. Kg,7116,47.78236168083926,9.602486523685213,366,196536,537.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100056855,08 RV Bahnhofstr.,Stadt Ravensburg,7802,47.78530891015364,9.607066512107851,366,246857,674.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100057246,Blautal Lupferbrücke,Stadt Ulm,7152,48.4008931,9.9576309,366,374272,1022.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100059184,Berliner Straße Querschnitt,Stadt Heidelberg,4206,49.42197166293551,8.677004169311507,225,152995,680.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100059187,Eppelheimer Str. Querschnitt,Stadt Heidelberg,4206,49.40470762611589,8.64976028739517,275,242186,880.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100060100,Samaraweg,Landeshauptstadt Stuttgart,607,48.80734,9.18612,366,506715,1384.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100060133,Römerstraße,Landkreis Böblingen,6811,48.7116,9.0814,366,237453,648.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100061257,Waldburgstraße,Landeshauptstadt Stuttgart,607,48.716494,9.08652,366,169766,463.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100061633,Kremmlerstraße,Landeshauptstadt Stuttgart,607,48.739821,9.152228,366,275511,752.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100061648,Kirchheimer Straße,Landeshauptstadt Stuttgart,607,48.740003,9.226692,366,218732,597.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100062943,Stuttgarter Straße,Landeshauptstadt Stuttgart,607,48.8115094776975,9.167497239565906,366,170725,466.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100062945,Solitudestraße,Landeshauptstadt Stuttgart,607,48.806686810669746,9.104345440864565,366,156478,427.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100063203,Am Kräherwald,Landeshauptstadt Stuttgart,607,48.78424,9.147031,366,154346,421.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100063204,Inselstraße,Landeshauptstadt Stuttgart,607,48.779637,9.248607,366,346105,945.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100063205,Neckartalstraße,Landeshauptstadt Stuttgart,607,48.826,9.21488,366,140180,383.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100063206,Lautenschlager Straße,Landeshauptstadt Stuttgart,607,48.78027,9.17741,366,569849,1557.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100063225,Tübinger Straße,Landeshauptstadt Stuttgart,607,48.76976122395633,9.172275119691045,366,946294,2585.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,100064303,Neckarbogen,Stadt Heilbronn,4100,49.1469,9.2106,366,311055,849.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300014392,Schlieffenstraße,Stadt Ludwigsburg,6011,48.89376701735068,9.164308905601503,366,164574,449.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300014706,Fuchshof,Stadt Ludwigsburg,6011,48.89027528881407,9.219911098480226,366,308402,842.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300014757,K 1077 Radschnellweg Böblingen-Ehningen,Landkreis Böblingen,6811,48.6737828326875,8.9748752117157,366,140026,382.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300014844,01 / 02 WGT Doggenriedstraße,Ravensburg Tws Gmbh & Co. Kg,7116,47.81064893394001,9.648069441318514,325,69598,214.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300014866,Seestraße,Stadt Ludwigsburg,6011,48.8895134247259,9.190567731857302,366,193876,529.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300015196,Radweg am Kocher,Stadtverwaltung Aalen,7555,48.83199093956435,10.09872078895569,219,40771,186.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300015452,Schlossstraße,Stadt Ludwigsburg,6011,48.90022430906293,9.194172620773317,366,460884,1259.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300015457,Kesseläcker (Verl. Nussackerweg),Stadt Ludwigsburg,6011,48.90177238337826,9.171904921531679,366,75031,205.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300015458,Zugwiesen,Stadt Ludwigsburg,6011,48.90932869563591,9.240982532501222,366,287642,785.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300015617,Bismarckstraße,Stadt Ludwigsburg,6011,48.89866,9.18156,366,203555,556.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300015618,Solitudeallee,Stadt Ludwigsburg,6011,48.883562725714086,9.182724952697756,366,191108,522.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300016792,Bahnhaltepunkt Fürstenberg,Stadt Konstanz,6456,47.677375,9.162819,366,1132292,3093.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300016793,Bahnhaltepunkt Petershausen,Stadt Konstanz,6456,47.673801,9.173952,366,1218151,3328.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300017238,Tübinger Tor,Stadt Reutlingen,7581,48.49084982246364,9.20907497406006,366,566221,1547.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300017241,Charlottenstraße,Stadt Reutlingen,7581,48.49432670109974,9.22031879425049,366,235145,642.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300017242,Konrad-Adenauer-Straße,Stadt Reutlingen,7581,48.492179,9.200207,366,159193,435.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300017243,Metzgerstraße,Stadt Reutlingen,7581,48.490971,9.214631,366,197576,539.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300017245,Bellinostraße,Stadt Reutlingen,7581,48.48606,9.20877,366,297924,814.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300017246,Hindenburgstraße,Stadt Reutlingen,7581,48.487629,9.213277,366,278784,761.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300017247,Moltkestraße,Stadt Reutlingen,7581,48.490048,9.200935,366,76364,208.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300017248,Unter den Linden,Stadt Reutlingen,7581,48.49532,9.20736,366,295039,806.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300018442,Aldinger Straße,Stadt Ludwigsburg,6011,48.88313941250021,9.21056628227234,366,118737,324.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300018443,Bottwartalstraße,Stadt Ludwigsburg,6011,48.90348261474315,9.198206663131716,366,323525,883.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300018445,Marbacher Straße - Neckarbrücke,Stadt Ludwigsburg,6011,48.907326013939354,9.219095706939699,366,155492,424.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300018447,Marbacher Straße - Favoritepark,Stadt Ludwigsburg,6011,48.902491745557704,9.195814132690431,366,486097,1328.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300019805,Königinallee,Stadt Ludwigsburg,6011,48.88483617136294,9.206655621528627,366,151618,414.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300020056,Friedrich-Ebert-Straße,Stadt Ludwigsburg,6011,48.89303342189355,9.206430315971376,366,760342,2077.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300020139,Backnang (Plattenwald) - Oppenweiler Straße (K1897),Landratsamt Rems-Murr-Kreis,7959,48.95925,9.46632,366,58772,160.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300020140,Kirchberg an der Murr - Marbacher Straße (K1834) ,Landratsamt Rems-Murr-Kreis,7959,48.951324,9.30785,366,56608,154.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300020143,Weinstadt (Beutelsbach) - Schorndorfer Straße - K1866,Landratsamt Rems-Murr-Kreis,7959,48.814838,9.389305,366,140716,384.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300024049,Fahrradunterführung Romeiasstraße,Stadt Singen,8270,47.760784135690606,8.849986195564272,366,201492,550.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300026106,Robert-Franck-Allee Stadtauswärts,Stadt Ludwigsburg,6011,48.887238344817604,9.200690388679506,366,66788,182.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300026107,Robert-Franck-Allee stadteinwärts,Stadt Ludwigsburg,6011,48.887315946147545,9.200642108917238,366,106461,290.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300028766,Martin-Luther-Straße,Stadt Ludwigsburg,6011,48.89617228848256,9.17989253997803,366,159255,435.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300029573,Korb (K1912),Landratsamt Rems-Murr-Kreis,7959,48.854137,9.355443,357,16806,47.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300029574,Urbach - Schorndorf (K 1881),Landratsamt Rems-Murr-Kreis,7959,48.80715557529007,9.55338502481027,366,63685,174.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300029583,Hohnweiler - Oberweissach (K 1838),Landratsamt Rems-Murr-Kreis,7959,48.928053,9.513254,366,26260,71.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300029584,Unterweissach (K1907),Landratsamt Rems-Murr-Kreis,7959,48.926946,9.465984,366,24810,67.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300029585,Höfen - Hertmannsweiler (K 1851),Landratsamt Rems-Murr-Kreis,7959,48.880026,9.424672,366,7820,21.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300030648,Radbrücke Mitte - Wöhrdstraße,Stadt Tübingen,667,48.5178,9.06091,366,483906,1322.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300031079,Alte Rheinbrücke,Stadt Konstanz,6456,47.6670175692813,9.179161638021471,366,1953957,5338.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300031088,Friedrichstraße,Stadt Konstanz,6456,47.6741409,9.1838452,366,1006800,2750.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300033010,Mundenhofer Str. / Mundenhof,Stadt Freiburg,751,48.00799,7.7802444,282,96785,343.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300033441,Wernerstraße,Stadt Ludwigsburg,6011,48.895584,9.17941,366,255628,698.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300033853,Feudenheimstr. stadtauswärts,Stadt Mannheim,4197,49.48873329321872,8.513210378587246,366,183524,501.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300033855,Feudenheimerstr. stadteinwärts,Stadt Mannheim,4197,49.48904,8.51371,366,163637,447.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300034898,Luzenbergstr.,Stadt Mannheim,4197,49.51437950394198,8.473093919456005,366,235294,642.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300034899,B38. RI. AUS,Stadt Mannheim,4197,49.5029295,8.4976733,366,74298,203.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300034900,Theodor-Heuss-Anlage. RI. IN.,Stadt Mannheim,4197,49.4778835,8.5039119,364,173229,475.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300034901,Theodor-Heuss-Anlage. RI. AUS,Stadt Mannheim,4197,49.4777099,8.5036877,366,89383,244.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300034976,Fernmeldeturm.,Stadt Mannheim,4197,49.48678,8.49342,353,630579,1786.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300036571,Hohenzollernstraße Stadteinwärts,Stadt Ludwigsburg,6011,48.88377,9.1906,366,53348,145.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300036572,Hohenzollernstraße Stadtauswärts,Stadt Ludwigsburg,6011,48.88377,9.19063,366,65208,178.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300037764,Murger Weg / RheinRadWeg,Stadt Bad Säckingen,8953,47.5597234,7.9627443,366,214258,585.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300037773,Bündtenweg - Wallbach / RheinRadWeg,Stadt Bad Säckingen,8953,47.5747946,7.9113886,366,90481,247.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038186,Schöllhütte - Ebni (L 1120),Landratsamt Rems-Murr-Kreis,7959,48.92376,9.584773,366,9081,24.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038205,Berglen - Erlenhof (K 1915),Landratsamt Rems-Murr-Kreis,7959,48.85560168784329,9.458814114332199,365,64900,177.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038212,Murrhardt - Fornsbach (L 1066),Landratsamt Rems-Murr-Kreis,7959,48.970707,9.6322,366,47157,128.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038214,Birkenweisbuch - Schornbach (K 1916),Landratsamt Rems-Murr-Kreis,7959,48.835323,9.50217,366,16787,45.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038236,Nellmersbach - Erbstetten (K 1846),Landratsamt Rems-Murr-Kreis,7959,48.914461322817054,9.400096047174886,360,16038,44.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038243,Erbstetten - Burgstall (K 1906),Landratsamt Rems-Murr-Kreis,7959,48.923052,9.377255,366,30404,83.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038305,Rienharz - Welzheim (K 1887),Landratsamt Rems-Murr-Kreis,7959,48.86889,9.646162,366,20286,55.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038313,Hellershof - Cronhütte (K 1892),Landratsamt Rems-Murr-Kreis,7959,48.90954,9.690665,366,7228,19.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038352,Schmiden - Sommerrain (K1910),Landratsamt Rems-Murr-Kreis,7959,48.825623,9.251395,366,41231,112.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038366,Neustadt - Waiblingen (K1909),Landratsamt Rems-Murr-Kreis,7959,48.84449,9.317443,366,11509,31.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038412,Beutelsbach - (Aichwald) Aichelberg (K 1864),Landratsamt Rems-Murr-Kreis,7959,48.7937,9.391913,366,11966,32.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300038417,Grunbach - Buoch (K 1913),Landratsamt Rems-Murr-Kreis,7959,48.83138677420919,9.407580874540146,366,7888,21.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300040059,B38. Ri. IN,Stadt Mannheim,4197,49.50321383552518,8.497743010375418,294,324459,1103.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300040250,Otto-Konz-Weg,Stadt Ludwigsburg,6011,48.907333065776264,9.221209287643434,286,203335,711.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300041361,Radallee,Stadt Baden-Baden,9002,48.769873,8.227995,254,261821,1030.8,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300041398,Radbrücke Ost,Stadt Tübingen,667,48.51824,9.06905,315,355092,1127.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300042289,H.-v.-Stephan-Str. 9 / JobRad,Stadt Freiburg,751,47.988126,7.836176,223,635859,2851.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300042684,FR2 Güterbahn Nord / Uniklinik,Stadt Freiburg,751,48.007889,7.835136,223,663034,2973.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300042686,FR8 Schützenallee / Stadthalle,Stadt Freiburg,751,47.986279,7.87144,223,727279,3261.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300042689,Rempartstraße / Mensa,Stadt Freiburg,751,47.992873,7.846815,223,1375952,6170.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300043051,RK 3 - Leingarten - Sportplatz Schluchtern,Landratsamt Heilbronn,9931,49.143731,9.090671,195,58156,298.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300043250,OAK-04: Obergröningen-Algishofen,Landratsamt Ostalbkreis,9187,48.911324,9.908901,194,17000,87.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300043251,OAK-06: Schwäbisch Gmünd-Zimmern,Landratsamt Ostalbkreis,9187,48.81864817100854,9.885200858116152,194,22154,114.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300043261,OAK-01: Oberkochen,Landratsamt Ostalbkreis,9187,48.79300157848723,10.123725682497026,195,86110,441.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300043269,OAK-05: Bopfingen,Landratsamt Ostalbkreis,9187,48.843575570288394,10.384351909160616,190,30312,159.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300043273,OAK-02: Ellwangen-Schrezheim,Landratsamt Ostalbkreis,9187,48.954403,10.117155,190,81808,430.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300043279,OAK-03: Bucher Stausee,Landratsamt Ostalbkreis,9187,48.907455,10.159574,190,57224,301.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300047091,Beethovenstraße,Stadt Konstanz,6456,47.67087,9.1945,57,36327,637.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300047174,Neubronnstraße,Stadt Emmendingen,9375,48.112831,7.864787,63,58534,929.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300047874,"Rommelshauser Straße, Rommelshausen Endersbach (L1198)",Landratsamt Rems-Murr-Kreis,7959,48.8082522,9.3359772,26,1757,67.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300047876,"Schmidener Straße, Waiblingen (K1910)",Landratsamt Rems-Murr-Kreis,7959,48.8363038,9.2989198,26,1979,76.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300047882,Weilerstraße Schwaikheim (K1850),Landratsamt Rems-Murr-Kreis,7959,48.8878663,9.3597709,26,480,18.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300047904,"Rudersberger Straße, Heutensbach (K1841)",Landratsamt Rems-Murr-Kreis,7959,48.9025417,9.4806127,25,49,2.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300047907,"Märchenstraße, Bartenbach (L1066)",Landratsamt Rems-Murr-Kreis,7959,48.994247,9.5388609,25,1250,50.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300047924,OAK-07: Westhausen,Landratsamt Ostalbkreis,9187,48.8879177,10.1474782,23,699,30.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300047961,OAK-11: Ellwangen-Röhlingen,Landratsamt Ostalbkreis,9187,48.9379408,10.2689743,23,53,2.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300047979,OAK-08: Waldstetten,Landratsamt Ostalbkreis,9187,48.7805881,9.8133394,22,1197,54.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300048016,OAK-10: Lorch,Landratsamt Ostalbkreis,9187,48.7911071,9.7209699,21,1359,64.7,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300048165,Bad Wimpfen,Regierungspräsidium Stuttgart Aussenstelle Heilbronn,9407,49.231792,9.183612,1,9,9.0,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300048419,OAK-09: Göggingen-Horn,Landratsamt Ostalbkreis,9187,48.8472236,9.91691464,10,111,11.1,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300049632,FR6 Rotteckring / H Theater,Stadt Freiburg,751,47.99559925236635,7.846005856990815,223,1712065,7677.4,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300066823,Neckarufer,Stadt Heilbronn,4100,49.139652,9.214609,366,648357,1771.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,300069339,FR2 Güterbahn Süd / Ferd.-Weiß-Str.,Stadt Freiburg,751,47.998592,7.8220816,366,1415037,3866.2,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,1831,Neckartal-Radweg,Horb Am Neckar,1831,48.44665,8.70202,179,14060,78.5,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,1840,"Neue Straße, Hauptroute 1",Stadt Schwäbisch-Hall,1840,49.11309,9.733892,21,5038,239.9,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,1843,Rathaussteg,Stadt Tuttlingen,1843,47.986194,8.817733,99,47774,482.6,DS-023,Datenlizenz Deutschland - Namensnennung 2.0
+2024,1842,Weimarstraße/Wilhelmstraße,Stadt Tuttlingen,1842,47.984723,8.814971,86,23243,270.3,DS-023,Datenlizenz Deutschland - Namensnennung 2.0

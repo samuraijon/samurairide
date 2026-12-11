@@ -1,0 +1,4 @@
+system_id,name,country,stations,capacity,station_feed_url,retrieved_utc,sha256,licence,source_id
+lyft_nyc,Citi Bike,US,2520,75522,https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json,2026-12-11T23:21:04Z,1bb2b1d30a25bada5212af63decc61ad553cac21741019347fd79343c9482e00,GBFS public feed; operator terms,DS-024
+velib_paris,Velib' Metropole,FR,1525,49198,https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/station_information.json,2026-12-11T23:21:04Z,fe4475f74d822037c62663288f4330544ea7748090f45b837b5af8b8ee233411,GBFS public feed; operator terms,DS-024
+bicing,Bicing,ES,549,14840,https://barcelona.publicbikesystem.net/customer/gbfs/v3.0/station_information,2026-12-11T23:21:04Z,8f98afbbeea1141d25b12600c0e5e225494fafab6886734d254d875c5d342e2f,GBFS public feed; operator terms,DS-024

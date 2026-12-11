@@ -141,6 +141,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/ecocounter-daily.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/edition-dates.csv"
   },
   {
@@ -161,11 +165,19 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/gbfs-snapshot.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/giro-women-prizes-2024.csv"
   },
   {
    "id": "DT-derived",
    "path": "data/derived/giro-women-prizes.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/goldencheetah-deposit.csv"
   },
   {
    "id": "DT-derived",
@@ -433,6 +445,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/stats19-series.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/team-budgets.csv"
   },
   {
@@ -500,8 +516,8 @@
    "path": "data/derived/women-share.csv"
   }
  ],
- "output_sha256": "8e8a21d0e08c27023232947823bc3e361bc9427b6d0944a766e83c9731911c3c",
- "rows": 1098,
+ "output_sha256": "836446bfaf22e20f0519d58e2c9848a5a4cf1ec435b69310bdeb4eb9add43023",
+ "rows": 1136,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",
  "rules": [

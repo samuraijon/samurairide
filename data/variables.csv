@@ -300,6 +300,18 @@ early-win.csv,DT-062,p25_career_years,descriptive,int,4,4,0.0,3,1,4,,,CC BY 4.0 
 early-win.csv,DT-062,p75_career_years,descriptive,int,4,4,0.0,4,2,10,,,CC BY 4.0 (inherited)
 early-win.csv,DT-062,share_5plus_pct,outcome,float,4,4,0.0,4,5.6,72.7,,total;all_rows;n,CC BY 4.0 (inherited)
 early-win.csv,DT-062,still_active_2020_pct,outcome,float,4,4,0.0,4,14.7,50,,,CC BY 4.0 (inherited)
+ecocounter-daily.csv,DT-096,year,key,int,624,624,0.0,6,2019,2024,year,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,counter_site_id,key,int,624,624,0.0,166,1831,300069339,,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,counter_site,outcome,text,624,624,0.0,166,,,,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,domain_name,descriptive,text,624,624,0.0,29,,,,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,domain_id,key,int,624,624,0.0,30,607,9931,,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,latitude,descriptive,float,624,624,0.0,165,47.56,49.51,,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,longitude,descriptive,float,624,624,0.0,166,7.659,10.38,,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,days,descriptive,int,624,624,0.0,110,1,366,,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,total_counts,outcome,int,624,624,0.0,618,0,3722488,,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,mean_daily,outcome,float,624,624,0.0,612,0,1.02e+04,,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,source_id,key,text,624,624,0.0,1,,,,,Datenlizenz Deutschland - Namensnennung 2.0
+ecocounter-daily.csv,DT-096,licence,descriptive,text,624,624,0.0,1,,,,,Datenlizenz Deutschland - Namensnennung 2.0
 edition-dates.csv,DT-018,race_name,key,text,6394,6394,0.0,5000,,,race name (normalised),,CC BY 4.0 (inherited from DS-003)
 edition-dates.csv,DT-018,first_date,descriptive,text,6394,6394,0.0,1820,,,,,CC BY 4.0 (inherited from DS-003)
 edition-dates.csv,DT-018,last_date,descriptive,text,6394,6394,0.0,1820,,,,,CC BY 4.0 (inherited from DS-003)
@@ -340,6 +352,16 @@ femmes-prizes.csv,DT-073,key,descriptive,text,7,7,0.0,7,,,,,"ASO copyright; offi
 femmes-prizes.csv,DT-073,category,descriptive,text,7,7,0.0,7,,,,,"ASO copyright; official facts (figures cited, PDF not republished)"
 femmes-prizes.csv,DT-073,eur,outcome,int,7,7,0.0,7,6500,118300,,,"ASO copyright; official facts (figures cited, PDF not republished)"
 femmes-prizes.csv,DT-073,share,outcome,float,7,7,0.0,7,2.51,45.6,,total;all_rows;n,"ASO copyright; official facts (figures cited, PDF not republished)"
+gbfs-snapshot.csv,DT-097,system_id,key,text,3,3,0.0,3,,,,,GBFS public feeds; each operator's terms
+gbfs-snapshot.csv,DT-097,name,key,text,3,3,0.0,3,,,,,GBFS public feeds; each operator's terms
+gbfs-snapshot.csv,DT-097,country,key,text,3,3,0.0,3,,,ISO country,,GBFS public feeds; each operator's terms
+gbfs-snapshot.csv,DT-097,stations,descriptive,int,3,3,0.0,3,549,2520,,,GBFS public feeds; each operator's terms
+gbfs-snapshot.csv,DT-097,capacity,descriptive,int,3,3,0.0,3,14840,75522,,,GBFS public feeds; each operator's terms
+gbfs-snapshot.csv,DT-097,station_feed_url,descriptive,text,3,3,0.0,3,,,,,GBFS public feeds; each operator's terms
+gbfs-snapshot.csv,DT-097,retrieved_utc,descriptive,text,3,3,0.0,1,,,,,GBFS public feeds; each operator's terms
+gbfs-snapshot.csv,DT-097,sha256,descriptive,text,3,3,0.0,3,,,,,GBFS public feeds; each operator's terms
+gbfs-snapshot.csv,DT-097,licence,descriptive,text,3,3,0.0,1,,,,,GBFS public feeds; each operator's terms
+gbfs-snapshot.csv,DT-097,source_id,key,text,3,3,0.0,1,,,,,GBFS public feeds; each operator's terms
 giro-women-prizes-2024.csv,DT-077,rank,descriptive,int,14,14,0.0,14,1,14,,,"RCS copyright; official facts (figures cited, PDF not republished)"
 giro-women-prizes-2024.csv,DT-077,key,descriptive,text,14,14,0.0,14,,,,,"RCS copyright; official facts (figures cited, PDF not republished)"
 giro-women-prizes-2024.csv,DT-077,category,descriptive,text,14,14,0.0,14,,,,,"RCS copyright; official facts (figures cited, PDF not republished)"
@@ -350,6 +372,12 @@ giro-women-prizes.csv,DT-075,key,descriptive,text,14,14,0.0,14,,,,,"RCS copyrigh
 giro-women-prizes.csv,DT-075,category,descriptive,text,14,14,0.0,14,,,,,"RCS copyright; official facts (figures cited, PDF not republished)"
 giro-women-prizes.csv,DT-075,eur,outcome,int,14,14,0.0,10,1225,100000,,,"RCS copyright; official facts (figures cited, PDF not republished)"
 giro-women-prizes.csv,DT-075,share,outcome,float,14,14,0.0,10,0.49,40,,total;all_rows;n,"RCS copyright; official facts (figures cited, PDF not republished)"
+goldencheetah-deposit.csv,DT-095,path,descriptive,text,185,185,0.0,185,,,,,CC0 1.0
+goldencheetah-deposit.csv,DT-095,kind,descriptive,text,185,185,0.0,6,,,,,CC0 1.0
+goldencheetah-deposit.csv,DT-095,bytes,descriptive,int,185,185,0.0,185,2504,576113398,,,CC0 1.0
+goldencheetah-deposit.csv,DT-095,sha256,descriptive,text,185,184,0.5,184,,,,,CC0 1.0
+goldencheetah-deposit.csv,DT-095,held,descriptive,text,185,185,0.0,2,,,,,CC0 1.0
+goldencheetah-deposit.csv,DT-095,note,descriptive,text,185,185,0.0,2,,,,,CC0 1.0
 gradient-speed.csv,DT-027,race_name,key,text,5791,5791,0.0,5000,,,race name (normalised),,
 gradient-speed.csv,DT-027,season,key,int,5791,5791,0.0,7,2017,2023,season,,
 gradient-speed.csv,DT-027,route_id,key,text,5791,5791,0.0,5000,,,,,
@@ -956,6 +984,16 @@ sportive-field.csv,DT-030,n,descriptive,int,9,9,0.0,9,1200,35000,,,"facts, cited
 sportive-field.csv,DT-030,basis,descriptive,text,9,9,0.0,2,,,,,"facts, cited per event"
 sportive-field.csv,DT-030,kind,descriptive,text,9,9,0.0,4,,,,,"facts, cited per event"
 sportive-field.csv,DT-030,entered,descriptive,int,9,3,66.7,3,4284,17439,,,"facts, cited per event"
+stats19-series.csv,DT-094,table,descriptive,text,15,15,0.0,3,,,,,Open Government Licence v3.0
+stats19-series.csv,DT-094,year,key,int,15,15,0.0,5,2019,2023,year,,Open Government Licence v3.0
+stats19-series.csv,DT-094,rows,descriptive,int,15,15,0.0,15,91199,216381,,,Open Government Licence v3.0
+stats19-series.csv,DT-094,pedal_cycle_casualties,outcome,int,15,5,66.7,5,14999,16883,,,Open Government Licence v3.0
+stats19-series.csv,DT-094,file,descriptive,text,15,15,0.0,12,,,,,Open Government Licence v3.0
+stats19-series.csv,DT-094,bytes,descriptive,int,15,15,0.0,12,10674693,42506079,,,Open Government Licence v3.0
+stats19-series.csv,DT-094,sha256,descriptive,text,15,15,0.0,12,,,,,Open Government Licence v3.0
+stats19-series.csv,DT-094,basis,descriptive,text,15,15,0.0,2,,,,,Open Government Licence v3.0
+stats19-series.csv,DT-094,source_url,descriptive,text,15,15,0.0,12,,,,,Open Government Licence v3.0
+stats19-series.csv,DT-094,response_sha256,descriptive,text,15,6,60.0,3,,,,,Open Government Licence v3.0
 team-budgets.csv,DT-085,year,key,int,4,4,0.0,4,2022,2025,year,,NBB public consultation; derived figures only
 team-budgets.csv,DT-085,deposit,descriptive,text,4,4,0.0,4,,,,,NBB public consultation; derived figures only
 team-budgets.csv,DT-085,turnover_eur,outcome,float,4,2,50.0,2,1.675e+07,1.718e+07,,,NBB public consultation; derived figures only

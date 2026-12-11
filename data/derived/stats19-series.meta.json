@@ -1,0 +1,26 @@
+{
+ "id": "DT-094",
+ "path": "data/derived/stats19-series.csv",
+ "recipe": "scripts/stats19_series.py",
+ "inputs": [
+  {
+   "id": "DS-019",
+   "path": "data/raw/stats19"
+  },
+  {
+   "id": "DS-025",
+   "path": "data/raw/stats19/complete-retrieval.json",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-1979-latest-published-year.csv"
+  }
+ ],
+ "output_sha256": "21125c42f696edaeee636c53a736f6e5c793806915afafd96f6a202f91e89443",
+ "rows": 15,
+ "generated": "2026-12-11",
+ "licence": "Open Government Licence v3.0",
+ "rules": [
+  "one row per table and year",
+  "pedal-cycle casualties are casualty_type 1",
+  "2019 and 2020 come from the complete 1979-latest file, cut to those years",
+  "the response hash of the complete file is recorded beside the extract hash"
+ ]
+}

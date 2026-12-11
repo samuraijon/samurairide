@@ -72,10 +72,100 @@
    "id": "DS-019",
    "path": "data/raw/stats19/dft-road-casualty-statistics-vehicle-2023.csv",
    "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2023.csv"
+  },
+  {
+   "id": "DS-025",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-collision-2019-2020.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-1979-latest-published-year.csv"
+  },
+  {
+   "id": "DS-025",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-vehicle-2019-2020.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-1979-latest-published-year.csv"
+  },
+  {
+   "id": "DS-025",
+   "path": "data/raw/stats19/dft-road-casualty-statistics-casualty-2019-2020.csv",
+   "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-1979-latest-published-year.csv"
+  },
+  {
+   "id": "DS-022",
+   "path": "data/raw/goldencheetah/README.md",
+   "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/README.md"
+  },
+  {
+   "id": "DS-022",
+   "path": "data/raw/goldencheetah/athletes.parquet",
+   "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/data/athletes/athletes.parquet"
+  },
+  {
+   "id": "DT-095",
+   "path": "data/derived/goldencheetah-deposit.csv",
+   "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2019.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2019.json.gz"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2020.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2020.json.gz"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2021.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2021.json.gz"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2022.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2022.json.gz"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2023.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2023.json.gz"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2024.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2024.json.gz"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/bicing-gbfs.json",
+   "url": "https://github.com/MobilityData/gbfs/blob/master/systems.csv"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/bicing-station_information.json",
+   "url": "https://github.com/MobilityData/gbfs/blob/master/systems.csv"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/lyft_nyc-gbfs.json",
+   "url": "https://github.com/MobilityData/gbfs/blob/master/systems.csv"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/lyft_nyc-station_information.json",
+   "url": "https://github.com/MobilityData/gbfs/blob/master/systems.csv"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/velib_paris-gbfs.json",
+   "url": "https://github.com/MobilityData/gbfs/blob/master/systems.csv"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/velib_paris-station_information.json",
+   "url": "https://github.com/MobilityData/gbfs/blob/master/systems.csv"
   }
  ],
- "output_sha256": "c0ae3b3adefa9144b47b17d8e77398c204c1cfea4c541f7117aeace7322c31d8",
- "rows": 19,
+ "output_sha256": "c4d1214d06681fa236fdd989792da667473d7b7a125dff8f35ba829261b4274f",
+ "rows": 35,
  "generated": "2026-12-11",
  "licence": "Mixed: CC BY 4.0 (Korf, Janssens), CC BY-SA 4.0 (Bike Book), OGL v3.0 (STATS19), ODbL (OSM), CC0 (GoldenCheetah)",
  "rules": [

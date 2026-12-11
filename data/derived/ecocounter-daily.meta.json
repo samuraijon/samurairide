@@ -1,0 +1,47 @@
+{
+ "id": "DT-096",
+ "path": "data/derived/ecocounter-daily.csv",
+ "recipe": "scripts/ecocounter_ingest.py",
+ "inputs": [
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2019.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2019.json.gz"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2020.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2020.json.gz"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2021.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2021.json.gz"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2022.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2022.json.gz"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2023.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2023.json.gz"
+  },
+  {
+   "id": "DS-023",
+   "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2024.json.gz",
+   "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2024.json.gz"
+  }
+ ],
+ "output_sha256": "8cf1850ab414bfe1ee6fa8631dad174b342cdcd9d2c5389740411306979cd909",
+ "rows": 624,
+ "generated": "2026-12-11",
+ "licence": "Datenlizenz Deutschland - Namensnennung 2.0",
+ "rules": [
+  "one row per counter and year",
+  "only the ALL direction is summed, so IN and OUT are not double-counted",
+  "a counter with no ALL channel is skipped, not halved",
+  "days is the count of distinct daily timestamps with data"
+ ]
+}

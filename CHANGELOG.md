@@ -1,3 +1,25 @@
+## rev 82 — 2026-12-11
+
+**The Phase 1 gaps are closed with data, not notes.**
+
+STATS19 2019 and 2020 are now ingested. The per-year path still returns 404 for them, so
+`scripts/ingest_stats19_complete.py` streamed the three complete 1979-latest files once, hashed every
+byte, and kept only 2019–2020: 208,735 collision, 383,756 vehicle and 268,742 casualty rows from
+4.3 GB read. `DT-094` carries the per-year counts, the extract hash and the whole-response hash:
+2019 casualty 153,158 / collision 117,536 / vehicle 216,381; 2020 115,584 / 91,199 / 167,375.
+
+GoldenCheetah, Eco-Counter and GBFS each have a real retrieval. `DT-095` records the 185-file Hub
+manifest (52.2 GB) with every LFS sha256, and holds the README and the 725,712-byte athletes table;
+the shards are not downloaded because 52.2 GB does not fit the 27 GB workspace, and the row says so.
+`DT-096` ingests the official MobiData BW annual Eco-Counter files for 2019–2024: 624 counter-years
+and 306,736,084 all-direction counts, Dl-de/by-2-0. `DT-097` is one dated GBFS snapshot of Citi Bike,
+Vélib' Métropole and Bicing: 4,594 stations, with the retrieval time as a column, never read as a
+time series.
+
+Wiring: the register is 48 sources / 25 retrievals / 97 derived tables; the variable audit covers 128
+tables and 1,136 variables (125 keys, 181 outcomes, 830 descriptive); the descriptives cover 128
+tables and 260,976 rows. Build 9,940 pages; gate PASS, 0 warnings.
+
 ## rev 81 — 2026-12-11
 
 **Phase 4 adds the pre-registration protocol, with the Soup as its precedent.**

@@ -5,8 +5,8 @@
 
 ## Phase 1 - what is held
 
-`scripts/ingest_tier0.py` records **19** dataset rows: **16** present and
-**3** missing. The table is `data/derived/tier0-inventory.csv`.
+`scripts/ingest_tier0.py` records **35** dataset rows: **34** present and
+**1** missing. The table is `data/derived/tier0-inventory.csv`.
 
 | Dataset | Register | Rows / files | Bytes | Status |
 |---|---|---|---|---|
@@ -26,15 +26,29 @@
 | STATS19 2021 — vehicle | DS-019 | 186443 | 20,519,491 | present |
 | STATS19 2022 — vehicle | DS-019 | 193545 | 21,324,503 | present |
 | STATS19 2023 — vehicle | DS-019 | 189815 | 20,914,478 | present |
-| GoldenCheetah OpenData — full deposit | SRC-027 |  | 0 | missing |
-| Eco-Counter / EuroVelo usage barometer | - |  | 0 | missing |
-| GBFS bike-share feeds | - |  | 0 | missing |
+| STATS19 2019-2020 — collision | DS-025 | 208735 | 40,138,550 | present |
+| STATS19 2019-2020 — vehicle | DS-025 | 383756 | 42,506,079 | present |
+| STATS19 2019-2020 — casualty | DS-025 | 268742 | 22,822,284 | present |
+| GoldenCheetah OpenData — README | DS-022 |  | 14,869 | present |
+| GoldenCheetah OpenData — athletes table | DS-022 |  | 725,712 | present |
+| GoldenCheetah OpenData — full manifest | DT-095 | 185 | 52,200,436,938 | present-manifest |
+| GoldenCheetah OpenData — activity and timeseries shards | SRC-027 |  | 0 | missing |
+| Eco-Counter daily counts 2019 | DS-023 |  | 340,823 | present |
+| Eco-Counter daily counts 2020 | DS-023 |  | 462,324 | present |
+| Eco-Counter daily counts 2021 | DS-023 |  | 694,804 | present |
+| Eco-Counter daily counts 2022 | DS-023 |  | 720,050 | present |
+| Eco-Counter daily counts 2023 | DS-023 |  | 873,045 | present |
+| Eco-Counter daily counts 2024 | DS-023 |  | 1,065,092 | present |
+| GBFS snapshot — bicing feed discovery | DS-024 |  | 1,007 | present |
+| GBFS snapshot — bicing station information | DS-024 |  | 583,443 | present |
+| GBFS snapshot — lyft_nyc feed discovery | DS-024 |  | 3,589 | present |
+| GBFS snapshot — lyft_nyc station information | DS-024 |  | 801,652 | present |
+| GBFS snapshot — velib_paris feed discovery | DS-024 |  | 596 | present |
+| GBFS snapshot — velib_paris station information | DS-024 |  | 310,701 | present |
 
-### The three missing sources, with the reason
+### Missing rows, with the reason
 
-- **GoldenCheetah OpenData — full deposit** - Full 107 GB deposit is not held. One 300,448-activity shard was read for DT-040, not kept.
-- **Eco-Counter / EuroVelo usage barometer** - No open bulk export. The EuroVelo Data Hub publishes a summary, not per-counter rows. Needs an owner request.
-- **GBFS bike-share feeds** - Live feeds only; no open historical archive. A snapshot would be one day, not a time series. Not ingested.
+- **GoldenCheetah OpenData — activity and timeseries shards** - 52.2 GB of compressed shards, larger than this 27 GB workspace; only the activities table is used. The manifest holds every file name, size and LFS sha256. API: https://huggingface.co/api/datasets/GoldenCheetah/opendata-test/tree/main?recursive=true (HTTP 200).
 
 ### What the held data contains
 
@@ -44,11 +58,15 @@
   (8,092 routes). The route archive is the same one behind DT-017 and DT-081.
 - **Bike Book:** one JSON file per model under `data/raw/bikebook/vehicle_models`;
   the inventory counts files, bytes and the sampled key set, not just the folder name.
-- **STATS19:** the per-year endpoint serves 2021, 2022 and 2023 for all three tables.
-  The 2019 and 2020 files return 404 at that path; those years sit in the older DfT bundle
-  and are recorded as a gap rather than guessed from a different file.
 - **OSM EuroVelo, team registry, route archive:** present as a directory, a 72-team table
   and a zip of 8,093 members.
+- **STATS19:** 15 table-year rows, 2019-2023. 2019 and 2020 were cut from the complete 1979-latest files; the whole response and the extract each carry a sha256 in DT-094. Counts:
+  - casualty: 2019 153,158, 2020 115,584, 2021 128,209, 2022 135,480, 2023 132,977
+  - collision: 2019 117,536, 2020 91,199, 2021 101,087, 2022 106,004, 2023 104,258
+  - vehicle: 2019 216,381, 2020 167,375, 2021 186,443, 2022 193,545, 2023 189,815
+- **GoldenCheetah:** the 185-file Hub manifest is DT-095, 52,200,436,938 bytes, with the LFS sha256 of every file. The README and the 725,712-byte athletes table are held; the activity and timeseries shards are not downloaded.
+- **Eco-Counter:** 624 counter-year rows over 6 years (2019-2024), 306,736,084 counts, all-direction only. Source: the official MobiData BW annual daily files, Dl-de/by-2-0.
+- **GBFS:** one snapshot of 3 systems with 4,594 stations. A snapshot is one timestamp, not a time series, and the page says so.
 
 ## Phase 1 - LeTourDataSet
 
@@ -90,11 +108,11 @@ of a different race, and this page does not hide that.
 ## Phase 2 - the variable audit
 
 `scripts/variables_audit.py` reads every committed derived table (except itself and the
-inventory) and writes `data/variables.csv`: **1098** variables across
-**124** tables.
+inventory) and writes `data/variables.csv`: **1136** variables across
+**128** tables.
 
-- **116** keys, **177** outcomes,
-  **805** descriptive columns.
+- **125** keys, **181** outcomes,
+  **830** descriptive columns.
 - **63** outcome columns carry a banned
   predictor list, and the list is definitional: speed against distance and time, a margin
   against the two times, a share against its total.
@@ -102,13 +120,9 @@ inventory) and writes `data/variables.csv`: **1098** variables across
 
 The narrative summary is `docs/data/variable-audit.md`, written by the same recipe.
 
-## What Phase 1 does not close
+## What Phase 1 leaves open
 
-1. **GoldenCheetah full deposit.** One shard was read for DT-040; the 107 GB deposit is not
-   held. The physiology charts still rest on that shard, and the inventory says so.
-2. **Eco-Counter and GBFS.** Neither has an open historical bulk export. A live snapshot is
-   one day, not a time series, and is not presented as one.
-3. **STATS19 2019-2020.** The per-year path does not serve them. A different bundle would be
-   a new retrieval with its own hash, not a silent extension of this one.
+- **GoldenCheetah OpenData — activity and timeseries shards** - the inventory row is still `missing`; see its note for the endpoint and the reason.
 
-These are the remaining Phase 1 gaps. Nothing else in the Tier 0 list is missing.
+Eco-Counter and GBFS are now ingested, not asserted: Eco-Counter through the official annual
+MobiData BW files, GBFS as a dated snapshot. Neither is presented as a time series it is not.

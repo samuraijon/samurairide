@@ -1,0 +1,28 @@
+{
+ "id": "DT-095",
+ "path": "data/derived/goldencheetah-deposit.csv",
+ "recipe": "scripts/goldencheetah_deposit.py",
+ "inputs": [
+  {
+   "id": "DS-022",
+   "path": "data/raw/goldencheetah/README.md",
+   "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/README.md"
+  },
+  {
+   "id": "DS-022",
+   "path": "data/raw/goldencheetah/athletes.parquet",
+   "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/data/athletes/athletes.parquet"
+  }
+ ],
+ "output_sha256": "852049b99214416909a31a523588d93986808eb8b01d2e2344967610e235ed17",
+ "rows": 185,
+ "generated": "2026-12-11",
+ "licence": "CC0 1.0",
+ "rules": [
+  "one row per file in the Hub manifest",
+  "the LFS oid is the sha256 of the file content",
+  "only the README and the athletes table are downloaded; the shards are recorded, not held",
+  "the manifest covers 185 files and 52,200,436,938 bytes",
+  "the full download is blocked by workspace size, not by the licence"
+ ]
+}

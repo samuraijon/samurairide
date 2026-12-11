@@ -84,6 +84,10 @@ letour-validation.csv,DT-087,204,6,,,14.8,,MIT (dataset) and CC BY-SA 4.0 (DT-00
 wikidata-races.csv,DT-088,41480,4,,,25.6,ISO country; Wikidata QID,CC0 1.0
 wikidata-coverage.csv,DT-089,12,5,,,11.7,,CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)
 wikidata-teams.csv,DT-092,304,4,,,32.1,ISO country; Wikidata QID,CC0 1.0
+stats19-series.csv,DT-094,15,10,2019,2023,12.7,year,Open Government Licence v3.0
+goldencheetah-deposit.csv,DT-095,185,6,,,0.1,,CC0 1.0
+ecocounter-daily.csv,DT-096,624,12,2019,2024,0.0,year,Datenlizenz Deutschland - Namensnennung 2.0
+gbfs-snapshot.csv,DT-097,3,10,,,0.0,ISO country,GBFS public feeds; each operator's terms
 brand-founding-review.csv,,337,11,,,35.2,,
 colour-share.csv,,194,7,2010,2026,0.0,season,
 deal-survival.csv,,15,7,,,0.0,,

@@ -1,0 +1,47 @@
+{
+ "id": "DT-097",
+ "path": "data/derived/gbfs-snapshot.csv",
+ "recipe": "scripts/gbfs_snapshot.py",
+ "inputs": [
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/lyft_nyc-station_information.json",
+   "url": "https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/lyft_nyc-gbfs.json",
+   "url": "https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/velib_paris-station_information.json",
+   "url": "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/station_information.json"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/velib_paris-gbfs.json",
+   "url": "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/gbfs.json"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/bicing-station_information.json",
+   "url": "https://barcelona.publicbikesystem.net/customer/gbfs/v3.0/station_information"
+  },
+  {
+   "id": "DS-024",
+   "path": "data/raw/gbfs/bicing-gbfs.json",
+   "url": "https://barcelona.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json"
+  }
+ ],
+ "output_sha256": "f95d2c8eed4f75831dc284667277bb12dc6b09f7c030a7e40463d26402b3603d",
+ "rows": 3,
+ "generated": "2026-12-11",
+ "licence": "GBFS public feeds; each operator's terms",
+ "rules": [
+  "one row per system, on one retrieval timestamp",
+  "stations counts the station_information feed",
+  "capacity sums the published capacity where the feed carries it",
+  "a snapshot is not a time series; there is no open GBFS archive"
+ ]
+}

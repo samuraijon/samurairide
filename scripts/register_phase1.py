@@ -42,6 +42,11 @@ def main() -> int:
         existing.append({k: row.get(k, "") for k in fields})
         known.add(row["id"])
 
+    def put(row_id: str, **changes) -> None:
+        for row in existing:
+            if row["id"] == row_id:
+                row.update(changes)
+
     day, due, verify = "2026-12-11", "2027-12-11", "2026-12-11"
     r2_due = "2027-03-13"
 
@@ -163,6 +168,127 @@ def main() -> int:
             "refresh_grade": grade, "last_verified": verify, "next_due": due_date,
             "usage_basis": "open-licence",
         })
+
+    # --- Phase 1 completion: recovered STATS19, GoldenCheetah manifest,
+    # Eco-Counter and GBFS snapshot. ---------------------------------------
+    put("SRC-027", notes=(
+        "Per-activity peak W/kg at five durations. The 185-file Hub manifest is DT-095 with every "
+        "LFS sha256; the README and athletes table are held. The 52.2 GB shard set is not downloaded."
+    ))
+    put("SRC-045", notes=(
+        "Cite: Department for Transport, STATS19 road safety open data, per-year casualty, collision "
+        "and vehicle tables 2021-2023 (accessed 2026-12-11). 2019 and 2020 come from SRC-049."
+    ))
+    add({
+        "id": "SRC-047", "kind": "source",
+        "name": "Eco-Counter bike counts via MobiData BW",
+        "url": "https://mobidata-bw.de/dataset/eco-counter-fahrradzahler",
+        "licence": "Datenlizenz Deutschland - Namensnennung 2.0", "class": "A",
+        "retrieved": day, "sha256": "",
+        "coverage": "Annual daily files 2019-2024; 624 counter-years in DT-096",
+        "notes": "Official Baden-Wurttemberg redistribution of the Eco-Counter daily counts. Attribution: MobiData BW / Eco-Counter. Open bulk export, so usable under the open licence; the Eco-Visio public API returned 404 for the id tried.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
+    add({
+        "id": "DS-023", "kind": "retrieval",
+        "name": "Eco-Counter annual daily JSON 2019-2024 (data/raw/ecocounter/)",
+        "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2023.json.gz",
+        "licence": "Datenlizenz Deutschland - Namensnennung 2.0", "class": "A",
+        "retrieved": day, "sha256": "",
+        "coverage": "Six .json.gz files, one per year 2019-2024; hashes in DT-090",
+        "notes": "Each file lists every counter with IN, OUT and ALL channels. DT-096 sums ALL only, so no direction is double-counted. Files stay gitignored; the inventory records size and sha256.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
+    add({
+        "id": "SRC-048", "kind": "source",
+        "name": "GBFS public bike-share feeds (Citi Bike, Velib, Bicing)",
+        "url": "https://github.com/MobilityData/gbfs",
+        "licence": "GBFS public feed; operator terms", "class": "B",
+        "retrieved": day, "sha256": "",
+        "coverage": "Three systems, 4,594 stations at one timestamp in DT-097",
+        "notes": "Cite: Citi Bike (Lyft), Velib' Metropole and Bicing official GBFS feeds, station_information, accessed 2026-12-11. A live feed, not an archive: the derived table is one snapshot and says so.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "official-facts",
+    })
+    add({
+        "id": "DS-024", "kind": "retrieval",
+        "name": "GBFS discovery and station snapshots (data/raw/gbfs/)",
+        "url": "https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json",
+        "licence": "GBFS public feed; operator terms", "class": "B",
+        "retrieved": day, "sha256": "",
+        "coverage": "Six JSON files: discovery and station_information for three systems",
+        "notes": "Cite: official GBFS feeds, accessed 2026-12-11. Each file's sha256 is in DT-090 and DT-097. The snapshot date is in the derived table, so it is never read as a time series.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "official-facts",
+    })
+    add({
+        "id": "SRC-049", "kind": "source",
+        "name": "DfT STATS19 complete 1979-latest files",
+        "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-1979-latest-published-year.csv",
+        "licence": "Open Government Licence v3.0", "class": "A",
+        "retrieved": day, "sha256": "",
+        "coverage": "Collision, vehicle and casualty tables; 2019 and 2020 cut out for DT-094",
+        "notes": "Cite: Department for Transport, STATS19 complete casualty, collision and vehicle files, 1979 to the latest published year (accessed 2026-12-11). The per-year path does not serve 2019-2020; this complete file does. Whole-response hashes are in complete-retrieval.json.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "official-facts",
+    })
+    add({
+        "id": "DS-025", "kind": "retrieval",
+        "name": "STATS19 2019-2020 extracts (data/raw/stats19/)",
+        "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-1979-latest-published-year.csv",
+        "licence": "Open Government Licence v3.0", "class": "A",
+        "retrieved": day, "sha256": "",
+        "coverage": "208,735 collision, 383,756 vehicle and 268,742 casualty rows kept from 4.3 GB streamed",
+        "notes": "Cite: Department for Transport, STATS19 complete files, 2019-2020 rows. Three extracts held; hashes and row counts in complete-retrieval.json and DT-094.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "official-facts",
+    })
+    add({
+        "id": "DS-022", "kind": "retrieval",
+        "name": "GoldenCheetah OpenData manifest, README and athletes table",
+        "url": "https://huggingface.co/api/datasets/GoldenCheetah/opendata-test/tree/main?recursive=true",
+        "licence": "CC0 1.0", "class": "A", "retrieved": day, "sha256": "",
+        "coverage": "185 files, 52.2 GB manifest; README and 725,712-byte athletes table held",
+        "notes": "Every file's LFS sha256 is recorded in DT-095. The shards are not downloaded: 52.2 GB is larger than the 27 GB workspace, and only the activities table feeds this project.",
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
+    for dt, name, coverage, notes in (
+        ("DT-094", "STATS19 coverage by table and year, 2019-2023",
+         "15 table-year rows; 2019-2020 from the complete file",
+         "Recipe scripts/stats19_series.py. One row per table and year, with row count, pedal-cycle casualties, extract hash and whole-response hash."),
+        ("DT-095", "GoldenCheetah OpenData file manifest",
+         "185 files, 52,200,436,938 bytes, LFS sha256 per file",
+         "Recipe scripts/goldencheetah_deposit.py. The README and athletes table are held; every shard is recorded, not downloaded."),
+        ("DT-096", "Eco-Counter daily counts by counter and year",
+         "624 counter-years, 2019-2024",
+         "Recipe scripts/ecocounter_ingest.py. Sums the ALL direction only; raw annual files stay gitignored with hashes in DT-090."),
+        ("DT-097", "GBFS station snapshot",
+         "3 systems, 4,594 stations, one timestamp",
+         "Recipe scripts/gbfs_snapshot.py. A snapshot, not a time series; the retrieval time is a column, not an assumption."),
+    ):
+        m = meta(dt)
+        add({
+            "id": dt, "kind": "derived", "name": name,
+            "url": m["path"], "licence": m["licence"], "class": "B", "retrieved": day,
+            "sha256": m["output_sha256"], "coverage": coverage,
+            "notes": notes,
+            "refresh_grade": "R3", "last_verified": verify, "next_due": due,
+            "usage_basis": "open-licence" if dt in ("DT-095", "DT-096") else "official-facts",
+        })
+
+    put("DT-094", notes=(
+        "Cite: Department for Transport, STATS19 complete casualty, collision and vehicle files "
+        "(accessed 2026-12-11). Recipe scripts/stats19_series.py. One row per table and year, with "
+        "row count, pedal-cycle casualties, extract hash and whole-response hash."
+    ))
+    put("DT-097", notes=(
+        "Cite: Citi Bike (Lyft), Velib' Metropole and Bicing official GBFS feeds, accessed 2026-12-11. "
+        "Recipe scripts/gbfs_snapshot.py. A snapshot, not a time series; the retrieval time is a "
+        "column, not an assumption."
+    ))
 
     m = meta("DT-093")
     add({

@@ -108,6 +108,15 @@ def missing_row(dataset: str, rid: str, rel: str, note: str, url: str = "") -> d
     }
 
 
+def blob_row(dataset: str, rid: str, rel: str, note: str, url: str = "") -> dict:
+    row = missing_row(dataset, rid, rel, note, url)
+    path = ROOT / rel
+    if path.exists():
+        row.update(kind="blob", files=1, bytes=path.stat().st_size,
+                   sha256=sha256(path), status="present")
+    return row
+
+
 def main() -> int:
     rows: list[dict] = []
 
@@ -156,6 +165,8 @@ def main() -> int:
 
     stats = sorted((ROOT / "data" / "raw" / "stats19").glob("dft-road-casualty-statistics-*.csv"))
     for path in stats:
+        if "2019-2020" in path.name:
+            continue
         m = re.match(r"dft-road-casualty-statistics-(casualty|collision|vehicle)-(\d{4})\.csv", path.name)
         table, year = (m.group(1), m.group(2)) if m else ("table", "")
         rows.append(file_row(
@@ -166,21 +177,83 @@ def main() -> int:
     if not stats:
         rows.append(missing_row("STATS19 series", "DS-019", "data/raw/stats19", "No STATS19 CSV held", STATS_BASE))
 
+    # 2019 and 2020, cut from the complete 1979-latest file. The full response
+    # hash is in data/raw/stats19/complete-retrieval.json and in DT-094.
+    complete_meta = ROOT / "data" / "raw" / "stats19" / "complete-retrieval.json"
+    if complete_meta.exists():
+        for table in ("collision", "vehicle", "casualty"):
+            rel = f"data/raw/stats19/dft-road-casualty-statistics-{table}-2019-2020.csv"
+            path = ROOT / rel
+            if not path.exists():
+                continue
+            entry = json.loads(complete_meta.read_text()).get(table, {})
+            row = file_row(
+                f"STATS19 2019-2020 — {table}", "DS-025", rel, "file",
+                f"{entry.get('kept', '')} rows cut from the complete 1979-latest file; "
+                f"whole response sha256 {entry.get('response_sha256', '')[:12]}",
+                entry.get("url", ""),
+            )
+            rows.append(row)
+
+    # GoldenCheetah: manifest plus the two small held files. The shards are not
+    # downloaded; 52.2 GB does not fit the workspace and only the activities
+    # table is used.
+    for rel, label, note, url in (
+        ("data/raw/goldencheetah/README.md", "GoldenCheetah OpenData — README", "Deposit description, CC0",
+         "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/README.md"),
+        ("data/raw/goldencheetah/athletes.parquet", "GoldenCheetah OpenData — athletes table", "6,613 athletes per the README; parquet held and hashed",
+         "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/data/athletes/athletes.parquet"),
+    ):
+        rows.append(blob_row(label, "DS-022", rel, note, url))
+    deposit = ROOT / "data" / "derived" / "goldencheetah-deposit.csv"
+    if deposit.exists():
+        with open(deposit, encoding="utf-8", newline="") as fh:
+            manifest = list(csv.DictReader(fh))
+        rows.append({
+            "dataset": "GoldenCheetah OpenData — full manifest", "register_id": "DT-095",
+            "path": "data/derived/goldencheetah-deposit.csv", "kind": "manifest",
+            "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test",
+            "files": len(manifest), "bytes": sum(int(x["bytes"]) for x in manifest),
+            "sha256": sha256(deposit), "rows": len(manifest), "columns": 5,
+            "header": "path;kind;bytes;sha256;held", "status": "present-manifest",
+            "note": "Every file with its size and LFS sha256; only the README and athletes table are held",
+        })
     rows.append(missing_row(
-        "GoldenCheetah OpenData — full deposit", "SRC-027", "data/raw/goldencheetah",
-        "Full 107 GB deposit is not held. One 300,448-activity shard was read for DT-040, not kept.",
+        "GoldenCheetah OpenData — activity and timeseries shards", "SRC-027",
+        "data/raw/goldencheetah/shards",
+        "52.2 GB of compressed shards, larger than this 27 GB workspace; only the activities table is used. "
+        "The manifest holds every file name, size and LFS sha256. API: "
+        "https://huggingface.co/api/datasets/GoldenCheetah/opendata-test/tree/main?recursive=true (HTTP 200).",
         "https://huggingface.co/datasets/GoldenCheetah/opendata-test",
     ))
-    rows.append(missing_row(
-        "Eco-Counter / EuroVelo usage barometer", "", "data/raw/eco-counter",
-        "No open bulk export. The EuroVelo Data Hub publishes a summary, not per-counter rows. Needs an owner request.",
-        "https://pro.ecovelodatahub.org/",
-    ))
-    rows.append(missing_row(
-        "GBFS bike-share feeds", "", "data/raw/gbfs",
-        "Live feeds only; no open historical archive. A snapshot would be one day, not a time series. Not ingested.",
-        "https://github.com/MobilityData/gbfs",
-    ))
+
+    # Eco-Counter, via the official MobiData BW annual distribution.
+    eco = sorted((ROOT / "data" / "raw" / "ecocounter").glob("*.json.gz"))
+    for path in eco:
+        year = re.search(r"_(\d{4})", path.name)
+        rows.append(blob_row(
+            f"Eco-Counter daily counts {year.group(1) if year else ''}", "DS-023",
+            f"data/raw/ecocounter/{path.name}",
+            "MobiData BW annual daily file, Dl-de/by-2-0; parsed to DT-096",
+            f"https://mobidata-bw.de/daten/eco-counter/v2/{path.name}",
+        ))
+    if not eco:
+        rows.append(missing_row("Eco-Counter daily counts", "DS-023", "data/raw/ecocounter",
+                                "No annual file held", "https://mobidata-bw.de/dataset/eco-counter-fahrradzahler"))
+
+    # GBFS: one snapshot per system, not a time series.
+    gbfs = sorted((ROOT / "data" / "raw" / "gbfs").glob("*.json"))
+    for path in gbfs:
+        label = "feed discovery" if path.name.endswith("-gbfs.json") else "station information"
+        rows.append(blob_row(
+            f"GBFS snapshot — {path.name.split('-')[0]} {label}", "DS-024",
+            f"data/raw/gbfs/{path.name}",
+            "One retrieval of an official GBFS feed; no historical archive exists",
+            "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+        ))
+    if not gbfs:
+        rows.append(missing_row("GBFS snapshot", "DS-024", "data/raw/gbfs",
+                                "No feed held", "https://github.com/MobilityData/gbfs"))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fields = ["dataset", "register_id", "path", "kind", "url", "files", "bytes", "sha256",

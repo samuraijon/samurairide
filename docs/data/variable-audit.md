@@ -5,10 +5,10 @@
 
 ## What it covers
 
-- **124** committed derived tables.
-- **1098** variables: 116 keys, 177 outcomes, 805 descriptive.
+- **128** committed derived tables.
+- **1136** variables: 125 keys, 181 outcomes, 830 descriptive.
 - **63** outcome columns carry a banned predictor list.
-- **75** columns are documented join keys.
+- **78** columns are documented join keys.
 
 ## Join keys
 

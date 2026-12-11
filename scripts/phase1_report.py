@@ -29,6 +29,10 @@ def main() -> int:
     check = table("data/derived/letour-validation.csv")
     funnel = table("data/derived/wikidata-coverage.csv")
     variables = table("data/variables.csv")
+    stats = table("data/derived/stats19-series.csv")
+    eco = table("data/derived/ecocounter-daily.csv")
+    gbfs = table("data/derived/gbfs-snapshot.csv")
+    gc = table("data/derived/goldencheetah-deposit.csv")
 
     present = [r for r in inv if r["status"].startswith("present")]
     missing = [r for r in inv if r["status"] == "missing"]
@@ -60,11 +64,14 @@ def main() -> int:
         lines.append(f"| {r['dataset']} | {r['register_id'] or '-'} | {r['rows'] or ''} | {size} | {r['status']} |")
     lines += [
         "",
-        "### The three missing sources, with the reason",
+        "### Missing rows, with the reason",
         "",
     ]
-    for r in missing:
-        lines.append(f"- **{r['dataset']}** - {r['note']}")
+    if missing:
+        for r in missing:
+            lines.append(f"- **{r['dataset']}** - {r['note']}")
+    else:
+        lines.append("No Tier 0 row is missing.")
     lines += [
         "",
         "### What the held data contains",
@@ -75,11 +82,39 @@ def main() -> int:
         "  (8,092 routes). The route archive is the same one behind DT-017 and DT-081.",
         "- **Bike Book:** one JSON file per model under `data/raw/bikebook/vehicle_models`;",
         "  the inventory counts files, bytes and the sampled key set, not just the folder name.",
-        "- **STATS19:** the per-year endpoint serves 2021, 2022 and 2023 for all three tables.",
-        "  The 2019 and 2020 files return 404 at that path; those years sit in the older DfT bundle",
-        "  and are recorded as a gap rather than guessed from a different file.",
         "- **OSM EuroVelo, team registry, route archive:** present as a directory, a 72-team table",
         "  and a zip of 8,093 members.",
+    ]
+    if stats:
+        years = sorted({r["year"] for r in stats})
+        lines.append(
+            f"- **STATS19:** {len(stats)} table-year rows, {years[0]}-{years[-1]}. "
+            "2019 and 2020 were cut from the complete 1979-latest files; the whole response "
+            "and the extract each carry a sha256 in DT-094. Counts:"
+        )
+        for table_name in ("casualty", "collision", "vehicle"):
+            got = {r["year"]: int(r["rows"]) for r in stats if r["table"] == table_name}
+            lines.append("  - " + table_name + ": " + ", ".join(f"{y} {n:,}" for y, n in sorted(got.items())))
+    if gc:
+        total = sum(int(r["bytes"]) for r in gc)
+        lines.append(
+            f"- **GoldenCheetah:** the 185-file Hub manifest is DT-095, {total:,} bytes, with the "
+            "LFS sha256 of every file. The README and the 725,712-byte athletes table are held; "
+            "the activity and timeseries shards are not downloaded."
+        )
+    if eco:
+        lines.append(
+            f"- **Eco-Counter:** {len(eco)} counter-year rows over {len({r['year'] for r in eco})} years "
+            f"({min(r['year'] for r in eco)}-{max(r['year'] for r in eco)}), "
+            f"{sum(int(r['total_counts']) for r in eco):,} counts, all-direction only. "
+            "Source: the official MobiData BW annual daily files, Dl-de/by-2-0."
+        )
+    if gbfs:
+        lines.append(
+            f"- **GBFS:** one snapshot of {len(gbfs)} systems with {sum(int(r['stations']) for r in gbfs):,} "
+            "stations. A snapshot is one timestamp, not a time series, and the page says so."
+        )
+    lines += [
         "",
         "## Phase 1 - LeTourDataSet",
         "",
@@ -129,16 +164,18 @@ def main() -> int:
         "",
         "The narrative summary is `docs/data/variable-audit.md`, written by the same recipe.",
         "",
-        "## What Phase 1 does not close",
+        "## What Phase 1 leaves open",
         "",
-        "1. **GoldenCheetah full deposit.** One shard was read for DT-040; the 107 GB deposit is not",
-        "   held. The physiology charts still rest on that shard, and the inventory says so.",
-        "2. **Eco-Counter and GBFS.** Neither has an open historical bulk export. A live snapshot is",
-        "   one day, not a time series, and is not presented as one.",
-        "3. **STATS19 2019-2020.** The per-year path does not serve them. A different bundle would be",
-        "   a new retrieval with its own hash, not a silent extension of this one.",
+    ]
+    if missing:
+        for r in missing:
+            lines.append(f"- **{r['dataset']}** - the inventory row is still `missing`; see its note for the endpoint and the reason.")
+    else:
+        lines.append("No Tier 0 row is open. The one remaining limit is physical: the full GoldenCheetah shard set is 52.2 GB and the workspace holds 27 GB.")
+    lines += [
         "",
-        "These are the remaining Phase 1 gaps. Nothing else in the Tier 0 list is missing.",
+        "Eco-Counter and GBFS are now ingested, not asserted: Eco-Counter through the official annual",
+        "MobiData BW files, GBFS as a dated snapshot. Neither is presented as a time series it is not.",
         "",
     ]
     DOC.parent.mkdir(parents=True, exist_ok=True)
