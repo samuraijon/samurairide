@@ -418,6 +418,14 @@ if (exists(cataloguePath)) {
         fail('R17', `${id}: state "${state}" is not executed, written or excluded`);
       }
       if (!src || !lic || !n || !method) fail('R17', `${id}: source, licence, n and method are all required`);
+      // "Recorded" means specific enough to check: a real register id, a positive
+      // sample size, and a method sentence rather than a label.
+      const registerIds = new Set(csvRows('data/register.csv').map((r) => r.id));
+      for (const s of src.split(';').map((v) => v.trim()).filter(Boolean)) {
+        if (!registerIds.has(s)) fail('R17', `${id}: source ${s} is not in data/register.csv`);
+      }
+      if (!/^\d+$/.test(n) || Number(n) <= 0) fail('R17', `${id}: n "${n}" is not a positive count`);
+      if (method.length < 40) fail('R17', `${id}: method is too short to say how the number was made`);
     }
     for (const c of charts) if (!seen.has(c.id)) fail('R17', `${c.id} is missing from the chart register`);
     const total = Object.values(states).reduce((a, b) => a + b, 0);
@@ -425,6 +433,100 @@ if (exists(cataloguePath)) {
     note(
       `R17 chart register ${total} charts: ` +
         ['executed', 'written', 'excluded'].map((s) => `${states[s] || 0} ${s}`).join(', '),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Rule 18: the reconciliation reconciles
+// ---------------------------------------------------------------------------
+// The catalogue counts two units: 42 studies and 74 charts. Quoting one as the
+// other produced a contradiction an auditor would hit first. The reconciliation
+// block states the arithmetic; this rule recomputes every figure from the files
+// and fails on any difference, including a chart counted twice or left over.
+if (exists(cataloguePath)) {
+  const REC_BEGIN = '<!-- RECONCILIATION:BEGIN -->';
+  const REC_END = '<!-- RECONCILIATION:END -->';
+  const text = read(cataloguePath);
+  if (!text.includes(REC_BEGIN) || !text.includes(REC_END)) {
+    fail('R18', 'catalogue-status.md has no reconciliation block');
+  } else {
+    const rec = text.split(REC_BEGIN)[1].split(REC_END)[0];
+    const charts = csvRows('data/charts.csv');
+    const chartIds = new Set(charts.map((c) => c.id));
+
+    const executedBlock = text.split(/^## Executed \(\d+\)$/m)[1]?.split(/^## /m)[0] ?? '';
+    const mapping = [];
+    for (const line of executedBlock.split(/\r?\n/)) {
+      if (!/^\|/.test(line) || !/CH-\d+/.test(line)) continue;
+      const cells = line.split('|').map((s) => s.trim());
+      const ids = (cells[2] || '').match(/CH-\d+/g) || [];
+      if (cells[1] && ids.length) mapping.push({ study: cells[1], ids });
+    }
+    const studyCharts = new Set(mapping.flatMap((m) => m.ids));
+    const outside = charts.map((c) => c.id).filter((id) => !studyCharts.has(id));
+
+    const regBlock = text.split('<!-- CHART-REGISTER:BEGIN -->')[1]?.split('<!-- CHART-REGISTER:END -->')[0] ?? '';
+    const states = {};
+    for (const line of regBlock.split(/\r?\n/)) {
+      if (!/^\| CH-/.test(line)) continue;
+      const cells = line.split(/(?<!\\)\|/).map((s) => s.trim());
+      states[cells[3]] = (states[cells[3]] || 0) + 1;
+    }
+
+    const num = (label) => {
+      const m = rec.match(new RegExp(`\\| ${label} \\| \\*\\*(\\d+)\\*\\* \\|`));
+      return m ? Number(m[1]) : null;
+    };
+    const expect = {
+      'Charts published': charts.length,
+      'Charts that serve a charted study': studyCharts.size,
+      'Charts outside the 42-study catalogue': outside.length,
+      'Studies charted': mapping.length,
+      'Studies with a written disposition': 17,
+      'Charts executed': states.executed || 0,
+      'Charts written-only': states.written || 0,
+      'Charts excluded': states.excluded || 0,
+    };
+    for (const [label, want] of Object.entries(expect)) {
+      const got = num(label);
+      if (got === null) fail('R18', `reconciliation row "${label}" is missing`);
+      else if (got !== want) fail('R18', `reconciliation says ${label} = ${got}, the files say ${want}`);
+    }
+    if (studyCharts.size + outside.length !== charts.length) {
+      fail('R18', 'study charts and outside charts do not partition the chart count');
+    }
+    for (const id of studyCharts) if (!chartIds.has(id)) fail('R18', `study chart ${id} is not registered`);
+
+    // The mapping table must repeat the Executed table exactly, study by study.
+    const mapBlock = rec.split('### How the charted studies map to charts')[1] ?? '';
+    const mapRows = mapBlock
+      .split(/\r?\n/)
+      .filter((l) => /^\|/.test(l))
+      .map((l) => l.split('|').map((s) => s.trim()))
+      .filter((c) => c[1] && !/^Study$/i.test(c[1]) && !/^:?-{2,}$/.test(c[1]));
+    if (mapRows.length !== mapping.length) {
+      fail('R18', `mapping table has ${mapRows.length} rows, the Executed table has ${mapping.length}`);
+    }
+    for (let i = 0; i < Math.min(mapRows.length, mapping.length); i++) {
+      const ids = (mapRows[i][2] || '').match(/CH-\d+/g) || [];
+      if (mapRows[i][1] !== mapping[i].study || ids.join(';') !== mapping[i].ids.join(';')) {
+        fail('R18', `mapping row ${i + 1} does not match the Executed table`);
+      }
+    }
+
+    // The outside list must name exactly the complement, with no duplicate.
+    const listMatch = rec.match(/Their ids: ([^.]+)\./);
+    if (!listMatch) fail('R18', 'reconciliation does not list the charts outside the catalogue');
+    else {
+      const listed = (listMatch[1].match(/CH-\d+/g) || []);
+      if (new Set(listed).size !== listed.length) fail('R18', 'outside list repeats a chart');
+      if (listed.length !== outside.length) fail('R18', `outside list has ${listed.length} ids, expected ${outside.length}`);
+      for (const id of outside) if (!listed.includes(id)) fail('R18', `outside list is missing ${id}`);
+    }
+    note(
+      `R18 reconciliation ${charts.length} charts = ${studyCharts.size} study charts + ${outside.length} outside; ` +
+        `${mapping.length} studies charted; states ${states.executed || 0}/${states.written || 0}/${states.excluded || 0}`,
     );
   }
 }

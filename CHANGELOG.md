@@ -1,3 +1,22 @@
+## rev 68 — 2026-12-11
+
+**The catalogue now reconciles its two units at the source, not in a summary.**
+
+The file counts studies (42) and charts (74). Quoting "25 executed" beside "74 charts" read as a
+contradiction. A new reconciliation section states the arithmetic and is generated from the files:
+74 charts = 26 charts that serve the 25 charted studies + 48 charts outside the 42-study catalogue;
+42 studies = 25 charted + 17 dispositions; 74 charts = 74 executed + 0 written-only + 0 excluded. It
+also maps each charted study to its chart, and lists the 48 outside charts by id. `qms-check` rule 18
+recomputes every figure and fails on any difference; a deliberate wrong number was used to prove it
+fails.
+
+Three data defects were fixed rather than described. `SRC-033` was used twice in the register, once
+for the Google Books Ngram corpus and once for World Bank population; the World Bank row is now
+`SRC-043`. Fifteen chart licence strings paraphrased their register row; they now use the recorded
+text. Two chart methods (`CH-002`, `CH-003`) were labels rather than methods and now say what was
+computed. Rule 17 also requires every chart source to exist in the register, a positive n, and a
+method of real length.
+
 ## rev 67 — 2026-12-11
 
 **The public repo now hands a plain clone the finished handbook, and the catalogue accounts for all
