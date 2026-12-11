@@ -1,0 +1,256 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import cellsRaw from '../../../data/derived/bike-geometry-all.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const cells = parseCsv(cellsRaw).map((r) => ({
+  category: r.category,
+  reach: Number(r.reach_bin_mm),
+  stack: Number(r.stack_bin_mm),
+  sizes: Number(r.size_rows),
+  models: Number(r.models),
+}));
+
+const ORDER = ['road', 'gravel', 'mountain', 'city', 'bmx', 'track'];
+const LABEL: Record<string, string> = {
+  road: 'Road',
+  gravel: 'Gravel',
+  mountain: 'Mountain',
+  city: 'City',
+  bmx: 'BMX',
+  track: 'Track',
+};
+const COLOUR: Record<string, string> = {
+  road: 'var(--blue)',
+  gravel: 'var(--green)',
+  mountain: 'var(--orange)',
+  city: 'var(--cyan)',
+  bmx: 'var(--pink)',
+  track: 'var(--accent)',
+};
+// Medians of the raw size rows, from verification/bike-geometry-all.txt.
+const MEDIAN: Record<string, [number, number]> = {
+  road: [557, 386],
+  gravel: [583, 388],
+  mountain: [615, 440],
+  city: [593, 395],
+  bmx: [563, 410],
+  track: [517, 406],
+};
+
+const TOTAL_SIZES = 127979;
+const BINNED = 117176;
+const OUTSIDE = 10803;
+const NO_GEOMETRY = 75687;
+const E_BIKES = 13907;
+
+const of = (category: string) => cells.filter((c) => c.category === category);
+const maxOf = (category: string) => Math.max(1, ...of(category).map((c) => c.sizes));
+const totalOf = (category: string) => of(category).reduce((s, c) => s + c.sizes, 0);
+const fullest = cells.reduce((best, c) => (c.sizes > best.sizes ? c : best), cells[0]);
+
+const REACH_BINS = [340, 360, 380, 400, 420, 440, 460];
+const STACK_BINS = [480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700];
+
+const W = 1000;
+const PANEL_W = 210;
+const PANEL_H = 192;
+const COL_X = [140, 610];
+const ROW_Y = [112, 392, 672];
+const H = 960;
+
+const panelAt = (i: number) => ({ x: COL_X[i % 2], y: ROW_Y[Math.floor(i / 2)] });
+const cellX = (x: number, reach: number) => x + ((reach - 340) / 20) * 30;
+const cellY = (y: number, stack: number) => y + ((700 - stack) / 20) * 16;
+const tone = (sizes: number, max: number) => 0.1 + 0.9 * Math.sqrt(sizes / max);
+
+const values = [
+  ...ORDER.map((category) => ({
+    label: `${LABEL[category]} · median stack / reach`,
+    value: `${MEDIAN[category][0]} / ${MEDIAN[category][1]} mm · ${totalOf(category).toLocaleString('en-GB')} sizes`,
+  })),
+  {
+    label: 'Fullest cell',
+    value: `${LABEL[fullest.category]} at ${fullest.reach} mm reach and ${fullest.stack} mm stack · ${fullest.sizes.toLocaleString('en-GB')} sizes`,
+  },
+  { label: 'Sizes in the grid', value: `${BINNED.toLocaleString('en-GB')} of ${TOTAL_SIZES.toLocaleString('en-GB')} with stack and reach` },
+  { label: 'Outside the grid', value: `${OUTSIDE.toLocaleString('en-GB')} sizes beyond 340–479 mm reach or 480–719 mm stack` },
+  { label: 'Not counted', value: `${NO_GEOMETRY.toLocaleString('en-GB')} sizes have no stack or reach; ${E_BIKES.toLocaleString('en-GB')} e-bikes excluded` },
+];
+---
+
+<Base
+  title="The shape of every bike in the catalogue"
+  description="Stack and reach of 127,979 pedal-bike sizes from the Bike Book catalogue, in six categories and 20 mm bins."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-042 · Machine</p>
+      <h1>Every bike in the catalogue, drawn by its shape.</h1>
+      <p class="lede">
+        {TOTAL_SIZES.toLocaleString('en-GB')} pedal-bike sizes in the Bike Book catalogue carry both
+        stack and reach. Each dot on these panels is a 20 mm cell: how many sizes sit at that height
+        and length. Road sizes gather at {MEDIAN.road[0]} mm stack and {MEDIAN.road[1]} mm reach;
+        mountain sizes at {MEDIAN.mountain[0]} and {MEDIAN.mountain[1]}. Gravel sits between them, at
+        {MEDIAN.gravel[0]} and {MEDIAN.gravel[1]}.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-042"
+      data-dt="DT-050"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={TOTAL_SIZES}
+      kicker={`${BINNED.toLocaleString('en-GB')} sizes · 6 categories · 338 bins · catalogue to 2027`}
+      title="Stack and reach for every bike in the catalogue"
+      source="Bike Book (Bike Index) bicycle model catalogue, one JSON file per model"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={TOTAL_SIZES}
+      method={`Every JSON model with type "bike", propulsion exactly foot-pedal and a mapped activity is read once. Each named size with both stack and reach is taken as one size row, then binned at 20 mm. Reach bins run 340–479 mm, stack bins 480–719 mm. A row is one category and one cell, with the size count and the count of distinct Bike Book model ids. Medians are computed on the raw size rows, not on the bins. The table is data/derived/bike-geometry-all.csv, built by scripts/bikebook_geometry_all.py.`}
+      dataDate="2026-12-11"
+      caveat={`<b>This is a catalogue, not a market.</b> A cell with many sizes is a model line with many sizes, not a popular bike. ${NO_GEOMETRY.toLocaleString('en-GB')} size rows have no stack or reach and are absent; ${OUTSIDE.toLocaleString('en-GB')} fall outside the grid and are counted, not moved to an edge. Stack and reach are measured by each maker, so a 20 mm bin is coarser than the difference between two brands. E-bikes (${E_BIKES.toLocaleString('en-GB')} models) are excluded. The catalogue mixes 30 years of models and every country in it.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Stack and reach of ${TOTAL_SIZES.toLocaleString('en-GB')} pedal-bike sizes in six categories. Road median ${MEDIAN.road[0]} by ${MEDIAN.road[1]} mm; mountain median ${MEDIAN.mountain[0]} by ${MEDIAN.mountain[1]} mm; gravel median ${MEDIAN.gravel[0]} by ${MEDIAN.gravel[1]} mm.`}
+      >
+        {ORDER.map((category, i) => {
+          const { x, y } = panelAt(i);
+          const max = maxOf(category);
+          return (
+            <g>
+              <text class="annotation" x={x} y={y - 14} style="font-weight:700">
+                {LABEL[category]}
+              </text>
+              <text class="annotation-muted" x={x + 74} y={y - 14}>
+                {totalOf(category).toLocaleString('en-GB')} sizes
+              </text>
+              <rect x={x} y={y} width={PANEL_W} height={PANEL_H} fill="var(--panel-2)" fill-opacity="0.5" rx="4" />
+              {of(category).map((c) => (
+                <g>
+                  <title>{`${LABEL[category]} · ${c.reach} mm reach · ${c.stack} mm stack · ${c.sizes} sizes · ${c.models} models`}</title>
+                  <rect
+                    x={cellX(x, c.reach) + 1}
+                    y={cellY(y, c.stack) + 1}
+                    width="28"
+                    height="14"
+                    rx="2"
+                    fill={COLOUR[category]}
+                    fill-opacity={tone(c.sizes, max).toFixed(2)}
+                  />
+                </g>
+              ))}
+            </g>
+          );
+        })}
+
+        {ROW_Y.flatMap((rowY) =>
+          [480, 520, 560, 600, 640, 680].map((tick) => (
+            <text
+              class="annotation-muted"
+              x={COL_X[0] - 8}
+              y={rowY + ((700 - tick) / 20) * 16 + 12}
+              text-anchor="end"
+            >
+              {tick}
+            </text>
+          )),
+        )}
+        {COL_X.flatMap((colX) =>
+          [340, 380, 420, 460].map((tick) => (
+            <text
+              class="annotation-muted"
+              x={colX + ((tick - 340) / 20) * 30 + 15}
+              y={ROW_Y[2] + PANEL_H + 20}
+              text-anchor="middle"
+            >
+              {tick}
+            </text>
+          )),
+        )}
+        <text
+          class="axis-title"
+          x={22}
+          y={480}
+          text-anchor="middle"
+          transform="rotate(-90 22 480)"
+        >
+          Stack, mm
+        </text>
+        <text class="axis-title" x={(COL_X[0] + COL_X[1] + PANEL_W) / 2} y={ROW_Y[2] + PANEL_H + 52} text-anchor="middle">
+          Reach, mm
+        </text>
+        <text class="annotation-muted" x={COL_X[0]} y={H - 12}>
+          Darker means more sizes in that cell. Each panel has its own shade scale. Empty cells are omitted.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Shape separates the categories</h2>
+      </div>
+      <div class="prose">
+        <h3>Road and mountain barely meet</h3>
+        <p>
+          The road median is {MEDIAN.road[0]} mm stack and {MEDIAN.road[1]} mm reach. The mountain
+          median is {MEDIAN.mountain[0]} mm stack and {MEDIAN.mountain[1]} mm reach, 58 mm taller and
+          54 mm longer. A rider who moves between the two needs a different frame, not a different
+          stem.
+        </p>
+        <h3>Gravel is a tall road bike</h3>
+        <p>
+          Gravel sits {MEDIAN.gravel[0] - MEDIAN.road[0]} mm above road at almost the same reach:
+          {' '}{MEDIAN.gravel[1]} mm against {MEDIAN.road[1]} mm. That is the endurance shape, not the
+          race shape. City bikes sit close to gravel at {MEDIAN.city[0]} and {MEDIAN.city[1]} mm.
+        </p>
+        <h3>What the map cannot say</h3>
+        <p>
+          It cannot say which bike sells, which bike fits you, or which shape is better. It counts
+          catalogue sizes. {NO_GEOMETRY.toLocaleString('en-GB')} sizes carry no stack or reach, and
+          {' '}{OUTSIDE.toLocaleString('en-GB')} fall outside the plotted range, so the edges of the
+          map are thinner than the catalogue. Makers measure stack and reach in their own way, and the
+          catalogue spans 1996 to 2027 with no year shown here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/bike-fit/">Stack and reach by category, road and gravel →</a>
+    </div>
+  </div>
+</Base>

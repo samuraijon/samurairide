@@ -2,6 +2,26 @@
 
 All published changes. Corrections are listed as corrections, not as improvements.
 
+## rev 49 — 2026-12-11
+
+**The whole Bike Book, in four charts.** The full catalogue is now read rather than described: 80,413
+files, 62,208 pedal bikes and 244,239 sizes. Four tables and four pages come from one source (Bike
+Book, CC BY-SA 4.0) and one field census.
+
+`DT-050` / `CH-042` bins 127,979 sizes with stack and reach at 20 mm across six categories. Road
+median 557 / 386 mm, gravel 583 / 388, mountain 615 / 440: mountain is 58 mm taller and 54 mm longer
+than road. `DT-051` / `CH-043` prices 32 groupset series over 12,794 priced model-years: Shimano
+Tourney $499, 105 $2,425, Dura-Ace $8,999, SRAM Red $10,348. `DT-052` / `CH-044` joins weight to
+price for 7,224 model-years, 38.1% of the priced catalogue: road loses 5.1 kg from the cheapest band
+to $10,000, mountain loses 0.5 kg. `DT-053` / `CH-045` shows disc brakes passing rim brakes in 2015,
+12-speed rising from 0% to 41.8% by 2025, carbon at 31% against aluminium at 36.5%.
+
+The header rule and the footer edge now carry the five UCI rainbow stripes in their official order
+and RGB values, replacing the free hue ramp.
+
+Open: the raw 802 MB checkout lives only in `/tmp` and is not mirrored; `rider.jpg` is still a copy
+of `hero.jpg`; the e-bike and frameset cuts are excluded from all four tables.
+
 ## rev 48 — 2026-12-10
 
 **One spacing scale, and a full-bleed hero.** Margins, paddings and gaps now come from a nine-step

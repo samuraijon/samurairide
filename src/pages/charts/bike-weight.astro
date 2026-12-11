@@ -1,0 +1,256 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import rowsRaw from '../../../data/derived/bike-weight-price.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(rowsRaw).map((r) => ({
+  category: r.category,
+  low: Number(r.price_low_usd),
+  high: r.price_high_usd === '' ? null : Number(r.price_high_usd),
+  models: Number(r.models),
+  median: Number(r.median_weight_kg),
+  p25: Number(r.p25_weight_kg),
+  p75: Number(r.p75_weight_kg),
+}));
+
+const ORDER = ['road', 'gravel', 'mountain', 'city', 'bmx', 'track'] as const;
+const INFO: Record<string, { label: string; colour: string }> = {
+  road: { label: 'Road', colour: 'var(--accent)' },
+  gravel: { label: 'Gravel', colour: 'var(--green)' },
+  mountain: { label: 'Mountain', colour: 'var(--orange)' },
+  city: { label: 'City', colour: 'var(--blue)' },
+  bmx: { label: 'BMX', colour: 'var(--pink)' },
+  track: { label: 'Track', colour: 'var(--cyan)' },
+};
+
+const series = ORDER.map((category) => {
+  const held = rows.filter((r) => r.category === category).sort((a, b) => a.low - b.low);
+  return { category, ...INFO[category], held, n: held.reduce((s, r) => s + r.models, 0) };
+}).filter((s) => s.held.length > 0);
+
+const weightAt = (category: string, low: number) =>
+  rows.find((r) => r.category === category && r.low === low);
+
+const W = 1000;
+const H = 560;
+const left = 76;
+const right = 972;
+const top = 76;
+const bottom = 470;
+const minKg = 6;
+const maxKg = 16;
+const maxPrice = 12000;
+
+const x = (price: number) => left + (Math.min(price, maxPrice) / maxPrice) * (right - left);
+const y = (kg: number) => bottom - ((Math.max(minKg, Math.min(maxKg, kg)) - minKg) / (maxKg - minKg)) * (bottom - top);
+
+const yTicks = [6, 8, 10, 12, 14, 16];
+const xTicks = [0, 2000, 4000, 6000, 8000, 10000, 12000];
+const band = (r: { low: number; high: number | null }) =>
+  r.high === null ? `$${r.low.toLocaleString('en-GB')}+` : `$${r.low.toLocaleString('en-GB')}–${r.high.toLocaleString('en-GB')}`;
+
+const priced = 18973;
+const matched = 7224;
+const coverage = Math.round((matched / priced) * 1000) / 10;
+
+const roadCheap = weightAt('road', 0);
+const roadDearest = weightAt('road', 10500);
+const mountainCheap = weightAt('mountain', 0);
+const mountainDearest = weightAt('mountain', 9000);
+const trackDearest = weightAt('track', 4500);
+
+const values = [
+  { label: 'Road, under $500', value: `${roadCheap?.median ?? '—'} kg` },
+  { label: 'Road, $10,000–10,500', value: `${roadDearest?.median ?? '—'} kg` },
+  { label: 'Road, $12,000 and up', value: `${weightAt('road', 12000)?.median ?? '—'} kg` },
+  { label: 'Mountain, under $500', value: `${mountainCheap?.median ?? '—'} kg` },
+  { label: 'Mountain, $9,000–9,500', value: `${mountainDearest?.median ?? '—'} kg` },
+  { label: 'Gravel, $4,500–5,000', value: `${weightAt('gravel', 4500)?.median ?? '—'} kg` },
+  { label: 'City, $2,500–3,000', value: `${weightAt('city', 2500)?.median ?? '—'} kg` },
+  { label: 'BMX, under $500', value: `${weightAt('bmx', 0)?.median ?? '—'} kg` },
+  { label: 'Track, $4,500–5,000', value: `${trackDearest?.median ?? '—'} kg on ${trackDearest?.models ?? 0} models` },
+  { label: 'All categories, $12,000 and up', value: '7.4 kg' },
+  { label: 'Model-years with a price and a weight', value: `${matched.toLocaleString('en-GB')} of ${priced.toLocaleString('en-GB')} (${coverage}%)` },
+];
+---
+
+<Base
+  title="What a bike weighs for the money"
+  description="Bike Book model catalogue: median weight by price band and category. A road bike is 5.1 kg lighter at $10,000 than under $500; a mountain bike is 0.5 kg lighter."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-044 · Machine</p>
+      <h1>A road bike is 5.1 kg lighter at $10,000 than under $500. A mountain bike is 0.5 kg lighter.</h1>
+      <p class="lede">
+        {matched.toLocaleString('en-GB')} model-years from the Bike Book catalogue, each with a
+        published total weight and a USD list price. Weight is the median across a model's sizes,
+        and price is grouped into 500-dollar bands. Road and gravel fall steeply as the price rises.
+        Mountain bikes barely move, because suspension and tyre volume hold the weight up. City,
+        BMX and track are drawn too, but their lines are short.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-044"
+      data-dt="DT-052"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={matched}
+      kicker={`${matched.toLocaleString('en-GB')} model-years · 6 categories · $500 price bands`}
+      title="Median weight by price band and category"
+      source="Bike Book (Bike Index) model catalogue"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={matched}
+      method={`Every model file marked type=bike, propulsion exactly foot-pedal and model_configuration complete is read. Weight is sizes[].geometry.total_weight, the total vehicle weight at that size in kilograms; sizes between 4 and 40 kg are kept and the model-year takes their median. Price is the original MSRP for that model year, stored in cents and divided by 100. Only USD rows from 2015 to 2026 between $100 and $30,000 are used, because no exchange rate is stated. Price bands are $500 wide from 0, with the last band open at $12,000. A band is drawn only where at least 3 models carry both a price and a weight. The table is data/derived/bike-weight-price.csv.`}
+      dataDate="2026-12-11"
+      caveat={`<b>This is a catalogue figure, not a measured build.</b> The weight is the maker's published total for one size, and the page takes the median across sizes. Only ${coverage}% of USD-priced model-years carry a weight, so the chart describes the weighed part of the catalogue. E-bikes and framesets are excluded, and no exchange rate is used. Price is the original list price, not a street price. The cheapest and dearest bands hold few models, and track has only 32 models in total, so its line must not carry a claim on its own. There is no sales figure anywhere: a light bike is not a popular bike.`}
+      values={values}
+    >
+      <div class="legend" aria-hidden="true">
+        {series.map((s) => (
+          <span class="legend-item">
+            <i style={`background:${s.colour}`}></i>
+            {s.label} <b>{s.n.toLocaleString('en-GB')}</b>
+          </span>
+        ))}
+      </div>
+
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Median weight by price band. Road: ${roadCheap?.median} kg under $500 and ${roadDearest?.median} kg at $10,000 to $10,500. Mountain: ${mountainCheap?.median} kg under $500 and ${mountainDearest?.median} kg at $9,000 to $9,500.`}
+      >
+        {yTicks.map((tick) => (
+          <g>
+            <line x1={left} x2={right} y1={y(tick)} y2={y(tick)} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="mono" x={left - 12} y={y(tick) + 4} text-anchor="end" style="font-size:11px;fill:var(--dim)">
+              {tick}
+            </text>
+          </g>
+        ))}
+
+        <line x1={left} x2={left} y1={top} y2={bottom} stroke="var(--line)" stroke-width="1" />
+        <line x1={left} x2={right} y1={bottom} y2={bottom} stroke="var(--line)" stroke-width="1" />
+
+        {xTicks.map((tick) => (
+          <text
+            class="mono"
+            x={x(tick)}
+            y={bottom + 22}
+            text-anchor={tick === 12000 ? 'end' : 'middle'}
+            style="font-size:11px;fill:var(--dim)"
+          >
+            {tick === 12000 ? '12,000+' : (tick / 1000).toFixed(0) + 'k'}
+          </text>
+        ))}
+
+        {series.map((s) => (
+          <g>
+            <polyline
+              points={s.held.map((r) => `${x(r.low)},${y(r.median)}`).join(' ')}
+              fill="none"
+              stroke={s.colour}
+              stroke-width={s.category === 'track' ? 1.6 : 2.6}
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              opacity={s.category === 'track' ? 0.75 : 1}
+            />
+            {s.held.map((r) => (
+              <g>
+                <title>{`${s.label} · ${band(r)} · median ${r.median} kg · ${r.models} models · p25 ${r.p25}, p75 ${r.p75}`}</title>
+                <circle cx={x(r.low)} cy={y(r.median)} r={s.category === 'track' ? 2.6 : 3.4} fill={s.colour} />
+              </g>
+            ))}
+          </g>
+        ))}
+
+        <text class="axis-title" x={(left + right) / 2} y={bottom + 58} text-anchor="middle">
+          Price at first sale, USD (original list price, 500 USD bands)
+        </text>
+        <text class="axis-title" transform={`rotate(-90 24 ${(top + bottom) / 2})`} x="24" y={(top + bottom) / 2} text-anchor="middle">
+          Weight, kg (median across the model's sizes)
+        </text>
+        <text class="annotation-muted" x={left} y={bottom + 86}>
+          Each dot is a price band with at least 3 models. The line joins the medians; a band with fewer than 3 models is skipped, and the line bridges the gap.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Money buys grams on the road, not on the trail</h2>
+      </div>
+      <div class="prose">
+        <h3>Road and gravel sell weight</h3>
+        <p>
+          A road bike at {roadCheap?.median} kg under $500 falls to {roadDearest?.median} kg at
+          $10,000–10,500. Most of that fall happens below $4,000. Gravel does the same: 13.2 kg to
+          8.7 kg at $4,500–5,000.
+        </p>
+        <h3>Mountain bikes hold their weight</h3>
+        <p>
+          From {mountainCheap?.median} kg under $500 to {mountainDearest?.median} kg at
+          $9,000–9,500, the median mountain bike loses half a kilogram. The suspension, the wide
+          tyres and the stronger frame stay on the bike at every price.
+        </p>
+        <h3>What the table cannot say</h3>
+        <p>
+          The weight is a published catalogue figure, not a measured build, and only {coverage}% of
+          priced model-years carry one. No sales figure is held, so the chart cannot say what people
+          buy. Track rests on 32 models, and the dearest bands hold few models, so a single model can
+          move a point.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">More charts</span>
+      <a href="/charts/">Every chart in the handbook →</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding: 0 0 var(--s4);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .legend-item i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .legend-item b { color: var(--ink); font-weight: 600; }
+</style>

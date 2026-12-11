@@ -1,0 +1,318 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import rowsRaw from '../../../data/derived/bike-change.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(rowsRaw).map((r) => ({
+  year: Number(r.year),
+  models: Number(r.models),
+  modelYears: Number(r.model_years),
+  brakeModels: Number(r.brake_models),
+  hydraulic: Number(r.disc_hydraulic_pct),
+  mechanical: Number(r.disc_mechanical_pct),
+  rim: Number(r.rim_pct),
+  carbon: Number(r.carbon_pct),
+  aluminum: Number(r.aluminum_pct),
+  steel: Number(r.steel_pct),
+  twelve: Number(r.twelve_speed_pct),
+  elevenPlus: Number(r.eleven_plus_pct),
+  wheel700: Number(r.wheel_700_pct),
+  wheel650b: Number(r.wheel_650b_pct),
+  gearModels: Number(r.gear_models),
+  wheelModels: Number(r.wheel_models),
+  materialModels: Number(r.material_models),
+}));
+const disc = (r: (typeof rows)[number]) => Math.round((r.hydraulic + r.mechanical) * 10) / 10;
+
+const byYear = new Map(rows.map((r) => [r.year, r]));
+const last = byYear.get(2025) ?? rows[rows.length - 1];
+const first = rows[0];
+const totalModelYears = rows.reduce((s, r) => s + r.modelYears, 0);
+
+// Crossings are read from the series, not from memory.
+const discFirst = rows.find((r) => disc(r) > r.rim)?.year;
+const twelveFirst = rows.find((r) => r.twelve >= 25)?.year;
+const peak650 = rows.reduce((best, r) => (r.wheel650b > best.wheel650b ? r : best), rows[0]);
+
+const W = 1000;
+const H = 720;
+const COL = [64, 524];
+const ROW = [92, 388];
+const PANEL_W = 412;
+const PANEL_H = 232;
+const PLOT_W = 322;
+const PLOT_H = 150;
+const plotLeft = (c: number) => COL[c] + 58;
+const plotTop = (r: number) => ROW[r] + 64;
+const sx = (year: number, c: number) => plotLeft(c) + ((year - 2012) / (2026 - 2012)) * PLOT_W;
+const sy = (pct: number, r: number) => plotTop(r) + PLOT_H - (pct / 100) * PLOT_H;
+
+const line = (key: 'disc' | 'rim' | 'carbon' | 'aluminum' | 'steel' | 'twelve' | 'elevenPlus' | 'wheel700' | 'wheel650b', c: number, r: number) =>
+  rows
+    .map((row) => {
+      const value = key === 'disc' ? disc(row) : row[key];
+      return sx(row.year, c).toFixed(1) + ',' + sy(value, r).toFixed(1);
+    })
+    .join(' ');
+
+const panels = [
+  {
+    col: 0, row: 0,
+    title: 'Brakes',
+    note: 'share of models with a brake record',
+    series: [
+      { label: 'Disc', colour: 'var(--accent)', key: 'disc' as const },
+      { label: 'Rim', colour: 'var(--orange)', key: 'rim' as const },
+    ],
+    axisY: 'Share of models (%)',
+  },
+  {
+    col: 1, row: 0,
+    title: 'Frame material',
+    note: 'share of models with a material record',
+    series: [
+      { label: 'Carbon', colour: 'var(--accent)', key: 'carbon' as const },
+      { label: 'Aluminium', colour: 'var(--blue)', key: 'aluminum' as const },
+      { label: 'Steel', colour: 'var(--green)', key: 'steel' as const },
+    ],
+    axisY: 'Share of models (%)',
+  },
+  {
+    col: 0, row: 1,
+    title: 'Rear gears',
+    note: 'share of models with a drivetrain record',
+    series: [
+      { label: '12-speed', colour: 'var(--pink)', key: 'twelve' as const },
+      { label: '11 or more', colour: 'var(--cyan)', key: 'elevenPlus' as const },
+    ],
+    axisY: 'Share of models (%)',
+  },
+  {
+    col: 1, row: 1,
+    title: 'Wheel size',
+    note: 'share of models with a wheel record',
+    series: [
+      { label: '700c', colour: 'var(--accent)', key: 'wheel700' as const },
+      { label: '650b', colour: 'var(--red)', key: 'wheel650b' as const },
+    ],
+    axisY: 'Share of models (%)',
+  },
+];
+
+const values = [
+  { label: 'Disc brake share, 2012', value: `${disc(first).toFixed(1)}%` },
+  { label: 'Disc brake share, 2025', value: `${disc(last).toFixed(1)}%` },
+  { label: 'Rim brake share, 2012', value: `${first.rim.toFixed(1)}%` },
+  { label: 'Rim brake share, 2025', value: `${last.rim.toFixed(1)}%` },
+  { label: 'Carbon frame share, 2012', value: `${first.carbon.toFixed(1)}%` },
+  { label: 'Carbon frame share, 2025', value: `${last.carbon.toFixed(1)}%` },
+  { label: '12-speed share, 2012', value: `${first.twelve.toFixed(1)}%` },
+  { label: '12-speed share, 2025', value: `${last.twelve.toFixed(1)}%` },
+  { label: '650b peak', value: `${peak650.wheel650b.toFixed(1)}% in ${peak650.year}` },
+  { label: 'Pedal-bike model-years', value: totalModelYears.toLocaleString('en-GB') },
+];
+---
+
+<Base
+  title="How the modern bike changed"
+  description="The Bike Book catalogue, 2012–2026: disc brakes passed rim brakes in 2015, 12-speed passed a quarter of models in 2020, and carbon settled near a third."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-045 · Machine</p>
+      <h1>The modern bike arrived between 2015 and 2025.</h1>
+      <p class="lede">
+        Four parts of the catalogue moved at once. Disc brakes passed rim brakes in {discFirst}.
+        Twelve-speed gearing passed a quarter of models in {twelveFirst}, and reached
+        {' '}{last.twelve.toFixed(1)}% by 2025. Carbon frames settled near a third of new models,
+        not near all of them. 650b wheels peaked at {peak650.wheel650b.toFixed(1)}% in
+        {' '}{peak650.year}, then lost ground to 700c. This is the shape of the catalogue, not of
+        the roads: 69,456 pedal-bike model-years, 2012–2026.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-045"
+      data-dt="DT-053"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={totalModelYears}
+      kicker={`${totalModelYears.toLocaleString('en-GB')} pedal-bike model-years · 15 years · Bike Book`}
+      title="Four parts of the catalogue, one decade"
+      source="Bike Book (Bike Index) bicycle model catalogue"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={totalModelYears}
+      method="Every Bike Book model file with type bike and propulsion exactly foot-pedal is read; e-bikes are excluded. A year is a key in the model's years object, 2012–2026, and a model's specification is counted in every year it is listed. Each share has its own denominator: the model-years where that field is recorded, printed in the table as brake_models, material_models, gear_models and wheel_models. Brake class takes one value per model, by priority: hydraulic disc, mechanical disc, then rim (caliper, linear-pull, u-brake). Rear speeds come from the drivetrain strings (12-rear); wheel size from bsd (622 = 700c, 584 = 650b); material from frame.material. The table is data/derived/bike-change.csv, 15 rows."
+      dataDate="2026-12-11"
+      caveat={`<b>This is the catalogue mix, not sales.</b> A model that is listed is not a model that is sold in volume. A model-year is not a launch date: Bike Book repeats a specification across the years a model stays on sale. 2026 is a partial year with a different mix (19,695 model-years, 66.4% disc), so the prose ends at 2025. Each share has its own denominator, so the lines do not add to 100% across panels. E-bikes are excluded by rule.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Disc brakes passed rim brakes in ${discFirst}. Twelve-speed gearing reached ${last.twelve.toFixed(1)}% of models by 2025. Carbon frames were ${last.carbon.toFixed(1)}% of models with a material record. 650b wheels peaked at ${peak650.wheel650b.toFixed(1)}% in ${peak650.year}.`}
+      >
+        {panels.map((panel) => (
+          <g>
+            <text x={COL[panel.col]} y={ROW[panel.row] + 18} style="font-size:14px;font-weight:700;fill:var(--ink)">
+              {panel.title}
+            </text>
+            <text x={COL[panel.col]} y={ROW[panel.row] + 34} style="font-size:10.5px;fill:var(--dim)">
+              {panel.note}
+            </text>
+
+            {[0, 25, 50, 75, 100].map((tick) => (
+              <g>
+                <line
+                  x1={plotLeft(panel.col)}
+                  x2={plotLeft(panel.col) + PLOT_W}
+                  y1={sy(tick, panel.row)}
+                  y2={sy(tick, panel.row)}
+                  stroke="var(--line-soft)"
+                  stroke-width="1"
+                />
+                <text
+                  x={plotLeft(panel.col) - 8}
+                  y={sy(tick, panel.row) + 3.5}
+                  text-anchor="end"
+                  style="font-size:10px;fill:var(--dim)"
+                >
+                  {tick}
+                </text>
+              </g>
+            ))}
+
+            {[2012, 2016, 2020, 2024, 2026].map((year) => (
+              <g>
+                <line
+                  x1={sx(year, panel.col)}
+                  x2={sx(year, panel.col)}
+                  y1={plotTop(panel.row)}
+                  y2={plotTop(panel.row) + PLOT_H}
+                  stroke={year === 2012 || year === 2026 ? 'var(--line)' : 'var(--line-soft)'}
+                  stroke-width="1"
+                />
+                <text
+                  x={sx(year, panel.col)}
+                  y={plotTop(panel.row) + PLOT_H + 16}
+                  text-anchor="middle"
+                  style="font-size:10px;fill:var(--dim)"
+                >
+                  {year}
+                </text>
+              </g>
+            ))}
+
+            {panel.series.map((s) => (
+              <polyline
+                points={line(s.key, panel.col, panel.row)}
+                fill="none"
+                stroke={s.colour}
+                stroke-width="2.5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            ))}
+            {panel.series.map((s, i) => (
+              <g>
+                <rect x={COL[panel.col] + i * 84} y={ROW[panel.row] + 44} width="8" height="8" rx="2" fill={s.colour} />
+                <text x={COL[panel.col] + i * 84 + 13} y={ROW[panel.row] + 52} style="font-size:10px;fill:var(--muted)">
+                  {s.label}
+                </text>
+              </g>
+            ))}
+
+            <text
+              class="axis-title"
+              x={plotLeft(panel.col) + PLOT_W / 2}
+              y={plotTop(panel.row) + PLOT_H + 34}
+              text-anchor="middle"
+            >
+              Year
+            </text>
+            <text
+              class="axis-title"
+              x={plotLeft(panel.col) - 40}
+              y={plotTop(panel.row) + PLOT_H / 2}
+              text-anchor="middle"
+              transform={`rotate(-90 ${plotLeft(panel.col) - 40} ${plotTop(panel.row) + PLOT_H / 2})`}
+            >
+              {panel.axisY}
+            </text>
+          </g>
+        ))}
+
+        <text x={COL[0]} y={H - 34} style="font-size:11px;fill:var(--dim)">
+          Each line is a share of the model-years where that field is recorded. 2026 is a partial year.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Four changes, one decade</h2>
+      </div>
+      <div class="prose">
+        <h3>The disc brake won quickly</h3>
+        <p>
+          Disc brakes were {disc(first).toFixed(1)}% of models in 2012, close to rim brakes, and
+          ahead in {discFirst}. By 2025 they were {disc(last).toFixed(1)}% against
+          {' '}{last.rim.toFixed(1)}% for rim brakes. The change took three years, not twenty.
+        </p>
+        <h3>Carbon did not take everything</h3>
+        <p>
+          Carbon frames rose from {first.carbon.toFixed(1)}% to {last.carbon.toFixed(1)}%, but
+          aluminium stayed above it. Steel held a small share. The interesting number is the gap:
+          most new models are still metal, and the catalogue is not an all-carbon world.
+        </p>
+        <h3>Gears multiplied, wheels did not</h3>
+        <p>
+          Twelve-speed reached {last.twelve.toFixed(1)}% of models by 2025, from
+          {' '}{first.twelve.toFixed(1)}% in 2012. 650b rose to {peak650.wheel650b.toFixed(1)}% in
+          {' '}{peak650.year}, then fell back as 700c held the majority.
+        </p>
+        <h3>What the catalogue cannot say</h3>
+        <p>
+          A listed model is not a sold model. Bike Book records specifications, not shipments, so
+          this is a description of what makers offered. A part record can be missing; each line has
+          its own denominator, printed in the table. 2026 is a partial year.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/bike-fit/">Where every bike sits: stack and reach →</a>
+    </div>
+  </div>
+</Base>

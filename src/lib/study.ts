@@ -1291,6 +1291,168 @@ export const chartStudies: Record<string, ChartStudy> = {
       'Road bikes now ship on 28 mm, a tyre that was gravel-width in 2010. Gravel moved further, to 44 mm, so the categories remain distinct in the catalogue.',
   },
 
+  '/charts/bike-geometry/': {
+    background:
+      'Every bike catalogue records shape as stack and reach. Counting those numbers across the whole Bike Book catalogue shows what each kind of bike is, not only what one model is.',
+    priorArt:
+      'The Bike Book project publishes the model files under CC BY-SA 4.0, and this site already charts stack and reach for road and gravel (CH-026). That page leaves out mountain, city, BMX and track.',
+    gap:
+      'No open chart puts every category on one shared stack-and-reach scale. Without it, a reader cannot see how far apart the categories sit or how much they overlap.',
+    problem:
+      'A catalogue is not a market, and makers measure geometry in their own way. A map can show shape, but it cannot show sales, fit or quality.',
+    aim:
+      'Bin every pedal-bike size with stack and reach at 20 mm, draw one panel per category, and state what the grid leaves out.',
+    objectives: [
+      'Read every Bike Book model once and keep pedal bikes only.',
+      'Map activities to six categories and bin reach and stack at 20 mm.',
+      'Count the size rows and distinct models in each cell.',
+      'Print the medians and every exclusion on the page.',
+    ],
+    hypothesis:
+      'If the categories are different machines, their medians should separate by more than one 20 mm bin. If they are marketing labels, the medians should sit on top of each other.',
+    axes:
+      'Horizontal: reach in millimetres, 340–460 mm in 20 mm cells. Vertical: stack in millimetres, 480–700 mm in 20 mm cells. One panel per category on a shared scale.',
+    derivation:
+      'Every JSON file with type bike, propulsion exactly foot-pedal and a mapped activity is read once. Each named size with both stack and reach becomes one size row and is placed in a 20 mm bin. Models counts distinct Bike Book ids per bin. Medians are computed on the raw rows, not the bins. The table is data/derived/bike-geometry-all.csv.',
+    limits:
+      '75,687 size rows have no stack or reach, and 10,803 fall outside the grid; both are counted and absent from the picture. The catalogue spans 1996–2027 and many countries, and the chart shows no year. Makers measure geometry differently. No price, weight or sales figure is used.',
+    results: [
+      '127,979 pedal sizes carry stack and reach; 117,176 fall in the grid.',
+      'Road median 557 / 386 mm, gravel 583 / 388, mountain 615 / 440, city 593 / 395, BMX 563 / 410, track 517 / 406.',
+      'The fullest cell is mountain at 420 / 600 with 4,504 sizes from 4,187 models.',
+      'Mountain sits 58 mm taller and 54 mm longer than road.',
+    ],
+    discussion: [
+      'Mountain and road barely meet, which fits different terrain and contact points.',
+      'Gravel is a taller road bike at the same reach, which fits endurance geometry rather than race geometry.',
+      'City bikes sit near gravel, so the label hides a shared shape. BMX and track rest on small samples (335 and 740 sizes) and cannot carry a trend.',
+    ],
+    conclusion:
+      'The catalogue separates into distinct shapes: mountain is the tallest and longest, road the lowest and shortest, and gravel is a road bike raised by 26 mm.',
+  },
+
+  '/charts/groupset-price/': {
+    background:
+      'Groupset makers sell a ladder of series from entry to race level, and buyers read the name as a short signal of quality. Bike Book records the series and the original list price for many models, so each rung can be given a price band.',
+    priorArt:
+      'CH-030 prices bikes by model year and category; CH-026 and CH-027 describe fit and tyre width. None of them splits the catalogue by groupset, so the part that carries much of the price has had no page.',
+    gap:
+      'A total bike price hides which part sets it. A groupset total hides the bike the groupset sits on. The series-level band is the table neither view can show alone.',
+    problem:
+      'The groupset is one part of a bike. A cheap frame with a dear groupset can cost more than a dear frame with a cheap one, so a series median describes the bikes that carried it, not the groupset alone.',
+    aim:
+      'Put a USD list-price band on every groupset series with at least 100 priced model-years, and state the band rather than a single rank.',
+    objectives: [
+      'Keep complete pedal bikes with a USD list price from 2015 to 2026.',
+      'Label each model with its manufacturer and series, and keep only series with 100 or more priced model-years.',
+      'Draw the 25th to 75th percentile as a bar with the median marked, ordered by median price.',
+      'State that a list price is not a transaction price and that the frame is not controlled.',
+    ],
+    hypothesis:
+      'If the series name sets much of the price, the medians should rise in order within each brand and the middle halves should separate, even with the frame and year uncontrolled.',
+    axes:
+      'Vertical: 32 groupset series, ordered by median price. Horizontal: original list price of the complete bike in USD, 0 to 13,000. Bar = 25th to 75th percentile; line = median.',
+    derivation:
+      'Every Bike Book model with type bike, propulsion exactly foot-pedal and model_configuration complete is read. A model-year enters when its years block holds a USD original_msrp for 2015–2026 between 100 and 30,000 dollars; the stored cents are divided by 100. The groupset label is manufacturer plus series, trimmed. A series stays with 100 or more priced model-years. Medians and quartiles are linear-interpolated order statistics. The table is data/derived/bike-groupset-price.csv.',
+    limits:
+      'List prices only: discounts, taxes and currency are outside the table. Frame, wheels, year and category are not controlled, so a series median describes its bikes. A series label is broad and changes over time; an 11-speed 105 and a 12-speed 105 share a row. E-bikes, framesets and non-USD prices are excluded, so the ladder is the US list market. A missing price is absent, not zero.',
+    results: [
+      'Shimano Tourney has a $499 median on 1,134 model-years; SRAM Red has $10,348 on 249, about 20.7 times as much.',
+      'The Shimano road ladder is 105 $2,425 (n=686), Ultegra $4,599 (n=697) and Dura-Ace $8,999 (n=261).',
+      'The SRAM road ladder is Apex $2,500 (n=272), Rival $4,494 (n=404), Force $6,699 (n=420) and Red $10,348 (n=249).',
+      'The bands are wide: Dura-Ace runs from $6,200 to $11,795 at the quartiles.',
+    ],
+    discussion: [
+      'The order inside each brand is clean, which fits a real product ladder rather than random catalogue noise.',
+      'The two brands do not line up rung for rung: Rival sits at about 1.9 times the 105 median.',
+      'The wide middle half is the finding: a groupset name sets a band, and the frame can move a bike within it.',
+    ],
+    conclusion:
+      'Across 12,794 priced model-years, the groupset name marks a clear price ladder from about $500 to about $10,300, but it sets a band, not a price.',
+  },
+
+  '/charts/bike-weight/': {
+    background:
+      'Bike Book publishes a total weight for many model sizes and a list price for many model years. The two fields are separate, so they are rarely read together.',
+    priorArt:
+      'Shop pages quote a weight for one size and a price for one build. The catalogue-wide pattern, across categories and price bands, is not published.',
+    gap:
+      'A single model tells a shopper what one bike weighs. It cannot say what an extra dollar buys across the market, or whether it buys anything at all off the road.',
+    problem:
+      'Price and weight move together on some categories and not on others. A chart has to separate the category from the price, and must state how much of the catalogue carries a weight.',
+    aim:
+      'Measure the median weight of a model-year in each 500-dollar price band, by category, and state the coverage.',
+    objectives: [
+      'Read every complete pedal bike with a USD price from 2015 to 2026.',
+      'Take one weight per model-year: the median total_weight across its sizes.',
+      'Bin price in 500-dollar bands and draw median weight per band and category.',
+      'State coverage, the small cells and the difference between a catalogue figure and a measured build.',
+    ],
+    hypothesis:
+      'If weight is what the money buys, the road and gravel lines should fall steeply with price, and the mountain line should stay flat.',
+    axes:
+      'Vertical: total vehicle weight in kilograms, 6 to 16, median across the model’s sizes. Horizontal: original USD list price in 500-dollar bands from 0, with the last band open at 12,000.',
+    derivation:
+      'Complete pedal bikes are read from the Bike Book catalogue. Weight is sizes[].geometry.total_weight in kilograms, kept at 4–40 kg and reduced to a median per model-year. Price is the original MSRP in USD cents divided by 100, 2015–2026 and $100–30,000. A band is drawn only with at least 3 models. The table is data/derived/bike-weight-price.csv.',
+    limits:
+      'The weight is the maker’s published figure for a size, not a measured build. Only 38.1% of USD-priced model-years carry a weight. E-bikes and framesets are excluded, no exchange rate is used, and price is list price, not street price. Track has 32 models and the dearest bands are thin.',
+    results: [
+      'Road falls from 11.7 kg under $500 to 6.6 kg at $10,000–10,500, a drop of 5.1 kg.',
+      'Mountain falls from 13.8 kg to 13.3 kg over the same range, a drop of 0.5 kg.',
+      'Gravel falls from 13.2 kg to 8.7 kg; city from 12.8 kg to 10.2 kg.',
+      'The open $12,000+ band has the lowest median of all bands with 30 or more models, at 7.4 kg.',
+    ],
+    discussion: [
+      'On the road, money buys grams; on the trail it buys suspension, tyre volume and strength instead.',
+      'Most of the road fall happens below $4,000, so the first upgrade buys more weight than the last.',
+      'Without sales, the chart describes the catalogue, not what riders buy.',
+    ],
+    conclusion:
+      'A road bike loses 5.1 kg between the cheapest and dearest bands; a mountain bike loses 0.5 kg. The difference is what the extra money is spent on.',
+  },
+
+  '/charts/bike-change/': {
+    background:
+      'Bike Book lists bicycle models with their parts. The same fields are recorded across thirty years, so a change in the catalogue can be counted year by year.',
+    priorArt:
+      'Trade press and maker catalogues describe the move to disc brakes and wide-range gearing, but usually with a date or a single model, not with a share of the whole catalogue.',
+    gap:
+      'A claim that everyone moved to disc brakes has no denominator. This page gives one: the share of model-years with a recorded brake, gear, wheel or material field.',
+    problem:
+      'A catalogue mixes cheap city bikes, road bikes and mountain bikes. A share can move because the mix changed, not because one design won. The page must use one denominator per field and must not read the catalogue as sales.',
+    aim:
+      'Count the share of pedal-bike model-years using disc brakes, carbon frames, 12-speed gears and 650b wheels, 2012–2026, and name the crossing years.',
+    objectives: [
+      'Read every Bike Book model file with type bike and foot-pedal propulsion.',
+      'Count a model’s specification in each year it is listed.',
+      'Use a separate denominator for each field and print it.',
+      'Draw four panels on one 2012–2026 year axis and name the disc crossing.',
+    ],
+    hypothesis:
+      'If the industry converged on one design, brakes and gears should rise together while material and wheel size stay mixed. If the change is a fashion, all four should move in waves.',
+    axes:
+      'Vertical: share of model-years, in percent, with 0–100 fixed in every panel. Horizontal: model year, 2012–2026.',
+    derivation:
+      'Each Bike Book model with type bike and propulsion exactly foot-pedal is read. A year is a key in the model years object. Brake class takes one value per model, by priority: hydraulic disc, mechanical disc, rim, other. Rear speeds come from drivetrain strings (12-rear); wheel size from bsd (622 = 700c, 584 = 650b); material from frame.material. Each share divides by the model-years where the field is recorded. The table is data/derived/bike-change.csv.',
+    limits:
+      'The catalogue mix is not sales. A model-year is not a launch date; Bike Book repeats a specification across a model’s life. Fields are incomplete and each panel has its own denominator. The brake class takes the highest class present. E-bikes are excluded. 2026 is a partial year with a different mix.',
+    results: [
+      'Disc brakes were 40.6% of models with a brake record in 2012 and 72.3% in 2025; rim brakes fell from 50.2% to 19.8%.',
+      'Disc brakes passed rim brakes in 2015.',
+      'Carbon frames rose from 19.7% to 31.0%, but aluminium stayed above at 36.5%.',
+      'Twelve-speed gears went from 0.0% in 2012 to 27.7% in 2020 and 41.8% in 2025.',
+      '650b wheels peaked at 25.1% in 2018 and fell to 16.9% by 2025.',
+    ],
+    discussion: [
+      'Brakes and gears changed together and quickly, which fits a real design shift.',
+      'Carbon and wheel size did not follow the same path, so the catalogue did not converge on one bike.',
+      'The 2026 rows carry a different mix because the year is partial, which is why the prose stops at 2025.',
+      'A missing part is not a rim brake: each share has its own denominator.',
+    ],
+    conclusion:
+      'Between 2012 and 2025 the catalogue moved to disc brakes and 12-speed gears, but not to carbon frames or one wheel size; the modern bike changed in parts, not as a whole.',
+  },
+
   '/charts/cycle-junction-vehicle/': {
     background:
       'Two questions about a hurt cyclist are usually asked apart: where the collision happened, and what it happened with. STATS19 codes both for the same casualty, so the pair can be counted together.',

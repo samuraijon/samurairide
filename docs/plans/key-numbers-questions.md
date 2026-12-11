@@ -21,9 +21,9 @@ A row marked *held* is a build task, not a research task. Start there.
 | M1 | What tyre width does each bike category ship with? | median tyre width, mm, by category | CH-027 |
 | M2 | Does a gravel bike really sit higher and longer than a road bike? | stack and reach, mm, by category | CH-026 |
 | M3 | What does a bike cost now against 2015? | median price by model year, in 2015 money | CH-030 |
-| M4 | How much does a road bike weigh at each price band? | median mass, kg, by price band | held: `DT-027` has mass for part of the corpus |
-| M5 | Has the frame material changed in twenty years? | share of new models by material, by year | held: `DT-027` material field |
-| M6 | Which wheel size won? | share of models by wheel size and year | held: `DT-027` |
+| M4 | How much does a road bike weigh at each price band? | median mass, kg, by price band | CH-044 |
+| M5 | Has the frame material changed in twenty years? | share of new models by material, by year | CH-045 |
+| M6 | Which wheel size won? | share of models by wheel size and year | CH-045 |
 | M7 | How many gears does each category carry? | median cog count and range by category | needs: a drivetrain field check on `DT-027` |
 | M8 | Do e-bikes cost more per kilogram? | price per kg, e-bike against pedal bike | needs: e-bike rows are excluded from `DT-027` |
 

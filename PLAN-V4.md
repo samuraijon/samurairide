@@ -677,7 +677,7 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Measured jersey palettes (one hex each) | **103** | `data/derived/kit-colours.csv` |
 | Kit images archived and measured | **6** | `data/derived/kit-images.csv` |
 | Palette measurements (8 per image) | **48** | `data/derived/kit-palettes.csv` |
-| Charts published | **41** | `data/charts.csv` |
+| Charts published | **45** | `data/charts.csv` |
 | Sources registered | **32** | `data/register.csv` |
 | Statutory filings registered | **2** | `data/register.csv` |
 | Files inside the GPX deposit zip | **8,093** | `data/raw/ugent/gpx_files.zip` |
@@ -685,7 +685,7 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
 | Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
 | …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |
-<!-- FIGURES:JSON {"charts": 41, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 32, "tour_editions": 98} -->
+<!-- FIGURES:JSON {"charts": 45, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 6, "kit_palette_rows": 48, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 32, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
 Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is sixteen charts against a catalogue of forty-two**. The plan has been describing intent; this table describes assets.
@@ -706,7 +706,7 @@ Charts by §3 branch, generated from `src/lib/branches.ts` and `data/charts.csv`
 <!-- BRANCHES:BEGIN -->
 | Branch | Charts | Chart IDs |
 |---|---|---|
-| Machine | 3 | CH-026 · CH-027 · CH-030 |
+| Machine | 7 | CH-026 · CH-027 · CH-030 · CH-042 · CH-043 · CH-044 · CH-045 |
 | Kit | 8 | CH-004 · CH-005 · CH-012 · CH-013 · CH-014 · CH-019 · CH-020 · CH-025 |
 | Rider | 1 | CH-032 |
 | Racing & events | 13 | CH-001 · CH-002 · CH-003 · CH-006 · CH-007 · CH-008 · CH-010 · CH-015 · CH-016 · CH-017 · CH-018 · CH-022 · CH-036 |
@@ -714,7 +714,7 @@ Charts by §3 branch, generated from `src/lib/branches.ts` and `data/charts.csv`
 | Safety, law & harm | 6 | CH-029 · CH-034 · CH-035 · CH-037 · CH-039 · CH-041 |
 | Culture & history | 3 | CH-023 · CH-031 · CH-040 |
 | Economy & industry | 1 | CH-033 |
-| **Total** | **41** | |
+| **Total** | **45** | |
 <!-- BRANCHES:END -->
 
 ---

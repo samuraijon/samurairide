@@ -1,0 +1,21 @@
+DT-053 how the modern bike changed, 2012-2026 - verification
+generated 2026-12-11
+rows 15
+sha256 7e404fd2fcb48aece17bbdda76cac349ec5f4ff9d5336de6b05efedb62fc8bd1
+pedal-bike files 62208; model-years 69456
+2012  models= 2666 years=  2666 disc= 40.6% rim= 50.2% carbon= 19.7% 12sp=  0.0% 650b=  0.7%
+2013  models= 3238 years=  3238 disc= 42.2% rim= 48.8% carbon= 20.6% 12sp=  0.0% 650b=  1.6%
+2014  models= 3432 years=  3432 disc= 43.0% rim= 47.6% carbon= 22.4% 12sp=  0.1% 650b=  5.6%
+2015  models= 2388 years=  2388 disc= 50.5% rim= 37.1% carbon= 21.9% 12sp=  0.0% 650b= 13.3%
+2016  models= 2549 years=  2549 disc= 58.0% rim= 33.5% carbon= 26.0% 12sp=  1.1% 650b= 18.5%
+2017  models= 3005 years=  3005 disc= 59.5% rim= 32.7% carbon= 29.3% 12sp=  4.3% 650b= 22.6%
+2018  models= 3524 years=  3524 disc= 66.5% rim= 29.4% carbon= 32.4% 12sp= 12.3% 650b= 25.1%
+2019  models= 4332 years=  4332 disc= 63.8% rim= 30.0% carbon= 32.5% 12sp= 18.4% 650b= 23.7%
+2020  models= 3974 years=  3974 disc= 67.3% rim= 26.1% carbon= 31.6% 12sp= 27.7% 650b= 20.6%
+2021  models= 4331 years=  4331 disc= 67.7% rim= 27.1% carbon= 28.8% 12sp= 26.5% 650b= 18.7%
+2022  models= 3857 years=  3857 disc= 67.3% rim= 23.7% carbon= 26.8% 12sp= 31.8% 650b= 19.7%
+2023  models= 3828 years=  3828 disc= 72.3% rim= 23.6% carbon= 30.6% 12sp= 39.4% 650b= 20.1%
+2024  models= 4124 years=  4124 disc= 73.1% rim= 22.5% carbon= 35.5% 12sp= 46.9% 650b= 16.5%
+2025  models= 4513 years=  4513 disc= 72.3% rim= 19.8% carbon= 31.0% 12sp= 41.8% 650b= 16.9%
+2026  models=19695 years= 19695 disc= 66.4% rim= 20.2% carbon= 25.9% 12sp= 39.8% 650b= 16.9%
+RESULT: PASS

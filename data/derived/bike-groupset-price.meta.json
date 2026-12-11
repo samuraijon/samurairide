@@ -1,0 +1,29 @@
+{
+  "id": "DT-051",
+  "path": "data/derived/bike-groupset-price.csv",
+  "recipe": "scripts/bikebook_groupset_price.py",
+  "inputs": [
+    {
+      "id": "SRC-023",
+      "path": "https://github.com/bikeindex/bikebook"
+    }
+  ],
+  "output_sha256": "82e22ef317ca565157ba09067f24c8dfb08580f88a8031648cf6a2f1d40db664",
+  "rows": 32,
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "generated": "2026-12-11",
+  "rules": [
+    "pedal bikes only, propulsion exactly foot-pedal; complete bikes only",
+    "original_msrp in USD, model years 2015-2026, 100-30000 USD; cents divided by 100",
+    "groupset label is manufacturer plus series, trimmed",
+    "a series is kept at 100 or more priced model-years",
+    "p25 and p75 are linear-interpolated order statistics",
+    "list prices, not transaction prices; no control for frame material, year or category"
+  ],
+  "coverage": {
+    "priced_model_years_used": 12794,
+    "series_kept": 32,
+    "models_without_a_groupset_label": 11988,
+    "min_sample_per_series": 100
+  }
+}

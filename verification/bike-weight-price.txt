@@ -1,0 +1,9 @@
+DT-052 bike weight against price - verification
+generated 2026-12-11
+rows 86
+sha256 e8d40d7627de7e333923c5d122c16df4ebd1b21bae7f76795642195115ff7c64
+model-years with a USD price 18973; with price and weight 7224 (38.1%)
+categories ['bmx', 'city', 'gravel', 'mountain', 'road', 'track']
+category medians (kg): bmx 11.6, city 13.0, gravel 9.7, mountain 13.9, road 8.6, track 8.1
+lightest price bin: 12000 USD, median 7.4 kg on 86 models
+RESULT: PASS

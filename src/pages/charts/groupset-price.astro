@@ -1,0 +1,204 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import rowsRaw from '../../../data/derived/bike-groupset-price.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(rowsRaw).map((r) => ({
+  brand: r.brand,
+  series: r.series,
+  label: r.label,
+  models: Number(r.models),
+  years: Number(r.model_years),
+  median: Number(r.median_usd),
+  p25: Number(r.p25_usd),
+  p75: Number(r.p75_usd),
+  first: Number(r.first_year),
+  last: Number(r.last_year),
+}));
+
+const n = rows.reduce((sum, r) => sum + r.years, 0);
+const cheapest = rows[0];
+const dearest = rows[rows.length - 1];
+const ladder = (dearest.median / cheapest.median).toFixed(1);
+
+const COLOUR: Record<string, string> = {
+  Shimano: 'var(--blue)',
+  SRAM: 'var(--orange)',
+  MicroShift: 'var(--pink)',
+};
+const colour = (brand: string) => COLOUR[brand] ?? 'var(--accent)';
+const usd = (v: number) => '$' + v.toLocaleString('en-GB');
+
+const W = 1000;
+const labelW = 190;
+const nW = 242;
+const plotLeft = 254;
+const plotRight = 884;
+const top = 118;
+const rowH = 30;
+const H = top + rows.length * rowH + 96;
+const maxPrice = 13000;
+const x = (v: number) => plotLeft + (Math.min(v, maxPrice) / maxPrice) * (plotRight - plotLeft);
+const ticks = [0, 2000, 4000, 6000, 8000, 10000, 12000];
+
+const values = rows.map((r) => ({
+  label: r.label,
+  value: `${usd(r.median)} median · ${usd(r.p25)}–${usd(r.p75)} middle half · ${r.years.toLocaleString('en-GB')} model-years`,
+}));
+---
+
+<Base
+  title="What each groupset tier costs"
+  description="Original USD list prices of complete bikes by groupset series, 2015–2026: Shimano Tourney $499 to SRAM Red $10,348, across 12,794 priced model-years."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-043 · Machine</p>
+      <h1>A top groupset costs about twenty times a bottom one.</h1>
+      <p class="lede">
+        {n.toLocaleString('en-GB')} priced model-years of complete pedal bikes, from 2015 to 2026,
+        grouped by the groupset series the maker listed. The median bike with Shimano Tourney is
+        {usd(cheapest.median)}; with SRAM Red it is {usd(dearest.median)}, {ladder} times as much.
+        Shimano 105 sits at {usd(rows.find((r) => r.label === 'Shimano 105')?.median ?? 0)} and
+        Ultegra at {usd(rows.find((r) => r.label === 'Shimano Ultegra')?.median ?? 0)}.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-043"
+      data-dt="DT-051"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={n}
+      kicker={`${n.toLocaleString('en-GB')} priced model-years · ${rows.length} groupset series · USD list price · 2015–2026`}
+      title="The price ladder of complete bikes, by groupset series"
+      source="Bike Book (Bike Index) bicycle model catalogue"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={n}
+      method={`Every Bike Book model with type bike, propulsion exactly foot-pedal and model_configuration complete, and at least one original list price in USD between 2015 and 2026. The price is stored in cents and divided by 100. A model-year is one model and one year with a USD price between 100 and 30,000 dollars. The groupset label is the manufacturer and series stated on the model, trimmed; a series stays only with 100 or more priced model-years. The bar runs from the 25th to the 75th percentile and the line marks the median. Percentiles are linear-interpolated order statistics. The table is data/derived/bike-groupset-price.csv.`}
+      dataDate="2026-12-11"
+      caveat={`<b>These are list prices, not what anyone paid.</b> A bike with Shimano 105 can cost more than a bike with Ultegra because the frame, wheels and year differ, and the table does not control for them. The series label is what the catalogue records, and a series changes over the years: an 11-speed 105 and a 12-speed 105 share one row. E-bikes, framesets and non-USD prices are excluded, so this is the US list market.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Median USD list price by groupset series. Cheapest: ${cheapest.label} at ${usd(cheapest.median)}. Dearest: ${dearest.label} at ${usd(dearest.median)}.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line x1={x(t)} x2={x(t)} y1={top - 12} y2={top + rows.length * rowH - 8} stroke="var(--line-soft)" stroke-width="1" />
+            <text class="annotation-muted" x={x(t)} y={H - 58} text-anchor="middle">{usd(t)}</text>
+          </g>
+        ))}
+
+        <text class="annotation-muted" x={labelW} y={top - 26} text-anchor="end">Groupset series</text>
+        <text class="annotation-muted" x={nW} y={top - 26} text-anchor="end">model-years</text>
+        <text class="annotation-muted" x={plotRight} y={top - 26} text-anchor="end">median</text>
+
+        {rows.map((r, i) => {
+          const y = top + i * rowH;
+          const mid = y + rowH / 2;
+          return (
+            <g>
+              <title>{`${r.label} · median ${usd(r.median)} · ${usd(r.p25)} to ${usd(r.p75)} · ${r.years.toLocaleString('en-GB')} model-years · ${r.models.toLocaleString('en-GB')} models · ${r.first}–${r.last}`}</title>
+              <rect x={plotLeft} y={mid - 6} width={plotRight - plotLeft} height="12" rx="3" fill="var(--panel-2)" />
+              <rect
+                x={x(r.p25)}
+                y={mid - 6}
+                width={Math.max(3, x(r.p75) - x(r.p25))}
+                height="12"
+                rx="3"
+                fill={colour(r.brand)}
+                fill-opacity="0.32"
+              />
+              <line x1={x(r.median)} x2={x(r.median)} y1={mid - 9} y2={mid + 9} stroke={colour(r.brand)} stroke-width="3" />
+              <text class="annotation" x={labelW} y={mid + 4} text-anchor="end">{r.label}</text>
+              <text class="annotation-muted" x={nW} y={mid + 4} text-anchor="end">{r.years.toLocaleString('en-GB')}</text>
+              <text class="mono" x={plotRight + 10} y={mid + 4} style="font-size:11.5px;fill:var(--ink)">{usd(r.median)}</text>
+            </g>
+          );
+        })}
+
+        <text class="axis-title" x={(plotLeft + plotRight) / 2} y={H - 22} text-anchor="middle">
+          Original list price of the complete bike, USD
+        </text>
+        <text class="axis-title" x={18} y={top + (rows.length * rowH) / 2} text-anchor="middle" transform={`rotate(-90 18 ${top + (rows.length * rowH) / 2})`}>
+          Groupset series, ordered by median price
+        </text>
+        <text class="annotation-muted" x={plotLeft} y={H - 6}>
+          Bar: 25th to 75th percentile. Line: median. Price is the original USD list price, not a transaction price.
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Two ladders, one price axis</h2>
+      </div>
+      <div class="prose">
+        <h3>Shimano's range is wide and even</h3>
+        <p>
+          Tourney at {usd(rows.find((r) => r.label === 'Shimano Tourney')?.median ?? 0)} to Dura-Ace at
+          {' '}{usd(rows.find((r) => r.label === 'Shimano Dura-Ace')?.median ?? 0)} spans
+          {' '}{((rows.find((r) => r.label === 'Shimano Dura-Ace')?.median ?? 0) / (rows.find((r) => r.label === 'Shimano Tourney')?.median ?? 1)).toFixed(1)}
+          times. Each step up the range adds a clear amount of money: 105 at
+          {' '}{usd(rows.find((r) => r.label === 'Shimano 105')?.median ?? 0)}, Ultegra at
+          {' '}{usd(rows.find((r) => r.label === 'Shimano Ultegra')?.median ?? 0)} and Dura-Ace at
+          {' '}{usd(rows.find((r) => r.label === 'Shimano Dura-Ace')?.median ?? 0)}.
+        </p>
+        <h3>SRAM's steps are larger</h3>
+        <p>
+          Apex at {usd(rows.find((r) => r.label === 'SRAM Apex')?.median ?? 0)} to Red at
+          {' '}{usd(rows.find((r) => r.label === 'SRAM Red')?.median ?? 0)} spans
+          {' '}{((rows.find((r) => r.label === 'SRAM Red')?.median ?? 0) / (rows.find((r) => r.label === 'SRAM Apex')?.median ?? 1)).toFixed(1)}
+          times. The middle of the SRAM range is not the middle of the Shimano range: Rival sits at
+          {' '}{usd(rows.find((r) => r.label === 'SRAM Rival')?.median ?? 0)} against 105 at
+          {' '}{usd(rows.find((r) => r.label === 'Shimano 105')?.median ?? 0)}.
+        </p>
+        <h3>What the ladder cannot say</h3>
+        <p>
+          The groupset is one part of a bike. A cheap frame with an expensive groupset and a dear frame
+          with a cheap one both sit on this axis. The year matters too: the same series moved up and
+          down with the market. This page shows the list-price band of each series, not the value of
+          the groupset alone.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/bike-prices/">What does a bike cost? →</a>
+    </div>
+  </div>
+</Base>

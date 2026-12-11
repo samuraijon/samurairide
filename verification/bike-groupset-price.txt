@@ -1,0 +1,39 @@
+DT-051 groupset price ladder - verification
+generated 2026-12-11
+rows 32
+sha256 82e22ef317ca565157ba09067f24c8dfb08580f88a8031648cf6a2f1d40db664
+priced model-years used 12794
+models without a groupset label 11988
+Shimano Tourney          n= 1134 median=$   499 p25=$   400 p75=$   600
+Shimano                  n=  345 median=$   500 p25=$   396 p75=$   670
+MicroShift               n=  112 median=$   600 p25=$   480 p75=$   769
+Shimano Nexus            n=  314 median=$   649 p25=$   549 p75=$   849
+Shimano Altus            n=  727 median=$   650 p25=$   550 p75=$   760
+Shimano Acera            n=  217 median=$   719 p25=$   599 p75=$   839
+MicroShift Advent        n=  127 median=$   899 p25=$   790 p75=$ 1,110
+Shimano Claris           n=  238 median=$   900 p25=$   800 p75=$ 1,099
+Shimano Alivio           n=  115 median=$   900 p25=$   800 p75=$ 1,230
+Shimano Sora             n=  227 median=$ 1,099 p25=$   948 p75=$ 1,400
+Shimano Cues             n=  188 median=$ 1,323 p25=$   950 p75=$ 1,812
+Shimano Tiagra           n=  260 median=$ 1,399 p25=$ 1,199 p75=$ 1,799
+Shimano Deore            n=  797 median=$ 1,850 p25=$ 1,299 p75=$ 2,800
+SRAM SX                  n=  226 median=$ 2,399 p25=$ 1,800 p75=$ 2,999
+Shimano 105              n=  686 median=$ 2,425 p25=$ 1,800 p75=$ 3,257
+SRAM Apex                n=  272 median=$ 2,500 p25=$ 1,787 p75=$ 3,662
+Shimano GRX 600          n=  171 median=$ 3,000 p25=$ 2,499 p75=$ 3,599
+SRAM NX                  n=  510 median=$ 3,344 p25=$ 2,399 p75=$ 4,000
+Shimano SLX              n=  506 median=$ 3,800 p25=$ 2,600 p75=$ 4,899
+SRAM Rival               n=  404 median=$ 4,494 p25=$ 3,000 p75=$ 5,499
+Shimano Ultegra          n=  697 median=$ 4,599 p25=$ 3,399 p75=$ 6,255
+Shimano GRX 800          n=  212 median=$ 4,799 p25=$ 3,999 p75=$ 6,319
+SRAM GX                  n= 1102 median=$ 5,499 p25=$ 4,499 p75=$ 6,500
+Shimano Deore XT         n=  818 median=$ 5,699 p25=$ 4,199 p75=$ 6,700
+SRAM Eagle 90            n=  128 median=$ 6,000 p25=$ 5,299 p75=$ 6,499
+SRAM Force               n=  420 median=$ 6,699 p25=$ 5,400 p75=$ 7,999
+SRAM X01                 n=  553 median=$ 7,099 p25=$ 6,300 p75=$ 8,160
+SRAM X0                  n=  192 median=$ 8,600 p25=$ 7,799 p75=$ 9,200
+Shimano XTR              n=  308 median=$ 8,699 p25=$ 7,799 p75=$ 9,599
+Shimano Dura-Ace         n=  261 median=$ 8,999 p25=$ 6,200 p75=$11,795
+SRAM XX1                 n=  278 median=$ 9,049 p25=$ 8,124 p75=$10,499
+SRAM Red                 n=  249 median=$10,348 p25=$ 8,199 p75=$12,699
+RESULT: PASS

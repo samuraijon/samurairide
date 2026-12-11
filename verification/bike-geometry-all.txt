@@ -1,0 +1,14 @@
+DT-050 every-bike geometry atlas - verification
+generated 2026-12-11
+rows 338
+sha256 0b54e06a755e84ecda7e1b853dc15651ca96237106b07615d1e2b543224ad09a
+files 80413; pedal models 62075; e-bikes excluded 13907
+size rows with stack and reach 127979; binned 117176; outside range 10803
+sizes without stack or reach 75687; unmapped activity 133
+road      models= 11742 sizes= 38097 median_stack=557.0 median_reach=386.0 fullest_bin=reach 380 stack 540 (3820 sizes, 3516 models)
+gravel    models=  6473 sizes= 24337 median_stack=583.0 median_reach=388.0 fullest_bin=reach 380 stack 580 (2645 sizes, 2522 models)
+mountain  models= 23065 sizes= 44109 median_stack=615.0 median_reach=440.0 fullest_bin=reach 420 stack 600 (4504 sizes, 4187 models)
+city      models= 15853 sizes=  9558 median_stack=593.0 median_reach=395.0 fullest_bin=reach 380 stack 580 (834 sizes, 722 models)
+bmx       models=  4530 sizes=   335 median_stack=563.0 median_reach=410.0 fullest_bin=reach 400 stack 560 (67 sizes, 67 models)
+track     models=   412 sizes=   740 median_stack=517.2 median_reach=406.0 fullest_bin=reach 380 stack 500 (74 sizes, 65 models)
+RESULT: PASS

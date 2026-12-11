@@ -1,0 +1,34 @@
+{
+  "id": "DT-050",
+  "path": "data/derived/bike-geometry-all.csv",
+  "recipe": "scripts/bikebook_geometry_all.py",
+  "inputs": [
+    {
+      "id": "SRC-023",
+      "path": "https://github.com/bikeindex/bikebook"
+    }
+  ],
+  "output_sha256": "0b54e06a755e84ecda7e1b853dc15651ca96237106b07615d1e2b543224ad09a",
+  "rows": 338,
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "generated": "2026-12-11",
+  "rules": [
+    "type=bike and propulsion exactly ['foot-pedal']; e-bikes excluded",
+    "one row per named size with both stack and reach",
+    "20 mm bins; reach 340-479 mm and stack 480-719 mm",
+    "a size outside the bin ranges is counted, not moved to an edge bin",
+    "models is the count of distinct Bike Book ids in the bin"
+  ],
+  "coverage": {
+    "files": 80413,
+    "pedal_models": 62075,
+    "size_rows_with_stack_and_reach": 127979,
+    "binned_size_rows": 117176,
+    "outside_bin_range": 10803,
+    "sizes_without_stack_or_reach": 75687,
+    "e_bikes_excluded": 13907,
+    "models_without_mapped_category": 133,
+    "categories": 6,
+    "bins": 338
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "DT-052",
+  "path": "data/derived/bike-weight-price.csv",
+  "recipe": "scripts/bikebook_weight_price.py",
+  "inputs": [
+    {
+      "id": "SRC-023",
+      "path": "https://github.com/bikeindex/bikebook"
+    }
+  ],
+  "output_sha256": "e8d40d7627de7e333923c5d122c16df4ebd1b21bae7f76795642195115ff7c64",
+  "rows": 86,
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "generated": "2026-12-11",
+  "rules": [
+    "type=bike, propulsion exactly ['foot-pedal'], model_configuration='complete'",
+    "weight is sizes[].geometry.total_weight in kilograms, 4-40 kg, median across sizes per model-year",
+    "USD only, 2015-2026, 100-30000 USD after dividing the source cents by 100",
+    "price bins 500 USD wide from 0; the bin at 12000 is open-ended",
+    "a bin and category is published only with at least 3 models"
+  ],
+  "coverage": {
+    "model_years_with_price_and_weight": 7224,
+    "model_years_with_usd_price": 18973,
+    "share_with_weight_pct": 38.1,
+    "rows": 86,
+    "categories": 6
+  }
+}

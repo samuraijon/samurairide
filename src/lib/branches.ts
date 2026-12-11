@@ -70,20 +70,44 @@ export const branches: Branch[] = [
         name: 'Median US list price by model year',
         note: '92 year-category rows, 2010–2026, from 26,096 priced model-years in USD. Median, p25 and p75. Bike Book, CC BY-SA 4.0.',
       },
+      {
+        id: 'DT-050',
+        name: 'All-bike geometry bins',
+        note: '338 bins of 20 mm stack and reach across six categories: 127,979 pedal-bike sizes carry both, 117,176 fall inside the grid. Bike Book, CC BY-SA 4.0.',
+      },
+      {
+        id: 'DT-051',
+        name: 'Groupset price ladder',
+        note: '32 groupset series, 12,794 priced model-years, 2015–2026. Median, p25 and p75 USD list price for complete pedal bikes. Bike Book, CC BY-SA 4.0.',
+      },
+      {
+        id: 'DT-052',
+        name: 'Bike weight against price',
+        note: '86 rows; 7,224 model-years carry both a total weight in kg and a USD list price, 38.1% of the priced catalogue. Bike Book, CC BY-SA 4.0.',
+      },
+      {
+        id: 'DT-053',
+        name: 'How the modern bike changed, 2012–2026',
+        note: '15 year rows, 69,456 pedal-bike model-years: brake, material, gear and wheel shares, each on its own recorded denominator. Bike Book, CC BY-SA 4.0.',
+      },
     ],
     charts: [
       { id: 'CH-026', title: 'Stack and reach by category', href: '/charts/bike-fit/' },
       { id: 'CH-027', title: 'Widest factory tyre by model year', href: '/charts/tyre-width/' },
       { id: 'CH-030', title: 'What does a bike cost?', href: '/charts/bike-prices/' },
+      { id: 'CH-042', title: 'Every bike in the catalogue, drawn by its shape', href: '/charts/bike-geometry/' },
+      { id: 'CH-043', title: 'What a groupset costs', href: '/charts/groupset-price/' },
+      { id: 'CH-044', title: 'What a bike weighs against its price', href: '/charts/bike-weight/' },
+      { id: 'CH-045', title: 'How the modern bike changed', href: '/charts/bike-change/' },
     ],
     pages: [],
     gaps: [
-      'Price vs mass (F1) is still blocked: Bike Book carries prices, but no complete build mass, so no mass axis can be drawn.',
-      'No e-bike table: e-bikes are excluded from both charts by requiring foot-pedal propulsion only.',
+      'Price vs mass (F1) is now partly answerable: 7,224 USD-priced model-years carry a published total weight, but that is 38% of the priced catalogue, so the chart covers a subset and the weight is a maker figure, not a measured build.',
+      'No e-bike table: e-bikes are excluded from all four Bike Book charts by requiring foot-pedal propulsion only.',
       'No rider or sales data: the catalogue says what was published, not what was bought.',
     ],
     nextStep:
-      'Add a complete build-mass source before attempting price vs mass; keep the geometry and tyre tables to published facts only.',
+      'Add the e-bike and frameset cuts to the weight table, and build a same-model price index that holds the model fixed across years.',
   },
   {
     number: 2,

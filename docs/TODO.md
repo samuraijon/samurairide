@@ -1,9 +1,16 @@
 # TODO — what is done, what is next
 
-> Last updated 2026-12-10, after rev 47. This is the working list; `docs/restoration/STATUS.md`
+> Last updated 2026-12-11, after rev 49. This is the working list; `docs/restoration/STATUS.md`
 > stays the formal R0–R5 board.
 
 ## Done this pass
+
+- **Bike Book.** The full catalogue is read: 80,413 files, 62,208 pedal bikes, 244,239 sizes. Four
+  charts: CH-042 every-bike geometry (DT-050, 338 bins), CH-043 groupset price ladder (DT-051, 32
+  series), CH-044 weight against price (DT-052, 7,224 model-years) and CH-045 how the modern bike
+  changed (DT-053, 2012–2026). The raw checkout is still only in `/tmp`; mirror it with `GR-014`.
+- **UCI bands.** The top rule and the footer edge use the five UCI rainbow stripes, blue, red, black,
+  yellow, green, at the RGB values of the 2025 UCI jersey guidelines.
 
 - **Identity and look.** Site renamed **Cycling, Measured**; light, spacious visual system
   (`src/styles/global.css`), sticky translucent header, rounded cards, one accent colour.

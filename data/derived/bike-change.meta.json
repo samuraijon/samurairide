@@ -1,0 +1,32 @@
+{
+  "id": "DT-053",
+  "path": "data/derived/bike-change.csv",
+  "recipe": "scripts/bikebook_change.py",
+  "inputs": [
+    {
+      "id": "SRC-023",
+      "path": "https://github.com/bikeindex/bikebook"
+    }
+  ],
+  "output_sha256": "7e404fd2fcb48aece17bbdda76cac349ec5f4ff9d5336de6b05efedb62fc8bd1",
+  "rows": 15,
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "generated": "2026-12-11",
+  "rules": [
+    "type bike and propulsion exactly foot-pedal; e-bikes excluded",
+    "a year is a key in the model years object, 2012-2026",
+    "a model spec counts in every year the model is listed",
+    "each share uses the model-years where that field is recorded",
+    "brake class: hydraulic disc, else mechanical disc, else rim, else other",
+    "rear speeds read from the drivetrain strings (12-rear); 11+ means 11 or more",
+    "wheel size from bsd: 622 = 700c/29 in, 584 = 650b/27.5 in",
+    "frame material from frame.material; composite = carbon"
+  ],
+  "coverage": {
+    "bike_files": 62208,
+    "model_years": 69456,
+    "years": 15,
+    "first_year": 2012,
+    "last_year": 2026
+  }
+}
