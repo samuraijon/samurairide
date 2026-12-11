@@ -29,9 +29,9 @@ described as blocked.
 
 Charts 69 → 74. Catalogue: 25 executed, 0 executable, 17 dispositions, 0 blocked.
 
-The UCI rainbow rule under the header and above the footer is now five-colour blocks with gaps
-between them, repeated across the full width. It reads as marks spaced across the page instead of
-one continuous line along the edge.
+The UCI rainbow rule under the header and above the footer is now one band that runs across the
+whole page: the five jersey colours in order, each taking a fifth of the width. It is not tiled or
+repeated, and it is not a set of thin stripes along the edge.
 
 # Changelog
 

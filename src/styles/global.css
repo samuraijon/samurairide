@@ -40,15 +40,14 @@
     var(--uci-black) 4px 6px,
     var(--uci-yellow) 6px 8px,
     var(--uci-green) 8px 10px);
-  /* The same five colours as short blocks spaced across the width, so the rule
-     reads as a set of marks rather than one continuous line along the edge. */
-  --uci-stripes-spaced: repeating-linear-gradient(90deg,
-    var(--uci-blue) 0 10px,
-    var(--uci-red) 10px 20px,
-    var(--uci-black) 20px 30px,
-    var(--uci-yellow) 30px 40px,
-    var(--uci-green) 40px 50px,
-    transparent 50px 84px);
+  /* One rainbow spread across the whole width: each of the five colours takes a
+     fifth of the page, so the rule reads left to right instead of repeating. */
+  --uci-stripes-across: linear-gradient(90deg,
+    var(--uci-blue) 0 20%,
+    var(--uci-red) 20% 40%,
+    var(--uci-black) 40% 60%,
+    var(--uci-yellow) 60% 80%,
+    var(--uci-green) 80% 100%);
   --serif: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -140,7 +139,7 @@ p { margin: 0 0 1em; }
   content: "";
   display: block;
   height: 10px;
-  background: var(--uci-stripes-spaced);
+  background: var(--uci-stripes-across);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
 .nav-links { min-width: 0; }
@@ -460,7 +459,7 @@ details.more-values .value-list { margin-top: 12px; }
 .hypothesis { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: #fff; padding: 14px 16px; margin: 12px 0 0; color: var(--ink); font-size: 15px; }
 
 /* Footer */
-.foot { padding: 54px 0 56px; color: #cfc6ea; font-size: 12.5px; background: #170f2e var(--uci-stripes-spaced) repeat-x top / auto 10px; }
+.foot { padding: 54px 0 56px; color: #cfc6ea; font-size: 12.5px; background: #170f2e var(--uci-stripes-across) no-repeat top / 100% 10px; }
 .foot p { margin: 0 0 8px; max-width: 95ch; }
 .foot b { color: #fff; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 18px; font-size: 12.5px; }
