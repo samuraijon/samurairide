@@ -12,6 +12,7 @@ on:
   # A change to the runner or this workflow is itself a reason to exercise it.
   # This is also how the first run is proved before the monthly cron fires.
   push:
+    branches: [handbook/main]
     paths:
       - "scripts/refresh_runner.py"
       - ".github/workflows/refresh.yml"
@@ -50,6 +51,7 @@ jobs:
         run: node scripts/qms-check.mjs || true
 
       - name: Open a pull request with the run record
+        if: github.ref == 'refs/heads/handbook/main'
         uses: peter-evans/create-pull-request@v6
         with:
           commit-message: "Refresh: record the monthly source re-check"
