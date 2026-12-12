@@ -111,7 +111,7 @@
 
 | Row | State | Evidence |
 |---|---|---|
-| GR-002 kit image crawl | closed | `kit-images.csv` 282 images, `kit-palettes.csv` 2,249 rows, `kit-crawl-log.csv` 476 decisions; DT-005/DT-098 registered and hashes refreshed |
+| GR-002 kit image crawl | closed | `kit-images.csv` 303 images, `kit-palettes.csv` 2,417 rows, `kit-crawl-log.csv` 497 decisions; DT-005/DT-098 registered and hashes refreshed |
 | GR-012 crawl automation | closed, fully automated | run [`48990607899`](https://github.com/samuraijon/samurairide/actions/runs/48990607899) green; it committed `896982286cd2ececd28b5ef823d026bbd8100068` directly to `handbook/main` with 70 new images and 120 new decisions; the workflow skips a no-op and retries a rejected push; gate R27 |
 | GR-013 restoration R0–R5 | automated part closed; human-only part deferred | R3 five of five families; `AUD-011` 106 template witnesses, 0 DOM violations; keyboard, screen-reader, contrast and comprehension are LIM-011 |
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |
