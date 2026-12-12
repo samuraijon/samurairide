@@ -55,22 +55,12 @@ jobs:
           print(f"{len(rows)} decisions, {held} images held")
           PY
 
-      - name: Open a pull request with the new manifest rows
-        uses: peter-evans/create-pull-request@v6
+      - name: Upload the changed manifests
+        uses: actions/upload-artifact@v4
         with:
-          commit-message: "Kit crawl: record the monthly image pass"
-          title: "Kit crawl: monthly image pass"
-          body: |
-            Automated by `.github/workflows/kit-crawl.yml` (GR-002, GR-012).
-
-            `kit-crawl-log.csv` has one row per candidate with a decision and a reason.
-            `kit-images.csv` and `kit-palettes.csv` carry the new measurements.
-            An image is only measured when its Commons licence is free; non-free
-            files are refused before download and recorded as refused.
-          branch: crawl/kit-images
-          branch-suffix: timestamp
-          delete-branch: true
-          add-paths: |
+          name: kit-crawl-${{ github.run_id }}
+          retention-days: 14
+          path: |
             data/derived/kit-images.csv
             data/derived/kit-palettes.csv
             data/derived/kit-crawl-log.csv
