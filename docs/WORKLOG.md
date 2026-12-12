@@ -1,7 +1,8 @@
 # Worklog — completed and deferred
 
-> Last updated 2026-12-12. The plan is complete. This is the closed worklog; owner/external limits
-> are in `qms/records/limitations.csv`. `docs/restoration/STATUS.md` stays the formal R0–R5 board.
+> Last updated 2026-12-12. The repo-actionable plan is complete. This is the closed worklog;
+> owner/external limits are in `qms/records/limitations.csv`. `docs/restoration/STATUS.md` stays the
+> formal R0–R5 board.
 
 ## Done 2026-12-12 — P7
 
@@ -191,10 +192,13 @@
 0b. **Key numbers, question first.** Every chart page now shows a **Key numbers** block and no
    longer ends with a question bank (rev 47). The questions moved where they belong: to the plan of
    what to build next, `docs/plans/key-numbers-questions.md` — 8 questions per branch, each with the
-   number that answers it and a status (`CH-xxx`, *held*, *needs*). The held rows are now built:
-   **S7–S9** (CH-049–051), **R4/R6/R7** (CH-052–054), **K4** (CH-057) and **E7/E8** (CH-055–056).
+   number that answers it and a status (`CH-xxx`, *held*, *needs*). Every held row is now built:
+   **S7–S9** (CH-049–051), **R4/R6/R7** (CH-052–054), **K4** (CH-057), **E7/E8** (CH-055–056),
+   **C7** (CH-076), **N6** (CH-077), **N8** (CH-078), **M7** (CH-079) and **M8** (CH-080).
    **K3** is blocked: deal length against a winning record needs a per-season team-id crosswalk the
-   corpus does not carry; see `docs/analysis/k3-decision.md`.
+   corpus does not carry; see `docs/analysis/k3-decision.md`. The remaining *needs* rows each need a
+   new source: K8/R8 a women’s team table, P8 OSM highway tags, C4/C8 a frozen Ngram fetch, C5 a
+   Wikimedia API count, C6 rider pageviews and N7 race schedules and prize tables.
 1. **Raw-data mirror (`GR-014`).** The 457 MB and 727 MB deposits still live only in the
    worktree. Mirror them outside it before anything else; this is the cause of `NC-004`.
 2. **Sportives and gran fondo.** Done to rev 41: `/sportives/` and `/gran-fondo/` are built from
