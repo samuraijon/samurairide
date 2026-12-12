@@ -105,12 +105,12 @@
 - **`n` that cannot be rebuilt from an aggregate table:** the record says `n_recomputed: false` and carries the recipe's own explanation. 60 of 74 are rebuilt from the table itself.
 - **Headline:** a figure the page must show, written by the generator, not by the page.
 
-## Standing backlog — closed this pass (2026-12-11)
+## Standing backlog — closed this pass (2026-12-12)
 
 | Row | State | Evidence |
 |---|---|---|
 | GR-002 kit image crawl | closed | `kit-images.csv` 212 images, `kit-palettes.csv` 1,689 rows, `kit-crawl-log.csv` 356 decisions; DT-005/DT-098 registered |
-| GR-012 crawl automation | closed, fully automated | dispatch run `48906905556` green; it committed `834c8d1` to `crawl/kit-images-48906905556` with 65 new images and 120 new decisions; workflow commits only on a real diff to a run-id branch; gate R27 |
+| GR-012 crawl automation | closed, fully automated | dispatch run [`48906905556`](https://github.com/samuraijon/samurairide/actions/runs/48906905556) green; it committed `834c8d1242382d59b75de509babf7bc8a8a95b62` to `crawl/kit-images-48906905556` with 65 new images and 120 new decisions; workflow commits only on a real diff to a run-id branch; gate R27 |
 | GR-013 restoration R0–R5 | automated part closed; human-only part blocked | R3 five of five families; `AUD-011` 106 template witnesses, 0 DOM violations; R4/R5 keyboard, screen-reader, contrast and comprehension need a person, listed in the audit |
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |
 | GR-020 390 px reflow | closed | key-number fallback at ≤720 px; 390 px measurements in `verification/reflow-390.txt`; gate R26 on every chart page |

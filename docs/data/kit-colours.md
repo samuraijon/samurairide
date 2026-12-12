@@ -38,7 +38,7 @@ Fetched images are cached in `data/raw/kit/` (gitignored) and are not committed.
 
 **Can:** the colour composition of national champion jerseys, continental and world championship jerseys, and the handful of trade-team templates that exist as free graphics. Changes in a championship jersey's palette over editions are visible directly in the data (African championship 2019 green, 2024 black/yellow; European champion 2003 blue).
 
-**Cannot:** a full trade-team colour timeline. Commons holds only **six** files in the `Cycling kit jersey` family (Astana, Movistar, RadioShack-Nissan, Sky, a pattern, a former-champion rainbow), against roughly twenty WorldTour teams per season. The coverage is a property of the source, not of the method, and any chart built from it must say so.
+**Cannot:** a full trade-team colour timeline. The `Cycling kit jersey` search family returned **six** files (Astana, Movistar, RadioShack-Nissan, Sky, a pattern, a former-champion rainbow), against roughly twenty WorldTour teams per season. The later category crawl (`DT-005`) holds 212 images, but it is a flat-graphic archive, not a dated trade-team timeline. The coverage is a property of the source, not of the method, and any chart built from it must say so.
 
 **Also cannot:** anything about the real garment. A flat template records the design's colours, not fabric, placement, luminance under daylight, or what a sponsor actually printed.
 

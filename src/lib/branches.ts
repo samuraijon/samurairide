@@ -201,7 +201,7 @@ export const branches: Branch[] = [
       'The Kit Index markdown export carried prose and empty tables; K1–K7 rows had to be extracted from the artefact separately, and a structured export is still the clean route (CA-006).',
       'Kit sponsors (F4) needs a dated supplier mapping per season; the held supplier tables are a single-season snapshot.',
       'The Wikimedia kit atlas (DT-032) is wider in teams but short in seasons: 168 teams, 206 team-seasons, one women\'s team, and a bicycle maker in 38 rows. It cannot stand in for a dated supplier contract.',
-      'The image archive holds 6 measured images against 298 brands (GR-002) — Commons rate-limits the crawl.',
+      'The image archive holds 212 measured images against 298 brands (GR-002); the crawl is automated, but coverage is still not a full team-season record.',
     ],
     nextStep:
       'Obtain the Kit Index’s structured export, then date the supplier mapping by season so sponsorship and supplier churn become chartable alongside deal survival.',

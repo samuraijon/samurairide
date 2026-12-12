@@ -1,3 +1,16 @@
+## rev 85 — 2026-12-12
+
+**Every record of GR-012 now agrees.**
+
+The plan gap row, STATUS, the gap register, the kit archive page, the source table,
+the branch copy and the run log all cite dispatch run
+https://github.com/samuraijon/samurairide/actions/runs/48906905556 and commit
+`834c8d1242382d59b75de509babf7bc8a8a95b62`. Stale text that said the archive held
+6 images, that Commons rate-limited the crawl, or that the crawl was still blocked
+is gone. The only open rows left are owner-only and human-only items.
+
+Build 9,940 pages; gate PASS, 0 warnings.
+
 ## rev 84 — 2026-12-12
 
 **The kit crawl now lands its own result.**
@@ -1062,8 +1075,8 @@ times across four families. The share chart was rebuilt as **two equal panels** 
 **Sources for extending it are recorded, not used.** `docs/data/jersey-colour-sources.md` sets out what
 would turn 35 teams into the peloton: UCI WorldTeam/Women's WorldTeam rosters as the spine (Class B),
 Cyclingnews annual kit galleries and team press kits for 2019–2026 (Class C, facts citable, images not
-mirrored), the larger Wikimedia Commons jersey and template crawl (`SRC-008`, Class A, still rate-limited
-under `GR-002`/`GR-012`), and ProCyclingStats' "shirts per season" pages — the only near-complete team ×
+mirrored), the larger Wikimedia Commons jersey and template crawl (`SRC-008`, Class A, now automated
+under `GR-002`/`GR-012`, 212 images), and ProCyclingStats' "shirts per season" pages — the only near-complete team ×
 season index, and **Class D/E with a scraping prohibition**, so a licence enquiry rather than a crawl.
 No source was registered or fetched in this pass.
 
