@@ -3,7 +3,7 @@ name: Kit crawl
 # GR-002 / GR-012. The kit image archive is refreshed by a run, not by a person
 # remembering a command. Every candidate is written to kit-crawl-log.csv with a
 # decision and a reason; a run that drops a candidate silently is a failed run.
-# The job opens a pull request with the manifest and palette changes.
+# The job uploads the three changed CSVs as a run artifact for a person to merge.
 on:
   schedule:
     - cron: "23 5 2 * *" # second of the month, 05:23 UTC

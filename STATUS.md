@@ -110,7 +110,7 @@
 | Row | State | Evidence |
 |---|---|---|
 | GR-002 kit image crawl | closed | `kit-images.csv` 147 images, `kit-palettes.csv` 1,176 rows, `kit-crawl-log.csv` 236 decisions; DT-005/DT-098 registered |
-| GR-012 crawl automation | closed | `scripts/kit_fast_crawl.py` plus `.github/workflows/kit-crawl.yml` (monthly, dispatch and path push), decision row per candidate; gate R27 |
+| GR-012 crawl automation | closed | `scripts/kit_fast_crawl.py` plus `.github/workflows/kit-crawl.yml` (monthly, dispatch and path push), decision row per candidate; CI run `48905919921` success with the CSV artifact; gate R27 |
 | GR-013 restoration R0–R5 | automated part closed; human-only part blocked | R3 five of five families; `AUD-011` 106 template witnesses, 0 DOM violations; R4/R5 keyboard, screen-reader, contrast and comprehension need a person, listed in the audit |
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |
 | GR-020 390 px reflow | closed | key-number fallback at ≤720 px; 390 px measurements in `verification/reflow-390.txt`; gate R26 on every chart page |
