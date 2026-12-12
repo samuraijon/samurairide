@@ -19,6 +19,8 @@ Reviewed at every management review (`MR`). A target that has never been measure
 | QO-11 | Register rows overdue past their refresh grade at release | 0 | `qms-check` rule 13 | every build | Data Steward | active |
 | QO-12 | Monthly discovery sweep run, with a logged decision for every candidate | 12 / year | `discovery-log.csv`, `candidates.csv` | monthly | Data Steward | not yet measured — no sweep has run (GR-018) |
 | QO-13 | Accepted new dataset to published chart | ≤ 1 release | `candidates.csv` → `data/charts.csv` | per candidate | Editorial Reviewer | not yet measured |
+| QO-14 | Published records with a direct identifier of a non-public person | 0 | gate R28 plus audit sample | every build | Privacy Owner | active |
+| QO-15 | Datasets with personal data that have a current inventory and risk row | 100% | `qms/ims/data-inventory.csv`, `risk-assessment.csv` | annual and on change | Privacy Owner | active |
 
 ## Baseline at rev 1
 
@@ -28,3 +30,4 @@ Reviewed at every management review (`MR`). A target that has never been measure
 - QO-4, QO-9, QO-10: no events yet; the log starts with `NC-001`.
 - QO-11: enforced by rule 13; 21 rows graded on 2026-12-08, none overdue.
 - QO-12, QO-13: instruments exist and are empty; the first sweep is the baseline.
+- QO-14, QO-15: the IMS inventory and risk assessment are the baseline; AUD-012 is the first audit.

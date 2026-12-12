@@ -15,3 +15,7 @@ CA-106,AUD-005-MAJ-6,"make fetch, raw mirror, default branch, CI deploy",agent,2
 CA-107,AUD-005-MIN-1,"Links, hygiene, spelling, register fields",agent,2026-12-11,gate passes with 0 warnings,done
 CA-108,AUD-005-MIN-5,"Protocol: ask, stop, wait; re-read HEAD",agent,2026-12-11,checklist in STATUS.md,done
 CA-109,AUD-006-MIN-1,Trim chart prose to 300-600 words page by page,agent,2027-01-31,"AUD-007: median 371 words, range 306-582, 74 of 74 pages inside 300-600",closed
+CA-110,NC-008,"Create the IMS set: index, de-identification policy, statement of applicability, audit checklist, data inventory and privacy risk assessment; name the standards in the plan, brief, manual and policy",Quality Owner,2026-12-12,AUD-012 reread the documents; gate R28 passes; the policy names all four standards,closed
+CA-111,NC-009,Add the de-identification section to /privacy/ and link it from /method/ and /about/,Editorial Reviewer,2026-12-12,Built pages contain the standards and the technique; AUD-012 sampled them,closed
+CA-112,NC-010,"Add gate rule 28 for the IMS documents, inventory, risk rows and site statement",Quality Owner,2026-12-12,R28 passes on the current tree and fails when a required IMS file is removed,closed
+CA-113,NC-011,Add privacy risks P-01 to P-10 to the register and the IMS assessment,Privacy Owner,2026-12-12,Register and assessment rows agree; AUD-012 checked the high risks,closed

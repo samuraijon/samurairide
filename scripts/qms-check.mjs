@@ -1006,9 +1006,71 @@ if (existsSync(join(ROOT, 'dist'))) {
 }
 
 // ---------------------------------------------------------------------------
+// Rule 28: the IMS and de-identification set is present and consistent
+// ---------------------------------------------------------------------------
+// AUD-012: the privacy rule lived in prose with no controlled document, owner
+// or gate. This rule makes the IMS set part of the release, not a side note.
+{
+  const required = [
+    'qms/ims/README.md',
+    'qms/ims/deidentification-policy.md',
+    'qms/ims/statement-of-applicability.md',
+    'qms/ims/audit-checklist.md',
+    'qms/ims/data-inventory.csv',
+    'qms/ims/risk-assessment.csv',
+    'qms/records/audits/AUD-012-ims.md',
+  ];
+  const missing = required.filter((p) => !exists(p));
+  for (const p of missing) fail('R28', `${p} is missing`);
+
+  if (!missing.length) {
+    const policy = read('qms/ims/deidentification-policy.md');
+    for (const std of ['ISO 9001', 'ISO/IEC 20889', 'ISO/IEC 29100', 'ISO/IEC 27001']) {
+      if (!policy.includes(std)) fail('R28', `de-identification policy does not name ${std}`);
+    }
+    if (!/aligned, not certified/i.test(policy)) fail('R28', 'policy does not state aligned, not certified');
+
+    const soa = read('qms/ims/statement-of-applicability.md');
+    if (!/A\.5\.34/.test(soa)) fail('R28', 'statement of applicability has no A.5.34 privacy control');
+    if (!/Excluded controls/i.test(soa)) fail('R28', 'statement of applicability has no exclusions');
+
+    const inventory = csvRows('qms/ims/data-inventory.csv');
+    if (inventory.length < 8) fail('R28', `data inventory has ${inventory.length} rows; at least 8 are expected`);
+    for (const row of inventory) {
+      if (!row.id || !row.dataset || !row.technique || !row.basis || !row.status) {
+        fail('R28', `${row.id || '(no id)'}: inventory row is incomplete`);
+      }
+    }
+
+    const risks = csvRows('qms/ims/risk-assessment.csv');
+    if (risks.length < 8) fail('R28', `privacy risk assessment has ${risks.length} rows; at least 8 are expected`);
+    for (const row of risks) {
+      if (!row.id || !row.risk || !row.control || !row.owner) fail('R28', `${row.id || '(no id)'}: risk row is incomplete`);
+      if (row.impact === 'high' && !row.control) fail('R28', `${row.id}: high risk has no control`);
+    }
+
+    const audit = read('qms/records/audits/AUD-012-ims.md');
+    for (const std of ['ISO/IEC 20889', 'ISO/IEC 29100', 'ISO/IEC 27001']) {
+      if (!audit.includes(std)) fail('R28', `AUD-012 does not name ${std}`);
+    }
+
+    const privacy = read('src/pages/privacy.astro');
+    for (const std of ['ISO/IEC 20889', 'ISO/IEC 29100', 'ISO/IEC 27001']) {
+      if (!privacy.includes(std)) fail('R28', `privacy page does not name ${std}`);
+    }
+    if (!/aligned, not\s*certified/i.test(privacy)) fail('R28', 'privacy page does not state aligned, not certified');
+
+    const ignore = read('.gitignore');
+    if (!/^data\/raw\/$/m.test(ignore)) fail('R28', '.gitignore does not exclude data/raw/');
+
+    note(`R28 IMS ${required.length} documents, ${inventory.length} inventory rows, ${risks.length} privacy risks, audit present`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
-console.log('QMS check — ISO 9001:2015 aligned\n');
+console.log('QMS check — ISO 9001:2015 and IMS aligned\n');
 for (const n of notes) console.log(`  ok   ${n}`);
 for (const w of warnings) console.log(`  WARN ${w}`);
 

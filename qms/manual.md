@@ -1,12 +1,14 @@
 # Quality manual
 
-> QMS-MAN-001 · rev 1 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner · supersedes: none
+> QMS-MAN-001 · rev 2 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner · supersedes: rev 1
 
 ## 1. Scope (4.3)
 
-> Design, production and publication of data-derived analytical content about cycling, including source qualification, derivation, editorial production, release and correction.
+> Design, production and publication of data-derived analytical content about cycling, including source qualification, derivation, de-identification, editorial production, release and correction.
 
 **Excluded, permanently:** individual medical or health advice; individual-level personal data below the disclosure threshold; anything requiring a dataset whose licence we cannot verify.
+
+The privacy and information-security part of the system is in [`ims/`](ims/README.md). It is aligned to ISO/IEC 20889:2018, ISO/IEC 29100:2011 and a proportionate subset of ISO/IEC 27001:2022, and it is not certified.
 
 ## 2. Context and interested parties (4.1, 4.2)
 
@@ -19,7 +21,8 @@
 | Data owners | Attribution, licence compliance, no misrepresentation | Register + licence field on every chart |
 | Adversarial readers | Reproducibility | Published derived tables, recipes, hashes |
 | Maintainer | Sustainable workload | Capped phases, six-document QMS |
-| Regulators / rights holders | No personal data misuse, no unlicensed redistribution | Class A–E source taxonomy, k ≥ 10 rule |
+| Regulators / rights holders | No personal data misuse, no unlicensed redistribution | Class A–E source taxonomy, k ≥ 10 rule, IMS policy |
+| Data subjects | No direct identifier of a private person; correction and deletion on request | De-identification policy, privacy page, correction channel |
 
 ## 3. Process map (4.4)
 
@@ -31,6 +34,7 @@
 | P4 | Editorial production | Editorial Reviewer | `DT` row | `CH` / `ST` records | % passing template check |
 | P5 | Review and release | Publisher | `CH` / `ST` | `PG` record + release manifest | % releases with signed gate |
 | P6 | Correction and withdrawal | Quality Owner | Report or audit finding | `NC`, `CA`, corrected `PG` | median days to correction |
+| P7 | De-identification and privacy review | Privacy Owner | Dataset with personal data | Inventory row, risk row, release decision | % datasets with a current assessment |
 | S1 | Document control | Quality Owner | Change | Controlled revision | % documents current |
 | S2 | Competence | Quality Owner | Sign-off need | Competence record | % sign-offs by qualified role |
 | S3 | Internal audit | Auditor | Release | `AUD` record | audits per release |
@@ -46,6 +50,8 @@
 | Editorial Reviewer | Owner | Claims, framing, sensitivity, humour |
 | Publisher | Agent | Executes release gate; may not approve its own content |
 | Auditor | Agent under audit brief | Raises findings; may not close them |
+| Privacy Owner | Quality Owner | Approves the de-identification policy, inventory and any release with personal data |
+| Information Security Owner | Quality Owner | Owns the control statement, access and incident records |
 
 **Competence (7.2):** three sign-off levels — **L1 Data** (parse, derive), **L2 Methods** (statistics, survival, uncertainty, causal language), **L3 Editorial** (claims, sensitivity, humour). A chart needs L1 + L2; a study needs L1 + L2 + L3. Competence is evidenced by having read the method note and completed one supervised review, recorded in `records/competence.csv`.
 
@@ -53,7 +59,7 @@
 
 Every controlled document carries: ID, title, revision, owner, approver, effective date, supersession and a change log. Superseded revisions are retained, never overwritten silently. Document IDs:
 
-`QMS-POL-001` policy · `QMS-MAN-001` manual · `QMS-PR-001…006` procedures · `QMS-DOC-001` project plan · `QMS-REG-001` risk register · `QMS-OBJ-001` objectives.
+`QMS-POL-001` policy · `QMS-MAN-001` manual · `QMS-PR-001…008` procedures · `QMS-DOC-001` project plan · `QMS-REG-001` risk register · `QMS-OBJ-001` objectives · `QMS-IMS-000…005` IMS index, de-identification policy, statement of applicability, audit checklist, data inventory and privacy risk assessment.
 
 ## 6. Clause mapping
 
@@ -97,6 +103,15 @@ Every controlled document carries: ID, title, revision, owner, approver, effecti
 | 10.2 Nonconformity and corrective action | PR-006 | `NC`/`CA` logs |
 | 10.3 Continual improvement | Objective reset each review | `MR` |
 
+### 6.1 IMS mapping
+
+| Standard | Where satisfied | Evidence |
+|---|---|---|
+| ISO/IEC 20889:2018 | De-identification vocabulary and technique classes | `ims/deidentification-policy.md` §3, §6 |
+| ISO/IEC 29100:2011 | Privacy principles, roles and individual participation | `ims/deidentification-policy.md` §4, §9 |
+| ISO/IEC 27001:2022 | Proportionate Annex A subset | `ims/statement-of-applicability.md` |
+| ISO 9001:2015 §9.2 | IMS audit under the same audit process | `ims/audit-checklist.md`, `AUD-012` |
+
 ## 7. Machine-enforced rules
 
 1. Every chart record resolves `CH → DT → DS → SRC`.
@@ -108,8 +123,10 @@ Every controlled document carries: ID, title, revision, owner, approver, effecti
 7. No individual-level personal record below k = 10 is published.
 8. Every controlled document has a revision and an owner.
 9. Every open `NC` has an owner and a due date.
+10. No direct identifier of a non-public person is published; the IMS inventory and risk rows exist.
+11. The IMS documents name the standards and the site states the alignment.
 
-Rules 1–4 and 6 block release.
+Rules 1–4, 6 and 10–11 block release.
 
 ## 8. Records and retention
 
@@ -123,10 +140,13 @@ Rules 1–4 and 6 block release.
 | Audit reports | `qms/records/audits.csv`, `AUD-*.md` | 5 years |
 | Management reviews | `qms/records/management-reviews.csv` | 5 years |
 | Competence | `qms/records/competence.csv` | Employment + 3 years |
+| IMS inventory and risk assessment | `qms/ims/data-inventory.csv`, `qms/ims/risk-assessment.csv` | Permanent, reviewed annually |
+| IMS audit | `qms/records/audits/AUD-012-ims.md` | 5 years |
 
 ## 9. Stated limitations
 
-1. **Not certified.** Aligned to ISO 9001:2015; no accredited body has audited this system.
+1. **Not certified.** Aligned to ISO 9001:2015, ISO/IEC 20889:2018, ISO/IEC 29100:2011 and a subset of ISO/IEC 27001:2022; no accredited body has audited this system.
 2. **Audit independence (9.2).** One human holds most roles, so internal audit is not independent. Mitigation: audits are evidence-based against a fixed checklist, the auditor cannot close its own findings, and an external review is commissioned before any certification attempt.
 3. **Correctness.** The standard regulates process, not truth. Falsifiers, the feasibility gate and L2 review are the controls that address correctness.
-4. **Proportionality.** Six documents is the cap. Exceeding it is a risk (`RISK-Q01`) and a review item.
+4. **Proportionality.** The QMS core is capped at six documents. The IMS adds only the minimum privacy set required by the standards. Exceeding either is a risk (`RISK-Q01`) and a review item.
+5. **De-identification is risk reduction.** It does not guarantee anonymity. The residual risk and the review trigger are stated in the policy.

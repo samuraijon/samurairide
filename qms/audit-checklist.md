@@ -1,6 +1,6 @@
 # Internal audit checklist
 
-> QMS-AUD-001 · rev 1 · owner: Quality Owner · effective 2026-12-11 · approver: Quality Owner · supersedes: none
+> QMS-AUD-001 · rev 2 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner · supersedes: rev 1
 
 Use this for AUD-006 and every monthly surveillance audit (brief §10.4, §26).
 It is the wider, slower look; `node scripts/qms-check.mjs` stays the release gate.
@@ -17,9 +17,10 @@ It is the wider, slower look; `node scripts/qms-check.mjs` stays the release gat
 2. Run `python3 scripts/emit_results.py`, then `node scripts/qms-check.mjs` before the build.
 3. Run `npm run build`, then the gate again after the build.
 4. Run `python3 scripts/audit_site.py`. It measures the built site and writes the report.
-5. Read the findings. Each one gets a grade, a record in `qms/records/nonconformities.csv` and, if it needs work, a row in `corrective-actions.csv`.
-6. Fix the majors and rerun the same steps. Do not close a finding without a measurement.
-7. Add the audit row to `qms/records/audits.csv` and leave the report in `qms/records/audits/`.
+5. Run the IMS checklist in [`ims/audit-checklist.md`](ims/audit-checklist.md): documents, inventory, risk rows, key custody, raw-data exclusion and a page sample.
+6. Read the findings. Each one gets a grade, a record in `qms/records/nonconformities.csv` and, if it needs work, a row in `corrective-actions.csv`.
+7. Fix the majors and rerun the same steps. Do not close a finding without a measurement.
+8. Add the audit row to `qms/records/audits.csv` and leave the report in `qms/records/audits/`.
 
 ## What must be measured, not assumed
 
@@ -35,6 +36,9 @@ It is the wider, slower look; `node scripts/qms-check.mjs` stays the release gat
 | Page size | none over 500 KB without a recorded reason |
 | Small samples | every n < 100 has a written note on the page |
 | Owner placeholders | listed in `STATUS.md`, still marked |
+| IMS documents | 6 present; policy names ISO 9001, ISO/IEC 20889, ISO/IEC 29100 and ISO/IEC 27001 |
+| Personal data | 0 direct identifiers of non-public people in the sample; every group at or above 10 |
+| Raw data | `data/raw/` gitignored; no tracked raw personal file |
 
 ## Grades
 

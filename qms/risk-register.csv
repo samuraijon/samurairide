@@ -11,3 +11,13 @@ RISK-Q01,QMS bureaucracy outgrows the project,10.3,medium,high,Six-document cap;
 RISK-S01,Single-maintainer bus factor,7.1,medium,high,Everything reproducible from manifest; no undocumented manual steps,Quality Owner,2026-12-07,open
 RISK-D06,"Silent staleness: an upstream source changes, the chart keeps publishing the old value, and the data date is the only clue",9.1,high,high,"Refresh grade per register row (PR-008), due date in the register, rule 13 blocks an overdue release",Data Steward,2026-12-08,open
 RISK-D07,"Discovery blind spot: a better or more open dataset exists and is never found, so the site answers with the weaker source indefinitely",7.1.6,high,medium,Monthly sweep with a fixed registry list and logged queries; candidates recorded even when rejected,Data Steward,2026-12-08,open
+RISK-P01,"Re-identification by combining age, town, club and race date",6.1,medium,high,Generalise age and place; suppress small cells; publish no direct identifier,Privacy Owner,2026-12-12,open
+RISK-P02,Key leak allows re-linking of pseudonyms,8.24,low,high,Key held outside the repository; HMAC-SHA256; rotation is a change request,Information Security Owner,2026-12-12,open
+RISK-P03,Raw personal data committed to git,8.3,low,high,data/raw is gitignored; gate and audit sample check the tree,Data Steward,2026-12-12,open
+RISK-P04,Linkage across two published datasets singles out a person,6.1,medium,high,No cross-dataset join on amateurs; inventory records each dataset; audit samples joins,Privacy Owner,2026-12-12,open
+RISK-P05,Inference from a small group or a rare combination,8.11,medium,high,Disclosure threshold of 10; suppress the cell; state the limit,Data Steward,2026-12-12,open
+RISK-P06,Photograph of a private individual published,8.12,low,high,No private photographs; image archive holds graphics only,Data Steward,2026-12-12,open
+RISK-P07,Reader email kept longer than needed,8.10,medium,medium,Delete after resolution and within 12 months,Quality Owner,2026-12-12,open
+RISK-P08,Host logs used to identify a reader,5.34,low,medium,Host terms; no analytics; no reader-level use,Quality Owner,2026-12-12,open
+RISK-P09,Advertising enables tracking without consent,5.34,medium,high,Ads off by default; consent platform required before enablement,Quality Owner,2026-12-12,open
+RISK-P10,Standards drift after a new dataset or service,10.3,medium,medium,Annual review; new dataset triggers an inventory and risk row,Privacy Owner,2026-12-12,open

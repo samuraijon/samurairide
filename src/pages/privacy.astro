@@ -44,6 +44,27 @@ import Base from '../layouts/Base.astro';
           </li>
         </ul>
 
+        <h2>De-identification and standards</h2>
+        <p>
+          Professional riders are public sporting figures and appear by name for public results.
+          Amateur and club riders do not. Their names, street addresses, licence numbers and
+          photographs are removed. Where a record must be joined, the person is replaced by a keyed
+          HMAC-SHA256 identifier; the key is held outside this repository. Age may be generalised to
+          a band, town to a region, and club kept only where it does not identify. Groups below the
+          disclosure threshold are suppressed.
+        </p>
+        <p>
+          This work is aligned with ISO 9001, ISO/IEC 20889 and ISO/IEC 29100, supported by a
+          proportionate subset of ISO/IEC 27001 controls. The project is <b>aligned, not
+          certified</b>. The rules, the data inventory and the privacy risk assessment are in
+          <code>qms/ims/</code>; the method is on the <a href="/method/#privacy">method page</a>.
+        </p>
+        <p>
+          De-identification lowers risk; it does not guarantee anonymity. A public race result can
+          still be linked to a person by someone who already knows the race, the club and the date.
+          That residual risk is recorded and reviewed.
+        </p>
+
         <h2>Advertising, when it is switched on</h2>
         <p>
           Google AdSense is wired into the build but <b>stays off</b> unless a publisher ID is set at

@@ -1,0 +1,44 @@
+AUD-012 — IMS and de-identification audit evidence
+Date: 2026-12-12
+Scope: qms/ims/, qms records, built /privacy/, /method/, /about/
+
+Documents
+  qms/ims/README.md
+  qms/ims/deidentification-policy.md
+  qms/ims/statement-of-applicability.md
+  qms/ims/audit-checklist.md
+  qms/ims/data-inventory.csv          9 rows
+  qms/ims/risk-assessment.csv        10 rows
+  qms/records/audits/AUD-012-ims.md
+
+Gate
+  node scripts/qms-check.mjs
+  PASS
+  R28 IMS 7 documents, 9 inventory rows, 10 privacy risks, audit present
+  0 warnings
+
+Build
+  npm run build
+  9,940 pages
+  exit 0
+
+Site statement
+  dist/privacy/index.html contains ISO/IEC 20889
+  dist/privacy/index.html contains ISO/IEC 29100
+  dist/about/index.html contains ISO/IEC 27001
+
+Repository checks
+  git ls-files data/raw | wc -l       0
+  grep -RIl 'BOURY Tibaut|VC Amateur Saint-Quentin' dist    no matches
+  key variables in source              no matches
+
+Findings
+  F1 major  no IMS                         NC-008 / CA-110  closed
+  F2 minor  privacy page did not state it  NC-009 / CA-111  closed
+  F3 minor  no gate check                  NC-010 / CA-112  closed
+  F4 minor  thin privacy risk register     NC-011 / CA-113  closed
+
+Conclusion
+  0 open major findings, 0 open minor findings.
+  Not an independent audit. Not certified.
+  Next: AUD-013 at the annual review or on a new dataset.

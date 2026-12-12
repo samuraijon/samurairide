@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 30 · owner: Quality Owner · effective 2026-12-08 · approver: Quality Owner
+> **QMS-DOC-001** · rev 31 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -12,6 +12,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 31 | 2026-12-12 | IMS added: de-identification aligned to ISO/IEC 20889 and ISO/IEC 29100, supported by a proportionate ISO/IEC 27001 subset; plan §20, brief ground rule 6, QMS manual, policy, objectives, risks and site privacy pages updated | The owner required the de-identification basis to be recorded and audited | CR-019, AUD-012 |
 | 66 | 2026-12-11 | Catalogue closed: B3 (CH-070), C2 (CH-072), C3 (CH-073), D1 (CH-071) and E4 (CH-074) executed, F1 and E2 moved to executed; the 17 remaining rows carry a source-by-source written disposition, so no row is blocked; 74 charts | The owner required every catalogue row to be a chart or a written refusal naming its failed sources, with no invented data | CR-046, DT-080–DT-085 |
 | 30 | 2026-12-09 | EuroVelo rebuilt from OSM route relations (DT-029, CH-021), 13-event sportive and gran fondo layer with field sizes (DT-030, CH-022), English Wikipedia cycling census (DT-031, CH-023); LR-004 and LR-007 status restated | The owner asked for sportive and gran fondo routes and fields, the EuroVelo network, and every cycling topic on Wikipedia as graphs rather than tables | CR-018, SRC-018–020 |
 | 29 | 2026-12-08 | Team sponsors from Wikidata: DT-028 (122 dated statements, 54 team items), CH-019 sponsors per team and CH-020 arrivals and departures; SRC-017 registered | The owner asked how many sponsors a team carries and how it fluctuates; the structured statements carry dates, so a season needs no guess | CR-017, DT-028 |
@@ -421,19 +422,21 @@ Passing this list produces a `PG` record with the site version, data version and
 
 The full system is in [`qms/`](qms/README.md); this section is the plan's summary of it and the only place a reader needs to start.
 
-**Status.** Aligned to ISO 9001:2015, clause for clause, and **not certified**. Certification requires an accredited body, an external stage-1/stage-2 audit and a period of records.
+**Status.** Aligned to ISO 9001:2015 for quality, ISO/IEC 20889:2018 for de-identification vocabulary and techniques, ISO/IEC 29100:2011 for privacy principles, and a proportionate subset of ISO/IEC 27001:2022 Annex A controls. **Not certified** against any of them. Certification requires an accredited body, an external audit and a period of records.
 
-**Documents.** `QMS-POL-001` policy · `QMS-MAN-001` manual (scope, context, process map, roles, clause map, records) · `QMS-PR-001…006` procedures · `QMS-DOC-001` this plan · `QMS-REG-001` risk register · `QMS-OBJ-001` objectives.
+**Documents.** `QMS-POL-001` policy · `QMS-MAN-001` manual (scope, context, process map, roles, clause map, records) · `QMS-PR-001…008` procedures · `QMS-DOC-001` this plan · `QMS-REG-001` risk register · `QMS-OBJ-001` objectives · `QMS-IMS-000…005` the IMS index, de-identification policy, statement of applicability, audit checklist, data inventory and privacy risk assessment.
 
-**Processes.** P1 source qualification · P2 retrieval · P3 derivation · P4 production · P5 release · P6 correction. Support: S1 documents, S2 competence, S3 audit, S4 management review.
+**Processes.** P1 source qualification · P2 retrieval · P3 derivation · P4 production · P5 release · P6 correction · P7 de-identification and privacy review. Support: S1 documents, S2 competence, S3 audit, S4 management review.
 
-**Roles.** Quality Owner, Data Steward, Methods Reviewer, Editorial Reviewer, Publisher, Auditor. Sign-off levels: L1 Data, L2 Methods, L3 Editorial.
+**Roles.** Quality Owner, Data Steward, Methods Reviewer, Editorial Reviewer, Publisher, Auditor, Privacy Owner and Information Security Owner. Sign-off levels: L1 Data, L2 Methods, L3 Editorial.
+
+**De-identification, where personal data applies.** Professional riders are public sporting figures and appear by name for public results. Amateur and club riders never appear by name: each person is replaced by a keyed HMAC-SHA256 identifier, with names, street addresses, licence numbers and photographs removed. Age may be generalised to a band, town to a region, and club kept only where it does not identify. Published groups below the disclosure threshold of 10 are suppressed. The key is held outside the repository, raw files stay in gitignored `data/raw/`, and no photograph of a private person is published. The rules, technique classes and incident steps are in [`qms/ims/deidentification-policy.md`](qms/ims/deidentification-policy.md).
 
 **Traceability.** `SRC → DS → DT → CH → ST → PG`, every link carrying a hash, with a reverse index so a licence change or source revision produces a list of everything to re-check.
 
-**Enforcement.** `scripts/qms-check.mjs` enforces traceability, caption completeness, retrieval hashes, the as-ran distance rule, document ownership and open-NC accountability. Rules 1–4 and 6 block release.
+**Enforcement.** `scripts/qms-check.mjs` enforces traceability, caption completeness, retrieval hashes, the as-ran distance rule, document ownership, open-NC accountability and the IMS documents. Rule 28 checks the IMS set, the inventory, the risk rows and the site statement. Rules 1–4, 6 and 28 block release.
 
-**Known limitations, stated rather than hidden.** Internal audit is not independent (one human holds most roles; the auditor cannot close its own findings); ISO 9001 regulates process, not truth; and the QMS is capped at six documents because bureaucracy is itself a registered risk (`RISK-Q01`).
+**Known limitations, stated rather than hidden.** Internal audit is not independent (one human holds most roles; the auditor cannot close its own findings); ISO 9001 regulates process, not truth; the QMS core is capped at six documents because bureaucracy is itself a registered risk (`RISK-Q01`), and the IMS adds only the minimum privacy set; alignment to ISO/IEC 20889, 29100 and 27001 is a design claim, not a certificate; and de-identification lowers risk but does not guarantee anonymity.
 
 ---
 

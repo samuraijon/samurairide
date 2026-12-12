@@ -1,3 +1,18 @@
+## rev 86 — 2026-12-12
+
+**De-identification now has a management system and an audit.**
+
+The plan, the brief and the QMS now state the basis: ISO 9001 for process, ISO/IEC 20889 for
+de-identification technique, ISO/IEC 29100 for privacy principles, and a proportionate subset of
+ISO/IEC 27001 controls. The new `qms/ims/` set holds the policy, the statement of applicability, the
+data inventory, the privacy risk assessment and the audit checklist.
+
+AUD-012 found four gaps: no IMS, no site statement, no gate check and a thin privacy risk register.
+All four are closed. Gate rule 28 now checks the IMS set and the site statement. The privacy, method
+and about pages state the alignment and the residual risk. Aligned, not certified.
+
+Build 9,940 pages; gate PASS, 0 warnings.
+
 ## rev 85 — 2026-12-12
 
 **Every record of GR-012 now agrees.**

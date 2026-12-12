@@ -1,0 +1,10 @@
+id,dataset,location,personal_data,subjects,identifiers,technique,basis,retention,status,owner
+INV-01,Published race results,data/derived and analysis outputs,Yes,Professional and amateur riders,Name; team; age; result,Professionals by name; amateurs keyed hash or aggregate; small cells suppressed,Public sporting results and legitimate interest,Published while the source is current,controlled,Data Steward
+INV-02,Raw race results,data/raw/ugent,Yes,Professional and amateur riders,Name; team; age; result,Not published; gitignored; access limited to the build,Research analysis under the source terms,Until the source is refreshed,controlled,Data Steward
+INV-03,Kit image manifest,data/derived/kit-images.csv,Limited,Photographers and artists,Artist name,Attribution only; no other personal data,Licence attribution,Indefinite,controlled,Data Steward
+INV-04,Reader correspondence,Project email,Yes,Readers,Name; email address,Access-controlled; deleted after resolution,Consent and legitimate interest,Resolution plus 12 months,controlled,Quality Owner
+INV-05,Host request logs,Host infrastructure,Yes,Readers,IP address; time; page,Host responsibility; not used to identify a reader,Host terms,Host retention,inherited,Quality Owner
+INV-06,Analysis outputs,analysis/*/results.json,No,Aggregated records,None,Aggregate only; small cells suppressed,Derived from licensed data,Indefinite,controlled,Data Steward
+INV-07,Advertising data,None,No,None,None,Ads are off; a consent platform is required before they are enabled,Consent when enabled,None,not active,Quality Owner
+INV-08,Accounts and newsletter,None,No,None,None,Not collected,None,None,not active,Quality Owner
+INV-09,Repository and CI logs,GitHub,Yes,Maintainer,Account name; commit email,Access-controlled; no reader data,Contract and legitimate interest,Repository history,controlled,Information Security Owner

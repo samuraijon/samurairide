@@ -20,7 +20,9 @@ current, make money without letting money touch the content.
 5. Open data first: dumps and APIs before page scraping.
 6. Privacy: pros by name; amateurs and private people by keyed-hash ID, with names, street addresses,
    licence numbers and photos removed. Birth date, town, age group, sex and club may stay. Turning pro
-   makes a rider a public figure from then on.
+   makes a rider a public figure from then on. Where de-identification applies, align with ISO 9001,
+   ISO/IEC 20889 and ISO/IEC 29100, supported by a proportionate subset of ISO/IEC 27001 controls.
+   Record the technique, the residual risk and the review in `qms/ims/`.
 7. No circular predictors; each analysis lists banned predictors in `variables.csv`.
 8. Every model states within-unit or between-unit.
 9. Push after every phase and after any step over 30 minutes of compute.
