@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/rider-gender-share.csv?raw';
+function parseCsv(text:string):Record<string,string>[]{const rows:string[][]=[];let f='',r:string[]=[],q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'&&text[i+1]==='"'){f+='"';i++;}else if(c==='"')q=false;else f+=c;}else if(c==='"')q=true;else if(c===','){r.push(f);f='';}else if(c==='\n'){r.push(f.replace(/\r$/,''));rows.push(r);r=[];f='';}else f+=c;}if(f.length||r.length){r.push(f);rows.push(r);}const h=rows.shift()??[];return rows.filter(x=>x.length===h.length).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])));}
+const rows=parseCsv(raw).map(r=>({year:Number(r.year),men:Number(r.men),women:Number(r.women),total:Number(r.total),pct:Number(r.women_pct)}));
+const W=980,H=430,left=72,right=30,top=40,bottom=70,plotW=W-left-right,plotH=H-top-bottom,maxY=30;
+const x=(i:number)=>left+(i+0.5)*(plotW/rows.length),y=(v:number)=>top+plotH-(v/maxY)*plotH,bw=plotW/rows.length*0.62;
+const ticks=[0,10,20,30];
+import res from '../../../analysis/women-peloton/results.json';const F=res.figures;
+const minRow=rows.reduce((a,b)=>b.pct<a.pct?b:a), maxRow=rows.reduce((a,b)=>b.pct>a.pct?b:a);
+const values=[{label:'Seasons',value:rows.length.toLocaleString('en-GB')},{label:'Lowest share',value:`${F.women_pct_min.formatted}% (${minRow.year})`},{label:'Highest share',value:`${F.women_pct_max.formatted}% (${maxRow.year})`},{label:'Median share',value:`${F.women_pct_median.formatted}%`}];
+---
+<Base title="What share of new ranked riders are women?" description="Share of riders entering the UCI ranked road table for the first time who are women, 2010–2020.">
+  <div class="wrap"><header class="page-head"><p class="eyebrow">Chart CH-084 · Rider</p><h1>Women are a rising share of new ranked riders.</h1><p class="lede">The share of new entrants who are women rose from {F.women_pct_min.formatted}% in {minRow.year} to a peak of {F.women_pct_max.formatted}% in {maxRow.year}. It was {rows[rows.length-1].pct.toFixed(2)}% in {rows[rows.length-1].year}. This is the first-season cohort, not the whole peloton.</p></header></div>
+  <div class="wrap"><ChartFrame data-chart="CH-084" data-dt="DT-106" data-source-id="SRC-012" data-licence="CC BY 4.0 (inherited)" data-n={rows.length} kicker={`${rows.length} seasons · first-season riders`} title="Women as a share of new ranked riders" source="UCI ranked road results, rider careers, 2010–2020" sourceUrl="https://github.com/samuraijon/samurairide" licence="CC BY 4.0 (inherited)" n={rows.length} method="A rider enters once, in the first season they appear in the ranked road table. The share is women divided by men plus women in that first-season cohort. The table is data/derived/rider-gender-share.csv." dataDate=" " caveat={`<b>This is a cohort, not the whole peloton.</b> The first-season share can rise while the total number of women in the table stays flat, because the number of new men can fall. The source is ranked results, not federation registrations, and a rider with no result in a season is not counted.`} values={values}>
+    <svg class="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Bars of the share of new ranked road riders who are women, 2010 to 2020.">
+      {ticks.map(t=><g><line class="grid" x1={left} x2={left+plotW} y1={y(t)} y2={y(t)}/><text class="annotation-muted" x={left-10} y={y(t)+4} text-anchor="end">{t}%</text></g>)}
+      {rows.map((r,i)=><g><title>{`${r.year}: ${r.women.toLocaleString('en-GB')} women of ${r.total.toLocaleString('en-GB')} new riders (${r.pct.toFixed(2)}%)`}</title><rect x={x(i)-bw/2} y={y(r.pct)} width={bw} height={top+plotH-y(r.pct)} rx="3" fill="var(--accent)" opacity="0.72"/><text class="annotation-muted" x={x(i)} y={H-34} text-anchor="middle">{r.year}</text></g>)}
+      <text class="axis-title" x={(left+W-right)/2} y={H-10} text-anchor="middle">First season</text>
+      <text class="axis-title" x={16} y={top+plotH/2} text-anchor="middle" transform={`rotate(-90 16 ${top+plotH/2})`}>Share of new riders who are women</text>
+    </svg>
+  </ChartFrame></div>
+  <section class="why"><div class="wrap why-grid"><div><p class="eyebrow">Why</p><h2>New entrants are not the whole field.</h2></div><div class="prose"><h3>What moved</h3><p>The first-season share roughly tripled from 2010 to 2016. It then moved between about a fifth and a quarter of new entrants, with a dip in 2017 when many new men entered.</p><h3>Why the cohort matters</h3><p>A rising share of new entrants is a leading sign: today’s newcomers are tomorrow’s field. It does not say how many women are racing now, because it leaves out everyone who entered before 2010.</p><h3>What this cannot say</h3><p>It cannot say how many women hold a federation licence, how many race each week, or how many teams pay them. It counts riders in the ranked road table only.</p></div></div></section>
+  <div class="wrap"><div class="next"><span class="label">Next chart</span><a href="/charts/riders-per-million/">How many road riders each country has →</a></div></div>
+  <RelatedCharts id="CH-084" />
+</Base>

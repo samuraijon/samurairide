@@ -10,7 +10,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">All eight branches · 80 charts</p>
+      <p class="eyebrow">All eight branches · 85 charts</p>
       <h1>The charts, and the ones we cannot draw yet.</h1>
       <p class="lede">
         Every chart the held data supports end to end: a licensed source, a documented inclusion
@@ -131,6 +131,34 @@ import ChartThumb from '../../components/ChartThumb.astro';
           </p>
           <div class="card-foot">
             <span class="big">144<small> · riders per million, Luxembourg</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/rider-pageviews/">
+          <ChartThumb slug="rider-pageviews" column="views_2025" />
+          <span class="num">CH-083</span>
+          <h3>Which Tour winner is read most?</h3>
+          <p>
+            Tadej Pogačar had 1,262,694 English Wikipedia views in 2025. The median winner had
+            12,434. The sample is the 57 unique Tour winners with a page.
+          </p>
+          <div class="card-foot">
+            <span class="big">1,262,694<small> · views, Pogačar, 2025</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/women-peloton/">
+          <ChartThumb slug="women-peloton" column="women_pct" />
+          <span class="num">CH-084</span>
+          <h3>What share of new ranked riders are women?</h3>
+          <p>
+            The first-season share rose from 9.79% in 2010 to a peak of 27.13% in 2016. A cohort
+            measure, not the whole peloton.
+          </p>
+          <div class="card-foot">
+            <span class="big">27.13%<small> · peak share of new riders, 2016</small></span>
             <span class="arrow">→</span>
           </div>
         </a>
@@ -412,6 +440,20 @@ import ChartThumb from '../../components/ChartThumb.astro';
           </p>
           <div class="card-foot">
             <span class="big">8 of 24<small> · Italian kit suppliers</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/women-suppliers/">
+          <ChartThumb slug="women-suppliers" column="teams" />
+          <span class="num">CH-085</span>
+          <h3>Do women’s teams get fewer kit suppliers?</h3>
+          <p>
+            No. The 14 women’s WorldTeams use 13 suppliers; the 18 men’s teams use 16. The source
+            records one kit supplier per team.
+          </p>
+          <div class="card-foot">
+            <span class="big">13<small> · suppliers for 14 women’s teams</small></span>
             <span class="arrow">→</span>
           </div>
         </a>
@@ -851,6 +893,34 @@ import ChartThumb from '../../components/ChartThumb.astro';
           </p>
           <div class="card-foot">
             <span class="big">5,067<small> · median article, bytes</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/gravel-tour/">
+          <ChartThumb slug="gravel-tour" column="per_million" />
+          <span class="num">CH-081</span>
+          <h3>When did gravel and the Tour enter printed English?</h3>
+          <p>
+            “Gravel bike” barely registers before 2010 and peaks in 2017. “Tour de France” is present
+            across the corpus and peaks in 2011. Two panels, two scales.
+          </p>
+          <div class="card-foot">
+            <span class="big">2017<small> · gravel bike peak year</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/cycling-languages/">
+          <ChartThumb slug="cycling-languages" column="articles" />
+          <span class="num">CH-082</span>
+          <h3>Which language writes most about cyclists?</h3>
+          <p>
+            English has 18,315 cyclist biographies, with French and German close behind. A count of
+            people with a Wikidata occupation, not all cycling articles.
+          </p>
+          <div class="card-foot">
+            <span class="big">18,315<small> · English cyclist biographies</small></span>
             <span class="arrow">→</span>
           </div>
         </a>

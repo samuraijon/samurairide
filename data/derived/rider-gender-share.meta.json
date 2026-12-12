@@ -1,0 +1,22 @@
+{
+  "id": "DT-106",
+  "path": "data/derived/rider-gender-share.csv",
+  "recipe": "scripts/rider_gender_share.py",
+  "inputs": [
+    {
+      "id": "DT-011",
+      "path": "data/derived/rider-careers.csv"
+    }
+  ],
+  "output_sha256": "68d62acc7dde07bf6ba619df510705ae574cf43de5ea47edf9032a8e8f0f60e9",
+  "rows": 11,
+  "coverage": {
+    "years": "2010-2020"
+  },
+  "licence": "CC BY 4.0 (inherited)",
+  "rules": [
+    "a rider counts once, in the first season they appear",
+    "gender is the source field M or F",
+    "ranked riders, not federation registrations"
+  ]
+}

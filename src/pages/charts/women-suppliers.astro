@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/kit-supplier-tiers.csv?raw';
+function parseCsv(text:string):Record<string,string>[]{const rows:string[][]=[];let f='',r:string[]=[],q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'&&text[i+1]==='"'){f+='"';i++;}else if(c==='"')q=false;else f+=c;}else if(c==='"')q=true;else if(c===','){r.push(f);f='';}else if(c==='\n'){r.push(f.replace(/\r$/,''));rows.push(r);r=[];f='';}else f+=c;}if(f.length||r.length){r.push(f);rows.push(r);}const h=rows.shift()??[];return rows.filter(x=>x.length===h.length).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])));}
+const rows=parseCsv(raw).map(r=>({tier:r.tier,teams:Number(r.teams),suppliers:Number(r.suppliers),ratio:Number(r.teams_per_supplier)}));
+const men=rows.find(r=>r.tier==="Men's WorldTeam")!,women=rows.find(r=>r.tier==="Women's WorldTeam")!;
+const W=980,H=380,left=90,right=40,top=50,bottom=80,plotW=W-left-right,plotH=H-top-bottom,maxY=20;
+const x=(i:number)=>left+50+i*(plotW-100)/2,y=(v:number)=>top+plotH-(v/maxY)*plotH,bw=110;
+const ticks=[0,5,10,15,20];
+import res from '../../../analysis/women-suppliers/results.json';const F=res.figures;
+const values=[{label:"Women's teams",value:women.teams.toLocaleString('en-GB')},{label:"Women's suppliers",value:women.suppliers.toLocaleString('en-GB')},{label:"Men's teams",value:men.teams.toLocaleString('en-GB')},{label:"Men's suppliers",value:men.suppliers.toLocaleString('en-GB')}];
+---
+<Base title="Do women's teams get fewer kit suppliers?" description="Kit suppliers and teams in the men's and women's WorldTeam tiers.">
+  <div class="wrap"><header class="page-head"><p class="eyebrow">Chart CH-085 · Kit</p><h1>Women’s teams do not get fewer kit suppliers.</h1><p class="lede">The {women.teams} women’s WorldTeams use {women.suppliers} suppliers; the {men.teams} men’s teams use {men.suppliers}. The source records one kit supplier per team, so the count cannot be lower than the team count by much. The women’s tier is slightly less concentrated.</p></header></div>
+  <div class="wrap"><ChartFrame data-chart="CH-085" data-dt="DT-107" data-source-id="SRC-021" data-licence="CC BY-SA 4.0 (Bike Book)" data-n={rows.length} kicker="2 tiers · 2026 team list" title="Teams and kit suppliers in the WorldTeam tiers" source="Wikimedia Commons kit templates and UCI team infoboxes, 2026" sourceUrl="https://commons.wikimedia.org/wiki/Category:Cycling_kit_templates" licence="CC BY-SA 4.0 (Bike Book)" n={rows.length} method="The source table gives one kit supplier per team. Teams and distinct suppliers are counted in the men's and women's WorldTeam tiers. Teams per supplier is teams divided by distinct suppliers. The table is data/derived/kit-supplier-tiers.csv." dataDate=" " caveat={`<b>This counts kit suppliers, not all suppliers.</b> A team has many sponsors; the table records the clothing provider only. One supplier per team means a team cannot have fewer than one, so the comparison is about how many teams share a supplier, not about the total sponsor roster.`} values={values}>
+    <svg class="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Grouped bars of teams and kit suppliers in the men's and women's WorldTeam tiers.">
+      {ticks.map(t=><g><line class="grid" x1={left} x2={left+plotW} y1={y(t)} y2={y(t)}/><text class="annotation-muted" x={left-10} y={y(t)+4} text-anchor="end">{t}</text></g>)}
+      {[{label:'Men',r:men},{label:'Women',r:women}].map((g,i)=><g>
+        <rect x={x(i)-bw-8} y={y(g.r.teams)} width={bw} height={top+plotH-y(g.r.teams)} rx="3" fill="var(--accent)" opacity="0.72"/>
+        <text class="annotation-muted" x={x(i)-bw/2-8} y={y(g.r.teams)-8} text-anchor="middle">{g.r.teams}</text>
+        <rect x={x(i)+8} y={y(g.r.suppliers)} width={bw} height={top+plotH-y(g.r.suppliers)} rx="3" fill="var(--ink)" opacity="0.65"/>
+        <text class="annotation-muted" x={x(i)+bw/2+8} y={y(g.r.suppliers)-8} text-anchor="middle">{g.r.suppliers}</text>
+        <text class="annotation-muted" x={x(i)} y={H-34} text-anchor="middle">{g.label}</text>
+      </g>)}
+      <g transform={`translate(${left} 24)`}><rect x="0" y="-9" width="12" height="12" rx="2" fill="var(--accent)" opacity="0.72"/><text x="18" y="1">teams</text><rect x="80" y="-9" width="12" height="12" rx="2" fill="var(--ink)" opacity="0.65"/><text x="98" y="1">suppliers</text></g>
+      <text class="axis-title" x={(left+W-right)/2} y={H-10} text-anchor="middle">Count</text>
+      <text class="axis-title" x={16} y={top+plotH/2} text-anchor="middle" transform={`rotate(-90 16 ${top+plotH/2})`}>Tier</text>
+    </svg>
+  </ChartFrame></div>
+  <section class="why"><div class="wrap why-grid"><div><p class="eyebrow">Why</p><h2>One supplier, many sponsors.</h2></div><div class="prose"><h3>What the bars show</h3><p>{women.teams} women’s teams use {women.suppliers} suppliers; {men.teams} men’s teams use {men.suppliers}. The women’s tier has slightly more suppliers per team, not fewer.</p><h3>Why the difference is small</h3><p>A kit supplier usually serves one team, and a few suppliers serve two. The tier sizes differ, so the raw supplier count is not a like-for-like score.</p><h3>What this cannot say</h3><p>It cannot say how much a team is paid, how long a deal lasts or how many sponsors a team has. It counts clothing providers only, from a 2026 team list.</p></div></div></section>
+  <div class="wrap"><div class="next"><span class="label">Next chart</span>      <a href="/charts/kit-supplier-country/">Where the peloton gets its kit →</a></div></div>
+  <RelatedCharts id="CH-085" />
+</Base>

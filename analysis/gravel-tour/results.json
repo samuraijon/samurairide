@@ -1,0 +1,123 @@
+{
+  "chart": "CH-081",
+  "title": "When did gravel and the Tour enter printed English?",
+  "page": "/charts/gravel-tour/",
+  "datasets": [
+    "DT-103"
+  ],
+  "sources": [
+    "SRC-033"
+  ],
+  "licence": "CC BY 3.0 Unported",
+  "n": 240,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Google Books Ngram share per million words, English 2019 corpus, 1900-2019; gravel bike is sparse before 2010",
+  "editorial_data": "no",
+  "headline": {
+    "label": "charted units",
+    "value": 240,
+    "column": null,
+    "agg": "n",
+    "formatted": "240"
+  },
+  "figures": {
+    "n": {
+      "value": 240,
+      "formatted": "240",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 240,
+      "formatted": "240",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 240,
+      "formatted": "240",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 470280.0,
+      "formatted": "470,280",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 1900.0,
+      "formatted": "1,900",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2019.0,
+      "formatted": "2,019",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 1959.5,
+      "formatted": "1,959.5",
+      "label": "median of year"
+    },
+    "per_million_sum": {
+      "value": 7.584655,
+      "formatted": "7.58",
+      "label": "sum of per_million"
+    },
+    "per_million_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of per_million"
+    },
+    "per_million_max": {
+      "value": 0.446488,
+      "formatted": "0.45",
+      "label": "max of per_million"
+    },
+    "per_million_median": {
+      "value": 0.002311,
+      "formatted": "0",
+      "label": "median of per_million"
+    },
+    "coverage_terms": {
+      "value": 2,
+      "formatted": "2",
+      "label": "terms"
+    },
+    "coverage_years": {
+      "value": 120,
+      "formatted": "120",
+      "label": "years"
+    }
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/ngram-gravel-tour.csv",
+    "rows": 240,
+    "sha256": "db3871757330379d4a8fe4ca0e07bbb5d208a5f3f07c2f7bed543ae2da2be89a",
+    "recipe": "scripts/ngram_gravel_tour.py",
+    "inputs": [
+      {
+        "id": "SRC-033",
+        "path": "data/derived/ngram-gravel-tour.raw.json"
+      }
+    ],
+    "recorded_sha256": "db3871757330379d4a8fe4ca0e07bbb5d208a5f3f07c2f7bed543ae2da2be89a",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 470280.0,
+      "min": 1900.0,
+      "max": 2019.0,
+      "median": 1959.5
+    },
+    "per_million": {
+      "sum": 7.584655,
+      "min": 0.0,
+      "max": 0.446488,
+      "median": 0.002311
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

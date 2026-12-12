@@ -2419,6 +2419,196 @@ export const chartStudies: Record<string, ChartStudy> = {
       'E-bikes cost more per bike but less per kilogram, because the battery and motor add more weight than price.',
   },
 
+  '/charts/gravel-tour/': {
+    background:
+      'A phrase can enter printed English long after the thing it names. Two Ngram series separate a new cycling phrase from a race name that has been printed for more than a century.',
+    priorArt:
+      'The word-history page uses the same English 2019 corpus for seven single words. It does not include a phrase, and it cannot show a term that is absent for most of the century.',
+    gap:
+      'A single word and a phrase behave differently in the corpus. “Gravel bike” can be absent for decades and then appear; “Tour de France” is a long, continuous series.',
+    problem:
+      'The two series have very different sizes, so one shared vertical axis would hide the gravel line. The page uses two panels and says so.',
+    aim: 'Measure when “gravel bike” enters printed English and compare its scale with “Tour de France”, with both series on stated axes.',
+    objectives: [
+      'Freeze the two terms before the fetch.',
+      'Fetch both in one request from the English 2019 corpus.',
+      'Use only the case-insensitive (All) series.',
+      'Draw two panels with separate vertical scales.',
+    ],
+    hypothesis:
+      'If gravel is a recent category, its phrase should barely register before 2010; if the Tour is a long-run event, its name should be present across the century.',
+    axes: 'Horizontal: year, 1900–2019. Vertical, top panel: gravel bike appearances per million words, 0–0.002. Vertical, bottom panel: Tour de France appearances per million words, 0–0.5.',
+    derivation:
+      'One request for both terms, English 2019 corpus, case-insensitive, smoothing 0. The value is appearances per million words. The table is data/derived/ngram-gravel-tour.csv.',
+    limits:
+      'Printed books only, and only those Google scanned. The corpus composition changes over 120 years.',
+    results: [
+      '“Gravel bike” first appears in 1978 but stays below 0.0004 per million before 2010, then peaks in 2017.',
+      '“Tour de France” is present across the corpus and peaks in 2011.',
+      'The Tour peak is 0.446 per million words.',
+      'The gravel peak is less than two thousandths of a per-million share.',
+    ],
+    discussion: [
+      'The gravel phrase arrives with the modern category, not with the first ride on a gravel road.',
+      'The Tour name is a long series because the race and its coverage are both old.',
+      'A phrase count cannot say who used the word or whether the book was about cycling.',
+    ],
+    conclusion:
+      '“Gravel bike” barely registers before 2010 and peaks in 2017, while “Tour de France” is present across the whole 1900–2019 corpus.',
+  },
+
+  '/charts/cycling-languages/': {
+    background:
+      'Wikipedia exists in hundreds of languages, and each edition decides whom to give a biography. Counting cyclist biographies by language shows where the written record is deepest.',
+    priorArt:
+      'The corpus-shape page counts English cycling articles. The pageviews page counts readers of three race pages. Neither compares language editions.',
+    gap:
+      'A single-language census cannot say whether English is unusual. A cross-language count of one clear item type can.',
+    problem:
+      '“Cycling articles” is not a comparable category across languages. A biography of a cyclist is a clear item with a Wikidata occupation statement.',
+    aim: 'Count Wikipedia articles about people with occupation cyclist in each language edition, and name the largest editions.',
+    objectives: [
+      'Query Wikidata for items with occupation cyclist and a Wikipedia sitelink.',
+      'Count distinct items by language edition.',
+      'Exclude Commons, which is not a language edition.',
+      'Draw the 12 largest editions and state the full table size.',
+    ],
+    hypothesis:
+      'If biography writing follows the sport’s heartlands, English, French and German should lead, with Dutch and Italian close.',
+    axes: 'Vertical: language edition. Horizontal: articles about cyclists, 0–19,000. The 12 largest editions are drawn; the table has 25.',
+    derivation:
+      'One Wikidata Query Service query counts distinct items with occupation cyclist (Q2309784) and a sitelink in each *.wikipedia.org edition. The table is data/derived/wikipedia-cyclists-by-language.csv.',
+    limits:
+      'Biographies only, not all cycling articles. A cyclist with no Wikidata occupation statement is missed. Commons is excluded. The count says nothing about readership or quality.',
+    results: [
+      'English has the most cyclist biographies, with 18,315.',
+      'The median edition has 3,855 articles; the smallest has 817.',
+      'French and German are close behind English.',
+      'The table covers 25 language editions.',
+    ],
+    discussion: [
+      'The top three are within a few thousand articles, so a single biography project can change the order.',
+      'A language with a strong cycling press but few biographies will look small.',
+      'The count is a record of who has a page, not of who reads it.',
+    ],
+    conclusion:
+      'English leads the count of cyclist biographies, but French and German are close; the measure is biographies, not all cycling writing.',
+  },
+
+  '/charts/rider-pageviews/': {
+    background:
+      'A Tour winner’s Wikipedia page is read for many reasons: a new title, a doping case, a anniversary or a single stage. One year of pageviews shows which names attract readers.',
+    priorArt:
+      'The pageviews page counts three race pages by month. It does not compare riders, because it has no rider list.',
+    gap:
+      'A rider list with stable page titles can be joined to the pageview API. The Tour winners are a closed, well-defined list.',
+    problem:
+      'Pageviews are not importance, and a current champion can dominate because of news. The sample must be stated and the year fixed.',
+    aim: 'Measure 2025 English Wikipedia pageviews for every unique Tour de France winner with a page, and rank the top 15.',
+    objectives: [
+      'Read the 98 Tour winner rows and deduplicate by rider.',
+      'Fetch monthly pageviews for each unique winner for 2025.',
+      'Sum the months and keep the page title.',
+      'Draw the 15 largest totals and state the full sample.',
+    ],
+    hypothesis:
+      'If recency drives reading, the current champion should lead; if history drives it, Merckx should lead.',
+    axes: 'Vertical: rider. Horizontal: 2025 English Wikipedia pageviews, 0–1.3 million. The 15 largest are drawn; the table has 57 unique winners.',
+    derivation:
+      'One Wikimedia REST per-article request per winner, en.wikipedia, all-access, user agent, monthly 2025-01-01 to 2025-12-31. A winner with several titles keeps the same page total and a win count. The table is data/derived/pageviews-tour-winners.csv.',
+    limits:
+      'English Wikipedia only, one year. Pageviews can spike for news outside the sport. The sample is Tour winners, not all riders. A rider with no page is absent.',
+    results: [
+      'Tadej Pogačar leads with 1,262,694 views in 2025.',
+      'The median winner has 12,434 views.',
+      'Jonas Vingegaard and Eddy Merckx follow Pogačar.',
+      'The table has 57 unique winners from 98 winner rows.',
+    ],
+    discussion: [
+      'The current champion leads by a wide margin, which fits a recency effect.',
+      'Merckx is still near the top, so history also carries readers.',
+      'A pageview is not a vote on importance, and English is one language among many.',
+    ],
+    conclusion:
+      'Pogačar is the most-read Tour winner in English Wikipedia in 2025, well ahead of the next names.',
+  },
+
+  '/charts/women-peloton/': {
+    background:
+      'The share of women in a peloton can be measured from the whole field or from the riders entering it. The first-season cohort is a leading sign.',
+    priorArt:
+      'The rider-career page measures how long riders stay. It does not split the entrants by gender. The UCI coverage table counts women’s ranked rows, not new riders.',
+    gap:
+      'A share of results is not a share of people. A first-season cohort gives one person one count.',
+    problem:
+      'A rider can enter the table, leave and return. The first season is the only entry point used here, and a rider with no result in a season is not counted.',
+    aim: 'Measure the share of new ranked road riders who are women in each season from 2010 to 2020.',
+    objectives: [
+      'Read the rider-career table.',
+      'Take the first season for each rider.',
+      'Count men and women in each first-season cohort.',
+      'Draw the share and state the cohort limit.',
+    ],
+    hypothesis:
+      'If women’s road racing grew, the share of new entrants who are women should rise across the decade.',
+    axes: 'Vertical: women as a share of new ranked riders, 0–30%. Horizontal: first season, 2010–2020.',
+    derivation:
+      'A rider enters once, in the first season they appear in the ranked road table. The share is women divided by men plus women in that cohort. The table is data/derived/rider-gender-share.csv.',
+    limits:
+      'A cohort, not the whole peloton. Ranked riders, not federation registrations. A rider with no result in a season is not counted. The source ends in 2020.',
+    results: [
+      'The share rose from 9.79% in 2010 to a peak of 27.13% in 2016.',
+      'The median season is 19.65%.',
+      'The 2020 cohort is 26.98% women.',
+      'The series covers 11 seasons.',
+    ],
+    discussion: [
+      'A rising share of new entrants is a leading sign for the field.',
+      'The 2017 dip follows a large intake of new men, so the share can move without a fall in the number of women.',
+      'The cohort leaves out everyone who entered before 2010.',
+    ],
+    conclusion:
+      'Women are a rising share of new ranked riders, from about a tenth in 2010 to about a quarter in 2020.',
+  },
+
+  '/charts/women-suppliers/': {
+    background:
+      'A women’s WorldTeam needs a kit supplier as much as a men’s team does. The supplier table gives one clothing provider per team, so the tier counts can be compared directly.',
+    priorArt:
+      'The kit atlas counts team-seasons and colours. It does not compare the men’s and women’s tiers by supplier count.',
+    gap:
+      'A claim that women’s teams get fewer suppliers is testable with the tier table, if the table is complete for both tiers.',
+    problem:
+      'The table records one kit supplier per team, not every sponsor. It cannot measure the total sponsor roster. It can measure how many teams share a supplier.',
+    aim: 'Compare the number of teams and distinct kit suppliers in the men’s and women’s WorldTeam tiers.',
+    objectives: [
+      'Read the kit supplier table.',
+      'Keep the two WorldTeam tiers.',
+      'Count teams and distinct suppliers.',
+      'State that one supplier per team is a source limit.',
+    ],
+    hypothesis:
+      'If women’s teams get fewer suppliers, the women’s tier should have a lower supplier count per team, not only fewer teams.',
+    axes: 'Vertical: count. Horizontal: tier, with teams and suppliers side by side. The two tiers are men and women.',
+    derivation:
+      'The source table gives one kit supplier per team. Teams and distinct suppliers are counted in each tier; teams per supplier divides one by the other. The table is data/derived/kit-supplier-tiers.csv.',
+    limits:
+      'Kit suppliers only, not all sponsors. One supplier per team means a team cannot have fewer than one. The tier list is a 2026 snapshot.',
+    results: [
+      'The women’s tier has 14 teams and 13 suppliers.',
+      'The men’s tier has 18 teams and 16 suppliers.',
+      'Women’s teams do not get fewer kit suppliers per team.',
+      'The difference is small because most suppliers serve one team.',
+    ],
+    discussion: [
+      'The women’s tier is slightly less concentrated, with more suppliers per team.',
+      'A raw supplier count is not a like-for-like score because the tiers have different sizes.',
+      'The table cannot say what a team is paid or how long a deal lasts.',
+    ],
+    conclusion:
+      'Women’s WorldTeams do not get fewer kit suppliers; they have slightly more suppliers per team than the men’s tier.',
+  },
+
   '/charts/word-history/': {
     background:
       'A word for a machine, a person and an activity can be counted in printed books. Google Books Ngram gives each one as a share of all the words printed in a year, so a rise is a rise in the writing, not only in the number of books.',

@@ -1,0 +1,786 @@
+[
+ {
+  "year": "1903",
+  "rider": "Maurice Garin",
+  "country": "France",
+  "article": "Maurice_Garin",
+  "views": 30728,
+  "status": "ok"
+ },
+ {
+  "year": "1904",
+  "rider": "Henri Cornet",
+  "country": "France",
+  "article": "Henri_Cornet",
+  "views": 5018,
+  "status": "ok"
+ },
+ {
+  "year": "1913",
+  "rider": "Philippe Thys (cyclist)",
+  "country": "Belgium",
+  "article": "Philippe_Thys_(cyclist)",
+  "views": 5538,
+  "status": "ok"
+ },
+ {
+  "year": "1914",
+  "rider": "Philippe Thys (cyclist)",
+  "country": "Belgium",
+  "article": "Philippe_Thys_(cyclist)",
+  "views": 5538,
+  "status": "ok"
+ },
+ {
+  "year": "1919",
+  "rider": "Firmin Lambot",
+  "country": "Belgium",
+  "article": "Firmin_Lambot",
+  "views": 3103,
+  "status": "ok"
+ },
+ {
+  "year": "1920",
+  "rider": "Philippe Thys (cyclist)",
+  "country": "Belgium",
+  "article": "Philippe_Thys_(cyclist)",
+  "views": 5538,
+  "status": "ok"
+ },
+ {
+  "year": "1921",
+  "rider": "L\u00e9on Scieur",
+  "country": "Belgium",
+  "article": "L\u00e9on_Scieur",
+  "views": 1296,
+  "status": "ok"
+ },
+ {
+  "year": "1922",
+  "rider": "Firmin Lambot",
+  "country": "Belgium",
+  "article": "Firmin_Lambot",
+  "views": 3103,
+  "status": "ok"
+ },
+ {
+  "year": "1923",
+  "rider": "Henri P\u00e9lissier",
+  "country": "France",
+  "article": "Henri_P\u00e9lissier",
+  "views": 5058,
+  "status": "ok"
+ },
+ {
+  "year": "1924",
+  "rider": "Ottavio Bottecchia",
+  "country": "Italy",
+  "article": "Ottavio_Bottecchia",
+  "views": 7960,
+  "status": "ok"
+ },
+ {
+  "year": "1925",
+  "rider": "Ottavio Bottecchia",
+  "country": "Italy",
+  "article": "Ottavio_Bottecchia",
+  "views": 7960,
+  "status": "ok"
+ },
+ {
+  "year": "1926",
+  "rider": "Lucien Buysse",
+  "country": "Belgium",
+  "article": "Lucien_Buysse",
+  "views": 2580,
+  "status": "ok"
+ },
+ {
+  "year": "1927",
+  "rider": "Nicolas Frantz",
+  "country": "Luxembourg",
+  "article": "Nicolas_Frantz",
+  "views": 4417,
+  "status": "ok"
+ },
+ {
+  "year": "1928",
+  "rider": "Nicolas Frantz",
+  "country": "Luxembourg",
+  "article": "Nicolas_Frantz",
+  "views": 4417,
+  "status": "ok"
+ },
+ {
+  "year": "1929",
+  "rider": "Maurice De Waele",
+  "country": "Belgium",
+  "article": "Maurice_De_Waele",
+  "views": 1659,
+  "status": "ok"
+ },
+ {
+  "year": "1930",
+  "rider": "Andr\u00e9 Leducq",
+  "country": "France",
+  "article": "Andr\u00e9_Leducq",
+  "views": 9363,
+  "status": "ok"
+ },
+ {
+  "year": "1931",
+  "rider": "Antonin Magne",
+  "country": "France",
+  "article": "Antonin_Magne",
+  "views": 5299,
+  "status": "ok"
+ },
+ {
+  "year": "1932",
+  "rider": "Andr\u00e9 Leducq",
+  "country": "France",
+  "article": "Andr\u00e9_Leducq",
+  "views": 9363,
+  "status": "ok"
+ },
+ {
+  "year": "1933",
+  "rider": "Georges Speicher",
+  "country": "France",
+  "article": "Georges_Speicher",
+  "views": 1599,
+  "status": "ok"
+ },
+ {
+  "year": "1934",
+  "rider": "Antonin Magne",
+  "country": "France",
+  "article": "Antonin_Magne",
+  "views": 5299,
+  "status": "ok"
+ },
+ {
+  "year": "1935",
+  "rider": "Romain Maes",
+  "country": "Belgium",
+  "article": "Romain_Maes",
+  "views": 1724,
+  "status": "ok"
+ },
+ {
+  "year": "1936",
+  "rider": "Sylv\u00e8re Maes",
+  "country": "Belgium",
+  "article": "Sylv\u00e8re_Maes",
+  "views": 2947,
+  "status": "ok"
+ },
+ {
+  "year": "1937",
+  "rider": "Roger Lap\u00e9bie",
+  "country": "France",
+  "article": "Roger_Lap\u00e9bie",
+  "views": 1746,
+  "status": "ok"
+ },
+ {
+  "year": "1938",
+  "rider": "Gino Bartali",
+  "country": "Italy",
+  "article": "Gino_Bartali",
+  "views": 36283,
+  "status": "ok"
+ },
+ {
+  "year": "1939",
+  "rider": "Sylv\u00e8re Maes",
+  "country": "Belgium",
+  "article": "Sylv\u00e8re_Maes",
+  "views": 2947,
+  "status": "ok"
+ },
+ {
+  "year": "1947",
+  "rider": "Jean Robic",
+  "country": "France",
+  "article": "Jean_Robic",
+  "views": 7219,
+  "status": "ok"
+ },
+ {
+  "year": "1948",
+  "rider": "Gino Bartali",
+  "country": "Italy",
+  "article": "Gino_Bartali",
+  "views": 36283,
+  "status": "ok"
+ },
+ {
+  "year": "1949",
+  "rider": "Fausto Coppi",
+  "country": "Italy",
+  "article": "Fausto_Coppi",
+  "views": 45203,
+  "status": "ok"
+ },
+ {
+  "year": "1950",
+  "rider": "Ferdinand K\u00fcbler",
+  "country": "Switzerland",
+  "article": "Ferdinand_K\u00fcbler",
+  "views": 3613,
+  "status": "ok"
+ },
+ {
+  "year": "1951",
+  "rider": "Hugo Koblet",
+  "country": "Switzerland",
+  "article": "Hugo_Koblet",
+  "views": 5136,
+  "status": "ok"
+ },
+ {
+  "year": "1952",
+  "rider": "Fausto Coppi",
+  "country": "Italy",
+  "article": "Fausto_Coppi",
+  "views": 45203,
+  "status": "ok"
+ },
+ {
+  "year": "1953",
+  "rider": "Louison Bobet",
+  "country": "France",
+  "article": "Louison_Bobet",
+  "views": 12465,
+  "status": "ok"
+ },
+ {
+  "year": "1954",
+  "rider": "Louison Bobet",
+  "country": "France",
+  "article": "Louison_Bobet",
+  "views": 12465,
+  "status": "ok"
+ },
+ {
+  "year": "1955",
+  "rider": "Louison Bobet",
+  "country": "France",
+  "article": "Louison_Bobet",
+  "views": 12465,
+  "status": "ok"
+ },
+ {
+  "year": "1956",
+  "rider": "Roger Walkowiak",
+  "country": "France",
+  "article": "Roger_Walkowiak",
+  "views": 3442,
+  "status": "ok"
+ },
+ {
+  "year": "1957",
+  "rider": "Jacques Anquetil",
+  "country": "France",
+  "article": "Jacques_Anquetil",
+  "views": 65304,
+  "status": "ok"
+ },
+ {
+  "year": "1958",
+  "rider": "Charly Gaul",
+  "country": "Luxembourg",
+  "article": "Charly_Gaul",
+  "views": 9352,
+  "status": "ok"
+ },
+ {
+  "year": "1959",
+  "rider": "Federico Bahamontes",
+  "country": "Spain",
+  "article": "Federico_Bahamontes",
+  "views": 9382,
+  "status": "ok"
+ },
+ {
+  "year": "1960",
+  "rider": "Gastone Nencini",
+  "country": "Italy",
+  "article": "Gastone_Nencini",
+  "views": 4657,
+  "status": "ok"
+ },
+ {
+  "year": "1961",
+  "rider": "Jacques Anquetil",
+  "country": "France",
+  "article": "Jacques_Anquetil",
+  "views": 65304,
+  "status": "ok"
+ },
+ {
+  "year": "1962",
+  "rider": "Jacques Anquetil",
+  "country": "France",
+  "article": "Jacques_Anquetil",
+  "views": 65304,
+  "status": "ok"
+ },
+ {
+  "year": "1963",
+  "rider": "Jacques Anquetil",
+  "country": "France",
+  "article": "Jacques_Anquetil",
+  "views": 65304,
+  "status": "ok"
+ },
+ {
+  "year": "1964",
+  "rider": "Jacques Anquetil",
+  "country": "France",
+  "article": "Jacques_Anquetil",
+  "views": 65304,
+  "status": "ok"
+ },
+ {
+  "year": "1965",
+  "rider": "Felice Gimondi",
+  "country": "Italy",
+  "article": "Felice_Gimondi",
+  "views": 12434,
+  "status": "ok"
+ },
+ {
+  "year": "1966",
+  "rider": "Lucien Aimar",
+  "country": "France",
+  "article": "Lucien_Aimar",
+  "views": 3232,
+  "status": "ok"
+ },
+ {
+  "year": "1967",
+  "rider": "Roger Pingeon",
+  "country": "France",
+  "article": "Roger_Pingeon",
+  "views": 2967,
+  "status": "ok"
+ },
+ {
+  "year": "1968",
+  "rider": "Jan Janssen",
+  "country": "Netherlands",
+  "article": "Jan_Janssen",
+  "views": 8438,
+  "status": "ok"
+ },
+ {
+  "year": "1969",
+  "rider": "Eddy Merckx",
+  "country": "Belgium",
+  "article": "Eddy_Merckx",
+  "views": 283106,
+  "status": "ok"
+ },
+ {
+  "year": "1970",
+  "rider": "Eddy Merckx",
+  "country": "Belgium",
+  "article": "Eddy_Merckx",
+  "views": 283106,
+  "status": "ok"
+ },
+ {
+  "year": "1971",
+  "rider": "Eddy Merckx",
+  "country": "Belgium",
+  "article": "Eddy_Merckx",
+  "views": 283106,
+  "status": "ok"
+ },
+ {
+  "year": "1972",
+  "rider": "Eddy Merckx",
+  "country": "Belgium",
+  "article": "Eddy_Merckx",
+  "views": 283106,
+  "status": "ok"
+ },
+ {
+  "year": "1973",
+  "rider": "Luis Oca\u00f1a",
+  "country": "Spain",
+  "article": "Luis_Oca\u00f1a",
+  "views": 10754,
+  "status": "ok"
+ },
+ {
+  "year": "1974",
+  "rider": "Eddy Merckx",
+  "country": "Belgium",
+  "article": "Eddy_Merckx",
+  "views": 283106,
+  "status": "ok"
+ },
+ {
+  "year": "1975",
+  "rider": "Bernard Th\u00e9venet",
+  "country": "France",
+  "article": "Bernard_Th\u00e9venet",
+  "views": 11396,
+  "status": "ok"
+ },
+ {
+  "year": "1976",
+  "rider": "Lucien Van Impe",
+  "country": "Belgium",
+  "article": "Lucien_Van_Impe",
+  "views": 7850,
+  "status": "ok"
+ },
+ {
+  "year": "1977",
+  "rider": "Bernard Th\u00e9venet",
+  "country": "France",
+  "article": "Bernard_Th\u00e9venet",
+  "views": 11396,
+  "status": "ok"
+ },
+ {
+  "year": "1978",
+  "rider": "Bernard Hinault",
+  "country": "France",
+  "article": "Bernard_Hinault",
+  "views": 101145,
+  "status": "ok"
+ },
+ {
+  "year": "1979",
+  "rider": "Bernard Hinault",
+  "country": "France",
+  "article": "Bernard_Hinault",
+  "views": 101145,
+  "status": "ok"
+ },
+ {
+  "year": "1980",
+  "rider": "Joop Zoetemelk",
+  "country": "Netherlands",
+  "article": "Joop_Zoetemelk",
+  "views": 20909,
+  "status": "ok"
+ },
+ {
+  "year": "1981",
+  "rider": "Bernard Hinault",
+  "country": "France",
+  "article": "Bernard_Hinault",
+  "views": 101145,
+  "status": "ok"
+ },
+ {
+  "year": "1982",
+  "rider": "Bernard Hinault",
+  "country": "France",
+  "article": "Bernard_Hinault",
+  "views": 101145,
+  "status": "ok"
+ },
+ {
+  "year": "1983",
+  "rider": "Laurent Fignon",
+  "country": "France",
+  "article": "Laurent_Fignon",
+  "views": 48707,
+  "status": "ok"
+ },
+ {
+  "year": "1984",
+  "rider": "Laurent Fignon",
+  "country": "France",
+  "article": "Laurent_Fignon",
+  "views": 48707,
+  "status": "ok"
+ },
+ {
+  "year": "1985",
+  "rider": "Bernard Hinault",
+  "country": "France",
+  "article": "Bernard_Hinault",
+  "views": 101145,
+  "status": "ok"
+ },
+ {
+  "year": "1986",
+  "rider": "Greg LeMond",
+  "country": "United States",
+  "article": "Greg_LeMond",
+  "views": 162435,
+  "status": "ok"
+ },
+ {
+  "year": "1987",
+  "rider": "Stephen Roche",
+  "country": "Ireland",
+  "article": "Stephen_Roche",
+  "views": 54952,
+  "status": "ok"
+ },
+ {
+  "year": "1988",
+  "rider": "Pedro Delgado",
+  "country": "Spain",
+  "article": "Pedro_Delgado",
+  "views": 15585,
+  "status": "ok"
+ },
+ {
+  "year": "1989",
+  "rider": "Greg LeMond",
+  "country": "United States",
+  "article": "Greg_LeMond",
+  "views": 162435,
+  "status": "ok"
+ },
+ {
+  "year": "1990",
+  "rider": "Greg LeMond",
+  "country": "United States",
+  "article": "Greg_LeMond",
+  "views": 162435,
+  "status": "ok"
+ },
+ {
+  "year": "1991",
+  "rider": "Miguel Indur\u00e1in",
+  "country": "Spain",
+  "article": "Miguel_Indur\u00e1in",
+  "views": 101616,
+  "status": "ok"
+ },
+ {
+  "year": "1992",
+  "rider": "Miguel Indur\u00e1in",
+  "country": "Spain",
+  "article": "Miguel_Indur\u00e1in",
+  "views": 101616,
+  "status": "ok"
+ },
+ {
+  "year": "1993",
+  "rider": "Miguel Indur\u00e1in",
+  "country": "Spain",
+  "article": "Miguel_Indur\u00e1in",
+  "views": 101616,
+  "status": "ok"
+ },
+ {
+  "year": "1994",
+  "rider": "Miguel Indur\u00e1in",
+  "country": "Spain",
+  "article": "Miguel_Indur\u00e1in",
+  "views": 101616,
+  "status": "ok"
+ },
+ {
+  "year": "1995",
+  "rider": "Miguel Indur\u00e1in",
+  "country": "Spain",
+  "article": "Miguel_Indur\u00e1in",
+  "views": 101616,
+  "status": "ok"
+ },
+ {
+  "year": "1996",
+  "rider": "Bjarne Riis",
+  "country": "Denmark",
+  "article": "Bjarne_Riis",
+  "views": 38590,
+  "status": "ok"
+ },
+ {
+  "year": "1997",
+  "rider": "Jan Ullrich",
+  "country": "Germany",
+  "article": "Jan_Ullrich",
+  "views": 106448,
+  "status": "ok"
+ },
+ {
+  "year": "1998",
+  "rider": "Marco Pantani",
+  "country": "Italy",
+  "article": "Marco_Pantani",
+  "views": 99306,
+  "status": "ok"
+ },
+ {
+  "year": "2006",
+  "rider": "\u00d3scar Pereiro",
+  "country": "Spain",
+  "article": "\u00d3scar_Pereiro",
+  "views": 20215,
+  "status": "ok"
+ },
+ {
+  "year": "2007",
+  "rider": "Alberto Contador",
+  "country": "Spain",
+  "article": "Alberto_Contador",
+  "views": 100183,
+  "status": "ok"
+ },
+ {
+  "year": "2008",
+  "rider": "Carlos Sastre",
+  "country": "Spain",
+  "article": "Carlos_Sastre",
+  "views": 19763,
+  "status": "ok"
+ },
+ {
+  "year": "2009",
+  "rider": "Alberto Contador",
+  "country": "Spain",
+  "article": "Alberto_Contador",
+  "views": 100183,
+  "status": "ok"
+ },
+ {
+  "year": "2010",
+  "rider": "Andy Schleck",
+  "country": "Luxembourg",
+  "article": "Andy_Schleck",
+  "views": 47115,
+  "status": "ok"
+ },
+ {
+  "year": "2011",
+  "rider": "Cadel Evans",
+  "country": "Australia",
+  "article": "Cadel_Evans",
+  "views": 67555,
+  "status": "ok"
+ },
+ {
+  "year": "2012",
+  "rider": "Bradley Wiggins",
+  "country": "Great Britain",
+  "article": "Bradley_Wiggins",
+  "views": 261710,
+  "status": "ok"
+ },
+ {
+  "year": "2013",
+  "rider": "Chris Froome",
+  "country": "Great Britain",
+  "article": "Chris_Froome",
+  "views": 269655,
+  "status": "ok"
+ },
+ {
+  "year": "2014",
+  "rider": "Vincenzo Nibali",
+  "country": "Italy",
+  "article": "Vincenzo_Nibali",
+  "views": 48585,
+  "status": "ok"
+ },
+ {
+  "year": "2015",
+  "rider": "Chris Froome",
+  "country": "Great Britain",
+  "article": "Chris_Froome",
+  "views": 269655,
+  "status": "ok"
+ },
+ {
+  "year": "2016",
+  "rider": "Chris Froome",
+  "country": "Great Britain",
+  "article": "Chris_Froome",
+  "views": 269655,
+  "status": "ok"
+ },
+ {
+  "year": "2017",
+  "rider": "Chris Froome",
+  "country": "Great Britain",
+  "article": "Chris_Froome",
+  "views": 269655,
+  "status": "ok"
+ },
+ {
+  "year": "2018",
+  "rider": "Geraint Thomas",
+  "country": "Great Britain",
+  "article": "Geraint_Thomas",
+  "views": 180076,
+  "status": "ok"
+ },
+ {
+  "year": "2019",
+  "rider": "Egan Bernal",
+  "country": "Colombia",
+  "article": "Egan_Bernal",
+  "views": 114996,
+  "status": "ok"
+ },
+ {
+  "year": "2020",
+  "rider": "Tadej Poga\u010dar",
+  "country": "Slovenia",
+  "article": "Tadej_Poga\u010dar",
+  "views": 1262694,
+  "status": "ok"
+ },
+ {
+  "year": "2021",
+  "rider": "Tadej Poga\u010dar",
+  "country": "Slovenia",
+  "article": "Tadej_Poga\u010dar",
+  "views": 1262694,
+  "status": "ok"
+ },
+ {
+  "year": "2022",
+  "rider": "Jonas Vingegaard",
+  "country": "Denmark",
+  "article": "Jonas_Vingegaard",
+  "views": 466843,
+  "status": "ok"
+ },
+ {
+  "year": "2023",
+  "rider": "Jonas Vingegaard",
+  "country": "Denmark",
+  "article": "Jonas_Vingegaard",
+  "views": 466843,
+  "status": "ok"
+ },
+ {
+  "year": "2024",
+  "rider": "Tadej Poga\u010dar",
+  "country": "Slovenia",
+  "article": "Tadej_Poga\u010dar",
+  "views": 1262694,
+  "status": "ok"
+ },
+ {
+  "year": "2025",
+  "rider": "Tadej Poga\u010dar",
+  "country": "Slovenia",
+  "article": "Tadej_Poga\u010dar",
+  "views": 1262694,
+  "status": "ok"
+ },
+ {
+  "year": "2026",
+  "rider": "Tadej Poga\u010dar",
+  "country": "Slovenia",
+  "article": "Tadej_Poga\u010dar",
+  "views": 1262694,
+  "status": "ok"
+ }
+]

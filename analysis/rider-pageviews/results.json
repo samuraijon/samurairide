@@ -1,0 +1,123 @@
+{
+  "chart": "CH-083",
+  "title": "Which Tour winner is read most?",
+  "page": "/charts/rider-pageviews/",
+  "datasets": [
+    "DT-105"
+  ],
+  "sources": [
+    "SRC-026"
+  ],
+  "licence": "CC0 1.0",
+  "n": 57,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "English Wikipedia all-access user pageviews, 2025, one row per unique Tour de France winner",
+  "editorial_data": "no",
+  "headline": {
+    "label": "charted units",
+    "value": 57,
+    "column": null,
+    "agg": "n",
+    "formatted": "57"
+  },
+  "figures": {
+    "n": {
+      "value": 57,
+      "formatted": "57",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 57,
+      "formatted": "57",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 57,
+      "formatted": "57",
+      "label": "table rows"
+    },
+    "wins_sum": {
+      "value": 98.0,
+      "formatted": "98",
+      "label": "sum of wins"
+    },
+    "wins_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of wins"
+    },
+    "wins_max": {
+      "value": 5.0,
+      "formatted": "5",
+      "label": "max of wins"
+    },
+    "wins_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of wins"
+    },
+    "views_2025_sum": {
+      "value": 4241351.0,
+      "formatted": "4,241,351",
+      "label": "sum of views_2025"
+    },
+    "views_2025_min": {
+      "value": 1296.0,
+      "formatted": "1,296",
+      "label": "min of views_2025"
+    },
+    "views_2025_max": {
+      "value": 1262694.0,
+      "formatted": "1,262,694",
+      "label": "max of views_2025"
+    },
+    "views_2025_median": {
+      "value": 12434.0,
+      "formatted": "12,434",
+      "label": "median of views_2025"
+    },
+    "coverage_winners": {
+      "value": 57,
+      "formatted": "57",
+      "label": "winners"
+    },
+    "coverage_year": {
+      "value": 2025,
+      "formatted": "2,025",
+      "label": "year"
+    }
+  },
+  "small_n": true,
+  "small_n_note": "57 unique Tour winners; 2025 pageviews.",
+  "table": {
+    "path": "data/derived/pageviews-tour-winners.csv",
+    "rows": 57,
+    "sha256": "3bd6ebbf8100b973e521ba7fa793d6dd70bf28d9f3b9dc377f129b3255565781",
+    "recipe": "scripts/pageviews_tour_winners.py",
+    "inputs": [
+      {
+        "id": "SRC-026",
+        "path": "data/derived/pageviews-tour-winners.raw.json"
+      }
+    ],
+    "recorded_sha256": "3bd6ebbf8100b973e521ba7fa793d6dd70bf28d9f3b9dc377f129b3255565781",
+    "hash_matches": true
+  },
+  "statistics": {
+    "wins": {
+      "sum": 98.0,
+      "min": 1.0,
+      "max": 5.0,
+      "median": 1.0
+    },
+    "views_2025": {
+      "sum": 4241351.0,
+      "min": 1296.0,
+      "max": 1262694.0,
+      "median": 12434.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

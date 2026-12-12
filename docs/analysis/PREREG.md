@@ -9,7 +9,7 @@ The plan's Phase 4 asks for analysis with a pre-registration, matched models and
 uncertainty. The order matters: a hypothesis written after the result is a description, not a test.
 This file freezes the fields before the data is read for that test.
 
-It does not retroactively bless work done before it. The 80 published charts and 25 studies are
+It does not retroactively bless work done before it. The 85 published charts and 25 studies are
 **retrospective**: they carry a method, an n, a source, a licence and limits, and the modelled ones
 carry an uncertainty measure, but they were not pre-registered. They are not relabelled here.
 

@@ -1,0 +1,144 @@
+{
+  "chart": "CH-085",
+  "title": "Do women's teams get fewer kit suppliers?",
+  "page": "/charts/women-suppliers/",
+  "datasets": [
+    "DT-107"
+  ],
+  "sources": [
+    "SRC-021"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 2,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Distinct kit suppliers and teams in the men's and women's WorldTeam tiers; one supplier per team in the source",
+  "editorial_data": "no",
+  "headline": {
+    "label": "charted units",
+    "value": 2,
+    "column": null,
+    "agg": "n",
+    "formatted": "2"
+  },
+  "figures": {
+    "n": {
+      "value": 2,
+      "formatted": "2",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 2,
+      "formatted": "2",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 2,
+      "formatted": "2",
+      "label": "table rows"
+    },
+    "teams_sum": {
+      "value": 32.0,
+      "formatted": "32",
+      "label": "sum of teams"
+    },
+    "teams_min": {
+      "value": 14.0,
+      "formatted": "14",
+      "label": "min of teams"
+    },
+    "teams_max": {
+      "value": 18.0,
+      "formatted": "18",
+      "label": "max of teams"
+    },
+    "teams_median": {
+      "value": 16.0,
+      "formatted": "16",
+      "label": "median of teams"
+    },
+    "suppliers_sum": {
+      "value": 29.0,
+      "formatted": "29",
+      "label": "sum of suppliers"
+    },
+    "suppliers_min": {
+      "value": 13.0,
+      "formatted": "13",
+      "label": "min of suppliers"
+    },
+    "suppliers_max": {
+      "value": 16.0,
+      "formatted": "16",
+      "label": "max of suppliers"
+    },
+    "suppliers_median": {
+      "value": 14.5,
+      "formatted": "14.5",
+      "label": "median of suppliers"
+    },
+    "teams_per_supplier_sum": {
+      "value": 2.2,
+      "formatted": "2.2",
+      "label": "sum of teams_per_supplier"
+    },
+    "teams_per_supplier_min": {
+      "value": 1.08,
+      "formatted": "1.08",
+      "label": "min of teams_per_supplier"
+    },
+    "teams_per_supplier_max": {
+      "value": 1.12,
+      "formatted": "1.12",
+      "label": "max of teams_per_supplier"
+    },
+    "teams_per_supplier_median": {
+      "value": 1.1,
+      "formatted": "1.1",
+      "label": "median of teams_per_supplier"
+    },
+    "coverage_tiers": {
+      "value": 2,
+      "formatted": "2",
+      "label": "tiers"
+    }
+  },
+  "small_n": true,
+  "small_n_note": "Two tiers; one kit supplier per team in the source.",
+  "table": {
+    "path": "data/derived/kit-supplier-tiers.csv",
+    "rows": 2,
+    "sha256": "d21e42ae9b9c3224806564307f3cb92632b8f6190e93b3e57d28bb7e328e1228",
+    "recipe": "scripts/kit_supplier_tiers.py",
+    "inputs": [
+      {
+        "id": "SRC-021",
+        "path": "data/derived/kit-team-suppliers.csv"
+      }
+    ],
+    "recorded_sha256": "d21e42ae9b9c3224806564307f3cb92632b8f6190e93b3e57d28bb7e328e1228",
+    "hash_matches": true
+  },
+  "statistics": {
+    "teams": {
+      "sum": 32.0,
+      "min": 14.0,
+      "max": 18.0,
+      "median": 16.0
+    },
+    "suppliers": {
+      "sum": 29.0,
+      "min": 13.0,
+      "max": 16.0,
+      "median": 14.5
+    },
+    "teams_per_supplier": {
+      "sum": 2.2,
+      "min": 1.08,
+      "max": 1.12,
+      "median": 1.1
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

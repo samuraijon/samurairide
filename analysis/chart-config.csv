@@ -79,3 +79,8 @@ CH-077,data/derived/bike-trade.csv,rows,,,,Small sample: 37 Comtrade reporters f
 CH-078,data/derived/bike-industry-2023.csv,rows,,,,Small sample: 10 countries with 2023 data plus the EU27 total; the EU27 total includes countries not shown.,
 CH-079,data/derived/bike-gears.csv,rows,,,,Small sample: six categories; each median needs at least 30 models.,
 CH-080,data/derived/bike-ebike-value.csv,rows,,,,Small sample: twelve category/type groups; each needs at least 30 model-years.,
+CH-081,data/derived/ngram-gravel-tour.csv,rows,,,,Two terms over 120 years; the gravel bike series is sparse before 2010.,
+CH-082,data/derived/wikipedia-cyclists-by-language.csv,rows,,,,"25 Wikipedia language editions; counts are cyclist biographies, not all cycling articles.",
+CH-083,data/derived/pageviews-tour-winners.csv,rows,,,,57 unique Tour winners; 2025 pageviews.,
+CH-084,data/derived/rider-gender-share.csv,rows,,,,"11 seasons; ranked riders, not federation registrations.",
+CH-085,data/derived/kit-supplier-tiers.csv,rows,,,,Two tiers; one kit supplier per team in the source.,

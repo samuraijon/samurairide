@@ -1,0 +1,191 @@
+{
+  "chart": "CH-084",
+  "title": "What share of new ranked riders are women?",
+  "page": "/charts/women-peloton/",
+  "datasets": [
+    "DT-106"
+  ],
+  "sources": [
+    "SRC-012"
+  ],
+  "licence": "CC BY 4.0 (inherited)",
+  "n": 11,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Share of riders entering the UCI ranked road table for the first time who are women, 2010-2020",
+  "editorial_data": "no",
+  "headline": {
+    "label": "charted units",
+    "value": 11,
+    "column": null,
+    "agg": "n",
+    "formatted": "11"
+  },
+  "figures": {
+    "n": {
+      "value": 11,
+      "formatted": "11",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 11,
+      "formatted": "11",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 11,
+      "formatted": "11",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 22165.0,
+      "formatted": "22,165",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2010.0,
+      "formatted": "2,010",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2015.0,
+      "formatted": "2,015",
+      "label": "median of year"
+    },
+    "men_sum": {
+      "value": 42626.0,
+      "formatted": "42,626",
+      "label": "sum of men"
+    },
+    "men_min": {
+      "value": 1935.0,
+      "formatted": "1,935",
+      "label": "min of men"
+    },
+    "men_max": {
+      "value": 10370.0,
+      "formatted": "10,370",
+      "label": "max of men"
+    },
+    "men_median": {
+      "value": 3433.0,
+      "formatted": "3,433",
+      "label": "median of men"
+    },
+    "women_sum": {
+      "value": 9235.0,
+      "formatted": "9,235",
+      "label": "sum of women"
+    },
+    "women_min": {
+      "value": 396.0,
+      "formatted": "396",
+      "label": "min of women"
+    },
+    "women_max": {
+      "value": 1278.0,
+      "formatted": "1,278",
+      "label": "max of women"
+    },
+    "women_median": {
+      "value": 715.0,
+      "formatted": "715",
+      "label": "median of women"
+    },
+    "total_sum": {
+      "value": 51861.0,
+      "formatted": "51,861",
+      "label": "sum of total"
+    },
+    "total_min": {
+      "value": 2650.0,
+      "formatted": "2,650",
+      "label": "min of total"
+    },
+    "total_max": {
+      "value": 11496.0,
+      "formatted": "11,496",
+      "label": "max of total"
+    },
+    "total_median": {
+      "value": 4172.0,
+      "formatted": "4,172",
+      "label": "median of total"
+    },
+    "women_pct_sum": {
+      "value": 208.0,
+      "formatted": "208",
+      "label": "sum of women_pct"
+    },
+    "women_pct_min": {
+      "value": 9.79,
+      "formatted": "9.79",
+      "label": "min of women_pct"
+    },
+    "women_pct_max": {
+      "value": 27.13,
+      "formatted": "27.13",
+      "label": "max of women_pct"
+    },
+    "women_pct_median": {
+      "value": 19.65,
+      "formatted": "19.65",
+      "label": "median of women_pct"
+    }
+  },
+  "small_n": true,
+  "small_n_note": "11 seasons; ranked riders, not federation registrations.",
+  "table": {
+    "path": "data/derived/rider-gender-share.csv",
+    "rows": 11,
+    "sha256": "68d62acc7dde07bf6ba619df510705ae574cf43de5ea47edf9032a8e8f0f60e9",
+    "recipe": "scripts/rider_gender_share.py",
+    "inputs": [
+      {
+        "id": "DT-011",
+        "path": "data/derived/rider-careers.csv"
+      }
+    ],
+    "recorded_sha256": "68d62acc7dde07bf6ba619df510705ae574cf43de5ea47edf9032a8e8f0f60e9",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 22165.0,
+      "min": 2010.0,
+      "max": 2020.0,
+      "median": 2015.0
+    },
+    "men": {
+      "sum": 42626.0,
+      "min": 1935.0,
+      "max": 10370.0,
+      "median": 3433.0
+    },
+    "women": {
+      "sum": 9235.0,
+      "min": 396.0,
+      "max": 1278.0,
+      "median": 715.0
+    },
+    "total": {
+      "sum": 51861.0,
+      "min": 2650.0,
+      "max": 11496.0,
+      "median": 4172.0
+    },
+    "women_pct": {
+      "sum": 208.0,
+      "min": 9.79,
+      "max": 27.13,
+      "median": 19.65
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

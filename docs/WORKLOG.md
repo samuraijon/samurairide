@@ -1,5 +1,24 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-12 — every remaining key-number row
+
+- **C4/C8 built as CH-081.** A frozen Ngram fetch for “gravel bike” and “Tour de France”, English
+  2019 corpus. Gravel appears after 2010; the Tour is present across 1900–2019. Two panels, two
+  scales. `DT-103`, `SRC-033`.
+- **C5 built as CH-082.** A Wikidata query counts cyclist biographies by Wikipedia language.
+  English leads with 18,315; 25 editions are held. `DT-104`, `SRC-044`.
+- **C6 built as CH-083.** 2025 English Wikipedia pageviews for the 57 unique Tour winners;
+  Pogačar leads with 1,262,694. `DT-105`, `SRC-026`.
+- **R8 built as CH-084.** First-season women as a share of new ranked road riders, 2010–2020:
+  9.79% to a 27.13% peak. `DT-106`, `SRC-012`.
+- **K8 built as CH-085.** Women’s WorldTeams use 13 suppliers for 14 teams; men’s teams use 16
+  for 18. They do not get fewer kit suppliers. `DT-107`, `SRC-021`.
+- **K3, P8 and N7 closed as exclusions.** K3: 4 of 24 exact and 7 of 24 Jaccard token matches (`scripts/k3_match.py`). P8:
+  Overpass returned HTTP 502 on the way-tag query. N7: the official UCI class prize PDF has no
+  route distance. Evidence: [`docs/analysis/exclusions.md`](analysis/exclusions.md).
+
+## Earlier completions
+
 > Last updated 2026-12-12. The repo-actionable plan is complete. This is the closed worklog;
 > owner/external limits are in `qms/records/limitations.csv`. `docs/restoration/STATUS.md` stays the
 > formal R0–R5 board.
@@ -194,11 +213,10 @@
    what to build next, `docs/plans/key-numbers-questions.md` — 8 questions per branch, each with the
    number that answers it and a status (`CH-xxx`, *held*, *needs*). Every held row is now built:
    **S7–S9** (CH-049–051), **R4/R6/R7** (CH-052–054), **K4** (CH-057), **E7/E8** (CH-055–056),
-   **C7** (CH-076), **N6** (CH-077), **N8** (CH-078), **M7** (CH-079) and **M8** (CH-080).
-   **K3** is blocked: deal length against a winning record needs a per-season team-id crosswalk the
-   corpus does not carry; see `docs/analysis/k3-decision.md`. The remaining *needs* rows each need a
-   new source: K8/R8 a women’s team table, P8 OSM highway tags, C4/C8 a frozen Ngram fetch, C5 a
-   Wikimedia API count, C6 rider pageviews and N7 race schedules and prize tables.
+   **C7** (CH-076), **N6** (CH-077), **N8** (CH-078), **M7** (CH-079), **M8** (CH-080),
+   **C4/C8** (CH-081), **C5** (CH-082), **C6** (CH-083), **R8** (CH-084) and **K8** (CH-085).
+   Three rows are closed as exclusions with the fetch evidence: **K3** (4/24 exact matches),
+   **P8** (Overpass HTTP 502) and **N7** (no class-wide distance table). The table has no open row.
 1. **Raw-data mirror (`GR-014`).** The 457 MB and 727 MB deposits still live only in the
    worktree. Mirror them outside it before anything else; this is the cause of `NC-004`.
 2. **Sportives and gran fondo.** Done to rev 41: `/sportives/` and `/gran-fondo/` are built from

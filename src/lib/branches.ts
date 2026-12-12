@@ -197,6 +197,7 @@ export const branches: Branch[] = [
       { id: 'CH-020', title: 'How often do sponsors join and leave?', href: '/charts/sponsor-churn/' },
       { id: 'CH-025', title: 'The kit atlas: 168 teams, 206 kits', href: '/charts/kit-atlas/' },
       { id: 'CH-057', title: 'Where the peloton gets its kit', href: '/charts/kit-supplier-country/' },
+      { id: 'CH-085', title: 'Do women’s teams get fewer kit suppliers?', href: '/charts/women-suppliers/' },
     ],
     pages: [],
     gaps: [
@@ -257,6 +258,8 @@ export const branches: Branch[] = [
       { id: 'CH-053', title: 'Is the peloton getting older?', href: '/charts/peloton-age/' },
       { id: 'CH-054', title: 'Does an early win predict a long career?', href: '/charts/early-win/' },
       { id: 'CH-058', title: 'How many road riders each country has', href: '/charts/riders-per-million/' },
+      { id: 'CH-083', title: 'Which Tour winner is read most?', href: '/charts/rider-pageviews/' },
+      { id: 'CH-084', title: 'What share of new ranked riders are women?', href: '/charts/women-peloton/' },
     ],
     pages: [],
     gaps: [
@@ -611,6 +614,8 @@ export const branches: Branch[] = [
       { id: 'CH-031', title: 'What cycling pages people read, and when', href: '/charts/pageviews/' },
       { id: 'CH-040', title: 'When English switched to bike', href: '/charts/word-history/' },
       { id: 'CH-076', title: 'How long is a cycling article?', href: '/charts/article-length/' },
+      { id: 'CH-081', title: 'When did gravel and the Tour enter printed English?', href: '/charts/gravel-tour/' },
+      { id: 'CH-082', title: 'Which language writes most about cyclists?', href: '/charts/cycling-languages/' },
     ],
     pages: [],
     gaps: [

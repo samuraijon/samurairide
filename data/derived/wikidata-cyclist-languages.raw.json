@@ -1,0 +1,287 @@
+{
+ "head": {
+  "vars": [
+   "lang",
+   "count"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "lang": {
+     "type": "literal",
+     "value": "en.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "18315"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "fr.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "17751"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "de.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "16435"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "arz.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "12365"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "nl.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10423"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "es.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "8810"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "ca.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "8261"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "pt.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "7865"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "it.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "7269"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "fa.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "6558"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "ar.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "5578"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "pl.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "5005"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "no.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "3855"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "ru.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "3461"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "eu.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2688"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "sv.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2572"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "da.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "2397"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "ja.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1801"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "zh.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1448"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "fi.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1282"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "uk.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1210"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "sw.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "1085"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "cs.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "985"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "mk.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "834"
+    }
+   },
+   {
+    "lang": {
+     "type": "literal",
+     "value": "ast.wikipedia.org/"
+    },
+    "count": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "817"
+    }
+   }
+  ]
+ }
+}

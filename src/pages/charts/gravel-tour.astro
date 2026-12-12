@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/ngram-gravel-tour.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '', row: string[] = [], quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw);
+const gravel = all.filter((r) => r.term === 'gravel bike').map((r) => ({ year: Number(r.year), value: Number(r.per_million) }));
+const tour = all.filter((r) => r.term === 'Tour de France').map((r) => ({ year: Number(r.year), value: Number(r.per_million) }));
+const gravelPeak = gravel.reduce((a, b) => (b.value > a.value ? b : a));
+const tourPeak = tour.reduce((a, b) => (b.value > a.value ? b : a));
+const gravelPre = gravel.filter((p) => p.year < 2010);
+const gravelPrePeak = gravelPre.reduce((a, b) => (b.value > a.value ? b : a));
+const gravelFirst = gravel.find((p) => p.value > 0)!;
+
+import res from '../../../analysis/gravel-tour/results.json';
+const F = res.figures;
+
+const W = 980, H = 330, left = 68, right = 28, top = 30, bottom = 56;
+const plotW = W - left - right, plotH = H - top - bottom;
+const x = (year: number) => left + ((year - 1900) / 119) * plotW;
+const yA = (v: number) => top + plotH - (v / 0.002) * plotH;
+const yB = (v: number) => top + plotH - (v / 0.5) * plotH;
+const line = (pts: { year: number; value: number }[], y: (v: number) => number) =>
+  pts.map((p) => `${x(p.year).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ');
+const years = [1900, 1950, 2000, 2019];
+const values = [
+  { label: 'Gravel bike peak', value: `${gravelPeak.value.toFixed(4)} per million (${gravelPeak.year})` },
+  { label: 'Tour de France peak', value: `${F.per_million_max.formatted} per million (${tourPeak.year})` },
+  { label: 'First year seen', value: `${gravelFirst.year} · ${gravelFirst.value.toFixed(6)} per million` },
+  { label: 'Pre-2010 peak', value: `${gravelPrePeak.value.toFixed(6)} per million (${gravelPrePeak.year})` },
+  { label: 'Tour de France since 1900', value: 'present in every decade' },
+];
+---
+
+<Base title="When did gravel and the Tour enter printed English?" description="Two Google Books Ngram series: gravel bike and Tour de France, 1900–2019, English 2019 corpus.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-081 · Culture &amp; history</p>
+      <h1>Gravel barely registers before 2010, then spikes. The Tour was already there in 1900.</h1>
+      <p class="lede">
+        “Gravel bike” first appears in {gravelFirst.year}, peaks before 2010 at
+        {gravelPrePeak.value.toFixed(6)} per million, then rises to
+        {gravelPeak.value.toFixed(4)} per million in {gravelPeak.year}. “Tour de France” peaks at
+        {F.per_million_max.formatted} per million in {tourPeak.year} and is present across the whole
+        corpus. The two panels use different vertical scales.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-081" data-dt="DT-103" data-source-id="SRC-033"
+      data-licence="CC BY 3.0 Unported" data-n={all.length}
+      kicker="2 terms · 120 years · English 2019 corpus"
+      title="Two words in printed English, 1900–2019"
+      source="Google Books Ngram Viewer, English 2019 corpus, case-insensitive, smoothing 0"
+      sourceUrl="https://books.google.com/ngrams/"
+      licence="CC BY 3.0 Unported"
+      n={all.length}
+      method="One request for both terms, English 2019 corpus, 1900–2019, case-insensitive, smoothing 0. The value is appearances per million words. The top panel is gravel bike, 0–0.002; the bottom panel is Tour de France, 0–0.5. The table is data/derived/ngram-gravel-tour.csv."
+      dataDate=" "
+      caveat={`<b>The two panels do not share a scale.</b> “Gravel bike” is a phrase, not the single word “gravel”; the single word is older and not specific to cycling. The corpus is printed books only, and its composition changes across 120 years. A zero can mean the phrase was not printed enough to register, not that nobody used it.`}
+      values={values}
+    >
+      <svg class="chart-svg" viewBox={`0 0 ${W} ${H * 2 + 24}`} role="img" aria-label="Two line panels: gravel bike peaks in 2017 at a very low share; Tour de France peaks in 2011 at a much higher share.">
+        <text class="axis-title" x={left} y={18}>gravel bike · per million words</text>
+        {years.map((yr) => <text class="annotation-muted" x={x(yr)} y={H - 30} text-anchor="middle">{yr}</text>)}
+        {[0, 0.001, 0.002].map((t) => (
+          <g><line class="grid" x1={left} x2={left + plotW} y1={yA(t)} y2={yA(t)} /><text class="annotation-muted" x={left - 8} y={yA(t) + 4} text-anchor="end">{t}</text></g>
+        ))}
+        <polyline fill="none" stroke="var(--accent)" stroke-width="2" points={line(gravel, yA)} />
+        <circle cx={x(gravelPeak.year)} cy={yA(gravelPeak.value)} r="3" fill="var(--accent)" />
+
+        <g transform={`translate(0 ${H + 24})`}>
+          <text class="axis-title" x={left} y={18}>Tour de France · per million words</text>
+          {years.map((yr) => <text class="annotation-muted" x={x(yr)} y={H - 30} text-anchor="middle">{yr}</text>)}
+          {[0, 0.25, 0.5].map((t) => (
+            <g><line class="grid" x1={left} x2={left + plotW} y1={yB(t)} y2={yB(t)} /><text class="annotation-muted" x={left - 8} y={yB(t) + 4} text-anchor="end">{t}</text></g>
+          ))}
+          <polyline fill="none" stroke="var(--accent)" stroke-width="2" points={line(tour, yB)} />
+          <circle cx={x(tourPeak.year)} cy={yB(tourPeak.value)} r="3" fill="var(--accent)" />
+        </g>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why"><div class="wrap why-grid"><div><p class="eyebrow">Why</p><h2>A phrase can have a birthday.</h2></div><div class="prose">
+    <h3>Gravel arrives late</h3><p>“Gravel bike” is not a Victorian term. It stays near the register threshold until 2010, then rises with the modern gravel category. The line says when the phrase entered printed books, not when people first rode on gravel.</p>
+    <h3>The Tour is a long series</h3><p>“Tour de France” is present from 1900 and peaks in 2011. The race began in 1903, so the early years are about the idea and the coverage around it, not only the race name.</p>
+    <h3>What the corpus cannot say</h3><p>It cannot say who used a word, or whether a book was about cycling. It counts printed books that Google scanned, and a small phrase can fall below the register threshold.</p>
+  </div></div></section>
+
+  <div class="wrap"><div class="next"><span class="label">Next chart</span><a href="/charts/word-history/">When English switched to bike →</a></div></div>
+  <RelatedCharts id="CH-081" />
+</Base>

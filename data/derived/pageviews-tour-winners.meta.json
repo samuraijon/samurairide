@@ -1,0 +1,23 @@
+{
+  "id": "DT-105",
+  "path": "data/derived/pageviews-tour-winners.csv",
+  "recipe": "scripts/pageviews_tour_winners.py",
+  "inputs": [
+    {
+      "id": "SRC-026",
+      "path": "data/derived/pageviews-tour-winners.raw.json"
+    }
+  ],
+  "output_sha256": "3bd6ebbf8100b973e521ba7fa793d6dd70bf28d9f3b9dc377f129b3255565781",
+  "rows": 57,
+  "coverage": {
+    "winners": 57,
+    "year": 2025
+  },
+  "licence": "CC0 1.0",
+  "rules": [
+    "one row per unique Tour de France winner",
+    "views are en.wikipedia all-access user views, 2025-01-01 to 2025-12-31",
+    "a winner with several titles keeps the same page total and a win count"
+  ]
+}

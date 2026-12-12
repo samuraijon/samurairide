@@ -1,0 +1,23 @@
+{
+  "id": "DT-103",
+  "path": "data/derived/ngram-gravel-tour.csv",
+  "recipe": "scripts/ngram_gravel_tour.py",
+  "inputs": [
+    {
+      "id": "SRC-033",
+      "path": "data/derived/ngram-gravel-tour.raw.json"
+    }
+  ],
+  "output_sha256": "db3871757330379d4a8fe4ca0e07bbb5d208a5f3f07c2f7bed543ae2da2be89a",
+  "rows": 240,
+  "coverage": {
+    "terms": 2,
+    "years": 120
+  },
+  "licence": "CC BY 3.0 Unported",
+  "rules": [
+    "English 2019 corpus, case-insensitive, smoothing 0",
+    "only the (All) case sum is used",
+    "value is appearances per million words, not a count"
+  ]
+}

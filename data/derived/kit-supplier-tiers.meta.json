@@ -1,0 +1,22 @@
+{
+  "id": "DT-107",
+  "path": "data/derived/kit-supplier-tiers.csv",
+  "recipe": "scripts/kit_supplier_tiers.py",
+  "inputs": [
+    {
+      "id": "SRC-021",
+      "path": "data/derived/kit-team-suppliers.csv"
+    }
+  ],
+  "output_sha256": "d21e42ae9b9c3224806564307f3cb92632b8f6190e93b3e57d28bb7e328e1228",
+  "rows": 2,
+  "coverage": {
+    "tiers": 2
+  },
+  "licence": "CC BY-SA 4.0",
+  "rules": [
+    "one kit supplier per team in the source table",
+    "only the men's and women's WorldTeam tiers",
+    "teams per supplier is teams divided by distinct suppliers"
+  ]
+}

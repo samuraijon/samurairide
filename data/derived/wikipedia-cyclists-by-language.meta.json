@@ -1,0 +1,22 @@
+{
+  "id": "DT-104",
+  "path": "data/derived/wikipedia-cyclists-by-language.csv",
+  "recipe": "scripts/wikidata_cyclist_languages.py",
+  "inputs": [
+    {
+      "id": "SRC-044",
+      "path": "data/derived/wikidata-cyclist-languages.raw.json"
+    }
+  ],
+  "output_sha256": "3bd4f629c305092f78e9472b5b78ce58601ef3ca14dd2134fafb946366bd4e9d",
+  "rows": 25,
+  "coverage": {
+    "languages": 25
+  },
+  "licence": "CC0 1.0",
+  "rules": [
+    "counts Wikipedia articles about people with occupation cyclist (Q2309784)",
+    "one article per item and language",
+    "not a count of all cycling articles"
+  ]
+}

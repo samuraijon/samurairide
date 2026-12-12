@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/wikipedia-cyclists-by-language.csv?raw';
+function parseCsv(text: string): Record<string,string>[] { const rows:string[][]=[]; let f='',r:string[]=[],q=false; for(let i=0;i<text.length;i++){const c=text[i]; if(q){if(c==='"'&&text[i+1]==='"'){f+='"';i++;}else if(c==='"')q=false;else f+=c;}else if(c==='"')q=true;else if(c===','){r.push(f);f='';}else if(c==='\n'){r.push(f.replace(/\r$/,''));rows.push(r);r=[];f='';}else f+=c;} if(f.length||r.length){r.push(f);rows.push(r);} const h=rows.shift()??[]; return rows.filter(x=>x.length===h.length).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]]))); }
+const all=parseCsv(raw).map(r=>({lang:r.lang,articles:Number(r.articles)})).sort((a,b)=>b.articles-a.articles);
+const leaders=all.slice(0,12);
+const names:Record<string,string>={en:'English',fr:'French',de:'German',arz:'Egyptian Arabic',nl:'Dutch',es:'Spanish',ca:'Catalan',pt:'Portuguese',it:'Italian',fa:'Persian',ar:'Arabic',pl:'Polish',no:'Norwegian',ru:'Russian',eu:'Basque',sv:'Swedish',da:'Danish',ja:'Japanese',zh:'Chinese'};
+const W=980,H=560,left=150,right=60,top=50,rowH=38,barH=22,plotW=W-left-right,maxX=19000;
+const x=(v:number)=>left+(v/maxX)*plotW, y=(i:number)=>top+i*rowH;
+const ticks=[0,5000,10000,15000];
+import res from '../../../analysis/cycling-languages/results.json'; const F=res.figures;
+const values=[{label:'Language editions',value:F.n.formatted},{label:'Most articles',value:`English · ${F.articles_max.formatted}`},{label:'Median edition',value:F.articles_median.formatted},{label:'Fewest articles',value:F.articles_min.formatted}];
+---
+<Base title="Which language writes most about cyclists?" description="Wikipedia articles about cyclists by language edition, Wikidata Query Service, 2026-12-12.">
+  <div class="wrap"><header class="page-head"><p class="eyebrow">Chart CH-082 · Culture &amp; history</p><h1>English has the most cyclist biographies, but France is close.</h1><p class="lede">English leads, with French and German close behind. The count is articles about people whose Wikidata occupation is cyclist, not every article about cycling. The top 12 editions are drawn; {F.n.formatted} have at least one such article.</p></header></div>
+  <div class="wrap"><ChartFrame data-chart="CH-082" data-dt="DT-104" data-source-id="SRC-044" data-licence="CC0 1.0" data-n={F.n.value} kicker={`${F.n.formatted} language editions · top 12 drawn`} title="Wikipedia articles about cyclists, by language" source="Wikidata Query Service, occupation cyclist (Q2309784), 2026-12-12" sourceUrl="https://query.wikidata.org/" licence="CC0 1.0" n={F.n.value} method="One query counts distinct Wikidata items with occupation cyclist that have a sitelink in each Wikipedia language edition. The chart draws the 12 largest editions; the table has {F.n.formatted}." dataDate=" " caveat={`<b>This is a biography count, not a count of all cycling writing.</b> A cyclist with no Wikidata occupation statement is missed, and a language with a strong cycling press but few biographies will look small. Commons is excluded because it is not a language edition.`} values={values}>
+    <svg class="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Horizontal bars of Wikipedia articles about cyclists for the 12 largest language editions.">
+      {ticks.map(t=><g><line class="grid" x1={x(t)} x2={x(t)} y1={top-8} y2={top+leaders.length*rowH}/><text class="annotation-muted" x={x(t)} y={top+leaders.length*rowH+24} text-anchor="middle">{t.toLocaleString('en-GB')}</text></g>)}
+      {leaders.map((r,i)=><g><title>{`${names[r.lang]??r.lang}: ${r.articles.toLocaleString('en-GB')} articles`}</title><text x={left-12} y={y(i)+barH-5} text-anchor="end">{names[r.lang]??r.lang}</text><rect x={left} y={y(i)} width={Math.max(1,x(r.articles)-left)} height={barH} rx="3" fill="var(--accent)" opacity="0.72"/></g>)}
+      <text class="axis-title" x={(left+W-right)/2} y={H-12} text-anchor="middle">Articles about cyclists</text>
+      <text class="axis-title" x={16} y={top+leaders.length*rowH/2} text-anchor="middle" transform={`rotate(-90 16 ${top+leaders.length*rowH/2})`}>Language edition</text>
+    </svg>
+  </ChartFrame></div>
+  <section class="why"><div class="wrap why-grid"><div><p class="eyebrow">Why</p><h2>A biography is a narrow door.</h2></div><div class="prose"><h3>What the bars measure</h3><p>Each bar is a count of people with a Wikidata occupation of cyclist and an article in that language. It measures who has a biography, not how much a language writes about the sport.</p><h3>Why the order is close</h3><p>English, French and German are within a few thousand articles of each other. A single large national biography project can move a language several places.</p><h3>What this cannot say</h3><p>It cannot say readership, article length or quality. It cannot count cycling articles about races, teams or equipment, because those are different Wikidata items.</p></div></div></section>
+  <div class="wrap"><div class="next"><span class="label">Next chart</span><a href="/charts/pageviews/">What cycling pages people read →</a></div></div>
+  <RelatedCharts id="CH-082" />
+</Base>

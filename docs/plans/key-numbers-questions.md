@@ -33,12 +33,12 @@ A row marked *held* is a build task, not a research task. Start there.
 |---|---|---|---|
 | K1 | How old is the average kit brand? | median founding year, and the oldest brand | CH-013 |
 | K2 | How long does a kit deal last? | median deal length, seasons | CH-004 |
-| K3 | Do winning teams keep their kit maker longer? | median deal length, winners against non-winners | blocked: no stable team id; 6 of 24 kit-deal lineages match a UCI road team string exactly, and results cover 2010–2020 only (see `docs/analysis/k3-decision.md`) |
+| K3 | Do winning teams keep their kit maker longer? | median deal length, winners against non-winners | excluded: season-level join tried; 4 of 24 lineages exact, 7 of 24 at Jaccard 0.6, results stop at 2020 (see `docs/analysis/exclusions.md`) |
 | K4 | Which country supplies the peloton's kit? | share of suppliers by country | CH-057 |
 | K5 | How many kit brands sit inside one group? | brands per parent company | CH-014 |
 | K6 | What colour is the peloton? | share of jersey area by colour family | CH-005 |
 | K7 | Does a sponsor stay longer than a kit maker? | median years, sponsor against supplier | CH-019 and CH-004 |
-| K8 | Do women's teams get fewer suppliers? | suppliers per team, women against men | needs: only one women's team is in `DT-032` |
+| K8 | Do women's teams get fewer suppliers? | suppliers per team, women against men | CH-085 |
 
 ## 3. Rider
 
@@ -51,7 +51,7 @@ A row marked *held* is a build task, not a research task. Start there.
 | R5 | Which nations produce the most pros? | riders per country, per million people | CH-058 |
 | R6 | Is the peloton getting older? | median rider age by season | CH-053 |
 | R7 | Does an early win predict a long career? | career length, winners against non-winners | CH-054 |
-| R8 | What share of the peloton is women? | women's share of registered riders | needs: only one women's team is in `DT-032` |
+| R8 | What share of the peloton is women? | women's share of registered riders | CH-084 |
 
 ## 4. Racing and events
 
@@ -77,7 +77,7 @@ A row marked *held* is a build task, not a research task. Start there.
 | P5 | Is a hilly route a short route? | km of distance per 100 m of climb | CH-012 |
 | P6 | When were the routes designed? | route sections by decade of first use | CH-018 |
 | P7 | What share of a race route is uphill? | share of distance above 4% gradient | CH-075 |
-| P8 | How much of the network is traffic-free? | km of path away from motor traffic | needs: OSM highway tags for EuroVelo relations |
+| P8 | How much of the network is traffic-free? | km of path away from motor traffic | excluded: Overpass returned 502, then permanently banned the query; two mirrors had no database; held geometry has no highway tags (see `docs/analysis/exclusions.md`) |
 
 ## 6. Safety, law and harm
 
@@ -100,11 +100,11 @@ A row marked *held* is a build task, not a research task. Start there.
 | C1 | How much is written about cycling? | articles, words and bytes in the corpus | CH-023 |
 | C2 | What do people read? | pageviews per article and per rider | CH-031 |
 | C3 | When did "bike" pass "bicycle"? | share of all words, by year | CH-040 |
-| C4 | When did "gravel" enter cycling language? | share of all words, by year | needs: a new frozen term list and a Google Ngram fetch |
-| C5 | Which language writes most about cycling? | articles per language edition | needs: Wikimedia API count per wiki |
-| C6 | Which rider is read most? | pageviews per rider, top 50 | needs: a rider list joined to pageviews |
+| C4 | When did "gravel" enter cycling language? | share of all words, by year | CH-081 |
+| C5 | Which language writes most about cycling? | articles per language edition | CH-082 |
+| C6 | Which rider is read most? | pageviews per rider, top 50 | CH-083 |
 | C7 | How long is a cycling article? | wikitext bytes per article, distribution | CH-076 |
-| C8 | When did the Tour enter books? | share of all words for "Tour de France" | needs: the term is not in the frozen list |
+| C8 | When did the Tour enter books? | share of all words for "Tour de France" | CH-081 |
 
 ## 8. Economy and industry
 
@@ -116,7 +116,7 @@ A row marked *held* is a build task, not a research task. Start there.
 | N4 | Does Europe make or buy its bikes? | trade balance in bicycles, USD and weight | CH-059 |
 | N5 | How many bikes arrive per person? | imports per 1,000 people, by country | CH-060 (weight, not a bike count) |
 | N6 | What is a kilogram of bicycle worth? | export value per kg, by country | CH-077 |
-| N7 | How much prize money is there per kilometre? | € per km, by race class | needs: race schedules and prize tables |
+| N7 | How much prize money is there per kilometre? | € per km, by race class | excluded: official 2026 UCI class prize PDF has no route distance; only grand-tour distances held (see `docs/analysis/exclusions.md`) |
 | N8 | How many firms build bikes in Europe? | firms and employees, by country | CH-078 |
 
 ---

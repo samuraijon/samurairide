@@ -1,0 +1,92 @@
+{
+  "chart": "CH-082",
+  "title": "Which language writes most about cyclists?",
+  "page": "/charts/cycling-languages/",
+  "datasets": [
+    "DT-104"
+  ],
+  "sources": [
+    "SRC-044"
+  ],
+  "licence": "CC0 1.0",
+  "n": 25,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Wikipedia articles about people with occupation cyclist (Q2309784), by language edition, Wikidata Query Service, 2026-12-12",
+  "editorial_data": "no",
+  "headline": {
+    "label": "charted units",
+    "value": 25,
+    "column": null,
+    "agg": "n",
+    "formatted": "25"
+  },
+  "figures": {
+    "n": {
+      "value": 25,
+      "formatted": "25",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 25,
+      "formatted": "25",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 25,
+      "formatted": "25",
+      "label": "table rows"
+    },
+    "articles_sum": {
+      "value": 149070.0,
+      "formatted": "149,070",
+      "label": "sum of articles"
+    },
+    "articles_min": {
+      "value": 817.0,
+      "formatted": "817",
+      "label": "min of articles"
+    },
+    "articles_max": {
+      "value": 18315.0,
+      "formatted": "18,315",
+      "label": "max of articles"
+    },
+    "articles_median": {
+      "value": 3855.0,
+      "formatted": "3,855",
+      "label": "median of articles"
+    },
+    "coverage_languages": {
+      "value": 25,
+      "formatted": "25",
+      "label": "languages"
+    }
+  },
+  "small_n": true,
+  "small_n_note": "25 Wikipedia language editions; counts are cyclist biographies, not all cycling articles.",
+  "table": {
+    "path": "data/derived/wikipedia-cyclists-by-language.csv",
+    "rows": 25,
+    "sha256": "3bd4f629c305092f78e9472b5b78ce58601ef3ca14dd2134fafb946366bd4e9d",
+    "recipe": "scripts/wikidata_cyclist_languages.py",
+    "inputs": [
+      {
+        "id": "SRC-044",
+        "path": "data/derived/wikidata-cyclist-languages.raw.json"
+      }
+    ],
+    "recorded_sha256": "3bd4f629c305092f78e9472b5b78ce58601ef3ca14dd2134fafb946366bd4e9d",
+    "hash_matches": true
+  },
+  "statistics": {
+    "articles": {
+      "sum": 149070.0,
+      "min": 817.0,
+      "max": 18315.0,
+      "median": 3855.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

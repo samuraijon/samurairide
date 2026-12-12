@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/pageviews-tour-winners.csv?raw';
+function parseCsv(text:string):Record<string,string>[]{const rows:string[][]=[];let f='',r:string[]=[],q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'&&text[i+1]==='"'){f+='"';i++;}else if(c==='"')q=false;else f+=c;}else if(c==='"')q=true;else if(c===','){r.push(f);f='';}else if(c==='\n'){r.push(f.replace(/\r$/,''));rows.push(r);r=[];f='';}else f+=c;}if(f.length||r.length){r.push(f);rows.push(r);}const h=rows.shift()??[];return rows.filter(x=>x.length===h.length).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])));}
+const all=parseCsv(raw).map(r=>({rider:r.rider,country:r.country,wins:Number(r.wins),views:Number(r.views_2025)})).sort((a,b)=>b.views-a.views);
+const leaders=all.slice(0,15);
+const W=980,H=570,left=190,right=70,top=50,rowH=32,barH=19,plotW=W-left-right,maxX=1300000;
+const x=(v:number)=>left+(v/maxX)*plotW,y=(i:number)=>top+i*rowH;
+const ticks=[0,400000,800000,1200000];
+import res from '../../../analysis/rider-pageviews/results.json';const F=res.figures;
+const values=[{label:'Winners with a page',value:F.n.formatted},{label:'Most-read winner',value:leaders[0].rider},{label:'Views, 2025',value:F.views_2025_max.formatted},{label:'Median winner',value:F.views_2025_median.formatted}];
+---
+<Base title="Which Tour winner is read most?" description={`2025 English Wikipedia pageviews for the ${F.n.formatted} unique Tour de France winners.`}>
+  <div class="wrap"><header class="page-head"><p class="eyebrow">Chart CH-083 · Rider</p><h1>Tadej Pogačar is the most-read Tour winner.</h1><p class="lede">His page had {F.views_2025_max.formatted} views in 2025. The median winner had {F.views_2025_median.formatted}. The chart shows the top 15 of {F.n.formatted} unique winners who have an English Wikipedia page.</p></header></div>
+  <div class="wrap"><ChartFrame data-chart="CH-083" data-dt="DT-105" data-source-id="SRC-026" data-licence="CC0 1.0" data-n={F.n.value} kicker={`${F.n.formatted} winners · top 15 drawn · 2025`} title="English Wikipedia views for Tour de France winners" source="Wikimedia REST pageviews, en.wikipedia, all-access, user, monthly 2025" sourceUrl="https://wikimedia.org/api/rest_v1/" licence="CC0 1.0" n={F.n.value} method="One request per unique Tour winner, monthly from 2025-01-01 to 2025-12-31. A winner with several titles keeps the same page total and a win count. The chart draws the 15 largest totals; the table has {F.n.formatted}." dataDate=" " caveat={`<b>Pageviews are not a measure of importance.</b> A rider in the news, a new champion or a page linked from a major story can spike for reasons outside the sport. The sample is Tour winners only, not all riders, and it counts English Wikipedia only.`} values={values}>
+    <svg class="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Horizontal bars of 2025 English Wikipedia views for the 15 most-read Tour de France winners.">
+      {ticks.map(t=><g><line class="grid" x1={x(t)} x2={x(t)} y1={top-8} y2={top+leaders.length*rowH}/><text class="annotation-muted" x={x(t)} y={top+leaders.length*rowH+24} text-anchor="middle">{(t/1000).toLocaleString('en-GB')}k</text></g>)}
+      {leaders.map((r,i)=><g><title>{`${r.rider}: ${r.views.toLocaleString('en-GB')} views, ${r.wins} Tour win(s)`}</title><text x={left-12} y={y(i)+barH-5} text-anchor="end">{r.rider}</text><rect x={left} y={y(i)} width={Math.max(1,x(r.views)-left)} height={barH} rx="3" fill="var(--accent)" opacity="0.72"/></g>)}
+      <text class="axis-title" x={(left+W-right)/2} y={H-12} text-anchor="middle">2025 pageviews</text>
+      <text class="axis-title" x={16} y={top+leaders.length*rowH/2} text-anchor="middle" transform={`rotate(-90 16 ${top+leaders.length*rowH/2})`}>Rider</text>
+    </svg>
+  </ChartFrame></div>
+  <section class="why"><div class="wrap why-grid"><div><p class="eyebrow">Why</p><h2>The current champion gets the clicks.</h2></div><div class="prose"><h3>What the bars measure</h3><p>Each bar is the total English Wikipedia pageviews for one rider in 2025. Pogačar leads by a wide margin; Eddy Merckx and Chris Froome are the highest of the older winners.</p><h3>Why wins are not the order</h3><p>Merckx has five wins and sits below Pogačar, who also has five. A page can be read for news, nostalgia or a single race, not only for the win count.</p><h3>What this cannot say</h3><p>It cannot say who is more important to cycling, and it cannot see readers on other language editions. It is one year of English pageviews for one group of riders.</p></div></div></section>
+  <div class="wrap"><div class="next"><span class="label">Next chart</span><a href="/charts/women-peloton/">What share of new ranked riders are women? →</a></div></div>
+  <RelatedCharts id="CH-083" />
+</Base>
