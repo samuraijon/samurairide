@@ -1,7 +1,7 @@
 # STATUS — Samurai Ride rewrite
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
-**Last updated:** 11 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
+**Last updated:** 12 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -15,20 +15,20 @@
 
 | Item | State | Evidence |
 |---|---|---|
-| AUD-005 findings and CAPAs logged | done | `qms/records/audits.csv`, `nonconformities.csv` (12 rows), `corrective-actions.csv` (8 rows) |
-| QMS and gate updated first | done | `scripts/qms-check.mjs` rules 19–24 |
+| AUD-005 findings and CAPAs logged | done | `qms/records/audits.csv`, `nonconformities.csv` (25 rows), `corrective-actions.csv` (21 rows) |
+| QMS and gate updated first | done | `scripts/qms-check.mjs` rules 19–28 |
 | Cleanup (§9.2) | done | 26 root PNGs and 4 `tmp_charts_*.png` removed; `/*.png` ignored |
 | Broken links | done | 2 fixed; rule 19 scans 96 links and passes |
 | `editorial_data` complete | done | 74 of 74; rule 20 makes it mandatory |
 | British English | done | rule 21 scans page prose; 0 findings |
-| `make build` / gate pass | done | build 9,938 pages; `node scripts/qms-check.mjs` exits 0 with 0 warnings |
+| `make build` / gate pass | done | build 9,940 pages; `node scripts/qms-check.mjs` exits 0 with 0 warnings |
 | `STATUS.md` | done | this file |
 | AUD-008 brief-vs-measure check | done | `qms/records/audits/AUD-008.md`: the 300–600 guide covers the story layer; 1,074 whole-page vs 371 story at `51f1128`; seven pages fixed; no rule touched |
 | AUD-007 re-audit after the prose trim | done | `qms/records/audits/AUD-007.md`: 74 of 74 chart pages inside 300–600 words, median 371, range 306–582; 0 findings |
 | CA-109 chart prose | closed | AUD-007 measured every page in the guide; `AUD-006-MIN-1` closed |
 | AUD-006 internal re-audit | done | `qms/records/audits/AUD-006.md`: 9,938 pages, 74 charts, 0 broken links, 0 missing alt, 0 hash drift; one minor on prose length |
 | Gate runs in CI with an issue on failure | done | `.github/workflows/quality.yml` (npm ci, emit, gate, build, gate, issue `qms-fatal`) |
-| Pushed to `handbook/main` | done | commit `a3ad6ae` |
+| Pushed to `handbook/main` | done | remote `handbook/main` matches the working HEAD |
 
 ## Traceability pass — MAJ-1 (headline half) and MAJ-2
 
@@ -129,6 +129,7 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 | AdSense timing and consent platform | Phase 7 | ads off by default; rule 23 blocks them until trust pages and CMP are ready |
 | Archive the old `main` branch | repo settings | untouched; needs the owner's yes |
 | Raw-data mirror (Hugging Face or a release asset) | MAJ-6 | needs the owner's yes for where it lives |
+| Management review MR-001 | QMS | not held; the owner must schedule it (LIM-017) |
 
 ## Open majors
 

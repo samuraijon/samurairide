@@ -1077,7 +1077,7 @@ if (existsSync(join(ROOT, 'dist'))) {
     if (!audit.includes('qms/records/limitations.csv')) fail('R28', 'AUD-012 does not point to the limitations register');
 
     const limits = csvRows('qms/records/limitations.csv');
-    if (limits.length < 16) fail('R28', `limitations register has ${limits.length} rows; at least 16 are expected`);
+    if (limits.length < 17) fail('R28', `limitations register has ${limits.length} rows; at least 17 are expected`);
     for (const row of limits) {
       if (!row.id || !row.limitation || !row.owner || !row.trigger) {
         fail('R28', `${row.id || '(no id)'}: limitation row needs an owner and a trigger`);
@@ -1087,7 +1087,7 @@ if (existsSync(join(ROOT, 'dist'))) {
     const limitText = limits.map((r) => r.limitation).join(' ').toLowerCase();
     for (const needle of [
       'certification', 'internal audit', 'hmac', 'host request logs', 'anonymity', 'imprint',
-      'deploy host', 'adsense', 'phase 7', 'maj-2', 'mirror', 'aud-011',
+      'deploy host', 'adsense', 'phase 7', 'maj-2', 'mirror', 'aud-011', 'management review',
     ]) {
       if (!limitText.includes(needle)) fail('R28', `limitations register does not name ${needle}`);
     }

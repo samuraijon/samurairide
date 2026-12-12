@@ -15,3 +15,4 @@ LIM-013,Course geometry before 2017 is not held,Data coverage,No licensed source
 LIM-014,Pre-2010 placements are out of scope by decision,Data coverage,The decision is recorded; no source is held,Quality Owner,A PCS licence or another source is approved,Annual,stated,GR-015
 LIM-015,The old main branch is not archived,Repository settings,The owner has not given the yes needed to change repository settings,Project owner,The owner gives the yes,Repo review,stated,STATUS owner actions
 LIM-016,GitHub failure email depends on owner notification settings,Monitoring,The repository cannot set the owner's notifications,Project owner,The owner confirms the notification setting,Annual,stated,MAJ-5; STATUS
+LIM-017,Management review MR-001 has not been held,QMS governance,No management review minutes exist; the owner must hold the review,Quality Owner,The owner schedules MR-001 with the AUD-012 inputs and risk register,Quarterly,stated,qms/records/management-reviews.csv; QO-7
