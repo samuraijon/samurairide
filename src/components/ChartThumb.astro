@@ -7,21 +7,26 @@ import fs from 'node:fs';
 // column that is not an identifier or a year is used.
 interface Props {
   slug: string;
+  column?: string;
 }
-const { slug } = Astro.props;
+const { slug, column } = Astro.props;
 
 const res = JSON.parse(fs.readFileSync(`analysis/${slug}/results.json`, 'utf8'));
 const stats = (res.statistics ?? {}) as Record<string, { min?: number; max?: number; median?: number }>;
-const pick = Object.keys(stats).find((key) => {
-  const s = stats[key];
-  return (
-    !/^(year|id|season|edition|n)$/i.test(key) &&
-    Number.isFinite(s?.min) &&
-    Number.isFinite(s?.max) &&
-    Number.isFinite(s?.median) &&
-    s.max !== s.min
-  );
-});
+const preferred = column && stats[column] ? stats[column] : null;
+const preferredOk = preferred && Number.isFinite(preferred.min) && Number.isFinite(preferred.max) && preferred.max !== preferred.min;
+const pick = preferredOk
+  ? column
+  : Object.keys(stats).find((key) => {
+      const s = stats[key];
+      return (
+        !/^(year|id|season|edition|n|n_points|ele_points|ele_coverage)$/i.test(key) &&
+        Number.isFinite(s?.min) &&
+        Number.isFinite(s?.max) &&
+        Number.isFinite(s?.median) &&
+        s.max !== s.min
+      );
+    });
 
 const W = 132;
 const H = 34;

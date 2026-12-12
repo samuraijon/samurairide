@@ -76,7 +76,7 @@ A row marked *held* is a build task, not a research task. Start there.
 | P4 | How hilly is a bike race? | climb per 100 km, distribution | CH-009 |
 | P5 | Is a hilly route a short route? | km of distance per 100 m of climb | CH-012 |
 | P6 | When were the routes designed? | route sections by decade of first use | CH-018 |
-| P7 | What share of a race route is uphill? | share of distance above 4% gradient | held: DEM tiles plus `DT-017` |
+| P7 | What share of a race route is uphill? | share of distance above 4% gradient | CH-075 |
 | P8 | How much of the network is traffic-free? | km of path away from motor traffic | needs: OSM highway tags for EuroVelo relations |
 
 ## 6. Safety, law and harm

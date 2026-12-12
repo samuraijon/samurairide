@@ -490,6 +490,7 @@ export const branches: Branch[] = [
     charts: [
       { id: 'CH-009', title: 'How much does a race route climb?', href: '/charts/route-profiles/' },
       { id: 'CH-011', title: 'What is the steepest kilometre on a race route?', href: '/charts/route-steepest/' },
+      { id: 'CH-075', title: 'What share of a race route is uphill?', href: '/charts/route-uphill/' },
       { id: 'CH-021', title: 'Where the EuroVelo routes run', href: '/charts/eurovelo/' },
       { id: 'CH-024', title: 'How much does each EuroVelo route climb?', href: '/charts/eurovelo/' },
       { id: 'CH-028', title: 'How much of each EuroVelo route is built?', href: '/charts/eurovelo-status/' },

@@ -955,6 +955,41 @@ export const chartStudies: Record<string, ChartStudy> = {
       'The median sampled route has a kilometre at 7.1%, and one route in ten has a kilometre above 11.1%.',
   },
 
+  '/charts/route-uphill/': {
+    background:
+      'A route total can hide where the climbing sits. The share of distance at 4% or steeper is a simple measure of how much of a race is actually uphill.',
+    priorArt:
+      'The gradient census measures every 250 m window on 8,080 usable GPX traces from the 2017–2023 deposit.',
+    gap:
+      'Race previews describe climbs, but a route-wide share at a fixed threshold is rarely published from the full trace.',
+    problem:
+      'The share depends on the threshold and on smoothing. A 4% cut is a choice, not a natural boundary.',
+    aim: 'Measure the share of each route at 4% or steeper and describe how that share is distributed across the census.',
+    objectives: [
+      'Smooth each GPX trace over five points.',
+      'Move a 250 m window along the trace and mark the distance at or above 4%.',
+      'Divide that distance by the route length and draw the distribution.',
+    ],
+    hypothesis:
+      'If most race routes are designed around a few decisive climbs, the median share should be small and the tail should hold a separate group of hill climbs and time trials.',
+    axes: 'Vertical: number of routes. Horizontal: share of route distance at 4% or steeper, in 5-point bins with 50%+ grouped.',
+    derivation:
+      'For every route, elevation is smoothed over five points and a 250 m window is moved along the trace. The share is the distance whose window is at or above 4%, divided by the route length. Routes shorter than 1 km are excluded.',
+    limits:
+      'The elevation is a DEM estimate, not a survey. The 4% threshold is a choice, and the deposit covers 2017–2023 only. Short hill climbs and time trials dominate the 50%+ bin.',
+    results: [
+      'The median route spends 7.66% of its distance at 4% or steeper.',
+      'The 90th percentile is 21.87%, and 1,189 routes have no 4% section at all.',
+      '1,041 routes spend at least a fifth of their distance at 4% or steeper; the steepest is a 9.8 km stage at 99.45%.',
+    ],
+    discussion: [
+      'A small median share is compatible with a race decided on one climb: the climb is a small part of the distance and a large part of the selection.',
+      'The tail is not a scale of difficulty on its own. Short hill climbs and time trials sit there because almost their whole route is uphill.',
+    ],
+    conclusion:
+      'Most race routes are mostly flat, but a substantial minority are almost entirely uphill. The share separates the two kinds of race.',
+  },
+
   '/charts/course-speed/': {
     background:
       'A longer race need not be slower. Distance adds hours but also more flat road, while climbing adds effort that a distance total hides.',

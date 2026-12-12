@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 32 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner
+> **QMS-DOC-001** · rev 33 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -16,6 +16,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 33 | 2026-12-12 | P7 built as CH-075; 74 → 75 charts; 9,941 pages | The gradient census already measured the share at 4%, so the held key-number row needed a chart, not a new source | CR-021, DT-026 |
 | 32 | 2026-12-12 | Plan marked complete; phase states added; stale status markers removed; limitation register reconciled to 15 rows | The owner required the plan to read as complete and every record to match | CR-020, AUD-012 |
 | 31 | 2026-12-12 | IMS added: de-identification aligned to ISO/IEC 20889 and ISO/IEC 29100, supported by a proportionate ISO/IEC 27001 subset; plan §20, brief ground rule 6, QMS manual, policy, objectives, risks and site privacy pages updated | The owner required the de-identification basis to be recorded and audited | CR-019, AUD-012 |
 | 66 | 2026-12-11 | Catalogue closed: B3 (CH-070), C2 (CH-072), C3 (CH-073), D1 (CH-071) and E4 (CH-074) executed, F1 and E2 moved to executed; the 17 remaining rows carry a source-by-source written disposition, so no row is blocked; 74 charts | The owner required every catalogue row to be a chart or a written refusal naming its failed sources, with no invented data | CR-046, DT-080–DT-085 |
@@ -686,7 +687,7 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Measured jersey palettes (one hex each) | **103** | `data/derived/kit-colours.csv` |
 | Kit images archived and measured | **212** | `data/derived/kit-images.csv` |
 | Palette measurements (8 per image) | **1,689** | `data/derived/kit-palettes.csv` |
-| Charts published | **74** | `data/charts.csv` |
+| Charts published | **75** | `data/charts.csv` |
 | Sources registered | **48** | `data/register.csv` |
 | Statutory filings registered | **2** | `data/register.csv` |
 | Files inside the GPX deposit zip | **8,093** | `data/derived/gpx-deposit.json` |
@@ -694,10 +695,10 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
 | Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
 | …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |
-<!-- FIGURES:JSON {"charts": 74, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 212, "kit_palette_rows": 1689, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 48, "tour_editions": 98} -->
+<!-- FIGURES:JSON {"charts": 75, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 212, "kit_palette_rows": 1689, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 48, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
-Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is 74 charts, and every one of the 42 catalogued studies is either charted (25) or carries a written disposition (17)**. The plan has been describing intent; this table describes assets.
+Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is 75 charts, and every one of the 42 catalogued studies is either charted (25) or carries a written disposition (17)**. The plan has been describing intent; this table describes assets.
 
 | Branch | Held | Missing |
 |---|---|---|
@@ -719,11 +720,11 @@ Charts by §3 branch, generated from `src/lib/branches.ts` and `data/charts.csv`
 | Kit | 9 | CH-004 · CH-005 · CH-012 · CH-013 · CH-014 · CH-019 · CH-020 · CH-025 · CH-057 |
 | Rider | 5 | CH-032 · CH-052 · CH-053 · CH-054 · CH-058 |
 | Racing & events | 20 | CH-001 · CH-002 · CH-003 · CH-006 · CH-007 · CH-008 · CH-010 · CH-015 · CH-016 · CH-017 · CH-018 · CH-022 · CH-036 · CH-055 · CH-056 · CH-069 · CH-070 · CH-071 · CH-072 · CH-073 |
-| Places, routes & touring | 7 | CH-009 · CH-011 · CH-021 · CH-024 · CH-028 · CH-038 · CH-061 |
+| Places, routes & touring | 8 | CH-009 · CH-011 · CH-075 · CH-021 · CH-024 · CH-028 · CH-038 · CH-061 |
 | Safety, law & harm | 9 | CH-029 · CH-034 · CH-035 · CH-037 · CH-039 · CH-041 · CH-049 · CH-050 · CH-051 |
 | Culture & history | 3 | CH-023 · CH-031 · CH-040 |
 | Economy & industry | 11 | CH-033 · CH-062 · CH-063 · CH-064 · CH-065 · CH-066 · CH-067 · CH-068 · CH-074 · CH-059 · CH-060 |
-| **Total** | **74** | |
+| **Total** | **75** | |
 <!-- BRANCHES:END -->
 
 ---

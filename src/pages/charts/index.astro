@@ -10,7 +10,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">All eight branches · 74 charts</p>
+      <p class="eyebrow">All eight branches · 75 charts</p>
       <h1>The charts, and the ones we cannot draw yet.</h1>
       <p class="lede">
         Every chart the held data supports end to end: a licensed source, a documented inclusion
@@ -923,6 +923,20 @@ import ChartThumb from '../../components/ChartThumb.astro';
           </p>
           <div class="card-foot">
             <span class="big">7.1<small>% · median steepest kilometre</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/route-uphill/">
+          <ChartThumb slug="route-uphill" column="share_ge4" />
+          <span class="num">CH-075</span>
+          <h3>What share of a race route is uphill?</h3>
+          <p>
+            Half of 8,080 race routes spend less than 7.66% of their distance at 4% or steeper.
+            A separate tail is almost entirely uphill: short hill climbs and time trials.
+          </p>
+          <div class="card-foot">
+            <span class="big">7.66%<small> · median share at 4% or steeper</small></span>
             <span class="arrow">→</span>
           </div>
         </a>

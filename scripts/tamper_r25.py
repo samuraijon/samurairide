@@ -1,9 +1,9 @@
 """Inject every chart's headline as a plain literal and check that rule 25 catches it.
 
-For each of the 74 chart pages this adds `<span data-tamper="r25">X</span>` inside
+For each chart page this adds `<span data-tamper="r25">X</span>` inside
 the page's `<h1>`, where X is the headline value from that chart's own
 `analysis/<slug>/results.json`. Then it runs the gate once and counts the R25
-errors and the charts they name, so the claim "rule 25 covers 74 of 74" is a
+errors and the charts they name, so the claim "rule 25 covers every published chart" is a
 measurement, not an assertion.
 
 The tamper is reverted with `git checkout -- src/pages/charts` and the gate is run
@@ -63,7 +63,7 @@ def main() -> None:
     run("git checkout -- src/pages/charts")
     again = run("node scripts/qms-check.mjs")
     print(f"after revert: gate exit {again.returncode}")
-    ok = gate.returncode != 0 and len(errors) == 74 and len(named) == 74 and again.returncode == 0
+    ok = gate.returncode != 0 and len(errors) == len(charts) and len(named) == len(charts) and again.returncode == 0
     print("RESULT", "PASS" if ok else "FAIL")
     sys.exit(0 if ok else 1)
 

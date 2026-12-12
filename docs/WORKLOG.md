@@ -3,6 +3,14 @@
 > Last updated 2026-12-12. The plan is complete. This is the closed worklog; owner/external limits
 > are in `qms/records/limitations.csv`. `docs/restoration/STATUS.md` stays the formal R0–R5 board.
 
+## Done 2026-12-12 — P7
+
+- **P7 built as CH-075.** The gradient census already held the share of each route at 4% or
+  steeper, so the held key-number row needed a chart, not a new source. The census covers 8,080
+  routes: the median route spends 7.66% of its distance there, 1,189 routes have no such section,
+  and 1,041 spend at least a fifth of their distance there. Page `/charts/route-uphill/`;
+  `DT-026`, `SRC-013`, CC BY 4.0.
+
 ## Done this pass (rev 66)
 
 - **The catalogue is closed.** Five rows the previous pass called blocked are charts: B3 read the

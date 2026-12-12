@@ -1,0 +1,477 @@
+{
+  "chart": "CH-075",
+  "title": "What share of a race route is uphill?",
+  "page": "/charts/route-uphill/",
+  "datasets": [
+    "DT-026"
+  ],
+  "sources": [
+    "SRC-013"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 8080,
+  "n_basis": "count:status=ok",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Share of route distance whose 250 m grade window is at or above 4%, from all 8,080 routes with a usable GPX trace; a census, not a sample",
+  "editorial_data": "no",
+  "headline": {
+    "label": "charted units",
+    "value": 8080,
+    "column": null,
+    "agg": "n",
+    "formatted": "8,080"
+  },
+  "figures": {
+    "n": {
+      "value": 8080,
+      "formatted": "8,080",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 8080,
+      "formatted": "8,080",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 8092,
+      "formatted": "8,092",
+      "label": "table rows"
+    },
+    "season_sum": {
+      "value": 16346690.0,
+      "formatted": "16,346,690",
+      "label": "sum of season"
+    },
+    "season_min": {
+      "value": 2017.0,
+      "formatted": "2,017",
+      "label": "min of season"
+    },
+    "season_max": {
+      "value": 2023.0,
+      "formatted": "2,023",
+      "label": "max of season"
+    },
+    "season_median": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "median of season"
+    },
+    "n_points_sum": {
+      "value": 48960707.0,
+      "formatted": "48,960,707",
+      "label": "sum of n_points"
+    },
+    "n_points_min": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "min of n_points"
+    },
+    "n_points_max": {
+      "value": 29697.0,
+      "formatted": "29,697",
+      "label": "max of n_points"
+    },
+    "n_points_median": {
+      "value": 5493.0,
+      "formatted": "5,493",
+      "label": "median of n_points"
+    },
+    "ele_points_sum": {
+      "value": 48960707.0,
+      "formatted": "48,960,707",
+      "label": "sum of ele_points"
+    },
+    "ele_points_min": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "min of ele_points"
+    },
+    "ele_points_max": {
+      "value": 29697.0,
+      "formatted": "29,697",
+      "label": "max of ele_points"
+    },
+    "ele_points_median": {
+      "value": 5493.0,
+      "formatted": "5,493",
+      "label": "median of ele_points"
+    },
+    "ele_coverage_sum": {
+      "value": 8092.0,
+      "formatted": "8,092",
+      "label": "sum of ele_coverage"
+    },
+    "ele_coverage_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of ele_coverage"
+    },
+    "ele_coverage_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of ele_coverage"
+    },
+    "ele_coverage_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of ele_coverage"
+    },
+    "distance_km_sum": {
+      "value": 1082841.899,
+      "formatted": "1,082,841.9",
+      "label": "sum of distance_km"
+    },
+    "distance_km_min": {
+      "value": 1.22,
+      "formatted": "1.22",
+      "label": "min of distance_km"
+    },
+    "distance_km_max": {
+      "value": 305.771,
+      "formatted": "305.77",
+      "label": "max of distance_km"
+    },
+    "distance_km_median": {
+      "value": 144.7245,
+      "formatted": "144.72",
+      "label": "median of distance_km"
+    },
+    "ascent_m_sum": {
+      "value": 11679781.2,
+      "formatted": "11,679,781.2",
+      "label": "sum of ascent_m"
+    },
+    "ascent_m_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ascent_m"
+    },
+    "ascent_m_max": {
+      "value": 7586.3,
+      "formatted": "7,586.3",
+      "label": "max of ascent_m"
+    },
+    "ascent_m_median": {
+      "value": 1316.4,
+      "formatted": "1,316.4",
+      "label": "median of ascent_m"
+    },
+    "descent_m_sum": {
+      "value": 10819333.4,
+      "formatted": "10,819,333.4",
+      "label": "sum of descent_m"
+    },
+    "descent_m_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of descent_m"
+    },
+    "descent_m_max": {
+      "value": 7318.0,
+      "formatted": "7,318",
+      "label": "max of descent_m"
+    },
+    "descent_m_median": {
+      "value": 1257.2,
+      "formatted": "1,257.2",
+      "label": "median of descent_m"
+    },
+    "climb_per_km_sum": {
+      "value": 87115.2,
+      "formatted": "87,115.2",
+      "label": "sum of climb_per_km"
+    },
+    "climb_per_km_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of climb_per_km"
+    },
+    "climb_per_km_max": {
+      "value": 103.4,
+      "formatted": "103.4",
+      "label": "max of climb_per_km"
+    },
+    "climb_per_km_median": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "median of climb_per_km"
+    },
+    "max_ele_m_sum": {
+      "value": 4870247.7,
+      "formatted": "4,870,247.7",
+      "label": "sum of max_ele_m"
+    },
+    "max_ele_m_min": {
+      "value": -1.0,
+      "formatted": "-1",
+      "label": "min of max_ele_m"
+    },
+    "max_ele_m_max": {
+      "value": 4112.8,
+      "formatted": "4,112.8",
+      "label": "max of max_ele_m"
+    },
+    "max_ele_m_median": {
+      "value": 379.7,
+      "formatted": "379.7",
+      "label": "median of max_ele_m"
+    },
+    "share_ge4_sum": {
+      "value": 790.7317,
+      "formatted": "790.73",
+      "label": "sum of share_ge4"
+    },
+    "share_ge4_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of share_ge4"
+    },
+    "share_ge4_max": {
+      "value": 0.9945,
+      "formatted": "0.99",
+      "label": "max of share_ge4"
+    },
+    "share_ge4_median": {
+      "value": 0.0766,
+      "formatted": "0.08",
+      "label": "median of share_ge4"
+    },
+    "share_ge6_sum": {
+      "value": 394.7682,
+      "formatted": "394.77",
+      "label": "sum of share_ge6"
+    },
+    "share_ge6_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of share_ge6"
+    },
+    "share_ge6_max": {
+      "value": 0.948,
+      "formatted": "0.95",
+      "label": "max of share_ge6"
+    },
+    "share_ge6_median": {
+      "value": 0.02635,
+      "formatted": "0.03",
+      "label": "median of share_ge6"
+    },
+    "share_ge8_sum": {
+      "value": 173.7889,
+      "formatted": "173.79",
+      "label": "sum of share_ge8"
+    },
+    "share_ge8_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of share_ge8"
+    },
+    "share_ge8_max": {
+      "value": 0.7988,
+      "formatted": "0.8",
+      "label": "max of share_ge8"
+    },
+    "share_ge8_median": {
+      "value": 0.0062,
+      "formatted": "0.01",
+      "label": "median of share_ge8"
+    },
+    "share_ge10_sum": {
+      "value": 69.9675,
+      "formatted": "69.97",
+      "label": "sum of share_ge10"
+    },
+    "share_ge10_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of share_ge10"
+    },
+    "share_ge10_max": {
+      "value": 0.5372,
+      "formatted": "0.54",
+      "label": "max of share_ge10"
+    },
+    "share_ge10_median": {
+      "value": 0.0005,
+      "formatted": "0",
+      "label": "median of share_ge10"
+    },
+    "steepest_1km_pct_sum": {
+      "value": 54356.26,
+      "formatted": "54,356.26",
+      "label": "sum of steepest_1km_pct"
+    },
+    "steepest_1km_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of steepest_1km_pct"
+    },
+    "steepest_1km_pct_max": {
+      "value": 28.1,
+      "formatted": "28.1",
+      "label": "max of steepest_1km_pct"
+    },
+    "steepest_1km_pct_median": {
+      "value": 6.86,
+      "formatted": "6.86",
+      "label": "median of steepest_1km_pct"
+    },
+    "steepest_5km_pct_sum": {
+      "value": 27540.41,
+      "formatted": "27,540.41",
+      "label": "sum of steepest_5km_pct"
+    },
+    "steepest_5km_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of steepest_5km_pct"
+    },
+    "steepest_5km_pct_max": {
+      "value": 15.61,
+      "formatted": "15.61",
+      "label": "max of steepest_5km_pct"
+    },
+    "steepest_5km_pct_median": {
+      "value": 2.67,
+      "formatted": "2.67",
+      "label": "median of steepest_5km_pct"
+    },
+    "steepest_5km_at_km_sum": {
+      "value": 496750.5,
+      "formatted": "496,750.5",
+      "label": "sum of steepest_5km_at_km"
+    },
+    "steepest_5km_at_km_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of steepest_5km_at_km"
+    },
+    "steepest_5km_at_km_max": {
+      "value": 271.8,
+      "formatted": "271.8",
+      "label": "max of steepest_5km_at_km"
+    },
+    "steepest_5km_at_km_median": {
+      "value": 51.2,
+      "formatted": "51.2",
+      "label": "median of steepest_5km_at_km"
+    }
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/route-gradient.csv",
+    "rows": 8092,
+    "sha256": "50ca4511e3add7c630f2732fdda091e3f9b301b34f86853c463f130eed43018d",
+    "recipe": "scripts/route_gradient.py",
+    "inputs": [
+      {
+        "id": "DS-005",
+        "path": "data/raw/ugent/gpx_files.zip"
+      }
+    ],
+    "recorded_sha256": "50ca4511e3add7c630f2732fdda091e3f9b301b34f86853c463f130eed43018d",
+    "hash_matches": true
+  },
+  "statistics": {
+    "season": {
+      "sum": 16346690.0,
+      "min": 2017.0,
+      "max": 2023.0,
+      "median": 2020.0
+    },
+    "n_points": {
+      "sum": 48960707.0,
+      "min": 10.0,
+      "max": 29697.0,
+      "median": 5493.0
+    },
+    "ele_points": {
+      "sum": 48960707.0,
+      "min": 10.0,
+      "max": 29697.0,
+      "median": 5493.0
+    },
+    "ele_coverage": {
+      "sum": 8092.0,
+      "min": 1.0,
+      "max": 1.0,
+      "median": 1.0
+    },
+    "distance_km": {
+      "sum": 1082841.899,
+      "min": 1.22,
+      "max": 305.771,
+      "median": 144.7245
+    },
+    "ascent_m": {
+      "sum": 11679781.2,
+      "min": 0.0,
+      "max": 7586.3,
+      "median": 1316.4
+    },
+    "descent_m": {
+      "sum": 10819333.4,
+      "min": 0.0,
+      "max": 7318.0,
+      "median": 1257.2
+    },
+    "climb_per_km": {
+      "sum": 87115.2,
+      "min": 0.0,
+      "max": 103.4,
+      "median": 10.0
+    },
+    "max_ele_m": {
+      "sum": 4870247.7,
+      "min": -1.0,
+      "max": 4112.8,
+      "median": 379.7
+    },
+    "share_ge4": {
+      "sum": 790.7317,
+      "min": 0.0,
+      "max": 0.9945,
+      "median": 0.0766
+    },
+    "share_ge6": {
+      "sum": 394.7682,
+      "min": 0.0,
+      "max": 0.948,
+      "median": 0.02635
+    },
+    "share_ge8": {
+      "sum": 173.7889,
+      "min": 0.0,
+      "max": 0.7988,
+      "median": 0.0062
+    },
+    "share_ge10": {
+      "sum": 69.9675,
+      "min": 0.0,
+      "max": 0.5372,
+      "median": 0.0005
+    },
+    "steepest_1km_pct": {
+      "sum": 54356.26,
+      "min": 0.0,
+      "max": 28.1,
+      "median": 6.86
+    },
+    "steepest_5km_pct": {
+      "sum": 27540.41,
+      "min": 0.0,
+      "max": 15.61,
+      "median": 2.67
+    },
+    "steepest_5km_at_km": {
+      "sum": 496750.5,
+      "min": 0.0,
+      "max": 271.8,
+      "median": 51.2
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

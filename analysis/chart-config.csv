@@ -73,3 +73,4 @@ CH-064,,aggregate,,,,,6 grand tour prize regulations are held with a printed tot
 CH-070,,aggregate,,,,,"51,861 ranked riders form the denominator; the survival table holds 11 time points."
 CH-073,,aggregate,,,,,"621 race editions form the embedding; the table holds all 8,092 route editions."
 CH-071,,aggregate,,,,,"5,791 routes feed the 73 grid cells; each cell carries its own n."
+CH-075,data/derived/route-gradient.csv,count:status=ok,,,,,
