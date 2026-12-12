@@ -112,7 +112,7 @@
 | Row | State | Evidence |
 |---|---|---|
 | GR-002 kit image crawl | closed | `kit-images.csv` 303 images, `kit-palettes.csv` 2,417 rows, `kit-crawl-log.csv` 497 decisions; DT-005/DT-098 registered and hashes refreshed |
-| GR-012 crawl automation | closed, fully automated | run [`48990607899`](https://github.com/samuraijon/samurairide/actions/runs/48990607899) green; it committed `896982286cd2ececd28b5ef823d026bbd8100068` directly to `handbook/main` with 70 new images and 120 new decisions; the workflow skips a no-op and retries a rejected push; gate R27 |
+| GR-012 crawl automation | closed, fully automated | run [`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) green; it committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to `handbook/main` with 21 new images and 21 new decisions; the workflow refreshes records before committing, skips a no-op and retries a rejected push; gate R27 |
 | GR-013 restoration R0–R5 | automated part closed; human-only part deferred | R3 five of five families; `AUD-011` 106 template witnesses, 0 DOM violations; keyboard, screen-reader, contrast and comprehension are LIM-011 |
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |
 | GR-020 390 px reflow | closed | key-number fallback at ≤720 px; 390 px measurements in `verification/reflow-390.txt`; gate R26 on every chart page |

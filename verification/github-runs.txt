@@ -26,14 +26,14 @@ Quality gate
   https://github.com/samuraijon/samurairide/actions/runs/48903598617
 
 GR-012 — Kit crawl, fully automated
-  0617ce3  push  completed  success
-  https://github.com/samuraijon/samurairide/actions/runs/48990607899
-  Every step green: crawl, record check, commit, report. The run committed the
-  three CSVs directly to handbook/main, with no pull-request step.
-  Workflow commit: 0617ce3bbc4fc50749320dc48002ff5648974e16
-  Crawl commit: 896982286cd2ececd28b5ef823d026bbd8100068
-  Diff: 70 images, 560 palette rows, 120 crawl decisions; only the three CSVs.
-  Result: 282 images, 2,249 palette rows, 476 decisions.
+  684e7f1  push  completed  success
+  https://github.com/samuraijon/samurairide/actions/runs/48994591641
+  Every step green: crawl, record check, record refresh, commit, report.
+  The run committed the three CSVs and refreshed records directly to handbook/main.
+  Workflow commit: 684e7f19c04782e57107e655a141539621c00f83
+  Crawl commit: 7ac50afbf98d8c5534661d039caa2e5aa0c09b21
+  Diff: 21 images, 168 palette rows, 21 crawl decisions.
+  Result: 303 images, 2,417 palette rows, 497 decisions.
 
   Earlier branch-based run 48906905556 completed success, but its pull-request
   step was removed because GitHub Actions could not create pull requests. The
