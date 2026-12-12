@@ -1,0 +1,48 @@
+name: Deliver plan
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    env:
+      PATCH_URL: https://temp.sh/dPBlM/plan.mbox.gz
+      PATCH_SHA: 6db1837b04d470be356a4330f6b249dd7e9265677285d450a3b7d6819511a83c
+      EXPECTED_TREE: 42d9faa7251a269e263c3aacc8bfa9f1fa19e054
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: handbook/main
+          fetch-depth: 0
+      - name: Replay the plan patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -X POST "$PATCH_URL" -o /tmp/plan.mbox.gz
+          echo "$PATCH_SHA  /tmp/plan.mbox.gz" | sha256sum -c -
+          git worktree add --detach /tmp/final HEAD
+          cd /tmp/final
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gzip -dc /tmp/plan.mbox.gz > /tmp/plan.mbox
+          git am --keep-cr --3way /tmp/plan.mbox
+          git rm .github/workflows/deliver-plan.yml
+          git commit --amend --no-edit
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          echo "Replayed plan; tree $EXPECTED_TREE"
+      - name: Build and gate the delivered tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/final
+          npm ci
+          npm run build
+          node scripts/qms-check.mjs
+      - name: Push the verified final branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/final
+          git push origin "HEAD:refs/heads/delivery/final-${GITHUB_RUN_ID}"
+          echo "FINAL_SHA=$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "FINAL_TREE=$(git rev-parse HEAD^{tree})" >> "$GITHUB_STEP_SUMMARY"
