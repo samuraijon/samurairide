@@ -709,6 +709,7 @@ export const branches: Branch[] = [
       { id: 'CH-068', title: 'What a kilometre of grand tour pays', href: '/charts/prize-per-km/' },
       { id: 'CH-074', title: 'A team’s filed accounts: staff pay per head', href: '/charts/team-budgets/' },
       { id: 'CH-059', title: 'Does Europe make its own bikes?', href: '/charts/bike-trade/' },
+      { id: 'CH-077', title: 'What is a kilogram of bicycle worth?', href: '/charts/bike-value/' },
       { id: 'CH-060', title: 'How much bicycle arrives per person', href: '/charts/bike-imports/' },
     ],
     pages: [],

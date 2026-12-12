@@ -20,9 +20,9 @@
 | QMS and gate updated first | done | `scripts/qms-check.mjs` rules 19–28 |
 | Cleanup (§9.2) | done | 26 root PNGs and 4 `tmp_charts_*.png` removed; `/*.png` ignored |
 | Broken links | done | 2 fixed; rule 19 scans 96 links and passes |
-| `editorial_data` complete | done | 76 of 76; rule 20 makes it mandatory |
+| `editorial_data` complete | done | 77 of 77; rule 20 makes it mandatory |
 | British English | done | rule 21 scans page prose; 0 findings |
-| `make build` / gate pass | done | build 9,942 pages; `node scripts/qms-check.mjs` exits 0 with 0 warnings |
+| `make build` / gate pass | done | build 9,943 pages; `node scripts/qms-check.mjs` exits 0 with 0 warnings |
 | `STATUS.md` | done | this file |
 | AUD-008 brief-vs-measure check | done | `qms/records/audits/AUD-008.md`: the 300–600 guide covers the story layer; 1,074 whole-page vs 371 story at `51f1128`; seven pages fixed; no rule touched |
 | AUD-007 re-audit after the prose trim | done | `qms/records/audits/AUD-007.md`: 74 of 74 chart pages inside 300–600 words, median 371, range 306–582; 0 findings |
@@ -35,10 +35,10 @@
 
 | Item | State | Evidence |
 |---|---|---|
-| Every chart traced to a table | done | `analysis/<slug>/results.json`, 76 of 76 |
+| Every chart traced to a table | done | `analysis/<slug>/results.json`, 77 of 77 |
 | Table hash recorded and checked | done | `table.sha256` plus the recipe's `output_sha256`; rule 24 recomputes both |
-| `n` recomputed from data | 62 of 76 | `n_basis` = `sum:<column>`, `rows`, `coverage:<key>` or `count:<col>=<value>` |
-| `n` published as an aggregate | 14 of 76 | `n_basis: aggregate` with a written `n_note`; no silent pass |
+| `n` recomputed from data | 63 of 77 | `n_basis` = `sum:<column>`, `rows`, `coverage:<key>` or `count:<col>=<value>` |
+| `n` published as an aggregate | 14 of 77 | `n_basis: aggregate` with a written `n_note`; no silent pass |
 | Headline statistic recomputed | done | money-like coverage totals, otherwise the charted-unit count; all column sums, mins, maxes and medians stay in `statistics` |
 | Page shows the computed figure | done | `ChartFrame` reads `results.json`; rule 24 fails when the built page does not show the value, the hash prefix and the small-sample note |
 | Small-sample disclosure | 23 of 23 | each sub-100 chart carries a written `small_n_note`; the page prints it under the caption |
@@ -48,7 +48,7 @@
 | Gate fails on a hand-typed figure | done | rule 25: 63 printed figures checked, 51 allowed literals in `data/charts-prose.csv` with reasons |
 | Seeded data change reaches the page | done | one `eur` value +1 → results and h1 became €2,305,251 with no `.astro` edit |
 | Seeded contradiction fails | done | typed €9,999,999 → `R25 CH-062: prints €9,999,999` |
-| Rule 25 covers all 76 charts | done | `scripts/tamper_r25.py`: one injected headline per chart; 76 R25 errors naming 76 charts; revert → exit 0 |
+| Rule 25 covers all 77 charts | done | `scripts/tamper_r25.py`: one injected headline per chart; 77 R25 errors naming 77 charts; revert → exit 0 |
 
 ## Phase 1 — core data build
 
@@ -72,7 +72,7 @@
 | Item | State | Evidence |
 |---|---|---|
 | Table-level descriptives | done | `data/descriptives.csv`: 128 tables, 260,976 rows, variables, year range, empty-cell share and join keys; rebuilt from DT-091 |
-| About the data page | done | `/about-the-data/`: reads `data/register.csv` and `data/descriptives.csv` at build time; 9,942 pages build; gate PASS |
+| About the data page | done | `/about-the-data/`: reads `data/register.csv` and `data/descriptives.csv` at build time; 9,943 pages build; gate PASS |
 
 ## Phase 4 — analysis
 
@@ -88,8 +88,8 @@
 | Item | State |
 |---|---|
 | Section 8.1 page template | done for `/charts/profile-taxonomy/`: question title, answer line, density chart, 400-word story, beginner box, nerd box, limits, related charts; 105 KB |
-| `/charts/` thumbnails | done | one range thumbnail per card, drawn from `analysis/<slug>/results.json`; 76 of 76 |
-| Other chart pages to the §8.1 template | done | 76 of 76 carry the order question → answer → chart → story → limits → related; `ChartFrame` limits block and `RelatedCharts` |
+| `/charts/` thumbnails | done | one range thumbnail per card, drawn from `analysis/<slug>/results.json`; 77 of 77 |
+| Other chart pages to the §8.1 template | done | 77 of 77 carry the order question → answer → chart → story → limits → related; `ChartFrame` limits block and `RelatedCharts` |
 | Thin race pages: enrich or `noindex` | done | race template and edition template gained record and limits sections; lowest page 312 words, edition 398 (AUD-010) |
 
 ## Phase 6 — writing and credibility
@@ -104,7 +104,7 @@
 ## Decisions recorded
 
 - **Small samples (MAJ-2):** the brief allows two routes, a complete census or a disclosed small sample. Every sub-100 chart stays published with a written note that says which it is. No data was padded, no chart was withheld, and no `n` was changed to reach 100.
-- **`n` that cannot be rebuilt from an aggregate table:** the record says `n_recomputed: false` and carries the recipe's own explanation. 62 of 76 are rebuilt from the table itself.
+- **`n` that cannot be rebuilt from an aggregate table:** the record says `n_recomputed: false` and carries the recipe's own explanation. 63 of 77 are rebuilt from the table itself.
 - **Headline:** a figure the page must show, written by the generator, not by the page.
 
 ## Standing backlog — closed this pass (2026-12-12)
@@ -136,7 +136,7 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 
 - **MAJ-1**: closed. Register facts, headline figures and printed prose figures are traced. Rule 25 fails on any typed figure that duplicates a computed value, and on any currency or thousands figure without a record or a written reason. The 51 allowed literals are reviewed with the chart record.
 - **MAJ-2**: closed by decision. Every sub-100 chart carries a written small-sample note; no data was padded and no chart was withheld.
-- **MAJ-4**: closed for the 74 chart pages audited. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order. CH-075 and CH-076 use the same template and are checked by R24, R25 and R26.
+- **MAJ-4**: closed for the 74 chart pages audited. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order. CH-075, CH-076 and CH-077 use the same template and are checked by R24, R25 and R26.
 - **MAJ-5**: closed in code. The gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings (LIM-014).
 - **MAJ-6**: the fetch path and clean-clone reproduction are done. The off-GitHub mirror and CI deploy are deferred to the owner (LIM-010, LIM-007).
 

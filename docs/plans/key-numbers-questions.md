@@ -115,7 +115,7 @@ A row marked *held* is a build task, not a research task. Start there.
 | N3 | What does a WorldTour team spend? | budget, one season, by team | SRC-005, one year only |
 | N4 | Does Europe make or buy its bikes? | trade balance in bicycles, USD and weight | CH-059 |
 | N5 | How many bikes arrive per person? | imports per 1,000 people, by country | CH-060 (weight, not a bike count) |
-| N6 | What is a kilogram of bicycle worth? | export value per kg, by country | held: `DT-067` |
+| N6 | What is a kilogram of bicycle worth? | export value per kg, by country | CH-077 |
 | N7 | How much prize money is there per kilometre? | € per km, by race class | needs: race schedules and prize tables |
 | N8 | How many firms build bikes in Europe? | firms and employees, by country | needs: Eurostat structural business statistics |
 

@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/bike-trade.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw);
+const valid = all
+  .filter((r) => r.export_usd_per_kg !== '' && r.export_usd_per_kg !== 'NA')
+  .map((r) => ({
+    country: r.country,
+    value: Number(r.export_usd_per_kg),
+    exportsUsd: Number(r.exports_usd),
+    exportsKg: Number(r.exports_kg),
+  }));
+const top = [...valid].sort((a, b) => b.value - a.value).slice(0, 15);
+const lowest = [...valid].sort((a, b) => a.value - b.value)[0];
+const china = valid.find((r) => r.country === 'China');
+const nAll = all.length;
+const nValid = valid.length;
+
+const W = 980;
+const H = 610;
+const left = 150;
+const right = 92;
+const topY = 54;
+const rowH = 31;
+const barH = 21;
+const plotW = W - left - right;
+const maxX = 90;
+const x = (v: number) => left + (v / maxX) * plotW;
+const y = (i: number) => topY + i * rowH;
+const ticks = [0, 20, 40, 60, 80];
+
+import res from '../../../analysis/bike-value/results.json';
+const F = res.figures;
+
+const values = [
+  { label: 'Reporters in the table', value: nAll.toLocaleString('en-GB') },
+  { label: 'With an export value and weight', value: nValid.toLocaleString('en-GB') },
+  { label: 'Median export value', value: `$${F.export_usd_per_kg_median.formatted} per kg` },
+  { label: 'Highest', value: `${top[0].country} · $${F.export_usd_per_kg_max.formatted} per kg` },
+  { label: 'Lowest', value: `${lowest.country} · $${F.export_usd_per_kg_min.formatted} per kg` },
+  { label: 'Largest exporter by weight', value: china ? china.country : 'not held' },
+];
+---
+
+<Base
+  title="What is a kilogram of bicycle worth?"
+  description={`Export value per kilogram of HS 8712 bicycles for ${F.headline.formatted} Comtrade reporters in 2023, with the median and the highest and lowest reporters named.`}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-077 · Economy &amp; industry</p>
+      <h1>A kilogram of German bicycle is worth more than a kilogram of Chinese bicycle.</h1>
+      <p class="lede">
+        Across {nValid.toLocaleString('en-GB')} reporters with both an export value and a weight,
+        the median kilogram of exported bicycle is worth ${F.export_usd_per_kg_median.formatted}.
+        Germany leads at ${F.export_usd_per_kg_max.formatted} per kg; {lowest.country} is lowest at
+        ${F.export_usd_per_kg_min.formatted}. China, the largest exporter by weight, sits near the
+        bottom. The number is a mix of bike types, not a quality score.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-077"
+      data-dt="DT-067"
+      data-source-id="SRC-034"
+      data-licence="UN Comtrade copyright; official facts"
+      data-n={nAll}
+      kicker={`${nAll} reporters · ${nValid} with an export value and weight · HS 8712, 2023`}
+      title="Export value per kilogram of bicycle"
+      source="UN Comtrade, HS 8712 bicycles and invalid carriages, 2023, official facts"
+      sourceUrl="https://comtradeplus.un.org/"
+      licence="UN Comtrade copyright; official facts"
+      n={nAll}
+      method="Export value in USD divided by export net weight in kilograms for HS 8712, 2023. Only reporters with both fields are drawn; five lack one. The table is data/derived/bike-trade.csv. The bars are the 15 highest values; the median line uses every value. Values are as reported, not adjusted for re-exports or transfer pricing."
+      dataDate=" "
+      caveat={`A kilogram of finished bikes, frames and parts is not one product: Germany and Taiwan export high-value machines, while China exports far more weight at a lower value per kilogram. Entry ports and re-exports distort the ranking, and HS 8712 includes invalid carriages. This is not a retail price and not a measure of quality.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Horizontal bars of export value per kilogram for the 15 highest reporters. The median is ${F.export_usd_per_kg_median.formatted} dollars per kilogram and the highest is ${F.export_usd_per_kg_max.formatted}.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line class="grid" x1={x(t)} x2={x(t)} y1={topY - 8} y2={topY + top.length * rowH} />
+            <text class="annotation-muted" x={x(t)} y={topY + top.length * rowH + 24} text-anchor="middle">${t}</text>
+          </g>
+        ))}
+        <text class="axis-title" x={left - 12} y={topY - 22} text-anchor="end">reporter</text>
+
+        {top.map((r, i) => (
+          <g>
+            <title>{`${r.country}: $${r.value.toFixed(2)} per kg`}</title>
+            <text x={left - 12} y={y(i) + barH - 5} text-anchor="end">{r.country}</text>
+            <rect x={left} y={y(i)} width={Math.max(1, x(r.value) - left)} height={barH} rx="3" fill="var(--accent)" opacity="0.72" />
+            <text class="annotation-muted" x={x(r.value) + 8} y={y(i) + barH - 5}>${r.value.toFixed(2)}</text>
+          </g>
+        ))}
+
+        <line
+          x1={x(Number(F.export_usd_per_kg_median.value))}
+          x2={x(Number(F.export_usd_per_kg_median.value))}
+          y1={topY - 8}
+          y2={topY + top.length * rowH}
+          stroke="var(--ink)"
+          stroke-width="1.3"
+          stroke-dasharray="4 4"
+        />
+        <text class="annotation-muted" x={x(Number(F.export_usd_per_kg_median.value)) + 6} y={topY - 14}>
+          median ${F.export_usd_per_kg_median.formatted}
+        </text>
+
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 12} text-anchor="middle">
+          Export value per kilogram (USD)
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A kilogram is not a unit of quality.</h2>
+      </div>
+      <div class="prose">
+        <h3>What the number mixes</h3>
+        <p>
+          HS 8712 covers complete bicycles, frames and some parts. A kilogram of carbon race frames
+          and a kilogram of children’s bikes are both counted here. Germany and Taiwan sit at the top
+          because their export mix is expensive; China exports much more weight at a lower value per
+          kilogram. The chart cannot separate those two effects.
+        </p>
+        <h3>Why China is low</h3>
+        <p>
+          China is the largest exporter by weight, but its value per kilogram is near the bottom.
+          That is consistent with a high-volume, lower-price mix. It is not evidence that a Chinese
+          bike is worse: the same country can make both a cheap city bike and an expensive race frame, and
+          this table has no model split.
+        </p>
+        <h3>What this cannot say</h3>
+        <p>
+          It cannot say what a rider pays, what a bike weighs at retail, or how quality differs. It
+          also cannot separate re-exports from domestic production. The reporters are not the
+          world, and 5 of them have no export value or weight.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/bike-trade/">Does Europe make its own bikes? →</a>
+    </div>
+  </div>
+
+  <RelatedCharts id="CH-077" />
+</Base>

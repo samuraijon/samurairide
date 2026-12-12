@@ -2267,6 +2267,44 @@ export const chartStudies: Record<string, ChartStudy> = {
       'Most cycling articles are short. The largest pages are tables, not essays, and the census is a floor.',
   },
 
+  '/charts/bike-value/': {
+    background:
+      'A bicycle is traded by weight and by value, and the two do not move together. The customs record gives both for the same shipment, so a value per kilogram can be read directly.',
+    priorArt:
+      'UN Comtrade publishes HS 8712 exports with value and net weight for each reporter. The trade page uses the same table for the balance of trade; it does not divide one by the other.',
+    gap:
+      'A total export value says how large a trade is, not what a kilogram of it is worth. The ratio separates a high-value export mix from a high-volume one.',
+    problem:
+      'The ratio mixes complete bikes, frames and parts, and it is distorted by re-exports and transfer pricing. It is not a retail price.',
+    aim: 'Measure the export value per kilogram of HS 8712 for every reporter that carries both value and weight, and name the highest and lowest.',
+    objectives: [
+      'Read the 37 reporters in the 2023 Comtrade table.',
+      'Keep the 32 that carry both export value and net weight.',
+      'Divide value by weight and rank the reporters.',
+      'Draw the 15 highest with the median of all 32.',
+    ],
+    hypothesis:
+      'If export mix drives the ratio, high-income producers should sit above the median and the largest volume exporter should sit below it.',
+    axes: 'Vertical: reporter. Horizontal: export value per kilogram in USD, from 0 to 90. The dashed line is the median of the 32 reporters with both fields.',
+    derivation:
+      'Export value in USD is divided by export net weight in kilograms for HS 8712 in 2023. The table is data/derived/bike-trade.csv. The median uses all 32 values; the bars show the 15 highest. No adjustment is made for re-exports or transfer pricing.',
+    limits:
+      'HS 8712 covers complete bicycles, frames and some parts, so a kilogram is not one product. Entry ports and re-exports distort the ranking. Five of the 37 reporters lack a value or a weight. The table is not a world total.',
+    results: [
+      'The median export value is $22.81 per kilogram across 32 reporters.',
+      'Germany is highest at $82.23 per kilogram; Malta is lowest at $4.37.',
+      'China is the largest exporter by weight but sits near the bottom of the value ranking.',
+      'Taiwan is second on value per kilogram, after Germany.',
+    ],
+    discussion: [
+      'The gap between Germany and China is a mix effect: high-value machines versus high-volume, lower-price ones.',
+      'A value per kilogram cannot separate a cheap complete bike from an expensive frame, and it says nothing about quality.',
+      'The ratio is useful for trade structure, not for what a rider pays.',
+    ],
+    conclusion:
+      'A kilogram of exported bicycle is worth about $23 at the median, but the range from $4.37 to $82.23 shows that the export mix, not weight alone, sets the value.',
+  },
+
   '/charts/word-history/': {
     background:
       'A word for a machine, a person and an activity can be counted in printed books. Google Books Ngram gives each one as a share of all the words printed in a year, so a rise is a rise in the writing, not only in the number of books.',

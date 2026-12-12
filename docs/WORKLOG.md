@@ -11,6 +11,14 @@
   and 1,041 spend at least a fifth of their distance there. Page `/charts/route-uphill/`;
   `DT-026`, `SRC-013`, CC BY 4.0.
 
+## Done 2026-12-12 — N6
+
+- **N6 built as CH-077.** The 2023 Comtrade table already held export value and net weight, so the
+  held key-number needed a ratio chart. The median exported kilogram is worth $22.81; Germany is
+  highest at $82.23 and Malta lowest at $4.37. China exports the most weight but sits near the
+  bottom of the value ranking. Economy now has twelve charts. Page `/charts/bike-value/`; `DT-067`,
+  `SRC-034`.
+
 ## Done 2026-12-12 — C7
 
 - **C7 built as CH-076.** The 7,304-article census already held every page's wikitext byte length,
