@@ -29,9 +29,9 @@ and recorded the result for each item.
 | 3 | The statement of applicability selects controls and gives reasons for exclusions | pass | `statement-of-applicability.md`: selected controls and an excluded-controls table. |
 | 4 | Every dataset with personal data has an inventory row with a technique and a basis | pass | `data-inventory.csv`: 9 rows; every row has `technique` and `basis`. |
 | 5 | Every high residual risk has a control and an owner | pass | `risk-assessment.csv`: 10 rows; P-01, P-04 and P-05 are high and each has a control and owner. |
-| 6 | No direct identifier of a non-public person appears in a sampled published table or page | pass | Read 10 built pages (`/privacy/`, `/method/`, `/about/`, `/charts/`, `/races/`, `/data/`, `/corrections/`, `/accessibility/`, `/terms/`, `/imprint/`) and 3 derived tables (`peloton-age.csv`, `letour-editions.csv`, `course-speed.csv`). A search for four raw amateur names and the team `VC Amateur Saint-Quentin` in `data/derived/` and `analysis/` returned 0 matches. |
+| 6 | No direct identifier of a non-public person appears in a sampled published table or page | pass | Checked 10 built pages for existence (`/privacy/`, `/method/`, `/about/`, `/charts/`, `/races/`, `/data/`, `/corrections/`, `/accessibility/`, `/terms/`, `/imprint/`); read `/privacy/`, `/method/` and `/about/` in full; read 3 derived tables (`peloton-age.csv`, `letour-editions.csv`, `course-speed.csv`). A search for four raw amateur names and the team `VC Amateur Saint-Quentin` in all of `data/derived/`, `analysis/` and `dist/` returned 0 matches. |
 | 7 | Every published group of people is at or above the disclosure threshold | pass | No published table carries individual-level personal data. The 9 charts with n < 10 count events, teams or prize categories, not people; the k rule is not applied to those units. |
-| 8 | The key is not in the repository, a build log or a page | pass with limitation | No key file, hard-coded key or keyed ID was found. No current output uses the HMAC path, so the control has not run; limitation L3. |
+| 8 | The key is not in the repository, a build log or a page | pass with limitation | No key file, hard-coded key variable or private key block was found. No current output uses the HMAC path, so the control has not run; limitation L3. |
 | 9 | `data/raw/` is gitignored and no raw personal file is tracked | pass | `.gitignore` contains `data/raw/`; `git ls-files data/raw` returned 0 files. |
 | 10 | The privacy page states the alignment and the technique | pass | Built `/privacy/` names the four standards, `HMAC-SHA256`, the key custody and the residual risk. |
 | 11 | The audit record exists and names the standards | pass | This report. |
@@ -61,6 +61,14 @@ and recorded the result for each item.
   and, after a build, the built privacy, method and about pages. It also checks the procedure and
   objective counts.
 - `data/raw/` is gitignored; no raw personal file is tracked.
+
+## Sample read
+
+The audit checked 10 built pages, read the privacy, method and about pages in full, and read three
+derived tables. It searched all of `data/derived/`, `analysis/` and `dist/` for four raw amateur
+names and the team `VC Amateur Saint-Quentin`; no match was found. The published tables use aggregate
+counts; no amateur name, address, licence number or photograph was found in the sample. This is a
+sample, not a proof that no re-identification is possible.
 
 ## Limitations
 

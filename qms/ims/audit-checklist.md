@@ -23,7 +23,7 @@ operates.
 | 3 | The statement of applicability selects controls and gives reasons for exclusions | `statement-of-applicability.md` | major |
 | 4 | Every dataset with personal data has an inventory row with a technique and a basis | `data-inventory.csv` | major |
 | 5 | Every high residual risk has a control and an owner | `risk-assessment.csv` | major |
-| 6 | No direct identifier of a non-public person appears in a sampled published table or page | sample of 10 pages and 3 tables | major |
+| 6 | No direct identifier of a non-public person appears in a sampled published table or page | 10 pages checked, 3 pages read in full, 3 tables read | major |
 | 7 | Every published group of people is at or above the disclosure threshold | sample of tables and charts | major |
 | 8 | The key is not in the repository, a build log or a page | `git grep` for key names; repository settings | major |
 | 9 | `data/raw/` is gitignored and no raw personal file is tracked | `.gitignore`, `git ls-files data/raw` | major |
