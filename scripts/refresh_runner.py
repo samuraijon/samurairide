@@ -118,6 +118,14 @@ def append_run(rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def parents_of(meta: dict) -> set[str]:
+    """Input ids, accepting both the dict form and the older string form."""
+    out: set[str] = set()
+    for item in meta.get("inputs", []):
+        out.add(item.get("id", "") if isinstance(item, dict) else str(item))
+    return {p for p in out if p}
+
+
 def derived_manifests() -> list[dict]:
     """Every registered derived table, ordered so a table runs after its parents."""
     metas = []
@@ -134,7 +142,7 @@ def derived_manifests() -> list[dict]:
     while pending:
         progressed = False
         for meta in list(pending):
-            parents = {i["id"] for i in meta["inputs"]}
+            parents = parents_of(meta)
             if parents <= {m["id"] for m in ordered}:
                 ordered.append(meta)
                 pending.remove(meta)
@@ -149,7 +157,7 @@ def rederive(metas: list[dict], affected: set[str] | None) -> list[dict]:
     """Re-run the recipes whose inputs were affected; record whether the bytes moved."""
     runs: list[dict] = []
     for meta in metas:
-        parents = {i["id"] for i in meta["inputs"]}
+        parents = parents_of(meta)
         if affected is not None and not (parents & affected):
             continue
         started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -214,7 +222,7 @@ def main() -> int:
         metas = derived_manifests()
         print(f"\nderived tables: {len(metas)} registered")
         for meta in metas:
-            print(f"  {meta['id']:8s} <- {', '.join(i['id'] for i in meta['inputs']):24s} {meta['recipe']}")
+            print(f"  {meta['id']:8s} <- {', '.join(sorted(parents_of(meta))):24s} {meta['recipe']}")
         return 0
 
     runs = []
