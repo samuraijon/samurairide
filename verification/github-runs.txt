@@ -1,0 +1,26 @@
+GitHub Actions run evidence
+Recorded 2026-12-12 from https://api.github.com/repos/samuraijon/samurairide/actions/runs
+
+GR-017 — Source refresh
+  1a36d34  push  completed  success
+  https://github.com/samuraijon/samurairide/actions/runs/48903598586
+  Steps: plan, refresh with re-derivation, gate, pull-request step.
+
+  93a6db3  push  completed  failure  (pre-fix run; kept as evidence)
+  https://github.com/samuraijon/samurairide/actions/runs/48903408722
+  Cause: refresh_runner.py assumed every meta input was a dict. Some are
+  strings, so the Plan step raised TypeError before it could run.
+  Fix: 1a36d34002a13ada922e218561c13ff76f1d6b44 accepts both forms.
+
+Quality gate
+  1a36d34  push  completed  success
+  https://github.com/samuraijon/samurairide/actions/runs/48903598617
+
+GR-012 — Kit crawl
+  93a6db3  push  in_progress at the time of this record; started by the first push
+  https://github.com/samuraijon/samurairide/actions/runs/48903408757
+  Two duplicate runs were started by the branch and tag pushes:
+  https://github.com/samuraijon/samurairide/actions/runs/48903398557
+  https://github.com/samuraijon/samurairide/actions/runs/48903396846
+  The local unattended runs are the proof of the crawl itself: 147 images held,
+  236 decision rows, no candidate without a decision.
