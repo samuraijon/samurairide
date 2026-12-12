@@ -11,6 +11,13 @@
   and 1,041 spend at least a fifth of their distance there. Page `/charts/route-uphill/`;
   `DT-026`, `SRC-013`, CC BY 4.0.
 
+## Done 2026-12-12 — M8
+
+- **M8 built as CH-080.** The raw Bike Book already held e-bike propulsion, price and weight, so
+  the held Machine row needed a price-per-kilogram chart. The median e-bike is $78.39 per kg against
+  $133.28 for a pedal bike, because the e-bike is heavier; per bike, the e-bike costs more. Machine
+  now has twelve charts. Page `/charts/ebike-value/`; `DT-102`, `SRC-023`.
+
 ## Done 2026-12-12 — M7
 
 - **M7 built as CH-079.** The raw Bike Book drivetrain field already held a rear cog count, so the

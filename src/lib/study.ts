@@ -2381,6 +2381,44 @@ export const chartStudies: Record<string, ChartStudy> = {
       'Most sport bikes carry eleven rear cogs, city bikes sit lower, and BMX and track are single-speed; the count is a cassette, not a gear combination.',
   },
 
+  '/charts/ebike-value/': {
+    background:
+      'An e-bike carries a motor and a battery, so it is heavier than a pedal bike. A price per kilogram can fall when the weight rises, even if the price per bike also rises.',
+    priorArt:
+      'The e-bike share page counts e-bike model-years. The weight and price pages use the same catalogue but exclude e-bikes, so the two kinds have not been compared on one scale.',
+    gap:
+      'A sticker price says what a bike costs, not what a kilogram of it costs. The catalogue has both price and weight, so the two rankings can be separated.',
+    problem:
+      'Price is an original MSRP, not a retail price, and weight is a maker figure. The two groups also have different category mixes.',
+    aim: 'Compare the median price per kilogram of e-bikes and pedal bikes, and state why the ranking can differ from the sticker price.',
+    objectives: [
+      'Read every complete bike with a USD price and a published weight.',
+      'Split the models into pedal and e-bike by propulsion.',
+      'Divide price by weight for each model-year.',
+      'Compare the medians by category and state the weight effect.',
+    ],
+    hypothesis:
+      'If the battery and motor add more weight than price, e-bikes should cost less per kilogram but more per bike.',
+    axes: 'Vertical: category and kind. Horizontal: median price per kilogram in USD, 0–360. Pedal and e-bike bars sit side by side.',
+    derivation:
+      'One price per kilogram per model-year: original MSRP in USD divided by the median total weight across sizes. USD only, 2015–2026, 100–30,000 USD, 4–40 kg. A group needs at least 30 model-years. The table is data/derived/bike-ebike-value.csv.',
+    limits:
+      'Price is an original MSRP, not a retail price. Weight is the maker’s total weight at a size, not a measured build. The catalogue counts models, not sales, and the category mix differs between the two groups.',
+    results: [
+      'The median e-bike is $78.39 per kilogram; the median pedal bike is $133.28.',
+      'The median e-bike weighs 26.70 kg; the median pedal bike weighs 12.42 kg.',
+      'The median e-bike costs $2,199; the median pedal bike costs $1,500.',
+      'The e-bike bar is lower in every category with enough models to compare.',
+    ],
+    discussion: [
+      'The weight effect is large enough to reverse the sticker-price ranking.',
+      'A lower price per kilogram is not a better bike: it is a heavier bike with a motor and a battery.',
+      'The category mix differs, so the all-bike comparison is a summary, not a like-for-like test.',
+    ],
+    conclusion:
+      'E-bikes cost more per bike but less per kilogram, because the battery and motor add more weight than price.',
+  },
+
   '/charts/word-history/': {
     background:
       'A word for a machine, a person and an activity can be counted in printed books. Google Books Ngram gives each one as a share of all the words printed in a year, so a rise is a rise in the writing, not only in the number of books.',

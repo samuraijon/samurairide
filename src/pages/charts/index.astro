@@ -10,7 +10,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">All eight branches · 79 charts</p>
+      <p class="eyebrow">All eight branches · 80 charts</p>
       <h1>The charts, and the ones we cannot draw yet.</h1>
       <p class="lede">
         Every chart the held data supports end to end: a licensed source, a documented inclusion
@@ -524,6 +524,20 @@ import ChartThumb from '../../components/ChartThumb.astro';
           </p>
           <div class="card-foot">
             <span class="big">11<small> · median rear cogs, road/gravel/mountain</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/ebike-value/">
+          <ChartThumb slug="ebike-value" column="median_usd_per_kg" />
+          <span class="num">CH-080</span>
+          <h3>Do e-bikes cost more per kilogram?</h3>
+          <p>
+            No. The median e-bike is $78.39 per kg against $133.28 for a pedal bike. E-bikes are
+            heavier, so they cost less per kilogram but more per bike.
+          </p>
+          <div class="card-foot">
+            <span class="big">$78.39<small> · median e-bike price per kg</small></span>
             <span class="arrow">→</span>
           </div>
         </a>

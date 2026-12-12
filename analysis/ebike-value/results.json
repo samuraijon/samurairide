@@ -1,0 +1,227 @@
+{
+  "chart": "CH-080",
+  "title": "Do e-bikes cost more per kilogram?",
+  "page": "/charts/ebike-value/",
+  "datasets": [
+    "DT-102"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 12,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Median USD per kilogram for e-bikes and pedal bikes by category, 2015-2026, one price per kilogram per model-year; a catalogue contrast, not a retail price",
+  "editorial_data": "no",
+  "headline": {
+    "label": "charted units",
+    "value": 12,
+    "column": null,
+    "agg": "n",
+    "formatted": "12"
+  },
+  "figures": {
+    "n": {
+      "value": 12,
+      "formatted": "12",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 12,
+      "formatted": "12",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 12,
+      "formatted": "12",
+      "label": "table rows"
+    },
+    "model_years_sum": {
+      "value": 20851.0,
+      "formatted": "20,851",
+      "label": "sum of model_years"
+    },
+    "model_years_min": {
+      "value": 36.0,
+      "formatted": "36",
+      "label": "min of model_years"
+    },
+    "model_years_max": {
+      "value": 7224.0,
+      "formatted": "7,224",
+      "label": "max of model_years"
+    },
+    "model_years_median": {
+      "value": 1209.5,
+      "formatted": "1,209.5",
+      "label": "median of model_years"
+    },
+    "median_usd_per_kg_sum": {
+      "value": 1921.6,
+      "formatted": "1,921.6",
+      "label": "sum of median_usd_per_kg"
+    },
+    "median_usd_per_kg_min": {
+      "value": 38.13,
+      "formatted": "38.13",
+      "label": "min of median_usd_per_kg"
+    },
+    "median_usd_per_kg_max": {
+      "value": 346.39,
+      "formatted": "346.39",
+      "label": "max of median_usd_per_kg"
+    },
+    "median_usd_per_kg_median": {
+      "value": 128.305,
+      "formatted": "128.31",
+      "label": "median of median_usd_per_kg"
+    },
+    "p25_usd_per_kg_sum": {
+      "value": 1011.45,
+      "formatted": "1,011.45",
+      "label": "sum of p25_usd_per_kg"
+    },
+    "p25_usd_per_kg_min": {
+      "value": 27.78,
+      "formatted": "27.78",
+      "label": "min of p25_usd_per_kg"
+    },
+    "p25_usd_per_kg_max": {
+      "value": 157.29,
+      "formatted": "157.29",
+      "label": "max of p25_usd_per_kg"
+    },
+    "p25_usd_per_kg_median": {
+      "value": 67.06,
+      "formatted": "67.06",
+      "label": "median of p25_usd_per_kg"
+    },
+    "p75_usd_per_kg_sum": {
+      "value": 3838.44,
+      "formatted": "3,838.44",
+      "label": "sum of p75_usd_per_kg"
+    },
+    "p75_usd_per_kg_min": {
+      "value": 55.97,
+      "formatted": "55.97",
+      "label": "min of p75_usd_per_kg"
+    },
+    "p75_usd_per_kg_max": {
+      "value": 743.11,
+      "formatted": "743.11",
+      "label": "max of p75_usd_per_kg"
+    },
+    "p75_usd_per_kg_median": {
+      "value": 289.605,
+      "formatted": "289.61",
+      "label": "median of p75_usd_per_kg"
+    },
+    "median_price_usd_sum": {
+      "value": 29172.0,
+      "formatted": "29,172",
+      "label": "sum of median_price_usd"
+    },
+    "median_price_usd_min": {
+      "value": 420.0,
+      "formatted": "420",
+      "label": "min of median_price_usd"
+    },
+    "median_price_usd_max": {
+      "value": 4499.0,
+      "formatted": "4,499",
+      "label": "max of median_price_usd"
+    },
+    "median_price_usd_median": {
+      "value": 2449.0,
+      "formatted": "2,449",
+      "label": "median of median_price_usd"
+    },
+    "median_kg_sum": {
+      "value": 201.87,
+      "formatted": "201.87",
+      "label": "sum of median_kg"
+    },
+    "median_kg_min": {
+      "value": 8.07,
+      "formatted": "8.07",
+      "label": "min of median_kg"
+    },
+    "median_kg_max": {
+      "value": 27.0,
+      "formatted": "27",
+      "label": "max of median_kg"
+    },
+    "median_kg_median": {
+      "value": 13.435,
+      "formatted": "13.44",
+      "label": "median of median_kg"
+    },
+    "coverage_groups": {
+      "value": 12,
+      "formatted": "12",
+      "label": "groups"
+    },
+    "coverage_model_years": {
+      "value": 20851,
+      "formatted": "20,851",
+      "label": "model years"
+    }
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: twelve category/type groups; each needs at least 30 model-years.",
+  "table": {
+    "path": "data/derived/bike-ebike-value.csv",
+    "rows": 12,
+    "sha256": "910d9a30dd1d8dda7504bd1212e6f51d9f070ec20f0cab64eb017620ccd518d0",
+    "recipe": "scripts/bikebook_ebike_value.py",
+    "inputs": [
+      {
+        "id": "SRC-023",
+        "path": "data/raw/bikebook/vehicle_models"
+      }
+    ],
+    "recorded_sha256": "910d9a30dd1d8dda7504bd1212e6f51d9f070ec20f0cab64eb017620ccd518d0",
+    "hash_matches": true
+  },
+  "statistics": {
+    "model_years": {
+      "sum": 20851.0,
+      "min": 36.0,
+      "max": 7224.0,
+      "median": 1209.5
+    },
+    "median_usd_per_kg": {
+      "sum": 1921.6,
+      "min": 38.13,
+      "max": 346.39,
+      "median": 128.305
+    },
+    "p25_usd_per_kg": {
+      "sum": 1011.45,
+      "min": 27.78,
+      "max": 157.29,
+      "median": 67.06
+    },
+    "p75_usd_per_kg": {
+      "sum": 3838.44,
+      "min": 55.97,
+      "max": 743.11,
+      "median": 289.605
+    },
+    "median_price_usd": {
+      "sum": 29172.0,
+      "min": 420.0,
+      "max": 4499.0,
+      "median": 2449.0
+    },
+    "median_kg": {
+      "sum": 201.87,
+      "min": 8.07,
+      "max": 27.0,
+      "median": 13.435
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

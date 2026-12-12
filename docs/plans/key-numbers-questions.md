@@ -25,7 +25,7 @@ A row marked *held* is a build task, not a research task. Start there.
 | M5 | Has the frame material changed in twenty years? | share of new models by material, by year | CH-045 |
 | M6 | Which wheel size won? | share of models by wheel size and year | CH-045 |
 | M7 | How many gears does each category carry? | median cog count and range by category | CH-079 |
-| M8 | Do e-bikes cost more per kilogram? | price per kg, e-bike against pedal bike | needs: e-bike rows are excluded from `DT-027` |
+| M8 | Do e-bikes cost more per kilogram? | price per kg, e-bike against pedal bike | CH-080 |
 
 ## 2. Kit
 

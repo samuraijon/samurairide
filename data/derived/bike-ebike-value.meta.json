@@ -1,0 +1,25 @@
+{
+  "id": "DT-102",
+  "path": "data/derived/bike-ebike-value.csv",
+  "recipe": "scripts/bikebook_ebike_value.py",
+  "inputs": [
+    {
+      "id": "SRC-023",
+      "path": "data/raw/bikebook/vehicle_models"
+    }
+  ],
+  "output_sha256": "910d9a30dd1d8dda7504bd1212e6f51d9f070ec20f0cab64eb017620ccd518d0",
+  "rows": 12,
+  "coverage": {
+    "groups": 12,
+    "model_years": 20851
+  },
+  "licence": "CC BY-SA 4.0",
+  "rules": [
+    "one price per kilogram per model-year",
+    "pedal is exactly ['foot-pedal']; e-bike contains 'pedal-assist'",
+    "weight is the median total_weight across sizes, 4-40 kg",
+    "USD only, 2015-2026, 100-30000 USD",
+    "a group needs at least 30 model-years"
+  ]
+}

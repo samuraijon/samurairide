@@ -118,6 +118,7 @@ export const branches: Branch[] = [
       { id: 'CH-047', title: 'The rise of the e-bike', href: '/charts/ebike-share/' },
       { id: 'CH-048', title: 'What a feature adds to a bike price', href: '/charts/price-gap/' },
       { id: 'CH-079', title: 'How many gears does each bike category carry?', href: '/charts/bike-gears/' },
+      { id: 'CH-080', title: 'Do e-bikes cost more per kilogram?', href: '/charts/ebike-value/' },
     ],
     pages: [],
     gaps: [

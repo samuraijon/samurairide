@@ -1,0 +1,13 @@
+category,kind,model_years,median_usd_per_kg,p25_usd_per_kg,p75_usd_per_kg,median_price_usd,median_kg,licence
+all,pedal,7224,133.28,44.22,392.47,1500,12.42,CC BY-SA 4.0 (Bike Book)
+all,e-bike,3205,78.39,51.43,174.31,2199,26.70,CC BY-SA 4.0 (Bike Book)
+city,pedal,1729,44.52,32.05,67.05,599,12.97,CC BY-SA 4.0 (Bike Book)
+city,e-bike,1512,71.91,49.43,105.89,1990,26.79,CC BY-SA 4.0 (Bike Book)
+mountain,pedal,2997,319.99,136.29,509.09,4499,13.90,CC BY-SA 4.0 (Bike Book)
+mountain,e-bike,1422,87.72,51.05,283.90,2699,27.00,CC BY-SA 4.0 (Bike Book)
+road,pedal,918,346.39,157.29,743.11,2999,8.60,CC BY-SA 4.0 (Bike Book)
+road,e-bike,72,203.09,151.46,484.77,4497,19.20,CC BY-SA 4.0 (Bike Book)
+gravel,pedal,547,293.49,143.07,484.77,2899,9.72,CC BY-SA 4.0 (Bike Book)
+gravel,e-bike,192,181.36,84.69,295.31,3899,24.90,CC BY-SA 4.0 (Bike Book)
+bmx,pedal,997,38.13,27.78,55.97,420,11.60,CC BY-SA 4.0 (Bike Book)
+track,pedal,36,123.33,82.69,241.80,972,8.07,CC BY-SA 4.0 (Bike Book)

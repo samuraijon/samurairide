@@ -50,3 +50,9 @@ CH-046,900,example price band in dollars
 CH-063,1.64,ratio quoted in the chart scale
 CH-063,2.3,ratio quoted in the chart scale
 CH-065,2.3,ratio quoted in the chart scale
+CH-080,78.39,"e-bike median price per kilogram, printed from DT-102"
+CH-080,133.28,"pedal median price per kilogram, printed from DT-102"
+CH-080,26.7,"e-bike median weight, printed from DT-102"
+CH-080,12.42,"pedal median weight, printed from DT-102"
+CH-080,2199,"e-bike median price, printed from DT-102"
+CH-080,1500,"pedal median price, printed from DT-102"

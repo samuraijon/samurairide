@@ -1,0 +1,190 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/bike-ebike-value.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw).map((r) => ({
+  category: r.category,
+  kind: r.kind,
+  modelYears: Number(r.model_years),
+  perKg: Number(r.median_usd_per_kg),
+  p25: Number(r.p25_usd_per_kg),
+  p75: Number(r.p75_usd_per_kg),
+  price: Number(r.median_price_usd),
+  kg: Number(r.median_kg),
+}));
+const order = ['all', 'city', 'mountain', 'road', 'gravel', 'bmx', 'track'];
+const rows = order.flatMap((category) =>
+  ['pedal', 'e-bike'].map((kind) => all.find((r) => r.category === category && r.kind === kind)).filter(Boolean)
+) as typeof all;
+const pedalAll = all.find((r) => r.category === 'all' && r.kind === 'pedal')!;
+const ebikeAll = all.find((r) => r.category === 'all' && r.kind === 'e-bike')!;
+
+const W = 980;
+const H = 660;
+const left = 120;
+const right = 64;
+const top = 54;
+const rowH = 44;
+const barH = 16;
+const plotW = W - left - right;
+const maxX = 360;
+const x = (v: number) => left + (v / maxX) * plotW;
+const y = (i: number) => top + i * rowH;
+const ticks = [0, 100, 200, 300];
+
+import res from '../../../analysis/ebike-value/results.json';
+const F = res.figures;
+
+const values = [
+  { label: 'E-bike median', value: `$${ebikeAll.perKg.toFixed(2)} per kg` },
+  { label: 'Pedal median', value: `$${pedalAll.perKg.toFixed(2)} per kg` },
+  { label: 'E-bike median weight', value: `${ebikeAll.kg.toFixed(2)} kg` },
+  { label: 'Pedal median weight', value: `${pedalAll.kg.toFixed(2)} kg` },
+  { label: 'E-bike median price', value: `$${ebikeAll.price.toLocaleString('en-GB')}` },
+  { label: 'Pedal median price', value: `$${pedalAll.price.toLocaleString('en-GB')}` },
+];
+---
+
+<Base
+  title="Do e-bikes cost more per kilogram?"
+  description={`Median price per kilogram for e-bikes and pedal bikes in the Bike Book, 2015–2026: e-bikes are heavier, so they cost less per kilogram even when they cost more per bike.`}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-080 · Machine</p>
+      <h1>E-bikes cost less per kilogram, not more.</h1>
+      <p class="lede">
+        The median e-bike is ${ebikeAll.perKg.toFixed(2)} per kilogram; the median pedal bike is
+        ${pedalAll.perKg.toFixed(2)}. E-bikes are heavier, so the price per kilogram falls even when
+        the price per bike rises. The pattern holds in every category with enough models to compare.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-080"
+      data-dt="DT-102"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={all.length}
+      kicker={`${all.length} groups · 2015–2026 · USD only`}
+      title="Median price per kilogram, e-bike against pedal bike"
+      source="Bike Book, complete bikes with a USD price and a published weight, 2015–2026"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={all.length}
+      method="One price per kilogram per model-year: original MSRP in USD divided by the median total weight across sizes. USD only, 2015–2026, 100–30,000 USD, 4–40 kg. A group needs at least 30 model-years. The chart shows every published group; BMX and track have no e-bike group, so they appear as pedal-only bars. The table is data/derived/bike-ebike-value.csv."
+      dataDate=" "
+      caveat={`<b>Price is original MSRP, not a retail price.</b> Weight is the maker’s total weight at a size, not a measured build. E-bikes are heavier, so a lower price per kilogram does not mean a cheaper bike: the median e-bike costs more per bike. BMX and track have no e-bike group, so they appear as pedal-only bars. The catalogue counts models, not sales, and the category mix differs between the two groups.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Grouped bars of median price per kilogram for pedal bikes and e-bikes. The e-bike median is ${ebikeAll.perKg.toFixed(2)} dollars per kilogram and the pedal median is ${pedalAll.perKg.toFixed(2)}.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line class="grid" x1={x(t)} x2={x(t)} y1={top - 8} y2={top + rows.length * rowH} />
+            <text class="annotation-muted" x={x(t)} y={top + rows.length * rowH + 24} text-anchor="middle">${t}</text>
+          </g>
+        ))}
+        <text class="axis-title" x={left - 12} y={top - 22} text-anchor="end">category</text>
+
+        {rows.map((r, i) => (
+          <g>
+            <title>{`${r.category} ${r.kind}: $${r.perKg.toFixed(2)} per kg, $${r.price.toLocaleString('en-GB')} median price, ${r.kg.toFixed(2)} kg, ${r.modelYears.toLocaleString('en-GB')} model-years`}</title>
+            {(i === 0 || rows[i - 1].category !== r.category) && (
+              <text x={left - 12} y={y(i) + barH + 4} text-anchor="end">{r.category}</text>
+            )}
+            <rect
+              x={left}
+              y={y(i)}
+              width={Math.max(1, x(r.perKg) - left)}
+              height={barH}
+              rx="3"
+              fill={r.kind === 'e-bike' ? 'var(--ink)' : 'var(--accent)'}
+              opacity={r.kind === 'e-bike' ? '0.72' : '0.62'}
+            />
+          </g>
+        ))}
+
+        <g transform={`translate(${left + 8} ${top - 30})`}>
+          <rect x="0" y="-9" width="12" height="12" rx="2" fill="var(--accent)" opacity="0.62" />
+          <text x="18" y="1">pedal</text>
+          <rect x="86" y="-9" width="12" height="12" rx="2" fill="var(--ink)" opacity="0.72" />
+          <text x="104" y="1">e-bike</text>
+        </g>
+
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 12} text-anchor="middle">
+          Median price per kilogram (USD)
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A heavier bike can cost less per kilogram.</h2>
+      </div>
+      <div class="prose">
+        <h3>The weight effect</h3>
+        <p>
+          The median e-bike weighs {ebikeAll.kg.toFixed(2)} kg; the median pedal bike weighs
+          {pedalAll.kg.toFixed(2)} kg. The e-bike carries a motor and a battery, so its price is spread
+          over more kilograms. That is why the e-bike bar is lower even though its median price is
+          higher.
+        </p>
+        <h3>Per bike, not per kilogram</h3>
+        <p>
+          The median e-bike costs ${ebikeAll.price.toLocaleString('en-GB')}; the median pedal bike
+          costs ${pedalAll.price.toLocaleString('en-GB')}. A rider who compares the sticker price sees
+          the opposite ranking. Both statements are true: the e-bike costs more to buy and less per
+          kilogram.
+        </p>
+        <h3>What this cannot say</h3>
+        <p>
+          It cannot say what a rider pays, because the price is an original MSRP. It cannot say how
+          the bikes perform, and it cannot separate a cargo e-bike from a light city e-bike. The
+          catalogue counts models, not sales, and the two groups have different category mixes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/ebike-share/">The rise of the e-bike →</a>
+    </div>
+  </div>
+
+  <RelatedCharts id="CH-080" />
+</Base>
