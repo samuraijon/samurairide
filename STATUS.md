@@ -126,7 +126,7 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 |---|---|---|
 | Postal address for the imprint | `/imprint/` | placeholder live |
 | KvK number, VAT number | `/imprint/` | placeholder live |
-| CI deploy target | Phase 7 | not chosen; the owner must pick a host |
+| CI deploy target | Phase 7 | Cloudflare Pages chosen; `.github/workflows/deploy.yml` is ready; waiting for the owner account, API token, Account ID and DNS |
 | AdSense timing and consent platform | Phase 7 | ads off by default; rule 23 blocks them until trust pages and CMP are ready |
 | Archive the old `main` branch | repo settings | untouched; needs the owner's yes |
 | Raw-data mirror (Hugging Face or a release asset) | MAJ-6 | needs the owner's yes for where it lives |
