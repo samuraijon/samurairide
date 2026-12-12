@@ -24,7 +24,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: kit-crawl
+  group: kit-crawl-fast
   cancel-in-progress: false
 
 jobs:
@@ -40,8 +40,8 @@ jobs:
       - name: Install Pillow
         run: python3 -m pip install --quiet pillow
 
-      - name: Crawl, paced
-        run: python3 scripts/kit_archive.py --limit "${{ github.event.inputs.limit || '120' }}"
+      - name: Crawl, paced and parallel
+        run: python3 scripts/kit_fast_crawl.py --limit "${{ github.event.inputs.limit || '60' }}"
 
       - name: Check the crawl record
         run: |
