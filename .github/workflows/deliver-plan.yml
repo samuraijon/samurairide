@@ -8,7 +8,7 @@ jobs:
     env:
       PATCH_URL: https://temp.sh/dPBlM/plan.mbox.gz
       PATCH_SHA: 6db1837b04d470be356a4330f6b249dd7e9265677285d450a3b7d6819511a83c
-      EXPECTED_TREE: 42d9faa7251a269e263c3aacc8bfa9f1fa19e054
+      EXPECTED_TREE: ce620a65cf4155fc8cde470582b76ce0c29b3ff3
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,10 +26,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           gzip -dc /tmp/plan.mbox.gz > /tmp/plan.mbox
           git am --keep-cr --3way /tmp/plan.mbox
+          git checkout 896982286cd2ececd28b5ef823d026bbd8100068 -- .github/workflows/kit-crawl.yml
           git rm .github/workflows/deliver-plan.yml
           git commit --amend --no-edit
           test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
-          echo "Replayed plan; tree $EXPECTED_TREE"
+          echo "Replayed plan without the workflow edit; tree $EXPECTED_TREE"
       - name: Build and gate the delivered tree
         shell: bash
         run: |
