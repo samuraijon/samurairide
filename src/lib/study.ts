@@ -2232,6 +2232,41 @@ export const chartStudies: Record<string, ChartStudy> = {
       'The car is the other vehicle in seven to nine of every ten hurt cyclists at almost every junction; vans and lorries are most present at junctions of more than four arms.',
   },
 
+  '/charts/article-length/': {
+    background:
+      'The size of an article is a rough measure of how much work went into it. A census of the cycling categories can show whether the record is mostly short stubs or long tables.',
+    priorArt:
+      'The Wikipedia cycling census holds 7,304 articles, their categories and their wikitext byte lengths. The corpus-shape page uses the same table for its concentration curve.',
+    gap:
+      'A cumulative curve shows concentration, but not the common article. The median and the size bins answer a different question: what a typical page looks like.',
+    problem:
+      'Wikitext bytes count templates, links and tables as well as prose. A long table can look like a long article.',
+    aim: 'Describe the distribution of article sizes and name the longest page, with the limit stated.',
+    objectives: [
+      'Read every article in the census.',
+      'Bin the wikitext bytes into seven half-open ranges.',
+      'Report the median, the longest page and the list share.',
+    ],
+    hypothesis:
+      'If the record is built from stubs, most articles should sit under 8 KB, with a small tail of large tables and lists.',
+    axes: 'Vertical: number of articles. Horizontal: wikitext size in bytes, in seven half-open bins from under 2 KB to 64 KB and above.',
+    derivation:
+      'Each article carries the byte length from prop=info. The page bins those lengths and compares them with the census total. No article text is read.',
+    limits:
+      'Bytes are not words, and wikitext includes templates and tables. The 1,200-category cap makes the census a floor, not a complete count of cycling articles.',
+    results: [
+      'The median article is 5,067 wikitext bytes.',
+      'The longest page is the 2026 UCI Mountain Bike season table at 466,621 bytes.',
+      '214 pages are lists by title; size says nothing about quality or readership.',
+    ],
+    discussion: [
+      'The short median fits a record built from team and race stubs.',
+      'The long tail is mostly tables and lists, so a byte count is not a proxy for prose length.',
+    ],
+    conclusion:
+      'Most cycling articles are short. The largest pages are tables, not essays, and the census is a floor.',
+  },
+
   '/charts/word-history/': {
     background:
       'A word for a machine, a person and an activity can be counted in printed books. Google Books Ngram gives each one as a share of all the words printed in a year, so a rise is a rise in the writing, not only in the number of books.',

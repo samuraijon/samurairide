@@ -74,3 +74,4 @@ CH-070,,aggregate,,,,,"51,861 ranked riders form the denominator; the survival t
 CH-073,,aggregate,,,,,"621 race editions form the embedding; the table holds all 8,092 route editions."
 CH-071,,aggregate,,,,,"5,791 routes feed the 73 grid cells; each cell carries its own n."
 CH-075,data/derived/route-gradient.csv,count:status=ok,,,,,
+CH-076,data/derived/article-lengths.csv,rows,,,,,

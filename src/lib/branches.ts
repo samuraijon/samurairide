@@ -608,6 +608,7 @@ export const branches: Branch[] = [
       { id: 'CH-023', title: 'What the Wikipedia cycling corpus is made of', href: '/charts/wiki-corpus/' },
       { id: 'CH-031', title: 'What cycling pages people read, and when', href: '/charts/pageviews/' },
       { id: 'CH-040', title: 'When English switched to bike', href: '/charts/word-history/' },
+      { id: 'CH-076', title: 'How long is a cycling article?', href: '/charts/article-length/' },
     ],
     pages: [],
     gaps: [

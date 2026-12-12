@@ -1,0 +1,118 @@
+{
+  "chart": "CH-076",
+  "title": "How long is a cycling article?",
+  "page": "/charts/article-length/",
+  "datasets": [
+    "DT-099"
+  ],
+  "sources": [
+    "SRC-020"
+  ],
+  "licence": "CC BY-SA 4.0",
+  "n": 7304,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Distribution of wikitext bytes across 7,304 English Wikipedia cycling articles in seven half-open bins; median 5,067 bytes; the longest is a season table at 466,621 bytes",
+  "editorial_data": "no",
+  "headline": {
+    "label": "charted units",
+    "value": 7304,
+    "column": null,
+    "agg": "n",
+    "formatted": "7,304"
+  },
+  "figures": {
+    "n": {
+      "value": 7304,
+      "formatted": "7,304",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 7304,
+      "formatted": "7,304",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 7304,
+      "formatted": "7,304",
+      "label": "table rows"
+    },
+    "pageid_sum": {
+      "value": 269129169950.0,
+      "formatted": "269,129,169,950",
+      "label": "sum of pageid"
+    },
+    "pageid_min": {
+      "value": 844.0,
+      "formatted": "844",
+      "label": "min of pageid"
+    },
+    "pageid_max": {
+      "value": 85012536.0,
+      "formatted": "85,012,536",
+      "label": "max of pageid"
+    },
+    "pageid_median": {
+      "value": 38709347.0,
+      "formatted": "38,709,347",
+      "label": "median of pageid"
+    },
+    "bytes_sum": {
+      "value": 76692214.0,
+      "formatted": "76,692,214",
+      "label": "sum of bytes"
+    },
+    "bytes_min": {
+      "value": 61.0,
+      "formatted": "61",
+      "label": "min of bytes"
+    },
+    "bytes_max": {
+      "value": 466621.0,
+      "formatted": "466,621",
+      "label": "max of bytes"
+    },
+    "bytes_median": {
+      "value": 5067.0,
+      "formatted": "5,067",
+      "label": "median of bytes"
+    },
+    "coverage_articles": {
+      "value": 7304,
+      "formatted": "7,304",
+      "label": "articles"
+    }
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/article-lengths.csv",
+    "rows": 7304,
+    "sha256": "7e2251c01a1e67a1f6041cbb234fe979f03d9bc2ffc90ab50b2733e9c1f87108",
+    "recipe": "scripts/article_length.py",
+    "inputs": [
+      {
+        "id": "SRC-020",
+        "path": "data/derived/wiki-cycling-pages.csv"
+      }
+    ],
+    "recorded_sha256": "7e2251c01a1e67a1f6041cbb234fe979f03d9bc2ffc90ab50b2733e9c1f87108",
+    "hash_matches": true
+  },
+  "statistics": {
+    "pageid": {
+      "sum": 269129169950.0,
+      "min": 844.0,
+      "max": 85012536.0,
+      "median": 38709347.0
+    },
+    "bytes": {
+      "sum": 76692214.0,
+      "min": 61.0,
+      "max": 466621.0,
+      "median": 5067.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

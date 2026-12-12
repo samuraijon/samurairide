@@ -11,6 +11,13 @@
   and 1,041 spend at least a fifth of their distance there. Page `/charts/route-uphill/`;
   `DT-026`, `SRC-013`, CC BY 4.0.
 
+## Done 2026-12-12 — C7
+
+- **C7 built as CH-076.** The 7,304-article census already held every page's wikitext byte length,
+  so the held Culture row needed a distribution chart. The median article is 5,067 bytes; the
+  longest is the 2026 UCI Mountain Bike season table at 466,621 bytes. Culture now has four charts.
+  Page `/charts/article-length/`; `DT-099`, `SRC-020`, CC BY-SA 4.0.
+
 ## Done this pass (rev 66)
 
 - **The catalogue is closed.** Five rows the previous pass called blocked are charts: B3 read the
@@ -87,22 +94,24 @@
   rows with a launch year and a closure marker: CH-061/DT-069, 572 systems, 63 starts in
   2013, 109 marked closed. The search around it is in `docs/data/alternative-sources.md`:
   race articles hold no prize table, Wikidata team aliases cover 53.2% of race-years, and
-  the GitHub repos are scrapers with no data licence. K3 stays held.
+  the GitHub repos are scrapers with no data licence. K3 is blocked; see `docs/analysis/k3-decision.md`.
 - **Alternative sources, not crawls.** World Bank population (CC BY 4.0) and UN Comtrade HS 8712
   (official facts, small extract) unblock three questions: riders per million (CH-058, DT-066),
   bicycle trade balance (CH-059, DT-067) and import weight per person (CH-060, DT-068). The search
   record is `docs/data/alternative-sources.md`, including what was refused: Comext is bulk-only,
   OEC has no licence check, and PCS, FirstCycling and 99spokes stay refused.
-- **K3 is still the one held row not built.** The UCI deposit gives 864 team-name strings but the
-  kit deal table has 70 teams; a name join would be a guess, so it waits for a team-win table.
+- **K3 is blocked, not held.** The UCI deposit gives 1,613 road team-name strings but the kit deal
+  table has 24 lineages; only 6 match after normalisation, and the results cover 2010–2020 while
+  deals run 2003–2027. A name join would be a guess. The missing input is a per-season team-id
+  crosswalk; see `docs/analysis/k3-decision.md`.
 
 - **The held work list, built.** Nine charts from data already in hand: STATS19 hour, month and
   rural/urban (CH-049–051, DT-057–059); rider win share, peloton age and early-win careers
   (CH-052–054, DT-060–062); wins by country and race editions per season (CH-055–056,
   DT-063–064); kit suppliers by country (CH-057, DT-065). The peloton-age page corrects the
   deposit's extraction-date `age` column to the season; the race-days page counts editions and says
-  it cannot count days. `K3` is the only held row not built: a deal-length-by-wins join needs a
-  team-win table the corpus does not carry.
+  it cannot count days. `K3` is blocked: a deal-length-by-wins join needs a per-season team-id
+  crosswalk the corpus does not carry; see `docs/analysis/k3-decision.md`.
 - **`/data` reads the register.** The page is generated from `data/register.csv` at build time
   (32 sources, 7 retrievals, 65 derived tables) and can no longer drift from the file.
 - **STATS19 raw on disk.** The five older scripts now read `data/raw/stats19`, not `/tmp`, so the
@@ -155,8 +164,8 @@
    what to build next, `docs/plans/key-numbers-questions.md` — 8 questions per branch, each with the
    number that answers it and a status (`CH-xxx`, *held*, *needs*). The held rows are now built:
    **S7–S9** (CH-049–051), **R4/R6/R7** (CH-052–054), **K4** (CH-057) and **E7/E8** (CH-055–056).
-   **K3** is deferred: deal length against a winning record needs a team-win table the corpus does
-   not carry, so it is a join to build before it is a chart.
+   **K3** is blocked: deal length against a winning record needs a per-season team-id crosswalk the
+   corpus does not carry; see `docs/analysis/k3-decision.md`.
 1. **Raw-data mirror (`GR-014`).** The 457 MB and 727 MB deposits still live only in the
    worktree. Mirror them outside it before anything else; this is the cause of `NC-004`.
 2. **Sportives and gran fondo.** Done to rev 41: `/sportives/` and `/gran-fondo/` are built from

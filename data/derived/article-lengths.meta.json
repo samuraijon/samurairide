@@ -1,0 +1,22 @@
+{
+  "id": "DT-099",
+  "path": "data/derived/article-lengths.csv",
+  "recipe": "scripts/article_length.py",
+  "inputs": [
+    {
+      "id": "SRC-020",
+      "path": "data/derived/wiki-cycling-pages.csv"
+    }
+  ],
+  "output_sha256": "7e2251c01a1e67a1f6041cbb234fe979f03d9bc2ffc90ab50b2733e9c1f87108",
+  "rows": 7304,
+  "coverage": {
+    "articles": 7304
+  },
+  "licence": "CC BY-SA 4.0",
+  "rules": [
+    "one row per article in the Category:Cycling census, three levels deep",
+    "bytes are wikitext bytes from prop=info, not rendered size",
+    "the census is a floor because the 1,200-category cap was hit"
+  ]
+}

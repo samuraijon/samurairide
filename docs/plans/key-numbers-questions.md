@@ -33,7 +33,7 @@ A row marked *held* is a build task, not a research task. Start there.
 |---|---|---|---|
 | K1 | How old is the average kit brand? | median founding year, and the oldest brand | CH-013 |
 | K2 | How long does a kit deal last? | median deal length, seasons | CH-004 |
-| K3 | Do winning teams keep their kit maker longer? | median deal length, winners against non-winners | needs: a team-win table; `DT-003` carries no team result |
+| K3 | Do winning teams keep their kit maker longer? | median deal length, winners against non-winners | blocked: no stable team id; 6 of 24 kit-deal lineages match a UCI road team string exactly, and results cover 2010–2020 only (see `docs/analysis/k3-decision.md`) |
 | K4 | Which country supplies the peloton's kit? | share of suppliers by country | CH-057 |
 | K5 | How many kit brands sit inside one group? | brands per parent company | CH-014 |
 | K6 | What colour is the peloton? | share of jersey area by colour family | CH-005 |
@@ -103,7 +103,7 @@ A row marked *held* is a build task, not a research task. Start there.
 | C4 | When did "gravel" enter cycling language? | share of all words, by year | needs: a new frozen term list and a Google Ngram fetch |
 | C5 | Which language writes most about cycling? | articles per language edition | needs: Wikimedia API count per wiki |
 | C6 | Which rider is read most? | pageviews per rider, top 50 | needs: a rider list joined to pageviews |
-| C7 | How long is a cycling article? | words per article, distribution | held: corpus census |
+| C7 | How long is a cycling article? | wikitext bytes per article, distribution | CH-076 |
 | C8 | When did the Tour enter books? | share of all words for "Tour de France" | needs: the term is not in the frozen list |
 
 ## 8. Economy and industry
@@ -140,7 +140,8 @@ Start with the rows that need no new source, because each is one honest number t
 1. **S7, S8, S9** — hour, rural/urban and month from the STATS19 files in hand. Three key numbers
    from one table, one script.
 2. **R4, R6, R7** — wins share, peloton age and early-win survival from `DT-007`, `DT-011`, `DT-008`.
-3. **K3, K4** — deal length by winning record, and supplier country from `DT-031` and `DT-033`.
+3. **K4** — supplier country from `DT-031` and `DT-033`. **K3** remains blocked on a per-season
+   team-id crosswalk; see `docs/analysis/k3-decision.md`.
 4. **M4, M5, M6** — mass, material and wheel size from `DT-027`, after a field check.
 5. **E7, E8** — wins by nation and race days per season from `DT-003`.
 

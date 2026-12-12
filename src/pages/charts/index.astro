@@ -10,7 +10,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">All eight branches · 75 charts</p>
+      <p class="eyebrow">All eight branches · 76 charts</p>
       <h1>The charts, and the ones we cannot draw yet.</h1>
       <p class="lede">
         Every chart the held data supports end to end: a licensed source, a documented inclusion
@@ -781,6 +781,20 @@ import ChartThumb from '../../components/ChartThumb.astro';
           </p>
           <div class="card-foot">
             <span class="big">13<small> events checked · 9 with a citable field size</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/article-length/">
+          <ChartThumb slug="article-length" column="bytes" />
+          <span class="num">CH-076</span>
+          <h3>How long is a cycling article?</h3>
+          <p>
+            The median of 7,304 English Wikipedia cycling articles is 5,067 bytes. The longest is a
+            466,621-byte season table, not an essay.
+          </p>
+          <div class="card-foot">
+            <span class="big">5,067<small> · median article, bytes</small></span>
             <span class="arrow">→</span>
           </div>
         </a>

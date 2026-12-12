@@ -1,0 +1,190 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/article-lengths.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  title: r.title,
+  bytes: Number(r.bytes),
+  isList: r.is_list === 'true',
+}));
+const n = rows.length;
+const longest = [...rows].sort((a, b) => b.bytes - a.bytes)[0];
+const lists = rows.filter((r) => r.isList).length;
+
+const bins = [
+  { label: '<2k', lo: 0, hi: 2000 },
+  { label: '2–4k', lo: 2000, hi: 4000 },
+  { label: '4–8k', lo: 4000, hi: 8000 },
+  { label: '8–16k', lo: 8000, hi: 16000 },
+  { label: '16–32k', lo: 16000, hi: 32000 },
+  { label: '32–64k', lo: 32000, hi: 64000 },
+  { label: '64k+', lo: 64000, hi: 1e12 },
+].map((b) => ({ ...b, count: rows.filter((r) => r.bytes >= b.lo && r.bytes < b.hi).length }));
+const maxCount = Math.max(...bins.map((b) => b.count));
+const tickStep = Math.ceil(maxCount / 4 / 100) * 100;
+const countTop = tickStep * Math.ceil(maxCount / tickStep);
+const ticks = Array.from({ length: countTop / tickStep + 1 }, (_, i) => i * tickStep);
+const under2k = bins[0].count;
+
+const W = 980;
+const H = 450;
+const left = 74;
+const right = 24;
+const top = 50;
+const plotH = 290;
+const plotW = W - left - right;
+const slot = plotW / bins.length;
+const barW = slot * 0.68;
+const x = (i: number) => left + i * slot + slot / 2;
+const y = (c: number) => top + plotH * (1 - c / countTop);
+
+import res from '../../../analysis/article-length/results.json';
+const F = res.figures;
+
+const values = [
+  { label: 'Articles in the census', value: n.toLocaleString('en-GB') },
+  { label: 'Median article', value: `${F.bytes_median.formatted} bytes` },
+  { label: 'Longest article', value: `${F.bytes_max.formatted} bytes` },
+  { label: 'Longest title', value: longest.title },
+  { label: 'Articles under 2 KB', value: `${((under2k / n) * 100).toFixed(1)}%` },
+  { label: 'List pages', value: lists.toLocaleString('en-GB') },
+];
+---
+
+<Base
+  title="How long is a cycling article?"
+  description={`The size distribution of ${F.headline.formatted} English Wikipedia cycling articles, with the median and the longest title named.`}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-076 · Culture &amp; history</p>
+      <h1>Half of cycling articles are under {F.bytes_median.formatted} bytes. The longest is a season table.</h1>
+      <p class="lede">
+        A census of {n.toLocaleString('en-GB')} English Wikipedia articles reachable from
+        Category:Cycling has a median of {F.bytes_median.formatted} wikitext bytes. The top tenth is
+        much larger, and the longest page, {longest.title}, carries {F.bytes_max.formatted} bytes.
+        Size is not quality: it measures how much text was written, not how good or how read it is.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-076"
+      data-dt="DT-099"
+      data-source-id="SRC-020"
+      data-licence="CC BY-SA 4.0"
+      data-n={n}
+      kicker={`${n.toLocaleString('en-GB')} articles · wikitext bytes · seven half-open bins`}
+      title="How long a cycling article is"
+      source="English Wikipedia, Category:Cycling and subcategories, read 2026-12-09 (CC BY-SA 4.0)"
+      sourceUrl="https://en.wikipedia.org/wiki/Category:Cycling"
+      licence="CC BY-SA 4.0"
+      n={n}
+      method="Breadth-first walk from Category:Cycling three levels deep, one API request per category, a fixed category cap and 7,304 articles. Each article's wikitext byte length came from prop=info. The table holds one row per article. The chart bins those rows into half-open ranges; no article text is stored or read. List pages are counted separately and are not excluded."
+      dataDate=" "
+      caveat={`<b>Bytes are not words, and the census is a floor.</b> Wikitext includes templates, links and references, so a page with a large table can outweigh a long prose article. The walk stopped at a fixed category cap, so 7,304 is a minimum, not all cycling articles on Wikipedia. The longest page is a season table, not an essay. Size says nothing about quality or readership.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Histogram of article length in ${n} English Wikipedia cycling articles. The median is ${F.bytes_median.formatted} bytes and the longest is ${F.bytes_max.formatted} bytes.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line class="grid" x1={left} x2={W - right} y1={y(t)} y2={y(t)} />
+            <text x={left - 10} y={y(t) + 4} text-anchor="end">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+        <text class="axis-title" x={left - 10} y={top - 22} text-anchor="end">articles</text>
+
+        {bins.map((b, i) => (
+          <g>
+            <title>{`${b.label} bytes · ${b.count} articles`}</title>
+            <rect
+              x={x(i) - barW / 2}
+              y={y(b.count)}
+              width={barW}
+              height={top + plotH - y(b.count)}
+              rx="3"
+              fill={b.lo >= 64000 ? 'var(--orange)' : 'var(--accent)'}
+              opacity={b.lo >= 64000 ? 0.9 : 0.68}
+            />
+            <text class="annotation-muted" x={x(i)} y={top + plotH + 22} text-anchor="middle">{b.label}</text>
+          </g>
+        ))}
+
+        <text class="annotation-muted" x={x(0)} y={top - 6} text-anchor="middle">
+          median {F.bytes_median.formatted} bytes
+        </text>
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 12} text-anchor="middle">
+          Wikitext size (bytes, half-open bins)
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>The record is mostly short entries, with a long table tail.</h2>
+      </div>
+      <div class="prose">
+        <h3>Most pages are short</h3>
+        <p>
+          {((under2k / n) * 100).toFixed(1)}% of the census is under 2 KB, and the median is
+          {' '}{F.bytes_median.formatted} bytes. That is a few paragraphs. Team stubs and race stubs
+          are a large part of the record, which is why a count of “cycling topics” is dominated by
+          short entries.
+        </p>
+        <h3>The tail is tables and lists</h3>
+        <p>
+          The longest page, {longest.title}, is a season table, not an essay. {lists.toLocaleString('en-GB')}
+          {' '}pages are lists by title. A large byte count can mean a long argument or a large table,
+          and this measure cannot tell them apart.
+        </p>
+        <h3>What this cannot say</h3>
+        <p>
+          It cannot say whether an article is good, complete or read. It also cannot say how many
+          cycling articles exist: the fixed category cap makes the census a floor. A page can be
+          long because it is well sourced, or because it carries an unedited results table.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/wiki-corpus/">The shape of the whole corpus →</a>
+    </div>
+  </div>
+
+  <RelatedCharts id="CH-076" />
+</Base>
