@@ -1,0 +1,70 @@
+name: Kit crawl
+
+# GR-002 / GR-012. The kit image archive is refreshed by a run, not by a person
+# remembering a command. Every candidate is written to kit-crawl-log.csv with a
+# decision and a reason; a run that drops a candidate silently is a failed run.
+# The job opens a pull request with the manifest and palette changes.
+on:
+  schedule:
+    - cron: "23 5 2 * *" # second of the month, 05:23 UTC
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum new images to fetch"
+        required: false
+        default: "120"
+  push:
+    paths:
+      - "scripts/kit_archive.py"
+      - ".github/workflows/kit-crawl.yml"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+
+      - name: Crawl, paced
+        run: python3 scripts/kit_archive.py --limit "${{ github.event.inputs.limit || '120' }}"
+
+      - name: Check the crawl record
+        run: |
+          python3 - <<'PY'
+          import csv
+          rows = list(csv.DictReader(open('data/derived/kit-crawl-log.csv', encoding='utf-8')))
+          bad = [r for r in rows if r['decision'] not in ('kept', 'refused', 'skipped') or not r['reason']]
+          if bad:
+              raise SystemExit(f"{len(bad)} unrecorded candidate(s)")
+          held = sum(1 for _ in csv.DictReader(open('data/derived/kit-images.csv', encoding='utf-8')))
+          print(f"{len(rows)} decisions, {held} images held")
+          PY
+
+      - name: Open a pull request with the new manifest rows
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "Kit crawl: record the monthly image pass"
+          title: "Kit crawl: monthly image pass"
+          body: |
+            Automated by `.github/workflows/kit-crawl.yml` (GR-002, GR-012).
+
+            `kit-crawl-log.csv` has one row per candidate with a decision and a reason.
+            `kit-images.csv` and `kit-palettes.csv` carry the new measurements.
+            An image is only measured when its Commons licence is free; non-free
+            files are refused before download and recorded as refused.
+          branch: crawl/kit-images
+          delete-branch: true
+          add-paths: |
+            data/derived/kit-images.csv
+            data/derived/kit-palettes.csv
+            data/derived/kit-crawl-log.csv

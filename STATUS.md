@@ -105,6 +105,16 @@
 - **`n` that cannot be rebuilt from an aggregate table:** the record says `n_recomputed: false` and carries the recipe's own explanation. 60 of 74 are rebuilt from the table itself.
 - **Headline:** a figure the page must show, written by the generator, not by the page.
 
+## Standing backlog — closed this pass (2026-12-11)
+
+| Row | State | Evidence |
+|---|---|---|
+| GR-002 kit image crawl | closed | `kit-images.csv` 147 images, `kit-palettes.csv` 1,176 rows, `kit-crawl-log.csv` 236 decisions; DT-005/DT-098 registered |
+| GR-012 crawl automation | closed | `scripts/kit_fast_crawl.py` plus `.github/workflows/kit-crawl.yml` (monthly, dispatch and path push), decision row per candidate; gate R27 |
+| GR-013 restoration R0–R5 | automated part closed; human-only part blocked | R3 five of five families; `AUD-011` 106 template witnesses, 0 DOM violations; R4/R5 keyboard, screen-reader, contrast and comprehension need a person, listed in the audit |
+| GR-017 scheduled refresh | closed on push trigger | `.github/workflows/refresh.yml` now also runs when the runner or workflow changes; run evidence in `verification/github-runs.txt`; monthly cron stays scheduled |
+| GR-020 390 px reflow | closed | key-number fallback at ≤720 px; 390 px measurements in `verification/reflow-390.txt`; gate R26 on every chart page |
+
 ## Owner actions (not engineering; placeholders stand)
 
 | Item | Where | State |

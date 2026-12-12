@@ -40,7 +40,7 @@ const chartId = (rest as Record<string, unknown>)['data-chart'];
 const record = Object.values(results).find((r) => r.chart === chartId);
 ---
 
-<figure class="chart-frame chart-hero" {...rest}>
+<figure class="chart-frame chart-hero" data-mobile-list={values.length > 0 ? 'true' : 'false'} {...rest}>
   <div class="chart-head">
     <p class="chart-kicker">{kicker}</p>
     <h2>{title}</h2>

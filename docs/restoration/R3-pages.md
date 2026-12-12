@@ -60,15 +60,16 @@ guessing.
 `qms-check` rule 14 fails the release if that verification file is missing, does not report PASS, or
 disagrees with the registered row counts, so the promise cannot rot between builds.
 
-## What is still missing
+## What is built, and what is not
 
 | Family | State |
 |---|---|
 | `/sportives/` | **built 2026-12-10.** The 13-event layer `DT-030` is published as an index: field size, measure, basis, GPX status and the licence table. It is not the lost dataset; no sportive geometry is held. |
 | `/gran-fondo/` | **built 2026-12-10.** The six events with a confirmed GPX, their terms, and the 2% length test that would decide whether a route layer is publishable. No geometry is drawn. |
 
-Both pages state that the 24-route layer `NC-004` destroyed is still not recovered. What would
-upgrade them from an index to a route layer: written permission per event, then the 2% test.
+All five families build. Both index pages state that the 24-route layer `NC-004` destroyed is
+still not recovered. What would upgrade them from an index to a route layer: written permission
+per event, then the 2% test. That is R4, a sourcing task, not a page task.
 
 ## Update 2026-12-08 (rev 23)
 

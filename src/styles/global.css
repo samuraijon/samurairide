@@ -350,10 +350,18 @@ img[data-parallax] { will-change: transform; }
 .chart-body svg { display: block; width: 100%; height: auto; }
 
 @media (max-width: 720px) {
-  .chart-body { overflow-x: auto; }
-  .chart-body svg { min-width: 900px; }
-}
-@media (max-width: 720px) {
+  /* GR-020: at 390 px a 960-unit drawing cannot keep 9 px type without a sideways
+     scroll. The figure re-lays-out as the key-number list instead: title, values,
+     then the caption. No part of the figure scrolls sideways. */
+  .chart-body { overflow: visible; }
+  .chart-body svg { min-width: 0; }
+  .chart-frame[data-mobile-list="true"] { display: flex; flex-direction: column; }
+  .chart-frame[data-mobile-list="true"] .chart-body { display: none; }
+  .chart-frame[data-mobile-list="true"] .key-numbers { order: 1; border-top: 1px solid var(--line-soft); margin-top: var(--s2); }
+  .chart-frame[data-mobile-list="true"] .chart-caption { order: 2; }
+  .chart-frame[data-mobile-list="true"] .value-list li { flex-wrap: wrap; }
+  .chart-frame[data-mobile-list="true"] .value-list li span,
+  .chart-frame[data-mobile-list="true"] .value-list li b { overflow-wrap: anywhere; }
   .route-figure .chart-body { overflow: hidden; }
   .route-figure .chart-body svg { min-width: 0; }
 }

@@ -1,3 +1,25 @@
+## rev 83 — 2026-12-11
+
+**The standing backlog is closed with artefacts and gate rules.**
+
+The kit image archive holds **147** images and **1,176** palette rows, up from 6, and
+`data/derived/kit-crawl-log.csv` records a decision and a reason for all 236 candidates.
+`scripts/kit_fast_crawl.py` fetches 900 px renders with four workers, and
+`.github/workflows/kit-crawl.yml` runs it monthly, on dispatch and when the crawler changes.
+Gate rule R27 fails if the archive falls under 100, a palette is missing, a held image has no
+decision row, or the workflow disappears.
+
+The 390 px chart figure now re-lays-out as its key-number list at 12 px with no sideways scroll.
+Two chart pages were measured at 390 px (`verification/reflow-390.txt`), and gate rule R26 checks
+the component, the stylesheet and every built chart page.
+
+`AUD-011` ran axe-core over 106 template witnesses covering all 9,940 pages: 0 DOM violations.
+Colour contrast, touch targets, keyboard use, screen-reader reading and comprehension need a person;
+the audit names each one. The refresh workflow now also runs on a push that changes it, so the
+first run is evidence rather than an intention; run records are in `verification/github-runs.txt`.
+
+Build 9,940 pages; gate PASS, 0 warnings.
+
 ## rev 82 — 2026-12-11
 
 **The Phase 1 gaps are closed with data, not notes.**

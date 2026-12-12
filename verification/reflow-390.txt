@@ -1,0 +1,24 @@
+GR-020 — 390 px reflow measurement
+Date: 2026-12-11
+Method: Playwright/Chromium, viewport 390 x 844, site served from dist/.
+Page 1: /charts/speed/
+  viewport width            390
+  document scrollWidth      375   (no sideways page scroll)
+  figure scrollWidth        334
+  figure clientWidth        334   (no sideways figure scroll)
+  chart body                display: none
+  key numbers               display: block
+  key-number font           12 px
+  data-mobile-list          true
+Page 2: /charts/profile-taxonomy/
+  viewport width            390
+  document scrollWidth      375
+  figure scrollWidth        334
+  figure clientWidth        334
+  chart body                display: none
+  key numbers               display: block
+  key-number font           12 px
+  data-mobile-list          true
+Screenshot: verification/reflow-390.png (page 2, 390 px).
+Gate: qms-check rule R26 fails if the component attribute, the mobile CSS rule or
+the removal of the 900 px minimum is undone, and checks every built chart page.

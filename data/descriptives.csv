@@ -88,6 +88,7 @@ stats19-series.csv,DT-094,15,10,2019,2023,12.7,year,Open Government Licence v3.0
 goldencheetah-deposit.csv,DT-095,185,6,,,0.1,,CC0 1.0
 ecocounter-daily.csv,DT-096,624,12,2019,2024,0.0,year,Datenlizenz Deutschland - Namensnennung 2.0
 gbfs-snapshot.csv,DT-097,3,10,,,0.0,ISO country,GBFS public feeds; each operator's terms
+kit-crawl-log.csv,DT-098,236,7,,,10.8,,Commons licence per row
 brand-founding-review.csv,,337,11,,,35.2,,
 colour-share.csv,,194,7,2010,2026,0.0,season,
 deal-survival.csv,,15,7,,,0.0,,
@@ -100,14 +101,14 @@ kit-colours-national.csv,,100,12,,,0.4,,
 kit-colours.csv,,103,12,,,0.4,,
 kit-deals.csv,,70,8,,,10.7,team id,
 kit-discipline-legend.csv,,8,2,,,0.0,,
-kit-images.csv,,6,12,,,0.0,,
+kit-images.csv,,147,12,,,0.2,,
 kit-index-manifest-2.csv,,13,3,,,0.0,,
 kit-index-manifest.csv,,9,3,,,0.0,,
 kit-listed.csv,,7,5,,,0.0,,
 kit-milestones.csv,,15,4,2006,2027,0.0,year,
 kit-national-deals.csv,,14,6,,,10.7,ISO country,
 kit-owners.csv,,19,3,,,1.8,,
-kit-palettes.csv,,48,6,,,0.0,,
+kit-palettes.csv,,1176,6,,,0.0,,
 kit-price-pairs.csv,,8,6,,,0.0,,
 kit-prices.csv,,8,5,2013,2026,0.0,year,
 kit-profile-facets.csv,,9,2,,,0.0,,

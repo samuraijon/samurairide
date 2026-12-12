@@ -229,6 +229,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/kit-crawl-log.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/kit-deals.csv"
   },
   {
@@ -516,8 +520,8 @@
    "path": "data/derived/women-share.csv"
   }
  ],
- "output_sha256": "836446bfaf22e20f0519d58e2c9848a5a4cf1ec435b69310bdeb4eb9add43023",
- "rows": 1136,
+ "output_sha256": "9b4f14ba2753dc26b23d9769d6b912783132689bb1d133db36e9302a5f9130c6",
+ "rows": 1143,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",
  "rules": [

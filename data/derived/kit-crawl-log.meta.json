@@ -1,0 +1,20 @@
+{
+ "id": "DT-098",
+ "path": "data/derived/kit-crawl-log.csv",
+ "recipe": "scripts/kit_fast_crawl.py",
+ "inputs": [
+  {
+   "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/wiki/Category:Cycling_team_jerseys"
+  }
+ ],
+ "output_sha256": "c93ab72b732c40ad5d02ca8678865068ebabe9664987e1b84acef1fa6357ead5",
+ "rows": 236,
+ "generated": "2026-12-11",
+ "licence": "Commons licence per row",
+ "rules": [
+  "one row per candidate with a decision and a reason",
+  "a non-free file is refused before download",
+  "a held image with no earlier decision is backfilled, not hidden"
+ ]
+}

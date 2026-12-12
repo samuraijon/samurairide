@@ -944,6 +944,62 @@ if (existsSync(join(ROOT, 'dist'))) {
 }
 
 // ---------------------------------------------------------------------------
+// Rule 26: the 390 px reflow (GR-020)
+// ---------------------------------------------------------------------------
+// The phone layout must show the key numbers, not a 900-unit drawing that scrolls
+// sideways. The rule checks the component, the stylesheet and every built chart
+// page, so removing the fallback or bringing back the min-width fails the gate.
+{
+  const frame = read('src/components/ChartFrame.astro');
+  const css = read('src/styles/global.css');
+  if (!frame.includes("data-mobile-list={values.length > 0 ? 'true' : 'false'}")) {
+    fail('R26', 'ChartFrame does not declare the mobile key-number fallback');
+  }
+  if (!/\.chart-frame\[data-mobile-list="true"\] \.chart-body \{\s*display:\s*none;?\s*\}/.test(css)) {
+    fail('R26', 'global.css has no mobile rule that hides the fixed-width chart body');
+  }
+  if (/\.chart-body svg \{\s*min-width:\s*900px;?\s*\}/.test(css)) {
+    fail('R26', 'global.css still forces a 900 px chart minimum, which scrolls sideways');
+  }
+  if (exists('dist/charts')) {
+    let pages = 0;
+    for (const c of csvRows('data/charts.csv')) {
+      const slug = c.page.replace(/^\/|\/$/g, '').split('/').pop();
+      const page = `dist/charts/${slug}/index.html`;
+      if (!exists(page)) continue;
+      pages++;
+      if (!read(page).includes('data-mobile-list="true"')) {
+        fail('R26', `${c.id}: built chart page has no mobile key-number fallback`);
+      }
+    }
+    note(`R26 ${pages} chart page(s) carry the mobile fallback; no fixed 900 px width`);
+  } else {
+    note('R26 component and stylesheet checked; no dist/ to inspect');
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Rule 27: the kit crawl has its artefacts and a runnable entry point (GR-002/012)
+// ---------------------------------------------------------------------------
+{
+  const images = exists('data/derived/kit-images.csv') ? csvRows('data/derived/kit-images.csv') : [];
+  const palettes = exists('data/derived/kit-palettes.csv') ? csvRows('data/derived/kit-palettes.csv') : [];
+  const logText = exists('data/derived/kit-crawl-log.csv') ? read('data/derived/kit-crawl-log.csv').trim() : '';
+  const log = logText ? csvRows('data/derived/kit-crawl-log.csv') : [];
+  if (images.length < 100) fail('R27', `kit-images.csv has ${images.length} images; the target is 100`);
+  if (palettes.length < images.length * 8) fail('R27', `kit-palettes.csv has ${palettes.length} rows for ${images.length} images`);
+  if (log.length === 0) fail('R27', 'kit-crawl-log.csv is missing or empty');
+  const decisions = new Set(['kept', 'refused', 'skipped']);
+  const bad = log.filter((r) => !decisions.has(r.decision) || !r.reason);
+  if (bad.length) fail('R27', `${bad.length} crawl-log row(s) have no decision or reason`);
+  const keptTitles = new Set(log.filter((r) => r.decision === 'kept').map((r) => r.commons_title));
+  const unlogged = images.filter((r) => !keptTitles.has(r.commons_title));
+  if (unlogged.length) fail('R27', `${unlogged.length} held image(s) have no kept row in the crawl log`);
+  if (!exists('.github/workflows/kit-crawl.yml')) fail('R27', 'no scheduled kit-crawl workflow');
+  note(`R27 ${images.length} images, ${palettes.length} palette rows, ${log.length} crawl decisions, workflow present`);
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 aligned\n');

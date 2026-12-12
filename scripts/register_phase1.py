@@ -10,6 +10,7 @@ Run: python3 scripts/register_phase1.py
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -289,6 +290,29 @@ def main() -> int:
         "Recipe scripts/gbfs_snapshot.py. A snapshot, not a time series; the retrieval time is a "
         "column, not an assumption."
     ))
+
+    # GR-002 / GR-012: the kit crawl now has 147 measured images, a decision row
+    # for every candidate and a scheduled workflow.
+    kit = ROOT / "data" / "derived" / "kit-images.csv"
+    kit_sha = hashlib.sha256(kit.read_bytes()).hexdigest()
+    put("DT-005", sha256=kit_sha,
+        coverage="147 images and 1,176 palette rows (8 per image)",
+        notes=("Stored files in data/raw/kit-images; palettes in data/derived/kit-palettes.csv. "
+               "Built by scripts/kit_archive.py / kit_fast_crawl.py; every candidate has a row in DT-098. "
+               "The raw files stay gitignored, the manifest and hashes are committed."))
+    m = meta("DT-098")
+    add({
+        "id": "DT-098", "kind": "derived",
+        "name": "Kit crawl decision log",
+        "url": m["path"], "licence": "Commons licence per row", "class": "B", "retrieved": day,
+        "sha256": m["output_sha256"],
+        "coverage": f"{m['rows']} candidate decisions; kept, refused and skipped all recorded",
+        "notes": ("Recipe scripts/kit_fast_crawl.py and scripts/kit_archive.py. One row per candidate "
+                  "with a reason; non-free files are refused before download; six pre-log images are "
+                  "backfilled, not hidden. The scheduled run is .github/workflows/kit-crawl.yml."),
+        "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
+        "usage_basis": "open-licence",
+    })
 
     m = meta("DT-093")
     add({
