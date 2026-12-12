@@ -253,6 +253,18 @@
    at 23.5% serious; slip roads take 0.7% at 34.7%. Deferred: an exposure table, and reading age,
    vehicle and posted limit inside each junction type.
 
+## Host
+
+- **GitHub Pages.** `.github/workflows/pages.yml` builds `dist/`, runs the gate before and after the
+  build, uploads the artifact and deploys it. A push to `handbook/main` publishes; a manual run does
+  the same. The step-by-step record is `docs/deploy.md`.
+- **Base path.** A project site is served from the repository name, so the build carries
+  `/samurairide`. `astro.config.mjs` sets `base`; `scripts/pages-base.mjs` adds the prefix to the
+  hard-coded links in the built HTML, and the map page reads it from `import.meta.env.BASE_URL` at
+  run time.
+- **Custom domain.** `samurairide.com` is not connected. Connecting it needs a DNS change and turns
+  the base path off; the owner has not given that yes.
+
 ## Advertising (later)
 
 - **Plumbing is in place.** `src/lib/ads.ts` reads `PUBLIC_ADSENSE_CLIENT`; when it holds a valid

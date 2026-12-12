@@ -11,8 +11,12 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const path = Astro.url.pathname;
-const canonical = new URL(path, Astro.site ?? 'https://cyclingmeasured.com');
+// The site is served from a sub-path on GitHub Pages. Branch logic below matches
+// against links written as `/charts/...`, so the base comes off the path first.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const here = Astro.url.pathname;
+const path = base && here.startsWith(base) ? here.slice(base.length) || '/' : here;
+const canonical = new URL(`${base}${path}`, Astro.site ?? 'https://cyclingmeasured.com');
 
 const branchFor = (p: string) => {
   const found = branches.find(

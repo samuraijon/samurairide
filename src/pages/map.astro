@@ -133,6 +133,8 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
 
     // One ink for every route; the season is a filter, not a colour scale.
     const INK = '#1d1d1f';
+    // The map files are fetched at run time, so they need the Pages base path.
+    const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 
     const container = document.getElementById('route-map');
     const seasonSelect = document.getElementById('map-season') as HTMLSelectElement | null;
@@ -163,7 +165,7 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
 
       // Density is a world-zoom layer: past z6 the same raster is scaled up until
       // its cells stop meaning anything, so it is swapped out for the line layers.
-      const density = L.imageOverlay('/data/map/density.png', [[-85.0511, -180], [85.0511, 180]], {
+      const density = L.imageOverlay(`${BASE}/data/map/density.png`, [[-85.0511, -180], [85.0511, 180]], {
         opacity: 0.9,
         interactive: false,
         className: 'density-overlay',
@@ -250,7 +252,7 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
         if (overviewLoaded) return;
         overviewLoaded = true;
         try {
-          const response = await fetch('/data/map/overview.json');
+          const response = await fetch(`${BASE}/data/map/overview.json`);
           overview = await response.json();
           // Season is not repeated per line: it is read from the route name prefix.
           for (const slug of Object.keys(overview)) {
@@ -320,7 +322,7 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
           if (loadedRegions.has(key)) continue;
           loadedRegions.add(key);
           try {
-            const response = await fetch(`/data/map/routes/${key}.json`);
+            const response = await fetch(`${BASE}/data/map/routes/${key}.json`);
             if (!response.ok) continue;
             drawRegion(key, await response.json());
           } catch {
@@ -334,11 +336,11 @@ const longRoutes = points.filter((p) => p.km >= 200).length;
         const slug = hash.slice(2);
         try {
           const table: Record<string, string> =
-            lookup ?? (await (await fetch('/data/map/lookup.json')).json());
+            lookup ?? (await (await fetch(`${BASE}/data/map/lookup.json`)).json());
           lookup = table;
           const key = table[slug];
           if (!key) return;
-          const routes: Record<string, RegionRoute> = await (await fetch(`/data/map/routes/${key}.json`)).json();
+          const routes: Record<string, RegionRoute> = await (await fetch(`${BASE}/data/map/routes/${key}.json`)).json();
           const route = routes[slug] ?? Object.values(routes)[0];
           if (!route) return;
           L.polyline(route.p, { color: '#0071e3', weight: 5, opacity: 1 }).addTo(map);

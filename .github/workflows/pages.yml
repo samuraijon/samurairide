@@ -1,0 +1,56 @@
+name: pages
+
+# Phase 7: publish the static build to GitHub Pages.
+# A push to the handbook branch, or a manual run, builds the site, runs the
+# quality gate before and after the build, then uploads dist/ and deploys it.
+# A failing gate stops the job, so a bad build never reaches the live site.
+on:
+  push:
+    branches: [handbook/main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Recompute chart records
+        run: python3 scripts/emit_results.py
+
+      - name: Gate, before the build
+        run: node scripts/qms-check.mjs
+
+      - name: Build
+        run: npm run build
+
+      - name: Gate, after the build
+        run: node scripts/qms-check.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

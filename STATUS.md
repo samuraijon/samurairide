@@ -2,7 +2,7 @@
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
 **Last updated:** 12 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** complete. Repo work and deploy preparation are done; the first deploy is owner-only (two Cloudflare secrets and one workflow run).
+**Plan status:** complete. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008).
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -121,9 +121,11 @@
 
 | Item | State | Evidence |
 |---|---|---|
-| Cloudflare Pages project and workflow | ready | `.github/workflows/deploy.yml`, `docs/deploy.md` |
-| First deploy | owner-blocked | add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run `Actions → deploy` on `handbook/main` |
-| Custom domain | owner-blocked | after the first deploy, add `samurairide.com` and the DNS records Cloudflare shows |
+| GitHub Pages workflow | ready | `.github/workflows/pages.yml`, `docs/deploy.md` |
+| Pages source setting | GitHub Actions | repository Pages settings (`build_type: workflow`) |
+| Live URL | `https://samuraijon.github.io/samurairide/` | `pages` workflow on `handbook/main`; the project site carries the `/samurairide` base path |
+| Custom domain `samurairide.com` | not connected | needs the owner's DNS change; the base path comes off with it (LIM-007) |
+| Ads | off | LIM-008; GitHub Pages is not the host for ad revenue |
 
 ## Owner actions (not engineering; placeholders stand)
 
@@ -134,7 +136,7 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 |---|---|---|
 | Postal address for the imprint | `/imprint/` | placeholder live |
 | KvK number, VAT number | `/imprint/` | placeholder live |
-| CI deploy target | Phase 7 | Cloudflare Pages ready; owner must add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run Actions → deploy; custom domain and DNS follow |
+| CI deploy target | Phase 7 | GitHub Pages publishes on every push to `handbook/main`; the custom domain `samurairide.com` and its DNS records still need the owner's yes |
 | AdSense timing and consent platform | Phase 7 | ads off by default; rule 23 blocks them until trust pages and CMP are ready |
 | Archive the old `main` branch | repo settings | untouched; needs the owner's yes |
 | Raw-data mirror (Hugging Face or a release asset) | MAJ-6 | needs the owner's yes for where it lives |
@@ -146,7 +148,7 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 - **MAJ-2**: closed by decision. Every sub-100 chart carries a written small-sample note; no data was padded and no chart was withheld.
 - **MAJ-4**: closed for the 74 chart pages audited. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order. CH-075 to CH-085 use the same template and are checked by R24, R25 and R26.
 - **MAJ-5**: closed in code. The gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings (LIM-014).
-- **MAJ-6**: the fetch path and clean-clone reproduction are done. The off-GitHub mirror and CI deploy are deferred to the owner (LIM-010, LIM-007).
+- **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. The off-GitHub mirror is deferred to the owner (LIM-010); the custom domain is LIM-007.
 
 Every remaining owner or external item is a stated limitation with an owner and a trigger. The full
 set is in [`qms/records/limitations.csv`](qms/records/limitations.csv).

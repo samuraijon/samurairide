@@ -1,39 +1,38 @@
-# Deploy to Cloudflare Pages
+# Deploy to GitHub Pages
 
-Phase 7 uses Cloudflare Pages for the static Astro build. GitHub Pages is not used because its
-terms do not allow a site that generates ad revenue, and this handbook plans to carry ads later.
+Phase 7 publishes the static Astro build with GitHub Pages, through GitHub Actions.
 
-Cloudflare Pages fits the build: 211 MB and 10,231 files are inside the Free plan limits of
-20,000 files and 25 MiB per file. Bandwidth for static assets is not charged.
+**Live URL:** <https://samuraijon.github.io/samurairide/>
+
+The URL ends in the repository name because a project site is served from a sub-path. The build
+therefore carries the base path `/samurairide`: `astro.config.mjs` sets it, and
+`scripts/pages-base.mjs` adds it to the hard-coded links in `dist/` after the build. If the
+repository is renamed or a custom domain is connected, change both places together.
 
 ## What the repository does
 
-`.github/workflows/deploy.yml` runs only when a maintainer starts it. It installs from the
-lockfile, recomputes the chart records, builds `dist/`, runs the quality gate, and uploads `dist/`
-to the `samurairide-handbook` Pages project. It never deploys when the gate fails.
+`.github/workflows/pages.yml` runs on every push to `handbook/main`, and by hand from
+**Actions → pages → Run workflow**. It installs from the lockfile, recomputes the chart records,
+runs the quality gate, builds `dist/`, runs the gate again, uploads `dist/` as the Pages artifact
+and deploys it. A failing gate stops the job, so a bad build never reaches the live site.
 
-## Owner steps
+The Pages source is **GitHub Actions**, not a branch. No build output is committed.
 
-Do these once. They change an external account and DNS, so they are the owner's, not the agent's.
+## What the owner adds
 
-1. Create a Cloudflare account.
-2. In **Workers & Pages**, create a Pages project named `samurairide-handbook`.
-   Choose **Direct Upload**, not Git integration. Set the production branch to `handbook-main`.
-3. Create an API token with **Account → Cloudflare Pages → Edit** for the account.
-4. Copy the Cloudflare **Account ID** from the dashboard.
-5. In GitHub, open **Settings → Secrets and variables → Actions** and add:
-   - `CLOUDFLARE_API_TOKEN`
-   - `CLOUDFLARE_ACCOUNT_ID`
-6. In GitHub, open **Actions → deploy → Run workflow**, select `handbook/main`, and run it.
-7. In Cloudflare Pages, open the project, add the custom domain `samurairide.com`, and create the
-   DNS records that Cloudflare shows at the domain registrar.
-8. Wait for the certificate, then open `https://samurairide.com/` and check the home page, a chart
-   page, and `/method/`.
+Nothing is needed for the site to publish; it publishes on the next push or manual run.
 
-The workflow has not run yet. No public URL exists until the owner completes steps 1–7.
+Still open, and the owner's call:
+
+1. **Custom domain.** `samurairide.com` is not connected. That needs a DNS change at the registrar
+   plus the custom domain in **Settings → Pages**, and it removes the `/samurairide` base path.
+2. **Ad revenue.** GitHub's terms say Pages is not a host for a site run to make money, so ads stay
+   off here. AdSense is wired in `src/lib/ads.ts` and waits for an ad-capable host and the
+   conditions in `docs/WORKLOG.md`.
 
 ## What stays off
 
 - No DNS, hosting, repository visibility, default branch or deploy-key change happens before the
   owner gives a later yes.
-- Ads stay off. Rule 23 blocks ads until the trust pages and a consent platform are ready.
+- Ads stay off. Rule 23 blocks ads until the trust pages and a consent platform are ready, and
+  GitHub Pages is not the host for ad revenue.

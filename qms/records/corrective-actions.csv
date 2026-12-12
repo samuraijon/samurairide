@@ -11,7 +11,7 @@ CA-102,AUD-005-MAJ-2,Rebuild small-n charts on Tier 0/1 data or justify a census
 CA-103,AUD-005-MAJ-3,Build the trust pages and Methods to spec,agent,2026-12-11,seven pages built; rule 23 armed,done
 CA-104,AUD-005-MAJ-4,Apply the page template; split large tables,agent,2027-02-28,AUD-010 measured 74/74 chart pages inside 300-600 words with limits and related blocks.,closed
 CA-105,AUD-005-MAJ-5,Extend the gate with severities and notifications,agent,2026-12-11,Rules 19-28 are in place and the CI issue step runs; notification is LIM-014.,closed
-CA-106,AUD-005-MAJ-6,"make fetch, raw mirror, default branch, CI deploy",agent,2027-01-15,Fetch and clean clone are done; mirror and deploy are LIM-010 and LIM-007.,deferred
+CA-106,AUD-005-MAJ-6,"make fetch, raw mirror, default branch, CI deploy",agent,2027-01-15,Fetch, clean clone and CI deploy are done. The mirror is LIM-010; the custom domain is LIM-007.,deferred
 CA-107,AUD-005-MIN-1,"Links, hygiene, spelling, register fields",agent,2026-12-11,gate passes with 0 warnings,done
 CA-108,AUD-005-MIN-5,"Protocol: ask, stop, wait; re-read HEAD",agent,2026-12-11,checklist in STATUS.md,done
 CA-109,AUD-006-MIN-1,Trim chart prose to 300-600 words page by page,agent,2027-01-31,"AUD-007: median 371 words, range 306-582, 74 of 74 pages inside 300-600",closed

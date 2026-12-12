@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 39 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner
+> **QMS-DOC-001** · rev 41 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -8,16 +8,17 @@
 
 *Master plan. Supersedes `PLAN-GRAPHS.md` (v2, kept for the audit trail). v3 existed only in chat and was never committed; its branch merge and topic map are folded in below.*
 
-> **Plan status: complete (2026-12-12).** Every repo-actionable phase is done. Deployment is
-> prepared: Cloudflare Pages, a manual workflow, and the gate run before upload. The first deploy
-> is owner-only: add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run the `deploy`
-> workflow. All other owner/external limits are in
+> **Plan status: complete (2026-12-12).** Every repo-actionable phase is done. Deployment runs on
+> GitHub Pages: the `pages` workflow builds, gates and publishes `dist/` at
+> <https://samuraijon.github.io/samurairide/>. Ads stay off, because GitHub's terms keep ad revenue
+> off Pages. All other owner/external limits are in
 > [`qms/records/limitations.csv`](qms/records/limitations.csv).
 
 ## Revision history
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 41 | 2026-12-12 | Host switched to GitHub Pages: `pages` workflow, `/samurairide` base path, Cloudflare deploy removed; ads off | GitHub Pages needs no new account, token or vendor, and the owner asked for it; Pages does not allow ad revenue | CR-034 |
 | 40 | 2026-12-12 | Cloudflare Pages deploy prepared; R2 5,362 m target retired after the ASO/deposit source check; owner action reduced to two secrets and one workflow run | The owner chose deploy; the old target came from the lost build and no current source agrees with it | CR-032, CR-033 |
 | 39 | 2026-12-12 | C4/C8 built as CH-081, C5 CH-082, C6 CH-083, R8 CH-084, K8 CH-085; K3/P8/N7 closed as exclusions with fetch evidence; 80 → 85 charts; 9,951 pages | Every remaining row was attempted over the network; five had usable fields, three did not | CR-027–CR-031, DT-103–DT-107 |
 | 38 | 2026-12-12 | M8 built as CH-080; 79 → 80 charts; 9,946 pages | The raw Bike Book already held e-bike propulsion, price and weight, so the held Machine row needed a price-per-kilogram chart, not a new source | CR-026, DT-102 |
