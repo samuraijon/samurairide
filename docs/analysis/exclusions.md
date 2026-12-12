@@ -16,9 +16,10 @@ same team. Examples that still fail: Alpecin-Premier Tech, Arkéa-B&B Hotels, EF
 Lidl-Trek, Visma-Lease a Bike. The deals run 2003–2027; the winner table stops at 2020. Reproduce
 with `python3 scripts/k3_match.py`.
 
-**Why excluded:** a chart of deal length by winner status would need the 16 unmatched lineages to be
-assigned by a guess. A name join would decide the winner/non-winner split, which is the result. The
-match rate is too low and the seasons do not cover the deals. See `docs/analysis/k3-decision.md`.
+**Why excluded:** a chart of deal length by winner status would need the 17 lineages outside the
+Jaccard match to be assigned by a guess. A name join would decide the winner/non-winner split, which
+is the result. The match rate is too low and the seasons do not cover the deals. See
+`docs/analysis/k3-decision.md`.
 
 ## P8 — How much of the network is traffic-free?
 
