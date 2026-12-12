@@ -2,7 +2,7 @@
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
 **Last updated:** 12 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** complete. Repo work is done; Phase 7 and MR-001 are deferred to the owner.
+**Plan status:** complete. Repo work and deploy preparation are done; the first deploy is owner-only (two Cloudflare secrets and one workflow run).
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -117,6 +117,14 @@
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |
 | GR-020 390 px reflow | closed | key-number fallback at ≤720 px; 390 px measurements in `verification/reflow-390.txt`; gate R26 on every chart page |
 
+## Phase 7 — deploy
+
+| Item | State | Evidence |
+|---|---|---|
+| Cloudflare Pages project and workflow | ready | `.github/workflows/deploy.yml`, `docs/deploy.md` |
+| First deploy | owner-blocked | add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run `Actions → deploy` on `handbook/main` |
+| Custom domain | owner-blocked | after the first deploy, add `samurairide.com` and the DNS records Cloudflare shows |
+
 ## Owner actions (not engineering; placeholders stand)
 
 Every row here is recorded as a stated limitation with an owner and a trigger in
@@ -126,7 +134,7 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 |---|---|---|
 | Postal address for the imprint | `/imprint/` | placeholder live |
 | KvK number, VAT number | `/imprint/` | placeholder live |
-| CI deploy target | Phase 7 | Cloudflare Pages chosen; `.github/workflows/deploy.yml` is ready; waiting for the owner account, API token, Account ID and DNS |
+| CI deploy target | Phase 7 | Cloudflare Pages ready; owner must add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run Actions → deploy; custom domain and DNS follow |
 | AdSense timing and consent platform | Phase 7 | ads off by default; rule 23 blocks them until trust pages and CMP are ready |
 | Archive the old `main` branch | repo settings | untouched; needs the owner's yes |
 | Raw-data mirror (Hugging Face or a release asset) | MAJ-6 | needs the owner's yes for where it lives |

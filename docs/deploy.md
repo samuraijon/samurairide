@@ -30,6 +30,8 @@ Do these once. They change an external account and DNS, so they are the owner's,
 8. Wait for the certificate, then open `https://samurairide.com/` and check the home page, a chart
    page, and `/method/`.
 
+The workflow has not run yet. No public URL exists until the owner completes steps 1–7.
+
 ## What stays off
 
 - No DNS, hosting, repository visibility, default branch or deploy-key change happens before the

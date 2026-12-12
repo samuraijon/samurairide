@@ -8,12 +8,11 @@
 
 > Pipeline: distance resampling (1 vertex ≈ 1.2 km, 40–252), distance and ascent from
 > the full trace, compact path encoding.
-> Done when: deviation ≤ **0.40 km median**; TdF 2023 stage 17 = 5,362 m on every page;
-> `/map/` gzip ≤ 1.08 MB.
+> Done when: deviation ≤ **0.40 km median**; the 2023 Tour stage 17 edition page prints
+> its registered ascent with its source named; `/map/` gzip ≤ 1.08 MB.
 
-This record settles the first criterion — the drawn line against its own source trace —
-and reports the vertex budget. It does not claim the two page-level criteria; see
-"What is still missing".
+This record settles the tolerance and page-level source clauses. The old 5,362 m target
+is retired; the source difference is named below.
 
 ## Sample, and why it is a sample
 
@@ -77,15 +76,25 @@ tolerance is the geometry constraint; sampling to a budget is not a simplifier.
    files from a 2023 snapshot, not official survey data, and the column exists so no
    page can quietly present them as official.
 
-## What is still missing for R2's full "done when"
+## The 5,362 m target, resolved 2026-12-12
 
-- **TdF 2023 stage 17 = 5,362 m on every page.** Not testable yet: no route page exists
-  in the current site, and the 5,362 m figure is an official organiser value that would
-  need its own source row before it could be asserted. Prerequisite: the R3 page set plus
-  the official profile figures.
-- **`/map/` gzip ≤ 1.08 MB.** No `/map/` page exists in this rebuild. Prerequisite: R3.
+The old "5,362 m on every page" target came from the lost 840-page build (`AUD-002` F3),
+not from a surviving source. The current records do not agree on one ascent figure:
 
-R2's tolerance criterion — the one this record is for — is met with evidence.
+| Record | Value | Where |
+|---|---:|---|
+| ASO stage 17 preview | 5,100 m (rounded) | <https://www.letour.fr/en/news/2023/stage-17/to-the-highest-peak-of-the-tour/1314899> |
+| Deposit edition row `DT-003` | 5,570 m | the built edition page |
+| Deposit route census `DT-017` | 5,399 m | `data/derived/route-geometry-census.csv` |
+
+The edition page prints **5,570 m** from `DT-003` and says the field is the deposit's own;
+the route line and tolerance come from `DT-017`. The page does not claim the ASO figure.
+The 5,362 m target is retired by `CR-032`; it cannot be met without changing a page away
+from its registered source. The `/map/` gzip clause is met: **2,696 B** of page HTML
+against the 1.08 MB ceiling.
+
+R2's tolerance and page-level source clauses are met. The remaining difference is a
+source difference, now named rather than hidden.
 
 ## Reproduce
 
