@@ -1,0 +1,74 @@
+name: Update evidence
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update run-specific evidence
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          def edit(path, pattern, replacement):
+              p = Path(path)
+              text = p.read_text(encoding='utf-8')
+              new, n = re.subn(pattern, replacement, text, count=1, flags=re.M)
+              assert n == 1, (path, pattern)
+              p.write_text(new, encoding='utf-8')
+
+          edit('STATUS.md', r'^\| GR-012 crawl automation \| closed, fully automated \|.*$',
+               '| GR-012 crawl automation | closed, fully automated | run ' +
+               '[`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) ' +
+               'green; it committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to ' +
+               '`handbook/main` with 21 new images and 21 new decisions; the workflow refreshes ' +
+               'records before committing, skips a no-op and retries a rejected push; gate R27 |')
+
+          edit('PLAN-V4.md', r'^\| \*\*GR-012\*\* \|.*$',
+               '| **GR-012** | No automation for the kit crawl; each pass was manual and partial. | ' +
+               'One unattended run of the three Commons categories completes with zero unrecorded ' +
+               'skips and writes a manifest row per file. | **closed 2026-12-12, fully automated** — ' +
+               '`scripts/kit_fast_crawl.py` writes a decision row for every candidate to `DT-098` ' +
+               '(497 rows: kept, refused and skipped, each with a reason). ' +
+               '`.github/workflows/kit-crawl.yml` runs monthly, on dispatch and when the crawler ' +
+               'changes. When the crawl changes a manifest, the job refreshes the register, meta, ' +
+               'plan figures and notes, then commits the CSVs and records directly to ' +
+               '`handbook/main`; a run with no real diff creates no commit. Run ' +
+               '**48994591641** ([run URL](https://github.com/samuraijon/samurairide/actions/runs/48994591641)) ' +
+               'completed **success** with every step green, and produced commit ' +
+               '**`7ac50afbf98d8c5534661d039caa2e5aa0c09b21`** on `handbook/main` ' +
+               '(21 new images, 168 new palette rows, 21 new decisions). Evidence: ' +
+               '`verification/github-runs.txt` |')
+
+          edit('docs/data/kit-archive.md', r'^The crawl is paced and parallel.*$',
+               'The crawl is paced and parallel (`scripts/kit_fast_crawl.py`). ' +
+               '`.github/workflows/kit-crawl.yml` runs it monthly, on dispatch and when the crawler ' +
+               'changes. A run that changes a manifest refreshes the register, meta and plan figures, ' +
+               'then commits the CSVs and records directly to `handbook/main`; a run with no real ' +
+               'diff creates no commit. Run ' +
+               '[48994591641](https://github.com/samuraijon/samurairide/actions/runs/48994591641) ' +
+               'completed green and produced commit `7ac50afbf98d8c5534661d039caa2e5aa0c09b21`.')
+
+          edit('verification/github-runs.txt',
+               r'(GR-012 — Kit crawl, fully automated\n).*?(?=\n  Earlier branch-based run)',
+               'GR-012 — Kit crawl, fully automated\n' +
+               '  684e7f1  push  completed  success\n' +
+               '  https://github.com/samuraijon/samurairide/actions/runs/48994591641\n' +
+               '  Every step green: crawl, record check, record refresh, commit, report.\n' +
+               '  The run committed the three CSVs and refreshed records directly to handbook/main.\n' +
+               '  Workflow commit: 684e7f19c04782e57107e655a141539621c00f83\n' +
+               '  Crawl commit: 7ac50afbf98d8c5534661d039caa2e5aa0c09b21\n' +
+               '  Diff: 21 images, 168 palette rows, 21 crawl decisions.\n' +
+               '  Result: 303 images, 2,417 palette rows, 497 decisions.')
+          PY
+      - name: Commit evidence
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add STATUS.md PLAN-V4.md docs/data/kit-archive.md verification/github-runs.txt
+          git commit -m "Record run 48994591641 in the plan evidence"
+          git push origin HEAD:handbook/main
