@@ -76,3 +76,4 @@ CH-071,,aggregate,,,,,"5,791 routes feed the 73 grid cells; each cell carries it
 CH-075,data/derived/route-gradient.csv,count:status=ok,,,,,
 CH-076,data/derived/article-lengths.csv,rows,,,,,
 CH-077,data/derived/bike-trade.csv,rows,,,,Small sample: 37 Comtrade reporters for HS 8712 in 2023; 32 report an export value and weight. Values are as reported; not a world total.,
+CH-078,data/derived/bike-industry-2023.csv,rows,,,,Small sample: 10 countries with 2023 data plus the EU27 total; the EU27 total includes countries not shown.,

@@ -1,0 +1,227 @@
+{
+  "chart": "CH-078",
+  "title": "How many firms and employees does the European bike industry have?",
+  "page": "/charts/bike-firms/",
+  "datasets": [
+    "DT-100"
+  ],
+  "sources": [
+    "SRC-028"
+  ],
+  "licence": "Eurostat, free reuse with attribution",
+  "n": 11,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "2023 enterprises and persons employed for NACE C30.92, 10 countries plus the EU27 total; the EU27 total includes countries not shown",
+  "editorial_data": "no",
+  "headline": {
+    "label": "charted units",
+    "value": 11,
+    "column": null,
+    "agg": "n",
+    "formatted": "11"
+  },
+  "figures": {
+    "n": {
+      "value": 11,
+      "formatted": "11",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 11,
+      "formatted": "11",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 11,
+      "formatted": "11",
+      "label": "table rows"
+    },
+    "year_sum": {
+      "value": 22253.0,
+      "formatted": "22,253",
+      "label": "sum of year"
+    },
+    "year_min": {
+      "value": 2023.0,
+      "formatted": "2,023",
+      "label": "min of year"
+    },
+    "year_max": {
+      "value": 2023.0,
+      "formatted": "2,023",
+      "label": "max of year"
+    },
+    "year_median": {
+      "value": 2023.0,
+      "formatted": "2,023",
+      "label": "median of year"
+    },
+    "turnover_meur_sum": {
+      "value": 19537.41,
+      "formatted": "19,537.41",
+      "label": "sum of turnover_meur"
+    },
+    "turnover_meur_min": {
+      "value": 141.15,
+      "formatted": "141.15",
+      "label": "min of turnover_meur"
+    },
+    "turnover_meur_max": {
+      "value": 10700.0,
+      "formatted": "10,700",
+      "label": "max of turnover_meur"
+    },
+    "turnover_meur_median": {
+      "value": 667.48,
+      "formatted": "667.48",
+      "label": "median of turnover_meur"
+    },
+    "value_added_meur_sum": {
+      "value": 4281.81,
+      "formatted": "4,281.81",
+      "label": "sum of value_added_meur"
+    },
+    "value_added_meur_min": {
+      "value": 21.19,
+      "formatted": "21.19",
+      "label": "min of value_added_meur"
+    },
+    "value_added_meur_max": {
+      "value": 2320.0,
+      "formatted": "2,320",
+      "label": "max of value_added_meur"
+    },
+    "value_added_meur_median": {
+      "value": 155.28,
+      "formatted": "155.28",
+      "label": "median of value_added_meur"
+    },
+    "employed_sum": {
+      "value": 70506.0,
+      "formatted": "70,506",
+      "label": "sum of employed"
+    },
+    "employed_min": {
+      "value": 367.0,
+      "formatted": "367",
+      "label": "min of employed"
+    },
+    "employed_max": {
+      "value": 38029.0,
+      "formatted": "38,029",
+      "label": "max of employed"
+    },
+    "employed_median": {
+      "value": 3099.0,
+      "formatted": "3,099",
+      "label": "median of employed"
+    },
+    "enterprises_sum": {
+      "value": 4585.0,
+      "formatted": "4,585",
+      "label": "sum of enterprises"
+    },
+    "enterprises_min": {
+      "value": 33.0,
+      "formatted": "33",
+      "label": "min of enterprises"
+    },
+    "enterprises_max": {
+      "value": 2440.0,
+      "formatted": "2,440",
+      "label": "max of enterprises"
+    },
+    "enterprises_median": {
+      "value": 220.0,
+      "formatted": "220",
+      "label": "median of enterprises"
+    },
+    "turnover_per_employed_eur_sum": {
+      "value": 3192692.0,
+      "formatted": "3,192,692",
+      "label": "sum of turnover_per_employed_eur"
+    },
+    "turnover_per_employed_eur_min": {
+      "value": 135326.0,
+      "formatted": "135,326",
+      "label": "min of turnover_per_employed_eur"
+    },
+    "turnover_per_employed_eur_max": {
+      "value": 622566.0,
+      "formatted": "622,566",
+      "label": "max of turnover_per_employed_eur"
+    },
+    "turnover_per_employed_eur_median": {
+      "value": 281364.0,
+      "formatted": "281,364",
+      "label": "median of turnover_per_employed_eur"
+    },
+    "coverage_countries": {
+      "value": 10,
+      "formatted": "10",
+      "label": "countries"
+    },
+    "coverage_year": {
+      "value": 2023,
+      "formatted": "2,023",
+      "label": "year"
+    }
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: 10 countries with 2023 data plus the EU27 total; the EU27 total includes countries not shown.",
+  "table": {
+    "path": "data/derived/bike-industry-2023.csv",
+    "rows": 11,
+    "sha256": "b1a2ac4b50a509af1b335c8a7255f2ce16e92342afbeede0121f57d9a039cee9",
+    "recipe": "scripts/bike_industry_2023.py",
+    "inputs": [
+      {
+        "id": "DT-041",
+        "path": "data/derived/bike-industry.csv"
+      }
+    ],
+    "recorded_sha256": "b1a2ac4b50a509af1b335c8a7255f2ce16e92342afbeede0121f57d9a039cee9",
+    "hash_matches": true
+  },
+  "statistics": {
+    "year": {
+      "sum": 22253.0,
+      "min": 2023.0,
+      "max": 2023.0,
+      "median": 2023.0
+    },
+    "turnover_meur": {
+      "sum": 19537.41,
+      "min": 141.15,
+      "max": 10700.0,
+      "median": 667.48
+    },
+    "value_added_meur": {
+      "sum": 4281.81,
+      "min": 21.19,
+      "max": 2320.0,
+      "median": 155.28
+    },
+    "employed": {
+      "sum": 70506.0,
+      "min": 367.0,
+      "max": 38029.0,
+      "median": 3099.0
+    },
+    "enterprises": {
+      "sum": 4585.0,
+      "min": 33.0,
+      "max": 2440.0,
+      "median": 220.0
+    },
+    "turnover_per_employed_eur": {
+      "sum": 3192692.0,
+      "min": 135326.0,
+      "max": 622566.0,
+      "median": 281364.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

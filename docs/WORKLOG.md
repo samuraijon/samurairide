@@ -11,6 +11,13 @@
   and 1,041 spend at least a fifth of their distance there. Page `/charts/route-uphill/`;
   `DT-026`, `SRC-013`, CC BY 4.0.
 
+## Done 2026-12-12 — N8
+
+- **N8 built as CH-078.** The Eurostat table already held enterprises and employment, so the held
+  key-number needed a firm/job chart. The EU27 total is 2,440 enterprises and 38,029 people;
+  Czechia has the most firms and Germany the most employees. Economy now has thirteen charts. Page
+  `/charts/bike-firms/`; `DT-100`, `SRC-028`.
+
 ## Done 2026-12-12 — N6
 
 - **N6 built as CH-077.** The 2023 Comtrade table already held export value and net weight, so the

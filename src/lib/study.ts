@@ -2305,6 +2305,44 @@ export const chartStudies: Record<string, ChartStudy> = {
       'A kilogram of exported bicycle is worth about $23 at the median, but the range from $4.37 to $82.23 shows that the export mix, not weight alone, sets the value.',
   },
 
+  '/charts/bike-firms/': {
+    background:
+      'A manufacturing sector can be many small firms or a few large plants. The count of enterprises and the count of employees answer different questions, and a table with both can show the difference.',
+    priorArt:
+      'Eurostat structural business statistics publish enterprises, persons employed and turnover for NACE C30.92. The industry page uses the same table for turnover and turnover per person; it does not draw the firm count.',
+    gap:
+      'A turnover total says how large the sector is, not how many firms carry it. The enterprise count is in the table but is rarely drawn beside employment.',
+    problem:
+      'Enterprises are legal units, not sites, and employment is persons, not full-time equivalents. The ten countries with a 2023 split are not the whole EU27.',
+    aim: 'Measure the number of enterprises and employees in bicycle manufacturing for the countries that report a 2023 split, and place the EU27 total beside them.',
+    objectives: [
+      'Filter the Eurostat table to 2023.',
+      'Keep the ten countries and the EU27 total.',
+      'Plot enterprises against employees, with turnover as circle area.',
+      'Name the country with the most firms and the one with the most employees.',
+    ],
+    hypothesis:
+      'If firm size differs across countries, the country with the most enterprises should not be the country with the most employees.',
+    axes: 'Horizontal: enterprises, 0–700. Vertical: people employed, 0–8,500. Circle area: turnover in millions of euros. The EU27 total is not plotted.',
+    derivation:
+      'The 2023 rows are filtered from DT-041 into DT-100. Ten countries carry a split; the EU27_2020 row is the total. The scatter uses enterprises and employed; circle area is turnover in millions of euros. No value is modelled.',
+    limits:
+      'NACE C30.92 includes invalid carriages. Enterprises are legal units, not sites; employment is persons, not full-time equivalents. The EU27 total includes countries not shown. 2023 data may be provisional.',
+    results: [
+      'The EU27 total is 2,440 enterprises and 38,029 people employed.',
+      'EU27 turnover is €10,700 million and value added is €2,320 million.',
+      'Czechia has the most enterprises; Germany has the most employees.',
+      'Ten countries report a 2023 split; the EU27 total is larger than their sum.',
+    ],
+    discussion: [
+      'The firm count and the job count peak in different countries, so a policy aimed at “the industry” needs to say which measure it means.',
+      'A country with many small firms can have fewer jobs than a country with a few large plants.',
+      'The table has money and people, not units, so it cannot say how many bicycles are made.',
+    ],
+    conclusion:
+      'The EU27 bicycle sector is 2,440 firms and 38,029 jobs, but the firms are concentrated in Czechia and the jobs in Germany.',
+  },
+
   '/charts/word-history/': {
     background:
       'A word for a machine, a person and an activity can be counted in printed books. Google Books Ngram gives each one as a share of all the words printed in a year, so a rise is a rise in the writing, not only in the number of books.',

@@ -1,0 +1,23 @@
+{
+  "id": "DT-100",
+  "path": "data/derived/bike-industry-2023.csv",
+  "recipe": "scripts/bike_industry_2023.py",
+  "inputs": [
+    {
+      "id": "DT-041",
+      "path": "data/derived/bike-industry.csv"
+    }
+  ],
+  "output_sha256": "b1a2ac4b50a509af1b335c8a7255f2ce16e92342afbeede0121f57d9a039cee9",
+  "rows": 11,
+  "coverage": {
+    "countries": 10,
+    "year": 2023
+  },
+  "licence": "Eurostat, free reuse with attribution",
+  "rules": [
+    "one row per geo for 2023",
+    "10 countries plus the EU27_2020 total",
+    "enterprises are legal units, not sites; employed is persons, not FTE"
+  ]
+}

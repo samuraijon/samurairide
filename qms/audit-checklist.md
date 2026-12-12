@@ -27,7 +27,7 @@ It is the wider, slower look; `node scripts/qms-check.mjs` stays the release gat
 | Item | Threshold |
 |---|---|
 | Gate | exit 0, 0 warnings |
-| Rule 24 | 77 records for 77 charts |
+| Rule 24 | 78 records for 78 charts |
 | Internal links | 0 broken |
 | Images | 0 without alt text |
 | Trust pages | 10 present: about, imprint, privacy, terms, disclaimer, corrections, accessibility, advertising, method, changelog |

@@ -710,6 +710,7 @@ export const branches: Branch[] = [
       { id: 'CH-074', title: 'A team’s filed accounts: staff pay per head', href: '/charts/team-budgets/' },
       { id: 'CH-059', title: 'Does Europe make its own bikes?', href: '/charts/bike-trade/' },
       { id: 'CH-077', title: 'What is a kilogram of bicycle worth?', href: '/charts/bike-value/' },
+      { id: 'CH-078', title: 'How many firms and employees does the European bike industry have?', href: '/charts/bike-firms/' },
       { id: 'CH-060', title: 'How much bicycle arrives per person', href: '/charts/bike-imports/' },
     ],
     pages: [],

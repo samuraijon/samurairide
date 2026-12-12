@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/bike-industry-2023.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw);
+const eu = all.find((r) => r.geo === 'EU27_2020');
+const countries = all
+  .filter((r) => r.geo !== 'EU27_2020')
+  .map((r) => ({
+    geo: r.geo,
+    name: ({
+      DE: 'Germany', IT: 'Italy', NL: 'Netherlands', FR: 'France', PL: 'Poland',
+      ES: 'Spain', PT: 'Portugal', RO: 'Romania', CZ: 'Czechia', BE: 'Belgium',
+    } as Record<string, string>)[r.geo] ?? r.geo,
+    enterprises: Number(r.enterprises),
+    employed: Number(r.employed),
+    turnover: Number(r.turnover_meur),
+  }));
+const maxTurnover = Math.max(...countries.map((r) => r.turnover));
+const mostFirms = [...countries].sort((a, b) => b.enterprises - a.enterprises)[0];
+const mostJobs = [...countries].sort((a, b) => b.employed - a.employed)[0];
+
+const W = 980;
+const H = 620;
+const left = 92;
+const right = 44;
+const top = 42;
+const bottom = 74;
+const plotW = W - left - right;
+const plotH = H - top - bottom;
+const x = (v: number) => left + (v / 700) * plotW;
+const y = (v: number) => top + plotH - (v / 8500) * plotH;
+const r = (v: number) => 4 + 18 * Math.sqrt(v / maxTurnover);
+const xTicks = [0, 200, 400, 600];
+const yTicks = [0, 2000, 4000, 6000, 8000];
+const label: Record<string, { dy: number; anchor: string }> = {
+  DE: { dy: 4, anchor: 'start' },
+  IT: { dy: 4, anchor: 'start' },
+  NL: { dy: 4, anchor: 'start' },
+  FR: { dy: 4, anchor: 'start' },
+  PL: { dy: 4, anchor: 'start' },
+  ES: { dy: 4, anchor: 'start' },
+  PT: { dy: 18, anchor: 'start' },
+  RO: { dy: -10, anchor: 'start' },
+  CZ: { dy: 4, anchor: 'end' },
+  BE: { dy: 4, anchor: 'start' },
+};
+
+import res from '../../../analysis/bike-firms/results.json';
+const F = res.figures;
+
+const values = [
+  { label: 'EU27 enterprises', value: F.enterprises_max.formatted },
+  { label: 'EU27 people employed', value: F.employed_max.formatted },
+  { label: 'EU27 turnover', value: `€${F.turnover_meur_max.formatted} m` },
+  { label: 'Countries with a 2023 split', value: countries.length.toLocaleString('en-GB') },
+  { label: 'Most firms', value: mostFirms.name },
+  { label: 'Most employees', value: mostJobs.name },
+];
+---
+
+<Base
+  title="How many firms and employees does the European bike industry have?"
+  description={`The EU27 bicycle manufacturing sector in 2023: ${F.enterprises_max.formatted} enterprises and ${F.employed_max.formatted} people, with the ten countries that report a split.`}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-078 · Economy &amp; industry</p>
+      <h1>Europe’s bike industry is {F.enterprises_max.formatted} firms and {F.employed_max.formatted} jobs.</h1>
+      <p class="lede">
+        The EU27 total for bicycle manufacturing in 2023 is {F.enterprises_max.formatted} enterprises
+        and {F.employed_max.formatted} people, on €{F.turnover_meur_max.formatted} million of turnover.
+        Ten countries report a split. Czechia has the most firms; Germany has the most employees.
+        The EU27 total includes countries that are not drawn.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-078"
+      data-dt="DT-100"
+      data-source-id="SRC-028"
+      data-licence="Eurostat, free reuse with attribution"
+      data-n={all.length}
+      kicker={`${all.length} rows · 10 countries + EU27 · NACE C30.92, 2023`}
+      title="Firms and employees in bicycle manufacturing"
+      source="Eurostat, structural business statistics, NACE C30.92, 2023"
+      sourceUrl="https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=en"
+      licence="Eurostat, free reuse with attribution"
+      n={all.length}
+      method="Enterprises on the horizontal axis; persons employed on the vertical axis. Each circle is one country; its area is turnover in millions of euros. The EU27 total is not plotted because it would dominate the scale. The table is data/derived/bike-industry-2023.csv, filtered from DT-041."
+      dataDate=" "
+      caveat={`<b>NACE C30.92 includes invalid carriages.</b> Enterprises are legal units, not sites; employment is persons, not full-time equivalents. The EU27 total includes countries not shown. 2023 data may be provisional. The ten countries are not a random sample: they are the ones with a published 2023 split.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Scatter of enterprises and employees for ten European countries in 2023. Czechia has the most firms and Germany the most employees.`}
+      >
+        {xTicks.map((t) => (
+          <g>
+            <line class="grid" x1={x(t)} x2={x(t)} y1={top} y2={top + plotH} />
+            <text class="annotation-muted" x={x(t)} y={top + plotH + 22} text-anchor="middle">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+        {yTicks.map((t) => (
+          <g>
+            <line class="grid" x1={left} x2={left + plotW} y1={y(t)} y2={y(t)} />
+            <text class="annotation-muted" x={left - 10} y={y(t) + 4} text-anchor="end">{t.toLocaleString('en-GB')}</text>
+          </g>
+        ))}
+        <text class="axis-title" x={left + plotW / 2} y={H - 14} text-anchor="middle">Enterprises</text>
+        <text class="axis-title" x={16} y={top + plotH / 2} text-anchor="middle" transform={`rotate(-90 16 ${top + plotH / 2})`}>People employed</text>
+
+        {countries.map((c) => {
+          const l = label[c.geo] ?? { dy: 4, anchor: 'start' };
+          const rr = r(c.turnover);
+          const dx = l.anchor === 'end' ? -rr - 6 : rr + 6;
+          return (
+            <g>
+              <title>{`${c.name}: ${c.enterprises.toLocaleString('en-GB')} firms, ${c.employed.toLocaleString('en-GB')} employed, €${c.turnover.toLocaleString('en-GB')} m turnover`}</title>
+              <circle cx={x(c.enterprises)} cy={y(c.employed)} r={rr} fill="var(--accent)" opacity="0.55" stroke="var(--accent)" />
+              <text x={x(c.enterprises) + dx} y={y(c.employed) + l.dy} text-anchor={l.anchor}>{c.name}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Firms and jobs are not the same map.</h2>
+      </div>
+      <div class="prose">
+        <h3>Two different shapes</h3>
+        <p>
+          Czechia has the most enterprises, but Germany has the most employees. Italy and Poland sit
+          between them. A country with many small firms can have fewer jobs than a country with a few
+          large plants.
+        </p>
+        <h3>What the circles add</h3>
+        <p>
+          Circle area is turnover. Germany’s circle is the largest, and Italy’s is second. The
+          Netherlands has fewer firms and people than Italy but a similar turnover, which points to a
+          different mix of firms and products.
+        </p>
+        <h3>What this cannot say</h3>
+        <p>
+          It cannot say how many bikes are made, because the table has money and people, not units.
+          It cannot separate complete bikes from parts, and NACE C30.92 includes invalid carriages.
+          The EU27 total is larger than the sum of the ten countries shown.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/bike-industry/">Where Europe’s bicycles are made →</a>
+    </div>
+  </div>
+
+  <RelatedCharts id="CH-078" />
+</Base>

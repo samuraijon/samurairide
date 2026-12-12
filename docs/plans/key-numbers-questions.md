@@ -117,7 +117,7 @@ A row marked *held* is a build task, not a research task. Start there.
 | N5 | How many bikes arrive per person? | imports per 1,000 people, by country | CH-060 (weight, not a bike count) |
 | N6 | What is a kilogram of bicycle worth? | export value per kg, by country | CH-077 |
 | N7 | How much prize money is there per kilometre? | € per km, by race class | needs: race schedules and prize tables |
-| N8 | How many firms build bikes in Europe? | firms and employees, by country | needs: Eurostat structural business statistics |
+| N8 | How many firms build bikes in Europe? | firms and employees, by country | CH-078 |
 
 ---
 
