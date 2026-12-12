@@ -3,7 +3,10 @@ name: Kit crawl
 # GR-002 / GR-012. The kit image archive is refreshed by a run, not by a person
 # remembering a command. Every candidate is written to kit-crawl-log.csv with a
 # decision and a reason; a run that drops a candidate silently is a failed run.
-# The job uploads the three changed CSVs as a run artifact for a person to merge.
+#
+# The run lands its own result: when the crawl changes a manifest, the job
+# commits the three CSVs to a branch named after the run id and pushes it. A
+# repeat run cannot collide, and a run with no real diff makes no branch.
 on:
   schedule:
     - cron: "23 5 2 * *" # second of the month, 05:23 UTC
@@ -17,11 +20,11 @@ on:
     branches: [handbook/main]
     paths:
       - "scripts/kit_archive.py"
+      - "scripts/kit_fast_crawl.py"
       - ".github/workflows/kit-crawl.yml"
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: kit-crawl-fast
@@ -41,7 +44,7 @@ jobs:
         run: python3 -m pip install --quiet pillow
 
       - name: Crawl, paced and parallel
-        run: python3 scripts/kit_fast_crawl.py --limit "${{ github.event.inputs.limit || '60' }}"
+        run: python3 scripts/kit_fast_crawl.py --limit "${{ github.event.inputs.limit || '120' }}"
 
       - name: Check the crawl record
         run: |
@@ -55,12 +58,36 @@ jobs:
           print(f"{len(rows)} decisions, {held} images held")
           PY
 
-      - name: Upload the changed manifests
-        uses: actions/upload-artifact@v4
-        with:
-          name: kit-crawl-${{ github.run_id }}
-          retention-days: 14
-          path: |
-            data/derived/kit-images.csv
-            data/derived/kit-palettes.csv
-            data/derived/kit-crawl-log.csv
+      - name: Commit the regenerated manifests
+        id: land
+        shell: bash
+        run: |
+          set -euo pipefail
+          files="data/derived/kit-images.csv data/derived/kit-palettes.csv data/derived/kit-crawl-log.csv"
+          if git diff --quiet -- $files; then
+            echo "No manifest change; no branch created."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="crawl/kit-images-${GITHUB_RUN_ID}"
+          git checkout -b "$branch"
+          git add $files
+          git commit -m "Kit crawl: record run ${GITHUB_RUN_ID}"
+          git push origin "$branch"
+          sha="$(git rev-parse HEAD)"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Kit crawl landed"
+            echo ""
+            echo "- Branch: \`$branch\`"
+            echo "- Commit: \`$sha\`"
+            echo "- Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report the landed branch
+        if: steps.land.outputs.changed == 'true'
+        run: echo "Landed ${{ steps.land.outputs.sha }} on ${{ steps.land.outputs.branch }}"
