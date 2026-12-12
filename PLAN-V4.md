@@ -378,7 +378,7 @@ Before a chart is approved, its record states: exact source and stable ID; permi
 | Phase | Work | Done when | State |
 |---|---|---|---|
 | **0. QC + gate** | ~~Tour QC~~ (done, distance basis fixed); measure Bike Book geometry coverage; classify every register row A–E | Coverage measured; classes assigned | done |
-| **1. Tour, three charts** | Speed vs year, age–performance, career survival end to end | Reader can state finding + limitation; licence verified; keyboard-inspectable | done |
+| **1. Tour, three charts** | Speed vs year, age–performance, career survival end to end | Finding and limitation are printed; licence verified; automated accessibility checks pass | done — keyboard, screen-reader and comprehension checks deferred (LIM-011) |
 | **2. Handbook spine** | 8 branch pages on the Study template; cyclotourism and mass-participation lanes live | Every leaf has a status; no empty branch page | done |
 | **3. Data scour** | Per branch, per class: open first, official second, press third, permissions fourth. Geometry harvest capped at 2,000 models | Register complete; 3–5 gated charts per branch | done |
 | **4. Crossovers** | Cards 1–10 in the stated order | Each card has join key, n, caveat, falsifier | done for executed studies; remaining cards deferred |
