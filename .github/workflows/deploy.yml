@@ -1,0 +1,45 @@
+name: deploy
+
+# Phase 7: manual production deploy to Cloudflare Pages.
+# The site is built and gated here; Cloudflare only receives dist/.
+# Requires CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Recompute chart records
+        run: python3 scripts/emit_results.py
+
+      - name: Build
+        run: npm run build
+
+      - name: Gate
+        run: node scripts/qms-check.mjs
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=samurairide-handbook --branch=handbook-main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
