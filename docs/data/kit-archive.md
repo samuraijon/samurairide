@@ -34,10 +34,10 @@ Commons file-namespace counts at 2026-12-07: "cycling jersey" 4,773, "cycling ki
 
 Most pro team marks on Wikipedia are fair-use files and will be refused. Free geometric marks on Commons pass. Where no free mark exists, the team is described in words and no image is stored.
 
-## Status at 2026-12-12: 212 images, automated
+## Status at 2026-12-12: 282 images, automated
 
-Measured state: **212 images, 1,689 palette rows, 356 crawl decisions**. The manifest carries each file's `sha1`, size, licence and source title; the raw files stay gitignored.
+Measured state: **282 images, 2,249 palette rows, 476 crawl decisions**. The manifest carries each file's `sha1`, size, licence and source title; the raw files stay gitignored.
 
-The crawl is paced and parallel (`scripts/kit_fast_crawl.py`). `.github/workflows/kit-crawl.yml` runs it monthly, on dispatch and when the crawler changes. A run that changes a CSV commits the three files to `crawl/kit-images-<run id>` and pushes that branch; a run with no real diff creates no branch. Dispatch run [48906905556](https://github.com/samuraijon/samurairide/actions/runs/48906905556) completed green and produced commit `834c8d1242382d59b75de509babf7bc8a8a95b62`.
+The crawl is paced and parallel (`scripts/kit_fast_crawl.py`). `.github/workflows/kit-crawl.yml` runs it monthly, on dispatch and when the crawler changes. A run that changes a manifest refreshes the register, meta and plan figures, then commits the CSVs and records directly to `handbook/main`; a run with no real diff creates no commit. Run [48990607899](https://github.com/samuraijon/samurairide/actions/runs/48990607899) completed green and produced commit `896982286cd2ececd28b5ef823d026bbd8100068`.
 
 The 2026-12-07 host limit is kept as history, because it shaped the method: `upload.wikimedia.org` returned **HTTP 429 to original-file fetches**, while 900 px renders served normally. The crawler now attempts the original once, falls back to a render, records that choice in `saved`, and logs every skip. The archive is no longer 6 images.

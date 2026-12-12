@@ -8,9 +8,9 @@
    "path": "https://commons.wikimedia.org/wiki/Category:Cycling_team_jerseys"
   }
  ],
- "output_sha256": "05bfe10a4ecfec0f80a4a677158c7915a6c906f397aa4a00ceca834e558dd14d",
- "rows": 356,
- "generated": "2026-12-11",
+ "output_sha256": "4f31a72ca1912b91d26dd8852fea59fe4360923a3551953108c0581ca46f8fae",
+ "rows": 476,
+ "generated": "2026-12-12",
  "licence": "Commons licence per row",
  "rules": [
   "one row per candidate with a decision and a reason",

@@ -26,14 +26,17 @@ Quality gate
   https://github.com/samuraijon/samurairide/actions/runs/48903598617
 
 GR-012 — Kit crawl, fully automated
-  c01ffe7  workflow_dispatch  completed  success
-  https://github.com/samuraijon/samurairide/actions/runs/48906905556
+  0617ce3  push  completed  success
+  https://github.com/samuraijon/samurairide/actions/runs/48990607899
   Every step green: crawl, record check, commit, report. The run committed the
-  regenerated CSVs to branch crawl/kit-images-48906905556.
-  Automation commit: 834c8d1242382d59b75de509babf7bc8a8a95b62
-  Diff: 65 images, 513 palette rows, 120 crawl decisions; only the three CSVs.
-  Result: 212 images, 1,689 palette rows, 356 decisions.
+  three CSVs directly to handbook/main, with no pull-request step.
+  Workflow commit: 0617ce3bbc4fc50749320dc48002ff5648974e16
+  Crawl commit: 896982286cd2ececd28b5ef823d026bbd8100068
+  Diff: 70 images, 560 palette rows, 120 crawl decisions; only the three CSVs.
+  Result: 282 images, 2,249 palette rows, 476 decisions.
 
-  The workflow commits only when git diff finds a real change, and the branch
-  name carries the run id, so repeat runs cannot collide. A run with no change
-  exits green and creates no branch.
+  Earlier branch-based run 48906905556 completed success, but its pull-request
+  step was removed because GitHub Actions could not create pull requests. The
+  direct commit is now the live path; a run with no real diff creates no commit.
+  The workflow refreshes the register, meta, plan figures and notes before it
+  commits, so the QMS gate stays in step with the manifests.
