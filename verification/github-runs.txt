@@ -12,6 +12,15 @@ GR-017 — Source refresh
   strings, so the Plan step raised TypeError before it could run.
   Fix: 1a36d34002a13ada922e218561c13ff76f1d6b44 accepts both forms.
 
+  4dd92de  push  completed  success
+  https://github.com/samuraijon/samurairide/actions/runs/48903845789
+
+  4dd92de  push  completed  failure  (duplicate branch/tag run)
+  https://github.com/samuraijon/samurairide/actions/runs/48903858444
+  Cause: the branch and tag pushes started two runs at once. Plan, refresh and
+  the gate succeeded; only the pull-request step failed because both runs wrote
+  the same refresh branch. Fix: concurrency group source-refresh, queued.
+
 Quality gate
   1a36d34  push  completed  success
   https://github.com/samuraijon/samurairide/actions/runs/48903598617

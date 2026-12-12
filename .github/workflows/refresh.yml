@@ -20,6 +20,12 @@ permissions:
   contents: write
   pull-requests: write
 
+# Branch and tag pushes can arrive together. Queue them: two runs writing the
+# same refresh branch race at the pull-request step.
+concurrency:
+  group: source-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest

@@ -22,6 +22,10 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: kit-crawl
+  cancel-in-progress: false
+
 jobs:
   crawl:
     runs-on: ubuntu-latest
