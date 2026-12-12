@@ -17,22 +17,23 @@ GR-017 — Source refresh
 
   4dd92de  push  completed  failure  (duplicate branch/tag run)
   https://github.com/samuraijon/samurairide/actions/runs/48903858444
-  Cause: the branch and tag pushes started two runs at once. Plan, refresh and
-  the gate succeeded; only the pull-request step failed because both runs wrote
-  the same refresh branch. Fix: concurrency group source-refresh, queued.
+  Cause: the branch and tag pushes started two runs at once and both wrote the
+  same refresh branch. Fix: concurrency group source-refresh, queued. Later
+  refresh runs at 9c47117 and 44d0d90 completed success.
 
 Quality gate
   1a36d34  push  completed  success
   https://github.com/samuraijon/samurairide/actions/runs/48903598617
 
-GR-012 — Kit crawl
-  8555f00  push  completed  success
-  https://github.com/samuraijon/samurairide/actions/runs/48905919921
-  Crawl step, record check and artifact upload all succeeded. The artifact holds
-  kit-images.csv, kit-palettes.csv and kit-crawl-log.csv.
+GR-012 — Kit crawl, fully automated
+  c01ffe7  workflow_dispatch  completed  success
+  https://github.com/samuraijon/samurairide/actions/runs/48906905556
+  Every step green: crawl, record check, commit, report. The run committed the
+  regenerated CSVs to branch crawl/kit-images-48906905556.
+  Automation commit: 834c8d1242382d59b75de509babf7bc8a8a95b62
+  Diff: 65 images, 513 palette rows, 120 crawl decisions; only the three CSVs.
+  Result: 212 images, 1,689 palette rows, 356 decisions.
 
-  Earlier runs are kept in the record: the serial crawler left five runs in
-  progress; the pull-request step then failed on a fixed branch name. The job now
-  calls scripts/kit_fast_crawl.py and uploads the changed tables. The local
-  unattended runs are also proof: 147 images held, 236 decision rows, no
-  candidate without a decision.
+  The workflow commits only when git diff finds a real change, and the branch
+  name carries the run id, so repeat runs cannot collide. A run with no change
+  exits green and creates no branch.

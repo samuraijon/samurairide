@@ -1,3 +1,19 @@
+## rev 84 — 2026-12-12
+
+**The kit crawl now lands its own result.**
+
+A dispatch run from `handbook/main` finished with every step green:
+https://github.com/samuraijon/samurairide/actions/runs/48906905556. It committed
+`834c8d1242382d59b75de509babf7bc8a8a95b62` to `crawl/kit-images-48906905556` with
+65 new images, 513 new palette rows and 120 new crawl decisions. The branch was
+fast-forwarded into the handbook, so the archive is now 212 images, 1,689 palette
+rows and 356 decisions.
+
+The workflow commits only when the three CSVs really changed, and the branch name
+carries the run id, so repeat runs cannot collide. Gate R27 now accepts up to eight
+palette rows per image: one monochrome image honestly has one row, and it is not
+padded. Build 9,940 pages; gate PASS, 0 warnings.
+
 ## rev 83 — 2026-12-11
 
 **The standing backlog is closed with artefacts and gate rules.**

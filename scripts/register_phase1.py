@@ -294,9 +294,12 @@ def main() -> int:
     # GR-002 / GR-012: the kit crawl now has 147 measured images, a decision row
     # for every candidate and a scheduled workflow.
     kit = ROOT / "data" / "derived" / "kit-images.csv"
+    pal = ROOT / "data" / "derived" / "kit-palettes.csv"
     kit_sha = hashlib.sha256(kit.read_bytes()).hexdigest()
+    kit_rows = sum(1 for _ in kit.open(encoding="utf-8")) - 1
+    pal_rows = sum(1 for _ in pal.open(encoding="utf-8")) - 1
     put("DT-005", sha256=kit_sha,
-        coverage="147 images and 1,176 palette rows (8 per image)",
+        coverage=f"{kit_rows} images and {pal_rows} palette rows (up to 8 per image)",
         notes=("Stored files in data/raw/kit-images; palettes in data/derived/kit-palettes.csv. "
                "Built by scripts/kit_archive.py / kit_fast_crawl.py; every candidate has a row in DT-098. "
                "The raw files stay gitignored, the manifest and hashes are committed."))

@@ -987,7 +987,13 @@ if (existsSync(join(ROOT, 'dist'))) {
   const logText = exists('data/derived/kit-crawl-log.csv') ? read('data/derived/kit-crawl-log.csv').trim() : '';
   const log = logText ? csvRows('data/derived/kit-crawl-log.csv') : [];
   if (images.length < 100) fail('R27', `kit-images.csv has ${images.length} images; the target is 100`);
-  if (palettes.length < images.length * 8) fail('R27', `kit-palettes.csv has ${palettes.length} rows for ${images.length} images`);
+  // Up to 8 colours per image. A monochrome image honestly has one row; it must
+  // not be padded to eight, and no image may be missing from the palette table.
+  const perImage = new Map();
+  for (const row of palettes) perImage.set(row.local_path, (perImage.get(row.local_path) || 0) + 1);
+  const noPalette = images.filter((r) => !perImage.has(r.local_path));
+  if (noPalette.length) fail('R27', `${noPalette.length} image(s) have no palette row`);
+  if (palettes.length > images.length * 8) fail('R27', `kit-palettes.csv has ${palettes.length} rows for ${images.length} images; the maximum is 8 each`);
   if (log.length === 0) fail('R27', 'kit-crawl-log.csv is missing or empty');
   const decisions = new Set(['kept', 'refused', 'skipped']);
   const bad = log.filter((r) => !decisions.has(r.decision) || !r.reason);
