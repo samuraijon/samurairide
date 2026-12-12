@@ -68,6 +68,7 @@ jobs:
             An image is only measured when its Commons licence is free; non-free
             files are refused before download and recorded as refused.
           branch: crawl/kit-images
+          branch-suffix: timestamp
           delete-branch: true
           add-paths: |
             data/derived/kit-images.csv
