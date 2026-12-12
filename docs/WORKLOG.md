@@ -143,24 +143,24 @@
   rows with a launch year and a closure marker: CH-061/DT-069, 572 systems, 63 starts in
   2013, 109 marked closed. The search around it is in `docs/data/alternative-sources.md`:
   race articles hold no prize table, Wikidata team aliases cover 53.2% of race-years, and
-  the GitHub repos are scrapers with no data licence. K3 is blocked; see `docs/analysis/k3-decision.md`.
+  the GitHub repos are scrapers with no data licence. K3 was later closed as an exclusion; see `docs/analysis/k3-decision.md`.
 - **Alternative sources, not crawls.** World Bank population (CC BY 4.0) and UN Comtrade HS 8712
   (official facts, small extract) unblock three questions: riders per million (CH-058, DT-066),
   bicycle trade balance (CH-059, DT-067) and import weight per person (CH-060, DT-068). The search
   record is `docs/data/alternative-sources.md`, including what was refused: Comext is bulk-only,
   OEC has no licence check, and PCS, FirstCycling and 99spokes stay refused.
-- **K3 is blocked, not held.** The UCI deposit gives 1,613 road team-name strings but the kit deal
-  table has 24 lineages; only 6 match after normalisation, and the results cover 2010–2020 while
-  deals run 2003–2027. A name join would be a guess. The missing input is a per-season team-id
-  crosswalk; see `docs/analysis/k3-decision.md`.
+- **K3 is closed as an exclusion.** The UCI deposit gives 864 non-empty winning-team strings; the kit
+  deal table has 24 lineages. After normalisation, 4 lineages match exactly and 7 reach Jaccard 0.6;
+  the results cover 2010–2020 while deals run 2003–2027. A name join would be a guess. See
+  `docs/analysis/k3-decision.md` and `scripts/k3_match.py`.
 
 - **The held work list, built.** Nine charts from data already in hand: STATS19 hour, month and
   rural/urban (CH-049–051, DT-057–059); rider win share, peloton age and early-win careers
   (CH-052–054, DT-060–062); wins by country and race editions per season (CH-055–056,
   DT-063–064); kit suppliers by country (CH-057, DT-065). The peloton-age page corrects the
   deposit's extraction-date `age` column to the season; the race-days page counts editions and says
-  it cannot count days. `K3` is blocked: a deal-length-by-wins join needs a per-season team-id
-  crosswalk the corpus does not carry; see `docs/analysis/k3-decision.md`.
+  it cannot count days. `K3` was later closed as an exclusion: a deal-length-by-wins join needs a
+  per-season team-id crosswalk the corpus does not carry; see `docs/analysis/k3-decision.md`.
 - **`/data` reads the register.** The page is generated from `data/register.csv` at build time
   (32 sources, 7 retrievals, 65 derived tables) and can no longer drift from the file.
 - **STATS19 raw on disk.** The five older scripts now read `data/raw/stats19`, not `/tmp`, so the

@@ -67,7 +67,8 @@ deposit:
 - 18 of the 24 teams with kit-deal rows match.
 
 So a name join would cover half the wins and a quarter of the deal teams would
-drop out. K3 stays held. The full coverage is not a reason to guess the rest.
+drop out. K3 was later closed as an exclusion: the direct join measured 4 of 24
+exact and 7 at Jaccard 0.6. The full coverage is not a reason to guess the rest.
 
 ### Repositories
 

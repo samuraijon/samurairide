@@ -590,7 +590,7 @@ Zenodo, Figshare and GitHub were checked against the blocked rows. The record is
 
 The race articles carry no prize money by year, so the prize series still needs the
 organiser regulations. Wikidata's team aliases match 53.2% of the UCI `winner_team`
-race-years and 18 of the 24 deal teams, so K3 stays held. The GitHub repositories are
+race-years and 18 of the 24 deal teams, so K3 stayed held at that point (it was later closed as an exclusion). The GitHub repositories are
 scrapers with no data licence, or MIT code over FirstCycling data: the code is free, the
 data is not.
 

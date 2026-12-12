@@ -140,8 +140,8 @@ Start with the rows that need no new source, because each is one honest number t
 1. **S7, S8, S9** — hour, rural/urban and month from the STATS19 files in hand. Three key numbers
    from one table, one script.
 2. **R4, R6, R7** — wins share, peloton age and early-win survival from `DT-007`, `DT-011`, `DT-008`.
-3. **K4** — supplier country from `DT-031` and `DT-033`. **K3** remains blocked on a per-season
-   team-id crosswalk; see `docs/analysis/k3-decision.md`.
+3. **K4** — supplier country from `DT-031` and `DT-033`. **K3** is closed as an exclusion after a
+   4/24 exact name join; see `docs/analysis/k3-decision.md`.
 4. **M4, M5, M6** — mass, material and wheel size from `DT-027`, after a field check.
 5. **E7, E8** — wins by nation and race days per season from `DT-003`.
 

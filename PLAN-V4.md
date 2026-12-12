@@ -398,7 +398,7 @@ Before a chart is approved, its record states: exact source and stable ID; permi
 | **Q2. First audit** | AUD-002 against the release gate and traceability chain | No major finding open | done |
 | **Q3. Review** | Metrics, comprehension test, MR-001 | Objectives vs targets recorded, decisions minuted | deferred — owner (LIM-015) |
 
-**K3 is blocked on a named data gap, not on the owner.** The kit-deal table has 24 team lineages; the UCI road results have 1,613 free-text team strings and only 6 match after normalisation. The results also stop at 2020 while deals run to 2027. A per-season team-id crosswalk is the missing input; the test and decision are in [`docs/analysis/k3-decision.md`](docs/analysis/k3-decision.md).
+**K3 is closed as an exclusion, not left open.** The kit-deal table has 24 team lineages; the UCI road results give 864 non-empty winning-team strings. After normalisation, 4 of the 24 lineages match exactly and 7 reach Jaccard 0.6; the results stop at 2020 while deals run to 2027. A per-season team-id crosswalk would be needed. The measurement and decision are in [`docs/analysis/k3-decision.md`](docs/analysis/k3-decision.md) and [`scripts/k3_match.py`](scripts/k3_match.py).
 
 Sensitive charts stay deferred as in v2: doping "caught vs not", VO₂ max validation, readiness/health estimates, price-per-performance, aero-per-euro, heat premium — each deferred until sourcing and editorial review exist.
 
