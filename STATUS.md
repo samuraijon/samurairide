@@ -123,7 +123,7 @@
 |---|---|---|
 | GitHub Pages workflow | ready | `.github/workflows/pages.yml`, `docs/deploy.md` |
 | Pages source setting | GitHub Actions | repository Pages settings (`build_type: workflow`) |
-| Live URL | `https://samuraijon.github.io/samurairide/` | `pages` workflow on `handbook/main`; the project site carries the `/samurairide` base path |
+| Live URL | `https://samuraijon.github.io/samurairide/` | run [`49027250021`](https://github.com/samuraijon/samurairide/actions/runs/49027250021) on `3b596db`; the project site carries the `/samurairide` base path |
 | Custom domain `samurairide.com` | not connected | needs the owner's DNS change; the base path comes off with it (LIM-007) |
 | Ads | off | LIM-008; GitHub Pages is not the host for ad revenue |
 

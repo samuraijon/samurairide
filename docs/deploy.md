@@ -4,6 +4,10 @@ Phase 7 publishes the static Astro build with GitHub Pages, through GitHub Actio
 
 **Live URL:** <https://samuraijon.github.io/samurairide/>
 
+First publish: run [`49027250021`](https://github.com/samuraijon/samurairide/actions/runs/49027250021)
+on `3b596db`. The home page, `/charts/course-speed/`, `/method/`, `/races/all/` and the CSS asset all
+answered 200, an unknown path answered 404, and `404.html` is served.
+
 The URL ends in the repository name because a project site is served from a sub-path. The build
 therefore carries the base path `/samurairide`: `astro.config.mjs` sets it, and
 `scripts/pages-base.mjs` adds it to the hard-coded links in `dist/` after the build. If the

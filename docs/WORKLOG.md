@@ -262,6 +262,10 @@
   `/samurairide`. `astro.config.mjs` sets `base`; `scripts/pages-base.mjs` adds the prefix to the
   hard-coded links in the built HTML, and the map page reads it from `import.meta.env.BASE_URL` at
   run time.
+- **First live publish.** Run
+  [`49027250021`](https://github.com/samuraijon/samurairide/actions/runs/49027250021) on `3b596db`
+  published the site; the home page and four spot-checked pages answered 200 with the base path in
+  their links.
 - **Custom domain.** `samurairide.com` is not connected. Connecting it needs a DNS change and turns
   the base path off; the owner has not given that yes.
 
