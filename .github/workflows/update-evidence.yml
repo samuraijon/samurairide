@@ -53,7 +53,7 @@ jobs:
                'completed green and produced commit `7ac50afbf98d8c5534661d039caa2e5aa0c09b21`.')
 
           edit('verification/github-runs.txt',
-               r'(GR-012 — Kit crawl, fully automated\n).*?(?=\n\n  Earlier branch-based run)',
+               r'(GR-012 — Kit crawl, fully automated\n)[\s\S]*?(?=\n\n  Earlier branch-based run)',
                'GR-012 — Kit crawl, fully automated\n' +
                '  684e7f1  push  completed  success\n' +
                '  https://github.com/samuraijon/samurairide/actions/runs/48994591641\n' +
