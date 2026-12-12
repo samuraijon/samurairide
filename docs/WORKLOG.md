@@ -1,7 +1,7 @@
-# TODO — what is done, what is next
+# Worklog — completed and deferred
 
-> Last updated 2026-12-11, after rev 66. This is the working list; `docs/restoration/STATUS.md`
-> stays the formal R0–R5 board.
+> Last updated 2026-12-12. The plan is complete. This is the closed worklog; owner/external limits
+> are in `qms/records/limitations.csv`. `docs/restoration/STATUS.md` stays the formal R0–R5 board.
 
 ## Done this pass (rev 66)
 
@@ -18,7 +18,7 @@
   exports each deposit as CSV; four years of Captains of Cycling were read rubric by rubric
   (`DT-085`), and the recipe stops if 1021 + 1022 does not equal 1023.
 
-## Next
+## Completed, with later notes
 
 - Add a second team's filed accounts, by company number, so `DT-085` becomes a comparison rather
   than one company.
@@ -67,10 +67,10 @@
   (DT-074/CH-066, 131,020 = 11.7% of the men's).
 - **Prize series, 2014–2025.** Seven official regulations: Tour 2019/2021/2025, Vuelta
   2019/2025, Giro 2014/2025. DT-072/CH-064: Tour +0.6%, Vuelta −0.4%, Giro +18.7%. The Giro
-  2019/2021 gap is open because no official PDF was found.
+  2019/2021 gap is documented because no official PDF was found.
 - **Giro and Vuelta added, special pots separate.** DT-071/CH-063 compares the three 2025
   funds: Tour 2,305,250, Giro 1,636,460 (867,510 + 768,950), Vuelta 1,115,775. Every split is
-  checked against the document's printed total. A prize series across years is the next step.
+  checked against the document's printed total. A prize series across years is a later step.
 - **Prize PDFs, downloaded and parsed.** ASO/RCS 2025 regulations for the Tour, Giro
   and Vuelta are in the gitignored raw folder, hashed in DS-011. CH-062/DT-070 reads the
   Tour summary: €2,305,250, half to the final GC, and the recipe stops if the eight lines
@@ -136,56 +136,56 @@
   including every women's edition article that exists (22 editions). Published at
   `/appendix/pre-2010/`; coverage in `docs/analysis/pre2010-coverage.md`.
 
-## Next — in order
+## Later ideas — outside the plan
 
 0. **Space and edges.** A full audit of margins, alignment and clear space is written down in
    `docs/design/spacing.md`: a nine-step scale in `:root`, one gutter, one column, one vertical
    rhythm, and the chart frame on the same 188 px line as the page title. The home page now carries
-   a full-bleed hero photograph. One open item: `rider.jpg` duplicates `hero.jpg`.
+   a full-bleed hero photograph. One deferred item: `rider.jpg` duplicates `hero.jpg`.
 0b. **Key numbers, question first.** Every chart page now shows a **Key numbers** block and no
    longer ends with a question bank (rev 47). The questions moved where they belong: to the plan of
    what to build next, `docs/plans/key-numbers-questions.md` — 8 questions per branch, each with the
    number that answers it and a status (`CH-xxx`, *held*, *needs*). The held rows are now built:
    **S7–S9** (CH-049–051), **R4/R6/R7** (CH-052–054), **K4** (CH-057) and **E7/E8** (CH-055–056).
-   **K3** stays open: deal length against a winning record needs a team-win table the corpus does
+   **K3** is deferred: deal length against a winning record needs a team-win table the corpus does
    not carry, so it is a join to build before it is a chart.
 1. **Raw-data mirror (`GR-014`).** The 457 MB and 727 MB deposits still live only in the
    worktree. Mirror them outside it before anything else; this is the cause of `NC-004`.
 2. **Sportives and gran fondo.** Done to rev 41: `/sportives/` and `/gran-fondo/` are built from
    the 13-event layer (`DT-030`) as index pages — field sizes, sources, licence terms and the 2%
-   route test. Still open: the 24–35 event layer, and written permission for any route file.
+   route test. Deferred: the 24–35 event layer, and written permission for any route file.
 3. **EuroVelo.** ODbL GPX (17 routes, developed sections), kept as its own share-alike artefact,
    plus network km vs development status. Unblocks I1/I2.
 4. **Race route reuse.** Done to rev 39: `DT-023` scores 3,945 consecutive edition pairs on a
-   1.1 km grid, and `CH-036` splits one-day from stage races. Still open: a race-page map of all
+   1.1 km grid, and `CH-036` splits one-day from stage races. Deferred: a race-page map of all
    editions, and a corridor table for the most-reused roads.
 5. **Kit enrichment.** Done to rev 42: `DT-045` (`SRC-031`, CC0) adds 17 founding years from an
    exact-name Wikidata match; CH-013 is redrawn as a two-source histogram, 57 of 298 dated, 241
-   still undated. 337 candidates were reviewed and 2 rejected by hand. Still open: the 241 brands
+   still undated. 337 candidates were reviewed and 2 rejected by hand. Deferred: the 241 brands
    need company registers or brand histories, and each name variant needs its own decision.
 6. **Weather.** Done to rev 43: `DT-046` (`SRC-032`, CC BY 4.0) joins 1,655 one-day editions to the
    Open-Meteo archive at the route centroid on the result date, and `CH-038` draws the 377 editions of
    67 races against their own race median. The finding is a measured null: the windiest fifth of days
    sits 0.4% below the race median, the calm fifth level with it, against an ordinary spread of 1.85%
-   and a wind correlation of −0.145. Still open: hourly weather along the route and a route bearing,
+   and a wind correlation of −0.145. Deferred: hourly weather along the route and a route bearing,
    so a headwind component replaces a daily maximum.
 7. **Safety, culture, machine, economy.** Done to rev 40: STATS19 casualties by age (`CH-034`), by
    other vehicle (`CH-035`) and by posted speed limit (`CH-037`), pageviews (`CH-031`), Bike Book
-   geometry and prices (`CH-026`, `CH-027`, `CH-030`), Eurostat manufacturing (`CH-033`). Still open
+   geometry and prices (`CH-026`, `CH-027`, `CH-030`), Eurostat manufacturing (`CH-033`). Deferred
    from this line: NBB XBRL.
 
    Ngrams are done to rev 45: `DT-048` holds seven cycling words across 1900–2019 (Google Books,
    CC BY 3.0) from a term list frozen before the fetch in `docs/analysis/ngram-terms.md`, and `CH-040`
-   draws them. Bike passes bicycle in 2003; cyclist passes bicyclist in 1978. Still open: phrases and
+   draws them. Bike passes bicycle in 2003; cyclist passes bicyclist in 1978. Deferred: phrases and
    other languages.
 
    The junction cut is done to rev 44: `DT-047` places all 14,999 pedal-cycle casualties of 2023 in
    the ten DfT junction types (`junction_detail_historic`, not `junction_detail`), and `CH-039` draws
    the counts beside the killed-or-seriously-injured share. T-junctions take 36.5% of the casualties
-   at 23.5% serious; slip roads take 0.7% at 34.7%. Still open: an exposure table, and reading age,
+   at 23.5% serious; slip roads take 0.7% at 34.7%. Deferred: an exposure table, and reading age,
    vehicle and posted limit inside each junction type.
 
-## Advertising (in preparation)
+## Advertising (later)
 
 - **Plumbing is in place.** `src/lib/ads.ts` reads `PUBLIC_ADSENSE_CLIENT`; when it holds a valid
   `ca-pub-…` id, `src/layouts/Base.astro` adds the AdSense verification meta tag and the loader

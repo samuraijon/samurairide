@@ -10,7 +10,7 @@
 
 **Purpose.** Admit a source only when we know **both** how good it is and what we are allowed to do with it. Those are two questions, and answering them with one letter is why the project spent its first weeks able to use open licences only — which quietly excluded the academic literature and official statistics that a paper cites every day.
 
-**Trigger.** A question needs data that is not yet in the register.
+**Trigger.** A question needs data that is not in the register.
 
 1. **Find the origin** — the statistical agency, governing body, organiser, depositor or manufacturer — before any aggregator.
 2. **Class is provenance**, not permission: **A** primary record · **B** compiled reference · **C** official but proprietary · **D** competitor/proprietary with its own terms · **E** unverifiable.
@@ -28,7 +28,7 @@
 4. **Citation is a basis, not a licence.** It rests on four narrow things: facts are not copyrightable; short quotation with attribution is permitted; deposited data may be analysed under the depositor's research terms; and database right limits *bulk extraction* rather than citation. So what gets published under this basis is the figure — the coefficient, the share, the count — and never the dataset.
 5. **Cite as a paper would.** Author, year, title, publisher, DOI or version, access date, and one line on what was taken. The string lives in the register row and in the chart caption. `qms-check` rule 2 refuses an `academic-citation` row without a `Cite:` string and a stable URL or DOI.
 6. **Derived, not redistributed.** Under `official-facts` and `academic-citation` the raw file stays in gitignored `data/raw/`, is never committed, and is never served by the site. Only derived tables and charts are published.
-7. **Unknown terms means `permission-required`.** It is recorded and unused. It is not "pending forever" and it is not silently dropped.
+7. **Unknown terms means `permission-required`.** It is recorded and unused. It is not left waiting forever and it is not silently dropped.
 8. **Bulk extraction from a competitor database stays `prohibited`** — database right plus their terms. Citing a single fact from such a source, as a paper would, is not the same act as harvesting it, and the difference is written down rather than assumed.
 9. Re-verify Class A/B sources within 12 months (QO-9), or on notification of a change.
 
@@ -130,7 +130,7 @@
 2. **The gate enforces the grade.** `qms-check` rule 13 runs `scripts/refresh_due.py --check` and fails the release when any row is more than 14 days past `next_due`. The grace exists so one missed day does not block an unrelated fix; it is not a licence to drift.
 3. **Run the queue as a worklist.** `python3 scripts/refresh_due.py --write` prints the rows due and writes `data/derived/refresh-queue.csv`. Order by grade, then by how many charts depend on the row.
 4. **A refresh is a re-retrieval, not a glance.** Fetch the source again, hash it, compare with the stored hash. Three outcomes, all recorded: unchanged (move `last_verified`, record "checked, unchanged" — this is a result, not a non-event); changed (new `DS` retrieval, new hash, recompute derived tables, update the chart's `n` and data date, raise a `CR`); gone (quarantine the row, apply RISK-D03, and either find a successor source or withdraw the chart under §11).
-5. **Sweep monthly for what is not yet held.** On the first build of each month, run the discovery pass in PLAN §29.3: a fixed set of registries and seed queries, one `qms/records/discovery-log.csv` row per query, one `data/candidates.csv` row per candidate with licence, class, coverage and a decision. The licence gate (PR-001) runs **before** any download.
+5. **Sweep monthly for what is not held.** On the first build of each month, run the discovery pass in PLAN §29.3: a fixed set of registries and seed queries, one `qms/records/discovery-log.csv` row per query, one `data/candidates.csv` row per candidate with licence, class, coverage and a decision. The licence gate (PR-001) runs **before** any download.
 6. **New data must answer a new question.** A candidate is only accepted with a named question it can answer that the current catalogue cannot. Accepted candidates enter the §23 study catalogue; rejected ones keep their reason, so the same dead end is not re-walked next month.
 7. **Escalate rather than accumulate.** A row that has been overdue for two intervals, or a sweep that has been skipped twice, is a nonconformity against this procedure (`NC`), not a backlog item.
 

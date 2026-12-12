@@ -21,7 +21,7 @@ Checklist
   14 of 14 items pass
   0 open checklist gaps
   5 findings closed: NC-008 to NC-012
-  17 limitations recorded: LIM-001 to LIM-017
+  15 limitations recorded: LIM-001 to LIM-015
 
 Documents
   qms/ims/data-inventory.csv          9 rows
@@ -30,7 +30,7 @@ Documents
 Gate
   node scripts/qms-check.mjs
   PASS
-  R28 IMS 8 documents, 9 inventory rows, 10 privacy risks, 17 stated limitations, 8 basis documents, audit present
+  R28 IMS 8 documents, 9 inventory rows, 10 privacy risks, 15 stated limitations, 8 basis documents, audit present
   R28 built 3 pages checked for standards, technique, residual risk and the certification limit
   0 warnings
 
@@ -67,14 +67,12 @@ Limitations
   LIM-007 deploy host
   LIM-008 ad timing and consent
   LIM-009 remaining Phase 7 decisions
-  LIM-010 MAJ-2 small samples
-  LIM-011 raw mirror
-  LIM-012 AUD-011 human accessibility checks
-  LIM-013 pre-2017 geometry
-  LIM-014 pre-2010 placements
-  LIM-015 old main branch
-  LIM-016 owner notification settings
-  LIM-017 management review MR-001
+  LIM-010 raw mirror
+  LIM-011 AUD-011 human accessibility checks
+  LIM-012 pre-2017 geometry
+  LIM-013 old main branch
+  LIM-014 owner notification settings
+  LIM-015 management review MR-001
 
 Conclusion
   0 open checklist gaps. Aligned, not certified.

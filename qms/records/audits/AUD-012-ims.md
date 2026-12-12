@@ -61,7 +61,7 @@ and recorded the result for each item.
   and, after a build, the built privacy, method and about pages. It also checks the procedure and
   objective counts.
 - `data/raw/` is gitignored; no raw personal file is tracked.
-- The owner/external limit register is `qms/records/limitations.csv` (17 rows, each with an owner
+- The owner/external limit register is `qms/records/limitations.csv` (15 rows, each with an owner
   and a trigger).
 
 ## Sample read
@@ -83,13 +83,13 @@ sample, not a proof that no re-identification is possible.
 | L5 | De-identification lowers risk but does not guarantee anonymity. | A public race result can be linked by someone who knows the race, club and date. The project suppresses small groups and states the limit. | Privacy Owner | Annual |
 
 These are recorded limitations, not open findings. None is a gap against the checklist. The wider
-owner and external set is in [`../limitations.csv`](../limitations.csv): LIM-001…LIM-017. Every row
+owner and external set is in [`../limitations.csv`](../limitations.csv): LIM-001…LIM-015. Every row
 has an owner and a trigger.
 
 ## Conclusion
 
 The IMS conforms to the selected criteria after correction. There are **0 open checklist gaps**,
-**0 open major findings** and **0 open minor findings**. Five findings were closed. Seventeen
+**0 open major findings** and **0 open minor findings**. Five findings were closed. Fifteen
 limitations are recorded with an owner and a trigger: five IMS limits in this report and the wider
 owner/external set in `qms/records/limitations.csv`. The system is aligned, not certified.
 

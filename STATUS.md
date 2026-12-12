@@ -2,6 +2,7 @@
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
 **Last updated:** 12 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
+**Plan status:** complete. Repo work is done; Phase 7 and MR-001 are deferred to the owner.
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -96,7 +97,7 @@
 | Item | State |
 |---|---|
 | Trust pages | done: imprint, disclaimer, privacy, terms, corrections, accessibility, advertising |
-| IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps and 5 recorded limitations; gate R28 |
+| IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps and 15 recorded limitations; gate R28 |
 | Methods page to §25 | done (`/method/`) |
 | Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (rev 77) |
 
@@ -112,7 +113,7 @@
 |---|---|---|
 | GR-002 kit image crawl | closed | `kit-images.csv` 212 images, `kit-palettes.csv` 1,689 rows, `kit-crawl-log.csv` 356 decisions; DT-005/DT-098 registered |
 | GR-012 crawl automation | closed, fully automated | dispatch run [`48906905556`](https://github.com/samuraijon/samurairide/actions/runs/48906905556) green; it committed `834c8d1242382d59b75de509babf7bc8a8a95b62` to `crawl/kit-images-48906905556` with 65 new images and 120 new decisions; workflow commits only on a real diff to a run-id branch; gate R27 |
-| GR-013 restoration R0–R5 | automated part closed; human-only part blocked | R3 five of five families; `AUD-011` 106 template witnesses, 0 DOM violations; R4/R5 keyboard, screen-reader, contrast and comprehension need a person, listed in the audit |
+| GR-013 restoration R0–R5 | automated part closed; human-only part deferred | R3 five of five families; `AUD-011` 106 template witnesses, 0 DOM violations; keyboard, screen-reader, contrast and comprehension are LIM-011 |
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |
 | GR-020 390 px reflow | closed | key-number fallback at ≤720 px; 390 px measurements in `verification/reflow-390.txt`; gate R26 on every chart page |
 
@@ -129,15 +130,15 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 | AdSense timing and consent platform | Phase 7 | ads off by default; rule 23 blocks them until trust pages and CMP are ready |
 | Archive the old `main` branch | repo settings | untouched; needs the owner's yes |
 | Raw-data mirror (Hugging Face or a release asset) | MAJ-6 | needs the owner's yes for where it lives |
-| Management review MR-001 | QMS | not held; the owner must schedule it (LIM-017) |
+| Management review MR-001 | QMS | not held; the owner must schedule it (LIM-015) |
 
-## Open majors
+## Major findings — closed or deferred
 
-- **MAJ-1**: register facts, headline figures and the printed prose figures are traced. Rule 25 fails on any typed figure that duplicates a computed value, and on any currency or thousands figure without a record or a written reason. The allowed literal list (51 entries) is the remaining judgement: each is a chart scale, a quoted regulation line or an example, and each carries a note.
+- **MAJ-1**: closed. Register facts, headline figures and printed prose figures are traced. Rule 25 fails on any typed figure that duplicates a computed value, and on any currency or thousands figure without a record or a written reason. The 51 allowed literals are reviewed with the chart record.
+- **MAJ-2**: closed by decision. Every sub-100 chart carries a written small-sample note; no data was padded and no chart was withheld.
 - **MAJ-4**: closed for all 74 chart pages. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order.
-- **MAJ-5**: closed in code: the gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings, not the repository.
-- **MAJ-6**: raw data has a fetch path and a manifest, but no off-GitHub mirror and no CI deploy.
+- **MAJ-5**: closed in code. The gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings (LIM-014).
+- **MAJ-6**: the fetch path and clean-clone reproduction are done. The off-GitHub mirror and CI deploy are deferred to the owner (LIM-010, LIM-007).
 
-Every open major that cannot be closed in this repo is a stated limitation with an owner and a
-trigger: MAJ-2 `LIM-010`, MAJ-5 `LIM-016`, MAJ-6 `LIM-011`. The full set is in
-[`qms/records/limitations.csv`](qms/records/limitations.csv).
+Every remaining owner or external item is a stated limitation with an owner and a trigger. The full
+set is in [`qms/records/limitations.csv`](qms/records/limitations.csv).

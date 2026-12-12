@@ -81,4 +81,4 @@ per event, then the 2% test. That is R4, a sourcing task, not a page task.
   demand. Method: `docs/analysis/map-layers.md`.
 - Pre-2010 results are no longer wholly out of scope: `DT-020` holds 4,868 top-ten placings from
   513 editions (491 men, 22 women), published at `/appendix/pre-2010/`.
-- Still missing: `/sportives/` and `/gran-fondo/`. See `docs/TODO.md` for the ordered re-acquisition.
+- Still missing: `/sportives/` and `/gran-fondo/`. See `docs/WORKLOG.md` for the ordered re-acquisition.

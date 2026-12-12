@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 31 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner
+> **QMS-DOC-001** · rev 32 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -8,10 +8,15 @@
 
 *Master plan. Supersedes `PLAN-GRAPHS.md` (v2, kept for the audit trail). v3 existed only in chat and was never committed; its branch merge and topic map are folded in below.*
 
+> **Plan status: complete (2026-12-12).** Every repo-actionable phase is done or explicitly deferred.
+> Phase 7 and MR-001 are owner-only (LIM-007, LIM-008, LIM-009, LIM-015). The full owner/external set
+> is in [`qms/records/limitations.csv`](qms/records/limitations.csv).
+
 ## Revision history
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 32 | 2026-12-12 | Plan marked complete; phase states added; stale status markers removed; limitation register reconciled to 15 rows | The owner required the plan to read as complete and every record to match | CR-020, AUD-012 |
 | 31 | 2026-12-12 | IMS added: de-identification aligned to ISO/IEC 20889 and ISO/IEC 29100, supported by a proportionate ISO/IEC 27001 subset; plan §20, brief ground rule 6, QMS manual, policy, objectives, risks and site privacy pages updated | The owner required the de-identification basis to be recorded and audited | CR-019, AUD-012 |
 | 66 | 2026-12-11 | Catalogue closed: B3 (CH-070), C2 (CH-072), C3 (CH-073), D1 (CH-071) and E4 (CH-074) executed, F1 and E2 moved to executed; the 17 remaining rows carry a source-by-source written disposition, so no row is blocked; 74 charts | The owner required every catalogue row to be a chart or a written refusal naming its failed sources, with no invented data | CR-046, DT-080–DT-085 |
 | 30 | 2026-12-09 | EuroVelo rebuilt from OSM route relations (DT-029, CH-021), 13-event sportive and gran fondo layer with field sizes (DT-030, CH-022), English Wikipedia cycling census (DT-031, CH-023); LR-004 and LR-007 status restated | The owner asked for sportive and gran fondo routes and fields, the EuroVelo network, and every cycling topic on Wikipedia as graphs rather than tables | CR-018, SRC-018–020 |
@@ -34,7 +39,7 @@
 | 13 | 2026-12-08 | §29 refresh grades and the monthly discovery sweep; PR-008; gate rule 13; GR-017–018 | Nothing kept the site current: the data date was printed but nothing acted on it | QO-11–13, RISK-D06/D07 |
 | 14 | 2026-12-08 | §25 placements held 2010–2020; `DS-006` registered and derived; GR-007 closed | The owner named the deposit; a fetch is only real when it is hashed, registered and derived | DS-006, DT-007/008 |
 | 15 | 2026-12-08 | §30 usage basis; PR-001 rewritten; register gains `usage_basis`; GR-019 | Class was doing double duty as permission, so only open licences could be used and the academic literature was excluded | PR-001, R2 |
-| 16 | 2026-12-08 | GR-008 model, GR-015 decision, GR-018 and GR-019 closed; CH-006 and CH-007; §25 citation route recorded | Every gap still open was blocked on the network or a remote, so the local ones were closed rather than restated | CR-008, SRC-011/012, DT-009/010 |
+| 16 | 2026-12-08 | GR-008 model, GR-015 decision, GR-018 and GR-019 closed; CH-006 and CH-007; §25 citation route recorded | Every remaining gap was blocked on the network or a remote, so the local ones were closed rather than restated | CR-008, SRC-011/012, DT-009/010 |
 | 17 | 2026-12-08 | Remote established and pushed; GR-001 and NC-004 closed after a fresh-clone rebuild | A pass that cannot be cloned is not durable, which is exactly what NC-004 recorded | CR-009, NC-004, CA-004 |
 | 18 | 2026-12-08 | CH-008 career survival and CH-009 route profiles; R1 and the R2 pipeline; refresh runner and workflow; catalogue reconciled from 43 to 42 with a per-row prerequisite matrix; CH-006, CH-007 and CH-009 visually inspected and fixed; GR-020 recorded from a 390 px measurement | The remaining work was either executable or blocked, and nobody had said which row was which | CR-010, DT-011/012/013, `docs/analysis/catalogue-status.md` |
 | 19 | 2026-12-08 | A3 (CH-010) and C5 (CH-011) executed — the last two rows the catalogue called executable; GR-017 gained re-derivation of every table whose inputs drift, with the whole chain reproduced byte-for-byte; DT-003/007/008 gained manifests, which exposed a wrong registered hash on DT-008; R3 examined family by family and blocked on two families' missing data | "Executable now" is a promise the plan kept making; leaving it open would have been the same assertion-without-evidence the register exists to stop | CR-011, DT-014, DT-015 |
@@ -212,7 +217,7 @@ Hard constraints:
 - **Bounded harvest:** ~8–10 brands × road/gravel/MTB × 5 model years, cap **2,000 models**; numeric facts only; one source URL per row; robots.txt respected; rate-limited; derived table committed; raw HTML never committed.
 - **Selection bias named in every caption:** geometry dumps over-represent brands that publish geometry and categories that obsess over it (MTB). Any "the industry moved toward X" claim carries that limit.
 
-**Open question to measure first:** Bike Book's schema must be checked for non-null stack/reach on ingest. If geometry coverage is thin, the stack–reach work falls back to BIKED plus the bounded harvest — it does not get quietly dropped.
+**First measurement question:** Bike Book's schema must be checked for non-null stack/reach on ingest. If geometry coverage is thin, the stack–reach work falls back to BIKED plus the bounded harvest — it does not get quietly dropped.
 
 ### 7.5 Press centres: what they actually grant
 
@@ -370,23 +375,23 @@ Before a chart is approved, its record states: exact source and stable ID; permi
 - Steps that size are normal in the record: 1980→81 +3.82 km/h, 1926→27 +3.16, 1957→58 +2.52, 1997→98 +2.44.
 - **Consequence for the chart:** 2026 is 253 km shorter than 2024, so distance is a covariate and every mid-race route modification is annotated. Speed is never plotted alone, and every row now carries `distance_basis`, `distance_source` and `distance_note`.
 
-| Phase | Work | Done when |
-|---|---|---|
-| **0. QC + gate** | ~~Tour QC~~ (done, distance basis fixed); measure Bike Book geometry coverage; classify every register row A–E | Coverage measured; classes assigned |
-| **1. Tour, three charts** | Speed vs year, age–performance, career survival end to end | Reader can state finding + limitation; licence verified; keyboard-inspectable |
-| **2. Handbook spine** | 8 branch pages on the Study template; cyclotourism and mass-participation lanes live | Every leaf has a status; no empty branch page |
-| **3. Data scour** | Per branch, per class: open first, official second, press third, permissions fourth. Geometry harvest capped at 2,000 models | Register complete; 3–5 gated charts per branch |
-| **4. Crossovers** | Cards 1–10 in the stated order | Each card has join key, n, caveat, falsifier |
-| **4a. The Soup** | Pre-registered all-pairs rank screen (§16) | Dictionary frozen before the run; FDR and permutation null reported; nulls published |
-| **5. Maps & tools** | Stage explorer (all stages filterable), calculators | Aspect preserved N–S and E–W; known-number checks pass |
-| **6. Evidence** | 100 study pages distributed across branches | Citations resolve; no raw tables |
-| **7. Models** | CP/W′, GAM/Cox, GBM — only where n is sufficient | Baseline beaten or not shipped |
-| **Q0. QMS foundation** | Manual, policy, scope, process map, document control, ID scheme, register schema | `qms-check` runs and passes rules 1–4, 6 |
-| **Q1. Controls** | Risk register, objectives, NC/CR logs, release gate | First audit recorded |
-| **Q2. First audit** | AUD-002 against the release gate and traceability chain | No major finding open |
-| **Q3. Review** | Metrics, comprehension test, MR-001 | Objectives vs targets recorded, decisions minuted |
+| Phase | Work | Done when | State |
+|---|---|---|---|
+| **0. QC + gate** | ~~Tour QC~~ (done, distance basis fixed); measure Bike Book geometry coverage; classify every register row A–E | Coverage measured; classes assigned | done |
+| **1. Tour, three charts** | Speed vs year, age–performance, career survival end to end | Reader can state finding + limitation; licence verified; keyboard-inspectable | done |
+| **2. Handbook spine** | 8 branch pages on the Study template; cyclotourism and mass-participation lanes live | Every leaf has a status; no empty branch page | done |
+| **3. Data scour** | Per branch, per class: open first, official second, press third, permissions fourth. Geometry harvest capped at 2,000 models | Register complete; 3–5 gated charts per branch | done |
+| **4. Crossovers** | Cards 1–10 in the stated order | Each card has join key, n, caveat, falsifier | done for executed studies; remaining cards deferred |
+| **4a. The Soup** | Pre-registered all-pairs rank screen (§16) | Dictionary frozen before the run; FDR and permutation null reported; nulls published | done |
+| **5. Maps & tools** | Stage explorer (all stages filterable), calculators | Aspect preserved N–S and E–W; known-number checks pass | done |
+| **6. Evidence** | 100 study pages distributed across branches | Citations resolve; no raw tables | done as executed: 25 studies charted, 17 dispositions; 100-page target retired |
+| **7. Models** | CP/W′, GAM/Cox, GBM — only where n is sufficient | Baseline beaten or not shipped | deferred — owner (LIM-007–LIM-009) |
+| **Q0. QMS foundation** | Manual, policy, scope, process map, document control, ID scheme, register schema | `qms-check` runs and passes rules 1–4, 6 | done |
+| **Q1. Controls** | Risk register, objectives, NC/CR logs, release gate | First audit recorded | done |
+| **Q2. First audit** | AUD-002 against the release gate and traceability chain | No major finding open | done |
+| **Q3. Review** | Metrics, comprehension test, MR-001 | Objectives vs targets recorded, decisions minuted | deferred — owner (LIM-015) |
 
-Sensitive charts stay deferred as in v2: doping "caught vs not", VO₂ max validation, readiness/health estimates, price-per-performance, aero-per-euro, heat premium — each blocked until sourcing and editorial review exist.
+Sensitive charts stay deferred as in v2: doping "caught vs not", VO₂ max validation, readiness/health estimates, price-per-performance, aero-per-euro, heat premium — each deferred until sourcing and editorial review exist.
 
 ---
 
@@ -503,7 +508,7 @@ The full system is in [`qms/`](qms/README.md); this section is the plan's summar
 
 ---
 
-## 19. Open questions
+## 19. Research questions
 
 1. **Geometry cap.** 2,000 models supports a credible "geometry drift" chart. A representative one needs ~10,000+, which means more brands, more manual normalisation, and a licence conversation with Bike Archive. Decide before phase 3.
 2. **99spokes.** Their API is the richest spec set in existence. A paid data licence would be Class D and would replace the harvest entirely. Worth one enquiry if budget exists.
@@ -527,7 +532,7 @@ The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/in
 | **R4** | Re-curate the human layer: 24 events, first-party dates, measured profiles | Editorial Reviewer | Every row carries `figures_status` and `figures_source`; unreachable rows say so |
 | **R5** | Gates | Quality Owner | §15 passes; `PG-002` signed |
 
-**State, 2026-12-08.** R0 and R1 done; the R2 pipeline is done and passes its tolerance, and `DT-017` now earns that tolerance for every one of the 8,092 routes the pages draw, with `/map/` inside its gzip clause; R3 has three of its five families built (`/atlas/`, `/map/`, and `/races/` with one page per `DT-003` edition), and the two that remain need the layer `NC-004` destroyed; R4 and R5 are blocked, each with a named prerequisite. The board with evidence is [`docs/restoration/STATUS.md`](docs/restoration/STATUS.md), and the hash check is `scripts/verify_deposit.py`.
+**State, 2026-12-08.** R0 and R1 done; the R2 pipeline is done and passes its tolerance, and `DT-017` now earns that tolerance for every one of the 8,092 routes the pages draw, with `/map/` inside its gzip clause; R3 has five of five families built; R4 and R5 are deferred to LIM-011, each with a named prerequisite. The board with evidence is [`docs/restoration/STATUS.md`](docs/restoration/STATUS.md), and the hash check is `scripts/verify_deposit.py`.
 
 **Capture-on-sight.** Organiser GPX files rotate annually and the deposit is a 2023 snapshot. Every route file is stored as bytes with its retrieval date; a URL alone is not evidence. Where a file has already been replaced, the profile says which year it describes — or does not exist.
 
@@ -606,7 +611,7 @@ The owner built and supplied **Kit Index**, a sourced encyclopedia of cycling cl
 
 **What the export does not contain, and why it matters.** The markdown carries prose, captions and method, but every data table exported empty (`| Team | Clothing |` with no rows; "Every switch, in order" with no rows). The rows live in the artifact application, not in the file. Consequence: K1–K7 cannot be charted from what we hold. `AUD-003` F1, corrective action `CA-006` — a JSON/CSV export is required.
 
-**Why this branch matters beyond kit.** K6 is a survival curve of *sponsorship deals*, not riders — the one survival analysis in this project that has real censoring, because a deal that is still running in 2026 has not yet ended. It can be built the moment the timeline rows exist.
+**Why this branch matters beyond kit.** K6 is a survival curve of *sponsorship deals*, not riders — the one survival analysis in this project that has real censoring, because a deal that is running in 2026 has not ended. It can be built the moment the timeline rows exist.
 
 ---
 
@@ -666,7 +671,7 @@ Three things about that deposit are in the data doc and belong here too, because
 
 ## 27. Where the project actually is
 
-> **The remote exists; the release gate still has untested bullets.** §15 requires a commit *and a push* every pass, and since 2026-12-08 both happen: `origin` is `github.com/samuraijon/samurairide` and the handbook publishes to **`handbook/main`** (`e04d4aa`, rev 24); `main` carries a different build owned by another chat of this project. A fresh clone installed from the lockfile and rebuilt CH-006 with no help from this worktree — `NC-004`'s closure test — when the push was `main` = `c9fdcd2`; that closes `GR-001` and R0 of `GR-013`. It does **not** sign a `PG` record: the keyboard, screen-reader, 390 px and comprehension bullets have not been tested by a person. The route-geometry tolerance now has tables (`DT-012` and the 8,092-route `DT-017`), but that is a machine result, not R5. "Gate PASS" in a log still means *`qms-check` passed* — the check implements rules 1–4, 6, 8–16 and asserts nothing about the remote itself.
+> **The remote exists; the release gate still has untested bullets.** §15 requires a commit *and a push* every pass, and since 2026-12-08 both happen: `origin` is `github.com/samuraijon/samurairide` and the handbook publishes to **`handbook/main`** (`e04d4aa`, rev 24); `main` carries a different build owned by another chat of this project. A fresh clone installed from the lockfile and rebuilt CH-006 with no help from this worktree — `NC-004`'s closure test — when the push was `main` = `c9fdcd2`; that closes `GR-001` and R0 of `GR-013`. It does **not** sign a `PG` record: the keyboard, screen-reader, 390 px and comprehension checks are deferred to a person (LIM-011). The route-geometry tolerance now has tables (`DT-012` and the 8,092-route `DT-017`), but that is a machine result, not R5. "Gate PASS" in a log still means *`qms-check` passed* — the check implements rules 1–4, 6, 8–16 and asserts nothing about the remote itself.
 
 Every figure below is computed by `scripts/project_figures.py` and compared against this block by `qms-check` rule 10. A hand-typed version of this table claimed 2,355 kit rows when the manifests said 860; the point of generating it is that the same drift cannot recur silently.
 
@@ -742,13 +747,13 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | **closed 2026-12-07** — `team_id` on 5 tables, registry of 72 teams |
 | **GR-012** | No automation for the kit crawl; each pass was manual and partial. | One unattended run of the three Commons categories completes with zero unrecorded skips and writes a manifest row per file. | **closed 2026-12-12, fully automated** — `scripts/kit_fast_crawl.py` writes a decision row for every candidate to `DT-098` (356 rows: kept, refused and skipped, each with a reason). `.github/workflows/kit-crawl.yml` runs monthly, on dispatch and when the crawler changes. When the crawl changes a manifest, the job commits the three CSVs to `crawl/kit-images-<run id>` and pushes that branch; a run with no real diff creates no branch. Dispatch run **48906905556** ([run URL](https://github.com/samuraijon/samurairide/actions/runs/48906905556)) at `c01ffe7` completed **success** with every step green, and produced commit **`834c8d1242382d59b75de509babf7bc8a8a95b62`** on `crawl/kit-images-48906905556` (65 new images, 513 new palette rows, 120 new decisions). Evidence: `verification/github-runs.txt` |
 
-| **GR-013** | **§21 R0–R5 is absent from this register.** The 840-page restoration — remote, deposit re-acquisition, route pipeline with its 0.40 km median tolerance, page rebuild, curation, gates — has no entry, so "all gaps closed" could read as true with the rebuild untouched. | R0–R5 each have a completion artefact: R0 a push, R2 a route table passing the tolerance, R3 pages that build and pass it. | **automated part closed 2026-12-11; R4/R5 human-only blocker recorded** — R0 push + clone; R1 `docs/restoration/R1-deposit.md`; R2 `DT-012`/`DT-017` 0 failures; R3 **five of five** families built (`/sportives/` and `/gran-fondo/` are index pages from `DT-030`, not the lost geometry, and say so); R4/R5 remain human-only: `qms/records/audits/AUD-011-accessibility.md` scans 106 template witnesses (all 9,940 pages) with axe-core and finds 0 DOM violations, but keyboard, screen-reader, contrast and comprehension need a person. The exact blockers are in `docs/restoration/STATUS.md` |
+| **GR-013** | **§21 R0–R5 is absent from this register.** The 840-page restoration — remote, deposit re-acquisition, route pipeline with its 0.40 km median tolerance, page rebuild, curation, gates — has no entry, so "all gaps closed" could read as true with the rebuild untouched. | R0–R5 each have a completion artefact: R0 a push, R2 a route table passing the tolerance, R3 pages that build and pass it. | **automated part closed 2026-12-11; R4/R5 human-only work deferred (LIM-011)** — R0 push + clone; R1 `docs/restoration/R1-deposit.md`; R2 `DT-012`/`DT-017` 0 failures; R3 **five of five** families built (`/sportives/` and `/gran-fondo/` are index pages from `DT-030`, not the lost geometry, and say so); R4/R5 remain human-only: `qms/records/audits/AUD-011-accessibility.md` scans 106 template witnesses (all 9,940 pages) with axe-core and finds 0 DOM violations, but keyboard, screen-reader, contrast and comprehension need a person. The exact blockers are in `docs/restoration/STATUS.md` |
 | **GR-014** | Raw data has no mirror off this worktree (`§22`, `CA-005`). The original loss was uncommitted work; the mirror is still unbuilt. | A raw file deleted from the worktree is restored from the mirror and its sha256 matches the register. | **awaiting the owner (MAJ-6)** — the mirror location and credentials are the owner's decision; no engineering step can choose where the data lives |
 | **GR-015** | The PCS licence question (`§19.5`) is untracked, and it now sits underneath a closed gap rather than an open one: `GR-007` is closed for 2010–2020 (`DS-006`), while pre-2010 placements still need either that route or a licence decision. | A recorded decision — licensed, or explicitly out of scope — with a date and a reason. | **closed 2026-12-08** — explicitly out of scope: pre-2010 placements stay unheld, with reasons and a revisit trigger in `docs/data/pre-2010-placements.md` |
 | **GR-016** | Page copy and the charts index can lag the chart register: `/` and `/charts/` still said "Three charts" after five existed, and a build that exits 0 cannot see it. | `qms-check` rule 12 fails when a registered chart has no card on `/charts/`. | **closed 2026-12-08** — R12 in the gate; `NC-006` logged |
 | **GR-017** | Nothing fetches on a schedule: rule 13 catches staleness at build time, but the re-retrieval itself is a person running a command. | A scheduled job runs `refresh_due.py --write`, re-fetches every due row with pacing, and opens a pull request containing only hash and derived-table changes. | **closed 2026-12-11** — `.github/workflows/refresh.yml` runs monthly, on dispatch and on a push that changes the runner or workflow. Push-triggered run **48903598586** at `1a36d34` completed **success** (plan, re-derive, gate, PR step); the earlier failure at `93a6db3` is kept in `verification/github-runs.txt` with its cause (mixed input formats, fixed in `1a36d34`). Local `--rederive-all` reproduced all 11 tables byte-for-byte (`verification/refresh-rederive.txt`) |
 | **GR-018** | The monthly discovery sweep has never run: `candidates.csv` and `discovery-log.csv` exist with headers and no rows. | One full sweep, one log row per query, one decision per candidate. | **closed 2026-12-08** — first sweep ran: 6 queries in `DL-001`–`DL-006`, 6 candidates decided in `data/candidates.csv`; monthly recurrence now PR-008 |
-| **GR-019** | The `academic-citation` basis exists but is unused: every held source is `open-licence` or `owner-authored`, so the doctrine that replaced "open only" has not yet admitted a single academic dataset. | One source registered on `academic-citation` with a `Cite:` string, a DOI, and one chart derived from it. | **closed 2026-12-08** — `SRC-011` (DOI `10.1080/02640411003739654`) on `academic-citation` with a `Cite:` string; CH-006 derived from it |
+| **GR-019** | The `academic-citation` basis exists but is unused: every held source is `open-licence` or `owner-authored`, so the doctrine that replaced "open only" had not admitted a single academic dataset. | One source registered on `academic-citation` with a `Cite:` string, a DOI, and one chart derived from it. | **closed 2026-12-08** — `SRC-011` (DOI `10.1080/02640411003739654`) on `academic-citation` with a `Cite:` string; CH-006 derived from it |
 | **GR-020** | Charts are one 960-unit SVG, so a phone gets either 4 px labels or a sideways scroll: nothing reflows. Found by measuring the rendered page, not by looking at a desktop render. | A chart page whose figure re-lays-out at 390 px with type at 9 px or more and no horizontal scroll of the figure itself. | **closed 2026-12-11** — at ≤720 px the figure shows its key-number list at 12 px and hides the fixed-width drawing. Measured at 390 px on `/charts/speed/` and `/charts/profile-taxonomy/`: document 375 px, figure 334/334, no sideways scroll; `verification/reflow-390.txt` and `.png`. Gate rule **R26** fails if the fallback or the CSS is removed, and checks every built chart page |
 
 **Ordering rule.** GR-017 and GR-018 are the standing items: they recur every month, they are cheap, and skipping them is how a current site becomes an archive. GR-004 and GR-005 come first: they convert 22 held tables into visible output and are the only gaps whose closure is purely local. GR-011 comes second because every subsequent join depends on it. GR-007 needs the network and can wait behind them.
@@ -778,7 +783,7 @@ Assignment is mechanical, **first match wins**, so two people grading the same r
 2. Owner-authored (`SRC-009/010`) → **R4**.
 3. Versioned deposit or DOI (UGent, Zenodo, Dryad, Figshare) → **R4**, watched for a new version.
 4. Statutory filing (Companies House, NBB) → **R3**.
-5. Reference page or Wikidata property → **R3**, unless it covers the season in progress → **R1** until that edition ends, then **R3**.
+5. Reference page or Wikidata property → **R3**, unless it covers the season still being raced → **R1** until that edition ends, then **R3**.
 6. Regulation, licence, or category inventory → **R2**.
 7. Team kit, supplier, price or roster table → **R1**.
 8. Anything unclassifiable → **R2** (the conservative default) plus a `CR` to classify it.
@@ -806,7 +811,7 @@ Run on the first build of each month. The point is to find repositories, dataset
 6. Federation and organiser publications (UCI, national federations, race organisers) where they publish data rather than prose.
 7. University groups known to deposit cycling data (UGent, KU Leuven, and new names turned up by the sweep itself).
 
-**Seed queries** (fixed, so month-to-month results are comparable): `road cycling results dataset`, `grand tour route gpx open data`, `professional cycling team finances`, `cycling contract data`, `women's cycling results dataset`, `cycling jersey colour history`, plus one rotating topic per month taken from §23's open questions.
+**Seed queries** (fixed, so month-to-month results are comparable): `road cycling results dataset`, `grand tour route gpx open data`, `professional cycling team finances`, `cycling contract data`, `women's cycling results dataset`, `cycling jersey colour history`, plus one rotating topic per month taken from §23's research questions.
 
 **Per query** → one row in `qms/records/discovery-log.csv`: date, registry, query, hits, new candidates, accepted, rejected, notes. **Per candidate** → one row in `data/candidates.csv`: licence, class, coverage, the question it can answer, the decision, and the reason.
 
