@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/bike-gears.csv?raw';
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  category: r.category,
+  models: Number(r.models),
+  median: Number(r.median_cogs),
+  p25: Number(r.p25_cogs),
+  p75: Number(r.p75_cogs),
+  min: Number(r.min_cogs),
+  max: Number(r.max_cogs),
+}));
+
+const W = 980;
+const H = 470;
+const left = 132;
+const right = 70;
+const top = 48;
+const rowH = 58;
+const barH = 26;
+const plotW = W - left - right;
+const maxX = 13;
+const x = (v: number) => left + (v / maxX) * plotW;
+const y = (i: number) => top + i * rowH;
+const ticks = [0, 2, 4, 6, 8, 10, 12];
+
+import res from '../../../analysis/bike-gears/results.json';
+const F = res.figures;
+
+const values = [
+  { label: 'Categories', value: rows.length.toLocaleString('en-GB') },
+  { label: 'Median across categories', value: `${F.median_cogs_median.formatted} rear cogs` },
+  { label: 'Highest category median', value: `${F.median_cogs_max.formatted} rear cogs` },
+  { label: 'Lowest category median', value: `${F.median_cogs_min.formatted} rear cog` },
+];
+---
+
+<Base
+  title="How many gears does each bike category carry?"
+  description={`Median rear cog count and interquartile range for ${rows.length} bike categories, from complete pedal models in the Bike Book.`}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-079 · Machine</p>
+      <h1>Most bike categories now carry {F.median_cogs_max.formatted} rear cogs.</h1>
+      <p class="lede">
+        Road, gravel and mountain bikes all have a median of {F.median_cogs_max.formatted} rear cogs.
+        The median across the six categories is {F.median_cogs_median.formatted}. City bikes sit
+        lower; BMX and track are single-speed. The count is the rear cassette, not the number of
+        gear combinations.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-079"
+      data-dt="DT-101"
+      data-source-id="SRC-023"
+      data-licence="CC BY-SA 4.0 (Bike Book)"
+      data-n={rows.length}
+      kicker={`${rows.length} categories · complete pedal models · 2012–2026`}
+      title="Median rear cog count by category"
+      source="Bike Book, complete pedal bikes, 2012–2026"
+      sourceUrl="https://github.com/bikeindex/bikebook"
+      licence="CC BY-SA 4.0 (Bike Book)"
+      n={rows.length}
+      method="One rear cog count per complete pedal model, taken from the last drivetrain item like 11-rear. A model is counted if any model year is 2012–2026. The bar is the median; the thin line is the interquartile range. A category is drawn only with at least 30 models. The table is data/derived/bike-gears.csv."
+      dataDate=" "
+      caveat={`<b>A rear cog count is not the number of gear combinations.</b> A two-by-eleven drivetrain has twenty-two combinations but eleven rear cogs. The table counts models, not sales. BMX and track are single-speed by design. E-bikes are excluded. Internal-gear hubs are not counted as rear cogs, so a city bike with a hub can look like a single-speed.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Horizontal bars of median rear cog count for six bike categories. Road, gravel and mountain have the highest median at ${F.median_cogs_max.formatted}; BMX and track are lowest at ${F.median_cogs_min.formatted}.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line class="grid" x1={x(t)} x2={x(t)} y1={top - 8} y2={top + rows.length * rowH} />
+            <text class="annotation-muted" x={x(t)} y={top + rows.length * rowH + 24} text-anchor="middle">{t}</text>
+          </g>
+        ))}
+        <text class="axis-title" x={left - 12} y={top - 22} text-anchor="end">category</text>
+
+        {rows.map((r, i) => (
+          <g>
+            <title>{`${r.category}: median ${r.median}, interquartile range ${r.p25}–${r.p75}, ${r.models.toLocaleString('en-GB')} models`}</title>
+            <text x={left - 12} y={y(i) + barH - 6} text-anchor="end">{r.category}</text>
+            <rect x={left} y={y(i)} width={Math.max(1, x(r.median) - left)} height={barH} rx="3" fill="var(--accent)" opacity="0.72" />
+            <line x1={x(r.p25)} x2={x(r.p75)} y1={y(i) + barH / 2} y2={y(i) + barH / 2} stroke="var(--ink)" stroke-width="1.4" />
+            <line x1={x(r.p25)} x2={x(r.p25)} y1={y(i) + 4} y2={y(i) + barH - 4} stroke="var(--ink)" stroke-width="1.4" />
+            <line x1={x(r.p75)} x2={x(r.p75)} y1={y(i) + 4} y2={y(i) + barH - 4} stroke="var(--ink)" stroke-width="1.4" />
+            <text class="annotation-muted" x={x(r.median) + 8} y={y(i) + barH - 6}>{r.median}</text>
+          </g>
+        ))}
+
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 12} text-anchor="middle">
+          Rear cogs
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>The cassette is not the gear count.</h2>
+      </div>
+      <div class="prose">
+        <h3>What the bars show</h3>
+        <p>
+          Road, gravel and mountain bikes have the same median: eleven rear cogs. The range is wide
+          in every category, because a cheap city bike and a race bike can share a category. BMX and
+          track are single-speed by design, so their bars sit at one.
+        </p>
+        <h3>Why city bikes look low</h3>
+        <p>
+          Many city bikes use an internal-gear hub, which has no rear cassette. The table counts rear
+          cogs, so a hub bike can look like a single-speed even when it has several gears. That makes
+          the city median a lower bound, not a full gear count.
+        </p>
+        <h3>What this cannot say</h3>
+        <p>
+          It cannot say how many combinations a drivetrain has, because the front chainrings are not
+          counted. It cannot say what riders buy, because the table counts models, not sales. It also
+          cannot separate a model sold for one year from one sold for ten.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/bike-change/">How the modern bike changed →</a>
+    </div>
+  </div>
+
+  <RelatedCharts id="CH-079" />
+</Base>

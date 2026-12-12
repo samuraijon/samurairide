@@ -2343,6 +2343,44 @@ export const chartStudies: Record<string, ChartStudy> = {
       'The EU27 bicycle sector is 2,440 firms and 38,029 jobs, but the firms are concentrated in Czechia and the jobs in Germany.',
   },
 
+  '/charts/bike-gears/': {
+    background:
+      'The rear cassette is the part of a drivetrain that most riders count when they say how many gears a bike has. The Bike Book records it as a drivetrain item, so the catalogue can be counted by category.',
+    priorArt:
+      'The change page tracks the share of models with twelve-speed gears. The weight and price pages use the same catalogue but do not count the cassette.',
+    gap:
+      'A share of twelve-speed models says how the top end moved, not what a typical bike in each category carries. The median and the interquartile range answer that.',
+    problem:
+      'A rear cog count is not the number of gear combinations, and an internal-gear hub has no cassette. The catalogue also counts models, not sales.',
+    aim: 'Measure the median rear cog count and its interquartile range for each bike category, and state what the count leaves out.',
+    objectives: [
+      'Read every complete pedal model in the Bike Book.',
+      'Take the last rear cog count from the drivetrain list.',
+      'Group the counts by category and require at least 30 models.',
+      'Draw the median and the interquartile range.',
+    ],
+    hypothesis:
+      'If the cassette follows the category, road, gravel and mountain bikes should sit near eleven cogs, city bikes lower, and BMX and track at one.',
+    axes: 'Vertical: category. Horizontal: rear cogs, 0–13. The bar is the median; the thin line is the interquartile range.',
+    derivation:
+      'One rear cog count per complete pedal model, taken from the last drivetrain item like 11-rear. A model is counted if any model year is 2012–2026. The table is data/derived/bike-gears.csv; a category needs at least 30 models.',
+    limits:
+      'A rear cog count is not the number of gear combinations. Internal-gear hubs are not counted, so a city bike with a hub can look like a single-speed. The table counts models, not sales, and e-bikes are excluded.',
+    results: [
+      'Road, gravel and mountain bikes each have a median of 11 rear cogs.',
+      'The median across the six categories is 9 rear cogs.',
+      'BMX and track have a median of 1 rear cog.',
+      'The six categories cover almost forty thousand complete pedal models.',
+    ],
+    discussion: [
+      'The three sport categories have the same median, so the cassette does not separate them.',
+      'City bikes look low because many use an internal-gear hub, which the table does not count.',
+      'A model count is not a sales count, and a single-speed can be a design choice, not a cheap build.',
+    ],
+    conclusion:
+      'Most sport bikes carry eleven rear cogs, city bikes sit lower, and BMX and track are single-speed; the count is a cassette, not a gear combination.',
+  },
+
   '/charts/word-history/': {
     background:
       'A word for a machine, a person and an activity can be counted in printed books. Google Books Ngram gives each one as a share of all the words printed in a year, so a rise is a rise in the writing, not only in the number of books.',

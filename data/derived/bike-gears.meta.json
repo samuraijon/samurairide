@@ -1,0 +1,24 @@
+{
+  "id": "DT-101",
+  "path": "data/derived/bike-gears.csv",
+  "recipe": "scripts/bikebook_gears.py",
+  "inputs": [
+    {
+      "id": "SRC-023",
+      "path": "data/raw/bikebook/vehicle_models"
+    }
+  ],
+  "output_sha256": "771c980bf9808eddce972e6ed6965d4717c554d066b5b7f4d8348b8c46dc7a02",
+  "rows": 6,
+  "coverage": {
+    "categories": 6,
+    "models": 39935
+  },
+  "licence": "CC BY-SA 4.0",
+  "rules": [
+    "one rear cog count per complete pedal bike model",
+    "counted if any model year is 2012-2026",
+    "a category needs at least 30 models",
+    "cog count is the integer in a drivetrain item like '11-rear'"
+  ]
+}

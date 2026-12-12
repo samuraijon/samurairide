@@ -1,0 +1,227 @@
+{
+  "chart": "CH-079",
+  "title": "How many gears does each bike category carry?",
+  "page": "/charts/bike-gears/",
+  "datasets": [
+    "DT-101"
+  ],
+  "sources": [
+    "SRC-023"
+  ],
+  "licence": "CC BY-SA 4.0 (Bike Book)",
+  "n": 6,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Median rear cog count and interquartile range by category, one count per complete pedal model, 2012-2026; a rear cog count is not the number of gear combinations",
+  "editorial_data": "no",
+  "headline": {
+    "label": "charted units",
+    "value": 6,
+    "column": null,
+    "agg": "n",
+    "formatted": "6"
+  },
+  "figures": {
+    "n": {
+      "value": 6,
+      "formatted": "6",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 6,
+      "formatted": "6",
+      "label": "charted units"
+    },
+    "table_rows": {
+      "value": 6,
+      "formatted": "6",
+      "label": "table rows"
+    },
+    "models_sum": {
+      "value": 39935.0,
+      "formatted": "39,935",
+      "label": "sum of models"
+    },
+    "models_min": {
+      "value": 57.0,
+      "formatted": "57",
+      "label": "min of models"
+    },
+    "models_max": {
+      "value": 15810.0,
+      "formatted": "15,810",
+      "label": "max of models"
+    },
+    "models_median": {
+      "value": 6075.5,
+      "formatted": "6,075.5",
+      "label": "median of models"
+    },
+    "median_cogs_sum": {
+      "value": 42.0,
+      "formatted": "42",
+      "label": "sum of median_cogs"
+    },
+    "median_cogs_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of median_cogs"
+    },
+    "median_cogs_max": {
+      "value": 11.0,
+      "formatted": "11",
+      "label": "max of median_cogs"
+    },
+    "median_cogs_median": {
+      "value": 9.0,
+      "formatted": "9",
+      "label": "median of median_cogs"
+    },
+    "p25_cogs_sum": {
+      "value": 32.0,
+      "formatted": "32",
+      "label": "sum of p25_cogs"
+    },
+    "p25_cogs_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of p25_cogs"
+    },
+    "p25_cogs_max": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "max of p25_cogs"
+    },
+    "p25_cogs_median": {
+      "value": 5.0,
+      "formatted": "5",
+      "label": "median of p25_cogs"
+    },
+    "p75_cogs_sum": {
+      "value": 46.0,
+      "formatted": "46",
+      "label": "sum of p75_cogs"
+    },
+    "p75_cogs_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of p75_cogs"
+    },
+    "p75_cogs_max": {
+      "value": 12.0,
+      "formatted": "12",
+      "label": "max of p75_cogs"
+    },
+    "p75_cogs_median": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "median of p75_cogs"
+    },
+    "min_cogs_sum": {
+      "value": 6.0,
+      "formatted": "6",
+      "label": "sum of min_cogs"
+    },
+    "min_cogs_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of min_cogs"
+    },
+    "min_cogs_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of min_cogs"
+    },
+    "min_cogs_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of min_cogs"
+    },
+    "max_cogs_sum": {
+      "value": 65.0,
+      "formatted": "65",
+      "label": "sum of max_cogs"
+    },
+    "max_cogs_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of max_cogs"
+    },
+    "max_cogs_max": {
+      "value": 13.0,
+      "formatted": "13",
+      "label": "max of max_cogs"
+    },
+    "max_cogs_median": {
+      "value": 13.0,
+      "formatted": "13",
+      "label": "median of max_cogs"
+    },
+    "coverage_categories": {
+      "value": 6,
+      "formatted": "6",
+      "label": "categories"
+    },
+    "coverage_models": {
+      "value": 39935,
+      "formatted": "39,935",
+      "label": "models"
+    }
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: six categories; each median needs at least 30 models.",
+  "table": {
+    "path": "data/derived/bike-gears.csv",
+    "rows": 6,
+    "sha256": "771c980bf9808eddce972e6ed6965d4717c554d066b5b7f4d8348b8c46dc7a02",
+    "recipe": "scripts/bikebook_gears.py",
+    "inputs": [
+      {
+        "id": "SRC-023",
+        "path": "data/raw/bikebook/vehicle_models"
+      }
+    ],
+    "recorded_sha256": "771c980bf9808eddce972e6ed6965d4717c554d066b5b7f4d8348b8c46dc7a02",
+    "hash_matches": true
+  },
+  "statistics": {
+    "models": {
+      "sum": 39935.0,
+      "min": 57.0,
+      "max": 15810.0,
+      "median": 6075.5
+    },
+    "median_cogs": {
+      "sum": 42.0,
+      "min": 1.0,
+      "max": 11.0,
+      "median": 9.0
+    },
+    "p25_cogs": {
+      "sum": 32.0,
+      "min": 1.0,
+      "max": 10.0,
+      "median": 5.0
+    },
+    "p75_cogs": {
+      "sum": 46.0,
+      "min": 1.0,
+      "max": 12.0,
+      "median": 10.0
+    },
+    "min_cogs": {
+      "sum": 6.0,
+      "min": 1.0,
+      "max": 1.0,
+      "median": 1.0
+    },
+    "max_cogs": {
+      "sum": 65.0,
+      "min": 1.0,
+      "max": 13.0,
+      "median": 13.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

@@ -1,0 +1,7 @@
+category,models,median_cogs,p25_cogs,p75_cogs,min_cogs,max_cogs,licence
+road,7653,11.0,10.0,12.0,1,13,CC BY-SA 4.0 (Bike Book)
+gravel,4498,11.0,10.0,12.0,1,13,CC BY-SA 4.0 (Bike Book)
+mountain,15810,11.0,9.0,12.0,1,13,CC BY-SA 4.0 (Bike Book)
+city,9184,7.0,1.0,8.0,1,13,CC BY-SA 4.0 (Bike Book)
+bmx,2733,1.0,1.0,1.0,1,12,CC BY-SA 4.0 (Bike Book)
+track,57,1.0,1.0,1.0,1,1,CC BY-SA 4.0 (Bike Book)

@@ -11,6 +11,13 @@
   and 1,041 spend at least a fifth of their distance there. Page `/charts/route-uphill/`;
   `DT-026`, `SRC-013`, CC BY 4.0.
 
+## Done 2026-12-12 — M7
+
+- **M7 built as CH-079.** The raw Bike Book drivetrain field already held a rear cog count, so the
+  held Machine row needed a category chart. Road, gravel and mountain bikes each have a median of
+  11 rear cogs; BMX and track are single-speed. Machine now has eleven charts. Page
+  `/charts/bike-gears/`; `DT-101`, `SRC-023`.
+
 ## Done 2026-12-12 — N8
 
 - **N8 built as CH-078.** The Eurostat table already held enterprises and employment, so the held

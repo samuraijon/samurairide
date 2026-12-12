@@ -10,7 +10,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">All eight branches · 78 charts</p>
+      <p class="eyebrow">All eight branches · 79 charts</p>
       <h1>The charts, and the ones we cannot draw yet.</h1>
       <p class="lede">
         Every chart the held data supports end to end: a licensed source, a documented inclusion
@@ -510,6 +510,20 @@ import ChartThumb from '../../components/ChartThumb.astro';
           </p>
           <div class="card-foot">
             <span class="big">2015<small> · disc brakes pass rim brakes</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a class="card" href="/charts/bike-gears/">
+          <ChartThumb slug="bike-gears" column="median_cogs" />
+          <span class="num">CH-079</span>
+          <h3>How many gears does each bike category carry?</h3>
+          <p>
+            Road, gravel and mountain bikes all have a median of 11 rear cogs. City bikes sit lower;
+            BMX and track are single-speed. The count is the cassette, not the combinations.
+          </p>
+          <div class="card-foot">
+            <span class="big">11<small> · median rear cogs, road/gravel/mountain</small></span>
             <span class="arrow">→</span>
           </div>
         </a>
