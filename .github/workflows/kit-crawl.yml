@@ -1,51 +1,27 @@
 name: Kit crawl
-
-# GR-002 / GR-012. The kit image archive is refreshed by a run, not by a person
-# remembering a command. Every candidate is written to kit-crawl-log.csv with a
-# decision and a reason; a run that drops a candidate silently is a failed run.
-#
-# The run lands its own result: when the crawl changes a manifest, the job
-# commits the three CSVs to a branch named after the run id and pushes it. A
-# repeat run cannot collide, and a run with no real diff makes no branch.
 on:
-  schedule:
-    - cron: "23 5 2 * *" # second of the month, 05:23 UTC
+  schedule: [{cron: "23 5 2 * *"}]
   workflow_dispatch:
     inputs:
-      limit:
-        description: "Maximum new images to fetch"
-        required: false
-        default: "120"
+      limit: {description: "Maximum new images to fetch", required: false, default: "120"}
   push:
     branches: [handbook/main]
-    paths:
-      - "scripts/kit_archive.py"
-      - "scripts/kit_fast_crawl.py"
-      - ".github/workflows/kit-crawl.yml"
+    paths: [scripts/kit_archive.py, scripts/kit_fast_crawl.py, .github/workflows/kit-crawl.yml]
 
-permissions:
-  contents: write
-
-concurrency:
-  group: kit-crawl-fast
-  cancel-in-progress: false
+permissions: {contents: write}
+concurrency: {group: kit-crawl-fast, cancel-in-progress: false}
 
 jobs:
   crawl:
     runs-on: ubuntu-latest
+    env: {TARGET_BRANCH: "${{ github.event.repository.default_branch }}"}
     steps:
       - uses: actions/checkout@v4
-
+        with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install Pillow
-        run: python3 -m pip install --quiet pillow
-
-      - name: Crawl, paced and parallel
-        run: python3 scripts/kit_fast_crawl.py --limit "${{ github.event.inputs.limit || '120' }}"
-
+        with: {python-version: "3.12"}
+      - run: python3 -m pip install --quiet pillow
+      - run: python3 scripts/kit_fast_crawl.py --limit "${{ github.event.inputs.limit || '120' }}"
       - name: Check the crawl record
         run: |
           python3 - <<'PY'
@@ -54,40 +30,37 @@ jobs:
           bad = [r for r in rows if r['decision'] not in ('kept', 'refused', 'skipped') or not r['reason']]
           if bad:
               raise SystemExit(f"{len(bad)} unrecorded candidate(s)")
-          held = sum(1 for _ in csv.DictReader(open('data/derived/kit-images.csv', encoding='utf-8')))
-          print(f"{len(rows)} decisions, {held} images held")
+          print(f"{len(rows)} decisions, {sum(1 for _ in csv.DictReader(open('data/derived/kit-images.csv', encoding='utf-8')))} images held")
           PY
-
-      - name: Commit the regenerated manifests
+      - name: Commit the regenerated manifests to the default branch
         id: land
         shell: bash
         run: |
           set -euo pipefail
           files="data/derived/kit-images.csv data/derived/kit-palettes.csv data/derived/kit-crawl-log.csv"
-          if git diff --quiet -- $files; then
-            echo "No manifest change; no branch created."
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $files
+          if git diff --cached --quiet; then
+            echo "No manifest change; nothing to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          branch="crawl/kit-images-${GITHUB_RUN_ID}"
-          git checkout -b "$branch"
-          git add $files
           git commit -m "Kit crawl: record run ${GITHUB_RUN_ID}"
-          git push origin "$branch"
           sha="$(git rev-parse HEAD)"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          {
-            echo "### Kit crawl landed"
-            echo ""
-            echo "- Branch: \`$branch\`"
-            echo "- Commit: \`$sha\`"
-            echo "- Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Report the landed branch
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${TARGET_BRANCH}"; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "sha=$sha" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push rejected; rebasing onto origin/${TARGET_BRANCH} (attempt ${attempt}/3)."
+            git fetch origin "${TARGET_BRANCH}"
+            git rebase "origin/${TARGET_BRANCH}" || { git rebase --abort; exit 1; }
+            sha="$(git rev-parse HEAD)"
+          done
+          echo "Could not push the manifest commit after 3 attempts." >&2
+          exit 1
+      - name: Report the landed commit
         if: steps.land.outputs.changed == 'true'
-        run: echo "Landed ${{ steps.land.outputs.sha }} on ${{ steps.land.outputs.branch }}"
+        run: echo "Landed ${{ steps.land.outputs.sha }} on ${{ env.TARGET_BRANCH }}"
