@@ -436,7 +436,7 @@ The full system is in [`qms/`](qms/README.md); this section is the plan's summar
 
 **Enforcement.** `scripts/qms-check.mjs` enforces traceability, caption completeness, retrieval hashes, the as-ran distance rule, document ownership, open-NC accountability and the IMS documents. Rule 28 checks the IMS set, the inventory, the risk rows and the site statement. Rules 1–4, 6 and 28 block release.
 
-**Known limitations, stated rather than hidden.** Internal audit is not independent (one human holds most roles; the auditor cannot close its own findings); ISO 9001 regulates process, not truth; the QMS core is capped at six documents because bureaucracy is itself a registered risk (`RISK-Q01`), and the IMS adds only the minimum privacy set; alignment to ISO/IEC 20889, 29100 and 27001 is a design claim, not a certificate; and de-identification lowers risk but does not guarantee anonymity.
+**Known limitations, stated rather than hidden.** Internal audit is not independent (one human holds most roles; the auditor cannot close its own findings); ISO 9001 regulates process, not truth; the QMS core is capped at six documents because bureaucracy is itself a registered risk (`RISK-Q01`), and the IMS adds only the minimum privacy set; alignment to ISO/IEC 20889, 29100 and 27001 is a design claim, not a certificate; and de-identification lowers risk but does not guarantee anonymity. Every owner or external limit is in [`qms/records/limitations.csv`](qms/records/limitations.csv), with an owner and a trigger.
 
 ---
 

@@ -12,6 +12,7 @@ Records are evidence, not narrative. Each is a CSV with a fixed header; one row 
 | `audits.csv` | `AUD` | Internal audit index; full reports as `AUD-*.md` |
 | `management-reviews.csv` | `MR` | Quarterly review index; minutes as `MR-*.md` |
 | `competence.csv` | — | Who may sign off at L1/L2/L3 and on what evidence |
+| `limitations.csv` | `LIM` | Every owner or external limit that cannot be closed in the repo, with an owner and a trigger |
 
 ## Severity
 

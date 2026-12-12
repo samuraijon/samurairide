@@ -4,7 +4,7 @@
 
 This is the quality management system for Samurai Ride. It is aligned to ISO 9001:2015, clause for clause, and to ISO/IEC 20889, ISO/IEC 29100 and a proportionate ISO/IEC 27001 subset for privacy and de-identification. **Aligned, not certified.** Certification requires an accredited certification body, an external stage-1 and stage-2 audit, and a period of records; this system is built so that such an audit is a review rather than a rebuild.
 
-The system is deliberately small: a six-document quality core, a minimum IMS set for privacy and de-identification, six record types, and a script that enforces the parts a machine can check.
+The system is deliberately small: a six-document quality core, a minimum IMS set for privacy and de-identification, seven record types, and a script that enforces the parts a machine can check.
 
 ## Document map
 

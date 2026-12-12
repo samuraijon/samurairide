@@ -1019,6 +1019,7 @@ if (existsSync(join(ROOT, 'dist'))) {
     'qms/ims/data-inventory.csv',
     'qms/ims/risk-assessment.csv',
     'qms/records/audits/AUD-012-ims.md',
+    'qms/records/limitations.csv',
   ];
   const missing = required.filter((p) => !exists(p));
   for (const p of missing) fail('R28', `${p} is missing`);
@@ -1073,6 +1074,25 @@ if (existsSync(join(ROOT, 'dist'))) {
     const audit = read('qms/records/audits/AUD-012-ims.md');
     if (!/0 open checklist gaps/i.test(audit)) fail('R28', 'AUD-012 does not state 0 open checklist gaps');
     if (!/Limitations/i.test(audit)) fail('R28', 'AUD-012 has no limitations section');
+    if (!audit.includes('qms/records/limitations.csv')) fail('R28', 'AUD-012 does not point to the limitations register');
+
+    const limits = csvRows('qms/records/limitations.csv');
+    if (limits.length < 16) fail('R28', `limitations register has ${limits.length} rows; at least 16 are expected`);
+    for (const row of limits) {
+      if (!row.id || !row.limitation || !row.owner || !row.trigger) {
+        fail('R28', `${row.id || '(no id)'}: limitation row needs an owner and a trigger`);
+      }
+      if (row.status !== 'stated') fail('R28', `${row.id || '(no id)'}: limitation status must be stated`);
+    }
+    const limitText = limits.map((r) => r.limitation).join(' ').toLowerCase();
+    for (const needle of [
+      'certification', 'internal audit', 'hmac', 'host request logs', 'anonymity', 'imprint',
+      'deploy host', 'adsense', 'phase 7', 'maj-2', 'mirror', 'aud-011',
+    ]) {
+      if (!limitText.includes(needle)) fail('R28', `limitations register does not name ${needle}`);
+    }
+    const recordsIndex = read('qms/records/README.md');
+    if (!recordsIndex.includes('limitations.csv')) fail('R28', 'records index does not list the limitations register');
 
     const sitePages = ['src/pages/privacy.astro', 'src/pages/method.astro', 'src/pages/about.astro'];
     for (const file of sitePages) {
@@ -1105,7 +1125,7 @@ if (existsSync(join(ROOT, 'dist'))) {
     const ignore = read('.gitignore');
     if (!/^data\/raw\/$/m.test(ignore)) fail('R28', '.gitignore does not exclude data/raw/');
 
-    note(`R28 IMS ${required.length} documents, ${inventory.length} inventory rows, ${risks.length} privacy risks, ${basisDocs.length} basis documents, audit present`);
+    note(`R28 IMS ${required.length} documents, ${inventory.length} inventory rows, ${risks.length} privacy risks, ${limits.length} stated limitations, ${basisDocs.length} basis documents, audit present`);
   }
 }
 

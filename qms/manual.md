@@ -142,6 +142,7 @@ Rules 1–4, 6 and 10–11 block release.
 | Competence | `qms/records/competence.csv` | Employment + 3 years |
 | IMS inventory and risk assessment | `qms/ims/data-inventory.csv`, `qms/ims/risk-assessment.csv` | Permanent, reviewed annually |
 | IMS audit | `qms/records/audits/AUD-012-ims.md` | 5 years |
+| Stated limitations | `qms/records/limitations.csv` | Permanent, reviewed with the risk register |
 
 ## 9. Stated limitations
 

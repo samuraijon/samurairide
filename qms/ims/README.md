@@ -63,7 +63,9 @@ The standards are used as a structure for decisions and evidence. A claim of con
 
 The IMS uses the existing records in [`../records/`](../records/): `AUD`, `NC`, `CA`, `CR` and
 `MR`. The inventory and risk assessment are controlled documents, not event logs. The audit report
-for this system is [`../records/audits/AUD-012-ims.md`](../records/audits/AUD-012-ims.md).
+for this system is [`../records/audits/AUD-012-ims.md`](../records/audits/AUD-012-ims.md). Every
+owner or external limit is in [`../records/limitations.csv`](../records/limitations.csv), with an
+owner and a trigger.
 
 ## Limits
 

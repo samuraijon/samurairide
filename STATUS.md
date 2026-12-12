@@ -118,6 +118,9 @@
 
 ## Owner actions (not engineering; placeholders stand)
 
+Every row here is recorded as a stated limitation with an owner and a trigger in
+[`qms/records/limitations.csv`](qms/records/limitations.csv).
+
 | Item | Where | State |
 |---|---|---|
 | Postal address for the imprint | `/imprint/` | placeholder live |
@@ -133,3 +136,7 @@
 - **MAJ-4**: closed for all 74 chart pages. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order.
 - **MAJ-5**: closed in code: the gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings, not the repository.
 - **MAJ-6**: raw data has a fetch path and a manifest, but no off-GitHub mirror and no CI deploy.
+
+Every open major that cannot be closed in this repo is a stated limitation with an owner and a
+trigger: MAJ-2 `LIM-010`, MAJ-5 `LIM-016`, MAJ-6 `LIM-011`. The full set is in
+[`qms/records/limitations.csv`](qms/records/limitations.csv).
