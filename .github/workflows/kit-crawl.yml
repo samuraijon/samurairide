@@ -6,7 +6,7 @@ on:
       limit: {description: "Maximum new images to fetch", required: false, default: "120"}
   push:
     branches: [handbook/main]
-    paths: [scripts/kit_archive.py, scripts/kit_fast_crawl.py, .github/workflows/kit-crawl.yml]
+    paths: [scripts/kit_archive.py, scripts/kit_fast_crawl.py, scripts/kit_manifest_records.py, scripts/project_figures.py, .github/workflows/kit-crawl.yml]
 
 permissions: {contents: write}
 concurrency: {group: kit-crawl-fast, cancel-in-progress: false}
@@ -32,12 +32,26 @@ jobs:
               raise SystemExit(f"{len(bad)} unrecorded candidate(s)")
           print(f"{len(rows)} decisions, {sum(1 for _ in csv.DictReader(open('data/derived/kit-images.csv', encoding='utf-8')))} images held")
           PY
+      - name: Refresh the manifest records
+        id: records
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/derived/kit-images.csv data/derived/kit-palettes.csv data/derived/kit-crawl-log.csv; then
+            echo "No manifest change; no records to refresh."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 scripts/kit_manifest_records.py
+          python3 scripts/project_figures.py
+          echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Commit the regenerated manifests to the default branch
+        if: steps.records.outputs.changed == 'true'
         id: land
         shell: bash
         run: |
           set -euo pipefail
-          files="data/derived/kit-images.csv data/derived/kit-palettes.csv data/derived/kit-crawl-log.csv"
+          files="data/derived/kit-images.csv data/derived/kit-palettes.csv data/derived/kit-crawl-log.csv data/register.csv data/derived/kit-crawl-log.meta.json data/derived/project-figures.json PLAN-V4.md STATUS.md docs/data/kit-archive.md docs/data/kit-colours.md docs/data/jersey-colour-sources.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $files
