@@ -1024,11 +1024,32 @@ if (existsSync(join(ROOT, 'dist'))) {
   for (const p of missing) fail('R28', `${p} is missing`);
 
   if (!missing.length) {
-    const policy = read('qms/ims/deidentification-policy.md');
-    for (const std of ['ISO 9001', 'ISO/IEC 20889', 'ISO/IEC 29100', 'ISO/IEC 27001']) {
-      if (!policy.includes(std)) fail('R28', `de-identification policy does not name ${std}`);
+    const standards = ['ISO 9001', 'ISO/IEC 20889', 'ISO/IEC 29100', 'ISO/IEC 27001'];
+    const basisDocs = [
+      'PLAN-V4.md',
+      'docs/brief-rewrite-v23-extract.md',
+      'qms/README.md',
+      'qms/manual.md',
+      'qms/policy.md',
+      'qms/ims/README.md',
+      'qms/ims/deidentification-policy.md',
+      'qms/records/audits/AUD-012-ims.md',
+    ];
+    for (const file of basisDocs) {
+      const text = read(file);
+      for (const std of standards) {
+        if (!text.includes(std)) fail('R28', `${file} does not name ${std}`);
+      }
+      if (!/aligned,\s*not\s*certified/i.test(text)) fail('R28', `${file} does not say aligned, not certified`);
     }
-    if (!/aligned, not certified/i.test(policy)) fail('R28', 'policy does not state aligned, not certified');
+
+    const index = read('qms/README.md');
+    if (!index.includes('QMS-PR-001…008')) fail('R28', 'QMS index does not name eight procedures');
+    if (!index.includes('Eight operational procedures')) fail('R28', 'QMS index does not say eight operational procedures');
+    const manual = read('qms/manual.md');
+    if (!manual.includes('QO-1…QO-15')) fail('R28', 'manual clause map does not name QO-1…QO-15');
+    const procedures = read('qms/procedures.md');
+    if (!procedures.includes('QMS-PR-001…008')) fail('R28', 'procedures header does not name QMS-PR-001…008');
 
     const soa = read('qms/ims/statement-of-applicability.md');
     if (!/A\.5\.34/.test(soa)) fail('R28', 'statement of applicability has no A.5.34 privacy control');
@@ -1050,20 +1071,41 @@ if (existsSync(join(ROOT, 'dist'))) {
     }
 
     const audit = read('qms/records/audits/AUD-012-ims.md');
-    for (const std of ['ISO/IEC 20889', 'ISO/IEC 29100', 'ISO/IEC 27001']) {
-      if (!audit.includes(std)) fail('R28', `AUD-012 does not name ${std}`);
+    if (!/0 open checklist gaps/i.test(audit)) fail('R28', 'AUD-012 does not state 0 open checklist gaps');
+    if (!/Limitations/i.test(audit)) fail('R28', 'AUD-012 has no limitations section');
+
+    const sitePages = ['src/pages/privacy.astro', 'src/pages/method.astro', 'src/pages/about.astro'];
+    for (const file of sitePages) {
+      const text = read(file);
+      for (const std of standards) {
+        if (!text.includes(std)) fail('R28', `${file} does not name ${std}`);
+      }
+      if (!text.includes('HMAC-SHA256')) fail('R28', `${file} does not state the HMAC-SHA256 technique`);
+      if (!/aligned,\s*not\s*certified/i.test(text)) fail('R28', `${file} does not say aligned, not certified`);
+      if (!/does not guarantee anonymity|lowers risk/i.test(text)) fail('R28', `${file} does not state the residual risk`);
     }
 
-    const privacy = read('src/pages/privacy.astro');
-    for (const std of ['ISO/IEC 20889', 'ISO/IEC 29100', 'ISO/IEC 27001']) {
-      if (!privacy.includes(std)) fail('R28', `privacy page does not name ${std}`);
+    if (exists('dist')) {
+      const built = ['dist/privacy/index.html', 'dist/method/index.html', 'dist/about/index.html'];
+      for (const file of built) {
+        if (!exists(file)) { fail('R28', `${file} is missing after the build`); continue; }
+        const html = read(file);
+        for (const std of standards) {
+          if (!html.includes(std)) fail('R28', `${file} does not name ${std}`);
+        }
+        if (!html.includes('HMAC-SHA256')) fail('R28', `${file} does not state the HMAC-SHA256 technique`);
+        if (!html.includes('Aligned, not certified')) fail('R28', `${file} does not say Aligned, not certified`);
+        if (!/does not guarantee anonymity|lowers risk/i.test(html)) fail('R28', `${file} does not state the residual risk`);
+      }
+      note(`R28 built ${built.length} pages checked for standards, technique, residual risk and the certification limit`);
+    } else {
+      note('R28 dist/ absent: built-page checks will run after the build');
     }
-    if (!/aligned, not\s*certified/i.test(privacy)) fail('R28', 'privacy page does not state aligned, not certified');
 
     const ignore = read('.gitignore');
     if (!/^data\/raw\/$/m.test(ignore)) fail('R28', '.gitignore does not exclude data/raw/');
 
-    note(`R28 IMS ${required.length} documents, ${inventory.length} inventory rows, ${risks.length} privacy risks, audit present`);
+    note(`R28 IMS ${required.length} documents, ${inventory.length} inventory rows, ${risks.length} privacy risks, ${basisDocs.length} basis documents, audit present`);
   }
 }
 

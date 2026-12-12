@@ -8,7 +8,7 @@
 
 **Excluded, permanently:** individual medical or health advice; individual-level personal data below the disclosure threshold; anything requiring a dataset whose licence we cannot verify.
 
-The privacy and information-security part of the system is in [`ims/`](ims/README.md). It is aligned to ISO/IEC 20889:2018, ISO/IEC 29100:2011 and a proportionate subset of ISO/IEC 27001:2022, and it is not certified.
+The privacy and information-security part of the system is in [`ims/`](ims/README.md). It is aligned to ISO 9001:2015, ISO/IEC 20889:2018, ISO/IEC 29100:2011 and a proportionate subset of ISO/IEC 27001:2022. Aligned, not certified.
 
 ## 2. Context and interested parties (4.1, 4.2)
 
@@ -73,7 +73,7 @@ Every controlled document carries: ID, title, revision, owner, approver, effecti
 | 5.2 Policy | `policy.md`, published at `/about/` | Page + this manual |
 | 5.3 Roles | §4 | Table above |
 | 6.1 Risks and opportunities | `risk-register.csv` | Register |
-| 6.2 Objectives | `objectives.md` | QO-1…QO-10 |
+| 6.2 Objectives | `objectives.md` | QO-1…QO-15 |
 | 6.3 Planning of changes | PR-006 + `CR` log | Change records |
 | 7.1 Resources | Software baseline in plan §7 | Build config |
 | 7.1.5 Monitoring resources | Not applicable — no physical measurement | Justified exclusion |

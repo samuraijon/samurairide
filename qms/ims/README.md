@@ -74,3 +74,9 @@ for this system is [`../records/audits/AUD-012-ims.md`](../records/audits/AUD-01
    the review trigger rather than claiming anonymity.
 5. **The IMS is proportionate.** It selects the controls that protect this static site and leaves
    the rest out with a written reason.
+6. **The HMAC path is not exercised by current published data.** No current table publishes an
+   individual-level amateur record. The keyed identifier is a rule for the first such table; the
+   key must be created outside the repository before that table is built. The audit records this as
+   a limitation, not as evidence that the control has run.
+7. **Certification is an owner decision.** The system is aligned; external certification has not
+   been commissioned and is not claimed.

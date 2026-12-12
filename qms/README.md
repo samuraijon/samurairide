@@ -2,7 +2,7 @@
 
 > QMS-DOC-000 · rev 2 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner · supersedes: rev 1
 
-This is the quality management system for Samurai Ride. It is **aligned to ISO 9001:2015**, clause for clause, and it is **not certified**. Certification requires an accredited certification body, an external stage-1 and stage-2 audit, and a period of records; this system is built so that such an audit is a review rather than a rebuild.
+This is the quality management system for Samurai Ride. It is aligned to ISO 9001:2015, clause for clause, and to ISO/IEC 20889, ISO/IEC 29100 and a proportionate ISO/IEC 27001 subset for privacy and de-identification. **Aligned, not certified.** Certification requires an accredited certification body, an external stage-1 and stage-2 audit, and a period of records; this system is built so that such an audit is a review rather than a rebuild.
 
 The system is deliberately small: a six-document quality core, a minimum IMS set for privacy and de-identification, five record types, and a script that enforces the parts a machine can check.
 
@@ -12,7 +12,7 @@ The system is deliberately small: a six-document quality core, a minimum IMS set
 |---|---|---|
 | QMS-POL-001 | [`policy.md`](policy.md) | Quality policy, published on the site |
 | QMS-MAN-001 | [`manual.md`](manual.md) | Scope, context, process map, roles, clause mapping, records |
-| QMS-PR-001…006 | [`procedures.md`](procedures.md) | Six operational procedures |
+| QMS-PR-001…008 | [`procedures.md`](procedures.md) | Eight operational procedures |
 | QMS-DOC-001 | [`../PLAN-V4.md`](../PLAN-V4.md) | The project plan, under document control |
 | QMS-REG-001 | [`risk-register.csv`](risk-register.csv) | Risk and opportunity register |
 | QMS-OBJ-001 | [`objectives.md`](objectives.md) | Quality objectives, targets and measures |

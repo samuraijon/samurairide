@@ -422,7 +422,7 @@ Passing this list produces a `PG` record with the site version, data version and
 
 The full system is in [`qms/`](qms/README.md); this section is the plan's summary of it and the only place a reader needs to start.
 
-**Status.** Aligned to ISO 9001:2015 for quality, ISO/IEC 20889:2018 for de-identification vocabulary and techniques, ISO/IEC 29100:2011 for privacy principles, and a proportionate subset of ISO/IEC 27001:2022 Annex A controls. **Not certified** against any of them. Certification requires an accredited body, an external audit and a period of records.
+**Status.** The basis is ISO 9001:2015 for quality, ISO/IEC 20889:2018 for de-identification vocabulary and techniques, ISO/IEC 29100:2011 for privacy principles, and a proportionate subset of ISO/IEC 27001:2022 Annex A controls. **Aligned, not certified.** Certification requires an accredited body, an external audit and a period of records.
 
 **Documents.** `QMS-POL-001` policy · `QMS-MAN-001` manual (scope, context, process map, roles, clause map, records) · `QMS-PR-001…008` procedures · `QMS-DOC-001` this plan · `QMS-REG-001` risk register · `QMS-OBJ-001` objectives · `QMS-IMS-000…005` the IMS index, de-identification policy, statement of applicability, audit checklist, data inventory and privacy risk assessment.
 

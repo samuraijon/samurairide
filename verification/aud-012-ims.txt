@@ -1,20 +1,37 @@
 AUD-012 — IMS and de-identification audit evidence
 Date: 2026-12-12
-Scope: qms/ims/, qms records, built /privacy/, /method/, /about/
+Commit: the commit that carries this file
+Scope: qms/ims/, qms records, data inventory, built /privacy/, /method/, /about/
 
-Documents
+Documents read
+  PLAN-V4.md
+  docs/brief-rewrite-v23-extract.md
+  qms/README.md
+  qms/manual.md
+  qms/policy.md
   qms/ims/README.md
   qms/ims/deidentification-policy.md
   qms/ims/statement-of-applicability.md
   qms/ims/audit-checklist.md
+  qms/ims/data-inventory.csv
+  qms/ims/risk-assessment.csv
+  qms/records/audits/AUD-012-ims.md
+
+Checklist
+  14 of 14 items pass
+  0 open checklist gaps
+  5 findings closed: NC-008 to NC-012
+  5 limitations recorded: L1-L5
+
+Documents
   qms/ims/data-inventory.csv          9 rows
   qms/ims/risk-assessment.csv        10 rows
-  qms/records/audits/AUD-012-ims.md
 
 Gate
   node scripts/qms-check.mjs
   PASS
-  R28 IMS 7 documents, 9 inventory rows, 10 privacy risks, audit present
+  R28 IMS 7 documents, 9 inventory rows, 10 privacy risks, 8 basis documents, audit present
+  R28 built 3 pages checked for standards, technique, residual risk and the certification limit
   0 warnings
 
 Build
@@ -22,23 +39,31 @@ Build
   9,940 pages
   exit 0
 
-Site statement
-  dist/privacy/index.html contains ISO/IEC 20889
-  dist/privacy/index.html contains ISO/IEC 29100
-  dist/about/index.html contains ISO/IEC 27001
+Built pages
+  /privacy/  standards 4, HMAC-SHA256 1, Aligned, not certified 1, residual risk 1
+  /method/   standards 4, HMAC-SHA256 1, Aligned, not certified 1, residual risk 1
+  /about/    standards 4, HMAC-SHA256 1, Aligned, not certified 1, residual risk 1
+
+Sample read
+  10 pages exist and were read: privacy, method, about, charts, races, data, corrections,
+  accessibility, terms, imprint.
+  Search of data/derived and analysis for four raw amateur names and VC Amateur Saint-Quentin:
+  0 matches.
+  Charts with n < 10: 9. They count events, teams or prize categories, not people, so the
+  personal-data disclosure threshold does not apply to those units.
 
 Repository checks
   git ls-files data/raw | wc -l       0
-  grep -RIl 'BOURY Tibaut|VC Amateur Saint-Quentin' dist    no matches
-  key variables in source              no matches
+  key variables or private key blocks  no matches
+  raw key file                         none found
 
-Findings
-  F1 major  no IMS                         NC-008 / CA-110  closed
-  F2 minor  privacy page did not state it  NC-009 / CA-111  closed
-  F3 minor  no gate check                  NC-010 / CA-112  closed
-  F4 minor  thin privacy risk register     NC-011 / CA-113  closed
+Limitations
+  L1 internal audit is not independent
+  L2 aligned, not certified; certification is an owner decision
+  L3 HMAC path not exercised by current published data
+  L4 host request logs are outside the boundary
+  L5 de-identification lowers risk but does not guarantee anonymity
 
 Conclusion
-  0 open major findings, 0 open minor findings.
-  Not an independent audit. Not certified.
+  0 open checklist gaps. Aligned, not certified.
   Next: AUD-013 at the annual review or on a new dataset.

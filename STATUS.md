@@ -96,7 +96,7 @@
 | Item | State |
 |---|---|
 | Trust pages | done: imprint, disclaimer, privacy, terms, corrections, accessibility, advertising |
-| IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open findings; gate R28 |
+| IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps and 5 recorded limitations; gate R28 |
 | Methods page to §25 | done (`/method/`) |
 | Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (rev 77) |
 

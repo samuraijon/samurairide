@@ -1,8 +1,8 @@
 # Procedures
 
-> QMS-PR-001…007 · rev 2 · owner: Quality Owner · effective 2026-12-07 · approver: Quality Owner
+> QMS-PR-001…008 · rev 3 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner · supersedes: rev 2
 >
-> Rev 2 adds PR-007 under CR-003 and NC-004.
+> Rev 3 corrects the header to include PR-008. Rev 2 added PR-007 under CR-003 and NC-004.
 
 ---
 

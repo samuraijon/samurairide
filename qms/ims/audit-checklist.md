@@ -24,13 +24,14 @@ operates.
 | 4 | Every dataset with personal data has an inventory row with a technique and a basis | `data-inventory.csv` | major |
 | 5 | Every high residual risk has a control and an owner | `risk-assessment.csv` | major |
 | 6 | No direct identifier of a non-public person appears in a sampled published table or page | sample of 10 pages and 3 tables | major |
-| 7 | Every published group is at or above the disclosure threshold | sample of tables and charts | major |
+| 7 | Every published group of people is at or above the disclosure threshold | sample of tables and charts | major |
 | 8 | The key is not in the repository, a build log or a page | `git grep` for key names; repository settings | major |
 | 9 | `data/raw/` is gitignored and no raw personal file is tracked | `.gitignore`, `git ls-files data/raw` | major |
-| 10 | The privacy page states the alignment and the technique | built `/privacy/` | minor |
+| 10 | The privacy, method and about pages state the alignment, the technique and the residual risk | built `/privacy/`, `/method/`, `/about/` | minor |
 | 11 | The audit record exists and names the standards | `qms/records/audits/AUD-012-ims.md` | major |
 | 12 | Every finding has an `NC` and a `CA`, and the effectiveness check is recorded | `nonconformities.csv`, `corrective-actions.csv` | major |
 | 13 | The gate rule for the IMS passes | `node scripts/qms-check.mjs` | major |
+| 14 | Every limitation is recorded, owned and reviewed | audit report, `qms/ims/README.md` | major |
 
 ## Method
 
@@ -43,7 +44,15 @@ operates.
 7. Fix, rerun the check, and record the effectiveness evidence before closing.
 8. Write the report and add the row to `qms/records/audits.csv`.
 
+## Limitations are not gaps
+
+A limitation is a condition that the project cannot remove itself: internal audit independence, an
+absent external certificate, a control that current data does not exercise, or a host control outside
+the boundary. Record it with an owner and a review trigger. Do not call it closed, and do not invent
+evidence for it. An unrecorded limitation is a gap; a recorded one is not.
+
 ## At the end
 
-State the commit, the gate result, the documents read, the pages sampled, each finding with its
-grade, the closure evidence and the next audit date.
+State the commit, the gate result, the documents read, the pages sampled, each checklist item with
+its result, each finding with its grade, the closure evidence, every limitation and the next audit
+date.

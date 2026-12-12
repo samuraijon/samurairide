@@ -111,16 +111,17 @@ import Base from '../layouts/Base.astro';
         <h2>Privacy</h2>
         <p>
           Professional riders are public figures and appear by name for public results. Amateur and
-          club riders never appear by name: each person is replaced by a keyed hash (HMAC-SHA256 with
-          a secret key held outside the repository), so a distribution can be published without
-          identifying anyone. Names, street addresses, licence numbers and photographs of private
-          individuals are not published. When a rider joins a UCI-registered team, they become a
-          public sporting figure and appear by name from then on.
+          club riders never appear by name: we replace the direct identifier with a keyed
+          HMAC-SHA256 value, and the key is held outside the repository, so a distribution can be
+          published without identifying anyone. Names, street addresses, licence numbers and
+          photographs of private individuals are not published. When a rider joins a UCI-registered
+          team, they become a public sporting figure and appear by name from then on.
         </p>
         <p>
           This de-identification work is aligned with ISO 9001, ISO/IEC 20889 and ISO/IEC 29100,
-          supported by a proportionate subset of ISO/IEC 27001 controls. It is aligned, not
-          certified. The rules and the residual risk are in <code>qms/ims/</code>.
+          supported by a proportionate subset of ISO/IEC 27001 controls. <b>Aligned, not certified.</b>
+          De-identification lowers risk; it does not guarantee anonymity. The rules and
+          the residual risk are in <code>qms/ims/</code>.
         </p>
         <p>
           The site collects no reader data and runs no analytics. The
