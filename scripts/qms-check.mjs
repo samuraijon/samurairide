@@ -1176,8 +1176,8 @@ if (existsSync(join(ROOT, 'dist'))) {
     const charts = csvRows('data/charts.csv');
     const rows = csvRows(manifestPath);
     const header = read(manifestPath).split(/\r?\n/)[0];
-    if (header !== 'chart,slug,mode,column,reason') {
-      fail('R29', `${manifestPath} header is "${header}", expected chart,slug,mode,column,reason`);
+    if (header !== 'chart,slug,mode,column,label,reason') {
+      fail('R29', `${manifestPath} header is "${header}", expected chart,slug,mode,column,label,reason`);
     }
     const indexSrc = exists('src/pages/charts/index.astro') ? read('src/pages/charts/index.astro') : '';
     if (/<ChartThumb\b[^>]*\bcolumn=/i.test(indexSrc)) {
@@ -1187,7 +1187,11 @@ if (existsSync(join(ROOT, 'dist'))) {
     if (thumbUses !== charts.length) {
       fail('R29', `/charts/ has ${thumbUses} ChartThumb card(s) for ${charts.length} charts`);
     }
-    const generic = new Set(['price_rows', 'team_contracts', 'start_year', 'active_from', 'active_to', 'season']);
+    const generic = new Set([
+      'id', 'year', 'decade', 'season', 'bucket', 'rank', 'route', 'junction_code', 'distance_km',
+      'price_rows', 'team_contracts', 'start_year', 'active_from', 'active_to', 'first_year', 'last_year',
+    ]);
+    const structural = /(^|_)(id|year|code)$/;
     const seen = new Set();
     for (const row of rows) {
       const cid = row.chart || '(no chart)';
@@ -1218,6 +1222,7 @@ if (existsSync(join(ROOT, 'dist'))) {
       if (rec.chart !== cid) fail('R29', `${cid}: ${resPath} says chart ${rec.chart}`);
       if (row.mode === 'none') {
         if (row.column) fail('R29', `${cid}: no-preview row must not name a column`);
+        if (row.label) fail('R29', `${cid}: no-preview row must not name a label`);
         if (!row.reason || row.reason.trim().length < 12) {
           fail('R29', `${cid}: no-preview row needs a reason`);
         }
@@ -1225,8 +1230,8 @@ if (existsSync(join(ROOT, 'dist'))) {
         if (!row.column) {
           fail('R29', `${cid}: statistic row needs a column`);
         } else {
-          if (generic.has(row.column)) {
-            fail('R29', `${cid}: column "${row.column}" is a generic table measure, not a chart statistic`);
+          if (generic.has(row.column) || structural.test(row.column)) {
+            fail('R29', `${cid}: column "${row.column}" is a structural table measure, not a chart statistic`);
           }
           const s = rec.statistics?.[row.column];
           const ok =
@@ -1236,6 +1241,9 @@ if (existsSync(join(ROOT, 'dist'))) {
           if (!ok) {
             fail('R29', `${cid}: column "${row.column}" has no usable numeric range in ${resPath}`);
           }
+        }
+        if (!row.label || row.label.trim().length < 3) {
+          fail('R29', `${cid}: statistic row needs a reader label`);
         }
         if (row.reason) fail('R29', `${cid}: statistic row must not carry a no-preview reason`);
       } else {
@@ -1252,10 +1260,10 @@ if (existsSync(join(ROOT, 'dist'))) {
         fail('R29', 'built /charts/ still shows a fallback "No numeric range" label');
       }
       const built = new Map();
-      for (const m of html.matchAll(/<svg[^>]*\bclass="[^"]*\bthumb\b[^"]*"[^>]*>/g)) {
-        const tag = m[0];
-        const thumb = tag.match(/data-thumb="([^"]+)"/);
-        if (thumb) built.set(thumb[1], tag);
+      for (const m of html.matchAll(/<svg[^>]*\bclass="[^"]*\bthumb\b[^"]*"[^>]*>[\s\S]*?<\/svg>/g)) {
+        const block = m[0];
+        const thumb = block.match(/data-thumb="([^"]+)"/);
+        if (thumb) built.set(thumb[1], block);
       }
       for (const row of rows) {
         const tag = built.get(row.chart);
@@ -1270,9 +1278,11 @@ if (existsSync(join(ROOT, 'dist'))) {
           if (!tag.includes(`data-thumb-column="${row.column}"`)) {
             fail('R29', `${row.chart}: built thumbnail column does not match "${row.column}"`);
           }
-          const label = row.column.replace(/_/g, ' ');
-          if (!tag.includes(`aria-label="Range of ${label} in this chart`)) {
-            fail('R29', `${row.chart}: built thumbnail label does not describe "${row.column}"`);
+          if (!tag.includes(`aria-label="Range of ${row.label} in this chart`)) {
+            fail('R29', `${row.chart}: built thumbnail aria-label does not match "${row.label}"`);
+          }
+          if (!tag.includes(`${row.label} · range, median marked`)) {
+            fail('R29', `${row.chart}: built thumbnail text does not match "${row.label}"`);
           }
         } else {
           if (!tag.includes(`aria-label="No numeric preview for chart ${row.chart}"`)) {

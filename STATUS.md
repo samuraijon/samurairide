@@ -126,7 +126,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Catalogue | done | H4 moved to executable from held data (Sport DB 2.0 held); 42 studies = 26 executed + 1 executable + 15 written dispositions; summary, register and reconciliation generated from the rows and read by R15, R17 and R18 |
 | Stale copy | done | `/about-the-data/`, branch gaps, `/charts/` cards and the catalogue prose refreshed to the held tables; hand-typed chart counts removed from `PREREG.md`, the audit checklist and `/method/`; `/charts/` reads counts from the files at build time |
 | Review closeout | done | `ChartThumb` requires an explicit verified column on all 87 cards; CH-086 and CH-087 share `src/lib/csv.ts`; TT-pacing card and H2/H3 text match the held GoldenCheetah tables; legacy cards remapped to their own measure; branch and home counts derived from the register; generated reconciliation prose is count-free |
-| Thumbnail manifest | done | `analysis/chart-thumbs.csv` is the single slug→statistic owner; 78 cards show a verified statistic and 9 an explicit no-preview state with a reason; CH-074 previews staff cost per FTE; gate R29 checks the manifest, source and built `/charts/` HTML |
+| Thumbnail manifest | done | `analysis/chart-thumbs.csv` is the single slug→statistic owner with reader labels; 78 cards show a verified statistic and 9 an explicit no-preview state with a reason; CH-074 previews staff cost per FTE and CH-037 previews KSI casualties; gate R29 checks the manifest, source and built `/charts/` HTML |
 
 ## Phase 6 — writing and credibility
 

@@ -4,9 +4,9 @@ import { parseCsv } from '../lib/csv';
 
 // A small preview of the chart's own data: the range of one named statistic from
 // analysis/<slug>/results.json, with a tick at its median. The slug -> statistic
-// mapping lives in analysis/chart-thumbs.csv. A chart whose results have no
-// honest numeric summary uses mode "none" and renders an explicit no-preview
-// state instead of a bogus range.
+// mapping and reader label live in analysis/chart-thumbs.csv. A chart whose
+// results have no honest numeric summary uses mode "none" and renders an
+// explicit no-preview state instead of a bogus range.
 interface Props {
   slug: string;
 }
@@ -39,13 +39,18 @@ let hi = 0;
 let median = 0;
 
 if (mode === 'none') {
-  if (entry.column || !entry.reason?.trim()) {
-    throw new Error(`ChartThumb ${slug}: no-preview state needs an empty column and a reason`);
+  if (entry.column || entry.label?.trim() || !entry.reason?.trim()) {
+    throw new Error(
+      `ChartThumb ${slug}: no-preview state needs an empty column and label, and a reason`,
+    );
   }
 } else if (mode === 'stat') {
   column = entry.column;
-  if (!column || entry.reason?.trim()) {
-    throw new Error(`ChartThumb ${slug}: statistic state needs a column and no no-preview reason`);
+  label = (entry.label ?? '').trim();
+  if (!column || !label || entry.reason?.trim()) {
+    throw new Error(
+      `ChartThumb ${slug}: statistic state needs a column, a reader label and no no-preview reason`,
+    );
   }
   const stats = (res.statistics ?? {}) as Record<
     string,
@@ -71,7 +76,6 @@ if (mode === 'none') {
   lo = min;
   hi = max;
   median = mid;
-  label = column.replace(/_/g, ' ');
 } else {
   throw new Error(`ChartThumb ${slug}: manifest mode "${mode}" is not stat or none`);
 }

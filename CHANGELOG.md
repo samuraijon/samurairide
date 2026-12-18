@@ -6,9 +6,11 @@ The 87 card statistics move into one manifest, `analysis/chart-thumbs.csv`, and 
 it by slug. 78 cards show a verified statistic from their own `results.json`; nine charts with no
 honest numeric summary (brand origin, age and ownership; kit colours and atlas; sponsor counts and
 churn; winners' span; route shape families) render an explicit no-preview state with a reason.
-`team-budgets` now previews staff cost per FTE instead of turnover. Gate rule 29 validates the
-manifest against the registry, results files and built `/charts/` HTML, and fails if `/charts/`
-passes inline columns or uses a generic table measure.
+`team-budgets` now previews staff cost per FTE instead of turnover, and `cycle-speed` previews
+killed or seriously injured casualties instead of the speed-limit axis. Each statistic carries a
+reader label in the manifest. Gate rule 29 validates the manifest against the registry, results
+files and built `/charts/` HTML, and fails if `/charts/` passes inline columns or the manifest
+uses a structural table measure.
 
 Build 9,953 pages; gate PASS, 0 warnings.
 
