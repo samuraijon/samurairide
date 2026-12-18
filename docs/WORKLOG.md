@@ -1,5 +1,23 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — owner decisions: cyclingdata, UCI API, mirror
+
+- **cyclingdata re-acquired.** Owner decision: use the published stage facts, not
+  ProCyclingStats database content. The original `jenslemb/cyclingdata` repo and pkgdown
+  site returned 404 on 2026-12-18; the copy at `will-ball/cyclingdata` preserves Jens
+  Lemb's commits (v0.2.0, MIT). Tarball 332,419 bytes, `cyclingdata.rda` 320,191 bytes
+  (sha256 `3c61467b…`); parses to 11,125 stages × 18 columns, 1903–2024, 11 races.
+  `SRC-053`, `DS-030`, `DT-108` (`data/derived/cyclingdata-stages.csv`).
+- **UCI road results 2024–2026 acquired.** Owner approved the per-event parser project.
+  Official UCI Competition API: 2,419 competitions (2024: 786, 2025: 797, 2026: 836),
+  26,805 events, 1,367,575 result rows (1,277,471 ranked),
+  35,382 distinct riders, 0 errors. `SRC-054`, `DS-031`, `DT-109`
+  (`data/derived/uci-road-2024-2026.csv`); raw responses and placements stay in
+  `data/raw/uci/api/` (gitignored).
+- **Mirror destination.** Owner declined GitHub as the raw-data mirror destination;
+  `LIM-010` stays open for a non-GitHub destination and access.
+- **Limitations.** `LIM-017` re-scoped to pre-2010 road placements; `LIM-010` updated.
+
 ## Done 2026-12-18 — data acquisition
 
 - **tw-cycling-data acquired.** Release `dataset-v2026.11.06` (CC BY 4.0, stated in DATASET.md,

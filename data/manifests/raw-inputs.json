@@ -1,6 +1,6 @@
 {
   "note": "Raw inputs recorded by the derived-table recipes. Rebuild with `make fetch`.",
-  "count": 202,
+  "count": 215,
   "inputs": [
     {
       "path": "2026-EuroVelo-Route-development-status-report.pdf",
@@ -53,6 +53,16 @@
       "status": "missing"
     },
     {
+      "path": "data/derived/article-lengths.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "7e2251c01a1e67a1f6041cbb234fe979f03d9bc2ffc90ab50b2733e9c1f87108",
+      "bytes": 551114,
+      "status": "present"
+    },
+    {
       "path": "data/derived/bike-change.csv",
       "datasets": [
         "DT-091"
@@ -60,6 +70,16 @@
       "url": "",
       "sha256": "7e404fd2fcb48aece17bbdda76cac349ec5f4ff9d5336de6b05efedb62fc8bd1",
       "bytes": 2390,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-ebike-value.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "910d9a30dd1d8dda7504bd1212e6f51d9f070ec20f0cab64eb017620ccd518d0",
+      "bytes": 971,
       "status": "present"
     },
     {
@@ -80,6 +100,16 @@
       "url": "",
       "sha256": "5acc07d38ee0c9b93ee0d462caf9b767199f45b6a51e505f7c23726d5309e64e",
       "bytes": 6533,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-gears.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "771c980bf9808eddce972e6ed6965d4717c554d066b5b7f4d8348b8c46dc7a02",
+      "bytes": 396,
       "status": "present"
     },
     {
@@ -110,6 +140,16 @@
       "url": "",
       "sha256": "80caddeb5a07c4856b56c5a6b8da91497ad836e29c8662569b790f43c52511e5",
       "bytes": 1821,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-industry-2023.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "b1a2ac4b50a509af1b335c8a7255f2ce16e92342afbeede0121f57d9a039cee9",
+      "bytes": 1859,
       "status": "present"
     },
     {
@@ -370,6 +410,16 @@
       "url": "",
       "sha256": "c316e7e517677fa6e46ea3509310931365b0f41a384776ceb2d6390907c4f634",
       "bytes": 183,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/cyclingdata-stages.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "d3dc721e8753e36bf1825b0a6d350db71eaa045a36f59f5502ba8f2d0b5c480e",
+      "bytes": 1629159,
       "status": "present"
     },
     {
@@ -819,6 +869,16 @@
       "status": "present"
     },
     {
+      "path": "data/derived/kit-supplier-tiers.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "d21e42ae9b9c3224806564307f3cb92632b8f6190e93b3e57d28bb7e328e1228",
+      "bytes": 96,
+      "status": "present"
+    },
+    {
       "path": "data/derived/kit-tag-legend.csv",
       "datasets": [
         "DT-091"
@@ -934,6 +994,16 @@
       "status": "present"
     },
     {
+      "path": "data/derived/ngram-gravel-tour.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "db3871757330379d4a8fe4ca0e07bbb5d208a5f3f07c2f7bed543ae2da2be89a",
+      "bytes": 6148,
+      "status": "present"
+    },
+    {
       "path": "data/derived/ngram-gravel-tour.raw.json",
       "datasets": [
         "DT-103"
@@ -941,6 +1011,16 @@
       "url": "",
       "sha256": "d62fcd05057999aa25e9f2fa22dfaa04a3ec6344701367e50b6e2c2e4e02b627",
       "bytes": 19681,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/pageviews-tour-winners.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "3bd6ebbf8100b973e521ba7fa793d6dd70bf28d9f3b9dc377f129b3255565781",
+      "bytes": 2618,
       "status": "present"
     },
     {
@@ -1058,6 +1138,16 @@
       "url": "",
       "sha256": "22e8eff978ce2518e0225e26c1b9cb370e57799a191b6cefbac65a4cf4b4a245",
       "bytes": 2726353,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/rider-gender-share.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "68d62acc7dde07bf6ba619df510705ae574cf43de5ea47edf9032a8e8f0f60e9",
+      "bytes": 312,
       "status": "present"
     },
     {
@@ -1315,6 +1405,16 @@
       "status": "present"
     },
     {
+      "path": "data/derived/uci-road-2024-2026.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "1e303e48999b9fb775610caf7586ade44fce03a683e6cc86258759e4ab4cce92",
+      "bytes": 10906934,
+      "status": "present"
+    },
+    {
       "path": "data/derived/uci-road-coverage.csv",
       "datasets": [
         "DT-060",
@@ -1412,6 +1512,16 @@
       "status": "present"
     },
     {
+      "path": "data/derived/wikipedia-cyclists-by-language.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "3bd4f629c305092f78e9472b5b78ce58601ef3ca14dd2134fafb946366bd4e9d",
+      "bytes": 218,
+      "status": "present"
+    },
+    {
       "path": "data/derived/wins-by-nation.csv",
       "datasets": [
         "DT-091"
@@ -1470,6 +1580,16 @@
       "url": "",
       "sha256": "1d7c4949b93168b4dc8f9d4fb7111b032361dcc7d576566520fc347bef129f9a",
       "bytes": 83838,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/cyclingdata/cyclingdata-master/data/cyclingdata.rda",
+      "datasets": [
+        "DT-108"
+      ],
+      "url": "",
+      "sha256": "3c61467bd89f6177d9d9f83903286219104a9c16dbce3fd4ef3b900078c970ba",
+      "bytes": 320191,
       "status": "present"
     },
     {
@@ -2052,6 +2172,24 @@
       "status": "present"
     },
     {
+      "path": "data/raw/uci/api/",
+      "datasets": [
+        "DT-109"
+      ],
+      "url": "",
+      "sha256": null,
+      "bytes": 67015468,
+      "status": "present-directory",
+      "files": 14,
+      "sample": [
+        "data/raw/uci/api/availability_2024.jsonl.gz",
+        "data/raw/uci/api/availability_2025.jsonl.gz",
+        "data/raw/uci/api/availability_2026.jsonl.gz",
+        "data/raw/uci/api/competitions_2024.json",
+        "data/raw/uci/api/competitions_2025.json"
+      ]
+    },
+    {
       "path": "data/raw/uci/results_2021_10_08.csv",
       "datasets": [
         "DT-007",
@@ -2163,8 +2301,8 @@
         "DT-093"
       ],
       "url": "",
-      "sha256": "12b97dbf24e3ebc298e01d4a0052ea2474191c7a51198854d666a8904368cf7a",
-      "bytes": 116573,
+      "sha256": "f81ab8ebd52eb86f0cec5684f523873d849b2e0200fa89abc9b8442c3039b60d",
+      "bytes": 127339,
       "status": "present"
     },
     {

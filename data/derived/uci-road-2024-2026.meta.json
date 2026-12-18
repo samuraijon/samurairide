@@ -1,0 +1,42 @@
+{
+ "id": "DT-109",
+ "path": "data/derived/uci-road-2024-2026.csv",
+ "recipe": "scripts/uci_api_ingest.py",
+ "inputs": [
+  {
+   "id": "SRC-054",
+   "path": "https://uci-competition.tech.uci.ch/api"
+  },
+  {
+   "id": "DS-031",
+   "path": "data/raw/uci/api/"
+  }
+ ],
+ "output_sha256": "1e303e48999b9fb775610caf7586ade44fce03a683e6cc86258759e4ab4cce92",
+ "rows": 26805,
+ "licence": "official-facts (UCI Competition API)",
+ "generated": "2026-12-18",
+ "rules": [
+  "one row per UCI road event with at least one result row, seasons 2024-2026",
+  "season is the UCI seasonYear; event_date is the event date from the API",
+  "results_count counts every result row including DNF/DNS/DSQ marks; ranked_count counts rows with a numeric rank",
+  "winner is the rank-1 row; no winner is invented when no rank-1 row exists",
+  "placements file data/raw/uci/api/placements_2024_2026.csv.gz holds every rider row; it stays gitignored"
+ ],
+ "coverage": {
+  "seasons": {
+   "2024": 786,
+   "2025": 797,
+   "2026": 836
+  },
+  "competitions": 2419,
+  "events": 26805,
+  "result_rows": 1367575,
+  "ranked_rows": 1277471,
+  "distinct_riders": 35382,
+  "placements_file": "data/raw/uci/api/placements_2024_2026.csv.gz",
+  "placements_rows": 1367575,
+  "placements_sha256": "74cf033a9d4cb40378fd5983d1f32812bae512dd0872949890beedee2e733a64",
+  "missing_detail": 0
+ }
+}

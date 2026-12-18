@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 42 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
+> **QMS-DOC-001** · rev 43 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -11,15 +11,18 @@
 > **Plan status: complete (2026-12-18).** Every repo-actionable phase is done. Deployment runs on
 > GitHub Pages: the `pages` workflow builds, gates and publishes `dist/` at
 > <https://samuraijon.github.io/samurairide/>. Ads stay off, because GitHub's terms keep ad revenue
-> off Pages. Data acquisition is closed: the candidate queue is resolved and the GoldenCheetah
-> activities, raw_json and timeseries_exceptions tables are held; the 46.95 GB timeseries table
-> (LIM-016) and UCI results 2024–2026 (LIM-017) are the open data limits. All other
-> owner/external limits are in [`qms/records/limitations.csv`](qms/records/limitations.csv).
+> off Pages. Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah
+> activities, raw_json and timeseries_exceptions tables are held, cyclingdata is held as published
+> stage facts, and UCI road results 2024–2026 are held from the official Competition API. The
+> 46.95 GB timeseries table (LIM-016), the off-GitHub raw-data mirror (LIM-010) and pre-2010
+> placements (LIM-017) are the open data limits. All other owner/external limits are in
+> [`qms/records/limitations.csv`](qms/records/limitations.csv).
 
 ## Revision history
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 43 | 2026-12-18 | Owner decisions applied: cyclingdata re-acquired (MIT, published stage facts; SRC-053, DS-030, DT-108); UCI road results 2024–2026 acquired from the official Competition API (SRC-054, DS-031, DT-109); raw-data mirror not GitHub; LIM-017 re-scoped to pre-2010 placements | The owner approved the UCI per-event parser project, asked to take cyclingdata again as published facts, and declined GitHub as the mirror destination | CR-036 |
 | 42 | 2026-12-18 | Data acquisition closed: tw-cycling-data and LeTourDataSet held and verified; GoldenCheetah activities, raw_json and timeseries_exceptions held; MMASH 1.0.0 and Sport DB 2.0 held; candidate queue resolved (2 acquired, 2 rejected, 2 blocked); LIM-016 and LIM-017 added | The owner asked to finish the data-acquisition part of the plan; the candidate queue and the open PLAN §25 sources were worked to a decision | CR-035 |
 | 41 | 2026-12-12 | Host switched to GitHub Pages: `pages` workflow, `/samurairide` base path, Cloudflare deploy removed; ads off | GitHub Pages needs no new account, token or vendor, and the owner asked for it; Pages does not allow ad revenue | CR-034 |
 | 40 | 2026-12-12 | Cloudflare Pages deploy prepared; R2 5,362 m target retired after the ASO/deposit source check; owner action reduced to two secrets and one workflow run | The owner chose deploy; the old target came from the lost build and no current source agrees with it | CR-032, CR-033 |
@@ -640,6 +643,8 @@ The request was for stage winners, placements, and ride-level data (heart rate, 
 | `DS-003` (UGent deposit) | 769,311 rider-race results, 2017–2023, joined to courses | CC BY 4.0 | ✅ held |
 | `DS-006` — UCI race results 2010–2020 (Mendeley `mkzht8948x` V2) | 3,335,389 ranked road placements, 9,749 race-years, 51,736 riders, age/country/team per row; 727 MB | CC BY 4.0 | ✅ **held** — sha256 `9c2e62ff…`, derived to `DT-007`/`DT-008` |
 | `tw-cycling-data` | 210,691 rows, 2009–2026, 20 columns, de-identified | CC BY 4.0 | ✅ held — `SRC-050`, `DS-026` (release dataset-v2026.11.06, sha256 verified) |
+| `cyclingdata` 0.2.0 | 11,125 stages, 1903–2024, 18 columns, 11 races; stage characteristics only, no rider results | MIT; published stage facts | ✅ held — `SRC-053`, `DS-030`, `DT-108` (copy at `will-ball/cyclingdata`, sha256 verified) |
+| UCI Competition API — road 2024–2026 | 2,419 competitions, 26,805 events, 1,367,575 result rows (1,277,471 ranked), 35,382 riders; rank, mark, riderRef, name, team, age, nationality, result, points | official-facts | ✅ held — `SRC-054`, `DS-031`, `DT-109` (per-event API, 0 errors) |
 | GoldenCheetah OpenData | 6,613 athletes, 2.6 M activities, power/HR/cadence — **no GPS** | CC0 | manifest, README, athletes, activities, raw_json and timeseries_exceptions held (`DS-022`, `DS-027`, `DT-095`); 46.95 GB timeseries table not downloaded (LIM-016) |
 | MMASH | 22 subjects, daily HRV, sleep, mood | ODC ODbL 1.0 | ✅ held — `SRC-051`, `DS-028` (24.6 MB, sha256 verified); small n |
 | SPort DB 2.0 | 168 cardiorespiratory datasets, 130 subjects, 11 sports (12 cycling) | CC BY 4.0 | ✅ held — `SRC-052`, `DS-029` (177.8 MB, sha256 verified) |
@@ -647,7 +652,7 @@ The request was for stage winners, placements, and ride-level data (heart rate, 
 
 **Garmin and in-race FIT files: no public source exists.** Garmin does not publish race files, teams do not release them, and Strava Metro is aggregated counts with redistribution restrictions. Saying so is the honest end state; it is recorded here so it is not chased a fourth time.
 
-**Placements before 2010** are the one gap a licence can close. The UCI deposit (`DS-006`) is held and hashed: 3,335,389 ranked road placements 2010–2020, derived into `DT-007` (race-years) and `DT-008` (coverage by year), so **placements now run 2010–2023** — 2017–2020 from both sources, which is the first place the corpus can be cross-checked against an independent compile. ProCyclingStats remains the only complete route for 1903–2009: Class D, licence enquiry, not a scrape (`GR-015`, decided out of scope on 2026-12-08 — see `docs/data/pre-2010-placements.md`).
+**Placements before 2010** are the one gap a licence can close. The UCI deposit (`DS-006`) is held and hashed: 3,335,389 ranked road placements 2010–2020, derived into `DT-007` (race-years) and `DT-008` (coverage by year). The UGent corpus (`DS-003`) covers 2017–2023, and the official UCI Competition API (`DS-031`, `DT-109`) adds 2024–2026, so **placements now run 2010–2026** — 2017–2020 from two independent sources, and 2024–2026 from the federation itself. ProCyclingStats remains the only complete route for 1903–2009: Class D, licence enquiry, not a scrape (`GR-015`, decided out of scope on 2026-12-08 — see `docs/data/pre-2010-placements.md`).
 
 **The academic route is now in use, not just documented.** `SRC-011` is El Helou et al. (2010), *Journal of Sports Sciences* 28(7):789–796, DOI `10.1080/02640411003739654`, held on `academic-citation`: two published model estimates — 37.85 km/h for 1960–1992 and 40.26 km/h for 1993–2008 — with no table or figure reproduced. `CH-006` plots the Tour's own recomputed winners against them; the Tour crosses the second plateau, with a 2009–2026 median of 40.56 km/h. This is what `GR-019` asked for: the basis proven by use.
 
@@ -703,14 +708,14 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Kit images archived and measured | **303** | `data/derived/kit-images.csv` |
 | Palette measurements (8 per image) | **2,417** | `data/derived/kit-palettes.csv` |
 | Charts published | **85** | `data/charts.csv` |
-| Sources registered | **51** | `data/register.csv` |
+| Sources registered | **53** | `data/register.csv` |
 | Statutory filings registered | **2** | `data/register.csv` |
 | Files inside the GPX deposit zip | **8,093** | `data/derived/gpx-deposit.json` |
 | …of which are GPX | **8,092** | `data/derived/gpx-deposit.json` |
 | Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
 | Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
 | …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |
-<!-- FIGURES:JSON {"charts": 85, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 303, "kit_palette_rows": 2417, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 51, "tour_editions": 98} -->
+<!-- FIGURES:JSON {"charts": 85, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 303, "kit_palette_rows": 2417, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 53, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
 Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is 85 charts, and every one of the 42 catalogued studies is either charted (25) or carries a written disposition (17)**. The plan has been describing intent; this table describes assets.

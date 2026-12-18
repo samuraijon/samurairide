@@ -15,8 +15,8 @@ its usage basis is open licence, official facts or academic citation **and** the
 | tw-cycling-data | GitHub | CC BY 4.0, `open-licence` | 4 files, 8.93 MB — fits | **acquired** | `data/raw/tw-cycling/`; `SRC-050`, `DS-026`; release `dataset-v2026.11.06`; sha256 matches `CHECKSUMS.txt` and `datapackage.json`; 210,691 rows × 20 columns, 2009–2026, 221 races, 317 race-years; JSON 210,691 records |
 | GCRPD | Kaggle | Kaggle terms; derivative of CC BY 4.0 sources | not downloaded | **rejected** | duplicate of `DS-003`, `DS-006` and LeTourDataSet, all held directly |
 | Cycling World Championships 1927–2024 | Kaggle | unknown; ProCyclingStats scrape | not downloaded | **rejected** | prohibited provenance: a bulk scrape of a competitor database |
-| cyclingdata | CRAN/R package | unclear; ProCyclingStats scrape | not downloaded | **blocked** | no open licence and the source is gone: `jenslemb.github.io/cyclingdata` returns 404, no CRAN package, no GitHub repository under `jenslemb` (only `jenslemb/lactate`) on 2026-12-18 |
-| UCI results and rankings | uci.org | `official-facts`; federation copyright on PDFs | no bulk file | **blocked** | the road results tab is a JavaScript page with no file or export links; no bulk download; facts are citable one event at a time; 2017–2023 placements are already held via `DS-003`; 2024–2026 would need a per-event parser project |
+| cyclingdata | R package (copy at `will-ball/cyclingdata`) | MIT; published stage facts | 332 KB tarball, 320 KB `.rda` — fits | **acquired** | `data/raw/cyclingdata/`; `SRC-053`, `DS-030`, `DT-108`; original `jenslemb/cyclingdata` and pkgdown site return 404 on 2026-12-18; copy preserves Jens Lemb's commits (v0.2.0, MIT); `cyclingdata.rda` parses to 11,125 stages × 18 columns, 1903–2024, 11 races, 118 years; owner decision 2026-12-18: published stage facts, not PCS database content |
+| UCI results and rankings | uci.org / UCI Competition API | `official-facts`; federation copyright on presentation and PDFs | 2,419 competitions, 26,805 events — fits | **acquired** | `data/raw/uci/api/`; `SRC-054`, `DS-031`, `DT-109`; seasons 2024: 786, 2025: 797, 2026: 836; 1,367,575 result rows (1,277,471 ranked), 35,382 distinct riders; 0 errors; `DT-109` 26,805 event rows; owner approved the per-event parser project on 2026-12-18 |
 
 ## Acquired details
 
@@ -53,6 +53,38 @@ its usage basis is open licence, official facts or academic citation **and** the
 - Registered as `SRC-027`, `DS-022`, `DS-027`, `DT-095`; `DT-040` now reads
   `data/raw/goldencheetah/activities/part-00000.parquet` instead of `/tmp`.
 
+### cyclingdata
+
+- Owner decision 2026-12-18: take the package again and use the published stage facts, not
+  ProCyclingStats database content. The original `jenslemb/cyclingdata` repository and
+  `jenslemb.github.io/cyclingdata` returned HTTP 404 on 2026-12-18. The copy at
+  `will-ball/cyclingdata` preserves Jens Lemb's commits (v0.2.0, MIT, 2024–2025).
+- `data/raw/cyclingdata/` (gitignored) holds the package tarball (332,419 bytes, sha256
+  `9e1d909f…`), `data/cyclingdata.rda` (320,191 bytes, sha256 `3c61467b…`) and the parsed
+  CSV (1,629,159 bytes, sha256 `d3dc721e…`; embedded newlines in `stage` collapsed to spaces).
+- The R data frame parses to **11,125 stages × 18 columns**, 1903–2024, 11 races, 118 years,
+  dates 1903-07-01 to 2024-09-08. It carries stage characteristics (race, year, stage, date,
+  departure, arrival, parcours type, distance, vertical meters, profile score, startlist
+  quality, winner speed, win type); it has **no rider-level result rows**.
+- Licence: MIT (package). Usage basis: `open-licence`; the stage facts are used as published
+  facts. Registered as `SRC-053`, `DS-030`, `DT-108`; derived table
+  `data/derived/cyclingdata-stages.csv`.
+
+### UCI road results 2024–2026 (Competition API)
+
+- Owner approved the per-event parser project on 2026-12-18. The official UCI Competition
+  API behind the uci.org results pages exposes road results per event.
+- `scripts/uci_api_fetch.py` fetched all ROA competitions for seasons 2024, 2025 and 2026:
+  2,419 competitions (2024: 786, 2025: 797, 2026: 836), 26,805 events with results,
+  1,367,575 result rows (1,277,471 ranked), 35,382 distinct riders, 0 errors.
+- Raw responses stay in `data/raw/uci/api/` (gitignored): competition lists, details,
+  results-availability and event results per season, plus the flattened placements file
+  `placements_2024_2026.csv.gz` (1,367,575 rows, sha256 `74cf033a9d4cb40378fd5983d1f32812bae512dd0872949890beedee2e733a64`).
+- `scripts/uci_api_ingest.py` writes `DT-109` (`data/derived/uci-road-2024-2026.csv`),
+  26,805 event rows, sha256 `1e303e48999b9fb775610caf7586ade44fce03a683e6cc86258759e4ab4cce92`. Registered as `SRC-054`, `DS-031`, `DT-109`.
+- Licence/basis: `official-facts`; the UCI publishes the results and the site cites them as
+  facts. 2017–2023 placements remain held via `DS-003`; 2010–2020 via `DS-006`.
+
 ### Other open sources in PLAN §25
 
 | Source | Licence | Size | Location | Register |
@@ -65,20 +97,24 @@ its usage basis is open licence, official facts or academic citation **and** the
 | Item | Reason | What the owner must decide |
 |---|---|---|
 | GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 27 GB workspace (`LIM-016`) | Nothing for the held tables; to hold it, provide a larger workspace or choose the off-worktree mirror (`LIM-010`) |
-| Raw-data mirror off this worktree | Needs a destination and access (`LIM-010`) | Where the mirror lives (for example Hugging Face or a GitHub release) and how access is given |
-| UCI results 2024–2026 | No bulk export and no open licence; per-event PDFs only (`LIM-017`) | Whether to approve a per-event parser project; it is not a bulk download |
-| cyclingdata R package | No open licence, source gone, ProCyclingStats provenance | No decision needed; it stays refused unless the author republishes with an open licence and non-PCS provenance |
+| Raw-data mirror off this worktree | Needs a destination and access (`LIM-010`); the owner declined GitHub as the destination on 2026-12-18 | Where a non-GitHub mirror lives and how access is given |
+| Road placements before 2010 | No open bulk source; ProCyclingStats is the only complete route (`LIM-017`) | Whether to seek a written licence from ProCyclingStats or another licensed pre-2010 source |
 
 ## What changed in the repo
 
-- `data/register.csv`: `SRC-050`, `DS-026`, `DS-027`, `SRC-051`, `DS-028`, `SRC-052`, `DS-029`
-  added; `SRC-027`, `DS-022`, `DT-090`, `DT-095` updated.
+- `data/register.csv`: `SRC-050`, `DS-026`, `DS-027`, `SRC-051`, `DS-028`, `SRC-052`, `DS-029`,
+  `SRC-053`, `DS-030`, `DT-108`, `SRC-054`, `DS-031`, `DT-109` added; `SRC-027`, `DS-022`,
+  `DT-090`, `DT-095` updated.
 - `data/manifests/acquisitions.csv`: one row per acquired bundle with provenance, licence, size,
-  location and verification.
+  location and verification (9 rows).
 - `data/derived/tier0-inventory.csv`: 38 rows, 37 present, 1 missing (timeseries).
 - `data/derived/goldencheetah-deposit.csv`: `held` now marks the 92 held files.
+- `data/derived/cyclingdata-stages.csv` (`DT-108`) and `data/derived/uci-road-2024-2026.csv`
+  (`DT-109`) added; `scripts/cyclingdata_ingest.py`, `scripts/uci_api_fetch.py` and
+  `scripts/uci_api_ingest.py` added.
 - `data/derived/rider-power.meta.json` and `scripts/riders_power.py`: read the held activities
   shard instead of `/tmp`.
-- `STATUS.md`, `PLAN-V4.md` (rev 42), `docs/WORKLOG.md`, `qms/records/limitations.csv`
-  (`LIM-016`, `LIM-017`), `qms/records/change-requests.csv` (`CR-035`),
-  `qms/records/discovery-log.csv` (`DL-007`).
+- `STATUS.md`, `PLAN-V4.md` (rev 43), `docs/WORKLOG.md`, `docs/data/uci-results.md`,
+  `qms/records/limitations.csv` (`LIM-010`, `LIM-016`, `LIM-017`),
+  `qms/records/change-requests.csv` (`CR-035`, `CR-036`),
+  `qms/records/discovery-log.csv` (`DL-007`, `DL-008`).

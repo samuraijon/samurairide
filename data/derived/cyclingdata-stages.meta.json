@@ -1,0 +1,75 @@
+{
+ "id": "DT-108",
+ "path": "data/derived/cyclingdata-stages.csv",
+ "recipe": "scripts/cyclingdata_ingest.py",
+ "inputs": [
+  {
+   "id": "SRC-053",
+   "path": "https://github.com/will-ball/cyclingdata"
+  },
+  {
+   "id": "DS-030",
+   "path": "data/raw/cyclingdata/cyclingdata-master/data/cyclingdata.rda"
+  }
+ ],
+ "output_sha256": "d3dc721e8753e36bf1825b0a6d350db71eaa045a36f59f5502ba8f2d0b5c480e",
+ "rows": 11125,
+ "licence": "MIT (cyclingdata package); published facts",
+ "generated": "2026-12-18",
+ "rules": [
+  "one row per stage in the cyclingdata 0.2.0 package data frame",
+  "R Date converted from days since 1970-01-01 to ISO YYYY-MM-DD",
+  "year and stage_num written as integers; no value imputed or changed",
+  "embedded newlines and repeated whitespace in text fields collapsed to single spaces",
+  "stage characteristics only: the package carries no rider-level result rows"
+ ],
+ "coverage": {
+  "rows": 11125,
+  "columns": 18,
+  "years": [
+   1903,
+   2024
+  ],
+  "distinct_years": 118,
+  "races": 11,
+  "race_names": [
+   "Critérium du Dauphiné",
+   "Giro d'Italia",
+   "Itzulia Basque Country",
+   "La Vuelta ciclista a España",
+   "Paris-Nice",
+   "Tirreno-Adriatico",
+   "Tour de France",
+   "Tour de Pologne",
+   "Tour de Romandie",
+   "Tour de Suisse",
+   "Volta Ciclista a Catalunya"
+  ],
+  "stage_types": {
+   "Road race": 9609,
+   "ITT": 1053,
+   "Prologue": 290,
+   "TTT": 173
+  },
+  "missing": {
+   "race": 0,
+   "year": 0,
+   "stage": 0,
+   "stage_id": 0,
+   "stage_num": 0,
+   "stage_type": 0,
+   "date": 0,
+   "departure": 0,
+   "arrival": 0,
+   "parcours_type": 6843,
+   "distance": 0,
+   "vertical_meters": 7371,
+   "profile_score": 7371,
+   "startlist_quality": 0,
+   "avg_speed_winner": 2445,
+   "won_how": 6625,
+   "win_type": 6625,
+   "km_solo": 10159
+  }
+ }
+}

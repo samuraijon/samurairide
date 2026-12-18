@@ -1,8 +1,50 @@
-# The UCI results deposit — placements 2010–2020
+# UCI road results — 2010–2020 deposit and 2024–2026 Competition API
 
 > Retrieved 2026-12-08. Source: Korf, Jesse (2023), *UCI race results 2010-2020*, Mendeley Data **V2**, DOI `10.17632/mkzht8948x.2`, **CC BY 4.0**.
 > Retrieval `DS-006` in `data/register.csv`, sha256 `9c2e62ffc03ab1879cc6ad0bcc29391bd5de8773821b04d32e434074528ebcdb`.
 > Derived: `DT-007` (`data/derived/uci-road-race-years.csv`), `DT-008` (`data/derived/uci-road-coverage.csv`), both by `scripts/uci_placements.py`; `DT-010` (`data/derived/home-wins-by-class.csv`) by `scripts/home_wins.py`, which also fits the `GR-008` home-win model (`docs/analysis/home-wins.md`).
+
+## UCI Competition API — road results 2024–2026
+
+> Retrieved 2026-12-18. Source: Union Cycliste Internationale, UCI Competition API
+> (`https://uci-competition.tech.uci.ch/api`), the JSON API behind the uci.org results pages.
+> `SRC-054`, `DS-031`, `DT-109`.
+
+The 2010–2020 deposit above stops in 2020 and the UGent corpus (`DS-003`) stops in 2023.
+The UCI Competition API carries the official road results for the 2024, 2025 and 2026
+seasons. `scripts/uci_api_fetch.py` walks the road (ROA) calendar for each season, saves
+every competition detail and results-availability response, and saves the result table of
+every event that has results. `scripts/uci_api_ingest.py` turns that into `DT-109`
+(`data/derived/uci-road-2024-2026.csv`), one row per event, and a gitignored placements
+file `data/raw/uci/api/placements_2024_2026.csv.gz`.
+
+| | Value |
+|---|---|
+| Seasons | 2024, 2025, 2026 |
+| Competitions | 2,419 (2024: 786, 2025: 797, 2026: 836) |
+| Events with results | 26,805 |
+| Result rows | 1,367,575 |
+| Ranked rows | 1,277,471 |
+| Distinct riders (UCI riderRef) | 35,382 |
+| Event table | `DT-109`, 26,805 rows, sha256 `1e303e48999b9fb775610caf7586ade44fce03a683e6cc86258759e4ab4cce92` |
+| Placements file | 1,367,575 rows, sha256 `74cf033a9d4cb40378fd5983d1f32812bae512dd0872949890beedee2e733a64` |
+
+**What the API gives.** Each event result row carries rank, mark (DNF, DNS, DSQ, ...),
+riderRef (UCI rider ID), first and last name, team name, age, nationality, result (time or
+gap) and UCI points. The event metadata carries the competition name, class, country, race
+name, category, race type, event name, date and classification. This is `official-facts`
+data: the UCI publishes the results; the site cites them as facts and does not copy the
+federation's presentation.
+
+**Caveats.** The API is per event, not a bulk export: a new season needs a rerun of
+`scripts/uci_api_fetch.py`. The UCI `seasonYear` is the season, not the calendar year, so
+the 2024 season includes races from late 2023 (for example the Pan American Games ITT on
+2023-10-22). `results_count` includes DNF/DNS/DSQ marks; `ranked_count` counts rows with a
+numeric rank. The event table includes every road event with results, including national
+championships and junior/U23 events. No rider-level join to `corpus.csv` or
+`team-registry.csv` has been done.
+
+**Reproduce.** `python3 scripts/uci_api_fetch.py` then `python3 scripts/uci_api_ingest.py`.
 
 ## What was asked for, and what arrived
 

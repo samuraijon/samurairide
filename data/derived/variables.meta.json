@@ -5,7 +5,15 @@
  "inputs": [
   {
    "id": "DT-derived",
+   "path": "data/derived/article-lengths.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/bike-change.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-ebike-value.csv"
   },
   {
    "id": "DT-derived",
@@ -14,6 +22,10 @@
   {
    "id": "DT-derived",
    "path": "data/derived/bike-fit.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-gears.csv"
   },
   {
    "id": "DT-derived",
@@ -26,6 +38,10 @@
   {
    "id": "DT-derived",
    "path": "data/derived/bike-imports.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/bike-industry-2023.csv"
   },
   {
    "id": "DT-derived",
@@ -126,6 +142,10 @@
   {
    "id": "DT-derived",
    "path": "data/derived/cycling-speed-limit.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/cyclingdata-stages.csv"
   },
   {
    "id": "DT-derived",
@@ -301,6 +321,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/kit-supplier-tiers.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/kit-tag-legend.csv"
   },
   {
@@ -345,6 +369,14 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/ngram-gravel-tour.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/pageviews-tour-winners.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/pageviews.csv"
   },
   {
@@ -382,6 +414,10 @@
   {
    "id": "DT-derived",
    "path": "data/derived/rider-careers.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/rider-gender-share.csv"
   },
   {
    "id": "DT-derived",
@@ -477,6 +513,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/uci-road-2024-2026.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/uci-road-coverage.csv"
   },
   {
@@ -509,6 +549,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/wikipedia-cyclists-by-language.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/wins-by-nation.csv"
   },
   {
@@ -520,8 +564,8 @@
    "path": "data/derived/women-share.csv"
   }
  ],
- "output_sha256": "12b97dbf24e3ebc298e01d4a0052ea2474191c7a51198854d666a8904368cf7a",
- "rows": 1143,
+ "output_sha256": "f81ab8ebd52eb86f0cec5684f523873d849b2e0200fa89abc9b8442c3039b60d",
+ "rows": 1241,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",
  "rules": [

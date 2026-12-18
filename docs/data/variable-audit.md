@@ -5,10 +5,10 @@
 
 ## What it covers
 
-- **129** committed derived tables.
-- **1143** variables: 125 keys, 181 outcomes, 837 descriptive.
-- **63** outcome columns carry a banned predictor list.
-- **78** columns are documented join keys.
+- **140** committed derived tables.
+- **1241** variables: 139 keys, 195 outcomes, 907 descriptive.
+- **64** outcome columns carry a banned predictor list.
+- **86** columns are documented join keys.
 
 ## Join keys
 
@@ -43,15 +43,15 @@ organiser string, so a join on it is a normalised name join and its failure rate
 | Table | Variables |
 |---|---|
 | `route-elevation-profiles.csv` | 85 |
+| `uci-road-2024-2026.csv` | 30 |
 | `bike-change.csv` | 29 |
 | `wiki-kit-images.csv` | 20 |
 | `route-gradient.csv` | 19 |
+| `cyclingdata-stages.csv` | 18 |
 | `monument-nations.csv` | 18 |
 | `race-weather.csv` | 18 |
 | `route-geometry.csv` | 18 |
 | `kit-atlas.csv` | 17 |
-| `kit-census-raw.csv` | 17 |
-| `uci-road-race-years.csv` | 17 |
 
 ## Rules this audit applies
 

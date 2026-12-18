@@ -2,7 +2,7 @@
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
 **Last updated:** 18 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** complete. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed (2026-12-18): the candidate queue is resolved and the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held; open data limits are LIM-010, LIM-016 and LIM-017.
+**Plan status:** complete. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed (2026-12-18): the candidate queue is resolved and the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held; open data limits are LIM-010 (mirror), LIM-016 (GoldenCheetah timeseries) and LIM-017 (pre-2010 placements).
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -72,26 +72,24 @@
 | tw-cycling-data | acquired | CC BY 4.0, open-licence | `data/raw/tw-cycling/`; `SRC-050`, `DS-026`; release dataset-v2026.11.06; sha256 matches CHECKSUMS.txt and datapackage.json; 210,691 rows × 20 columns, 2009–2026 |
 | GCRPD (Kaggle) | rejected | Kaggle terms; derivative | duplicate of DS-003, DS-006 and LeTourDataSet, all held directly |
 | Cycling World Championships 1927–2024 (Kaggle) | rejected | unknown; PCS scrape | prohibited provenance |
-| cyclingdata (CRAN/R) | blocked | unclear; PCS scrape | no open licence and the source is gone: site 404, not on CRAN, no GitHub repo under jenslemb on 2026-12-18 |
-| UCI results and rankings | blocked | official-facts; federation copyright | no bulk download; results tab is a JavaScript page with no file or export links; 2017–2023 held via DS-003; 2024–2026 needs a per-event parser project |
+| cyclingdata (R package) | acquired | MIT; published stage facts | `data/raw/cyclingdata/`; `SRC-053`, `DS-030`, `DT-108`; original repo and pkgdown site 404 on 2026-12-18; copy at `will-ball/cyclingdata` preserves Jens Lemb's commits (v0.2.0, MIT); 11,125 stages × 18 columns, 1903–2024, 11 races; owner decision 2026-12-18: published stage facts, not PCS database content |
+| UCI results and rankings | acquired | official-facts; federation copyright on presentation and PDFs | `data/raw/uci/api/`; `SRC-054`, `DS-031`, `DT-109`; official UCI Competition API; seasons 2024: 786, 2025: 797, 2026: 836; 2,419 competitions, 26,805 events, 1,367,575 result rows (1,277,471 ranked), 35,382 riders; 0 errors |
 
-Also acquired from PLAN §25: MMASH 1.0.0 (`SRC-051`, `DS-028`; 24.6 MB, ODC ODbL 1.0, sha256
-verified) and Sport DB 2.0 (`SRC-052`, `DS-029`; 177.8 MB, CC BY 4.0, sha256 verified).
+Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages × 18 columns, 1903–2024, MIT, published stage facts) and UCI road results 2024–2026 (`SRC-054`, `DS-031`, `DT-109`; 2,419 competitions, 26,805 events, 1,367,575 result rows, official-facts). From PLAN §25: MMASH 1.0.0 (`SRC-051`, `DS-028`; 24.6 MB, ODC ODbL 1.0, sha256 verified) and Sport DB 2.0 (`SRC-052`, `DS-029`; 177.8 MB, CC BY 4.0, sha256 verified).
 
 ### Blocked data items — exact reason and owner decision
 
 | Item | Reason | What the owner must decide |
 |---|---|---|
 | GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 27 GB workspace (LIM-016) | Nothing for the held tables; to hold it, provide a larger workspace or choose the off-worktree mirror (LIM-010) |
-| Raw-data mirror off this worktree | Needs a destination and access (LIM-010) | Where the mirror lives (for example Hugging Face or a GitHub release) and how access is given |
-| UCI results 2024–2026 | No bulk export and no open licence; per-event PDFs only (LIM-017) | Whether to approve a per-event parser project; it is not a bulk download |
-| cyclingdata R package | No open licence, source gone, ProCyclingStats provenance | No decision needed; it stays refused unless the author republishes with an open licence and non-PCS provenance |
+| Raw-data mirror off this worktree | Needs a destination and access (LIM-010); the owner declined GitHub as the destination on 2026-12-18 | Where a non-GitHub mirror lives and how access is given |
+| Road placements before 2010 | No open bulk source; ProCyclingStats is the only complete route (LIM-017) | Whether to seek a written licence from ProCyclingStats or another licensed pre-2010 source |
 
 ## Phase 2 — variable audit
 
 | Item | State | Evidence |
 |---|---|---|
-| `variables.csv` with banned predictors | done | 128 derived tables, 1,136 variables: 125 keys, 181 outcomes, 830 descriptive; 63 outcome columns carry a banned predictor list |
+| `variables.csv` with banned predictors | done | 140 derived tables, 1,241 variables: 139 keys, 195 outcomes, 907 descriptive; 64 outcome columns carry a banned predictor list |
 | Variable audit page | done | `docs/data/variable-audit.md`, generated by `scripts/variables_audit.py` |
 
 ## Phase 3 — descriptives and the data page
@@ -166,9 +164,9 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 | CI deploy target | Phase 7 | GitHub Pages publishes on every push to `handbook/main`; the custom domain `samurairide.com` and its DNS records still need the owner's yes |
 | AdSense timing and consent platform | Phase 7 | ads off by default; rule 23 blocks them until trust pages and CMP are ready |
 | Archive the old `main` branch | repo settings | untouched; needs the owner's yes |
-| Raw-data mirror (Hugging Face or a release asset) | MAJ-6 | needs the owner's yes for where it lives (LIM-010) |
+| Raw-data mirror (not GitHub; the owner declined GitHub on 2026-12-18) | MAJ-6 | needs the owner's choice of a non-GitHub destination and access (LIM-010) |
 | GoldenCheetah timeseries table (46.95 GB) | data/raw/goldencheetah | not held; larger than the 27 GB workspace (LIM-016); needs a larger workspace or the off-worktree mirror (LIM-010) |
-| UCI results 2024–2026 | data | not held; no bulk export and no open licence (LIM-017); the owner decides whether to approve a per-event parser project |
+| UCI results 2024–2026 | data | held via the official UCI Competition API (`SRC-054`, `DS-031`, `DT-109`); `LIM-017` now covers pre-2010 placements |
 | Management review MR-001 | QMS | not held; the owner must schedule it (LIM-015) |
 
 ## Major findings — closed or deferred
@@ -177,7 +175,7 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 - **MAJ-2**: closed by decision. Every sub-100 chart carries a written small-sample note; no data was padded and no chart was withheld.
 - **MAJ-4**: closed for the 74 chart pages audited. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order. CH-075 to CH-085 use the same template and are checked by R24, R25 and R26.
 - **MAJ-5**: closed in code. The gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings (LIM-014).
-- **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. Data acquisition is closed (2026-12-18): the candidate queue is resolved and the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held; the 46.95 GB timeseries table is LIM-016. The off-GitHub mirror is deferred to the owner (LIM-010); the custom domain is LIM-007.
+- **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. Data acquisition is closed (2026-12-18): the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, cyclingdata is held as published stage facts, and UCI road results 2024–2026 are held from the official Competition API. The 46.95 GB timeseries table is LIM-016; pre-2010 placements are LIM-017. The off-GitHub mirror is deferred to the owner (LIM-010); the custom domain is LIM-007.
 
 Every remaining owner or external item is a stated limitation with an owner and a trigger. The full
 set is in [`qms/records/limitations.csv`](qms/records/limitations.csv).
