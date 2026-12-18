@@ -3,8 +3,6 @@ import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
 import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/uci-road-dnf.csv?raw';
-import res from '../../../analysis/dnf-hazard/results.json';
-const F = res.figures;
 
 function parseCsv(text: string): Record<string, string>[] {
   const rows: string[][] = [];
@@ -165,7 +163,6 @@ const panels = [
         role="img"
         aria-label={`Two histograms of the share of starters who did not finish. One-day races: ${od.lists} lists, ${od.rate.toFixed(1)} percent of starters, median ${od.median.toFixed(1)} percent. Stages: ${st.lists} lists, ${st.rate.toFixed(1)} percent of starters, median ${st.median.toFixed(1)} percent.`}
       >
-        <text class="axis-title" x={left} y={20}>Result lists in 5-point bins of the share of starters who did not finish</text>
         {panels.map((p) => (
           <g>
             <text class="annotation-muted" x={left} y={p.top - 20}>
@@ -262,7 +259,7 @@ const panels = [
           Only UCI-registered individual road races are held here, and only from the 2024 season,
           when the API begins to publish finish marks. Lists with fewer than ten starters are
           dropped, so the smallest races are absent. A non-finish is not an injury and not a crash:
-          neither is coded. One-day races range from a {pct(classStats(oneDay, '1 day - UCI WorldTour').rate)}
+          neither is coded. One-day races range from a {pct(wtOneDay.rate)}
           WorldTour classic to a {pct(u23OneDay.rate)} under-23 Class 2 race, and the class mix differs
           between the panels, so they are not matched groups.
         </p>

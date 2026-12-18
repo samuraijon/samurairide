@@ -14,9 +14,13 @@
 - **Stale copy fixed and counts made dynamic.** `/about-the-data/` "What is missing" now names the
   held GoldenCheetah partial deposit, GBFS snapshot, Eco-Counter, STATS19 2019–2020 and the
   placements coverage; branch gaps carry DT-108 to DT-111; `/charts/` shows 87 charts and two
-  unbuilt cards. `chart_register.py`, `reconcile_catalogue.py` and gate rule 18 read the study
-  counts from the catalogue rows instead of hardcoded 25/17. 42 studies = 26 executed + 16
-  dispositions; 87 charts = 27 study charts + 60 outside.
+  unbuilt cards; the catalogue's H2–H4 disposition text now states what is held (GoldenCheetah
+  activities/raw_json/timeseries_exceptions, Sport DB 2.0) and why no chart exists yet.
+  `chart_register.py`, `reconcile_catalogue.py` and gate rule 18 read the study counts from the
+  catalogue rows instead of hardcoded 25/17. 42 studies = 26 executed + 16 dispositions; 87 charts
+  = 27 study charts + 60 outside. A follow-up pass fixed the two new card thumbnails, two SVG
+  label overlaps, the CH-087 card wording and old 85-chart counts in `PREREG.md` and the audit
+  checklist.
 - **Records.** `docs/analysis/dnf-hazard.md` and `docs/analysis/grand-tour-stage-length.md` added;
   catalogue, PLAN rev 44, STATUS, CHANGELOG rev 87 and CR-037 updated; variables, descriptives,
   reports and figures regenerated.

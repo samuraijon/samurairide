@@ -379,7 +379,7 @@ note('R16 both axes labelled on every chart');
 // Rule 17: the chart register accounts for every published chart
 // ---------------------------------------------------------------------------
 // The 42-study catalogue says which studies are done. It does not say what the
-// state of each of the 74 published charts is, or where its source, licence, n
+// state of each published chart is, or where its source, licence, n
 // and method live. The register block does, and it is generated from
 // data/charts.csv, so this rule compares the two and fails on any drift: a
 // missing chart, a duplicate, a blank field, or a row still pending or blocked.
@@ -440,7 +440,7 @@ if (exists(cataloguePath)) {
 // ---------------------------------------------------------------------------
 // Rule 18: the reconciliation reconciles
 // ---------------------------------------------------------------------------
-// The catalogue counts two units: 42 studies and 74 charts. Quoting one as the
+// The catalogue counts two units: 42 studies and the published charts. Quoting one as the
 // other produced a contradiction an auditor would hit first. The reconciliation
 // block states the arithmetic; this rule recomputes every figure from the files
 // and fails on any difference, including a chart counted twice or left over.

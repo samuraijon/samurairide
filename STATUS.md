@@ -124,7 +124,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | B4 DNF hazard chart | done | `CH-086`, `/charts/dnf-hazard/`, `DT-110`, `SRC-054`; 4,941 UCI individual road-race result lists 2024–2026, 521,122 starters, 76,340 non-finishers |
 | Grand-tour stage-length chart | done | `CH-087`, `/charts/grand-tour-stage-length/`, `DT-111` from `DT-108` (`SRC-053`); 5,417 road stages 1903–2024 |
 | Catalogue | done | 42 studies = 26 executed + 16 written dispositions; counts read from the tables by R15, R17 and R18 |
-| Stale copy | done | `/about-the-data/` "What is missing", branch gaps and `/charts/` cards refreshed to the held tables |
+| Stale copy | done | `/about-the-data/` "What is missing", branch gaps, `/charts/` cards and the catalogue H2–H4 disposition text refreshed to the held tables; old 85-chart counts in `PREREG.md` and the audit checklist updated |
 
 ## Phase 6 — writing and credibility
 

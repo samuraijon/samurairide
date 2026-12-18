@@ -12,9 +12,12 @@ The cyclingdata stage table acquired on 2026-12-18 is charted as `CH-087` at
 `/charts/grand-tour-stage-length/` (`DT-111`): 5,417 grand-tour road stages from 1903 to 2024,
 median 311.0 km in the 1900s and 178.0 km in the 2020s, with most of the fall in the 1930s.
 
-Stale copy is fixed: `/about-the-data/` "What is missing", the branch gaps and the `/charts/`
-unbuilt cards now match the held tables, and the catalogue counts in `chart_register.py`,
-`reconcile_catalogue.py` and gate rule 18 are read from the rows instead of typed by hand.
+Stale copy is fixed: `/about-the-data/` "What is missing", the branch gaps, the `/charts/`
+unbuilt cards and the catalogue's H2–H4 disposition text now match the held tables (including the
+GoldenCheetah partial deposit and Sport DB 2.0), and the catalogue counts in `chart_register.py`,
+`reconcile_catalogue.py` and gate rule 18 are read from the rows instead of typed by hand. A
+follow-up pass fixed the two new card thumbnails, two SVG label overlaps and old 85-chart counts in
+`PREREG.md` and the audit checklist.
 85 → 87 charts; 42 studies = 26 executed + 16 dispositions; 87 = 27 study charts + 60 outside;
 build 9,953 pages; gate PASS, 0 warnings.
 

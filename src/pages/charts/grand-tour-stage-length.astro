@@ -3,8 +3,6 @@ import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
 import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/grand-tour-stage-length.csv?raw';
-import res from '../../../analysis/grand-tour-stage-length/results.json';
-const F = res.figures;
 
 function parseCsv(text: string): Record<string, string>[] {
   const rows: string[][] = [];
@@ -98,7 +96,7 @@ const ticks = [0, 100, 200, 300, 400];
         from {first.median.toFixed(1)} km in the {first.label} to {last.median.toFixed(1)} km in the
         {' '}{last.label}, a fall of {Math.abs(changeFromFirst).toFixed(0)}%. Most of it happened in
         one decade: the median dropped from {r1920.median.toFixed(0)} km in the {r1920.label} to
-        {' '}{r1930.median.toFixed(0)} km in the {r1930.label}. Since the {r1990.label} the median
+        {' '}{r1930.median.toFixed(0)} km in the {r1930.label}. Since the {r1980.label} the median
         has stayed between {last.median.toFixed(0)} and {r1980.median.toFixed(0)} km.
       </p>
     </header>
@@ -161,7 +159,7 @@ const ticks = [0, 100, 200, 300, 400];
           <text class="annotation-muted" x={x(i)} y={base + 22} text-anchor="middle">{r.label}</text>
         ))}
         <line x1={left} x2={W - right} y1={base} y2={base} stroke="var(--ink)" stroke-width="1" />
-        <text class="axis-title" x={left - 10} y={(top + base) / 2} text-anchor="middle" transform={`rotate(-90 ${left - 10} ${(top + base) / 2})`}>
+        <text class="axis-title" x={20} y={(top + base) / 2} text-anchor="middle" transform={`rotate(-90 20 ${(top + base) / 2})`}>
           Median road-stage distance (km)
         </text>
         <text class="axis-title" x={(left + W - right) / 2} y={H - 8} text-anchor="middle">
@@ -181,7 +179,7 @@ const ticks = [0, 100, 200, 300, 400];
         <h3>One steep step, then a slow drift</h3>
         <p>
           In the first three decades the median road stage sat between {r1920.median.toFixed(0)} km and
-          {' '}{peak.median.toFixed(0)} km, with a tenth of stages over {first.p90.toFixed(0)} km. In
+          {' '}{peak.median.toFixed(0)} km, with a tenth of stages at or above {first.p90.toFixed(1)} km. In
           the {r1930.label} the median fell to {r1930.median.toFixed(0)} km, a drop of
           {' '}{Math.abs(drop1930).toFixed(0)}% in ten years. From the {r1990.label} to the {last.label}
           it moved only from {r1990.median.toFixed(1)} km to {last.median.toFixed(1)} km. The whole
