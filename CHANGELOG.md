@@ -1,3 +1,20 @@
+## rev 94 — 2026-12-18
+
+**Closure review corrections: PG-002 recorded as a blocker, R4 left to the owner, stale notes fixed.**
+
+PLAN rev 51 adds `LIM-018` and a §31 row: the release record `PG-002` is not signed, no release
+manifest exists, and `AUD-010` covers 74 charts while 14 charts (CH-075 to CH-088) were added
+later. PR-005 requires an audit sample for all 88 release charts, a manifest (site version, data
+version, script versions) and a signature by a permitted role, so formal sign-off is withheld for
+LIM-011 human checks **and** LIM-018, not LIM-011 alone. R4 is recorded as blocked on lost data:
+the owner must decide to close it out of scope for release 1 or supply licensed per-event route
+files; index pages from `DT-030` remain live. Deferred models and sensitive/crossover scope are
+listed in §31. The `/imprint/` page no longer says KvK/VAT "do not exist yet"; it says the owner
+has not supplied them. Stale 27 GB workspace notes, `GR-007`, `docs/restoration/loss-register.md`
+and the records index are corrected; 18 stated limits, 44 CR. No data or chart values changed.
+
+Build 9,954 pages; gate PASS, 0 warnings.
+
 ## rev 93 — 2026-12-18
 
 **The plan closes with every remaining row recorded and no executable engineering task left.**

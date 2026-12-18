@@ -1,5 +1,22 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — closure review corrections
+
+- **Release record added to the blockers.** LIM-018 records that `qms/records/releases.csv` holds
+  only PG-001, no release manifest exists, and PR-005 requires an audit sample covering all 88
+  release charts (AUD-010 covered 74; CH-075–CH-088 were added later), a release manifest and a
+  signature by a permitted role. PG-002 cannot be signed until LIM-011 and LIM-018 close.
+- **R4 not declared out of scope.** Restored to blocked: the owner must decide to close R4 out of
+  scope or supply licensed per-event route files; index pages from DT-030 remain live.
+  Loss-register LR-006/LR-007 and the restoration board are aligned.
+- **Scope rows.** PLAN §31 lists deferred models and sensitive/excluded scope; phase 4 points to
+  catalogue dispositions; GR-007 shows 2010–2026 coverage.
+- **Imprint and stale notes.** `/imprint/` uses neutral "not yet supplied" wording for KvK/VAT;
+  27 GB workspace notes changed to 32 GB (22 GB free on 2026-12-18) in STATUS, register and data
+  docs; `qms/records/README.md` lists `releases.csv`; PLAN rev 51 and CR-048 record the pass.
+- **Checks.** Build 9,954 pages; gate PASS 0 warnings; figures/branch check passes; 18 limitations
+  all `stated`; `PG-001` remains the only release row.
+
 ## Done 2026-12-18 — plan closure
 
 - **Final status.** PLAN rev 50 adds §31, which covers every remaining row (LIM-001–017 and

@@ -10,6 +10,7 @@ Records are evidence, not narrative. Each is a CSV with a fixed header; one row 
 | `change-requests.csv` | `CR` | Every change to published data, method or process, with impact analysis |
 | `corrective-actions.csv` | `CA` | The action taken for an NC and its effectiveness check |
 | `audits.csv` | `AUD` | Internal audit index; full reports as `AUD-*.md` |
+| `releases.csv` | `PG` | Release gate records: site/data version, gate, audit, signer and date |
 | `management-reviews.csv` | `MR` | Quarterly review index; minutes as `MR-*.md` |
 | `competence.csv` | — | Who may sign off at L1/L2/L3 and on what evidence |
 | `limitations.csv` | `LIM` | Every owner or external limit that cannot be closed in the repo, with an owner and a trigger |

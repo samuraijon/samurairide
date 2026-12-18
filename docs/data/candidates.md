@@ -5,7 +5,7 @@
 
 The rule applied is `PR-001` plus the workspace size budget: a candidate is acquired only when
 its usage basis is open licence, official facts or academic citation **and** the files fit the
-27 GB workspace. No candidate is left waiting for the owner to choose a topic.
+workspace (32 GB total; 22 GB free on 2026-12-18 at closure). No candidate is left waiting for the owner to choose a topic.
 
 ## Result
 
@@ -48,8 +48,8 @@ its usage basis is open licence, official facts or academic citation **and** the
   2,473,457,311 bytes), raw_json table (80 files, 2,772,164,506 bytes) and timeseries_exceptions
   file (3,683,410 bytes): 90 files, 5,249,305,227 bytes.
 - Every file's sha256 matches the LFS sha256 in `DT-095`.
-- The 92-file timeseries table (46,950,388,626 bytes) is not held: larger than the 27 GB
-  workspace (`LIM-016`).
+- The 92-file timeseries table (46,950,388,626 bytes) is not held: larger than the 32 GB workspace
+  (22 GB free on 2026-12-18; `LIM-016`).
 - Registered as `SRC-027`, `DS-022`, `DS-027`, `DT-095`; `DT-040` now reads
   `data/raw/goldencheetah/activities/part-00000.parquet` instead of `/tmp`.
 
@@ -96,7 +96,7 @@ its usage basis is open licence, official facts or academic citation **and** the
 
 | Item | Reason | What the owner must decide |
 |---|---|---|
-| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 27 GB workspace (`LIM-016`) | Nothing for the held tables; to hold it, provide a larger workspace or choose the off-worktree mirror (`LIM-010`) |
+| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 32 GB workspace (22 GB free on 2026-12-18; `LIM-016`) | Nothing for the held tables; to hold it, provide a larger workspace or choose the off-worktree mirror (`LIM-010`) |
 | Raw-data mirror off this worktree | Needs a destination and access (`LIM-010`); the owner declined GitHub as the destination on 2026-12-18 | Where a non-GitHub mirror lives and how access is given |
 | Road placements before 2010 | No open bulk source; ProCyclingStats is the only complete route (`LIM-017`) | Whether to seek a written licence from ProCyclingStats or another licensed pre-2010 source |
 

@@ -2,7 +2,7 @@
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
 **Last updated:** 18 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** final — engineering complete (2026-12-18). No executable engineering item remains. Every remaining row is a stated limitation with its exact owner or external input in PLAN §31 and `qms/records/limitations.csv` (17 limits). The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, UCI road results 2024–2026 are held and charted, cyclingdata is held as published stage facts, and pre-2010 placements are out of scope for release 1 (LIM-017). 88 charts; 42 studies = 27 executed + 0 executable + 15 written dispositions. `qms-check` PASS, 0 warnings; formal `PG` sign-off is withheld only for the human accessibility and comprehension checks (LIM-011).
+**Plan status:** final — content, data and chart engineering complete (2026-12-18). No executable content, data or chart engineering item remains. Every remaining row is recorded in PLAN §31 with its exact owner or external input; the 18 stated limitations are in `qms/records/limitations.csv`. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, UCI road results 2024–2026 are held and charted, cyclingdata is held as published stage facts, and pre-2010 placements are out of scope for release 1 (LIM-017). 88 charts; 42 studies = 27 executed + 0 executable + 15 written dispositions. `qms-check` PASS, 0 warnings. Formal `PG-002` sign-off is still open: LIM-011 human accessibility/comprehension checks and LIM-018 release record (88-chart audit sample, release manifest and signature). R4 and other deferred scope carry their exact owner inputs in PLAN §31.
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -57,7 +57,7 @@
 | Tier 0 ingest (Korf, Janssens, Bike Book, GoldenCheetah, STATS19, Eco-Counter, GBFS) | done, one physical limit | `data/derived/tier0-inventory.csv`: 38 rows, 37 present, 1 blocked; Korf 4,466,832 rows, Janssens 769,311 results + 8,094 course rows + 8,093 GPX members, Bike Book 80,413 files; STATS19 2019–2023 × 3 tables; Eco-Counter 624 counter-years; GBFS 4,594 stations; GoldenCheetah 185-file manifest, activities/raw_json/timeseries_exceptions tables held (90 files, 5.25 GB, hashes match DT-095) |
 | Wikidata cycling extract and coverage funnel | done | `wikidata-races.csv` 41,480 race items, `wikidata-teams.csv` 304, `wikidata-coverage.csv` 12 steps; 508/1,659 corpus names match exactly and 1,064 by tokens; registry teams 0/72 exact and 6/72 by tokens |
 | LeTourDataSet ingest and validation | done | `letour-editions.csv` 118 editions (113 men, 5 women); `letour-validation.csv` 6/6 ingest checks pass; 198 cross-check rows against DT-001, 179 agree and 19 differ (as-ran 2025 and 2026) |
-| GoldenCheetah full deposit, Eco-Counter, GBFS | done, one physical limit | GoldenCheetah: manifest + README + athletes + activities (9 shards, 2.47 GB) + raw_json (80 files, 2.77 GB) + timeseries_exceptions (3.7 MB) held (DT-095, 185 files, 52.2 GB listed with LFS sha256; DS-027); Eco-Counter: DT-096, 624 counter-years 2019–2024, 306,736,084 counts; GBFS: DT-097, 3 systems, 4,594 stations at one timestamp. The 92-file timeseries table (46.95 GB) is not downloaded: larger than the 27 GB workspace (LIM-016) |
+| GoldenCheetah full deposit, Eco-Counter, GBFS | done, one physical limit | GoldenCheetah: manifest + README + athletes + activities (9 shards, 2.47 GB) + raw_json (80 files, 2.77 GB) + timeseries_exceptions (3.7 MB) held (DT-095, 185 files, 52.2 GB listed with LFS sha256; DS-027); Eco-Counter: DT-096, 624 counter-years 2019–2024, 306,736,084 counts; GBFS: DT-097, 3 systems, 4,594 stations at one timestamp. The 92-file timeseries table (46.95 GB) is not downloaded: larger than the 32 GB workspace (22 GB free on 2026-12-18; LIM-016) |
 | STATS19 2019–2020 | done | DT-094: streamed from the complete 1979-latest files, hashed whole responses; 2019 casualty 153,158 / collision 117,536 / vehicle 216,381; 2020 115,584 / 91,199 / 167,375; 2019–2020 keeps 268,742 / 208,735 / 383,756 rows |
 
 ## Data acquisition — candidate queue and open data (2026-12-18)
@@ -81,7 +81,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 
 | Item | Reason | What the owner must decide |
 |---|---|---|
-| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 27 GB workspace (LIM-016) | Nothing for the held tables; to hold it, provide a larger workspace or choose the off-worktree mirror (LIM-010) |
+| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 32 GB workspace (22 GB free on 2026-12-18; LIM-016) | Nothing for the held tables; to hold it, provide a larger workspace or choose the off-worktree mirror (LIM-010) |
 | Raw-data mirror off this worktree | Needs a destination and access (LIM-010); the owner declined GitHub as the destination on 2026-12-18 | Where a non-GitHub mirror lives and how access is given |
 | Road placements before 2010 | No open bulk source; ProCyclingStats is the only complete route (LIM-017) | Whether to seek a written licence from ProCyclingStats or another licensed pre-2010 source |
 
@@ -183,13 +183,16 @@ agent does not invent legal facts, owner approvals, credentials or human test re
 | Road placements before 2010 (LIM-017) | data | Out of scope for release 1 (decision 2026-12-08, GR-015); no action. Reopen only with a written ProCyclingStats licence, a citable 1903–2009 academic compilation with a DOI, or a machine-readable organiser archive. |
 | Archive old `main` branch (LIM-013) | repo settings | Owner yes and GitHub repo-admin action (or admin token) to archive/rename or delete `main`; `handbook/main` stays the release branch. |
 | GitHub failure email (LIM-014) | monitoring | Owner confirms in GitHub notification settings that Actions failure email is enabled for `samuraijon/samurairide`, with the date; no credential. |
-| Management review MR-001 (LIM-015) | QMS | Owner schedules MR-001, reviews the prepared inputs (AUD-012, QO-1…15, 22 risks, 25 NC, 21 CA, 43 CR, limits) and records minutes plus a `management-reviews.csv` row with decisions and the next review date. |
+| Management review MR-001 (LIM-015) | QMS | Owner schedules MR-001, reviews the prepared inputs (AUD-012, QO-1…15, 22 risks, 25 NC, 21 CA, 44 CR, 18 limits) and records minutes plus a `management-reviews.csv` row with decisions and the next review date. |
 | Human accessibility and comprehension (LIM-011) | `/accessibility/`; AUD-011 | A person runs the four checks in `qms/records/audits/AUD-011-accessibility.md`: keyboard-only pass, screen-reader order, browser contrast and 390 px touch targets, and 5 first-time readers (at least 3 of 5 state one finding and one limitation). Record date, browser/device and results. Gate-blocking; no credential. |
+| Release record PG-002 (LIM-018) | QMS | Publisher records the release manifest (site version, data version, script versions) and an audit sample covering all 88 release-1 charts (AUD-010 covers 74; CH-075–CH-088 were added later); after LIM-011 human checks, a permitted signer who did not author the content signs PG-002 with role, name and date. |
 
 Closed since the previous pass (not owner actions): UCI road results 2024–2026 are held from the
 official Competition API (`SRC-054`, `DS-031`, `DT-109`) and charted as CH-086 (`DT-110`).
-IMS limits LIM-001–005 and LIM-012 have no engineering action and keep their stated triggers; see
-PLAN §31.
+IMS limits LIM-001–005 and LIM-012 have no engineering action and keep their stated triggers. R4
+(24-event gran-fondo route layer) is blocked on lost data and needs an owner scope decision or
+licensed per-event route files; deferred models and sensitive/excluded scope have no held-data
+work. See PLAN §31.
 
 ## Major findings — closed or deferred
 
