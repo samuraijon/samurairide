@@ -7,7 +7,7 @@
 > rendered page; no row is left merely "blocked".
 >
 > <!-- CATALOGUE-SUMMARY:BEGIN -->
-> **Current state:** **26 executed**, **1 executable from data already held**, **15 written dispositions**. 42 studies = 26 charted + 1 executable + 15 with a written disposition. 87 charts = 87 executed + 0 written-only + 0 excluded; 87 = 27 study charts + 60 outside the catalogue.
+> **Current state:** **27 executed**, **0 executable from data already held**, **15 written dispositions**. 42 studies = 27 charted + 0 executable + 15 with a written disposition. 88 charts = 88 executed + 0 written-only + 0 excluded; 88 = 28 study charts + 60 outside the catalogue.
 > <!-- CATALOGUE-SUMMARY:END -->
 >
 > The second half of this file is the **chart register**: every published chart, one row each,
@@ -20,7 +20,7 @@
 > study is a question in the catalogue; a chart is a published page with its own source, licence, n
 > and method.
 
-## Executed (26)
+## Executed (27)
 
 | Study | Chart | Evidence |
 |---|---|---|
@@ -50,6 +50,7 @@
 | E2 men vs women prize gap | `CH-066`, `CH-067` | `DT-074`, `DT-076`, `DT-077`, pages `/charts/prize-gap/` and `/charts/women-series/` |
 | F1 price vs mass | `CH-044` | `DT-052`, page `/charts/bike-weight/`; price and mass joined per model-year, 7,224 rows |
 | B4 DNF hazard | `CH-086` | `DT-110`, page `/charts/dnf-hazard/`, `docs/analysis/dnf-hazard.md`; 2024–2026 only, from the official UCI Competition API (`SRC-054`) |
+| H4 respiratory rate | `CH-088` | `DT-112`, page `/charts/respiratory-rate/`, `docs/analysis/respiratory-rate.md`; all 12 cycling sessions in Sport DB 2.0 (`SRC-052`, `DS-029`), one row per participant |
 
 B4 moved here from the disposition list on 2026-12-18: the UCI Competition API publishes finish
 marks from the 2024 season, which makes the share countable. The 2010–2020 deposit still has no DNF
@@ -67,13 +68,10 @@ and no `Regolamento`; the live `https://www.giroditalia.it/` serves only 2025 an
 press total for 2024 (€1,606,160) is a secondary report, not the document, and is not used. The
 other seven races in `CH-064` are unaffected.
 
-## Executable from data already held (1)
+## Executable from data already held (0)
 
-One row is waiting only on work: the data are held, and the chart has not been built yet.
-
-| Study | Chart | Evidence |
-|---|---|---|
-| H4 respiratory rate | not charted | Sport DB 2.0 `SRC-052`, `DS-029` (`https://doi.org/10.17632/kzkjkt7mx2.2`, CC BY 4.0, 12 cycling datasets, held 2026-12-18) plus GoldenCheetah OpenData `SRC-027`; the archive is held but not yet ingested, so the study is waiting only on reading its schema and racing coverage |
+None. H4 is now charted as `CH-088`, so every catalogue row is either charted or carries a written
+disposition.
 
 ## Disposition — no reachable source can build it (15)
 
@@ -126,9 +124,9 @@ an executable study waiting on work, or a written refusal, and a refusal has to 
 checking its sources.
 
 <!-- CHART-REGISTER:BEGIN -->
-## Chart register — all 87 published charts (87)
+## Chart register — all 88 published charts (88)
 
-Every chart in `data/charts.csv` appears once. State counts: **87 executed**, **0 written-only**, **0 excluded**, **0 pending**, **0 blocked**. The row is generated from the registry by `scripts/chart_register.py`; `qms-check` rule 17 fails if this table and `data/charts.csv` disagree by one row or one field.
+Every chart in `data/charts.csv` appears once. State counts: **88 executed**, **0 written-only**, **0 excluded**, **0 pending**, **0 blocked**. The row is generated from the registry by `scripts/chart_register.py`; `qms-check` rule 17 fails if this table and `data/charts.csv` disagree by one row or one field.
 
 | Chart | Title | State | Source | Licence | n | Method |
 |---|---|---|---|---|---:|---|
@@ -219,12 +217,13 @@ Every chart in `data/charts.csv` appears once. State counts: **87 executed**, **
 | CH-085 | Do women's teams get fewer kit suppliers? | executed | SRC-021 | CC BY-SA 4.0 (Bike Book) | 2 | Distinct kit suppliers and teams in the men's and women's WorldTeam tiers; one supplier per team in the source |
 | CH-086 | How often do riders fail to finish a road race? | executed | SRC-054 | Official facts; UCI federation copyright on presentation | 4941 | Share of starters who did not finish, from 4,941 individual road race result lists in the UCI Competition API, seasons 2024-2026: Stage Classification for each stage of a stage race and General Classification for a one-day race; starters exclude DNS, finishers have a numeric place and no failure mark; lists with fewer than 10 starters dropped |
 | CH-087 | How long is a grand-tour stage? | executed | SRC-053 | MIT (cyclingdata package); published facts | 5417 | Median road-race stage distance and the 10th-90th percentile band by decade for the Tour de France, Giro d'Italia and Vuelta a Espana, 1903-2024: 5,417 road stages from cyclingdata 0.2.0; time trials, prologues and three zero-distance stages excluded |
+| CH-088 | How does breathing rate change during a cycling session? | executed | SRC-052 | CC BY 4.0 (Sport DB 2.0) | 12 | Median breathing rate in the resting, exercise and recovery phases of 12 cycling sessions in Sport DB 2.0: BR at 1 Hz from the BioHarness 3.0, each phase trimmed by 60 seconds at both ends, values outside 3-80 breaths/min dropped; one row per participant |
 
-**Arithmetic.** 87 charts = 87 executed + 0 written-only + 0 excluded. The study catalogue above is the other view: 26 studies are charted, 1 executable from held data and 15 carry a written disposition, so 42 = 26 + 1 + 15. No chart is pending or blocked.
+**Arithmetic.** 88 charts = 88 executed + 0 written-only + 0 excluded. The study catalogue above is the other view: 27 studies are charted, 0 executable from held data and 15 carry a written disposition, so 42 = 27 + 0 + 15. No chart is pending or blocked.
 <!-- CHART-REGISTER:END -->
 
 <!-- RECONCILIATION:BEGIN -->
-## Reconciliation — charts, studies and states (87)
+## Reconciliation — charts, studies and states (88)
 
 Two units are counted in this file and they are not the same unit. A **study** is a question in
 the study catalogue. A **chart** is a published page with its own source, licence, n and
@@ -234,21 +233,21 @@ study catalogue never enumerated. The arithmetic below is generated by
 
 | Quantity | Count | Read from |
 |---|---:|---|
-| Charts published | **87** | `data/charts.csv` |
-| Charts that serve a charted study | **27** | the `Chart` column of `## Executed` |
+| Charts published | **88** | `data/charts.csv` |
+| Charts that serve a charted study | **28** | the `Chart` column of `## Executed` |
 | Charts outside the study catalogue | **60** | `data/charts.csv` minus the row above |
-| Studies charted | **26** | `## Executed` |
-| Studies executable from data already held | **1** | `## Executable from data already held` |
+| Studies charted | **27** | `## Executed` |
+| Studies executable from data already held | **0** | `## Executable from data already held` |
 | Studies with a written disposition | **15** | `## Disposition` |
-| Charts executed | **87** | `## Chart register` |
+| Charts executed | **88** | `## Chart register` |
 | Charts written-only | **0** | `## Chart register` |
 | Charts excluded | **0** | `## Chart register` |
 
-**Charts.** 87 = 27 that serve a charted study + 60 outside the study catalogue. The two sets do not overlap: a chart is counted once, in the set that names it.
+**Charts.** 88 = 28 that serve a charted study + 60 outside the study catalogue. The two sets do not overlap: a chart is counted once, in the set that names it.
 
-**Studies.** 42 = 26 charted + 1 executable + 15 with a written disposition. Every charted study names at least one registered chart; every executable study names held data and the work still to do; every disposition names its sources and why no chart exists.
+**Studies.** 42 = 27 charted + 0 executable + 15 with a written disposition. Every charted study names at least one registered chart; every executable study names held data and the work still to do; every disposition names its sources and why no chart exists.
 
-**States.** 87 charts = 87 executed + 0 written-only + 0 excluded. No chart is pending and no chart is blocked.
+**States.** 88 charts = 88 executed + 0 written-only + 0 excluded. No chart is pending and no chart is blocked.
 
 ### How the charted studies map to charts
 
@@ -280,10 +279,11 @@ study catalogue never enumerated. The arithmetic below is generated by
 | E2 men vs women prize gap | CH-066; CH-067 |
 | F1 price vs mass | CH-044 |
 | B4 DNF hazard | CH-086 |
+| H4 respiratory rate | CH-088 |
 
 The other 60 charts are branch charts: they answer a question on a branch page and carry the same evidence standard, but the study catalogue does not enumerate them. Their ids: CH-003, CH-004, CH-007, CH-012, CH-013, CH-014, CH-018, CH-019, CH-020, CH-022, CH-023, CH-021, CH-025, CH-024, CH-027, CH-030, CH-031, CH-033, CH-034, CH-035, CH-036, CH-037, CH-038, CH-039, CH-040, CH-041, CH-042, CH-043, CH-045, CH-046, CH-047, CH-048, CH-049, CH-050, CH-051, CH-052, CH-053, CH-054, CH-055, CH-056, CH-057, CH-058, CH-059, CH-060, CH-061, CH-062, CH-063, CH-065, CH-075, CH-076, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083, CH-084, CH-085, CH-087.
 
 **Why an earlier report looked contradictory.** It once quoted a study count beside a chart count.
 The study count counts studies, not charts. Today the honest sentence is:
-26 of 42 studies are charted, 1 is executable from data already held, and 15 carry a written disposition; the charted studies use 27 charts, 60 further charts sit outside the study catalogue, and all 87 charts are executed.
+27 of 42 studies are charted, 0 is executable from data already held, and 15 carry a written disposition; the charted studies use 28 charts, 60 further charts sit outside the study catalogue, and all 88 charts are executed.
 <!-- RECONCILIATION:END -->

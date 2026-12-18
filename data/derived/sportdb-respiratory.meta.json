@@ -1,0 +1,49 @@
+{
+  "id": "DT-112",
+  "path": "data/derived/sportdb-respiratory.csv",
+  "recipe": "scripts/sportdb_respiratory.py",
+  "inputs": [
+    {
+      "id": "SRC-052",
+      "path": "https://data.mendeley.com/datasets/kzkjkt7mx2/2"
+    },
+    {
+      "id": "DS-029",
+      "path": "data/raw/sportdb/SportDB2.zip"
+    }
+  ],
+  "output_sha256": "1074808e9fd2e15915e644872203a53335f66e3e7669bbffd086dc5da3b2b1c7",
+  "rows": 12,
+  "licence": "CC BY 4.0 (Sport DB 2.0)",
+  "generated": "2026-12-18",
+  "rules": [
+    "all 12 CYC subjects in Sport DB 2.0, one CRD1 session per subject",
+    "breathing rate BR at 1 Hz, in breaths/min, from the BioHarness 3.0 series in Data.BR",
+    "phase bounds parsed from TrNote.txt (Resting, Exercise, Recovery); a phase end beyond the series is clamped to the last sample (1 session)",
+    "60 seconds are trimmed from both ends of each phase to avoid transitions",
+    "values outside 3-80 breaths/min are treated as sensor artefacts and dropped; no value is imputed",
+    "each row holds the participant's phase median, exercise minus rest, exercise/rest ratio, recovery flags, analysed minutes and valid sample counts",
+    "age and sex are not published; S1-S12 are the anonymous subject codes carried by the source",
+    "descriptive census of the deposit's 12 cycling sessions; no model is fitted"
+  ],
+  "coverage": {
+    "sessions": 12,
+    "participants": 12,
+    "trim_seconds": 60,
+    "raw_samples": 56254,
+    "boundary_excluded_samples": 4320,
+    "out_of_range_total": 4,
+    "out_of_range_in_window": 2,
+    "analysed_samples": 51932,
+    "clipped_phase_ends": 1,
+    "rest_samples": 5485,
+    "exercise_samples": 39530,
+    "recovery_samples": 6917,
+    "exercise_above_rest": 12,
+    "recovery_above_rest": 10,
+    "recovery_above_exercise": 1,
+    "sha256": {
+      "SportDB2.zip": "b12b8a2a94dd9f0c6bba89cdb9fdf9211f4cf0923ab09a319b6bf5be384c6b36"
+    }
+  }
+}

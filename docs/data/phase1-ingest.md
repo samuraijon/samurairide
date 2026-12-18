@@ -111,11 +111,11 @@ of a different race, and this page does not hide that.
 ## Phase 2 - the variable audit
 
 `scripts/variables_audit.py` reads every committed derived table (except itself and the
-inventory) and writes `data/variables.csv`: **1271** variables across
-**142** tables.
+inventory) and writes `data/variables.csv`: **1285** variables across
+**143** tables.
 
 - **143** keys, **201** outcomes,
-  **927** descriptive columns.
+  **941** descriptive columns.
 - **65** outcome columns carry a banned
   predictor list, and the list is definitional: speed against distance and time, a margin
   against the two times, a share against its total.

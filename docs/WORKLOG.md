@@ -1,5 +1,22 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — H4 respiratory rate (CH-088)
+
+- **Ingest.** `scripts/sportdb_respiratory.py` reads the CYC folder inside `SportDB2.zip`, checks
+  the archive sha256, parses phase times from `TrNote.txt` and the BioHarness 3.0 breathing-rate
+  series at 1 Hz, trims 60 s at both ends of each phase and drops values outside 3–80 breaths/min.
+  It writes `data/derived/sportdb-respiratory.csv` (`DT-112`, 12 rows) and its meta: 51,932 of
+  56,254 samples analysed, 4 impossible values (2 in windows), one phase end clamped by 2 s.
+- **Result.** Median breathing rate was 16.25 breaths/min at rest, 34.05 in exercise and 18.65 in
+  recovery. All 12 sessions rose in exercise (median rise 18.25, median ratio 2.29); 10 of 12
+  recovery medians stayed above rest and one (S5) stayed above exercise.
+- **Chart and records.** CH-088 `/charts/respiratory-rate/` is registered with config, thumbnail
+  row, Riders branch entry, study metadata and page; H4 moves to Executed (27 executed, 0
+  executable, 15 dispositions; 88 charts = 28 study + 60 outside). PLAN rev 47, STATUS, CHANGELOG
+  rev 90 and CR-043 record the change.
+- **Checks.** Build 9,954 pages; gate PASS with 0 warnings; 88 thumbnail cards = 79 statistics +
+  9 no-preview states; chart prose inside the 300–600 word guide.
+
 ## Done 2026-12-18 — thumbnail manifest
 
 - **One mapping owner.** `analysis/chart-thumbs.csv` maps each of the 87 chart slugs to a verified

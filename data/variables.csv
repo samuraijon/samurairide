@@ -1043,6 +1043,20 @@ soup.csv,DT-082,half1_rho,descriptive,float,73,73,0.0,54,-0.538,0.8857,,,CC BY 4
 soup.csv,DT-082,half2_rho,descriptive,float,73,73,0.0,53,-0.6049,0.8922,,,CC BY 4.0 (inherited from DT-003 and DT-027)
 soup.csv,DT-082,stable,descriptive,text,73,73,0.0,2,,,,,CC BY 4.0 (inherited from DT-003 and DT-027)
 soup.csv,DT-082,perm_p,descriptive,float,73,55,24.7,5,0.0001,0.0009,,,CC BY 4.0 (inherited from DT-003 and DT-027)
+sportdb-respiratory.csv,DT-112,subject,descriptive,text,12,12,0.0,12,,,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,rest_bpm,descriptive,float,12,12,0.0,12,9.1,18.8,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,exercise_bpm,descriptive,float,12,12,0.0,11,28.9,45.5,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,recovery_bpm,descriptive,float,12,12,0.0,12,11.6,34.7,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,rise_bpm,descriptive,float,12,12,0.0,12,11.6,33.8,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,exercise_ratio,descriptive,float,12,12,0.0,12,1.67,4.71,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,recovery_above_rest,descriptive,int,12,12,0.0,2,0,1,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,recovery_above_exercise,descriptive,int,12,12,0.0,2,0,1,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,rest_minutes,descriptive,float,12,12,0.0,10,5.5,10.2,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,exercise_minutes,descriptive,float,12,12,0.0,12,44,66.1,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,recovery_minutes,descriptive,float,12,12,0.0,11,3.2,40.8,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,rest_samples,descriptive,int,12,12,0.0,11,333,613,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,exercise_samples,descriptive,int,12,12,0.0,12,2642,3968,,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,recovery_samples,descriptive,int,12,12,0.0,12,192,2448,,,CC BY 4.0 (Sport DB 2.0)
 sportive-events.csv,,event,descriptive,text,13,13,0.0,13,,,,,
 sportive-events.csv,,country,key,text,13,13,0.0,7,,,ISO country,,
 sportive-events.csv,,year,key,int,13,13,0.0,2,2026,2027,year,,

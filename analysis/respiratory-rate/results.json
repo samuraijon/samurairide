@@ -1,0 +1,478 @@
+{
+  "chart": "CH-088",
+  "title": "How does breathing rate change during a cycling session?",
+  "page": "/charts/respiratory-rate/",
+  "datasets": [
+    "DT-112"
+  ],
+  "sources": [
+    "SRC-052"
+  ],
+  "licence": "CC BY 4.0 (Sport DB 2.0)",
+  "n": 12,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Median breathing rate in the resting, exercise and recovery phases of 12 cycling sessions in Sport DB 2.0: BR at 1 Hz from the BioHarness 3.0, each phase trimmed by 60 seconds at both ends, values outside 3-80 breaths/min dropped; one row per participant",
+  "editorial_data": "no",
+  "headline": {
+    "label": "median exercise breathing rate, 12 cycling sessions",
+    "value": 34.05,
+    "column": "exercise_bpm",
+    "agg": "median",
+    "formatted": "34.05"
+  },
+  "figures": {
+    "n": {
+      "value": 12,
+      "formatted": "12",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 34.05,
+      "formatted": "34.05",
+      "label": "median exercise breathing rate, 12 cycling sessions"
+    },
+    "table_rows": {
+      "value": 12,
+      "formatted": "12",
+      "label": "table rows"
+    },
+    "rest_bpm_sum": {
+      "value": 183.5,
+      "formatted": "183.5",
+      "label": "sum of rest_bpm"
+    },
+    "rest_bpm_min": {
+      "value": 9.1,
+      "formatted": "9.1",
+      "label": "min of rest_bpm"
+    },
+    "rest_bpm_max": {
+      "value": 18.8,
+      "formatted": "18.8",
+      "label": "max of rest_bpm"
+    },
+    "rest_bpm_median": {
+      "value": 16.25,
+      "formatted": "16.25",
+      "label": "median of rest_bpm"
+    },
+    "exercise_bpm_sum": {
+      "value": 429.6,
+      "formatted": "429.6",
+      "label": "sum of exercise_bpm"
+    },
+    "exercise_bpm_min": {
+      "value": 28.9,
+      "formatted": "28.9",
+      "label": "min of exercise_bpm"
+    },
+    "exercise_bpm_max": {
+      "value": 45.5,
+      "formatted": "45.5",
+      "label": "max of exercise_bpm"
+    },
+    "exercise_bpm_median": {
+      "value": 34.05,
+      "formatted": "34.05",
+      "label": "median of exercise_bpm"
+    },
+    "recovery_bpm_sum": {
+      "value": 236.7,
+      "formatted": "236.7",
+      "label": "sum of recovery_bpm"
+    },
+    "recovery_bpm_min": {
+      "value": 11.6,
+      "formatted": "11.6",
+      "label": "min of recovery_bpm"
+    },
+    "recovery_bpm_max": {
+      "value": 34.7,
+      "formatted": "34.7",
+      "label": "max of recovery_bpm"
+    },
+    "recovery_bpm_median": {
+      "value": 18.65,
+      "formatted": "18.65",
+      "label": "median of recovery_bpm"
+    },
+    "rise_bpm_sum": {
+      "value": 246.1,
+      "formatted": "246.1",
+      "label": "sum of rise_bpm"
+    },
+    "rise_bpm_min": {
+      "value": 11.6,
+      "formatted": "11.6",
+      "label": "min of rise_bpm"
+    },
+    "rise_bpm_max": {
+      "value": 33.8,
+      "formatted": "33.8",
+      "label": "max of rise_bpm"
+    },
+    "rise_bpm_median": {
+      "value": 18.25,
+      "formatted": "18.25",
+      "label": "median of rise_bpm"
+    },
+    "exercise_ratio_sum": {
+      "value": 29.52,
+      "formatted": "29.52",
+      "label": "sum of exercise_ratio"
+    },
+    "exercise_ratio_min": {
+      "value": 1.67,
+      "formatted": "1.67",
+      "label": "min of exercise_ratio"
+    },
+    "exercise_ratio_max": {
+      "value": 4.71,
+      "formatted": "4.71",
+      "label": "max of exercise_ratio"
+    },
+    "exercise_ratio_median": {
+      "value": 2.285,
+      "formatted": "2.29",
+      "label": "median of exercise_ratio"
+    },
+    "recovery_above_rest_sum": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "sum of recovery_above_rest"
+    },
+    "recovery_above_rest_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of recovery_above_rest"
+    },
+    "recovery_above_rest_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of recovery_above_rest"
+    },
+    "recovery_above_rest_median": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "median of recovery_above_rest"
+    },
+    "recovery_above_exercise_sum": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "sum of recovery_above_exercise"
+    },
+    "recovery_above_exercise_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of recovery_above_exercise"
+    },
+    "recovery_above_exercise_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of recovery_above_exercise"
+    },
+    "recovery_above_exercise_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of recovery_above_exercise"
+    },
+    "rest_minutes_sum": {
+      "value": 91.3,
+      "formatted": "91.3",
+      "label": "sum of rest_minutes"
+    },
+    "rest_minutes_min": {
+      "value": 5.5,
+      "formatted": "5.5",
+      "label": "min of rest_minutes"
+    },
+    "rest_minutes_max": {
+      "value": 10.2,
+      "formatted": "10.2",
+      "label": "max of rest_minutes"
+    },
+    "rest_minutes_median": {
+      "value": 7.1,
+      "formatted": "7.1",
+      "label": "median of rest_minutes"
+    },
+    "exercise_minutes_sum": {
+      "value": 658.7,
+      "formatted": "658.7",
+      "label": "sum of exercise_minutes"
+    },
+    "exercise_minutes_min": {
+      "value": 44.0,
+      "formatted": "44",
+      "label": "min of exercise_minutes"
+    },
+    "exercise_minutes_max": {
+      "value": 66.1,
+      "formatted": "66.1",
+      "label": "max of exercise_minutes"
+    },
+    "exercise_minutes_median": {
+      "value": 57.65,
+      "formatted": "57.65",
+      "label": "median of exercise_minutes"
+    },
+    "recovery_minutes_sum": {
+      "value": 115.4,
+      "formatted": "115.4",
+      "label": "sum of recovery_minutes"
+    },
+    "recovery_minutes_min": {
+      "value": 3.2,
+      "formatted": "3.2",
+      "label": "min of recovery_minutes"
+    },
+    "recovery_minutes_max": {
+      "value": 40.8,
+      "formatted": "40.8",
+      "label": "max of recovery_minutes"
+    },
+    "recovery_minutes_median": {
+      "value": 4.25,
+      "formatted": "4.25",
+      "label": "median of recovery_minutes"
+    },
+    "rest_samples_sum": {
+      "value": 5485.0,
+      "formatted": "5,485",
+      "label": "sum of rest_samples"
+    },
+    "rest_samples_min": {
+      "value": 333.0,
+      "formatted": "333",
+      "label": "min of rest_samples"
+    },
+    "rest_samples_max": {
+      "value": 613.0,
+      "formatted": "613",
+      "label": "max of rest_samples"
+    },
+    "rest_samples_median": {
+      "value": 428.0,
+      "formatted": "428",
+      "label": "median of rest_samples"
+    },
+    "exercise_samples_sum": {
+      "value": 39530.0,
+      "formatted": "39,530",
+      "label": "sum of exercise_samples"
+    },
+    "exercise_samples_min": {
+      "value": 2642.0,
+      "formatted": "2,642",
+      "label": "min of exercise_samples"
+    },
+    "exercise_samples_max": {
+      "value": 3968.0,
+      "formatted": "3,968",
+      "label": "max of exercise_samples"
+    },
+    "exercise_samples_median": {
+      "value": 3460.0,
+      "formatted": "3,460",
+      "label": "median of exercise_samples"
+    },
+    "recovery_samples_sum": {
+      "value": 6917.0,
+      "formatted": "6,917",
+      "label": "sum of recovery_samples"
+    },
+    "recovery_samples_min": {
+      "value": 192.0,
+      "formatted": "192",
+      "label": "min of recovery_samples"
+    },
+    "recovery_samples_max": {
+      "value": 2448.0,
+      "formatted": "2,448",
+      "label": "max of recovery_samples"
+    },
+    "recovery_samples_median": {
+      "value": 255.5,
+      "formatted": "255.5",
+      "label": "median of recovery_samples"
+    },
+    "coverage_sessions": {
+      "value": 12,
+      "formatted": "12",
+      "label": "sessions"
+    },
+    "coverage_participants": {
+      "value": 12,
+      "formatted": "12",
+      "label": "participants"
+    },
+    "coverage_trim_seconds": {
+      "value": 60,
+      "formatted": "60",
+      "label": "trim seconds"
+    },
+    "coverage_raw_samples": {
+      "value": 56254,
+      "formatted": "56,254",
+      "label": "raw samples"
+    },
+    "coverage_boundary_excluded_samples": {
+      "value": 4320,
+      "formatted": "4,320",
+      "label": "boundary excluded samples"
+    },
+    "coverage_out_of_range_total": {
+      "value": 4,
+      "formatted": "4",
+      "label": "out of range total"
+    },
+    "coverage_out_of_range_in_window": {
+      "value": 2,
+      "formatted": "2",
+      "label": "out of range in window"
+    },
+    "coverage_analysed_samples": {
+      "value": 51932,
+      "formatted": "51,932",
+      "label": "analysed samples"
+    },
+    "coverage_clipped_phase_ends": {
+      "value": 1,
+      "formatted": "1",
+      "label": "clipped phase ends"
+    },
+    "coverage_rest_samples": {
+      "value": 5485,
+      "formatted": "5,485",
+      "label": "rest samples"
+    },
+    "coverage_exercise_samples": {
+      "value": 39530,
+      "formatted": "39,530",
+      "label": "exercise samples"
+    },
+    "coverage_recovery_samples": {
+      "value": 6917,
+      "formatted": "6,917",
+      "label": "recovery samples"
+    },
+    "coverage_exercise_above_rest": {
+      "value": 12,
+      "formatted": "12",
+      "label": "exercise above rest"
+    },
+    "coverage_recovery_above_rest": {
+      "value": 10,
+      "formatted": "10",
+      "label": "recovery above rest"
+    },
+    "coverage_recovery_above_exercise": {
+      "value": 1,
+      "formatted": "1",
+      "label": "recovery above exercise"
+    }
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: 12 cycling sessions from 12 participants in Sport DB 2.0. Descriptive only; one session per participant, no population inference.",
+  "table": {
+    "path": "data/derived/sportdb-respiratory.csv",
+    "rows": 12,
+    "sha256": "1074808e9fd2e15915e644872203a53335f66e3e7669bbffd086dc5da3b2b1c7",
+    "recipe": "scripts/sportdb_respiratory.py",
+    "inputs": [
+      {
+        "id": "SRC-052",
+        "path": "https://data.mendeley.com/datasets/kzkjkt7mx2/2"
+      },
+      {
+        "id": "DS-029",
+        "path": "data/raw/sportdb/SportDB2.zip"
+      }
+    ],
+    "recorded_sha256": "1074808e9fd2e15915e644872203a53335f66e3e7669bbffd086dc5da3b2b1c7",
+    "hash_matches": true
+  },
+  "statistics": {
+    "rest_bpm": {
+      "sum": 183.5,
+      "min": 9.1,
+      "max": 18.8,
+      "median": 16.25
+    },
+    "exercise_bpm": {
+      "sum": 429.6,
+      "min": 28.9,
+      "max": 45.5,
+      "median": 34.05
+    },
+    "recovery_bpm": {
+      "sum": 236.7,
+      "min": 11.6,
+      "max": 34.7,
+      "median": 18.65
+    },
+    "rise_bpm": {
+      "sum": 246.1,
+      "min": 11.6,
+      "max": 33.8,
+      "median": 18.25
+    },
+    "exercise_ratio": {
+      "sum": 29.52,
+      "min": 1.67,
+      "max": 4.71,
+      "median": 2.285
+    },
+    "recovery_above_rest": {
+      "sum": 10.0,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 1.0
+    },
+    "recovery_above_exercise": {
+      "sum": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "rest_minutes": {
+      "sum": 91.3,
+      "min": 5.5,
+      "max": 10.2,
+      "median": 7.1
+    },
+    "exercise_minutes": {
+      "sum": 658.7,
+      "min": 44.0,
+      "max": 66.1,
+      "median": 57.65
+    },
+    "recovery_minutes": {
+      "sum": 115.4,
+      "min": 3.2,
+      "max": 40.8,
+      "median": 4.25
+    },
+    "rest_samples": {
+      "sum": 5485.0,
+      "min": 333.0,
+      "max": 613.0,
+      "median": 428.0
+    },
+    "exercise_samples": {
+      "sum": 39530.0,
+      "min": 2642.0,
+      "max": 3968.0,
+      "median": 3460.0
+    },
+    "recovery_samples": {
+      "sum": 6917.0,
+      "min": 192.0,
+      "max": 2448.0,
+      "median": 255.5
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

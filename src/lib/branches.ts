@@ -251,8 +251,14 @@ export const branches: Branch[] = [
         name: 'Road riders per million people',
         note: '108 countries from 388,773 ranked 2019 road rows, over World Bank population: Luxembourg 143.6 per million, Belgium 71.5, Estonia 66.3, Eritrea 47.2.',
       },
+      {
+        id: 'DT-112',
+        name: 'Breathing rate across a cycling session',
+        note: '12 cycling sessions from Sport DB 2.0, one row per participant: median breathing rate at rest, during exercise and in recovery from the BioHarness 3.0 series at 1 Hz. CC BY 4.0.',
+      },
     ],
     charts: [
+      { id: 'CH-088', title: 'How does breathing rate change during a cycling session?', href: '/charts/respiratory-rate/' },
       { id: 'CH-032', title: 'How much power can a rider hold?', href: '/charts/rider-power/' },
       { id: 'CH-052', title: 'How many ranked riders win a race', href: '/charts/race-wins/' },
       { id: 'CH-053', title: 'Is the peloton getting older?', href: '/charts/peloton-age/' },
@@ -265,10 +271,10 @@ export const branches: Branch[] = [
     gaps: [
       'The power curve is self-selected riders from one activity shard, not a population; no laboratory test, body mass or training history is held.',
       'Durability (H2) and TT pacing (H3) need per-second time series: the activities, raw_json and timeseries_exceptions tables are held, but the 46.95 GB timeseries table is not (LIM-016).',
-      'SPort DB 2.0 (respiratory rate, H4) is held (SRC-052, DS-029, CC BY 4.0) but not yet ingested or charted, and women are under-represented in the OpenData sample.',
+      'Sport DB 2.0 adds 12 cycling sessions with breathing rate, but it is a small sample with one ride per participant and no power or speed is joined; women are under-represented in the OpenData sample.',
     ],
     nextStep:
-      'Read more held activity shards to test whether the median curve moves, ingest SPort DB 2.0 for H4, and add the W′ balance before claiming anything about fatigue.',
+      'Read more held activity shards to test whether the median curve moves, and add the W′ balance before claiming anything about fatigue.',
   },
   {
     number: 4,

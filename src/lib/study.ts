@@ -2807,6 +2807,45 @@ export const chartStudies: Record<string, ChartStudy> = {
     conclusion:
       'The grand-tour road stage is now a little over half its century-ago length, with most of the fall in the 1930s and a stable median since the 1970s.',
   },
+
+  '/charts/respiratory-rate/': {
+    background:
+      'Breathing rate is one of the body’s immediate responses to riding. Sport DB 2.0 publishes cardiorespiratory signals recorded with a BioHarness 3.0 chest strap across 12 cycling sessions, each with timed resting, exercise and recovery phases.',
+    priorArt:
+      'The project charts power–duration from GoldenCheetah OpenData (CH-032), but no chart has used the held Sport DB 2.0 breathing-rate series until now.',
+    gap:
+      'Sport DB 2.0 was held under CC BY 4.0 but not ingested, so the respiratory-rate study (H4) had no chart.',
+    problem:
+      'A ride has three phases with different breathing demands, and one summary over the whole session would hide how rate changes from rest through exercise to recovery.',
+    aim:
+      'Describe median breathing rate in the resting, exercise and recovery phases of the deposit’s 12 cycling sessions and how the participants differ.',
+    objectives: [
+      'Read the BR series at 1 Hz and the phase bounds from TrNote.txt for all 12 CYC sessions.',
+      'Trim 60 seconds from both ends of each phase and drop values outside 3–80 breaths/min as sensor artefacts.',
+      'Summarise each participant by phase median and compare phase medians across the 12 sessions without fitting a model.',
+    ],
+    hypothesis:
+      'If breathing tracks exercise demand, every participant’s median should rise from rest to exercise and fall during recovery; the descriptive chart checks that expectation without a formal model.',
+    axes:
+      'Vertical: breathing rate (breaths/min). Horizontal: session phase — resting, exercise, recovery. Lines: one per participant; bold line: median across participants; bar: interquartile range.',
+    derivation:
+      'From DS-029 (Sport DB 2.0, CYC folder); scripts/sportdb_respiratory.py writes DT-112 (12 rows): phase medians, rise, exercise/rest ratio, analysed minutes and valid sample counts; 51,932 of 56,254 1 Hz samples analysed after boundary and artefact exclusions.',
+    limits:
+      '12 sessions from 12 healthy adults, one ride each; uneven phase lengths; chest-strap BR estimate; age and sex not published and no subgroup compared; power, speed, distance and weather absent; S5 stayed above its exercise median in recovery.',
+    results: [
+      'All 12 participants rose from rest to exercise: median 16.25 to 34.05 breaths/min, median rise 18.25.',
+      'Recovery median was 18.65 breaths/min; 10 of 12 were above their own resting median and 11 of 12 fell below exercise.',
+      'One session, S5, stayed above exercise in recovery (34.7 against 32.5); S7 returned to rest after the longest recovery window.',
+      'The sample is 51,932 analysed 1 Hz samples from 56,254 raw samples; 4 values above 80 breaths/min were dropped, 2 inside the analysis windows.',
+    ],
+    discussion: [
+      'The rise is expected physiology, but its size varies more than twofold across participants; the chart cannot separate fitness from measurement noise or effort.',
+      'Recovery was not uniform: 10 of 12 stayed above rest and one did not fall below exercise, so a stopwatch recovery window is not a fixed measurement.',
+      'With one self-selected session per participant and no power or speed, the chart describes this group and does not test a training effect.',
+    ],
+    conclusion:
+      'Breathing rate rose in every one of the 12 cycling sessions and usually remained above resting level in the first minutes of recovery; the data are a small descriptive sample, not a test of fitness.',
+  },
 };
 
 export interface BranchNote {

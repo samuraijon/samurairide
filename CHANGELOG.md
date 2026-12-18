@@ -1,3 +1,22 @@
+## rev 90 — 2026-12-18
+
+**The last executable study is charted: breathing rate across a cycling session.**
+
+H4 is built as CH-088 (`/charts/respiratory-rate/`) from Sport DB 2.0 (`SRC-052`, `DS-029`),
+ingested through `scripts/sportdb_respiratory.py` to `DT-112` (12 cycling sessions, one per
+participant; 51,932 analysed 1 Hz samples from 56,254 raw). Median breathing rate was 16.25
+breaths/min at rest, 34.05 during exercise and 18.65 in recovery. All 12 rose in exercise (median
+rise 18.25, median ratio 2.29); 10 of 12 stayed above their resting median in recovery and one
+(S5) stayed above exercise. The table is descriptive: a small sample, stopwatch phase bounds
+trimmed by 60 s at each end, 4 impossible values dropped, no imputation, no age or sex.
+
+The catalogue is 42 studies = 27 executed + 0 executable + 15 written dispositions. The site has
+88 charts (28 study charts + 60 outside), 88 thumbnail cards (79 statistics + 9 no-preview states)
+and 88 results records. PLAN rev 47, the Riders branch, study page, thumbnail manifest, generated
+audit and figure outputs, and records are updated.
+
+Build 9,954 pages; gate PASS, 0 warnings.
+
 ## rev 89 — 2026-12-18
 
 **Chart thumbnails now show a real statistic or say they have no preview.**

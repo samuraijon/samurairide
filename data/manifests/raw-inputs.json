@@ -1,6 +1,6 @@
 {
   "note": "Raw inputs recorded by the derived-table recipes. Rebuild with `make fetch`.",
-  "count": 215,
+  "count": 220,
   "inputs": [
     {
       "path": "2026-EuroVelo-Route-development-status-report.pdf",
@@ -415,7 +415,8 @@
     {
       "path": "data/derived/cyclingdata-stages.csv",
       "datasets": [
-        "DT-091"
+        "DT-091",
+        "DT-111"
       ],
       "url": "",
       "sha256": "d3dc721e8753e36bf1825b0a6d350db71eaa045a36f59f5502ba8f2d0b5c480e",
@@ -553,7 +554,7 @@
         "DT-090",
         "DT-091"
       ],
-      "url": "",
+      "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test",
       "sha256": "536f8a05c514bd7d9bfb8e2504bf2d36ec46b126acae3c8f781df3ac9a855893",
       "bytes": 27912,
       "status": "present"
@@ -578,6 +579,16 @@
       "url": "",
       "sha256": "1c15ce50f7c9b9b00a9ad5fc352b148aff3c36755c7c8f0535f8e31740b1f641",
       "bytes": 335,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/grand-tour-stage-length.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "06337479bba5f56fc10788dd4ff2ed2ad04f65e417e35abcfd4380d085910dc4",
+      "bytes": 630,
       "status": "present"
     },
     {
@@ -1308,6 +1319,16 @@
       "status": "present"
     },
     {
+      "path": "data/derived/sportdb-respiratory.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "1074808e9fd2e15915e644872203a53335f66e3e7669bbffd086dc5da3b2b1c7",
+      "bytes": 908,
+      "status": "present"
+    },
+    {
       "path": "data/derived/sportive-events.csv",
       "datasets": [
         "DT-030",
@@ -1425,6 +1446,16 @@
       "url": "",
       "sha256": "7e21799a9e4bc1fb05b052c7245d37178afa1c58c96d5b104ad1368cd3477ae1",
       "bytes": 588,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/uci-road-dnf.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "fc2b456a00c415adba29a1ca9326d315839976020d2d5722a2e38f141c2e714f",
+      "bytes": 1021246,
       "status": "present"
     },
     {
@@ -1798,7 +1829,7 @@
         "DT-090",
         "DT-095"
       ],
-      "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/data/timeseries_exceptions/exceptions.parquet",
+      "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/timeseries_exceptions",
       "sha256": "703404def2c3676f60255508915ef0ebf56f350f6b81583816605e602da96b1f",
       "bytes": 3683410,
       "status": "present"
@@ -2024,6 +2055,16 @@
       "status": "present"
     },
     {
+      "path": "data/raw/sportdb/SportDB2.zip",
+      "datasets": [
+        "DT-112"
+      ],
+      "url": "",
+      "sha256": "b12b8a2a94dd9f0c6bba89cdb9fdf9211f4cf0923ab09a319b6bf5be384c6b36",
+      "bytes": 177842716,
+      "status": "present"
+    },
+    {
       "path": "data/raw/stats19",
       "datasets": [
         "DT-094"
@@ -2190,6 +2231,16 @@
       ]
     },
     {
+      "path": "data/raw/uci/api/placements_2024_2026.csv.gz",
+      "datasets": [
+        "DT-110"
+      ],
+      "url": "",
+      "sha256": "74cf033a9d4cb40378fd5983d1f32812bae512dd0872949890beedee2e733a64",
+      "bytes": 34342331,
+      "status": "present"
+    },
+    {
       "path": "data/raw/uci/results_2021_10_08.csv",
       "datasets": [
         "DT-007",
@@ -2301,8 +2352,8 @@
         "DT-093"
       ],
       "url": "",
-      "sha256": "f81ab8ebd52eb86f0cec5684f523873d849b2e0200fa89abc9b8442c3039b60d",
-      "bytes": 127339,
+      "sha256": "5b1c4e85fc542f498ada8037307ada72d0c0e86b9de95bfd157a250561a1eecd",
+      "bytes": 132397,
       "status": "present"
     },
     {
