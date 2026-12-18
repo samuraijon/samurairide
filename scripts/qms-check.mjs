@@ -342,6 +342,10 @@ if (exists(cataloguePath)) {
     if (total !== 42) fail('R15', `catalogue rows total ${total}, not 42`);
     // Every disposition must name a source with a URL and say what it would have measured.
     // A bare "blocked" note is the state this catalogue exists to remove.
+    for (const row of executable.rows) {
+      const cells = row.line.split('|').map((s) => s.trim());
+      if (cells.length < 5 || !cells[2] || !cells[3]) fail('R15', `executable study "${row.first}" is not complete`);
+    }
     for (const row of disposition ? disposition.rows : []) {
       if (!/https?:\/\//.test(row.line)) fail('R15', `disposition "${row.first}" names no source URL`);
       const cells = row.line.split('|').map((s) => s.trim());
@@ -480,6 +484,12 @@ if (exists(cataloguePath)) {
       .filter((l) => /^\|/.test(l))
       .map((l) => l.split('|').map((s) => s.trim()))
       .filter((c) => c[1] && !/^Study$/i.test(c[1]) && !/^:?-{2,}$/.test(c[1])).length;
+    const execStudyBlock = text.split(/^## Executable from data already held[^\n]*$/m)[1]?.split(/^## /m)[0] ?? '';
+    const executableCount = execStudyBlock
+      .split(/\r?\n/)
+      .filter((l) => /^\|/.test(l))
+      .map((l) => l.split('|').map((s) => s.trim()))
+      .filter((c) => c[1] && !/^Study$/i.test(c[1]) && !/^:?-{2,}$/.test(c[1])).length;
 
     const num = (label) => {
       const m = rec.match(new RegExp(`\\| ${label} \\| \\*\\*(\\d+)\\*\\* \\|`));
@@ -490,6 +500,7 @@ if (exists(cataloguePath)) {
       'Charts that serve a charted study': studyCharts.size,
       'Charts outside the 42-study catalogue': outside.length,
       'Studies charted': mapping.length,
+      'Studies executable from data already held': executableCount,
       'Studies with a written disposition': dispositionCount,
       'Charts executed': states.executed || 0,
       'Charts written-only': states.written || 0,
@@ -499,6 +510,21 @@ if (exists(cataloguePath)) {
       const got = num(label);
       if (got === null) fail('R18', `reconciliation row "${label}" is missing`);
       else if (got !== want) fail('R18', `reconciliation says ${label} = ${got}, the files say ${want}`);
+    }
+
+    const sumBegin = '<!-- CATALOGUE-SUMMARY:BEGIN -->';
+    const sumEnd = '<!-- CATALOGUE-SUMMARY:END -->';
+    if (!text.includes(sumBegin) || !text.includes(sumEnd)) {
+      fail('R18', 'catalogue-status.md has no summary block');
+    } else {
+      const summary = text.split(sumBegin)[1].split(sumEnd)[0].replace(/^\s*>\s?/gm, '').trim();
+      const studiesTotal = mapping.length + executableCount + dispositionCount;
+      const expected =
+        `**Current state:** **${mapping.length} executed**, **${executableCount} executable from data already held**, ` +
+        `**${dispositionCount} written dispositions**. ${studiesTotal} studies = ${mapping.length} charted + ${executableCount} executable + ` +
+        `${dispositionCount} with a written disposition. ${charts.length} charts = ${states.executed || 0} executed + ` +
+        `${states.written || 0} written-only + ${states.excluded || 0} excluded; ${charts.length} = ${studyCharts.size} study charts + ${outside.length} outside the catalogue.`;
+      if (summary !== expected) fail('R18', 'catalogue summary block does not match the files');
     }
     if (studyCharts.size + outside.length !== charts.length) {
       fail('R18', 'study charts and outside charts do not partition the chart count');
@@ -533,7 +559,7 @@ if (exists(cataloguePath)) {
     }
     note(
       `R18 reconciliation ${charts.length} charts = ${studyCharts.size} study charts + ${outside.length} outside; ` +
-        `${mapping.length} studies charted, ${dispositionCount} dispositions; states ${states.executed || 0}/${states.written || 0}/${states.excluded || 0}`,
+        `${mapping.length} studies charted, ${executableCount} executable, ${dispositionCount} dispositions; states ${states.executed || 0}/${states.written || 0}/${states.excluded || 0}`,
     );
   }
 }

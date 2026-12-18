@@ -1,7 +1,23 @@
 ---
+import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import { summary } from '../../lib/tour';
+import { branches } from '../../lib/branches';
+import { parseCsv } from '../../lib/csv';
 import ChartThumb from '../../components/ChartThumb.astro';
+import chartsRaw from '../../../data/charts.csv?raw';
+
+const chartCount = parseCsv(chartsRaw).length;
+const catalogue = fs.readFileSync('docs/analysis/catalogue-status.md', 'utf8');
+const headingCount = (re: RegExp, label: string) => {
+  const m = catalogue.match(re);
+  if (!m) throw new Error(`catalogue heading missing: ${label}`);
+  return Number(m[1]);
+};
+const nCharted = headingCount(/^## Executed \((\d+)\)$/m, 'Executed');
+const nExecutable = headingCount(/^## Executable from data already held \((\d+)\)$/m, 'Executable from data already held');
+const nDisposition = headingCount(/^## Disposition[^\n]*\((\d+)\)$/m, 'Disposition');
+const nStudies = nCharted + nExecutable + nDisposition;
 ---
 
 <Base
@@ -10,7 +26,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">All eight branches · 87 charts</p>
+      <p class="eyebrow">All {branches.length} branches · {chartCount} charts</p>
       <h1>The charts, and the ones we cannot draw yet.</h1>
       <p class="lede">
         Every chart the held data supports end to end: a licensed source, a documented inclusion
@@ -53,7 +69,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/team-budgets/">
-          <ChartThumb slug="team-budgets" />
+          <ChartThumb slug="team-budgets" column="turnover_eur" />
           <span class="num">CH-074</span>
           <h3>A team's filed accounts</h3>
           <p>
@@ -67,7 +83,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/race-embedding/">
-          <ChartThumb slug="race-embedding" />
+          <ChartThumb slug="race-embedding" column="pc1" />
           <span class="num">CH-073</span>
           <h3>A race's shape is only half a fingerprint</h3>
           <p>
@@ -81,7 +97,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/profile-taxonomy/">
-          <ChartThumb slug="profile-taxonomy" />
+          <ChartThumb slug="profile-taxonomy" column="distance_km" />
           <span class="num">CH-072</span>
           <h3>Race routes fall into five shape families</h3>
           <p>
@@ -95,7 +111,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/soup/">
-          <ChartThumb slug="soup" />
+          <ChartThumb slug="soup" column="rho" />
           <span class="num">CH-071</span>
           <h3>The Soup: what moves with what</h3>
           <p>
@@ -109,7 +125,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/reverse-survival/">
-          <ChartThumb slug="reverse-survival" />
+          <ChartThumb slug="reverse-survival" column="t" />
           <span class="num">CH-070</span>
           <h3>The window barely bends the career curve</h3>
           <p>
@@ -123,7 +139,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/monument-nations/">
-          <ChartThumb slug="monument-nations" />
+          <ChartThumb slug="monument-nations" column="decade" />
           <span class="num">CH-069</span>
           <h3>Who takes the monument top-ten places</h3>
           <p>
@@ -137,7 +153,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/prize-per-km/">
-          <ChartThumb slug="prize-per-km" />
+          <ChartThumb slug="prize-per-km" column="total_eur" />
           <span class="num">CH-068</span>
           <h3>What a kilometre of grand tour pays</h3>
           <p>
@@ -151,7 +167,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/riders-per-million/">
-          <ChartThumb slug="riders-per-million" />
+          <ChartThumb slug="riders-per-million" column="population" />
           <span class="num">CH-058</span>
           <h3>How many road riders each country has</h3>
           <p>
@@ -193,7 +209,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/bike-trade/">
-          <ChartThumb slug="bike-trade" />
+          <ChartThumb slug="bike-trade" column="exports_usd" />
           <span class="num">CH-059</span>
           <h3>Does Europe make its own bikes?</h3>
           <p>
@@ -235,7 +251,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/bike-imports/">
-          <ChartThumb slug="bike-imports" />
+          <ChartThumb slug="bike-imports" column="population" />
           <span class="num">CH-060</span>
           <h3>How much bicycle arrives per person</h3>
           <p>
@@ -249,7 +265,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/femmes-prizes/">
-          <ChartThumb slug="femmes-prizes" />
+          <ChartThumb slug="femmes-prizes" column="rank" />
           <span class="num">CH-065</span>
           <h3>Where the women's Tour prize money goes</h3>
           <p>
@@ -263,7 +279,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/women-share/">
-          <ChartThumb slug="women-share" />
+          <ChartThumb slug="women-share" column="men_eur" />
           <span class="num">CH-066</span>
           <h3>What the women’s races pay</h3>
           <p>
@@ -278,7 +294,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/women-series/">
-          <ChartThumb slug="women-series" />
+          <ChartThumb slug="women-series" column="women_eur" />
           <span class="num">CH-067</span>
           <h3>Did the women’s prize share change?</h3>
           <p>
@@ -292,7 +308,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/prize-series/">
-          <ChartThumb slug="prize-series" />
+          <ChartThumb slug="prize-series" column="total_eur" />
           <span class="num">CH-064</span>
           <h3>Have grand tour prizes grown?</h3>
           <p>
@@ -306,7 +322,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/grand-tour-prizes/">
-          <ChartThumb slug="grand-tour-prizes" />
+          <ChartThumb slug="grand-tour-prizes" column="core_eur" />
           <span class="num">CH-063</span>
           <h3>What each grand tour pays</h3>
           <p>
@@ -320,7 +336,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/tour-prizes/">
-          <ChartThumb slug="tour-prizes" />
+          <ChartThumb slug="tour-prizes" column="rank" />
           <span class="num">CH-062</span>
           <h3>Where the Tour's prize money goes</h3>
           <p>
@@ -334,7 +350,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/bike-share/">
-          <ChartThumb slug="bike-share" />
+          <ChartThumb slug="bike-share" column="launched" />
           <span class="num">CH-061</span>
           <h3>When did bike-share boom?</h3>
           <p>
@@ -348,7 +364,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/casualty-hour/">
-          <ChartThumb slug="casualty-hour" />
+          <ChartThumb slug="casualty-hour" column="bucket" />
           <span class="num">CH-049</span>
           <h3>The hour a cyclist is hurt</h3>
           <p>
@@ -362,7 +378,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/casualty-month/">
-          <ChartThumb slug="casualty-month" />
+          <ChartThumb slug="casualty-month" column="bucket" />
           <span class="num">CH-050</span>
           <h3>The month a cyclist is hurt</h3>
           <p>
@@ -376,7 +392,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/casualty-rural/">
-          <ChartThumb slug="casualty-rural" />
+          <ChartThumb slug="casualty-rural" column="fatal" />
           <span class="num">CH-051</span>
           <h3>Rural roads hold most of the deaths</h3>
           <p>
@@ -390,7 +406,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/race-wins/">
-          <ChartThumb slug="race-wins" />
+          <ChartThumb slug="race-wins" column="ranked_riders" />
           <span class="num">CH-052</span>
           <h3>How many ranked riders win a race</h3>
           <p>
@@ -404,7 +420,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/peloton-age/">
-          <ChartThumb slug="peloton-age" />
+          <ChartThumb slug="peloton-age" column="ranked_rows" />
           <span class="num">CH-053</span>
           <h3>Is the peloton getting older?</h3>
           <p>
@@ -418,7 +434,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/early-win/">
-          <ChartThumb slug="early-win" />
+          <ChartThumb slug="early-win" column="riders" />
           <span class="num">CH-054</span>
           <h3>Does an early win predict a long career?</h3>
           <p>
@@ -432,7 +448,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/wins-by-nation/">
-          <ChartThumb slug="wins-by-nation" />
+          <ChartThumb slug="wins-by-nation" column="rank" />
           <span class="num">CH-055</span>
           <h3>Which country wins the most road races</h3>
           <p>
@@ -446,7 +462,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/race-days/">
-          <ChartThumb slug="race-days" />
+          <ChartThumb slug="race-days" column="one_day" />
           <span class="num">CH-056</span>
           <h3>How many race editions a season holds</h3>
           <p>
@@ -460,7 +476,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/kit-supplier-country/">
-          <ChartThumb slug="kit-supplier-country" />
+          <ChartThumb slug="kit-supplier-country" column="suppliers" />
           <span class="num">CH-057</span>
           <h3>Where the peloton gets its kit</h3>
           <p>
@@ -488,7 +504,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/price-gap/">
-          <ChartThumb slug="price-gap" />
+          <ChartThumb slug="price-gap" column="cells" />
           <span class="num">CH-048</span>
           <h3>What a feature adds to a bike price</h3>
           <p>
@@ -502,7 +518,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/price-index/">
-          <ChartThumb slug="price-index" />
+          <ChartThumb slug="price-index" column="matched_groups" />
           <span class="num">CH-046</span>
           <h3>What one model costs over time</h3>
           <p>
@@ -516,7 +532,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/ebike-share/">
-          <ChartThumb slug="ebike-share" />
+          <ChartThumb slug="ebike-share" column="models" />
           <span class="num">CH-047</span>
           <h3>The rise of the e-bike</h3>
           <p>
@@ -530,7 +546,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/bike-geometry/">
-          <ChartThumb slug="bike-geometry" />
+          <ChartThumb slug="bike-geometry" column="reach_bin_mm" />
           <span class="num">CH-042</span>
           <h3>Every bike in the catalogue, drawn by its shape</h3>
           <p>
@@ -544,7 +560,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/groupset-price/">
-          <ChartThumb slug="groupset-price" />
+          <ChartThumb slug="groupset-price" column="models" />
           <span class="num">CH-043</span>
           <h3>What a groupset costs</h3>
           <p>
@@ -558,7 +574,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/bike-weight/">
-          <ChartThumb slug="bike-weight" />
+          <ChartThumb slug="bike-weight" column="price_low_usd" />
           <span class="num">CH-044</span>
           <h3>What a bike weighs against its price</h3>
           <p>
@@ -572,7 +588,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/bike-change/">
-          <ChartThumb slug="bike-change" />
+          <ChartThumb slug="bike-change" column="models" />
           <span class="num">CH-045</span>
           <h3>How the modern bike changed</h3>
           <p>
@@ -614,7 +630,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/speed/">
-          <ChartThumb slug="speed" />
+          <ChartThumb slug="speed" column="distance_km" />
           <span class="num">CH-001</span>
           <h3>Winning speed, and route length</h3>
           <p>Speed is distance over time. The race has been getting shorter.</p>
@@ -624,7 +640,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
           </div>
         </a>
         <a class="card" href="/charts/age/">
-          <ChartThumb slug="age" />
+          <ChartThumb slug="age" column="distance_km" />
           <span class="num">CH-002</span>
           <h3>Age of the winner</h3>
           <p>Nineteen to thirty-six, with a median that has barely moved.</p>
@@ -634,7 +650,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
           </div>
         </a>
         <a class="card" href="/charts/winners/">
-          <ChartThumb slug="winners" />
+          <ChartThumb slug="winners" column="distance_km" />
           <span class="num">CH-003</span>
           <h3>Winning span</h3>
           <p>First title to last, for the riders who won more than once.</p>
@@ -645,7 +661,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/bike-fit/">
-          <ChartThumb slug="bike-fit" />
+          <ChartThumb slug="bike-fit" column="reach_bin_mm" />
           <span class="num">CH-026</span>
           <h3>Stack and reach by category</h3>
           <p>
@@ -659,7 +675,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/tyre-width/">
-          <ChartThumb slug="tyre-width" />
+          <ChartThumb slug="tyre-width" column="models" />
           <span class="num">CH-027</span>
           <h3>Widest factory tyre by model year</h3>
           <p>
@@ -673,7 +689,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/rider-power/">
-          <ChartThumb slug="rider-power" />
+          <ChartThumb slug="rider-power" column="duration_s" />
           <span class="num">CH-032</span>
           <h3>How much power can a rider hold?</h3>
           <p>
@@ -687,7 +703,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/bike-industry/">
-          <ChartThumb slug="bike-industry" />
+          <ChartThumb slug="bike-industry" column="turnover_meur" />
           <span class="num">CH-033</span>
           <h3>Where Europe’s bicycles are made</h3>
           <p>
@@ -701,7 +717,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/pageviews/">
-          <ChartThumb slug="pageviews" />
+          <ChartThumb slug="pageviews" column="views" />
           <span class="num">CH-031</span>
           <h3>What cycling pages people read</h3>
           <p>
@@ -715,7 +731,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/bike-prices/">
-          <ChartThumb slug="bike-prices" />
+          <ChartThumb slug="bike-prices" column="models" />
           <span class="num">CH-030</span>
           <h3>What does a bike cost?</h3>
           <p>
@@ -729,7 +745,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/cycling-harm/">
-          <ChartThumb slug="cycling-harm" />
+          <ChartThumb slug="cycling-harm" column="killed" />
           <span class="num">CH-029</span>
           <h3>Reported casualties per billion miles</h3>
           <p>
@@ -743,7 +759,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/cycle-casualties/">
-          <ChartThumb slug="cycle-casualties" />
+          <ChartThumb slug="cycle-casualties" column="fatal" />
           <span class="num">CH-034</span>
           <h3>Who gets hurt on a bicycle?</h3>
           <p>
@@ -757,7 +773,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/cycle-collisions/">
-          <ChartThumb slug="cycle-collisions" />
+          <ChartThumb slug="cycle-collisions" column="fatal" />
           <span class="num">CH-035</span>
           <h3>What hits a cyclist?</h3>
           <p>
@@ -771,7 +787,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/route-reuse/">
-          <ChartThumb slug="route-reuse" />
+          <ChartThumb slug="route-reuse" column="season_from" />
           <span class="num">CH-036</span>
           <h3>Does a race reuse its route?</h3>
           <p>
@@ -785,7 +801,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/cycle-speed/">
-          <ChartThumb slug="cycle-speed" />
+          <ChartThumb slug="cycle-speed" column="speed_limit_mph" />
           <span class="num">CH-037</span>
           <h3>Does the speed limit change the injury?</h3>
           <p>
@@ -799,7 +815,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/cycle-junction-vehicle/">
-          <ChartThumb slug="cycle-junction-vehicle" />
+          <ChartThumb slug="cycle-junction-vehicle" column="junction_code" />
           <span class="num">CH-041</span>
           <h3>What hits a cyclist at each junction</h3>
           <p>
@@ -813,7 +829,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/word-history/">
-          <ChartThumb slug="word-history" />
+          <ChartThumb slug="word-history" column="per_million" />
           <span class="num">CH-040</span>
           <h3>When English switched to bike</h3>
           <p>
@@ -827,7 +843,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/cycle-junction/">
-          <ChartThumb slug="cycle-junction" />
+          <ChartThumb slug="cycle-junction" column="junction_code" />
           <span class="num">CH-039</span>
           <h3>Where cyclists are hurt</h3>
           <p>
@@ -841,7 +857,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/race-weather/">
-          <ChartThumb slug="race-weather" />
+          <ChartThumb slug="race-weather" column="month" />
           <span class="num">CH-038</span>
           <h3>Rain, wind and the winning speed</h3>
           <p>
@@ -856,7 +872,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/eurovelo-status/">
-          <ChartThumb slug="eurovelo-status" />
+          <ChartThumb slug="eurovelo-status" column="route" />
           <span class="num">CH-028</span>
           <h3>How much of each EuroVelo route is built?</h3>
           <p>
@@ -870,7 +886,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/eurovelo/">
-          <ChartThumb slug="eurovelo" />
+          <ChartThumb slug="eurovelo" column="relations" />
           <span class="num">CH-021</span>
           <h3>Where the EuroVelo routes run</h3>
           <p>
@@ -885,7 +901,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/eurovelo-climb/">
-          <ChartThumb slug="eurovelo-climb" />
+          <ChartThumb slug="eurovelo-climb" column="km" />
           <span class="num">CH-024</span>
           <h3>How much does each EuroVelo route climb?</h3>
           <p>
@@ -899,7 +915,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/sportive-fields/">
-          <ChartThumb slug="sportive-fields" />
+          <ChartThumb slug="sportive-fields" column="km" />
           <span class="num">CH-022</span>
           <h3>How big is a gran fondo field?</h3>
           <p>
@@ -955,7 +971,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/wiki-corpus/">
-          <ChartThumb slug="wiki-corpus" />
+          <ChartThumb slug="wiki-corpus" column="depth" />
           <span class="num">CH-023</span>
           <h3>What is the Wikipedia cycling corpus made of?</h3>
           <p>
@@ -969,7 +985,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/team-sponsors/">
-          <ChartThumb slug="team-sponsors" />
+          <ChartThumb slug="team-sponsors" column="start_year" />
           <span class="num">CH-019</span>
           <h3>Do teams carry more sponsors than before?</h3>
           <p>
@@ -983,7 +999,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/sponsor-churn/">
-          <ChartThumb slug="sponsor-churn" />
+          <ChartThumb slug="sponsor-churn" column="start_year" />
           <span class="num">CH-020</span>
           <h3>How often do sponsors join and leave?</h3>
           <p>
@@ -997,7 +1013,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/kit-atlas/">
-          <ChartThumb slug="kit-atlas" />
+          <ChartThumb slug="kit-atlas" column="share" />
           <span class="num">CH-025</span>
           <h3>The kit atlas</h3>
           <p>
@@ -1011,7 +1027,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/kit-deals/">
-          <ChartThumb slug="kit-deals" />
+          <ChartThumb slug="kit-deals" column="years_running" />
           <span class="num">CH-004</span>
           <h3>How long does a kit deal last?</h3>
           <p>
@@ -1025,7 +1041,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/kit-colours/">
-          <ChartThumb slug="kit-colours" />
+          <ChartThumb slug="kit-colours" column="season" />
           <span class="num">CH-005</span>
           <h3>Colour of the peloton</h3>
           <p>
@@ -1039,7 +1055,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/speed-era/">
-          <ChartThumb slug="speed-era" />
+          <ChartThumb slug="speed-era" column="speed_kmh" />
           <span class="num">CH-006</span>
           <h3>The plateau, and what came after</h3>
           <p>
@@ -1053,7 +1069,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/rider-survival/">
-          <ChartThumb slug="rider-survival" />
+          <ChartThumb slug="rider-survival" column="first_year" />
           <span class="num">CH-008</span>
           <h3>How long does a road career last?</h3>
           <p>
@@ -1068,7 +1084,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/route-profiles/">
-          <ChartThumb slug="route-profiles" />
+          <ChartThumb slug="route-profiles" column="distance_km" />
           <span class="num">CH-009</span>
           <h3>How much does a race route climb?</h3>
           <p>
@@ -1083,7 +1099,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/route-steepest/">
-          <ChartThumb slug="route-steepest" />
+          <ChartThumb slug="route-steepest" column="distance_km" />
           <span class="num">CH-011</span>
           <h3>What is the steepest kilometre on a race route?</h3>
           <p>
@@ -1111,7 +1127,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/course-speed/">
-          <ChartThumb slug="course-speed" />
+          <ChartThumb slug="course-speed" column="distance_km" />
           <span class="num">CH-010</span>
           <h3>Does a longer race mean a slower winner?</h3>
           <p>
@@ -1125,7 +1141,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/home-wins/">
-          <ChartThumb slug="home-wins" />
+          <ChartThumb slug="home-wins" column="race_years" />
           <span class="num">CH-007</span>
           <h3>Do locals win local races?</h3>
           <p>
@@ -1139,7 +1155,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/brand-origins/">
-          <ChartThumb slug="brand-origins" />
+          <ChartThumb slug="brand-origins" column="price_rows" />
           <span class="num">CH-012</span>
           <h3>Where kit brands come from</h3>
           <p>
@@ -1153,7 +1169,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/brand-age/">
-          <ChartThumb slug="brand-age" />
+          <ChartThumb slug="brand-age" column="price_rows" />
           <span class="num">CH-013</span>
           <h3>How old kit brands are</h3>
           <p>
@@ -1167,7 +1183,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/brand-ownership/">
-          <ChartThumb slug="brand-ownership" />
+          <ChartThumb slug="brand-ownership" column="price_rows" />
           <span class="num">CH-014</span>
           <h3>Who owns kit brands</h3>
           <p>
@@ -1181,7 +1197,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/grand-tours/">
-          <ChartThumb slug="grand-tours" />
+          <ChartThumb slug="grand-tours" column="distance_km" />
           <span class="num">CH-015</span>
           <h3>Three grand tours, three winning speeds</h3>
           <p>
@@ -1195,7 +1211,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/gradient-speed/">
-          <ChartThumb slug="gradient-speed" />
+          <ChartThumb slug="gradient-speed" column="distance_km" />
           <span class="num">CH-017</span>
           <h3>What does gradient do to winning speed?</h3>
           <p>
@@ -1209,7 +1225,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/race-gradient/">
-          <ChartThumb slug="race-gradient" />
+          <ChartThumb slug="race-gradient" column="distance_km" />
           <span class="num">CH-018</span>
           <h3>One race, one gradient, one speed</h3>
           <p>
@@ -1223,7 +1239,7 @@ import ChartThumb from '../../components/ChartThumb.astro';
         </a>
 
         <a class="card" href="/charts/decade-speed/">
-          <ChartThumb slug="decade-speed" />
+          <ChartThumb slug="decade-speed" column="decade" />
           <span class="num">CH-016</span>
           <h3>Three grand tours, three decades of speed</h3>
           <p>
@@ -1258,17 +1274,18 @@ import ChartThumb from '../../components/ChartThumb.astro';
           <span class="num">No chart</span>
           <h3>Time-trial pacing</h3>
           <p>
-            Needs second-by-second power for identified time trials. The held power shard keeps
-            five peak values per rider and no activity files.
+            Needs second-by-second power for identified time trials. The held GoldenCheetah tables
+            are summaries and raw JSON; the per-second timeseries table is not held (LIM-016).
           </p>
         </div>
       </div>
       <p class="lede" style="margin-top:28px;font-size:15px">
         These two are the shape of the gap, not the whole of it: the analysis catalogue carries
-        42 studies, <b>26 executed</b>, <b>0 executable from data already held</b> and <b>16 written
-        dispositions</b>, each naming what it would have measured, the sources and years searched and
-        why they failed. The rest of the gap is gridded by branch — who holds data, who holds only a
-        gap — on <a href="/branches/">the eight branches</a>.
+        {nStudies} studies, <b>{nCharted} executed</b>, <b>{nExecutable} executable from data already
+        held</b> and <b>{nDisposition} written dispositions</b>. The disposition rows name what each
+        study would have measured, the sources and years searched and why each failed; the executable
+        row names the held data and the work still to do. The rest of the gap is gridded by branch —
+        who holds data, who holds only a gap — on <a href="/branches/">the {branches.length} branches</a>.
       </p>
     </div>
   </section>

@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 44 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
+> **QMS-DOC-001** · rev 45 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -8,14 +8,16 @@
 
 *Master plan. Supersedes `PLAN-GRAPHS.md` (v2, kept for the audit trail). v3 existed only in chat and was never committed; its branch merge and topic map are folded in below.*
 
-> **Plan status: complete (2026-12-18).** Every repo-actionable phase is done. Deployment runs on
+> **Plan status: complete for this pass (2026-12-18).** All phases are done; the catalogue names
+> one executable study, H4, whose held Sport DB 2.0 data awaits ingest. Deployment runs on
 > GitHub Pages: the `pages` workflow builds, gates and publishes `dist/` at
 > <https://samuraijon.github.io/samurairide/>. Ads stay off, because GitHub's terms keep ad revenue
 > off Pages. Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah
 > activities, raw_json and timeseries_exceptions tables are held, cyclingdata is held as published
 > stage facts, and UCI road results 2024–2026 are held from the official Competition API. The site
-> is finished: B4 DNF hazard is charted as CH-086 and grand-tour stage length as CH-087; the
-> catalogue stands at 26 executed and 16 written dispositions. The
+> is finished: B4 DNF hazard is charted as CH-086 and grand-tour stage length as CH-087. The
+> catalogue stands at 26 executed, 1 executable from data already held (H4, Sport DB 2.0 held)
+> and 15 written dispositions. The
 > 46.95 GB timeseries table (LIM-016), the off-GitHub raw-data mirror (LIM-010) and pre-2010
 > placements (LIM-017) are the open data limits. All other owner/external limits are in
 > [`qms/records/limitations.csv`](qms/records/limitations.csv).
@@ -24,6 +26,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 45 | 2026-12-18 | Review closeout: H4 moved to executable from held data (26 executed, 1 executable, 15 dispositions); catalogue summary and counts generated; ChartThumb requires a verified column on every card; shared CSV/quantile helper; stale counts removed | The review found stale held-data text and hand-typed counts; the site and catalogue now derive them from the files | CR-038 |
 | 44 | 2026-12-18 | B4 DNF hazard built as CH-086 (DT-110, UCI Competition API 2024–2026); grand-tour stage length built as CH-087 (DT-111, cyclingdata); stale copy fixed; catalogue 26 executed and 16 dispositions; 85 → 87 charts | The owner asked to finish the site: the chart the site named as unbuilt was built from the acquired API and the stage facts were charted | CR-037 |
 | 43 | 2026-12-18 | Owner decisions applied: cyclingdata re-acquired (MIT, published stage facts; SRC-053, DS-030, DT-108); UCI road results 2024–2026 acquired from the official Competition API (SRC-054, DS-031, DT-109); raw-data mirror not GitHub; LIM-017 re-scoped to pre-2010 placements | The owner approved the UCI per-event parser project, asked to take cyclingdata again as published facts, and declined GitHub as the mirror destination | CR-036 |
 | 42 | 2026-12-18 | Data acquisition closed: tw-cycling-data and LeTourDataSet held and verified; GoldenCheetah activities, raw_json and timeseries_exceptions held; MMASH 1.0.0 and Sport DB 2.0 held; candidate queue resolved (2 acquired, 2 rejected, 2 blocked); LIM-016 and LIM-017 added | The owner asked to finish the data-acquisition part of the plan; the candidate queue and the open PLAN §25 sources were worked to a decision | CR-035 |
@@ -404,7 +407,7 @@ Before a chart is approved, its record states: exact source and stable ID; permi
 | **4. Crossovers** | Cards 1–10 in the stated order | Each card has join key, n, caveat, falsifier | done for executed studies; remaining cards deferred |
 | **4a. The Soup** | Pre-registered all-pairs rank screen (§16) | Dictionary frozen before the run; FDR and permutation null reported; nulls published | done |
 | **5. Maps & tools** | Stage explorer (all stages filterable), calculators | Aspect preserved N–S and E–W; known-number checks pass | done |
-| **6. Evidence** | 100 study pages distributed across branches | Citations resolve; no raw tables | done as executed: 26 studies charted, 16 dispositions; 100-page target retired |
+| **6. Evidence** | 100 study pages distributed across branches | Citations resolve; no raw tables | done as executed: 26 studies charted, 1 executable, 15 dispositions; 100-page target retired |
 | **7. Models** | CP/W′, GAM/Cox, GBM — only where n is sufficient | Baseline beaten or not shipped | deferred — owner (LIM-007–LIM-009) |
 | **Q0. QMS foundation** | Manual, policy, scope, process map, document control, ID scheme, register schema | `qms-check` runs and passes rules 1–4, 6 | done |
 | **Q1. Controls** | Risk register, objectives, NC/CR logs, release gate | First audit recorded | done |
@@ -571,7 +574,7 @@ The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/in
 
 ## 23. Analysis catalogue — 42 studies
 
-> **Count corrected in rev 18.** This section said 43 and its tables name 42 (41 in the branch rows plus aero-per-euro in the prose). The per-study state and prerequisite are in [`docs/analysis/catalogue-status.md`](docs/analysis/catalogue-status.md): 26 executed, 0 executable from held data, and 16 written dispositions naming the sources, years and URLs searched. Those three counts are read from the table's own rows by `qms-check` rule 15, which now also refuses any row still described as blocked.
+> **Count corrected in rev 18.** This section said 43 and its tables name 42 (41 in the branch rows plus aero-per-euro in the prose). The per-study state and prerequisite are in [`docs/analysis/catalogue-status.md`](docs/analysis/catalogue-status.md): 26 executed, 1 executable from held data (H4, with Sport DB 2.0 held), and 15 written dispositions naming the sources, years and URLs searched. The counts are generated from the rows and read by `qms-check` rules 15 and 18, which also refuse any row still described as blocked.
 
 ✅ supportable from a licensed source · 🔁 needs acquisition · ⛔ blocked, published as blocked
 
@@ -721,7 +724,7 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 <!-- FIGURES:JSON {"charts": 87, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 303, "kit_palette_rows": 2417, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 53, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
-Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is 87 charts, and every one of the 42 catalogued studies is either charted (26) or carries a written disposition (16)**. The plan has been describing intent; this table describes assets.
+Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is 87 charts, and every one of the 42 catalogued studies is charted (26), executable from held data (1) or carries a written disposition (15)**. The plan has been describing intent; this table describes assets.
 
 | Branch | Held | Missing |
 |---|---|---|
@@ -766,7 +769,7 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-006** | Course geometry starts 2017; nothing before. | Not closable by licence — documented in `docs/data/ugent-corpus.md`. | accepted limit |
 | **GR-007** | Placements before 2010 not held. | UCI 2010–2020 set fetched, hashed, registered. | **closed 2026-12-08** — `DS-006` sha256 `9c2e62ff…`, 3,335,389 placements / 9,749 race-years; placements now 2010–2023 |
 | **GR-008** | No predictive model. | Model trained on held data with a stated error and a null baseline. | **closed 2026-12-08** — home-win logistic model: train 2010–17, test 2018–20, Brier 0.2004 vs 0.2116 null (5.3% better), AUC 0.625; card in `docs/analysis/home-wins.md` |
-| **GR-009** | 8 of 42 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | **closed for this pass** — 26 executed (A1, A2, A3 via CH-010, A4 via CH-016, A5 via CH-015, B1, B2, B3 via CH-070, B4 via CH-086, C1 via CH-009, C2 via CH-072, C3 via CH-073, C4, C5 via CH-011, D1 via CH-071, E1 via CH-064, E2 via CH-066/067, E3, E4 via CH-074, F1 via CH-044, F2, F3, G3, H1, I1, A6 via CH-069); **0 executable from held data**; **16 written dispositions**, each naming what the row would measure, the sources and years searched with URLs and why each failed, in `docs/analysis/catalogue-status.md`; the three counts checked by rule 15, which fails any row still called blocked |
+| **GR-009** | 8 of 42 catalogued studies executed. | For a named study: a chart record in `data/charts.csv`, a formula, a source ID, an n, and a route that builds. | **closed for this pass** — 26 executed (A1, A2, A3 via CH-010, A4 via CH-016, A5 via CH-015, B1, B2, B3 via CH-070, B4 via CH-086, C1 via CH-009, C2 via CH-072, C3 via CH-073, C4, C5 via CH-011, D1 via CH-071, E1 via CH-064, E2 via CH-066/067, E3, E4 via CH-074, F1 via CH-044, F2, F3, G3, H1, I1, A6 via CH-069); **1 executable from held data** (H4, Sport DB 2.0 held); **15 written dispositions**, each naming what the row would measure, the sources and years searched with URLs and why each failed, in `docs/analysis/catalogue-status.md`; the counts checked by rules 15 and 18, which fail any row still called blocked |
 | **GR-010** | Colour spans without a source key are editorial, and nothing enforces how they are drawn. | Chart grammar forbids solid fill without a source key; check enforces it. | **closed 2026-12-07** — §11 rule + `qms-check` R11 |
 | **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | **closed 2026-12-07** — `team_id` on 5 tables, registry of 72 teams |
 | **GR-012** | No automation for the kit crawl; each pass was manual and partial. | One unattended run of the three Commons categories completes with zero unrecorded skips and writes a manifest row per file. | **closed 2026-12-12, fully automated** — `scripts/kit_fast_crawl.py` writes a decision row for every candidate to `DT-098` (497 rows: kept, refused and skipped, each with a reason). `.github/workflows/kit-crawl.yml` runs monthly, on dispatch and when the crawler changes. When the crawl changes a manifest, the job refreshes the register, meta, plan figures and notes, then commits the CSVs and records directly to `handbook/main`; a run with no real diff creates no commit. Run **48994591641** ([run URL](https://github.com/samuraijon/samurairide/actions/runs/48994591641)) completed **success** with every step green, and produced commit **`7ac50afbf98d8c5534661d039caa2e5aa0c09b21`** on `handbook/main` (21 new images, 168 new palette rows, 21 new decisions). Evidence: `verification/github-runs.txt` |
@@ -782,7 +785,7 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 
 **Ordering rule.** GR-017 and GR-018 are the standing items: they recur every month, they are cheap, and skipping them is how a current site becomes an archive. GR-004 and GR-005 come first: they convert 22 held tables into visible output and are the only gaps whose closure is purely local. GR-011 comes second because every subsequent join depends on it. GR-007 needs the network and can wait behind them.
 
-**After rev 85 the local backlog is closed, and the remote is no longer the blocker.** `GR-002`, `GR-012` and `GR-020` have artefacts and gate rules; `GR-012` is fully automated and its dispatch run landed its own commit. `GR-013` has its automated audit and an exact human-only blocker. `GR-017` has a push-triggered run and a workflow; the monthly cron is scheduled, and the first fire is recorded when GitHub runs it. What remains is the owner's: a raw-data mirror (`GR-014`), plus `GR-006`/`GR-015`, which are decided limits rather than unfinished work. `GR-009` is closed for this pass: 26 studies charted and 16 written dispositions, with no executable study left on held data.
+**After rev 85 the local backlog is closed, and the remote is no longer the blocker.** `GR-002`, `GR-012` and `GR-020` have artefacts and gate rules; `GR-012` is fully automated and its dispatch run landed its own commit. `GR-013` has its automated audit and an exact human-only blocker. `GR-017` has a push-triggered run and a workflow; the monthly cron is scheduled, and the first fire is recorded when GitHub runs it. What remains is the owner's: a raw-data mirror (`GR-014`), plus `GR-006`/`GR-015`, which are decided limits rather than unfinished work. `GR-009` is closed for this pass: 26 studies charted, 1 executable from held data and 15 written dispositions.
 
 ---
 

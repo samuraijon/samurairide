@@ -2,7 +2,7 @@
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
 **Last updated:** 18 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** complete. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed (2026-12-18): the candidate queue is resolved and the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held; open data limits are LIM-010 (mirror), LIM-016 (GoldenCheetah timeseries) and LIM-017 (pre-2010 placements). Site finish pass (2026-12-18): 87 charts, 42 studies = 26 executed + 16 written dispositions.
+**Plan status:** complete. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed (2026-12-18): the candidate queue is resolved and the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held; open data limits are LIM-010 (mirror), LIM-016 (GoldenCheetah timeseries) and LIM-017 (pre-2010 placements). Site finish pass and review closeout (2026-12-18): 87 charts, 42 studies = 26 executed + 1 executable from held data + 15 written dispositions.
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -123,8 +123,9 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 |---|---|---|
 | B4 DNF hazard chart | done | `CH-086`, `/charts/dnf-hazard/`, `DT-110`, `SRC-054`; 4,941 UCI individual road-race result lists 2024–2026, 521,122 starters, 76,340 non-finishers |
 | Grand-tour stage-length chart | done | `CH-087`, `/charts/grand-tour-stage-length/`, `DT-111` from `DT-108` (`SRC-053`); 5,417 road stages 1903–2024 |
-| Catalogue | done | 42 studies = 26 executed + 16 written dispositions; counts read from the tables by R15, R17 and R18 |
-| Stale copy | done | `/about-the-data/` "What is missing", branch gaps, `/charts/` cards and the catalogue H2–H4 disposition text refreshed to the held tables; old 85-chart counts in `PREREG.md` and the audit checklist updated |
+| Catalogue | done | H4 moved to executable from held data (Sport DB 2.0 held); 42 studies = 26 executed + 1 executable + 15 written dispositions; summary, register and reconciliation generated from the rows and read by R15, R17 and R18 |
+| Stale copy | done | `/about-the-data/`, branch gaps, `/charts/` cards and the catalogue prose refreshed to the held tables; hand-typed chart counts removed from `PREREG.md`, the audit checklist and `/method/`; `/charts/` reads counts from the files at build time |
+| Review closeout | done | `ChartThumb` requires an explicit verified column on all 87 cards; CH-086 and CH-087 share `src/lib/csv.ts`; TT-pacing card text matches the held GoldenCheetah tables |
 
 ## Phase 6 — writing and credibility
 

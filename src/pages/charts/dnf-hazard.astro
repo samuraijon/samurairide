@@ -3,27 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ChartFrame from '../../components/ChartFrame.astro';
 import RelatedCharts from '../../components/RelatedCharts.astro';
 import raw from '../../../data/derived/uci-road-dnf.csv?raw';
-
-function parseCsv(text: string): Record<string, string>[] {
-  const rows: string[][] = [];
-  let field = '';
-  let row: string[] = [];
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (quoted) {
-      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
-      else if (ch === '"') quoted = false;
-      else field += ch;
-    } else if (ch === '"') quoted = true;
-    else if (ch === ',') { row.push(field); field = ''; }
-    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
-    else field += ch;
-  }
-  if (field.length || row.length) { row.push(field); rows.push(row); }
-  const head = rows.shift() ?? [];
-  return rows.filter((r) => r.length === head.length && r[0] !== '').map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
-}
+import { parseCsv, quantile } from '../../lib/csv';
 
 const all = parseCsv(raw).map((r) => ({
   season: Number(r.season),
@@ -45,13 +25,6 @@ const all = parseCsv(raw).map((r) => ({
 const oneDay = all.filter((r) => r.type === 'one-day');
 const stages = all.filter((r) => r.type === 'stage');
 const total = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
-const quantile = (xs: number[], p: number) => {
-  const s = [...xs].sort((a, b) => a - b);
-  const pos = (s.length - 1) * p;
-  const lo = Math.floor(pos);
-  const hi = Math.ceil(pos);
-  return lo === hi ? s[lo] : s[lo] + (s[hi] - s[lo]) * (pos - lo);
-};
 const pooled = (rows: typeof all) => {
   const starters = total(rows.map((r) => r.starters));
   const non = total(rows.map((r) => r.nonFinishers));

@@ -34,10 +34,12 @@ def main() -> None:
 
     text = DOC.read_text(encoding="utf-8")
     m_exec = re.search(r"^## Executed \((\d+)\)$", text, re.M)
+    m_wait = re.search(r"^## Executable from data already held \((\d+)\)$", text, re.M)
     m_disp = re.search(r"^## Disposition[^\n]*\((\d+)\)$", text, re.M)
     n_exec = int(m_exec.group(1)) if m_exec else 0
+    n_wait = int(m_wait.group(1)) if m_wait else 0
     n_disp = int(m_disp.group(1)) if m_disp else 0
-    n_studies = n_exec + n_disp
+    n_studies = n_exec + n_wait + n_disp
 
     lines = [
         BEGIN,
@@ -66,9 +68,9 @@ def main() -> None:
     lines += [
         "",
         f"**Arithmetic.** {len(rows)} charts = {len(rows)} executed + 0 written-only + 0 excluded. "
-        f"The {n_studies}-study catalogue above is the other view: {n_exec} studies are charted and "
-        f"{n_disp} carry a written disposition, so {n_studies} = {n_exec} + {n_disp}. "
-        "No chart and no study is pending or blocked.",
+        f"The {n_studies}-study catalogue above is the other view: {n_exec} studies are charted, "
+        f"{n_wait} executable from held data and {n_disp} carry a written disposition, so "
+        f"{n_studies} = {n_exec} + {n_wait} + {n_disp}. No chart is pending or blocked.",
         END,
     ]
     block = "\n".join(lines)

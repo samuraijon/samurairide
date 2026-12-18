@@ -1,3 +1,20 @@
+## rev 88 — 2026-12-18
+
+**The review findings are closed; the catalogue now counts what is actually held.**
+
+H4 respiratory rate moves from Disposition to Executable from data already held: Sport DB 2.0
+(`SRC-052`, `DS-029`) is held under CC BY 4.0 and awaits ingest. The catalogue is 42 studies =
+26 executed + 1 executable + 15 written dispositions. Its summary block is generated and checked
+by gate rule 18, and `/charts/` reads the chart and study counts from the files at build time.
+
+`ChartThumb` now requires an explicit column for every card and fails the build if the column is
+missing or has no numeric range. All 87 cards pass a verified column: CH-086 uses `non_finish_pct`
+and CH-087 uses `median_km`. The two new chart pages share `src/lib/csv.ts` and carry no dead
+imports. Stale held-data text and hand-typed chart counts are removed from the catalogue prose,
+`/charts/`, `PREREG.md`, the audit checklist and `/method/`.
+
+Build 9,953 pages; gate PASS, 0 warnings.
+
 ## rev 87 — 2026-12-18
 
 **The site is finished: the chart it named as unbuilt is built.**

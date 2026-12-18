@@ -1,12 +1,12 @@
-"""Write the reconciliation block into docs/analysis/catalogue-status.md.
+"""Write the catalogue summary and reconciliation blocks into docs/analysis/catalogue-status.md.
 
 The catalogue has two units and they can be quoted as if they were one: the
-42 studies (charted plus written dispositions) and the published charts. This
-block states the arithmetic explicitly and is generated from the files, so the
-numbers cannot be typed by hand:
+42 studies (charted, executable and written dispositions) and the published
+charts. These blocks state the arithmetic explicitly and are generated from the
+files, so the numbers cannot be typed by hand:
 
   charts = charts that serve a charted study + charts outside the catalogue
-  studies = charted studies + written dispositions
+  studies = charted studies + executable studies + written dispositions
   charts = executed + written-only + excluded
 
 qms-check rule 18 recomputes every figure and fails on any difference.
@@ -20,6 +20,8 @@ CHARTS = ROOT / "data" / "charts.csv"
 DOC = ROOT / "docs" / "analysis" / "catalogue-status.md"
 BEGIN = "<!-- RECONCILIATION:BEGIN -->"
 END = "<!-- RECONCILIATION:END -->"
+SUM_BEGIN = "<!-- CATALOGUE-SUMMARY:BEGIN -->"
+SUM_END = "<!-- CATALOGUE-SUMMARY:END -->"
 
 
 def table_rows(block: str) -> list[str]:
@@ -34,17 +36,25 @@ def table_rows(block: str) -> list[str]:
     return rows
 
 
+def replace_block(text: str, begin: str, end: str, block: str) -> str:
+    if begin not in text or end not in text:
+        raise SystemExit(f"catalogue-status.md is missing {begin} / {end}")
+    head, rest = text.split(begin, 1)
+    _, tail = rest.split(end, 1)
+    return head + block + tail
+
+
 def main() -> None:
     charts = list(csv.DictReader(open(CHARTS, newline="", encoding="utf-8")))
     text = DOC.read_text(encoding="utf-8")
 
     m_exec = re.search(r"^## Executed \(\d+\)\n(.*?)(?=^## )", text, re.S | re.M)
+    m_wait = re.search(r"^## Executable from data already held \(\d+\)\n(.*?)(?=^## )", text, re.S | re.M)
     m_disp = re.search(r"^## Disposition[^\n]*\n(.*?)(?=^## )", text, re.S | re.M)
-    if not m_exec or not m_disp:
-        raise SystemExit("catalogue-status.md is missing the Executed or Disposition section")
-    executed = m_exec.group(1)
+    if not m_exec or not m_wait or not m_disp:
+        raise SystemExit("catalogue-status.md is missing the Executed, Executable or Disposition section")
     studies = []
-    for line in executed.splitlines():
+    for line in m_exec.group(1).splitlines():
         if not line.startswith("|") or "CH-" not in line:
             continue
         cells = [c.strip() for c in line.split("|")]
@@ -53,8 +63,9 @@ def main() -> None:
         if not ids:
             raise SystemExit(f"study {study} names no chart")
         studies.append((study, ids))
+    n_executable = len(table_rows(m_wait.group(1)))
     n_disp = len(table_rows(m_disp.group(1)))
-    n_studies = len(studies) + n_disp
+    n_studies = len(studies) + n_executable + n_disp
 
     study_charts = {i for _, ids in studies for i in ids}
     outside = [c["id"] for c in charts if c["id"] not in study_charts]
@@ -77,6 +88,15 @@ def main() -> None:
     if executed_n + written_n + excluded_n != len(charts):
         raise SystemExit("chart states do not sum to the chart count")
 
+    summary = "\n".join([
+        SUM_BEGIN,
+        f"> **Current state:** **{len(studies)} executed**, **{n_executable} executable from data already held**, "
+        f"**{n_disp} written dispositions**. {n_studies} studies = {len(studies)} charted + {n_executable} executable "
+        f"+ {n_disp} with a written disposition. {len(charts)} charts = {executed_n} executed + {written_n} written-only "
+        f"+ {excluded_n} excluded; {len(charts)} = {len(study_charts)} study charts + {len(outside)} outside the catalogue.",
+        "> " + SUM_END,
+    ])
+
     lines = [
         BEGIN,
         f"## Reconciliation — charts, studies and states ({len(charts)})",
@@ -93,6 +113,7 @@ def main() -> None:
         f"| Charts that serve a charted study | **{len(study_charts)}** | the `Chart` column of `## Executed` |",
         f"| Charts outside the {n_studies}-study catalogue | **{len(outside)}** | `data/charts.csv` minus the row above |",
         f"| Studies charted | **{len(studies)}** | `## Executed` |",
+        f"| Studies executable from data already held | **{n_executable}** | `## Executable from data already held` |",
         f"| Studies with a written disposition | **{n_disp}** | `## Disposition` |",
         f"| Charts executed | **{executed_n}** | `## Chart register` |",
         f"| Charts written-only | **{written_n}** | `## Chart register` |",
@@ -101,8 +122,9 @@ def main() -> None:
         f"**Charts.** {len(charts)} = {len(study_charts)} that serve a charted study + {len(outside)} outside the "
         f"{n_studies}-study catalogue. The two sets do not overlap: a chart is counted once, in the set that names it.",
         "",
-        f"**Studies.** {n_studies} = {len(studies)} charted + {n_disp} with a written disposition. Every charted study names at "
-        "least one registered chart; every disposition names its sources and why no chart exists.",
+        f"**Studies.** {n_studies} = {len(studies)} charted + {n_executable} executable + {n_disp} with a written disposition. "
+        "Every charted study names at least one registered chart; every executable study names held data and the work "
+        "still to do; every disposition names its sources and why no chart exists.",
         "",
         f"**States.** {len(charts)} charts = {executed_n} executed + {written_n} written-only + {excluded_n} excluded. "
         "No chart is pending and no chart is blocked.",
@@ -123,22 +145,19 @@ def main() -> None:
         "",
         "**Why an earlier report looked contradictory.** It once quoted a study count beside a chart count.",
         "The study count counts studies, not charts. Today the honest sentence is:",
-        f"{len(studies)} of {n_studies} studies are charted, those {len(studies)} studies use {len(study_charts)} charts, "
-        f"and {len(outside)} further charts sit outside the study catalogue, for {len(charts)} charts in total, every one executed.",
+        f"{len(studies)} of {n_studies} studies are charted, {n_executable} is executable from data already held, "
+        f"and {n_disp} carry a written disposition; the charted studies use {len(study_charts)} charts, "
+        f"{len(outside)} further charts sit outside the study catalogue, and all {len(charts)} charts are executed.",
         END,
     ]
     new_block = "\n".join(lines)
 
-    if BEGIN in text and END in text:
-        head, rest = text.split(BEGIN, 1)
-        _, tail = rest.split(END, 1)
-        text = head + new_block + tail
-    else:
-        text = text.rstrip() + "\n\n" + new_block + "\n"
+    text = replace_block(text, SUM_BEGIN, SUM_END, summary)
+    text = replace_block(text, BEGIN, END, new_block)
     DOC.write_text(text, encoding="utf-8")
     print(
         f"reconciliation: {len(charts)} charts = {len(study_charts)} study charts + {len(outside)} outside; "
-        f"{len(studies)} studies charted, {n_disp} dispositions; states {executed_n}/{written_n}/{excluded_n}"
+        f"{len(studies)} studies charted, {n_executable} executable, {n_disp} dispositions; states {executed_n}/{written_n}/{excluded_n}"
     )
 
 
