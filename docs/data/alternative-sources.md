@@ -74,7 +74,7 @@ exact and 7 at Jaccard 0.6. The full coverage is not a reason to guess the rest.
 
 | Repository | Licence | Verdict |
 |---|---|---|
-| TTigger/tw-cycling-data | none stated | Refused: no licence means no reuse right |
+| TTigger/tw-cycling-data | CC BY 4.0 (DATASET.md, DATASET.en.md, docs/API.md, CITATION.cff, datapackage.json; no LICENSE file) | Accepted 2026-12-18: release dataset-v2026.11.06 downloaded and verified; SRC-050, DS-026 |
 | r-huijts/firstcycling-mcp, lewis-mcgillion/procyclingstats-mcp-server | MIT / Unlicense code | Refused: the code is free, the data is FirstCycling's or PCS's |
 | albertodominguezmx1/gma-cycling-dataset | Apache-2.0 | Code and pipeline, no race table to chart |
 | Zenodo, Figshare searches | mixed | No cycling results or prize dataset found |

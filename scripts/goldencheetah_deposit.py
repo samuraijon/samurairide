@@ -6,11 +6,12 @@ Source: GoldenCheetah/opendata-test, CC0. The repository publishes 191 files:
 an exceptions table, a README and gitattributes. Every large file carries an
 LFS sha256 in the API, which is the checksum this inventory records.
 
-The full deposit is about 50 GB of compressed shards (the plan's 107 GB figure
-is the uncompressed activity set). It does not fit in this 27 GB workspace, and
-only the activities table is used by this project. The two small files are
-downloaded and hashed; the rest are recorded by name, size and LFS hash. The
-full download remains a written blocker with the exact endpoint.
+The full deposit is about 52 GB of compressed shards (the plan's 107 GB figure
+is the uncompressed activity set). The README, athletes, activities (2.47 GB),
+raw_json (2.77 GB) and timeseries_exceptions tables are held and hash-checked;
+the 92-file timeseries table (46.95 GB) does not fit in this 27 GB workspace and
+is recorded by name, size and LFS hash. The full download remains a written
+blocker with the exact endpoint.
 
 Outputs
   data/raw/goldencheetah/README.md
@@ -72,14 +73,22 @@ def main() -> int:
     rows = []
     for x in files:
         path = x["path"]
-        local = RAW / path.split("/")[-1] if path in ("README.md", "data/athletes/athletes.parquet") else None
+        if path == "README.md":
+            local = RAW / "README.md"
+        elif path == "data/athletes/athletes.parquet":
+            local = RAW / "athletes.parquet"
+        elif path.startswith("data/"):
+            local = RAW / path[len("data/"):]
+        else:
+            local = RAW / path
         lfs = (x.get("lfs") or {}).get("oid", "")
+        held = local.exists() and local.stat().st_size == int(x["size"])
         rows.append({
             "path": path,
             "kind": path.split("/")[1] if "/" in path else "root",
             "bytes": x["size"],
-            "sha256": lfs or (sha256(local) if local and local.exists() else ""),
-            "held": "yes" if local and local.exists() else "no",
+            "sha256": lfs or (sha256(local) if local.exists() else ""),
+            "held": "yes" if held else "no",
             "note": "LFS sha256 from the Hub API" if lfs else "computed from the held file",
         })
     rows.sort(key=lambda r: r["path"])
@@ -98,17 +107,23 @@ def main() -> int:
             {"id": "DS-022", "path": "data/raw/goldencheetah/README.md", "url": RESOLVE + "README.md"},
             {"id": "DS-022", "path": "data/raw/goldencheetah/athletes.parquet",
              "url": RESOLVE + "data/athletes/athletes.parquet"},
+            {"id": "DS-027", "path": "data/raw/goldencheetah/activities",
+             "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/activities"},
+            {"id": "DS-027", "path": "data/raw/goldencheetah/raw_json",
+             "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/raw_json"},
+            {"id": "DS-027", "path": "data/raw/goldencheetah/timeseries_exceptions/exceptions.parquet",
+             "url": RESOLVE + "data/timeseries_exceptions/exceptions.parquet"},
         ],
         "output_sha256": digest,
         "rows": len(rows),
-        "generated": "2026-12-11",
+        "generated": "2026-12-18",
         "licence": "CC0 1.0",
         "rules": [
             "one row per file in the Hub manifest",
             "the LFS oid is the sha256 of the file content",
-            "only the README and the athletes table are downloaded; the shards are recorded, not held",
+            "the README, athletes, activities, raw_json and timeseries_exceptions tables are held; the 92-file timeseries table is recorded, not held",
             f"the manifest covers {len(files)} files and {total:,} bytes",
-            "the full download is blocked by workspace size, not by the licence",
+            "the timeseries download is blocked by workspace size, not by the licence",
         ],
     }, indent=1) + "\n", encoding="utf-8")
 

@@ -20,7 +20,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path("/tmp/gc-activities.parquet")
+SRC = ROOT / "data" / "raw" / "goldencheetah" / "activities" / "part-00000.parquet"
 OUT = ROOT / "data" / "derived" / "rider-power.csv"
 URL = "https://huggingface.co/datasets/GoldenCheetah/opendata-test"
 

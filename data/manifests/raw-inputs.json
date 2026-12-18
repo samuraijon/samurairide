@@ -1,6 +1,6 @@
 {
   "note": "Raw inputs recorded by the derived-table recipes. Rebuild with `make fetch`.",
-  "count": 59,
+  "count": 202,
   "inputs": [
     {
       "path": "2026-EuroVelo-Route-development-status-report.pdf",
@@ -33,16 +33,6 @@
       "status": "missing"
     },
     {
-      "path": "GoldenCheetah OpenData activities parquet shard 0000",
-      "datasets": [
-        "DT-040"
-      ],
-      "url": "",
-      "sha256": null,
-      "bytes": null,
-      "status": "missing"
-    },
-    {
       "path": "NBB Consult annual-accounts CSV exports, enterprise 0478242662",
       "datasets": [
         "DT-085"
@@ -50,8 +40,7 @@
       "url": "https://consult.cbso.nbb.be/consult-enterprise/0478242662",
       "sha256": null,
       "bytes": null,
-      "status": "missing",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "missing"
     },
     {
       "path": "Wikimedia REST pageviews API, 3 articles",
@@ -64,6 +53,207 @@
       "status": "missing"
     },
     {
+      "path": "data/derived/bike-change.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "7e404fd2fcb48aece17bbdda76cac349ec5f4ff9d5336de6b05efedb62fc8bd1",
+      "bytes": 2390,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-ebike.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "ec846b35f2fd59c49f959eaecb118574dedea4e727e892061c7b8277fd9433da",
+      "bytes": 5096,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-fit.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "5acc07d38ee0c9b93ee0d462caf9b767199f45b6a51e505f7c23726d5309e64e",
+      "bytes": 6533,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-geometry-all.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "0b54e06a755e84ecda7e1b853dc15651ca96237106b07615d1e2b543224ad09a",
+      "bytes": 15487,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-groupset-price.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "82e22ef317ca565157ba09067f24c8dfb08580f88a8031648cf6a2f1d40db664",
+      "bytes": 3065,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-imports.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "80caddeb5a07c4856b56c5a6b8da91497ad836e29c8662569b790f43c52511e5",
+      "bytes": 1821,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-industry.csv",
+      "datasets": [
+        "DT-091",
+        "DT-100"
+      ],
+      "url": "",
+      "sha256": "0670bf7f6afcdf603f17d5c5849cecd8d9d14cc46117d355f966a5810bd4c141",
+      "bytes": 5388,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-price-gap.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "fec70992bbc4b42885ae6445ba2465f1fbee8e01bc1a8d922d91e6df59948731",
+      "bytes": 430,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-price-index.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "cc680e8df7431771b6400eac696b9460451c798213875649bcd69a37748d3c3a",
+      "bytes": 368,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-prices.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "15a5fe0044e54967b5aca3e2a0bf4bcaf33a0028868b02410591ae6c6d9e5935",
+      "bytes": 5061,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-share-launches.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "85193a0e56edf898a07a38295a8383da067a4548a189fccff2f781d12236ad16",
+      "bytes": 869,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-trade.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "68d480c39531c1d4939904c14bd32382c66026180f73a1281204bd5d1e7a7fe7",
+      "bytes": 2518,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-tyres.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "bb9ce34f9d04a604be69d8ae07647643ba629f2fbb0fa64ebfafbb4c74f8545a",
+      "bytes": 8066,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/bike-weight-price.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "e8d40d7627de7e333923c5d122c16df4ebd1b21bae7f76795642195115ff7c64",
+      "bytes": 2934,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/brand-founding-review.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "3fa18f35ac822a58bcc57082e8dcaa48b9a95e8573cd7d4e7a94d65d84946975",
+      "bytes": 45354,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/brand-founding.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "7cd0d6a6a0d197c6e4d518f90de56715e85391af0e4916060cbdb5d5ad3b67ba",
+      "bytes": 2507,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/brand-profiles.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "15cdedabdf391e9bdb044eefe38612028a74dd72e463176e2feb7d2c082ff95c",
+      "bytes": 19993,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/career-reverse.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "fcf09dd395a7f16f2b7465dbc709d4625f3d2160df5602a4b71482d716b95e94",
+      "bytes": 893,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/colour-share.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "a02013c8b11b380d870520486903ac2e27fa4816659fb0a68aa9906e62d418ef",
+      "bytes": 5853,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/colour-teams.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "6852ddef64d55de77b9fcae45f287e6ceffb85884febaa70aff02ab312748ec9",
+      "bytes": 16721,
+      "status": "present"
+    },
+    {
       "path": "data/derived/corpus.csv",
       "datasets": [
         "DT-014",
@@ -72,7 +262,9 @@
         "DT-064",
         "DT-082",
         "DT-083",
-        "DT-084"
+        "DT-084",
+        "DT-089",
+        "DT-091"
       ],
       "url": "",
       "sha256": "1d5b61f2ca1a28b41f3d6bc23bfa189440fdede37cb010423dfff62dea4d9d11",
@@ -82,7 +274,8 @@
     {
       "path": "data/derived/course-speed.csv",
       "datasets": [
-        "DT-027"
+        "DT-027",
+        "DT-091"
       ],
       "url": "",
       "sha256": "bf6a2440bdae0950503f00e4c7a84d491fa9ac89bb4d60b4c09b5d2ebb0a5cd3",
@@ -90,9 +283,140 @@
       "status": "present"
     },
     {
+      "path": "data/derived/cycling-casualties.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "1047ed6f7b35392f8df45d43fc50a376b3aecbb57807dd5a8c7d2fa42635be2f",
+      "bytes": 313,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/cycling-harm.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "360812fa10dc33054af9dbafa82e563e189a62068f59fa27da3577e8ee506723",
+      "bytes": 5653,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/cycling-hour.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "c12c6aa5e3cba8d778dbbb7505fab59edf083231e1a28e230c30baa188948d28",
+      "bytes": 820,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/cycling-junction-vehicle.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "c3233b4c13c7b9b005c4e6922cb862a121b35e97e8f9a30303d5b8f6c935657f",
+      "bytes": 4332,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/cycling-junction.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "3c12e5707ca4c741cb9b9f9890c5e8f241e4aadae7fafb5540467917ce201b68",
+      "bytes": 619,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/cycling-month.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "9eada60326cb902404c9149d96562b77fdffe730374ee261ce2fb75f532bbf3c",
+      "bytes": 562,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/cycling-other-vehicle.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "e7fc57cc42c6cbc1ad5fd193a629fa89bc882fefa5ba0c8b99ff60655a5736d6",
+      "bytes": 285,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/cycling-rural.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "553225634fa4cc1ebc942fc056af453140d946d5b72a5dd79b29f45731e22faf",
+      "bytes": 175,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/cycling-speed-limit.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "c316e7e517677fa6e46ea3509310931365b0f41a384776ceb2d6390907c4f634",
+      "bytes": 183,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/deal-survival.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "0e3e22ebad5c582611b72b14e54430c467bc1fc5480b2f22c41281e9500147d1",
+      "bytes": 525,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/decade-speed.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "f6d3a6174cd7cdc743d52b6172d505a14100692c7200a6e550ed664a98145f23",
+      "bytes": 2145,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/early-win.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "9cec0b30913d807b23601fdd6b5a99f4b874968ed0041463a16d83d0714db13b",
+      "bytes": 286,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/ecocounter-daily.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "8cf1850ab414bfe1ee6fa8631dad174b342cdcd9d2c5389740411306979cd909",
+      "bytes": 100033,
+      "status": "present"
+    },
+    {
       "path": "data/derived/edition-dates.csv",
       "datasets": [
-        "DT-046"
+        "DT-046",
+        "DT-091"
       ],
       "url": "",
       "sha256": "cce8a9688bbf37f3d0d270ce53d308985bea37e56e87b3b279daeffe392bd2fd",
@@ -102,7 +426,8 @@
     {
       "path": "data/derived/eurovelo-routes.csv",
       "datasets": [
-        "DT-033"
+        "DT-033",
+        "DT-091"
       ],
       "url": "",
       "sha256": "a2ea1f976447ac6fbc5ce35ca27d9680249a533a817baa0b7bfce1da4ef9ab33",
@@ -110,9 +435,30 @@
       "status": "present"
     },
     {
+      "path": "data/derived/eurovelo-status.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "3a462d834be3e959037896a3a6e647a1a384ecf3b588f3c1572f8d97be298eed",
+      "bytes": 2976,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/eurovelo-terrain.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "2cc2466878e1f4274b5f6bfebc90715127a63d05f084f29c803ff86df56c4210",
+      "bytes": 723,
+      "status": "present"
+    },
+    {
       "path": "data/derived/femmes-prizes.csv",
       "datasets": [
-        "DT-074"
+        "DT-074",
+        "DT-091"
       ],
       "url": "",
       "sha256": "f448a95fbf9a3013fd88b9998f145d1ad637be5f8ff585d4a3abf06ed76de1b5",
@@ -120,10 +466,19 @@
       "status": "present"
     },
     {
-      "path": "data/derived/giro-women-prizes.csv",
+      "path": "data/derived/gbfs-snapshot.csv",
       "datasets": [
-        "DT-074",
-        "DT-077"
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "f95d2c8eed4f75831dc284667277bb12dc6b09f7c030a7e40463d26402b3603d",
+      "bytes": 821,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/giro-women-prizes-2024.csv",
+      "datasets": [
+        "DT-091"
       ],
       "url": "",
       "sha256": "9f2ea466c9e5785610c02f5bcb93be0183a37424b5bc44746a07415910d4e91c",
@@ -131,9 +486,33 @@
       "status": "present"
     },
     {
+      "path": "data/derived/giro-women-prizes.csv",
+      "datasets": [
+        "DT-074",
+        "DT-077",
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "9f2ea466c9e5785610c02f5bcb93be0183a37424b5bc44746a07415910d4e91c",
+      "bytes": 734,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/goldencheetah-deposit.csv",
+      "datasets": [
+        "DT-090",
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "536f8a05c514bd7d9bfb8e2504bf2d36ec46b126acae3c8f781df3ac9a855893",
+      "bytes": 27912,
+      "status": "present"
+    },
+    {
       "path": "data/derived/gradient-speed.csv",
       "datasets": [
-        "DT-082"
+        "DT-082",
+        "DT-091"
       ],
       "url": "",
       "sha256": "3215f242e45b50dfdcaaf9034b984f8e45712f5811cbaa4e289e450cbad5fb8a",
@@ -143,7 +522,8 @@
     {
       "path": "data/derived/grand-tour-prizes.csv",
       "datasets": [
-        "DT-074"
+        "DT-074",
+        "DT-091"
       ],
       "url": "",
       "sha256": "1c15ce50f7c9b9b00a9ad5fc352b148aff3c36755c7c8f0535f8e31740b1f641",
@@ -154,7 +534,8 @@
       "path": "data/derived/grand-tours.csv",
       "datasets": [
         "DT-025",
-        "DT-078"
+        "DT-078",
+        "DT-091"
       ],
       "url": "",
       "sha256": "fe230cad90d24e98063135358e4df13cd45f9b107f646fd0b7145b6182840986",
@@ -162,11 +543,52 @@
       "status": "present"
     },
     {
+      "path": "data/derived/home-wins-by-class.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "c34b25af8d586133c87673e394e1564c2d81e0ec01a9a3b73d8b15dafc587446",
+      "bytes": 1923,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/image-credits.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "2ef3b5acd3a147c237a66d9672f2fb98e8fcdefd94a4d7ce64df78ece0ca6f6f",
+      "bytes": 2562,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-atlas.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "4b43536000b41d96b6c8298722b25cae76062c67f5de5a3b1eba1f1ac672cfa6",
+      "bytes": 62162,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-brand-sets.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "c235a45337eabf2109986608561823a0d5c83229f61e92415c2ba3b012f4053c",
+      "bytes": 255,
+      "status": "present"
+    },
+    {
       "path": "data/derived/kit-brands.csv",
       "datasets": [
         "DT-022",
         "DT-045",
-        "DT-065"
+        "DT-065",
+        "DT-091"
       ],
       "url": "",
       "sha256": "da07d3d49b0c157ce55a34ceede0ab1abfb6a895c040dc368bf04f31cfc1be48",
@@ -174,9 +596,130 @@
       "status": "present"
     },
     {
+      "path": "data/derived/kit-census-raw.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "aa62142887620d0473834608498a2fad33e4f0fa407c5791f241eb4d3c707762",
+      "bytes": 90333,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-colour-families.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "25c788f37b164dfc69ae11ee55aee01d0f7e2f1c13f05a783a5e3113dcb8194e",
+      "bytes": 186,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-colours-national.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "c623031fef6d1b0b6cf24a1e028c92186f99b67a6442b41924a4a1b8e3b332dc",
+      "bytes": 18320,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-colours.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "26cbfc6852dff6d019a88e417e9572c81320285067285abae1dace4fbc417664",
+      "bytes": 18925,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-crawl-log.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "b31eaf2daed27fecea66cdd5b4889ed79b1cb6c91c361e8c81de10cc4a7bc84f",
+      "bytes": 69068,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-deals.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "59c3433a3eeae0f05411f61f85f54894a2092c4e3f12cd9b9eb7b7dd8280a215",
+      "bytes": 5395,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-discipline-legend.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "b3cee05a7be75cadaf89704749eb2f4b0a6a66d303562bb8eff4ecf47f413102",
+      "bytes": 97,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-images.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "454c560be1754883fb54ab1b395d16befb22b9819b1a92cce617c0e710b25d79",
+      "bytes": 86150,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-index-manifest-2.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "d8017891b5596ad98003e04160fb0d299dc5d0debfa4c22a877a62f9bc5a1813",
+      "bytes": 1344,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-index-manifest.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "7f79efd18b82276ba46487e6a53688e567cc3b12f00f8003ff5545aa59ae666e",
+      "bytes": 906,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-listed.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "eed687f57c96e9b760646b147f7d4fe40ac0b08609ee3da1f9361359a12d152c",
+      "bytes": 361,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-milestones.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "e0efe22a36d37fc651252b966310ad0cd6793326d1a2a965101c44ff98d0411e",
+      "bytes": 1687,
+      "status": "present"
+    },
+    {
       "path": "data/derived/kit-national-deals.csv",
       "datasets": [
-        "DT-065"
+        "DT-065",
+        "DT-091"
       ],
       "url": "",
       "sha256": "8625397f3a4691f5306d8b0e57eaef573bdb9fd186cd31624093aa402dae4ef9",
@@ -186,7 +729,8 @@
     {
       "path": "data/derived/kit-owners.csv",
       "datasets": [
-        "DT-022"
+        "DT-022",
+        "DT-091"
       ],
       "url": "",
       "sha256": "c5bd59cbe672d8534b80f336af77adb82fc7e926abbd408a7b12e10515ce9f5f",
@@ -194,9 +738,30 @@
       "status": "present"
     },
     {
+      "path": "data/derived/kit-palettes.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "e7acc937b980c4b746c8c1c16ae518b8f438e05088dec1cfd3191dab1600fe78",
+      "bytes": 168329,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-price-pairs.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "923382ca841135045887b5e1d2f474242232b4c5296390b2d6fbb767a1bd7a67",
+      "bytes": 531,
+      "status": "present"
+    },
+    {
       "path": "data/derived/kit-prices.csv",
       "datasets": [
-        "DT-022"
+        "DT-022",
+        "DT-091"
       ],
       "url": "",
       "sha256": "30f92416c5066c3202beed6af94d2d4373f9d4549aa98ef87ee783a030efc618",
@@ -204,9 +769,70 @@
       "status": "present"
     },
     {
+      "path": "data/derived/kit-profile-facets.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "df9c7ef5f872786fec6ae2b2ad21aa89577affb3a016c6e41bb3a5ea5602532b",
+      "bytes": 133,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-regions.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "49347438459a7cac82b53f3073c7da8779af78abf4cf47e7af54365e5578ac6d",
+      "bytes": 610,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-santic-prices.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "c64be0f7c0fee18fa030b509873635cea7b1baa6e80ba59551177a342c04049b",
+      "bytes": 564,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-shops.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "92326f9614d036245135462b2538def3b017a5b0fe5a691e63945913273d373a",
+      "bytes": 1734,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-supplier-country.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "f7a3a18d2e3ff4ac035db621cbc9f07565f1c1d5771b40a914b2387050f65029",
+      "bytes": 324,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-tag-legend.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "5b52ea6f8a75e01d9876d29c003159defa5b3c7c01f5deb155533f4a08a307f5",
+      "bytes": 294,
+      "status": "present"
+    },
+    {
       "path": "data/derived/kit-team-colours.csv",
       "datasets": [
-        "DT-019"
+        "DT-019",
+        "DT-091"
       ],
       "url": "",
       "sha256": "d39df892e974ebc3ca006d3db4c702766d18f84b0fd95444505b8aa2370b1bbc",
@@ -217,7 +843,9 @@
       "path": "data/derived/kit-team-suppliers.csv",
       "datasets": [
         "DT-022",
-        "DT-065"
+        "DT-065",
+        "DT-091",
+        "DT-107"
       ],
       "url": "",
       "sha256": "540d6e3de4de0c85f1da775057d9733658c018a0dc64f3716d65c322c6f7b3ca",
@@ -225,9 +853,30 @@
       "status": "present"
     },
     {
+      "path": "data/derived/kit-teams.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "571009dc168bc474aae98e54ef9958f3540cf8b7fb80eedb9231603fbf9780e1",
+      "bytes": 3923,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/kit-verify.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "7cb29b4cafe6ced223c3b994da971041b03ca6efb92c1ebe16ba7c0d6213d8f0",
+      "bytes": 5406,
+      "status": "present"
+    },
+    {
       "path": "data/derived/kit-women-colours.csv",
       "datasets": [
-        "DT-019"
+        "DT-019",
+        "DT-091"
       ],
       "url": "",
       "sha256": "9e0f8793983813ec5ac39c738e14d33769ad6be320e0d293fb1a356975f378fe",
@@ -235,9 +884,100 @@
       "status": "present"
     },
     {
+      "path": "data/derived/kit-women-deals.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "0de7aec7947e3feed24595dea3327cd2e8faea5b0572cacddaa87360a1023489",
+      "bytes": 2806,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/letour-editions.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "d27fa8c4ea16e0d797ff28d32ebc4cee27a3b53ef7daa723cb76f7e3a71b0aba",
+      "bytes": 14667,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/letour-validation.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "88b021f21c72c458f1455615ea9469ff62f885101c111f2137a7b1ccbddfe168",
+      "bytes": 12403,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/monument-nations.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "16cf44c55426f7106737f9fc473c113ee326661d9b87a4630c760445835e1746",
+      "bytes": 883,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/ngram-cycling.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "bdf0eef33ac6128687626e8f8c609db3f89f21a2386bd55a5ac4c73e16abf842",
+      "bytes": 17202,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/ngram-gravel-tour.raw.json",
+      "datasets": [
+        "DT-103"
+      ],
+      "url": "",
+      "sha256": "d62fcd05057999aa25e9f2fa22dfaa04a3ec6344701367e50b6e2c2e4e02b627",
+      "bytes": 19681,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/pageviews-tour-winners.raw.json",
+      "datasets": [
+        "DT-105"
+      ],
+      "url": "",
+      "sha256": "3fd5d1c0e6d44674ff5dc10fe5304ab4c47903b556d56568a76d27c927e04a5d",
+      "bytes": 14305,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/pageviews.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "2302ff41989dad9b17fcc8d9fabf0470c7555d73d19fdbc214ea70fa88fdc277",
+      "bytes": 20266,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/peloton-age.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "cb2e0588fd5ba753d34a58a52ff489aec4238762df82973e75cb7aa8a520c2f4",
+      "bytes": 644,
+      "status": "present"
+    },
+    {
       "path": "data/derived/pre2010-top10.csv",
       "datasets": [
-        "DT-079"
+        "DT-079",
+        "DT-091"
       ],
       "url": "",
       "sha256": "b687d3946a96a414ffc67d869e9a4688278aa6e2f0c07f07b32bb0b2126a7438",
@@ -245,13 +985,64 @@
       "status": "present"
     },
     {
+      "path": "data/derived/prize-per-km.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "90dade74eaf61ef592715a8003a13619ffb47eee9d2f924805fc6a4e27ba8b1c",
+      "bytes": 426,
+      "status": "present"
+    },
+    {
       "path": "data/derived/prize-series.csv",
       "datasets": [
-        "DT-078"
+        "DT-078",
+        "DT-091"
       ],
       "url": "",
       "sha256": "547bc0c2c19f5b83d0b4ee5e6463daaba0ea5bddb3fd7868a492543f9ff1995d",
       "bytes": 474,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/race-days.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "e9b9bff9a59c4a05ce75a323f29b93d3432e63294a3aec4cf348f64791d2ba3f",
+      "bytes": 217,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/race-embedding.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "f4422028cdc4fdb782c1e463c63f1f2138ebe9611f20b9bdb220c57be1279b16",
+      "bytes": 29411,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/race-weather.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "6aafc4afe52dfe42407b8137c121240cb44e44e03c72b9805fb99146c7fccaf1",
+      "bytes": 252559,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/refresh-queue.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "b210c294fa5bcccd8500c4e66c45eb7c4865ad1687a6d1645ede14e06eea6519",
+      "bytes": 2834,
       "status": "present"
     },
     {
@@ -260,7 +1051,9 @@
         "DT-060",
         "DT-061",
         "DT-062",
-        "DT-080"
+        "DT-080",
+        "DT-091",
+        "DT-106"
       ],
       "url": "",
       "sha256": "22e8eff978ce2518e0225e26c1b9cb370e57799a191b6cefbac65a4cf4b4a245",
@@ -268,11 +1061,42 @@
       "status": "present"
     },
     {
+      "path": "data/derived/rider-power.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "4453b03cbfc50b81a8abe5f33d43dfcca8431ecc8b14afcffe38b3eef0fa7184",
+      "bytes": 676,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/rider-wins.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "a92a7d5e600de4037a7e05a9430f693b3550045e440c7eefa5fa04908100d2ce",
+      "bytes": 369,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/riders-per-million.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "20a680c9c3d30c9c8e86a3f997b210a6d14de09979ce12f1a65c2a9f5a974504",
+      "bytes": 4292,
+      "status": "present"
+    },
+    {
       "path": "data/derived/route-census.csv",
       "datasets": [
         "DT-021",
         "DT-023",
-        "DT-046"
+        "DT-046",
+        "DT-091"
       ],
       "url": "",
       "sha256": "7364cf3edad7a9d300ad3315f374a935c0cc85f2d49a1812346f33c7c96b32cb",
@@ -280,9 +1104,20 @@
       "status": "present"
     },
     {
+      "path": "data/derived/route-density.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "3dbe8183036317905a0010aef655df59ec71a444e88586eaacd0af152362bce3",
+      "bytes": 1222184,
+      "status": "present"
+    },
+    {
       "path": "data/derived/route-elevation-profiles.csv",
       "datasets": [
-        "DT-083"
+        "DT-083",
+        "DT-091"
       ],
       "url": "",
       "sha256": "1252ff35bc11a39b36e7a1cf72edaf43366e080993b417859714db3fd55e1504",
@@ -290,9 +1125,30 @@
       "status": "present"
     },
     {
+      "path": "data/derived/route-geometry-census.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "e7e73ae1c6a43084fd432913bbe1cf453c14363ecfb1fa5d55fe21914e5626b6",
+      "bytes": 1136233,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/route-geometry.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "f4444979c7d776cea200cdc32fb7c487bc7141e1a76972b837dd9aef07d848dc",
+      "bytes": 40846,
+      "status": "present"
+    },
+    {
       "path": "data/derived/route-gradient.csv",
       "datasets": [
-        "DT-027"
+        "DT-027",
+        "DT-091"
       ],
       "url": "",
       "sha256": "50ca4511e3add7c630f2732fdda091e3f9b301b34f86853c463f130eed43018d",
@@ -313,7 +1169,8 @@
     {
       "path": "data/derived/route-profile-pcs.csv",
       "datasets": [
-        "DT-084"
+        "DT-084",
+        "DT-091"
       ],
       "url": "",
       "sha256": "39fa3b75bd77c7f37e058c422f8dbc416249d44467e9cb25c0821dcda7c3a3f3",
@@ -321,9 +1178,50 @@
       "status": "present"
     },
     {
+      "path": "data/derived/route-profiles.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "151330b9be204fa3bb78a7a3a6c06986881d0153298a577c6da87c2bc6cfe0ed",
+      "bytes": 22625,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/route-reuse.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "fe9a4b7db2c69d94e57bd7a85d5365f5c9dea0bfeaa086ff3be2eb09f7e1b9eb",
+      "bytes": 240227,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/route-steepest.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "66453ed67a14472adf43fe54772b02055ccc7c48a5fd7af18aee8c947115188d",
+      "bytes": 22558,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/soup.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "f64c58e817506241407e338e54089e5ccd429eb1aa6b464ee35c58b5656ab79a",
+      "bytes": 7101,
+      "status": "present"
+    },
+    {
       "path": "data/derived/sportive-events.csv",
       "datasets": [
-        "DT-030"
+        "DT-030",
+        "DT-091"
       ],
       "url": "",
       "sha256": "d4225013b47bf0f3cdc254718fd66fd003822dc3efe12b5c85570f2f89c126aa",
@@ -331,11 +1229,85 @@
       "status": "present"
     },
     {
+      "path": "data/derived/sportive-field.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "0cc9a0fbd5de6554eb2524c40ece1efdc973fac021634e92358cf30ba7f4477e",
+      "bytes": 720,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/stats19-series.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "21125c42f696edaeee636c53a736f6e5c793806915afafd96f6a202f91e89443",
+      "bytes": 4819,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/team-budgets.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "d26388b6cf25c02b37a8725db159002b762318438a11ff8a0fd0696332af84b3",
+      "bytes": 564,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/team-registry.csv",
+      "datasets": [
+        "DT-089",
+        "DT-090",
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "09432feb12f2a5d8d50bc64cea416f033c47068b672891edb94a1aaa9062693b",
+      "bytes": 2911,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/team-sponsors.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "191bc54379a454f4df8cdf6277eddf825a909f1a50c3c43c2c9669c0ebd51f77",
+      "bytes": 10469,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/tour-prizes.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "d1835f8b8ba4eeda9626a3db2c8ccfa3282ba0d847ff6e6238414d9fccf5f156",
+      "bytes": 344,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/tour-speed-era.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "7bbd6ac2d30e704ebb82070bd8b764b26ab473541bd07df748fa45034af46083",
+      "bytes": 3542,
+      "status": "present"
+    },
+    {
       "path": "data/derived/tour-winners.csv",
       "datasets": [
         "DT-009",
         "DT-025",
-        "DT-078"
+        "DT-078",
+        "DT-087",
+        "DT-091"
       ],
       "url": "",
       "sha256": "86e14d4f45a8840628663fc1f700cf89e324af9cafd915650840228ab921aa04",
@@ -347,7 +1319,8 @@
       "datasets": [
         "DT-060",
         "DT-061",
-        "DT-062"
+        "DT-062",
+        "DT-091"
       ],
       "url": "",
       "sha256": "7e21799a9e4bc1fb05b052c7245d37178afa1c58c96d5b104ad1368cd3477ae1",
@@ -359,7 +1332,8 @@
       "datasets": [
         "DT-010",
         "DT-011",
-        "DT-063"
+        "DT-063",
+        "DT-091"
       ],
       "url": "",
       "sha256": "38b83f6e5c4a9c11ffb5955d08033297cb653e40faf443778569e6a8bf9c3244",
@@ -367,14 +1341,125 @@
       "status": "present"
     },
     {
+      "path": "data/derived/wiki-cycling-census.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "13033799baf6fb2f39ea31f59d315fe024d22c20fad5deaf915658fd93e34761",
+      "bytes": 92481,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/wiki-cycling-pages.csv",
+      "datasets": [
+        "DT-091",
+        "DT-099"
+      ],
+      "url": "",
+      "sha256": "d2289ee86ece03f399e290996888f5317af67599bab5a20ff294f7989f2f91df",
+      "bytes": 573033,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/wiki-kit-images.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "9b7046cce0304e58a22d72a51245959e3f09437ebad4802c730ec88aac9a0b06",
+      "bytes": 5011,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/wikidata-coverage.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "dd6c26acafc9068e76e094ae16044d35a0d147564365bbde95d8b0b398373e20",
+      "bytes": 713,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/wikidata-cyclist-languages.raw.json",
+      "datasets": [
+        "DT-104"
+      ],
+      "url": "",
+      "sha256": "5cec82d739da2165d36c9b204749df25e67927bf9c592e3f06099c2d0c208d23",
+      "bytes": 5522,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/wikidata-races.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "15995d487dbeebf537a92b7abbfcb516290e343152038daad14ab5c8948c568b",
+      "bytes": 2401162,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/wikidata-teams.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "7b3ec38da030515255bf00a08c15582940bbbeb355259eb75a9aff270171d78c",
+      "bytes": 13502,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/wins-by-nation.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "6003a2b22fad9f5effeb4b8910c2ae59c793562c5b776cb3bc14e66eebe6e1dc",
+      "bytes": 3197,
+      "status": "present"
+    },
+    {
+      "path": "data/derived/women-series.csv",
+      "datasets": [
+        "DT-091"
+      ],
+      "url": "",
+      "sha256": "e6de2f9e8bcfe7709a7d29dc1e2a6430a873555e42f572355bc7e3e090e0069f",
+      "bytes": 330,
+      "status": "present"
+    },
+    {
       "path": "data/derived/women-share.csv",
       "datasets": [
-        "DT-076"
+        "DT-076",
+        "DT-091"
       ],
       "url": "",
       "sha256": "5ea441019f4af6e09fbf2a15d23752fbea274bfcbcf2a7a13a2a19f985c25e8b",
       "bytes": 392,
       "status": "present"
+    },
+    {
+      "path": "data/raw/bikebook/vehicle_models",
+      "datasets": [
+        "DT-101",
+        "DT-102"
+      ],
+      "url": "",
+      "sha256": null,
+      "bytes": 543691897,
+      "status": "present-directory",
+      "files": 80413,
+      "sample": [
+        "data/raw/bikebook/vehicle_models/101-bikes/2024/seaside.json",
+        "data/raw/bikebook/vehicle_models/101-bikes/2026/factory-edition.json",
+        "data/raw/bikebook/vehicle_models/3g/2026/24-puck.json",
+        "data/raw/bikebook/vehicle_models/3g/2026/24-roxie.json",
+        "data/raw/bikebook/vehicle_models/3g/2026/asbury-dlx-1spd.json"
+      ]
     },
     {
       "path": "data/raw/comtrade/bicycles-2023.json",
@@ -385,6 +1470,261 @@
       "url": "",
       "sha256": "1d7c4949b93168b4dc8f9d4fb7111b032361dcc7d576566520fc347bef129f9a",
       "bytes": 83838,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2019.json.gz",
+      "datasets": [
+        "DT-090",
+        "DT-096"
+      ],
+      "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2019.json.gz",
+      "sha256": "c385e4a13fc77ace2b66b62ced0888e5705ac593c0fb5e9a7d866e4c4d1bd069",
+      "bytes": 340823,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2020.json.gz",
+      "datasets": [
+        "DT-090",
+        "DT-096"
+      ],
+      "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2020.json.gz",
+      "sha256": "72b8aefb842335f9615d6e32e4ee929b4581efbb8e17938f28e6bbe52b26dd17",
+      "bytes": 462324,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2021.json.gz",
+      "datasets": [
+        "DT-090",
+        "DT-096"
+      ],
+      "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2021.json.gz",
+      "sha256": "1a3e15394fd0be1e359aa4818426df8a375c2a9b405614302707c8de8c17a322",
+      "bytes": 694804,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2022.json.gz",
+      "datasets": [
+        "DT-090",
+        "DT-096"
+      ],
+      "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2022.json.gz",
+      "sha256": "1de882fae55d0171e18f84f602730a7d33eff8e9ad2fb84a6c6761447f715c40",
+      "bytes": 720050,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2023.json.gz",
+      "datasets": [
+        "DT-090",
+        "DT-096"
+      ],
+      "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2023.json.gz",
+      "sha256": "cdc005fc950122d0cd80c133065e228419679e627a9a2769e728cc0e6469bcfd",
+      "bytes": 873045,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2024.json.gz",
+      "datasets": [
+        "DT-090",
+        "DT-096"
+      ],
+      "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2024.json.gz",
+      "sha256": "c40f8f430bc232d114301045fb2722b3905191aa0b7a19cfedebfd431b75f36f",
+      "bytes": 1065092,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/gbfs/bicing-gbfs.json",
+      "datasets": [
+        "DT-090",
+        "DT-097"
+      ],
+      "url": "https://barcelona.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+      "sha256": "ac740f2406815427de2a8e00df71ad57a76fd8af08878ebc88facbe691dbbc85",
+      "bytes": 1007,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/gbfs/bicing-station_information.json",
+      "datasets": [
+        "DT-090",
+        "DT-097"
+      ],
+      "url": "https://barcelona.publicbikesystem.net/customer/gbfs/v3.0/station_information",
+      "sha256": "8f98afbbeea1141d25b12600c0e5e225494fafab6886734d254d875c5d342e2f",
+      "bytes": 583443,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/gbfs/lyft_nyc-gbfs.json",
+      "datasets": [
+        "DT-090",
+        "DT-097"
+      ],
+      "url": "https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json",
+      "sha256": "4abf3a7ba4b8c0b6b33d5b5bf9c181a1e486a20c085e2e4320d93b0d31fcf236",
+      "bytes": 3589,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/gbfs/lyft_nyc-station_information.json",
+      "datasets": [
+        "DT-090",
+        "DT-097"
+      ],
+      "url": "https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json",
+      "sha256": "1bb2b1d30a25bada5212af63decc61ad553cac21741019347fd79343c9482e00",
+      "bytes": 801652,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/gbfs/velib_paris-gbfs.json",
+      "datasets": [
+        "DT-090",
+        "DT-097"
+      ],
+      "url": "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/gbfs.json",
+      "sha256": "c952f1f1d1c0000b9c1562d27270a42760d48b96243c45a41822b2f8b4459dd2",
+      "bytes": 596,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/gbfs/velib_paris-station_information.json",
+      "datasets": [
+        "DT-090",
+        "DT-097"
+      ],
+      "url": "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/station_information.json",
+      "sha256": "fe4475f74d822037c62663288f4330544ea7748090f45b837b5af8b8ee233411",
+      "bytes": 310701,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/goldencheetah/README.md",
+      "datasets": [
+        "DT-090",
+        "DT-095"
+      ],
+      "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/README.md",
+      "sha256": "5b9ae019f3c5528c907486743fd29cce25066eed32b8979ddf52622f071874b9",
+      "bytes": 14869,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/goldencheetah/activities",
+      "datasets": [
+        "DT-095"
+      ],
+      "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/activities",
+      "sha256": null,
+      "bytes": 2473457311,
+      "status": "present-directory",
+      "files": 9,
+      "sample": [
+        "data/raw/goldencheetah/activities/part-00000.parquet",
+        "data/raw/goldencheetah/activities/part-00001.parquet",
+        "data/raw/goldencheetah/activities/part-00002.parquet",
+        "data/raw/goldencheetah/activities/part-00003.parquet",
+        "data/raw/goldencheetah/activities/part-00004.parquet"
+      ]
+    },
+    {
+      "path": "data/raw/goldencheetah/activities/part-00000.parquet",
+      "datasets": [
+        "DT-040"
+      ],
+      "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/data/activities/part-00000.parquet",
+      "sha256": "ff5fe6c0109f5639b41e2d03caf5cba9ce65488557d0d9a9cf9594ba83a3baeb",
+      "bytes": 278657413,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/goldencheetah/athletes.parquet",
+      "datasets": [
+        "DT-090",
+        "DT-095"
+      ],
+      "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/data/athletes/athletes.parquet",
+      "sha256": "18a420675a3f692068d41d6ed25ce5334f9742758f2be6f8a14da61d0b6cd53f",
+      "bytes": 725712,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/goldencheetah/raw_json",
+      "datasets": [
+        "DT-095"
+      ],
+      "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/raw_json",
+      "sha256": null,
+      "bytes": 2772164506,
+      "status": "present-directory",
+      "files": 80,
+      "sample": [
+        "data/raw/goldencheetah/raw_json/part-00000.parquet",
+        "data/raw/goldencheetah/raw_json/part-00001.parquet",
+        "data/raw/goldencheetah/raw_json/part-00002.parquet",
+        "data/raw/goldencheetah/raw_json/part-00003.parquet",
+        "data/raw/goldencheetah/raw_json/part-00004.parquet"
+      ]
+    },
+    {
+      "path": "data/raw/goldencheetah/timeseries_exceptions/exceptions.parquet",
+      "datasets": [
+        "DT-090",
+        "DT-095"
+      ],
+      "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/data/timeseries_exceptions/exceptions.parquet",
+      "sha256": "703404def2c3676f60255508915ef0ebf56f350f6b81583816605e602da96b1f",
+      "bytes": 3683410,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/letour/men_riders.csv",
+      "datasets": [
+        "DT-086",
+        "DT-087"
+      ],
+      "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/men/TDF_Riders_History.csv",
+      "sha256": "a796d82bc30700267a5f05434ec86868e95b9ea107b5601876e8e5414c73195d",
+      "bytes": 1012996,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/letour/men_stages.csv",
+      "datasets": [
+        "DT-086",
+        "DT-087"
+      ],
+      "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/men/TDF_Stages_History.csv",
+      "sha256": "30546f34326a4713e0c5fa9b35f20725461b13028c87f1eef3c00c200762df19",
+      "bytes": 230538,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/letour/women_riders.csv",
+      "datasets": [
+        "DT-086",
+        "DT-087"
+      ],
+      "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/women/TDFF_Riders_History.csv",
+      "sha256": "eb195cf436ec839c3b5191d24fd296a3e11a109355ffbf310f6364c4b4a27c5a",
+      "bytes": 59315,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/letour/women_stages.csv",
+      "datasets": [
+        "DT-086",
+        "DT-087"
+      ],
+      "url": "https://raw.githubusercontent.com/thomascamminady/LeTourDataSet/master/data/women/TDFF_Stages_History.csv",
+      "sha256": "4e63092e96fcfd063a186c9d17d54b30bc9c0a568d0e856a4a87abe9cb1ce5e0",
+      "bytes": 6003,
       "status": "present"
     },
     {
@@ -564,6 +1904,154 @@
       "status": "present"
     },
     {
+      "path": "data/raw/stats19",
+      "datasets": [
+        "DT-094"
+      ],
+      "url": "",
+      "sha256": null,
+      "bytes": 260272681,
+      "status": "present-directory",
+      "files": 13,
+      "sample": [
+        "data/raw/stats19/complete-retrieval.json",
+        "data/raw/stats19/dft-road-casualty-statistics-casualty-2019-2020.csv",
+        "data/raw/stats19/dft-road-casualty-statistics-casualty-2021.csv",
+        "data/raw/stats19/dft-road-casualty-statistics-casualty-2022.csv",
+        "data/raw/stats19/dft-road-casualty-statistics-casualty-2023.csv"
+      ]
+    },
+    {
+      "path": "data/raw/stats19/complete-retrieval.json",
+      "datasets": [
+        "DT-094"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-1979-latest-published-year.csv",
+      "sha256": "e4083aab21728538af431859fef9c5a0f5bbfe26568a5a73ce470b7bc3452903",
+      "bytes": 1722,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-casualty-2019-2020.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-1979-latest-published-year.csv",
+      "sha256": "dfffbcd595c0b8228ed085c529fa644ba55b36507cb41545ebe6564edd2e55a4",
+      "bytes": 22822284,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-casualty-2021.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2021.csv",
+      "sha256": "272c04fae888c1b09447e55db211c9af43a003a42cd27b184405bcdde13e4df0",
+      "bytes": 10674693,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-casualty-2022.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2022.csv",
+      "sha256": "8f89af8529bbbc7fe92ea65b7e5a2773e0b7f4d4d5ae903338dbd69499900730",
+      "bytes": 11242293,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-casualty-2023.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-casualty-2023.csv",
+      "sha256": "83e509384d877535bcd566772d029a1408568114fe51a5ed66c89b677b94a46e",
+      "bytes": 11012867,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-collision-2019-2020.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-1979-latest-published-year.csv",
+      "sha256": "34bea0f983f0791f57493496a07821dc82c6f3f0e410b1ca58cce9e569246467",
+      "bytes": 40138550,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-collision-2021.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2021.csv",
+      "sha256": "e729a3276859120261c616cbc0ac4ac7be034a608895928c41c765b3e3749ba9",
+      "bytes": 19208797,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-collision-2022.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2022.csv",
+      "sha256": "b0a704f7826f53774472254cf0dd5c0d2ec3fef006622a10a2a15f31571d4e7a",
+      "bytes": 20116923,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-collision-2023.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv",
+      "sha256": "0c01d4194b4e4c5e1b242a43c633bc30e22cf16e8becca698e63a37f71410cfa",
+      "bytes": 19790001,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-vehicle-2019-2020.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-1979-latest-published-year.csv",
+      "sha256": "3d7132a97cb9a2126f4ea41dc0299fa063e53de838b9d8d6226f42de792e631d",
+      "bytes": 42506079,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-vehicle-2021.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2021.csv",
+      "sha256": "80d3c8eea4547d9014ef3ce7698ae0942907aafefd8576f614c05fc9777f6d13",
+      "bytes": 20519491,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-vehicle-2022.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2022.csv",
+      "sha256": "2f6a33fd31e8f399857b837b68b4426a6ad1dd3a0160c027cebb9de8ea37da0e",
+      "bytes": 21324503,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/stats19/dft-road-casualty-statistics-vehicle-2023.csv",
+      "datasets": [
+        "DT-090"
+      ],
+      "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-vehicle-2023.csv",
+      "sha256": "9beafb1831cc611bcc0337eddaeb8b1cbdf03440df3be12d187ef34174c9ff3e",
+      "bytes": 20914478,
+      "status": "present"
+    },
+    {
       "path": "data/raw/uci/results_2021_10_08.csv",
       "datasets": [
         "DT-007",
@@ -573,7 +2061,8 @@
         "DT-061",
         "DT-062",
         "DT-063",
-        "DT-066"
+        "DT-066",
+        "DT-090"
       ],
       "url": "",
       "sha256": "9c2e62ffc03ab1879cc6ad0bcc29391bd5de8773821b04d32e434074528ebcdb",
@@ -590,7 +2079,8 @@
         "DT-017",
         "DT-026",
         "DT-064",
-        "DT-081"
+        "DT-081",
+        "DT-090"
       ],
       "url": "",
       "sha256": "d3c83163deebe4304dd1e1b5fa42750e78ae31ec2cf49805010d7bb78e099003",
@@ -601,7 +2091,8 @@
       "path": "data/raw/ugent/race_results_2017_2023.csv",
       "datasets": [
         "DT-003",
-        "DT-018"
+        "DT-018",
+        "DT-090"
       ],
       "url": "",
       "sha256": "faf0e8375175ca7f45bcce7af8d9a973bad8478d6f863df7d410dbb6786125ef",
@@ -612,11 +2103,36 @@
       "path": "data/raw/ugent/structured_course_data.csv",
       "datasets": [
         "DT-003",
-        "DT-014"
+        "DT-014",
+        "DT-090"
       ],
       "url": "",
       "sha256": "99ba6b18e1fbb4789237e368cfad4fe64d325fe08773f9f9b1f46dcbfec4c3fc",
       "bytes": 966661,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/wikidata/racing.json",
+      "datasets": [
+        "DT-088",
+        "DT-089",
+        "DT-092"
+      ],
+      "url": "https://query.wikidata.org/",
+      "sha256": "2c2ce1f4ba7af501f2e16fdc3a10efca3be3645e6ea6a33586278e0344a21a4f",
+      "bytes": 5709036,
+      "status": "present"
+    },
+    {
+      "path": "data/raw/wikidata/teams.json",
+      "datasets": [
+        "DT-088",
+        "DT-089",
+        "DT-092"
+      ],
+      "url": "https://query.wikidata.org/",
+      "sha256": "78282a083c9eec215f549f0b764e0ae53e3c5abfd6adb7c14f2f0a1336240124",
+      "bytes": 36169,
       "status": "present"
     },
     {
@@ -639,6 +2155,16 @@
       "url": "",
       "sha256": "80b092fc2062c10dac986daf6c94c5717bd162fb5392f66319f5b6d22ea08573",
       "bytes": 267655,
+      "status": "present"
+    },
+    {
+      "path": "data/variables.csv",
+      "datasets": [
+        "DT-093"
+      ],
+      "url": "",
+      "sha256": "12b97dbf24e3ebc298e01d4a0052ea2474191c7a51198854d666a8904368cf7a",
+      "bytes": 116573,
       "status": "present"
     },
     {

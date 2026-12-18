@@ -99,8 +99,10 @@ def main() -> int:
         total = sum(int(r["bytes"]) for r in gc)
         lines.append(
             f"- **GoldenCheetah:** the 185-file Hub manifest is DT-095, {total:,} bytes, with the "
-            "LFS sha256 of every file. The README and the 725,712-byte athletes table are held; "
-            "the activity and timeseries shards are not downloaded."
+            "LFS sha256 of every file. The README, the 725,712-byte athletes table, the activities "
+            "table (9 shards, 2.47 GB), the raw_json table (80 files, 2.77 GB) and the "
+            "timeseries_exceptions file are held; the 92-file timeseries table (46.95 GB) is not "
+            "downloaded because it is larger than the 27 GB workspace."
         )
     if eco:
         lines.append(

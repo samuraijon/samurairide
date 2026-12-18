@@ -195,9 +195,10 @@ def main() -> int:
             )
             rows.append(row)
 
-    # GoldenCheetah: manifest plus the two small held files. The shards are not
-    # downloaded; 52.2 GB does not fit the workspace and only the activities
-    # table is used.
+    # GoldenCheetah: manifest, the two small files, and the tables that fit the
+    # workspace. The activities, raw_json and timeseries_exceptions tables are
+    # held and hash-checked against the manifest; the 46.95 GB timeseries table
+    # does not fit.
     for rel, label, note, url in (
         ("data/raw/goldencheetah/README.md", "GoldenCheetah OpenData — README", "Deposit description, CC0",
          "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/README.md"),
@@ -216,16 +217,67 @@ def main() -> int:
             "files": len(manifest), "bytes": sum(int(x["bytes"]) for x in manifest),
             "sha256": sha256(deposit), "rows": len(manifest), "columns": 5,
             "header": "path;kind;bytes;sha256;held", "status": "present-manifest",
-            "note": "Every file with its size and LFS sha256; only the README and athletes table are held",
+            "note": "Every file with its size and LFS sha256; the README, athletes, activities, raw_json and timeseries_exceptions tables are held",
         })
-    rows.append(missing_row(
-        "GoldenCheetah OpenData — activity and timeseries shards", "SRC-027",
-        "data/raw/goldencheetah/shards",
-        "52.2 GB of compressed shards, larger than this 27 GB workspace; only the activities table is used. "
-        "The manifest holds every file name, size and LFS sha256. API: "
-        "https://huggingface.co/api/datasets/GoldenCheetah/opendata-test/tree/main?recursive=true (HTTP 200).",
-        "https://huggingface.co/datasets/GoldenCheetah/opendata-test",
-    ))
+        for group, label in (
+            ("activities", "activities table"),
+            ("raw_json", "raw_json table"),
+            ("timeseries_exceptions", "timeseries_exceptions table"),
+        ):
+            members = [m for m in manifest if m["path"].startswith(f"data/{group}/")]
+            if not members:
+                continue
+            held = 0
+            total_bytes = 0
+            bad: list[str] = []
+            for m in members:
+                local = ROOT / "data" / "raw" / "goldencheetah" / m["path"][len("data/"):]
+                if local.exists():
+                    held += 1
+                    total_bytes += local.stat().st_size
+                    if sha256(local) != m["sha256"]:
+                        bad.append(m["path"])
+            single = len(members) == 1
+            rel_path = (
+                f"data/raw/goldencheetah/{members[0]['path'][len('data/'):]}" if single
+                else f"data/raw/goldencheetah/{group}"
+            )
+            url = f"https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/{group}"
+            if held == len(members) and not bad:
+                rows.append({
+                    "dataset": f"GoldenCheetah OpenData — {label}", "register_id": "DS-027",
+                    "path": rel_path, "kind": "file" if single else "directory",
+                    "url": url, "files": len(members), "bytes": total_bytes,
+                    "sha256": members[0]["sha256"] if single else "",
+                    "rows": "", "columns": 0, "header": "",
+                    "status": "present" if single else "present-directory",
+                    "note": f"{len(members)} file(s); every file sha256 matches the LFS sha256 in DT-095",
+                })
+            else:
+                rows.append(missing_row(
+                    f"GoldenCheetah OpenData — {label}", "DS-027", rel_path,
+                    f"{held} of {len(members)} files held; {len(bad)} hash mismatch; "
+                    "the manifest DT-095 holds every file name, size and LFS sha256",
+                    url,
+                ))
+        ts = [m for m in manifest if m["path"].startswith("data/timeseries/")]
+        rows.append({
+            "dataset": "GoldenCheetah OpenData — timeseries table", "register_id": "SRC-027",
+            "path": "data/raw/goldencheetah/timeseries", "kind": "missing",
+            "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/timeseries",
+            "files": len(ts), "bytes": sum(int(m["bytes"]) for m in ts),
+            "sha256": "", "rows": "", "columns": 0, "header": "", "status": "missing",
+            "note": f"{sum(int(m['bytes']) for m in ts) / 1e9:.2f} GB of {len(ts)} parquet shards, "
+                    "larger than this 27 GB workspace; the activities, raw_json and "
+                    "timeseries_exceptions tables are held. The manifest DT-095 holds every "
+                    "file name, size and LFS sha256.",
+        })
+    else:
+        rows.append(missing_row(
+            "GoldenCheetah OpenData — activities, raw_json and timeseries_exceptions tables",
+            "DS-027", "data/raw/goldencheetah", "Manifest DT-095 not present",
+            "https://huggingface.co/datasets/GoldenCheetah/opendata-test",
+        ))
 
     # Eco-Counter, via the official MobiData BW annual distribution.
     eco = sorted((ROOT / "data" / "raw" / "ecocounter").glob("*.json.gz"))
@@ -275,7 +327,7 @@ def main() -> int:
         "inputs": inputs,
         "output_sha256": digest,
         "rows": len(rows),
-        "generated": "2026-12-11",
+        "generated": "2026-12-18",
         "licence": "Mixed: CC BY 4.0 (Korf, Janssens), CC BY-SA 4.0 (Bike Book), OGL v3.0 (STATS19), ODbL (OSM), CC0 (GoldenCheetah)",
         "rules": [
             "one row per raw file or top-level directory",

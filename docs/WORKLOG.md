@@ -1,5 +1,32 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — data acquisition
+
+- **tw-cycling-data acquired.** Release `dataset-v2026.11.06` (CC BY 4.0, stated in DATASET.md,
+  DATASET.en.md, docs/API.md, CITATION.cff and datapackage.json) downloaded to
+  `data/raw/tw-cycling/`: 4 files, 8,929,120 bytes. Both data files match CHECKSUMS.txt sha256;
+  the CSV parses to 210,691 rows × 20 columns (2009–2026, 221 races, 317 race-years) and the
+  JSON to 210,691 records. `SRC-050`, `DS-026`.
+- **LeTourDataSet verified.** All four CSVs in `data/raw/letour/` match the GitHub master blob
+  hashes on 2026-12-18; 118 editions, 6/6 ingest checks pass, 198 cross-check rows (179 agree,
+  19 differ). `SRC-046`, `DS-020`, `DT-086`, `DT-087`.
+- **GoldenCheetah tables downloaded.** Activities (9 shards, 2.47 GB), raw_json (80 files,
+  2.77 GB) and timeseries_exceptions (3.7 MB) are held; all 90 files match the LFS sha256 in
+  `DT-095`. `DS-027`; `DT-090` now records 38 rows (37 present, 1 missing); `DT-040` reads the
+  held shard instead of `/tmp`. The 92-file timeseries table (46.95 GB) is not held: larger than
+  the 27 GB workspace (`LIM-016`).
+- **MMASH 1.0.0 and Sport DB 2.0 acquired.** MMASH (PhysioNet, ODC ODbL 1.0, 24.6 MB, 22
+  subjects, 153 zip members) in `data/raw/mmash/` (`SRC-051`, `DS-028`). Sport DB 2.0
+  (Mendeley Data V2, CC BY 4.0, 177.8 MB, 168 datasets, 11 sports, 12 cycling) in
+  `data/raw/sportdb/` (`SRC-052`, `DS-029`); both files match the Mendeley API sha256.
+- **Candidate queue closed.** LeTourDataSet and tw-cycling-data acquired; GCRPD rejected
+  (duplicate of held sources); Cycling World Championships 1927–2024 rejected (prohibited
+  provenance); cyclingdata blocked (no open licence, site 404, not on CRAN, no GitHub repo);
+  UCI results blocked (no bulk download, no open licence; 2017–2023 held via `DS-003`,
+  2024–2026 needs a per-event parser project, `LIM-017`). Evidence:
+  [`docs/data/candidates.md`](data/candidates.md), `data/manifests/acquisitions.csv`,
+  `data/candidates.csv`.
+
 ## Done 2026-12-12 — every remaining key-number row
 
 - **C4/C8 built as CH-081.** A frozen Ngram fetch for “gravel bike” and “Tour de France”, English
@@ -19,7 +46,7 @@
 
 ## Earlier completions
 
-> Last updated 2026-12-12. The repo-actionable plan is complete. This is the closed worklog;
+> Last updated 2026-12-18. The repo-actionable plan is complete. This is the closed worklog;
 > owner/external limits are in `qms/records/limitations.csv`. `docs/restoration/STATUS.md` stays the
 > formal R0–R5 board.
 

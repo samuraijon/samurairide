@@ -5,7 +5,7 @@
 
 ## Phase 1 - what is held
 
-`scripts/ingest_tier0.py` records **35** dataset rows: **34** present and
+`scripts/ingest_tier0.py` records **38** dataset rows: **37** present and
 **1** missing. The table is `data/derived/tier0-inventory.csv`.
 
 | Dataset | Register | Rows / files | Bytes | Status |
@@ -32,7 +32,10 @@
 | GoldenCheetah OpenData — README | DS-022 |  | 14,869 | present |
 | GoldenCheetah OpenData — athletes table | DS-022 |  | 725,712 | present |
 | GoldenCheetah OpenData — full manifest | DT-095 | 185 | 52,200,436,938 | present-manifest |
-| GoldenCheetah OpenData — activity and timeseries shards | SRC-027 |  | 0 | missing |
+| GoldenCheetah OpenData — activities table | DS-027 |  | 2,473,457,311 | present-directory |
+| GoldenCheetah OpenData — raw_json table | DS-027 |  | 2,772,164,506 | present-directory |
+| GoldenCheetah OpenData — timeseries_exceptions table | DS-027 |  | 3,683,410 | present |
+| GoldenCheetah OpenData — timeseries table | SRC-027 |  | 46,950,388,626 | missing |
 | Eco-Counter daily counts 2019 | DS-023 |  | 340,823 | present |
 | Eco-Counter daily counts 2020 | DS-023 |  | 462,324 | present |
 | Eco-Counter daily counts 2021 | DS-023 |  | 694,804 | present |
@@ -48,7 +51,7 @@
 
 ### Missing rows, with the reason
 
-- **GoldenCheetah OpenData — activity and timeseries shards** - 52.2 GB of compressed shards, larger than this 27 GB workspace; only the activities table is used. The manifest holds every file name, size and LFS sha256. API: https://huggingface.co/api/datasets/GoldenCheetah/opendata-test/tree/main?recursive=true (HTTP 200).
+- **GoldenCheetah OpenData — timeseries table** - 46.95 GB of 92 parquet shards, larger than this 27 GB workspace; the activities, raw_json and timeseries_exceptions tables are held. The manifest DT-095 holds every file name, size and LFS sha256.
 
 ### What the held data contains
 
@@ -64,7 +67,7 @@
   - casualty: 2019 153,158, 2020 115,584, 2021 128,209, 2022 135,480, 2023 132,977
   - collision: 2019 117,536, 2020 91,199, 2021 101,087, 2022 106,004, 2023 104,258
   - vehicle: 2019 216,381, 2020 167,375, 2021 186,443, 2022 193,545, 2023 189,815
-- **GoldenCheetah:** the 185-file Hub manifest is DT-095, 52,200,436,938 bytes, with the LFS sha256 of every file. The README and the 725,712-byte athletes table are held; the activity and timeseries shards are not downloaded.
+- **GoldenCheetah:** the 185-file Hub manifest is DT-095, 52,200,436,938 bytes, with the LFS sha256 of every file. The README, the 725,712-byte athletes table, the activities table (9 shards, 2.47 GB), the raw_json table (80 files, 2.77 GB) and the timeseries_exceptions file are held; the 92-file timeseries table (46.95 GB) is not downloaded because it is larger than the 27 GB workspace.
 - **Eco-Counter:** 624 counter-year rows over 6 years (2019-2024), 306,736,084 counts, all-direction only. Source: the official MobiData BW annual daily files, Dl-de/by-2-0.
 - **GBFS:** one snapshot of 3 systems with 4,594 stations. A snapshot is one timestamp, not a time series, and the page says so.
 
@@ -108,11 +111,11 @@ of a different race, and this page does not hide that.
 ## Phase 2 - the variable audit
 
 `scripts/variables_audit.py` reads every committed derived table (except itself and the
-inventory) and writes `data/variables.csv`: **1136** variables across
-**128** tables.
+inventory) and writes `data/variables.csv`: **1143** variables across
+**129** tables.
 
 - **125** keys, **181** outcomes,
-  **830** descriptive columns.
+  **837** descriptive columns.
 - **63** outcome columns carry a banned
   predictor list, and the list is definitional: speed against distance and time, a margin
   against the two times, a share against its total.
@@ -122,7 +125,7 @@ The narrative summary is `docs/data/variable-audit.md`, written by the same reci
 
 ## What Phase 1 leaves open
 
-- **GoldenCheetah OpenData — activity and timeseries shards** - the inventory row is still `missing`; see its note for the endpoint and the reason.
+- **GoldenCheetah OpenData — timeseries table** - the inventory row is still `missing`; see its note for the endpoint and the reason.
 
 Eco-Counter and GBFS are now ingested, not asserted: Eco-Counter through the official annual
 MobiData BW files, GBFS as a dated snapshot. Neither is presented as a time series it is not.

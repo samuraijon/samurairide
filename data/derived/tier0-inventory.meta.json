@@ -104,6 +104,11 @@
    "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test"
   },
   {
+   "id": "DS-027",
+   "path": "data/raw/goldencheetah/timeseries_exceptions/exceptions.parquet",
+   "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/timeseries_exceptions"
+  },
+  {
    "id": "DS-023",
    "path": "data/raw/ecocounter/fahrradzaehler_tageswerten_2019.json.gz",
    "url": "https://mobidata-bw.de/daten/eco-counter/v2/fahrradzaehler_tageswerten_2019.json.gz"
@@ -164,9 +169,9 @@
    "url": "https://github.com/MobilityData/gbfs/blob/master/systems.csv"
   }
  ],
- "output_sha256": "c4d1214d06681fa236fdd989792da667473d7b7a125dff8f35ba829261b4274f",
- "rows": 35,
- "generated": "2026-12-11",
+ "output_sha256": "59d75c4d11638402ed5ec2a9299956f02b688b531b776a2065ca174a3c9dd879",
+ "rows": 38,
+ "generated": "2026-12-18",
  "licence": "Mixed: CC BY 4.0 (Korf, Janssens), CC BY-SA 4.0 (Bike Book), OGL v3.0 (STATS19), ODbL (OSM), CC0 (GoldenCheetah)",
  "rules": [
   "one row per raw file or top-level directory",

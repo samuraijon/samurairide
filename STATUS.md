@@ -1,8 +1,8 @@
 # STATUS — Samurai Ride rewrite
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
-**Last updated:** 12 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** complete. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008).
+**Last updated:** 18 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
+**Plan status:** complete. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed (2026-12-18): the candidate queue is resolved and the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held; open data limits are LIM-010, LIM-016 and LIM-017.
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -42,7 +42,7 @@
 | Headline statistic recomputed | done | money-like coverage totals, otherwise the charted-unit count; all column sums, mins, maxes and medians stay in `statistics` |
 | Page shows the computed figure | done | `ChartFrame` reads `results.json`; rule 24 fails when the built page does not show the value, the hash prefix and the small-sample note |
 | Small-sample disclosure | 23 of 23 | each sub-100 chart carries a written `small_n_note`; the page prints it under the caption |
-| Raw fetch path | done | `scripts/fetch_raw.py`, `make fetch`, `data/manifests/raw-inputs.json` (59 inputs, hash-checked) |
+| Raw fetch path | done | `scripts/fetch_raw.py`, `make fetch`, `data/manifests/raw-inputs.json` (202 inputs, hash-checked) |
 | Reproduce from a clean clone | done | `make results && make build && make check` |
 | Page figures sourced from results.json | done | 50 pages rewired by `scripts/wire_pages.py`; h1, frame line, prose and meta description print `F.<name>.formatted` |
 | Gate fails on a hand-typed figure | done | rule 25: 63 printed figures checked, 51 allowed literals in `data/charts-prose.csv` with reasons |
@@ -54,11 +54,38 @@
 
 | Item | State | Evidence |
 |---|---|---|
-| Tier 0 ingest (Korf, Janssens, Bike Book, GoldenCheetah, STATS19, Eco-Counter, GBFS) | done, one physical limit | `data/derived/tier0-inventory.csv`: 35 rows, 34 present, 1 blocked; Korf 4,466,832 rows, Janssens 769,311 results + 8,094 course rows + 8,093 GPX members, Bike Book 80,413 files; STATS19 2019–2023 × 3 tables; Eco-Counter 624 counter-years; GBFS 4,594 stations; GoldenCheetah 185-file manifest |
+| Tier 0 ingest (Korf, Janssens, Bike Book, GoldenCheetah, STATS19, Eco-Counter, GBFS) | done, one physical limit | `data/derived/tier0-inventory.csv`: 38 rows, 37 present, 1 blocked; Korf 4,466,832 rows, Janssens 769,311 results + 8,094 course rows + 8,093 GPX members, Bike Book 80,413 files; STATS19 2019–2023 × 3 tables; Eco-Counter 624 counter-years; GBFS 4,594 stations; GoldenCheetah 185-file manifest, activities/raw_json/timeseries_exceptions tables held (90 files, 5.25 GB, hashes match DT-095) |
 | Wikidata cycling extract and coverage funnel | done | `wikidata-races.csv` 41,480 race items, `wikidata-teams.csv` 304, `wikidata-coverage.csv` 12 steps; 508/1,659 corpus names match exactly and 1,064 by tokens; registry teams 0/72 exact and 6/72 by tokens |
 | LeTourDataSet ingest and validation | done | `letour-editions.csv` 118 editions (113 men, 5 women); `letour-validation.csv` 6/6 ingest checks pass; 198 cross-check rows against DT-001, 179 agree and 19 differ (as-ran 2025 and 2026) |
-| GoldenCheetah full deposit, Eco-Counter, GBFS | done, one physical limit | GoldenCheetah: manifest + README + athletes table held (DT-095, 185 files, 52.2 GB listed with LFS sha256); Eco-Counter: DT-096, 624 counter-years 2019–2024, 306,736,084 counts; GBFS: DT-097, 3 systems, 4,594 stations at one timestamp. The 52.2 GB shard set is not downloaded: larger than the 27 GB workspace |
+| GoldenCheetah full deposit, Eco-Counter, GBFS | done, one physical limit | GoldenCheetah: manifest + README + athletes + activities (9 shards, 2.47 GB) + raw_json (80 files, 2.77 GB) + timeseries_exceptions (3.7 MB) held (DT-095, 185 files, 52.2 GB listed with LFS sha256; DS-027); Eco-Counter: DT-096, 624 counter-years 2019–2024, 306,736,084 counts; GBFS: DT-097, 3 systems, 4,594 stations at one timestamp. The 92-file timeseries table (46.95 GB) is not downloaded: larger than the 27 GB workspace (LIM-016) |
 | STATS19 2019–2020 | done | DT-094: streamed from the complete 1979-latest files, hashed whole responses; 2019 casualty 153,158 / collision 117,536 / vehicle 216,381; 2020 115,584 / 91,199 / 167,375; 2019–2020 keeps 268,742 / 208,735 / 383,756 rows |
+
+## Data acquisition — candidate queue and open data (2026-12-18)
+
+`data/candidates.csv` has 6 rows, all resolved. Details and exact reasons are in
+[`docs/data/candidates.md`](docs/data/candidates.md); the acquisition manifest is
+[`data/manifests/acquisitions.csv`](data/manifests/acquisitions.csv).
+
+| Candidate | Decision | Licence / basis | Evidence |
+|---|---|---|---|
+| LeTourDataSet | acquired | MIT, open-licence | `data/raw/letour/`; `SRC-046`, `DS-020`, `DT-086`, `DT-087`; all four files match GitHub master blob hashes on 2026-12-18; 118 editions; 6/6 ingest checks |
+| tw-cycling-data | acquired | CC BY 4.0, open-licence | `data/raw/tw-cycling/`; `SRC-050`, `DS-026`; release dataset-v2026.11.06; sha256 matches CHECKSUMS.txt and datapackage.json; 210,691 rows × 20 columns, 2009–2026 |
+| GCRPD (Kaggle) | rejected | Kaggle terms; derivative | duplicate of DS-003, DS-006 and LeTourDataSet, all held directly |
+| Cycling World Championships 1927–2024 (Kaggle) | rejected | unknown; PCS scrape | prohibited provenance |
+| cyclingdata (CRAN/R) | blocked | unclear; PCS scrape | no open licence and the source is gone: site 404, not on CRAN, no GitHub repo under jenslemb on 2026-12-18 |
+| UCI results and rankings | blocked | official-facts; federation copyright | no bulk download; results tab is a JavaScript page with no file or export links; 2017–2023 held via DS-003; 2024–2026 needs a per-event parser project |
+
+Also acquired from PLAN §25: MMASH 1.0.0 (`SRC-051`, `DS-028`; 24.6 MB, ODC ODbL 1.0, sha256
+verified) and Sport DB 2.0 (`SRC-052`, `DS-029`; 177.8 MB, CC BY 4.0, sha256 verified).
+
+### Blocked data items — exact reason and owner decision
+
+| Item | Reason | What the owner must decide |
+|---|---|---|
+| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 27 GB workspace (LIM-016) | Nothing for the held tables; to hold it, provide a larger workspace or choose the off-worktree mirror (LIM-010) |
+| Raw-data mirror off this worktree | Needs a destination and access (LIM-010) | Where the mirror lives (for example Hugging Face or a GitHub release) and how access is given |
+| UCI results 2024–2026 | No bulk export and no open licence; per-event PDFs only (LIM-017) | Whether to approve a per-event parser project; it is not a bulk download |
+| cyclingdata R package | No open licence, source gone, ProCyclingStats provenance | No decision needed; it stays refused unless the author republishes with an open licence and non-PCS provenance |
 
 ## Phase 2 — variable audit
 
@@ -139,7 +166,9 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 | CI deploy target | Phase 7 | GitHub Pages publishes on every push to `handbook/main`; the custom domain `samurairide.com` and its DNS records still need the owner's yes |
 | AdSense timing and consent platform | Phase 7 | ads off by default; rule 23 blocks them until trust pages and CMP are ready |
 | Archive the old `main` branch | repo settings | untouched; needs the owner's yes |
-| Raw-data mirror (Hugging Face or a release asset) | MAJ-6 | needs the owner's yes for where it lives |
+| Raw-data mirror (Hugging Face or a release asset) | MAJ-6 | needs the owner's yes for where it lives (LIM-010) |
+| GoldenCheetah timeseries table (46.95 GB) | data/raw/goldencheetah | not held; larger than the 27 GB workspace (LIM-016); needs a larger workspace or the off-worktree mirror (LIM-010) |
+| UCI results 2024–2026 | data | not held; no bulk export and no open licence (LIM-017); the owner decides whether to approve a per-event parser project |
 | Management review MR-001 | QMS | not held; the owner must schedule it (LIM-015) |
 
 ## Major findings — closed or deferred
@@ -148,7 +177,7 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 - **MAJ-2**: closed by decision. Every sub-100 chart carries a written small-sample note; no data was padded and no chart was withheld.
 - **MAJ-4**: closed for the 74 chart pages audited. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order. CH-075 to CH-085 use the same template and are checked by R24, R25 and R26.
 - **MAJ-5**: closed in code. The gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings (LIM-014).
-- **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. The off-GitHub mirror is deferred to the owner (LIM-010); the custom domain is LIM-007.
+- **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. Data acquisition is closed (2026-12-18): the candidate queue is resolved and the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held; the 46.95 GB timeseries table is LIM-016. The off-GitHub mirror is deferred to the owner (LIM-010); the custom domain is LIM-007.
 
 Every remaining owner or external item is a stated limitation with an owner and a trigger. The full
 set is in [`qms/records/limitations.csv`](qms/records/limitations.csv).
