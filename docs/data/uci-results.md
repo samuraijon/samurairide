@@ -55,7 +55,7 @@ grand-tour stage-length chart `CH-087` at `/charts/grand-tour-stage-length/` fro
 
 ## What was asked for, and what arrived
 
-This closes the placements half of `GR-007`. The site held rider-level results for 2017–2023 from the UGent deposit (`DS-003`); this deposit extends that back seven years to 2010. **Placements are now held 2010–2023**, with 2017–2020 covered twice by two independent sources.
+This closes the placements half of `GR-007`. The site holds rider-level results for 2010–2020 from the UCI deposit (`DS-006`, `DT-007`), 2017–2023 from the UGent deposit (`DS-003`) with 2017–2020 covered twice by two independent sources, and 2024–2026 from the official UCI Competition API (`DS-031`, `DT-109`). **Placements are held 2010–2026**; placements before 2010 remain out of scope for release 1 (owner decision 2026-12-08, `GR-015`; `LIM-017`).
 
 | | Value |
 |---|---|

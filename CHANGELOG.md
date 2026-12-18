@@ -1,3 +1,23 @@
+## rev 95 — 2026-12-18
+
+**Closure records have one owner and one gate: PLAN §31.**
+
+PLAN rev 52 makes §31 the canonical closure register and adds rows for LR-006/I3, LR-008, the
+remaining crossover cards, sensitive charts and Phase 7 models, each blocked or deferred with the
+exact owner input. R4 stays blocked on the lost 24-event route layer with the owner choice stated
+and no scope claim. The release-gate blocker uses one sentence in PLAN opening and §31,
+`STATUS.md`, the records index, `releases.csv` and the restoration board: PG-002 is blocked, not
+signed; PR-005 requires an audit sample for all 88 release-1 charts, a release manifest and a
+signature by a permitted signer who did not author the content; LIM-011 human checks must also
+pass. `releases.csv` gains a blocked `PG-002` row and canonical note; `PG-001` stays released.
+`STATUS.md` and the restoration board point to §31 instead of duplicating open rows. Stale
+placement coverage (now 2010–2026), raw size (7.6 GB in 83,624 files) and workspace notes are
+fixed; CR-046 is backfilled in `change-requests.csv` (46 CR) and CR-049 records this pass. Gate
+rule R30 fails when §31, `limitations.csv`, `releases.csv`, STATUS or the restoration board
+disagree, and checks the neutral `/imprint/` wording.
+
+Build 9,954 pages; gate PASS, 0 warnings.
+
 ## rev 94 — 2026-12-18
 
 **Closure review corrections: PG-002 recorded as a blocker, R4 left to the owner, stale notes fixed.**

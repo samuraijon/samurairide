@@ -1,5 +1,29 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — canonical closure records and R30 gate
+
+- **One release-gate statement.** PLAN opening and §31, STATUS top, `qms/records/README.md`, the
+  `PG-002` note in `releases.csv` and the restoration board carry the same sentence: PG-002 is
+  blocked, not signed; PR-005 requires an audit sample covering all 88 release-1 charts (AUD-010
+  covers 74; CH-075 to CH-088 were added later), a release manifest (site version, data version,
+  script versions), and a signature by a permitted signer who did not author the content; LIM-011
+  human checks must also pass. `releases.csv` gains a `note` column and a blocked `PG-002` row;
+  `PG-001` stays released.
+- **No invented scope decisions.** PLAN §31 rows for Restoration R4, Phase 7 models, Sensitive
+  charts, Phase 4 crossover cards, LR-006/I3 and LR-008 state blocked/deferred status and the exact
+  owner input. STATUS keeps a pointer only; the restoration board, R3 pages note and loss register
+  are aligned.
+- **Current facts.** Workspace 32 GB total with 22 GB free; placements held 2010–2026; raw data
+  7.6 GB in 83,624 files; 18 stated limits; 88 charts; 16-measure table; R4 blocked. Stale
+  2010–2023, 1.6 GB and "three built" notes are superseded in current-state docs.
+- **Records.** CR-046 is backfilled in `change-requests.csv` for the 2026-12-11 catalogue closure
+  (PLAN rev 66); CR-049 records this pass, total 46 CR. PLAN rev 52 and CHANGELOG rev 95 carry the
+  change.
+- **Gate.** R30 checks the canonical sentence, LIM-018 inputs, blocked PG-002 fields, the six
+  deferred/blocked §31 rows, the LIM register and counts, fact agreement across current docs,
+  CR-046 in the CSV, and the neutral `/imprint/` wording. Build 9,954 pages; gate PASS 0 warnings;
+  figures/branch check passes.
+
 ## Done 2026-12-18 — closure review corrections
 
 - **Release record added to the blockers.** LIM-018 records that `qms/records/releases.csv` holds

@@ -96,9 +96,9 @@ workspace (32 GB total; 22 GB free on 2026-12-18 at closure). No candidate is le
 
 | Item | Reason | What the owner must decide |
 |---|---|---|
-| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 32 GB workspace (22 GB free on 2026-12-18; `LIM-016`) | Nothing for the held tables; to hold it, provide a larger workspace or choose the off-worktree mirror (`LIM-010`) |
-| Raw-data mirror off this worktree | Needs a destination and access (`LIM-010`); the owner declined GitHub as the destination on 2026-12-18 | Where a non-GitHub mirror lives and how access is given |
-| Road placements before 2010 | No open bulk source; ProCyclingStats is the only complete route (`LIM-017`) | Whether to seek a written licence from ProCyclingStats or another licensed pre-2010 source |
+| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 32 GB workspace (22 GB free on 2026-12-18; `LIM-016`) | See PLAN §31 (`LIM-016`) |
+| Raw-data mirror off this worktree | Needs a destination and access (`LIM-010`); the owner declined GitHub as the destination on 2026-12-18 | See PLAN §31 (`LIM-010`) |
+| Road placements before 2010 | Out of scope for release 1 (owner decision 2026-12-08, `GR-015`; no open bulk source; `LIM-017`) | No action now; reopen only on the inputs in PLAN §31 (`LIM-017`) |
 
 ## What changed in the repo
 

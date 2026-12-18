@@ -1304,6 +1304,191 @@ if (existsSync(join(ROOT, 'dist'))) {
 }
 
 // ---------------------------------------------------------------------------
+// Rule 30: closure records agree with PLAN section 31, limitations and STATUS
+// ---------------------------------------------------------------------------
+// PLAN section 31 is the single closure owner. The release-gate statement, the
+// limitation register, releases.csv, STATUS and the restoration board must agree
+// with it, and no deferred row may carry an owner decision that is not recorded.
+{
+  const canonical =
+    'PG-002 is blocked, not signed: PR-005 requires an audit sample covering all 88 release-1 charts (AUD-010 covers 74; CH-075 to CH-088 were added later), a release manifest (site version, data version, script versions), and a signature by a permitted signer who did not author the content; LIM-011 human checks must also pass.';
+  const norm = (s) => s.split(/\r?\n/).map((line) => line.replace(/^\s*>\s?/, '')).join(' ').replace(/\s+/g, ' ').trim();
+  const hasCanonical = (text) => norm(text).includes(canonical);
+  const required = [
+    'PLAN-V4.md',
+    'STATUS.md',
+    'qms/records/README.md',
+    'qms/records/limitations.csv',
+    'qms/records/releases.csv',
+    'qms/records/change-requests.csv',
+    'data/register.csv',
+    'data/charts.csv',
+    'docs/restoration/STATUS.md',
+    'docs/restoration/loss-register.md',
+    'docs/restoration/R3-pages.md',
+    'docs/data/pre-2010-placements.md',
+    'docs/data/uci-results.md',
+    'docs/data/candidates.md',
+    'src/pages/imprint.astro',
+  ];
+  for (const p of required) if (!exists(p)) fail('R30', `${p} is missing`);
+
+  if (!required.some((p) => !exists(p))) {
+    const plan = read('PLAN-V4.md');
+    const status = read('STATUS.md');
+    const board = read('docs/restoration/STATUS.md');
+    const readme = read('qms/records/README.md');
+    const pre2010 = read('docs/data/pre-2010-placements.md');
+    const uci = read('docs/data/uci-results.md');
+    const loss = read('docs/restoration/loss-register.md');
+    const register = read('data/register.csv');
+    const limitationsText = read('qms/records/limitations.csv');
+    const planOpenEnd = plan.indexOf('\n## 1.');
+    const planOpen = planOpenEnd > 0 ? plan.slice(0, planOpenEnd) : plan;
+    const sec31Start = plan.indexOf('## 31.');
+    const sec31 = sec31Start >= 0 ? plan.slice(sec31Start) : '';
+    if (!sec31) fail('R30', 'PLAN §31 is missing');
+
+    // Release-gate statement: one canonical sentence in every place it is described.
+    if (!hasCanonical(planOpen)) fail('R30', 'PLAN opening does not carry the canonical release-gate sentence');
+    if (!hasCanonical(sec31)) fail('R30', 'PLAN §31 does not carry the canonical release-gate sentence');
+    if (!hasCanonical(status)) fail('R30', 'STATUS top does not carry the canonical release-gate sentence');
+    if (!hasCanonical(readme)) fail('R30', 'qms/records/README.md does not carry the canonical release-gate sentence');
+    if (!hasCanonical(board)) fail('R30', 'docs/restoration/STATUS.md does not carry the canonical release-gate sentence');
+    if (!/PLAN §31 is the single closure record/.test(status)) fail('R30', 'STATUS does not point to PLAN §31 as the single closure record');
+    if (!/PLAN §31/.test(board)) fail('R30', 'restoration board does not point to PLAN §31');
+    if (/^## Owner actions/m.test(status)) fail('R30', 'STATUS keeps a duplicate owner-actions table');
+
+    // No invented scope decision for R4, and no LIM-011-only release claim.
+    if (/record R4 out of scope|R4.{0,80}out of scope|R4.{0,80}outside release 1|R4.{0,80}none for release 1/i.test(`${status}\n${board}\n${sec31}`)) {
+      fail('R30', 'R4 is described with a release-scope decision that no owner recorded');
+    }
+    const closureText = `${planOpen}\n${sec31}\n${status}\n${board}\n${readme}`;
+    if (/outside release 1/i.test(closureText)) fail('R30', 'closure text uses "outside release 1"');
+    if (/none for release 1/i.test(closureText)) fail('R30', 'closure text uses "none for release 1"');
+    if (/(LIM-011[^.\n]{0,80}\bonly\b|\bonly\b[^.\n]{0,80}LIM-011|only withheld sign-off)/i.test(closureText)) {
+      fail('R30', 'closure text treats LIM-011 as the only withheld sign-off');
+    }
+
+    // Limitation register and PLAN section 31 table must name the same rows.
+    const limits = csvRows('qms/records/limitations.csv');
+    const limitIds = limits.map((r) => r.id).filter(Boolean).sort();
+    const sec31LimitIds = [...sec31.matchAll(/^\| (LIM-\d{3}) \|/gm)].map((m) => m[1]).sort();
+    if (limits.length !== 18) fail('R30', `limitations.csv has ${limits.length} rows; the closure count is 18`);
+    const badLimits = limits.filter((r) => r.status !== 'stated' || !r.owner || !r.trigger || !r.limitation || !r.review);
+    if (badLimits.length) fail('R30', `${badLimits.length} limitation row(s) are incomplete or not stated`);
+    if (limitIds.join(',') !== sec31LimitIds.join(',')) {
+      fail('R30', `PLAN §31 LIM rows (${sec31LimitIds.join(', ')}) disagree with limitations.csv (${limitIds.join(', ')})`);
+    }
+    if (!/18 stated limit/i.test(planOpen)) fail('R30', 'PLAN opening does not state 18 limits');
+    if (!/18 stated limit/i.test(status)) fail('R30', 'STATUS does not state 18 limits');
+    const lim18 = limits.find((r) => r.id === 'LIM-018');
+    if (!lim18) {
+      fail('R30', 'LIM-018 is missing');
+    } else {
+      const lim18Text = `${lim18.limitation} ${lim18.why_not_closed} ${lim18.trigger}`;
+      for (const needle of ['PG-002', 'PR-005', '88', 'blocked', 'not signed', 'release manifest', 'permitted signer', 'LIM-011']) {
+        if (!lim18Text.toLowerCase().includes(needle.toLowerCase())) fail('R30', `LIM-018 does not name ${needle}`);
+      }
+    }
+
+    // releases.csv: PG-001 stays released; PG-002 is blocked with the canonical note.
+    const relHeader = read('qms/records/releases.csv').split(/\r?\n/)[0];
+    if (relHeader !== 'id,date,site_version,data_version,charts,qms_check,audit,signed_role,signed,status,note') {
+      fail('R30', `releases.csv header is "${relHeader}", expected the closure columns with note`);
+    }
+    const releases = csvRows('qms/records/releases.csv');
+    const pg1 = releases.find((r) => r.id === 'PG-001');
+    const pg2 = releases.find((r) => r.id === 'PG-002');
+    if (!pg1 || pg1.status !== 'released') fail('R30', 'PG-001 must remain released in releases.csv');
+    if (!pg2) {
+      fail('R30', 'PG-002 is missing from releases.csv');
+    } else {
+      if (pg2.status !== 'blocked') fail('R30', `PG-002 status is "${pg2.status}", expected blocked`);
+      if (pg2.site_version !== 'pending' || pg2.data_version !== 'pending') fail('R30', 'PG-002 must leave site_version and data_version pending');
+      if (pg2.audit !== 'pending' || pg2.signed !== 'pending' || pg2.signed_role !== 'pending') fail('R30', 'PG-002 must leave audit, signed_role and signed pending');
+      if (!/88/.test(pg2.charts || '')) fail('R30', 'PG-002 charts field does not state all 88 release-1 charts');
+      if (!hasCanonical(pg2.note || '')) fail('R30', 'PG-002 note does not carry the canonical release-gate sentence');
+    }
+    if (releases.filter((r) => r.status === 'released').length !== 1) fail('R30', 'releases.csv must hold exactly one released gate (PG-001)');
+
+    // Every deferred or blocked scope row is in PLAN section 31 with owner-input wording.
+    const rowFor = (label) => sec31.split('\n').find((line) => line.startsWith(`| ${label} |`)) || '';
+    const requiredRows = [
+      ['Restoration R4', [/blocked/i, /24-event/, /owner decision/i, /licensed per-event route files/i]],
+      ['Phase 7 models', [/deferred/i, /owner decision/i]],
+      ['Sensitive charts', [/deferred/i, /owner decision/i]],
+      ['Phase 4 crossover cards', [/(blocked|deferred)/i, /owner decision/i]],
+      ['LR-006 / I3 destination month-suitability', [/blocked/i, /owner decision/i]],
+      ['LR-008 / intelligence', [/blocked/i, /owner decision/i]],
+    ];
+    for (const [label, patterns] of requiredRows) {
+      const row = rowFor(label);
+      if (!row) {
+        fail('R30', `PLAN §31 row "${label}" is missing`);
+        continue;
+      }
+      for (const re of patterns) {
+        if (!re.test(row)) fail('R30', `PLAN §31 row "${label}" does not match ${re}`);
+      }
+    }
+
+    // Current facts agree: workspace capacity, placement range, chart and limit counts, R4 state.
+    for (const [file, text] of [
+      ['PLAN-V4.md', plan],
+      ['STATUS.md', status],
+      ['qms/records/limitations.csv', limitationsText],
+      ['data/register.csv', register],
+      ['docs/restoration/loss-register.md', loss],
+    ]) {
+      if (!/32 GB/.test(norm(text))) fail('R30', `${file} does not state the 32 GB workspace`);
+      if (!/22 GB free/.test(norm(text))) fail('R30', `${file} does not state the 22 GB free workspace facts`);
+    }
+    for (const [file, text] of [
+      ['PLAN-V4.md', plan],
+      ['STATUS.md', status],
+      ['qms/records/limitations.csv', limitationsText],
+      ['data/register.csv', register],
+      ['docs/restoration/STATUS.md', board],
+      ['docs/restoration/loss-register.md', loss],
+      ['docs/data/pre-2010-placements.md', pre2010],
+      ['docs/data/uci-results.md', uci],
+    ]) {
+      if (!/2010[–-]2026/.test(norm(text))) fail('R30', `${file} does not state the 2010–2026 placement range`);
+    }
+    const charts = csvRows('data/charts.csv');
+    if (charts.length !== 88) fail('R30', `data/charts.csv has ${charts.length} charts; the closure count is 88`);
+    if (!/88 charts are live/.test(planOpen)) fail('R30', 'PLAN opening does not state 88 charts');
+    if (!/Charts: 88/.test(sec31)) fail('R30', 'PLAN §31 does not state Charts: 88');
+    if (!/88 charts;/.test(status)) fail('R30', 'STATUS does not state 88 charts');
+    if (!/16-measure table/.test(sec31)) fail('R30', 'PLAN §31 does not state the 16-measure table');
+    if (!/16-measure table/.test(status)) fail('R30', 'STATUS does not state the 16-measure table');
+    if (!/R4/.test(status) || !/blocked/i.test(status)) fail('R30', 'STATUS does not record R4 as blocked');
+    const boardR4 = board.split('\n').find((line) => /^\| \*\*R4\*\*/.test(line)) || '';
+    if (!/blocked/i.test(boardR4) || !/PLAN §31/.test(boardR4)) fail('R30', 'restoration board R4 row is not blocked or does not point to PLAN §31');
+
+    // CR-046 is in the records CSV, not only in prose.
+    const crs = csvRows('qms/records/change-requests.csv');
+    if (!crs.some((r) => r.id === 'CR-046')) fail('R30', 'CR-046 is missing from qms/records/change-requests.csv');
+
+    // /imprint/ stays neutral until the owner confirms the registration facts.
+    const imprint = read('src/pages/imprint.astro');
+    if (!/not yet supplied/i.test(imprint) || !/owner has not supplied/i.test(imprint)) {
+      fail('R30', 'src/pages/imprint.astro does not use the neutral not-yet-supplied wording');
+    }
+    if (/(KvK|VAT)\s*[:=]\s*(NL)?\d+/i.test(imprint)) {
+      fail('R30', 'src/pages/imprint.astro asserts a KvK or VAT number that is not recorded');
+    }
+    if (exists('dist/imprint/index.html')) {
+      const builtImprint = read('dist/imprint/index.html');
+      if (!/not yet supplied/i.test(builtImprint)) fail('R30', 'built /imprint/ does not show not yet supplied');
+      if (/(KvK|VAT)\s*[:=]\s*(NL)?\d+/i.test(builtImprint)) fail('R30', 'built /imprint/ asserts a KvK or VAT number');
+    }
+    note(`R30 closure records agree: 18 limits, PG-002 blocked, 6 deferred/blocked rows, CR-046 present, facts and imprint aligned`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 and IMS aligned\n');

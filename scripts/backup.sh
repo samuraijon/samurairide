@@ -4,7 +4,7 @@
 # lost worktree or a bad reset can be restored from it without a remote.
 #
 #   scripts/backup.sh              tag and bundle now
-#   scripts/backup.sh --raw        also archive the 1.4 GB of raw deposits
+#   scripts/backup.sh --raw        also archive the raw deposits (7.6 GB on 2026-12-18)
 #   scripts/backup.sh --list       list the backups held
 #
 # Bundles go to backups/ (gitignored) and are named by the minute. The newest 10

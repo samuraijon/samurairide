@@ -1,8 +1,11 @@
 # R3 — the page families, and what each one rests on
 
 > `GR-013`. R3 orders five families: `/atlas/` → `/map/` → race pages → `/sportives/` → `/gran-fondo/`.
-> Three are built. Two are still missing the layer `NC-004` destroyed, and this file says so rather
-> than leaving "R3 blocked" to cover both cases.
+> All five families build: `/atlas/` retired to `/appendix/corpus/`, `/map/` and race pages draw
+> routes, and `/sportives/` and `/gran-fondo/` are index pages from `DT-030` (no route geometry).
+> The 24-event route layer `NC-004` destroyed is still not recovered; R4 is blocked on an owner
+> decision to close R4 without the lost layer or to supply licensed per-event route files
+> (PLAN §31, LR-005).
 >
 > Measured on 2026-12-08: `DT-017` covers 8,092 routes with 0 tolerance failures (median 0.0384 km,
 > max 0.2226 km, median 86 drawn vertices, payload 4.79 MB). The build produces 1,739 race pages and
@@ -68,8 +71,8 @@ disagrees with the registered row counts, so the promise cannot rot between buil
 | `/gran-fondo/` | **built 2026-12-10.** The six events with a confirmed GPX, their terms, and the 2% length test that would decide whether a route layer is publishable. No geometry is drawn. |
 
 All five families build. Both index pages state that the 24-route layer `NC-004` destroyed is
-still not recovered. What would upgrade them from an index to a route layer: written permission
-per event, then the 2% test. That is R4, a sourcing task, not a page task.
+still not recovered. R4 is blocked (PLAN §31): the owner must decide to close R4 without the lost
+layer or supply licensed per-event route files, then run the 2% test. No page task is open.
 
 ## Update 2026-12-08 (rev 23)
 
@@ -81,4 +84,5 @@ per event, then the 2% test. That is R4, a sourcing task, not a page task.
   demand. Method: `docs/analysis/map-layers.md`.
 - Pre-2010 results are no longer wholly out of scope: `DT-020` holds 4,868 top-ten placings from
   513 editions (491 men, 22 women), published at `/appendix/pre-2010/`.
-- Still missing: `/sportives/` and `/gran-fondo/`. See `docs/WORKLOG.md` for the ordered re-acquisition.
+- On 2026-12-08 `/sportives/` and `/gran-fondo/` were still missing; this was superseded on
+  2026-12-10 when both were built as index pages. R4 remains blocked (PLAN §31, LR-005).

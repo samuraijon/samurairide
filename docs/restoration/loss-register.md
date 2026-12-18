@@ -31,16 +31,17 @@ No branch contains `/sportives/`, `/gran-fondo/`, `/intelligence/`, the 945-trac
 | `LR-002` | 945-trace atlas and the rule that chose those 945 | `NC-004`; `docs/data/ugent-corpus.md` | **Rule unrecoverable.** The subset cannot be reproduced | Replaced by the 8,092-route census; old atlas retired to `/appendix/corpus/` |
 | `LR-003` | First `/map/` | `NC-004` | **Not recovered** | Replaced by a different map design |
 | `LR-004` | `/sportives/` dataset and page | `NC-004`; R3 | **Partly replaced, not recovered.** The lost dataset is gone. A new 13-event layer (`DT-030`) was built from organiser pages on 2026-12-09. It holds field sizes, not routes, because the GPX files carry no redistribution licence. | `CH-022` built; no sportive geometry |
-| `LR-005` | `/gran-fondo/` 24-event layer: first-party dates, measured profiles | `NC-004`; R4 | **Not recovered.** Only the column names `figures_status`, `figures_source` survive | `R4` blocked |
-| `LR-006` | 24 destination route brochures and month-suitability | catalogue `I3` | **Not recovered** | `I3` carries a written disposition in `docs/analysis/catalogue-status.md`; sample not recoverable |
+| `LR-005` | `/gran-fondo/` 24-event layer: first-party dates, measured profiles | `NC-004`; R4 | **Not recovered.** Only the column names `figures_status`, `figures_source` survive | `R4` blocked; owner decision to close R4 without the lost layer or supply licensed per-event route files (PLAN §31) |
+| `LR-006` | 24 destination route brochures and month-suitability | catalogue `I3` | **Not recovered** | `I3` carries a written disposition in `docs/analysis/catalogue-status.md`; blocked/deferred with owner choice in PLAN §31: keep the disposition, or supply a licensed new destination sample |
 | `LR-007` | EuroVelo ODbL route layer and cycleway km | catalogue `I1`, `I2` | **Replaced 2026-12-09.** Rebuilt from OpenStreetMap route relations (`SRC-018`, `DT-029`), not from the lost file. Development status (`I1`) now comes from `SRC-024` and is charted; cycleway km (`I2`) stays a written disposition, so this is a new layer, not the old one. | `CH-021` and `CH-028` built; `I2` disposition |
-| `LR-008` | `/intelligence/` | `NC-004` | **Not recovered; content unknown.** No surviving spec names what it held | Cannot be rebuilt on purpose |
+| `LR-008` | `/intelligence/` | `NC-004` | **Not recovered; content unknown.** No surviving spec names what it held | Cannot be rebuilt on purpose; blocked with owner decision to retire `/intelligence/` or specify purpose and a licensed source (PLAN §31) |
 | `LR-009` | Old `pipeline/` scripts and derived tables | `NC-004` | **Not recovered as files.** Any rule the new pipeline does not restate is gone | Reproducibility depends on what was written down since |
 | `LR-010` | PLAN v3 | `PLAN-V4.md` header | **Lost.** Chat only, never committed | Branch merge folded into v4; the rest gone |
 | `LR-011` | Wikidata API responses (`DS-002`) | register note | **Never archived.** Derived birth dates held, responses not | Minor; re-fetchable |
 
 Two non-losses, recorded so they are not counted twice: pre-2010 placements are a **decided limit**
-(`GR-015`), and non-free team logos were **refused by licence**, never held.
+(`GR-015`), and non-free team logos were **refused by licence**, never held. Placement coverage is
+held for 2010–2026 (`GR-007`: UCI 2010–2020, UGent 2017–2023, UCI API 2024–2026).
 
 ## Unknown losses
 
@@ -62,13 +63,15 @@ containment field says so; this register is the list.
 
 | Item | Route | Difficulty |
 |---|---|---|
-| `LR-004`, `LR-005`, `LR-006` | Re-acquire from UCI Gran Fondo World Series communiqués and organiser pages, facts only | Sourcing, needs per-event permission |
+| `LR-004`, `LR-005`, `LR-006` | Re-acquire facts from UCI Gran Fondo World Series communiqués and organiser pages; per-event permission and licensed route files required; exact owner decisions in PLAN §31 | Sourcing, needs per-event permission |
 | `LR-007` | Re-fetch EuroVelo GPX under ODbL, kept as its own share-alike artefact | Fetch plus licence separation |
 | `LR-002` | Cannot be recovered. The replacement census is the answer | Done |
-| `LR-008` | Cannot be recovered. Its name has to be retired or replaced by a stated purpose | Decision |
+| `LR-008` | Cannot be recovered; owner decision in PLAN §31: retire `/intelligence/` or specify a stated purpose and licensed source | Decision |
 
 ## Standing risk
 
-`GR-014` / `CA-005` remain open: `data/raw/` holds about 1.6 GB and is still gitignored with no mirror.
-The hashes are registered, so every file is re-fetchable, but a worktree restart still deletes the
-local copies. This register records the first loss; nothing yet prevents a second.
+`GR-014` / `CA-005` remain open: `data/raw/` holds 7.6 GB in 83,624 files (2026-12-18) and is
+still gitignored with no off-worktree mirror; the workspace filesystem is 32 GB total with 22 GB
+free on 2026-12-18. The hashes are registered, so every file is re-fetchable, but a worktree
+restart still deletes the local copies. The mirror destination is LIM-010 in PLAN §31. This
+register records the first loss; nothing yet prevents a second.

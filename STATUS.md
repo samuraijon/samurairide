@@ -2,7 +2,9 @@
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
 **Last updated:** 18 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** final — content, data and chart engineering complete (2026-12-18). No executable content, data or chart engineering item remains. Every remaining row is recorded in PLAN §31 with its exact owner or external input; the 18 stated limitations are in `qms/records/limitations.csv`. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, UCI road results 2024–2026 are held and charted, cyclingdata is held as published stage facts, and pre-2010 placements are out of scope for release 1 (LIM-017). 88 charts; 42 studies = 27 executed + 0 executable + 15 written dispositions. `qms-check` PASS, 0 warnings. Formal `PG-002` sign-off is still open: LIM-011 human accessibility/comprehension checks and LIM-018 release record (88-chart audit sample, release manifest and signature). R4 and other deferred scope carry their exact owner inputs in PLAN §31.
+**Plan status:** final — content, data and chart engineering complete (2026-12-18). PLAN §31 is the single closure record; this file does not keep a second open-row table. No executable content, data or chart engineering item remains. The 18 stated limits are in `qms/records/limitations.csv`. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, UCI road results 2024–2026 are held and charted, cyclingdata is held as published stage facts, placements are held 2010–2026 (GR-007), and pre-2010 placements are out of scope for release 1 (LIM-017; recorded owner decision 2026-12-08, GR-015). 88 charts; 16-measure table and 88-chart branch table match the files; 42 studies = 27 executed + 0 executable + 15 written dispositions; 9,954 pages build; `qms-check` PASS, 0 warnings.
+
+**Release gate status:** PG-002 is blocked, not signed: PR-005 requires an audit sample covering all 88 release-1 charts (AUD-010 covers 74; CH-075 to CH-088 were added later), a release manifest (site version, data version, script versions), and a signature by a permitted signer who did not author the content; LIM-011 human checks must also pass.
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -17,7 +19,7 @@
 | Item | State | Evidence |
 |---|---|---|
 | AUD-005 findings and CAPAs logged | done | `qms/records/audits.csv`, `nonconformities.csv` (25 rows), `corrective-actions.csv` (21 rows) |
-| QMS and gate updated first | done | `scripts/qms-check.mjs` rules 19–29 |
+| QMS and gate updated first | done | `scripts/qms-check.mjs` rules 19–30 |
 | Cleanup (§9.2) | done | 26 root PNGs and 4 `tmp_charts_*.png` removed; `/*.png` ignored |
 | Broken links | done | 2 fixed; rule 19 scans 96 links and passes |
 | `editorial_data` complete | done | 88 of 88; rule 20 makes it mandatory |
@@ -81,9 +83,9 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 
 | Item | Reason | What the owner must decide |
 |---|---|---|
-| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 32 GB workspace (22 GB free on 2026-12-18; LIM-016) | Nothing for the held tables; to hold it, provide a larger workspace or choose the off-worktree mirror (LIM-010) |
-| Raw-data mirror off this worktree | Needs a destination and access (LIM-010); the owner declined GitHub as the destination on 2026-12-18 | Where a non-GitHub mirror lives and how access is given |
-| Road placements before 2010 | No open bulk source; ProCyclingStats is the only complete route (LIM-017) | Whether to seek a written licence from ProCyclingStats or another licensed pre-2010 source |
+| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 32 GB workspace (22 GB free on 2026-12-18; LIM-016) | See PLAN §31 (LIM-016) |
+| Raw-data mirror off this worktree | Needs a destination and access (LIM-010); the owner declined GitHub as the destination on 2026-12-18 | See PLAN §31 (LIM-010) |
+| Road placements before 2010 | No open bulk source; ProCyclingStats is the only complete route (LIM-017; GR-015 decision recorded 2026-12-08) | See PLAN §31 (LIM-017) |
 
 ## Phase 2 — variable audit
 
@@ -136,9 +138,9 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Item | State |
 |---|---|
 | Trust pages | done: imprint, disclaimer, privacy, terms, corrections, accessibility, advertising |
-| IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps and 15 recorded limitations; gate R28 |
+| IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps; 18 stated limitations are now recorded; gate R28 |
 | Methods page to §25 | done (`/method/`) |
-| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (rev 77) |
+| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 95) |
 
 ## Decisions recorded
 
@@ -152,7 +154,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 |---|---|---|
 | GR-002 kit image crawl | closed | `kit-images.csv` 303 images, `kit-palettes.csv` 2,417 rows, `kit-crawl-log.csv` 497 decisions; DT-005/DT-098 registered and hashes refreshed |
 | GR-012 crawl automation | closed, fully automated | run [`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) green; it committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to `handbook/main` with 21 new images and 21 new decisions; the workflow refreshes records before committing, skips a no-op and retries a rejected push; gate R27 |
-| GR-013 restoration R0–R5 | automated part closed; human-only part deferred | R3 five of five families; `AUD-011` 106 template witnesses, 0 DOM violations; keyboard, screen-reader, contrast and comprehension are LIM-011 |
+| GR-013 restoration R0–R5 | R0–R3 done; R4 and R5 blocked | R3 five of five families; R4 blocked on lost data and owner choice; R5: `AUD-011` 106 template witnesses, 0 DOM violations; human checks LIM-011 and release record LIM-018/PG-002 blocked; exact inputs in PLAN §31 |
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |
 | GR-020 390 px reflow | closed | key-number fallback at ≤720 px; 390 px measurements in `verification/reflow-390.txt`; gate R26 on every chart page |
 
@@ -166,33 +168,18 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Custom domain `samurairide.com` | optional; not connected | host is final for this build (GitHub Pages, CR-034); connecting needs the owner's yes, a DNS change and the Pages setting (LIM-007; PLAN §31) |
 | Ads | off — final on this host | LIM-008; CR-034; built site has no AdSense script and `dist/ads.txt` is a comment only |
 
-## Owner actions — exact input to close each stated limitation (PLAN §31)
+## Closure and owner inputs
 
-Every row is a stated limitation with an owner and trigger in
-[`qms/records/limitations.csv`](qms/records/limitations.csv). No engineering item is open; the
-agent does not invent legal facts, owner approvals, credentials or human test results.
+PLAN §31 is the only closure record. It lists every remaining limitation, blocked scope decision,
+deferred item and release-record row with the exact owner or external input required. This file
+does not keep a second copy. `qms/records/limitations.csv` holds the 18 structured limitation rows;
+`qms/records/releases.csv` holds `PG-001` (`released`) and `PG-002` (`blocked`). The agent does not
+invent legal facts, owner approvals, credentials or human test results.
 
-| Row | Where | Exact owner or external input |
-|---|---|---|
-| Imprint (LIM-006) | `/imprint/` | Owner sends: confirm the published operator/legal name; give a geographic or postal address allowed for publication; give the KvK number if registered or "not registered"; give the VAT number if registered or "not registered". The page already names `Samurai Jon (samuraijon)`, the Netherlands and `hello@cyclingmeasured.com`. No credentials. |
-| Custom domain (LIM-007) | Phase 7 | GitHub Pages and ads-off are final for this build. If the owner wants `samurairide.com`: owner yes; DNS edit at the registrar (apex A/AAAA and `www` CNAME per GitHub Pages); custom domain and HTTPS in GitHub **Settings → Pages** (repo-admin access if the agent sets it). Code then removes the `/samurairide` base path. |
-| Ads (LIM-008) | Phase 7 | No action while ads stay off on Pages. To enable later: ad-capable host with the domain live, `PUBLIC_ADSENSE_CLIENT` (`ca-pub-…`), Auto ads or manual units with slot ids, privacy-policy contact email/date/operator name/postal address, certified CMP and Consent Mode for EEA/UK/Switzerland, and AdSense site verification plus consent message. |
-| Other Phase 7 steps (LIM-009) | Phase 7 | Explicit owner yes for any optional step (custom domain, ads, affiliate, sponsorship); nothing else goes live without it. |
-| Raw-data mirror (LIM-010) | MAJ-6 | Owner names a non-GitHub destination and gives write access: S3/R2/B2 endpoint, bucket, prefix and keys; or SSH/rsync host, user, path and key; or Dropbox folder and app token. GitHub was declined on 2026-12-18; local `backups/` is on the same volume. |
-| GoldenCheetah timeseries (LIM-016) | data/raw/goldencheetah | A workspace or the chosen mirror (LIM-010) with at least 47 GB free (current workspace has 22 GB free); Hugging Face read token only if Hub access requires it. Dataset: `https://huggingface.co/datasets/GoldenCheetah/opendata-test` (92 files, 46.95 GB). |
-| Road placements before 2010 (LIM-017) | data | Out of scope for release 1 (decision 2026-12-08, GR-015); no action. Reopen only with a written ProCyclingStats licence, a citable 1903–2009 academic compilation with a DOI, or a machine-readable organiser archive. |
-| Archive old `main` branch (LIM-013) | repo settings | Owner yes and GitHub repo-admin action (or admin token) to archive/rename or delete `main`; `handbook/main` stays the release branch. |
-| GitHub failure email (LIM-014) | monitoring | Owner confirms in GitHub notification settings that Actions failure email is enabled for `samuraijon/samurairide`, with the date; no credential. |
-| Management review MR-001 (LIM-015) | QMS | Owner schedules MR-001, reviews the prepared inputs (AUD-012, QO-1…15, 22 risks, 25 NC, 21 CA, 44 CR, 18 limits) and records minutes plus a `management-reviews.csv` row with decisions and the next review date. |
-| Human accessibility and comprehension (LIM-011) | `/accessibility/`; AUD-011 | A person runs the four checks in `qms/records/audits/AUD-011-accessibility.md`: keyboard-only pass, screen-reader order, browser contrast and 390 px touch targets, and 5 first-time readers (at least 3 of 5 state one finding and one limitation). Record date, browser/device and results. Gate-blocking; no credential. |
-| Release record PG-002 (LIM-018) | QMS | Publisher records the release manifest (site version, data version, script versions) and an audit sample covering all 88 release-1 charts (AUD-010 covers 74; CH-075–CH-088 were added later); after LIM-011 human checks, a permitted signer who did not author the content signs PG-002 with role, name and date. |
-
-Closed since the previous pass (not owner actions): UCI road results 2024–2026 are held from the
+Closed since the previous pass (not open items): UCI road results 2024–2026 are held from the
 official Competition API (`SRC-054`, `DS-031`, `DT-109`) and charted as CH-086 (`DT-110`).
-IMS limits LIM-001–005 and LIM-012 have no engineering action and keep their stated triggers. R4
-(24-event gran-fondo route layer) is blocked on lost data and needs an owner scope decision or
-licensed per-event route files; deferred models and sensitive/excluded scope have no held-data
-work. See PLAN §31.
+IMS limits LIM-001–005 and LIM-012 keep their stated triggers in PLAN §31. R4, the remaining
+crossover cards, deferred models, sensitive charts, LR-006/I3 and LR-008 point to PLAN §31.
 
 ## Major findings — closed or deferred
 
@@ -202,5 +189,6 @@ work. See PLAN §31.
 - **MAJ-5**: closed in code. The gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings (LIM-014).
 - **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. Data acquisition is closed (2026-12-18): the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, cyclingdata is held as published stage facts, and UCI road results 2024–2026 are held from the official Competition API. The 46.95 GB timeseries table is LIM-016; pre-2010 placements are LIM-017. The off-GitHub mirror is deferred to the owner (LIM-010); the custom domain is LIM-007.
 
-Every remaining owner or external item is a stated limitation with an owner and a trigger. The full
-set is in [`qms/records/limitations.csv`](qms/records/limitations.csv).
+Every remaining limitation, blocked scope decision, deferred item and release-record row is in
+PLAN §31. The structured limit register is
+[`qms/records/limitations.csv`](qms/records/limitations.csv).

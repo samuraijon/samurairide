@@ -38,8 +38,11 @@ an open one, which is how an unresolved question stops being asked. The options 
    basis — derived figures only, never the dataset), or
 3. an organiser archive that publishes machine-readable results for the missing decades.
 
-Until one of those arrives, "placements 2010–2023" is the honest coverage statement, and it is the
-one in the plan (§25) and on every chart built from `DT-007`.
+Until one of those arrives, "placements 2010–2026" is the honest coverage statement: 2010–2020
+UCI deposit (`DS-006`, `DT-007`), 2017–2023 UGent (`DS-003`) and 2024–2026 UCI Competition API
+(`DS-031`, `DT-109`). Pre-2010 placements are out of scope for release 1 by owner decision on
+2026-12-08 (`GR-015`; `LIM-017`), and this is the range in the plan (§25, GR-007) and on the
+charts.
 
 ## Records
 
