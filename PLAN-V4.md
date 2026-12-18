@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 49 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
+> **QMS-DOC-001** · rev 50 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -8,25 +8,24 @@
 
 *Master plan. Supersedes `PLAN-GRAPHS.md` (v2, kept for the audit trail). v3 existed only in chat and was never committed; its branch merge and topic map are folded in below.*
 
-> **Plan status: complete (2026-12-18).** All phases are done; H4 respiratory rate is charted as
-> CH-088 from the held Sport DB 2.0 archive, so every catalogue row is charted (27) or carries a
-> written disposition (15); no row is executable or blocked. Deployment runs on
-> GitHub Pages: the `pages` workflow builds, gates and publishes `dist/` at
-> <https://samuraijon.github.io/samurairide/>. Ads stay off, because GitHub's terms keep ad revenue
-> off Pages. Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah
-> activities, raw_json and timeseries_exceptions tables are held, cyclingdata is held as published
-> stage facts, and UCI road results 2024–2026 are held from the official Competition API. The site
-> is finished: B4 DNF hazard is charted as CH-086, grand-tour stage length as CH-087 and
-> respiratory rate as CH-088. The catalogue stands at 27 executed, 0 executable from data already
-> held and 15 written dispositions. The
-> 46.95 GB timeseries table (LIM-016), the off-GitHub raw-data mirror (LIM-010) and pre-2010
-> placements (LIM-017) are the open data limits. All other owner/external limits are in
+> **Plan status: final — engineering complete (2026-12-18).** No executable engineering item
+> remains. Every catalogue row is charted (27) or carries a written disposition (15); 88 charts are
+> live; 42 studies are resolved. Deployment runs on GitHub Pages: the `pages` workflow builds,
+> gates and publishes `dist/` at <https://samuraijon.github.io/samurairide/>. Ads stay off, because
+> GitHub's terms keep ad revenue off Pages. Data acquisition is closed: the candidate queue is
+> resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held,
+> cyclingdata is held as published stage facts, and UCI road results 2024–2026 are held and
+> charted from the official Competition API. Pre-2010 placements are out of scope for release 1
+> (LIM-017; GR-015). The release gate (`qms-check`) passes with 0 warnings; the formal `PG`
+> sign-off is withheld only for the two human acceptance checks (LIM-011). **§31 records every
+> remaining row and the exact owner or external input it waits for**; all 17 stated limits are in
 > [`qms/records/limitations.csv`](qms/records/limitations.csv).
 
 ## Revision history
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 50 | 2026-12-18 | Final closure record (§31): every remaining row is closed by record or carries its exact owner/external input; GitHub Pages and ads-off confirmed final for this build; pre-2010 stays out of scope for release 1; MR-001 inputs ready; §21/§22 state and `STATUS.md`, limitations register and restoration board aligned | The owner asked to finish the plan to an explicit final closed state without re-auditing completed work | CR-047 |
 | 49 | 2026-12-18 | H4 single-source display: `/charts/` card, study entry, Rider branch notes and chart page aggregates read `analysis/respiratory-rate/results.json`; hand-typed summary figures removed | A final consistency pass found copied H4 figures and CSV-side aggregate recalculation outside `results.json` | CR-045 |
 | 48 | 2026-12-18 | H4 provenance and rounding correction: DT-112 carries age (18–60) and binary sex code from Dem.txt; phase medians stored to 2 dp and rise/ratio computed from unrounded medians; card and copy aligned; physiology source line updated | The review found Dem.txt was not read, derived values used rounded medians, and stale OpenData wording remained | CR-044 |
 | 47 | 2026-12-18 | H4 respiratory rate built as CH-088 (DT-112, Sport DB 2.0, 12 cycling sessions); catalogue 27 executed, 0 executable, 15 dispositions; 87 → 88 charts; Riders branch, study page, thumbnail manifest and records updated | The owner asked to finish the plan: the last executable study is ingested and charted | CR-043 |
@@ -413,11 +412,11 @@ Before a chart is approved, its record states: exact source and stable ID; permi
 | **4a. The Soup** | Pre-registered all-pairs rank screen (§16) | Dictionary frozen before the run; FDR and permutation null reported; nulls published | done |
 | **5. Maps & tools** | Stage explorer (all stages filterable), calculators | Aspect preserved N–S and E–W; known-number checks pass | done |
 | **6. Evidence** | 100 study pages distributed across branches | Citations resolve; no raw tables | done as executed: 27 studies charted, 0 executable, 15 dispositions; 100-page target retired |
-| **7. Models** | CP/W′, GAM/Cox, GBM — only where n is sufficient | Baseline beaten or not shipped | deferred — owner (LIM-007–LIM-009) |
+| **7. Models** | CP/W′, GAM/Cox, GBM — only where n is sufficient | Baseline beaten or not shipped | not built — optional, no release-1 chart depends on it; deferred scope (§31) |
 | **Q0. QMS foundation** | Manual, policy, scope, process map, document control, ID scheme, register schema | `qms-check` runs and passes rules 1–4, 6 | done |
 | **Q1. Controls** | Risk register, objectives, NC/CR logs, release gate | First audit recorded | done |
 | **Q2. First audit** | AUD-002 against the release gate and traceability chain | No major finding open | done |
-| **Q3. Review** | Metrics, comprehension test, MR-001 | Objectives vs targets recorded, decisions minuted | deferred — owner (LIM-015) |
+| **Q3. Review** | Metrics, comprehension test, MR-001 | Objectives vs targets recorded, decisions minuted | open — comprehension test (LIM-011) and owner MR-001 (LIM-015); inputs ready (§31) |
 
 **K3 is closed as an exclusion, not left open.** The kit-deal table has 24 team lineages; the UCI road results give 864 non-empty winning-team strings. After normalisation, 4 of the 24 lineages match exactly and 7 reach Jaccard 0.6; the results stop at 2020 while deals run to 2027. A per-season team-id crosswalk would be needed. The measurement and decision are in [`docs/analysis/k3-decision.md`](docs/analysis/k3-decision.md) and [`scripts/k3_match.py`](scripts/k3_match.py).
 
@@ -562,7 +561,7 @@ The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/in
 | **R4** | Re-curate the human layer: 24 events, first-party dates, measured profiles | Editorial Reviewer | Every row carries `figures_status` and `figures_source`; unreachable rows say so |
 | **R5** | Gates | Quality Owner | §15 passes; `PG-002` signed |
 
-**State, 2026-12-12.** R0, R1 and R2 are done. The R2 pipeline passes its tolerance, and `DT-017` earns that tolerance for every one of the 8,092 routes the pages draw. The 2023 Tour stage 17 edition page prints its registered `DT-003` ascent of **5,570 m**; `DT-017` gives **5,399 m** for the drawn route, and the ASO preview gives **5,100 m** (rounded). The old 5,362 m target came from the lost build and is retired by `CR-032`. R3 has five of five families built. R4 and R5 are deferred to LIM-011, each with a named prerequisite. The board with evidence is [`docs/restoration/STATUS.md`](docs/restoration/STATUS.md), and the hash check is `scripts/verify_deposit.py`.
+**State, 2026-12-18.** R0, R1, R2 and R3 are done. The R2 pipeline passes its tolerance, and `DT-017` earns that tolerance for every one of the 8,092 routes the pages draw. The 2023 Tour stage 17 edition page prints its registered `DT-003` ascent of **5,570 m**; `DT-017` gives **5,399 m** for the drawn route, and the ASO preview gives **5,100 m** (rounded). The old 5,362 m target came from the lost build and is retired by `CR-032`. R3 has five of five families built; `/sportives/` and `/gran-fondo/` are index pages from `DT-030`, not the lost 24-route geometry. R4's lost 24-event layer is not held and has no licensed replacement: it is a stated sourcing limit, not an executable engineering task (§31). R5's automated checks pass; its four human checks wait on a person (`LIM-011`). The board with evidence is [`docs/restoration/STATUS.md`](docs/restoration/STATUS.md), and the hash check is `scripts/verify_deposit.py`.
 
 **Capture-on-sight.** Organiser GPX files rotate annually and the deposit is a 2023 snapshot. Every route file is stored as bytes with its retrieval date; a URL alone is not evidence. Where a file has already been replaced, the profile says which year it describes — or does not exist.
 
@@ -570,7 +569,7 @@ The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/in
 
 ## 22. Durability (`NC-004`, `PR-007`)
 
-- **Raw** data lives in `data/raw/` (gitignored), is registered with a sha256, and is mirrored off the worktree. A gitignored directory in an ephemeral worktree is a deletion waiting for a restart.
+- **Raw** data lives in `data/raw/` (gitignored) and is registered with a sha256. It must be mirrored off the worktree, but that mirror is not built yet (`LIM-010`): the local tarball under `backups/` is on the same volume and does not satisfy this. A gitignored directory in an ephemeral worktree is a deletion waiting for a restart.
 - **Derived** data and code are always committed.
 - **Licence separation.** EuroVelo GPX is **ODbL** (open data since October 2024) and carries share-alike. It lives in its own artefact with the attribution string naming the download date, and is never merged into CC BY race geometry.
 - **Closure.** `NC-004` closes only when a fresh worktree restores from the remote and rebuilds a chart unaided. Until then it stays open, and the plan says so.
@@ -779,7 +778,7 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | **GR-011** | No canonical team identifier: "Lidl-Trek", "Lidl-Trek women", "Lidl-Trek Future Racing" are three strings, and joins are string equality. | Every team-bearing table carries `team_id`; no join uses a display name. | **closed 2026-12-07** — `team_id` on 5 tables, registry of 72 teams |
 | **GR-012** | No automation for the kit crawl; each pass was manual and partial. | One unattended run of the three Commons categories completes with zero unrecorded skips and writes a manifest row per file. | **closed 2026-12-12, fully automated** — `scripts/kit_fast_crawl.py` writes a decision row for every candidate to `DT-098` (497 rows: kept, refused and skipped, each with a reason). `.github/workflows/kit-crawl.yml` runs monthly, on dispatch and when the crawler changes. When the crawl changes a manifest, the job refreshes the register, meta, plan figures and notes, then commits the CSVs and records directly to `handbook/main`; a run with no real diff creates no commit. Run **48994591641** ([run URL](https://github.com/samuraijon/samurairide/actions/runs/48994591641)) completed **success** with every step green, and produced commit **`7ac50afbf98d8c5534661d039caa2e5aa0c09b21`** on `handbook/main` (21 new images, 168 new palette rows, 21 new decisions). Evidence: `verification/github-runs.txt` |
 
-| **GR-013** | **§21 R0–R5 is absent from this register.** The 840-page restoration — remote, deposit re-acquisition, route pipeline with its 0.40 km median tolerance, page rebuild, curation, gates — has no entry, so "all gaps closed" could read as true with the rebuild untouched. | R0–R5 each have a completion artefact: R0 a push, R2 a route table passing the tolerance, R3 pages that build and pass it. | **automated part closed 2026-12-12; R4/R5 human-only work deferred (LIM-011)** — R0 push + clone; R1 `docs/restoration/R1-deposit.md`; R2 `DT-012`/`DT-017` 0 failures and the 5,362 m target retired by `CR-032`; R3 **five of five** families built (`/sportives/` and `/gran-fondo/` are index pages from `DT-030`, not the lost geometry, and say so); R4/R5 remain human-only: `qms/records/audits/AUD-011-accessibility.md` scans 106 template witnesses (all 9,940 pages) with axe-core and finds 0 DOM violations, but keyboard, screen-reader, contrast and comprehension need a person. The exact blockers are in `docs/restoration/STATUS.md` |
+| **GR-013** | **§21 R0–R5 is absent from this register.** The 840-page restoration — remote, deposit re-acquisition, route pipeline with its 0.40 km median tolerance, page rebuild, curation, gates — has no entry, so "all gaps closed" could read as true with the rebuild untouched. | R0–R5 each have a completion artefact: R0 a push, R2 a route table passing the tolerance, R3 pages that build and pass it. | **R0–R3 done; R4 is a lost-data sourcing limit and R5 human checks wait on LIM-011 (PLAN §31)** — R0 push + clone; R1 `docs/restoration/R1-deposit.md`; R2 `DT-012`/`DT-017` 0 failures and the 5,362 m target retired by `CR-032`; R3 **five of five** families built (`/sportives/` and `/gran-fondo/` are index pages from `DT-030`, not the lost 24-route geometry, and say so); R4 lost 24-event layer is not held and has no licensed replacement (no engineering action); R5: `AUD-011-accessibility.md` scans 106 template witnesses with axe-core and finds 0 DOM violations, but keyboard, screen-reader, contrast and comprehension need a person. The exact blockers are in `docs/restoration/STATUS.md` |
 | **GR-014** | Raw data has no mirror off this worktree (`§22`, `CA-005`). The original loss was uncommitted work; the mirror is still unbuilt. | A raw file deleted from the worktree is restored from the mirror and its sha256 matches the register. | **awaiting the owner (MAJ-6)** — the mirror location and credentials are the owner's decision; no engineering step can choose where the data lives |
 | **GR-015** | The PCS licence question (`§19.5`) is untracked, and it now sits underneath a closed gap rather than an open one: `GR-007` is closed for 2010–2020 (`DS-006`), while pre-2010 placements still need either that route or a licence decision. | A recorded decision — licensed, or explicitly out of scope — with a date and a reason. | **closed 2026-12-08** — explicitly out of scope: pre-2010 placements stay unheld, with reasons and a revisit trigger in `docs/data/pre-2010-placements.md` |
 | **GR-016** | Page copy and the charts index can lag the chart register: `/` and `/charts/` still said "Three charts" after five existed, and a build that exits 0 cannot see it. | `qms-check` rule 12 fails when a registered chart has no card on `/charts/`. | **closed 2026-12-08** — R12 in the gate; `NC-006` logged |
@@ -917,3 +916,36 @@ The consequence is a single rule that covers all four: **under a non-open basis 
 ### 30.4 Where it is enforced
 
 `qms-check` rule 2 rejects an unknown basis, a `prohibited` row held as a retrieval, an `academic-citation` row without a `Cite:` string, and an `academic-citation` row without a stable URL or DOI. The register is the record; the gate is the enforcement; `GR-019` tracks that no source has yet been admitted on the citation basis, so the axis is proven by use rather than by documentation alone.
+
+---
+
+## 31. Final closure — open rows and exact owner inputs (2026-12-18)
+
+**Status: final — engineering complete; formal `PG` sign-off is withheld only for the human checks in LIM-011.**
+No executable engineering item remains. Build: 9,954 pages. Gate: `node scripts/qms-check.mjs` exits 0 with 0 warnings. Figures: `python3 scripts/project_figures.py --check` confirms the 16-measure table and the 88-chart branch table. Catalogue: 42 studies = 27 executed + 0 executable from held data + 15 written dispositions. Charts: 88 = 28 study + 60 outside; thumbnails: 88 = 79 statistics + 9 no-preview. Sources: 53. The table below covers every remaining row in the plan, the limitation register and the restoration board: each row is either closed by a recorded decision or waits only for an owner/external input that a script cannot supply. The agent does not invent legal facts, owner approvals, credentials or human test results.
+
+| Row | Final disposition | Exact owner/external input required |
+|---|---|---|
+| LIM-001 | Stated limit: no ISO certification; the project is aligned, not certified. | None for this release. If certification is sought: owner commissions an accredited certification audit. |
+| LIM-002 | Stated limit: internal audit is not independent (single maintainer). | None for this release. If an external audit is wanted: owner appoints an external reviewer for the next audit. |
+| LIM-003 | Stated limit: HMAC path has not run; no published table joins individual amateur records. | None now. The first proposed joined amateur table uses a key held outside the repository and triggers this check. |
+| LIM-004 | Stated limit: host request logs are outside the boundary. | None; the trigger is a change in host terms or log access. |
+| LIM-005 | Stated limit: de-identification lowers risk but does not guarantee anonymity. | None; the trigger is a new dataset or publication route. |
+| LIM-006 | Blocked: `/imprint/` carries placeholders. The page already names `Samurai Jon (samuraijon)`, the Netherlands and `hello@cyclingmeasured.com`; no address, KvK or VAT fact exists in the repo. | Before monetisation, the owner sends: (1) confirmation of the published operator/legal name; (2) a geographic or postal address allowed for publication; (3) KvK number if registered, otherwise "not registered"; (4) VAT number if registered, otherwise "not registered". No credentials. |
+| LIM-007 | GitHub Pages host is done and final for this build (`CR-034`): `pages` publishes <https://samuraijon.github.io/samurairide/> with the `/samurairide` base path. `samurairide.com` is not connected; nothing in the plan requires it. | Only if the owner wants the custom domain: owner gives yes; edits DNS at the registrar (apex A/AAAA and `www` CNAME per GitHub Pages); sets the custom domain and HTTPS in GitHub repository Settings → Pages (repo-admin access if the agent does it). Code then removes the base path in `astro.config.mjs` and `scripts/pages-base.mjs`. No code before the yes. |
+| LIM-008 | Ads off — final on GitHub Pages (`CR-034`; GitHub terms bar ad revenue). Built output verified: no AdSense loader or `ca-pub` meta tag; `dist/ads.txt` is a comment only; `PUBLIC_ADSENSE_CLIENT` unset. Rule 23 passes. | No action while the site stays on Pages. To enable ads later: (1) move to an ad-capable host with the custom domain live; (2) owner gives yes and supplies the AdSense publisher id `ca-pub-…` for `PUBLIC_ADSENSE_CLIENT`; (3) chooses Auto ads or manual units and gives slot ids; (4) supplies the privacy-policy date, contact email, operator name and postal address for the bracketed fields in `docs/legal/privacy-policy-draft.md`; (5) enables a Google-certified CMP and Consent Mode for EEA/UK/Switzerland and updates `/privacy/`; (6) verifies the site and enables the consent message in AdSense. |
+| LIM-009 | Optional Phase 7 steps are not enabled; host and ads-off are already decided (`CR-034`). | Same inputs as LIM-007 and LIM-008; the owner gives explicit yes for any optional step (custom domain, ads, affiliate, sponsorship). |
+| LIM-010 | Blocked: raw data (7.6 GB, 83,624 files) has no off-worktree mirror. `backups/raw-20261210-1811.tar.gz` and `scripts/backup.sh` are on the same volume; the owner declined GitHub as the destination on 2026-12-18. | Owner names a non-GitHub destination and gives least-privilege write access: (a) S3/R2/B2-compatible: endpoint, bucket, prefix, access key id and secret key (or an rclone remote config); (b) SSH/rsync: host, port, user, target path and private key; or (c) Dropbox folder with app token or refresh credentials. Secrets go in environment/secrets, never in the repo. |
+| LIM-011 | Blocked, gate-signoff item: AUD-011 automated scan found 0 DOM violations; the four human checks are not run (QO-6, QO-8 deferred). | A person runs the four checks in `qms/records/audits/AUD-011-accessibility.md` and records date, browser/device, pages tested and results: (1) keyboard-only pass over release chart pages (reachable, operable, focus visible); (2) screen-reader pass (title, answer, method, n and limits in sensible order); (3) contrast and 390 px touch targets measured in a browser; (4) comprehension test with 5 first-time readers, at least 3 of 5 stating one finding and one limitation. No credentials. |
+| LIM-012 | Stated limit: course geometry before 2017 is not held; accepted. | None; triggers only if a licensed pre-2017 source is found. |
+| LIM-013 | Blocked: the old `main` branch is still on origin; it is not the release branch. | Owner gives yes and archives/renames or deletes `main` in GitHub repository settings (or supplies a repo-admin token for the agent); `handbook/main` stays the release branch. |
+| LIM-014 | Blocked: GitHub Actions failure email delivery depends on the owner's notification settings. | Owner enables and confirms Actions failure email for `samuraijon/samurairide` in GitHub notification settings, and gives the date; no credential. |
+| LIM-015 | Blocked: management review MR-001 has not been held; `qms/records/management-reviews.csv` is header-only. Inputs are ready: AUD-012 (0 open checklist gaps), QO-1…15 (`qms/objectives.md`), risk register (22 risks), 25 NC, 21 CA, 43 CR after this pass, and the 17 limits. | Owner as Quality Owner schedules MR-001, reviews the prepared inputs and records the date, role, decisions on objectives/risks/resources, any optional step approved (domain, ads, mirror), the LIM-011/LIM-016/LIM-005 review items, and the next review date in a `management-reviews.csv` row plus MR-001 minutes. No credentials. |
+| LIM-016 | Blocked: GoldenCheetah OpenData timeseries table (92 files, 46,950,388,626 bytes) not held. Activities, raw_json and timeseries_exceptions are held and hash-verified (`DS-027`). The workspace filesystem is 32 GB with 22 GB free on 2026-12-18, below the 46.95 GB needed. | A workspace or the chosen mirror (LIM-010) with at least 47 GB free plus headroom; a Hugging Face read token only if Hub access requires it. Dataset: <https://huggingface.co/datasets/GoldenCheetah/opendata-test>. |
+| LIM-017 | Closed by record: pre-2010 road placements are out of scope for release 1 (owner decision 2026-12-08; `GR-015`; `docs/data/pre-2010-placements.md`). Placements 2010–2026 and winners 1903–2009 are held. | None unless reopened. Reopen input: a written ProCyclingStats licence, a citable 1903–2009 academic compilation with a DOI (derived figures only), or a machine-readable organiser archive. |
+| Restoration R4 | Not recovered: the lost 24-event gran-fondo route layer has no held copy and no licensed source. `/sportives/` and `/gran-fondo/` ship as index pages from `DT-030` (13 events, counts and terms, no geometry). Outside the acceptance gate; no executable work. | None for release 1. Optional reopen only if the owner supplies per-event written redistribution permission and route files; then run the 2% length test. |
+| Phase 7 models | Not built: CP/W′, GAM/Cox and GBM are optional and no catalogue row or release-1 chart depends on them; deferred scope, not an executable task. | None for release 1. Reopen only if the owner commissions a new study with sufficient data. |
+
+**Verified for this closure (2026-12-18).** 17 limitation rows present, each with an owner, a trigger and status `stated`; 0 management-review rows (no review invented); no `public/CNAME`; `astro.config.mjs` base `/samurairide` and Pages live URL recorded; no AdSense loader or publisher meta tag in built HTML and `dist/ads.txt` comment only; `qms-check` PASS 0 warnings including R23 and R28; figures/branch-table check passes; working tree clean and `origin/handbook/main` = `HEAD` after the closure commit.
+
+**Plan closed.** No further engineering pass is needed. Work restarts only when one of the owner inputs or human test results above is supplied.

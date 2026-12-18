@@ -2,7 +2,7 @@
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
 **Last updated:** 18 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** complete. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed (2026-12-18): the candidate queue is resolved and the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held; open data limits are LIM-010 (mirror), LIM-016 (GoldenCheetah timeseries) and LIM-017 (pre-2010 placements). Site finish pass, H4 ingest and review closeout (2026-12-18): 88 charts, 42 studies = 27 executed + 0 executable from held data + 15 written dispositions.
+**Plan status:** final — engineering complete (2026-12-18). No executable engineering item remains. Every remaining row is a stated limitation with its exact owner or external input in PLAN §31 and `qms/records/limitations.csv` (17 limits). The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, UCI road results 2024–2026 are held and charted, cyclingdata is held as published stage facts, and pre-2010 placements are out of scope for release 1 (LIM-017). 88 charts; 42 studies = 27 executed + 0 executable + 15 written dispositions. `qms-check` PASS, 0 warnings; formal `PG` sign-off is withheld only for the human accessibility and comprehension checks (LIM-011).
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -163,25 +163,33 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | GitHub Pages workflow | ready | `.github/workflows/pages.yml`, `docs/deploy.md` |
 | Pages source setting | GitHub Actions | repository Pages settings (`build_type: workflow`) |
 | Live URL | `https://samuraijon.github.io/samurairide/` | run [`49027250021`](https://github.com/samuraijon/samurairide/actions/runs/49027250021) on `3b596db`; the project site carries the `/samurairide` base path |
-| Custom domain `samurairide.com` | not connected | needs the owner's DNS change; the base path comes off with it (LIM-007) |
-| Ads | off | LIM-008; GitHub Pages is not the host for ad revenue |
+| Custom domain `samurairide.com` | optional; not connected | host is final for this build (GitHub Pages, CR-034); connecting needs the owner's yes, a DNS change and the Pages setting (LIM-007; PLAN §31) |
+| Ads | off — final on this host | LIM-008; CR-034; built site has no AdSense script and `dist/ads.txt` is a comment only |
 
-## Owner actions (not engineering; placeholders stand)
+## Owner actions — exact input to close each stated limitation (PLAN §31)
 
-Every row here is recorded as a stated limitation with an owner and a trigger in
-[`qms/records/limitations.csv`](qms/records/limitations.csv).
+Every row is a stated limitation with an owner and trigger in
+[`qms/records/limitations.csv`](qms/records/limitations.csv). No engineering item is open; the
+agent does not invent legal facts, owner approvals, credentials or human test results.
 
-| Item | Where | State |
+| Row | Where | Exact owner or external input |
 |---|---|---|
-| Postal address for the imprint | `/imprint/` | placeholder live |
-| KvK number, VAT number | `/imprint/` | placeholder live |
-| CI deploy target | Phase 7 | GitHub Pages publishes on every push to `handbook/main`; the custom domain `samurairide.com` and its DNS records still need the owner's yes |
-| AdSense timing and consent platform | Phase 7 | ads off by default; rule 23 blocks them until trust pages and CMP are ready |
-| Archive the old `main` branch | repo settings | untouched; needs the owner's yes |
-| Raw-data mirror (not GitHub; the owner declined GitHub on 2026-12-18) | MAJ-6 | needs the owner's choice of a non-GitHub destination and access (LIM-010) |
-| GoldenCheetah timeseries table (46.95 GB) | data/raw/goldencheetah | not held; larger than the 27 GB workspace (LIM-016); needs a larger workspace or the off-worktree mirror (LIM-010) |
-| UCI results 2024–2026 | data | held via the official UCI Competition API (`SRC-054`, `DS-031`, `DT-109`) and charted as CH-086 (`DT-110`); `LIM-017` now covers pre-2010 placements |
-| Management review MR-001 | QMS | not held; the owner must schedule it (LIM-015) |
+| Imprint (LIM-006) | `/imprint/` | Owner sends: confirm the published operator/legal name; give a geographic or postal address allowed for publication; give the KvK number if registered or "not registered"; give the VAT number if registered or "not registered". The page already names `Samurai Jon (samuraijon)`, the Netherlands and `hello@cyclingmeasured.com`. No credentials. |
+| Custom domain (LIM-007) | Phase 7 | GitHub Pages and ads-off are final for this build. If the owner wants `samurairide.com`: owner yes; DNS edit at the registrar (apex A/AAAA and `www` CNAME per GitHub Pages); custom domain and HTTPS in GitHub **Settings → Pages** (repo-admin access if the agent sets it). Code then removes the `/samurairide` base path. |
+| Ads (LIM-008) | Phase 7 | No action while ads stay off on Pages. To enable later: ad-capable host with the domain live, `PUBLIC_ADSENSE_CLIENT` (`ca-pub-…`), Auto ads or manual units with slot ids, privacy-policy contact email/date/operator name/postal address, certified CMP and Consent Mode for EEA/UK/Switzerland, and AdSense site verification plus consent message. |
+| Other Phase 7 steps (LIM-009) | Phase 7 | Explicit owner yes for any optional step (custom domain, ads, affiliate, sponsorship); nothing else goes live without it. |
+| Raw-data mirror (LIM-010) | MAJ-6 | Owner names a non-GitHub destination and gives write access: S3/R2/B2 endpoint, bucket, prefix and keys; or SSH/rsync host, user, path and key; or Dropbox folder and app token. GitHub was declined on 2026-12-18; local `backups/` is on the same volume. |
+| GoldenCheetah timeseries (LIM-016) | data/raw/goldencheetah | A workspace or the chosen mirror (LIM-010) with at least 47 GB free (current workspace has 22 GB free); Hugging Face read token only if Hub access requires it. Dataset: `https://huggingface.co/datasets/GoldenCheetah/opendata-test` (92 files, 46.95 GB). |
+| Road placements before 2010 (LIM-017) | data | Out of scope for release 1 (decision 2026-12-08, GR-015); no action. Reopen only with a written ProCyclingStats licence, a citable 1903–2009 academic compilation with a DOI, or a machine-readable organiser archive. |
+| Archive old `main` branch (LIM-013) | repo settings | Owner yes and GitHub repo-admin action (or admin token) to archive/rename or delete `main`; `handbook/main` stays the release branch. |
+| GitHub failure email (LIM-014) | monitoring | Owner confirms in GitHub notification settings that Actions failure email is enabled for `samuraijon/samurairide`, with the date; no credential. |
+| Management review MR-001 (LIM-015) | QMS | Owner schedules MR-001, reviews the prepared inputs (AUD-012, QO-1…15, 22 risks, 25 NC, 21 CA, 43 CR, limits) and records minutes plus a `management-reviews.csv` row with decisions and the next review date. |
+| Human accessibility and comprehension (LIM-011) | `/accessibility/`; AUD-011 | A person runs the four checks in `qms/records/audits/AUD-011-accessibility.md`: keyboard-only pass, screen-reader order, browser contrast and 390 px touch targets, and 5 first-time readers (at least 3 of 5 state one finding and one limitation). Record date, browser/device and results. Gate-blocking; no credential. |
+
+Closed since the previous pass (not owner actions): UCI road results 2024–2026 are held from the
+official Competition API (`SRC-054`, `DS-031`, `DT-109`) and charted as CH-086 (`DT-110`).
+IMS limits LIM-001–005 and LIM-012 have no engineering action and keep their stated triggers; see
+PLAN §31.
 
 ## Major findings — closed or deferred
 

@@ -24,7 +24,10 @@ The Pages source is **GitHub Actions**, not a branch. No build output is committ
 
 ## What the owner adds
 
-Nothing is needed for the site to publish; it publishes on the next push or manual run.
+Nothing is needed for the site to publish; it publishes on the next push or manual run. The host
+choice is final for this build: GitHub Pages, with ads off and `/ads.txt` comment-only in the
+built output. PLAN §31 records the exact owner input for the optional custom domain and for ads
+if the site ever moves to an ad-capable host.
 
 Still open, and the owner's call:
 

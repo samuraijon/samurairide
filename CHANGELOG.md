@@ -1,3 +1,19 @@
+## rev 93 — 2026-12-18
+
+**The plan closes with every remaining row recorded and no executable engineering task left.**
+
+PLAN rev 50 adds §31: every open row (LIM-001–017 and restoration R4) is either closed by a
+recorded decision or carries the exact owner or external input it waits for. GitHub Pages and
+ads-off are final for this build; the optional `samurairide.com` domain waits for the owner's yes
+and DNS change; pre-2010 placements stay out of scope for release 1; imprint address and
+registration details, MR-001, the raw-data mirror, the GoldenCheetah timeseries table, the branch
+archive, GitHub failure notifications and the four human accessibility/comprehension checks are
+stated with their exact inputs. `STATUS.md`, `qms/records/limitations.csv`, `docs/deploy.md` and
+`docs/restoration/STATUS.md` are aligned. No code, data or chart changed: 88 charts; 42 studies =
+27 executed + 0 executable + 15 dispositions; 17 stated limits.
+
+Build 9,954 pages; gate PASS, 0 warnings.
+
 ## rev 92 — 2026-12-18
 
 **H4 summary figures now have one source: `analysis/respiratory-rate/results.json`.**

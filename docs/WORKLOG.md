@@ -1,5 +1,27 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — plan closure
+
+- **Final status.** PLAN rev 50 adds §31, which covers every remaining row (LIM-001–017 and
+  restoration R4) with a final disposition and the exact owner or external input still needed.
+  No executable engineering item remains; the formal `PG` sign-off waits only on the human checks
+  in LIM-011.
+- **Rows answered by records.** GitHub Pages host and ads-off are final for this build (CR-034);
+  built output was checked for the absence of an AdSense script and a comment-only `ads.txt`.
+  Pre-2010 placements are out of scope for release 1 by the recorded 2026-12-08 decision
+  (GR-015). UCI 2024–2026 is already held and charted, so that row was removed from the owner
+  action list.
+- **Blocked with exact input.** Imprint legal details (LIM-006); optional custom domain
+  (LIM-007); later ad inputs (LIM-008/009); non-GitHub raw mirror and write credentials
+  (LIM-010); workspace or mirror with at least 47 GB free for the GoldenCheetah timeseries
+  (LIM-016); MR-001 schedule and minutes (LIM-015; inputs ready: AUD-012, QO-1…15, 22 risks,
+  25 NC, 21 CA, 43 CR, 17 limits); four human accessibility/comprehension checks (LIM-011);
+  branch archive (LIM-013); GitHub failure email confirmation (LIM-014).
+- **Records.** `STATUS.md`, `qms/records/limitations.csv`, `docs/restoration/STATUS.md` (stale R3
+  prose corrected), `docs/deploy.md`, `PLAN-V4.md` and CR-047 (CR-046 is already cited by the
+  historical rev 66 line and has no CSV row). No code, data or chart changed.
+- **Checks.** Build 9,954 pages; gate PASS with 0 warnings; figures and branch table check pass.
+
 ## Done 2026-12-18 — H4 single-source figures
 
 - **Wired to results.** The `/charts/` card, the `src/lib/study.ts` entry, Rider branch notes and
