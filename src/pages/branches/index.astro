@@ -5,22 +5,25 @@ import { branches } from '../../lib/branches';
 const chartCount = branches.reduce((acc, b) => acc + b.charts.length, 0);
 const heldCount = branches.reduce((acc, b) => acc + b.held.length, 0);
 const withCharts = branches.filter((b) => b.status === 'charts').length;
+const datasetsOnly = branches.filter((b) => b.status === 'datasets').length;
 const blocked = branches.filter((b) => b.status === 'blocked').length;
+const statusLine =
+  withCharts === branches.length
+    ? `All ${branches.length} carry published charts today.`
+    : `${withCharts} carry published charts today; ${datasetsOnly} hold tables that no chart has used yet; ${blocked} hold nothing, and say so with the source that would unblock them.`;
 ---
 
 <Base
-  title="The eight branches"
-  description="The handbook's eight branches — Machine, Kit, Rider, Racing & events, Places routes & touring, Safety law & harm, Culture & history, Economy & industry — and what is actually held in each."
+  title={`The ${branches.length} branches`}
+  description={`The handbook's ${branches.length} branches — Machine, Kit, Rider, Racing & events, Places routes & touring, Safety law & harm, Culture & history, Economy & industry — and what is actually held in each.`}
 >
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">The handbook · 8 branches · {chartCount} charts</p>
-      <h1>Eight branches, and what is held in each.</h1>
+      <p class="eyebrow">The handbook · {branches.length} branches · {chartCount} charts</p>
+      <h1>The {branches.length} branches, and what is held in each.</h1>
       <p class="lede">
-        Thirteen thin branches were merged into eight that each carry a real dataset and a real
-        question. Three carry published charts today; two hold tables that no chart has used yet;
-        three hold nothing, and say so with the source that would unblock them. A branch is a
-        status, not a promise.
+        Thirteen thin branches were merged into {branches.length} that each carry a real dataset and
+        a real question. {statusLine} A branch is a status, not a promise.
       </p>
     </header>
   </div>

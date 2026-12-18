@@ -15,8 +15,13 @@
   and CH-087 uses `median_km`.
 - **Shared helper.** `src/lib/csv.ts` holds `parseCsv` and `quantile`; CH-086 and CH-087 import it
   and drop the duplicated code and dead imports.
-- **Records.** PLAN rev 45, STATUS, CHANGELOG rev 88 and CR-038 updated; `PREREG.md` and the audit
-  checklist no longer carry chart counts.
+- **Follow-up fixes.** H2 and H3 now describe the held GoldenCheetah tables correctly (`activities`
+  per activity, `raw_json` one original JSON per athlete, per-second samples in the missing
+  `timeseries` table); the catalogue H1 no longer types its size; branch-index and home counts come
+  from `branches.ts`; `/charts/` unbuilt copy names held data; legacy card thumbnails point at each
+  chart's own measure where one exists, with formatted labels (`CR-039`).
+- **Records.** PLAN rev 45, STATUS, CHANGELOG rev 88, CR-038 and CR-039 updated; `PREREG.md` and
+  the audit checklist no longer carry chart counts.
 
 ## Done 2026-12-18 — site finished
 

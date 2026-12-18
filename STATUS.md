@@ -125,7 +125,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Grand-tour stage-length chart | done | `CH-087`, `/charts/grand-tour-stage-length/`, `DT-111` from `DT-108` (`SRC-053`); 5,417 road stages 1903–2024 |
 | Catalogue | done | H4 moved to executable from held data (Sport DB 2.0 held); 42 studies = 26 executed + 1 executable + 15 written dispositions; summary, register and reconciliation generated from the rows and read by R15, R17 and R18 |
 | Stale copy | done | `/about-the-data/`, branch gaps, `/charts/` cards and the catalogue prose refreshed to the held tables; hand-typed chart counts removed from `PREREG.md`, the audit checklist and `/method/`; `/charts/` reads counts from the files at build time |
-| Review closeout | done | `ChartThumb` requires an explicit verified column on all 87 cards; CH-086 and CH-087 share `src/lib/csv.ts`; TT-pacing card text matches the held GoldenCheetah tables |
+| Review closeout | done | `ChartThumb` requires an explicit verified column on all 87 cards; CH-086 and CH-087 share `src/lib/csv.ts`; TT-pacing card and H2/H3 text match the held GoldenCheetah tables; legacy cards remapped to their own measure; branch and home counts derived from the register |
 
 ## Phase 6 — writing and credibility
 

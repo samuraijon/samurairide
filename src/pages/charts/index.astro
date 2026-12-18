@@ -125,7 +125,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/reverse-survival/">
-          <ChartThumb slug="reverse-survival" column="t" />
+          <ChartThumb slug="reverse-survival" column="reverse_s" />
           <span class="num">CH-070</span>
           <h3>The window barely bends the career curve</h3>
           <p>
@@ -139,7 +139,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/monument-nations/">
-          <ChartThumb slug="monument-nations" column="decade" />
+          <ChartThumb slug="monument-nations" column="be_pct" />
           <span class="num">CH-069</span>
           <h3>Who takes the monument top-ten places</h3>
           <p>
@@ -153,7 +153,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/prize-per-km/">
-          <ChartThumb slug="prize-per-km" column="total_eur" />
+          <ChartThumb slug="prize-per-km" column="eur_per_km" />
           <span class="num">CH-068</span>
           <h3>What a kilometre of grand tour pays</h3>
           <p>
@@ -167,7 +167,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/riders-per-million/">
-          <ChartThumb slug="riders-per-million" column="population" />
+          <ChartThumb slug="riders-per-million" column="riders_per_million" />
           <span class="num">CH-058</span>
           <h3>How many road riders each country has</h3>
           <p>
@@ -251,7 +251,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/bike-imports/">
-          <ChartThumb slug="bike-imports" column="population" />
+          <ChartThumb slug="bike-imports" column="kg_per_1000_people" />
           <span class="num">CH-060</span>
           <h3>How much bicycle arrives per person</h3>
           <p>
@@ -265,7 +265,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/femmes-prizes/">
-          <ChartThumb slug="femmes-prizes" column="rank" />
+          <ChartThumb slug="femmes-prizes" column="eur" />
           <span class="num">CH-065</span>
           <h3>Where the women's Tour prize money goes</h3>
           <p>
@@ -279,7 +279,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/women-share/">
-          <ChartThumb slug="women-share" column="men_eur" />
+          <ChartThumb slug="women-share" column="women_share_pct" />
           <span class="num">CH-066</span>
           <h3>What the women’s races pay</h3>
           <p>
@@ -294,7 +294,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/women-series/">
-          <ChartThumb slug="women-series" column="women_eur" />
+          <ChartThumb slug="women-series" column="share_pct" />
           <span class="num">CH-067</span>
           <h3>Did the women’s prize share change?</h3>
           <p>
@@ -336,7 +336,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/tour-prizes/">
-          <ChartThumb slug="tour-prizes" column="rank" />
+          <ChartThumb slug="tour-prizes" column="eur" />
           <span class="num">CH-062</span>
           <h3>Where the Tour's prize money goes</h3>
           <p>
@@ -364,7 +364,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/casualty-hour/">
-          <ChartThumb slug="casualty-hour" column="bucket" />
+          <ChartThumb slug="casualty-hour" column="casualties" />
           <span class="num">CH-049</span>
           <h3>The hour a cyclist is hurt</h3>
           <p>
@@ -378,7 +378,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/casualty-month/">
-          <ChartThumb slug="casualty-month" column="bucket" />
+          <ChartThumb slug="casualty-month" column="casualties" />
           <span class="num">CH-050</span>
           <h3>The month a cyclist is hurt</h3>
           <p>
@@ -406,7 +406,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/race-wins/">
-          <ChartThumb slug="race-wins" column="ranked_riders" />
+          <ChartThumb slug="race-wins" column="share_pct" />
           <span class="num">CH-052</span>
           <h3>How many ranked riders win a race</h3>
           <p>
@@ -420,7 +420,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/peloton-age/">
-          <ChartThumb slug="peloton-age" column="ranked_rows" />
+          <ChartThumb slug="peloton-age" column="median_age" />
           <span class="num">CH-053</span>
           <h3>Is the peloton getting older?</h3>
           <p>
@@ -434,7 +434,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/early-win/">
-          <ChartThumb slug="early-win" column="riders" />
+          <ChartThumb slug="early-win" column="median_career_years" />
           <span class="num">CH-054</span>
           <h3>Does an early win predict a long career?</h3>
           <p>
@@ -448,7 +448,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/wins-by-nation/">
-          <ChartThumb slug="wins-by-nation" column="rank" />
+          <ChartThumb slug="wins-by-nation" column="wins" />
           <span class="num">CH-055</span>
           <h3>Which country wins the most road races</h3>
           <p>
@@ -462,7 +462,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/race-days/">
-          <ChartThumb slug="race-days" column="one_day" />
+          <ChartThumb slug="race-days" column="stage_share_pct" />
           <span class="num">CH-056</span>
           <h3>How many race editions a season holds</h3>
           <p>
@@ -490,7 +490,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/women-suppliers/">
-          <ChartThumb slug="women-suppliers" column="teams" />
+          <ChartThumb slug="women-suppliers" column="suppliers" />
           <span class="num">CH-085</span>
           <h3>Do women’s teams get fewer kit suppliers?</h3>
           <p>
@@ -504,7 +504,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/price-gap/">
-          <ChartThumb slug="price-gap" column="cells" />
+          <ChartThumb slug="price-gap" column="median_ratio_pct" />
           <span class="num">CH-048</span>
           <h3>What a feature adds to a bike price</h3>
           <p>
@@ -518,7 +518,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/price-index/">
-          <ChartThumb slug="price-index" column="matched_groups" />
+          <ChartThumb slug="price-index" column="index" />
           <span class="num">CH-046</span>
           <h3>What one model costs over time</h3>
           <p>
@@ -532,7 +532,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/ebike-share/">
-          <ChartThumb slug="ebike-share" column="models" />
+          <ChartThumb slug="ebike-share" column="share_pct" />
           <span class="num">CH-047</span>
           <h3>The rise of the e-bike</h3>
           <p>
@@ -546,7 +546,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/bike-geometry/">
-          <ChartThumb slug="bike-geometry" column="reach_bin_mm" />
+          <ChartThumb slug="bike-geometry" column="models" />
           <span class="num">CH-042</span>
           <h3>Every bike in the catalogue, drawn by its shape</h3>
           <p>
@@ -560,7 +560,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/groupset-price/">
-          <ChartThumb slug="groupset-price" column="models" />
+          <ChartThumb slug="groupset-price" column="median_usd" />
           <span class="num">CH-043</span>
           <h3>What a groupset costs</h3>
           <p>
@@ -574,7 +574,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/bike-weight/">
-          <ChartThumb slug="bike-weight" column="price_low_usd" />
+          <ChartThumb slug="bike-weight" column="median_weight_kg" />
           <span class="num">CH-044</span>
           <h3>What a bike weighs against its price</h3>
           <p>
@@ -588,7 +588,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/bike-change/">
-          <ChartThumb slug="bike-change" column="models" />
+          <ChartThumb slug="bike-change" column="disc_hydraulic_pct" />
           <span class="num">CH-045</span>
           <h3>How the modern bike changed</h3>
           <p>
@@ -630,7 +630,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/speed/">
-          <ChartThumb slug="speed" column="distance_km" />
+          <ChartThumb slug="speed" column="speed_kmh" />
           <span class="num">CH-001</span>
           <h3>Winning speed, and route length</h3>
           <p>Speed is distance over time. The race has been getting shorter.</p>
@@ -640,7 +640,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
           </div>
         </a>
         <a class="card" href="/charts/age/">
-          <ChartThumb slug="age" column="distance_km" />
+          <ChartThumb slug="age" column="age" />
           <span class="num">CH-002</span>
           <h3>Age of the winner</h3>
           <p>Nineteen to thirty-six, with a median that has barely moved.</p>
@@ -661,7 +661,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/bike-fit/">
-          <ChartThumb slug="bike-fit" column="reach_bin_mm" />
+          <ChartThumb slug="bike-fit" column="models" />
           <span class="num">CH-026</span>
           <h3>Stack and reach by category</h3>
           <p>
@@ -675,7 +675,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/tyre-width/">
-          <ChartThumb slug="tyre-width" column="models" />
+          <ChartThumb slug="tyre-width" column="median_tyre_mm" />
           <span class="num">CH-027</span>
           <h3>Widest factory tyre by model year</h3>
           <p>
@@ -689,7 +689,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/rider-power/">
-          <ChartThumb slug="rider-power" column="duration_s" />
+          <ChartThumb slug="rider-power" column="median_wkg" />
           <span class="num">CH-032</span>
           <h3>How much power can a rider hold?</h3>
           <p>
@@ -731,7 +731,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/bike-prices/">
-          <ChartThumb slug="bike-prices" column="models" />
+          <ChartThumb slug="bike-prices" column="median_usd" />
           <span class="num">CH-030</span>
           <h3>What does a bike cost?</h3>
           <p>
@@ -787,7 +787,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/route-reuse/">
-          <ChartThumb slug="route-reuse" column="season_from" />
+          <ChartThumb slug="route-reuse" column="jaccard" />
           <span class="num">CH-036</span>
           <h3>Does a race reuse its route?</h3>
           <p>
@@ -815,7 +815,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/cycle-junction-vehicle/">
-          <ChartThumb slug="cycle-junction-vehicle" column="junction_code" />
+          <ChartThumb slug="cycle-junction-vehicle" column="casualties" />
           <span class="num">CH-041</span>
           <h3>What hits a cyclist at each junction</h3>
           <p>
@@ -843,7 +843,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/cycle-junction/">
-          <ChartThumb slug="cycle-junction" column="junction_code" />
+          <ChartThumb slug="cycle-junction" column="share_pct" />
           <span class="num">CH-039</span>
           <h3>Where cyclists are hurt</h3>
           <p>
@@ -857,7 +857,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/race-weather/">
-          <ChartThumb slug="race-weather" column="month" />
+          <ChartThumb slug="race-weather" column="speed_delta_pct" />
           <span class="num">CH-038</span>
           <h3>Rain, wind and the winning speed</h3>
           <p>
@@ -872,7 +872,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/eurovelo-status/">
-          <ChartThumb slug="eurovelo-status" column="route" />
+          <ChartThumb slug="eurovelo-status" column="developed_pct" />
           <span class="num">CH-028</span>
           <h3>How much of each EuroVelo route is built?</h3>
           <p>
@@ -886,7 +886,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/eurovelo/">
-          <ChartThumb slug="eurovelo" column="relations" />
+          <ChartThumb slug="eurovelo" column="km" />
           <span class="num">CH-021</span>
           <h3>Where the EuroVelo routes run</h3>
           <p>
@@ -901,7 +901,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/eurovelo-climb/">
-          <ChartThumb slug="eurovelo-climb" column="km" />
+          <ChartThumb slug="eurovelo-climb" column="ascent_m" />
           <span class="num">CH-024</span>
           <h3>How much does each EuroVelo route climb?</h3>
           <p>
@@ -915,7 +915,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/sportive-fields/">
-          <ChartThumb slug="sportive-fields" column="km" />
+          <ChartThumb slug="sportive-fields" column="n" />
           <span class="num">CH-022</span>
           <h3>How big is a gran fondo field?</h3>
           <p>
@@ -971,7 +971,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/wiki-corpus/">
-          <ChartThumb slug="wiki-corpus" column="depth" />
+          <ChartThumb slug="wiki-corpus" column="total_bytes" />
           <span class="num">CH-023</span>
           <h3>What is the Wikipedia cycling corpus made of?</h3>
           <p>
@@ -1069,7 +1069,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/rider-survival/">
-          <ChartThumb slug="rider-survival" column="first_year" />
+          <ChartThumb slug="rider-survival" column="duration_years" />
           <span class="num">CH-008</span>
           <h3>How long does a road career last?</h3>
           <p>
@@ -1084,7 +1084,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/route-profiles/">
-          <ChartThumb slug="route-profiles" column="distance_km" />
+          <ChartThumb slug="route-profiles" column="m_per_100km" />
           <span class="num">CH-009</span>
           <h3>How much does a race route climb?</h3>
           <p>
@@ -1099,7 +1099,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/route-steepest/">
-          <ChartThumb slug="route-steepest" column="distance_km" />
+          <ChartThumb slug="route-steepest" column="steepest_km_grade_pct" />
           <span class="num">CH-011</span>
           <h3>What is the steepest kilometre on a race route?</h3>
           <p>
@@ -1127,7 +1127,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/course-speed/">
-          <ChartThumb slug="course-speed" column="distance_km" />
+          <ChartThumb slug="course-speed" column="speed_kmh" />
           <span class="num">CH-010</span>
           <h3>Does a longer race mean a slower winner?</h3>
           <p>
@@ -1141,7 +1141,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/home-wins/">
-          <ChartThumb slug="home-wins" column="race_years" />
+          <ChartThumb slug="home-wins" column="home_share" />
           <span class="num">CH-007</span>
           <h3>Do locals win local races?</h3>
           <p>
@@ -1197,7 +1197,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/grand-tours/">
-          <ChartThumb slug="grand-tours" column="distance_km" />
+          <ChartThumb slug="grand-tours" column="speed_kmh" />
           <span class="num">CH-015</span>
           <h3>Three grand tours, three winning speeds</h3>
           <p>
@@ -1211,7 +1211,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/gradient-speed/">
-          <ChartThumb slug="gradient-speed" column="distance_km" />
+          <ChartThumb slug="gradient-speed" column="speed_kmh" />
           <span class="num">CH-017</span>
           <h3>What does gradient do to winning speed?</h3>
           <p>
@@ -1225,7 +1225,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/race-gradient/">
-          <ChartThumb slug="race-gradient" column="distance_km" />
+          <ChartThumb slug="race-gradient" column="speed_kmh" />
           <span class="num">CH-018</span>
           <h3>One race, one gradient, one speed</h3>
           <p>
@@ -1239,7 +1239,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
         </a>
 
         <a class="card" href="/charts/decade-speed/">
-          <ChartThumb slug="decade-speed" column="decade" />
+          <ChartThumb slug="decade-speed" column="median" />
           <span class="num">CH-016</span>
           <h3>Three grand tours, three decades of speed</h3>
           <p>
@@ -1259,7 +1259,7 @@ const nStudies = nCharted + nExecutable + nDisposition;
     <div class="wrap">
       <div class="section-head">
         <h2>Unbuilt, and named</h2>
-        <p>A chart that cannot be drawn is a result too. It is shown, with the sources that failed.</p>
+        <p>A chart that cannot be drawn yet is a result too. Each card names what is missing and the limit that records it.</p>
       </div>
       <div class="card-grid">
         <div class="card is-blocked">
@@ -1275,12 +1275,13 @@ const nStudies = nCharted + nExecutable + nDisposition;
           <h3>Time-trial pacing</h3>
           <p>
             Needs second-by-second power for identified time trials. The held GoldenCheetah tables
-            are summaries and raw JSON; the per-second timeseries table is not held (LIM-016).
+            are per-activity metrics and one original JSON per athlete; the per-second samples sit
+            in the timeseries table, which is not held (LIM-016).
           </p>
         </div>
       </div>
       <p class="lede" style="margin-top:28px;font-size:15px">
-        These two are the shape of the gap, not the whole of it: the analysis catalogue carries
+        These cards are the shape of the gap, not the whole of it: the analysis catalogue carries
         {nStudies} studies, <b>{nCharted} executed</b>, <b>{nExecutable} executable from data already
         held</b> and <b>{nDisposition} written dispositions</b>. The disposition rows name what each
         study would have measured, the sources and years searched and why each failed; the executable

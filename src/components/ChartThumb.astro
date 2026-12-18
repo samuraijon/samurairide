@@ -39,6 +39,10 @@ const H = 34;
 const x = (v: number) => 6 + ((v - lo) / (hi - lo)) * (W - 12);
 const label = column.replace(/_/g, ' ');
 const chartLabel = res.chart ?? '';
+const fmt = (v: number) =>
+  Number.isInteger(v)
+    ? v.toLocaleString('en-GB')
+    : v.toLocaleString('en-GB', { maximumFractionDigits: 2 });
 ---
 
 <svg
@@ -46,7 +50,7 @@ const chartLabel = res.chart ?? '';
   data-thumb={chartLabel}
   viewBox={`0 0 ${W} ${H}`}
   role="img"
-  aria-label={`Range of ${label} in this chart, from ${lo} to ${hi}, median ${median}`}
+  aria-label={`Range of ${label} in this chart, from ${fmt(lo)} to ${fmt(hi)}, median ${fmt(median)}`}
 >
   <line x1="6" x2={W - 6} y1={H - 12} y2={H - 12} stroke="var(--line)" stroke-width="1" />
   <line x1={x(lo)} x2={x(hi)} y1={H - 12} y2={H - 12} stroke="var(--accent)" stroke-width="6" stroke-linecap="round" opacity="0.35" />

@@ -12,7 +12,7 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
 
 <Base
   title="Cycling, measured"
-  description="A handbook of cycling in numbers. Eight branches, every figure traceable to a licensed source, a stated sample and a method."
+  description={`A handbook of cycling in numbers. ${branches.length} branches, every figure traceable to a licensed source, a stated sample and a method.`}
 >
   <section class="hero-home">
     <img
@@ -29,8 +29,8 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
       <h1>Cycling,<br /><em>measured.</em></h1>
       <p class="lede">
         Speeds, ages, routes, colours and money — the things about cycling that can actually be
-        counted. Eight branches, one rule: if a number is on a page, the source, the licence and
-        the method are on it too. Pick a branch and start reading.
+        counted. {branches.length} branches, one rule: if a number is on a page, the source, the
+        licence and the method are on it too. Pick a branch and start reading.
       </p>
       {heroCredit && (
         <p class="hero-home-credit">
@@ -47,7 +47,7 @@ const heroCredit = fs.existsSync('data/derived/image-credits.csv')
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>The eight branches</h2>
+        <h2>The {branches.length} branches</h2>
         <p>Each branch holds one dataset family, its charts, and an honest list of what it cannot show yet.</p>
       </div>
       <div class="branch-grid">
