@@ -1,5 +1,26 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — site finished
+
+- **B4 DNF hazard built as CH-086.** `scripts/uci_dnf.py` reads the UCI Competition API placements
+  (`DS-031`) and writes `data/derived/uci-road-dnf.csv` (`DT-110`): 4,941 individual road-race
+  result lists in 2024–2026 (1,990 one-day, 2,951 stages), 521,122 starters, 76,340 non-finishers.
+  One-day races lost 33.9% of starters against 4.6% in stages; the chart is a two-panel histogram
+  at `/charts/dnf-hazard/` with study, limits and caveat. B4 moves from Disposition to Executed.
+- **Grand-tour stage length built as CH-087.** `scripts/grand_tour_stages.py` reads `DT-108`
+  (cyclingdata 0.2.0) and writes `data/derived/grand-tour-stage-length.csv` (`DT-111`): 5,417 road
+  stages at the Tour, Giro and Vuelta, 1903–2024. Median 311.0 km in the 1900s and 178.0 km in the
+  2020s, most of the fall in the 1930s; the chart is at `/charts/grand-tour-stage-length/`.
+- **Stale copy fixed and counts made dynamic.** `/about-the-data/` "What is missing" now names the
+  held GoldenCheetah partial deposit, GBFS snapshot, Eco-Counter, STATS19 2019–2020 and the
+  placements coverage; branch gaps carry DT-108 to DT-111; `/charts/` shows 87 charts and two
+  unbuilt cards. `chart_register.py`, `reconcile_catalogue.py` and gate rule 18 read the study
+  counts from the catalogue rows instead of hardcoded 25/17. 42 studies = 26 executed + 16
+  dispositions; 87 charts = 27 study charts + 60 outside.
+- **Records.** `docs/analysis/dnf-hazard.md` and `docs/analysis/grand-tour-stage-length.md` added;
+  catalogue, PLAN rev 44, STATUS, CHANGELOG rev 87 and CR-037 updated; variables, descriptives,
+  reports and figures regenerated.
+
 ## Done 2026-12-18 — owner decisions: cyclingdata, UCI API, mirror
 
 - **cyclingdata re-acquired.** Owner decision: use the published stage facts, not

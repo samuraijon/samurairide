@@ -46,6 +46,13 @@ championships and junior/U23 events. No rider-level join to `corpus.csv` or
 
 **Reproduce.** `python3 scripts/uci_api_fetch.py` then `python3 scripts/uci_api_ingest.py`.
 
+**Charts built from this deposit.** The finish marks made the DNF hazard chart possible:
+`CH-086` at `/charts/dnf-hazard/`, from `DT-110` (`data/derived/uci-road-dnf.csv`, built by
+`scripts/uci_dnf.py`). It covers 4,941 individual road-race result lists in 2024–2026
+(521,122 starters, 76,340 non-finishers); the 2010–2020 deposit has no DNF flag, so no comparison
+with earlier seasons is drawn. The cyclingdata stage table (`DT-108`) supports the separate
+grand-tour stage-length chart `CH-087` at `/charts/grand-tour-stage-length/` from `DT-111`.
+
 ## What was asked for, and what arrived
 
 This closes the placements half of `GR-007`. The site held rider-level results for 2017–2023 from the UGent deposit (`DS-003`); this deposit extends that back seven years to 2010. **Placements are now held 2010–2023**, with 2017–2020 covered twice by two independent sources.

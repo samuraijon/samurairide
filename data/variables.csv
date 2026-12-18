@@ -452,6 +452,14 @@ grand-tour-prizes.csv,DT-071,stage_win_eur,outcome,int,3,3,0.0,2,11000,11010,,,"
 grand-tour-prizes.csv,DT-071,stages,descriptive,int,3,3,0.0,1,21,21,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
 grand-tour-prizes.csv,DT-071,special_share,outcome,int,3,3,0.0,3,0,47,,total;all_rows;n,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
 grand-tour-prizes.csv,DT-071,total_per_stage,descriptive,int,3,3,0.0,3,53132,109774,,,"ASO and RCS copyright; official facts (figures cited, PDFs not republished)"
+grand-tour-stage-length.csv,DT-111,decade,descriptive,int,13,13,0.0,13,1900,2020,,,MIT (cyclingdata package); published facts
+grand-tour-stage-length.csv,DT-111,decade_label,descriptive,text,13,13,0.0,13,,,,,MIT (cyclingdata package); published facts
+grand-tour-stage-length.csv,DT-111,first_year,descriptive,int,13,13,0.0,13,1903,2020,,,MIT (cyclingdata package); published facts
+grand-tour-stage-length.csv,DT-111,last_year,descriptive,int,13,13,0.0,13,1909,2024,,,MIT (cyclingdata package); published facts
+grand-tour-stage-length.csv,DT-111,stages,descriptive,int,13,13,0.0,13,86,597,,,MIT (cyclingdata package); published facts
+grand-tour-stage-length.csv,DT-111,median_km,outcome,float,13,13,0.0,13,178,334,,,MIT (cyclingdata package); published facts
+grand-tour-stage-length.csv,DT-111,p10_km,descriptive,float,13,13,0.0,13,107.3,264.8,,,MIT (cyclingdata package); published facts
+grand-tour-stage-length.csv,DT-111,p90_km,descriptive,float,13,13,0.0,12,203.7,423.5,,,MIT (cyclingdata package); published facts
 grand-tours.csv,DT-024,tour,descriptive,text,188,188,0.0,2,,,,,CC BY-SA 4.0 (inherited from SRC-015)
 grand-tours.csv,DT-024,year,key,int,188,188,0.0,111,1909,2025,year,,CC BY-SA 4.0 (inherited from SRC-015)
 grand-tours.csv,DT-024,winner,descriptive,text,188,188,0.0,123,,,,,CC BY-SA 4.0 (inherited from SRC-015)
@@ -1151,6 +1159,28 @@ uci-road-coverage.csv,DT-008,distinct_riders,descriptive,int,11,11,0.0,11,9649,1
 uci-road-coverage.csv,DT-008,women_ranked_rows,outcome,int,11,11,0.0,11,15398,50432,,,CC BY 4.0 (inherited from DS-006)
 uci-road-coverage.csv,DT-008,source_id,key,text,11,11,0.0,1,,,,,CC BY 4.0 (inherited from DS-006)
 uci-road-coverage.csv,DT-008,licence,descriptive,text,11,11,0.0,1,,,,,CC BY 4.0 (inherited from DS-006)
+uci-road-dnf.csv,DT-110,season,key,int,4941,4941,0.0,3,2024,2026,season,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,list_type,descriptive,text,4941,4941,0.0,2,,,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,competition_id,key,text,4941,4941,0.0,2073,,,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,competition_name,descriptive,text,4941,4941,0.0,1065,,,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,class_name,descriptive,text,4941,4941,0.0,24,,,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,category_name,descriptive,text,4941,4941,0.0,6,,,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,country_code,outcome,text,4941,4941,0.0,127,,,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,race_id,key,text,4941,4941,0.0,4941,,,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,race_name,key,text,4941,4941,0.0,57,,,race name (normalised),,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,event_date,descriptive,date,4941,4941,0.0,917,2023-10-22,2026-10-19,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,starters,outcome,int,4941,4941,0.0,178,10,195,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,finishers,outcome,int,4941,4941,0.0,184,1,184,,starters;ranked_rows,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,non_finishers,outcome,int,4941,4941,0.0,131,0,158,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,non_finish_pct,outcome,float,4941,4941,0.0,1838,0,92.31,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,dnf,descriptive,int,4941,4941,0.0,129,0,158,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,otl,descriptive,int,4941,4941,0.0,43,0,70,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,abd,descriptive,int,4941,4941,0.0,32,0,55,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,dsq,descriptive,int,4941,4941,0.0,9,0,12,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,lap,descriptive,int,4941,4941,0.0,17,0,84,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,ovl,descriptive,int,4941,4941,0.0,8,0,17,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,no_place,descriptive,int,4941,4941,0.0,15,0,144,,,official-facts (UCI Competition API)
+uci-road-dnf.csv,DT-110,dns,descriptive,int,4941,4941,0.0,28,0,57,,,official-facts (UCI Competition API)
 uci-road-race-years.csv,DT-007,year,key,int,9749,9749,0.0,11,2010,2020,year,,CC BY 4.0 (inherited from DS-006)
 uci-road-race-years.csv,DT-007,competition,key,text,9749,9749,0.0,2183,,,organiser string,,CC BY 4.0 (inherited from DS-006)
 uci-road-race-years.csv,DT-007,location,descriptive,text,9749,9749,0.0,129,,,,,CC BY 4.0 (inherited from DS-006)

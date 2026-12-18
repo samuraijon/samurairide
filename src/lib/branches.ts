@@ -123,11 +123,11 @@ export const branches: Branch[] = [
     pages: [],
     gaps: [
       'Price vs mass (F1) is now partly answerable: 7,224 USD-priced model-years carry a published total weight, but that is 38% of the priced catalogue, so the chart covers a subset and the weight is a maker figure, not a measured build.',
-      'No e-bike table: e-bikes are excluded from all four Bike Book charts by requiring foot-pedal propulsion only.',
+      'E-bikes are charted separately (CH-047, CH-080) because the pedal-bike series exclude them by propulsion; framesets are not charted at all.',
       'No rider or sales data: the catalogue says what was published, not what was bought.',
     ],
     nextStep:
-      'Add the e-bike and frameset cuts to the weight table, and build a same-model price index that holds the model fixed across years.',
+      'Add framesets and e-bike models to the weight table, and join geometry to frame material and price so a fit question can be tested against the machine.',
   },
   {
     number: 2,
@@ -169,7 +169,7 @@ export const branches: Branch[] = [
       {
         id: 'DT-005',
         name: 'Kit image archive',
-        note: '6 archived images with 48 palette measurements — the archive stores the file before measuring it.',
+        note: '303 archived images with 2,417 palette measurements — the archive stores the file before measuring it.',
       },
       {
         id: 'DT-028',
@@ -204,7 +204,7 @@ export const branches: Branch[] = [
       'The Kit Index markdown export carried prose and empty tables; K1–K7 rows had to be extracted from the artefact separately, and a structured export is still the clean route (CA-006).',
       'Kit sponsors (F4) needs a dated supplier mapping per season; the held supplier tables are a single-season snapshot.',
       'The Wikimedia kit atlas (DT-032) is wider in teams but short in seasons: 168 teams, 206 team-seasons, one women\'s team, and a bicycle maker in 38 rows. It cannot stand in for a dated supplier contract.',
-      'The image archive holds 212 measured images against 298 brands (GR-002); the crawl is automated, but coverage is still not a full team-season record.',
+      'The image archive holds 303 measured images against 298 brands (GR-002); the crawl is automated, but coverage is still not a full team-season record.',
     ],
     nextStep:
       'Obtain the Kit Index’s structured export, then date the supplier mapping by season so sponsorship and supplier churn become chartable alongside deal survival.',
@@ -264,11 +264,11 @@ export const branches: Branch[] = [
     pages: [],
     gaps: [
       'The power curve is self-selected riders from one activity shard, not a population; no laboratory test, body mass or training history is held.',
-      'Durability (H2) and TT pacing (H3) need per-second time series, not per-activity peaks; only the summary table is held.',
-      'SPort DB 2.0 (respiratory rate, H4) needs its schema and licence verified before ingest, and women are under-represented in the OpenData sample.',
+      'Durability (H2) and TT pacing (H3) need per-second time series: the activities, raw_json and timeseries_exceptions tables are held, but the 46.95 GB timeseries table is not (LIM-016).',
+      'SPort DB 2.0 (respiratory rate, H4) is held (SRC-052, DS-029, CC BY 4.0) but not yet ingested or charted, and women are under-represented in the OpenData sample.',
     ],
     nextStep:
-      'Process a second OpenData shard to test whether the median curve moves, then add the W′ balance from the same rows before claiming anything about fatigue.',
+      'Read more held activity shards to test whether the median curve moves, ingest SPort DB 2.0 for H4, and add the W′ balance before claiming anything about fatigue.',
   },
   {
     number: 4,
@@ -368,6 +368,26 @@ export const branches: Branch[] = [
         note: '13 sportives and gran fondos checked by hand; 9 publish a citable number, from 1,200 to 35,000. Six figures are official, three secondary; the measure differs by event.',
       },
       {
+        id: 'DT-108',
+        name: 'cyclingdata stage characteristics, 1903–2024',
+        note: '11,125 stages across 11 races: race, year, stage, date, distance, parcours type, winner speed and more. Stage facts only; no rider-level results. MIT, published stage facts.',
+      },
+      {
+        id: 'DT-109',
+        name: 'UCI road results 2024–2026',
+        note: '26,805 events from the official UCI Competition API: 2,419 competitions, 1,367,575 result rows (1,277,471 ranked), 35,382 riders. Official facts.',
+      },
+      {
+        id: 'DT-110',
+        name: 'UCI road race non-finishers, 2024–2026',
+        note: '4,941 individual road-race result lists: 521,122 starters, 444,782 finishers and 76,340 non-finishers, with the DNS and failure marks shown separately. Official facts.',
+      },
+      {
+        id: 'DT-111',
+        name: 'Grand-tour road-stage length by decade',
+        note: '5,417 road stages from the Tour, Giro and Vuelta, 1903–2024: median, 10th and 90th percentile distance for each of 13 decades.',
+      },
+      {
         id: 'DT-080',
         name: 'Careers read forwards and backwards',
         note: '11 steps on the same 51,861 careers, 2010–2020: forward and reverse Kaplan–Meier. Both medians are 2 years; the reverse curve sits 1.9 points above the forward one at year one.',
@@ -414,6 +434,8 @@ export const branches: Branch[] = [
       { id: 'CH-071', title: 'The Soup: what moves with what', href: '/charts/soup/' },
       { id: 'CH-072', title: 'Race routes fall into five shape families', href: '/charts/profile-taxonomy/' },
       { id: 'CH-073', title: 'A race’s shape is only half a fingerprint', href: '/charts/race-embedding/' },
+      { id: 'CH-086', title: 'How often do riders fail to finish a road race?', href: '/charts/dnf-hazard/' },
+      { id: 'CH-087', title: 'How long is a grand-tour stage?', href: '/charts/grand-tour-stage-length/' },
     ],
     pages: [
       { label: 'Every race title and edition', href: '/races/' },
@@ -424,13 +446,14 @@ export const branches: Branch[] = [
       { label: 'Where the routes are', href: '/map/' },
     ],
     gaps: [
-      'Pre-2010 placements are held at top-ten depth only (DT-020): 4,868 placings from 513 editions, with the field beyond tenth simply absent from the source. The women’s record is 22 editions — enough for a winners list, not a decade trend. The monuments now carry a nationality series (DT-079, CH-069) after a written cleaning rule; the top-ten ceiling, not the ranks, is what still limits that chart.',
-      'The UCI deposit has no stage or date field and no starters — only finishers are ranked, so a DNF hazard cannot be estimated (B4). The row now carries a written disposition naming each source and its URL rather than an open block.',
+      'Pre-2010 placements are held at top-ten depth only (DT-020): 4,868 placings from 513 editions, with the field beyond tenth simply absent from the source. Full-field road placements run 2010–2026 from three sources (UCI deposit 2010–2020, UGent corpus 2017–2023, UCI Competition API 2024–2026), but its race names are organiser strings and the join to the corpus and team registry is not done. The women’s record is 22 editions — enough for a winners list, not a decade trend.',
+      'The DNF hazard (B4) is charted for 2024–2026 only (CH-086, DT-110): the API publishes finish marks from the 2024 season, the 2010–2020 deposit ranks finishers only and the 2017–2023 corpus counts starters only. No DNF series before 2024 is held.',
+      'The cyclingdata stage table (DT-108) carries stage characteristics only, with no rider results, and vertical metres are missing for two-thirds of its stages; the stage-length chart uses the three grand tours only.',
       'Mass participation is held as 13 hand-checked events with field sizes, not as a route layer: 6 offer an official GPX, but every one is a free download with no stated redistribution licence, so no sportive geometry is published. Participation by age, sex or home town is not published by any organiser checked.',
       'Route reuse is measured on the drawn line at 1.1 km cells, so a reversed or slightly shifted course reads as shared and a new road beside the old one does not. Direction, surface and exact road are not compared, and the deposit covers 2017–2023 only.',
     ],
     nextStep:
-      'Ask each organiser for written permission to publish its route file, starting with the six that offer one, and measure the 2% test between the file and the stated distance before any route page is built.',
+      'Join the 2024–2026 riders to the race and team registries, extend the DNF series before 2024 only from a source that publishes starters and non-finishers, and ask each organiser for written permission to publish its sportive route file.',
     absurd:
       'The slowest Tour (1924) averaged 23.97 km/h. The fastest (2026) averaged 43.89 — the 1924 winner covered 55% of the distance per hour that the 2026 winner did.',
   },

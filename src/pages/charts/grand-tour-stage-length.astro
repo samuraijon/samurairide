@@ -1,0 +1,222 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/grand-tour-stage-length.csv?raw';
+import res from '../../../analysis/grand-tour-stage-length/results.json';
+const F = res.figures;
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length && r[0] !== '').map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const rows = parseCsv(raw).map((r) => ({
+  decade: Number(r.decade),
+  label: r.decade_label,
+  first: Number(r.first_year),
+  last: Number(r.last_year),
+  stages: Number(r.stages),
+  median: Number(r.median_km),
+  p10: Number(r.p10_km),
+  p90: Number(r.p90_km),
+}));
+
+const n = rows.reduce((a, r) => a + r.stages, 0);
+const first = rows[0];
+const last = rows[rows.length - 1];
+const peak = rows.reduce((a, b) => (b.median > a.median ? b : a));
+const low = rows.reduce((a, b) => (b.median < a.median ? b : a));
+const r1920 = rows.find((r) => r.decade === 1920)!;
+const r1930 = rows.find((r) => r.decade === 1930)!;
+const r1980 = rows.find((r) => r.decade === 1980)!;
+const r1990 = rows.find((r) => r.decade === 1990)!;
+const changeFromFirst = (100 * (last.median - first.median)) / first.median;
+const drop1930 = (100 * (r1930.median - r1920.median)) / r1920.median;
+const spreadFirst = first.p90 - first.p10;
+const spreadLast = last.p90 - last.p10;
+const fmt = (v: number) => v.toLocaleString('en-GB');
+
+const values = [
+  { label: 'Road stages measured', value: `${fmt(n)} · ${first.first}–${last.last}` },
+  { label: '1900s median stage', value: `${first.median.toFixed(1)} km · p10–p90 ${first.p10.toFixed(1)}–${first.p90.toFixed(1)}` },
+  { label: 'Peak decade', value: `${peak.label} · ${peak.median.toFixed(1)} km` },
+  { label: '2020s median stage', value: `${last.median.toFixed(1)} km · p10–p90 ${last.p10.toFixed(1)}–${last.p90.toFixed(1)}` },
+  { label: 'Change, 1900s → 2020s', value: `${changeFromFirst.toFixed(0)}% · ${(last.median - first.median).toFixed(0)} km` },
+  { label: '1930s drop', value: `${r1920.median.toFixed(0)} → ${r1930.median.toFixed(0)} km (${drop1930.toFixed(0)}%)` },
+  { label: 'Shortest decade', value: `${low.label} · ${low.median.toFixed(1)} km` },
+  { label: '2020s coverage', value: `${last.first}–${last.last} only · ${fmt(last.stages)} stages` },
+];
+
+const W = 960;
+const H = 478;
+const left = 82;
+const right = 28;
+const top = 54;
+const base = 396;
+const maxKm = 480;
+const y = (v: number) => base - (v / maxKm) * (base - top);
+const x = (i: number) => left + (i / (rows.length - 1)) * (W - left - right);
+const line = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${x(i).toFixed(1)} ${y(r.median).toFixed(1)}`).join(' ');
+const band = [
+  ...rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${x(i).toFixed(1)} ${y(r.p90).toFixed(1)}`),
+  ...rows
+    .map((r, i) => ({ r, i }))
+    .reverse()
+    .map(({ r, i }) => `L ${x(i).toFixed(1)} ${y(r.p10).toFixed(1)}`),
+  'Z',
+].join(' ');
+const ticks = [0, 100, 200, 300, 400];
+---
+
+<Base
+  title="How long is a grand-tour stage?"
+  description="Median road-stage distance at the Tour de France, Giro d'Italia and Vuelta a España by decade, 1903–2024, from the cyclingdata stage table."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-087 · Racing &amp; events</p>
+      <h1>The grand-tour road stage shrank from about {first.median.toFixed(0)} km to {last.median.toFixed(0)} km.</h1>
+      <p class="lede">
+        Across {fmt(n)} road stages at the three grand tours, the median published stage distance fell
+        from {first.median.toFixed(1)} km in the {first.label} to {last.median.toFixed(1)} km in the
+        {' '}{last.label}, a fall of {Math.abs(changeFromFirst).toFixed(0)}%. Most of it happened in
+        one decade: the median dropped from {r1920.median.toFixed(0)} km in the {r1920.label} to
+        {' '}{r1930.median.toFixed(0)} km in the {r1930.label}. Since the {r1990.label} the median
+        has stayed between {last.median.toFixed(0)} and {r1980.median.toFixed(0)} km.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-087"
+      data-dt="DT-111"
+      data-source-id="SRC-053"
+      data-licence="MIT (cyclingdata package); published facts"
+      data-n={n}
+      kicker={`${fmt(n)} road stages · 1903–2024 · median with a 10th–90th percentile band`}
+      title="Median road-stage distance by decade"
+      source="Lemb, Jens (2024), cyclingdata R package v0.2.0 — Tour de France, Giro d'Italia and Vuelta a España (MIT; published stage facts)"
+      sourceUrl="https://github.com/will-ball/cyclingdata"
+      licence="MIT (cyclingdata package); published facts"
+      n={n}
+      method={`Every stage marked Road race for the Tour de France, Giro d'Italia and Vuelta a España in cyclingdata 0.2.0 is read once (DT-108). Individual and team time trials and prologues are excluded, as are three stages with a zero distance. Points are the median published stage distance in each decade; the band runs from the 10th to the 90th percentile by linear interpolation. Each decade pools the three races. The 2020s stop in 2024, the last season in the package.`}
+      dataDate="2026-12-18"
+      caveat={`<b>Published stage distances, not measured routes.</b> The distance is the stage fact carried by the cyclingdata 0.2.0 package; the owner's decision of 2026-12-18 is to use these as published stage facts, not as a database copy. It is not a GPS trace and not checked to be as-ran. The 2020s cover 2020–2024 only, and early decades are thin: ${first.stages} stages in the ${first.label} and ${rows[1].stages} in the ${rows[1].label}, with the war years absent. Only the three grand tours are drawn, not the other eight races in the package, and vertical metres are missing for most stages, so difficulty is not measured here.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Line chart of median grand-tour road-stage distance by decade, from ${first.median.toFixed(0)} km in the ${first.label} to ${last.median.toFixed(0)} km in the ${last.label}, with a 10th to 90th percentile band.`}
+      >
+        {ticks.map((t) => (
+          <g>
+            <line class="grid" x1={left} x2={W - right} y1={y(t)} y2={y(t)} />
+            <text class="annotation-muted" x={left - 10} y={y(t) + 4} text-anchor="end">{fmt(t)}</text>
+          </g>
+        ))}
+        <text class="axis-title" x={left - 10} y={top - 24} text-anchor="start">km</text>
+        <text class="annotation-muted" x={W - right} y={top - 24} text-anchor="end">band = 10th–90th percentile</text>
+
+        <path d={band} fill="var(--accent)" opacity="0.15" />
+        <path d={line} fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" />
+        {rows.map((r, i) => (
+          <g>
+            <title>{`${r.label}: median ${r.median.toFixed(1)} km, p10–p90 ${r.p10.toFixed(1)}–${r.p90.toFixed(1)} km, ${fmt(r.stages)} stages`}</title>
+            <circle
+              cx={x(i)}
+              cy={y(r.median)}
+              r={i === rows.length - 1 ? 5 : 3.8}
+              fill={i === rows.length - 1 ? 'var(--accent)' : 'var(--paper, #fff)'}
+              stroke="var(--accent)"
+              stroke-width="2"
+            />
+          </g>
+        ))}
+
+        <text class="value-label" x={x(0)} y={y(first.median) - 14} text-anchor="start">{first.median.toFixed(0)} km</text>
+        <text class="value-label" x={x(rows.indexOf(peak))} y={y(peak.median) - 14} text-anchor="middle">{peak.median.toFixed(0)} km</text>
+        <text class="value-label" x={x(rows.length - 1)} y={y(last.median) - 14} text-anchor="end">{last.median.toFixed(0)} km</text>
+
+        {rows.map((r, i) => (
+          <text class="annotation-muted" x={x(i)} y={base + 22} text-anchor="middle">{r.label}</text>
+        ))}
+        <line x1={left} x2={W - right} y1={base} y2={base} stroke="var(--ink)" stroke-width="1" />
+        <text class="axis-title" x={left - 10} y={(top + base) / 2} text-anchor="middle" transform={`rotate(-90 ${left - 10} ${(top + base) / 2})`}>
+          Median road-stage distance (km)
+        </text>
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 8} text-anchor="middle">
+          Decade
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>The long stage belongs to the early Tour.</h2>
+      </div>
+      <div class="prose">
+        <h3>One steep step, then a slow drift</h3>
+        <p>
+          In the first three decades the median road stage sat between {r1920.median.toFixed(0)} km and
+          {' '}{peak.median.toFixed(0)} km, with a tenth of stages over {first.p90.toFixed(0)} km. In
+          the {r1930.label} the median fell to {r1930.median.toFixed(0)} km, a drop of
+          {' '}{Math.abs(drop1930).toFixed(0)}% in ten years. From the {r1990.label} to the {last.label}
+          it moved only from {r1990.median.toFixed(1)} km to {last.median.toFixed(1)} km. The whole
+          band narrowed with it: the gap between the 10th and 90th percentile was
+          {' '}{spreadFirst.toFixed(0)} km in the {first.label} and {spreadLast.toFixed(0)} km in the
+          {' '}{last.label}.
+        </p>
+        <h3>A shorter stage is not an easier day</h3>
+        <p>
+          A lower distance does not settle how hard the racing was. The same distance can carry more
+          climbing, more transfers or a faster start, and vertical metres are absent for most of the
+          early stages in this package. What the chart does show is that the very long road stage —
+          above {r1920.p90.toFixed(0)} km — is nearly gone: in the {last.label} the 90th percentile
+          stage is {last.p90.toFixed(1)} km. The last five seasons also hold fewer stages per decade
+          than the full decades, because the package stops in 2024.
+        </p>
+        <h3>What this cannot say</h3>
+        <p>
+          The reason for the {r1930.label} fall is not in the table. Changes in stage racing, travel
+          and television scheduling are plausible, but none is measured here. Only the three grand
+          tours are included, and only road-race stages: time trials and prologues are excluded, as
+          are the other eight stage races in the package. Three zero-distance stages are dropped.
+          The distance is the published stage fact, not a route measured from a trace, so it may
+          describe the planned route rather than the road raced.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/grand-tours/">Three grand tours, three winning speeds →</a>
+    </div>
+  </div>
+
+  <RelatedCharts id="CH-087" />
+</Base>

@@ -2,7 +2,7 @@
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
 **Last updated:** 18 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** complete. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed (2026-12-18): the candidate queue is resolved and the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held; open data limits are LIM-010 (mirror), LIM-016 (GoldenCheetah timeseries) and LIM-017 (pre-2010 placements).
+**Plan status:** complete. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed (2026-12-18): the candidate queue is resolved and the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held; open data limits are LIM-010 (mirror), LIM-016 (GoldenCheetah timeseries) and LIM-017 (pre-2010 placements). Site finish pass (2026-12-18): 87 charts, 42 studies = 26 executed + 16 written dispositions.
 
 ## Working protocol (MIN-5, MIN-6)
 
@@ -20,7 +20,7 @@
 | QMS and gate updated first | done | `scripts/qms-check.mjs` rules 19–28 |
 | Cleanup (§9.2) | done | 26 root PNGs and 4 `tmp_charts_*.png` removed; `/*.png` ignored |
 | Broken links | done | 2 fixed; rule 19 scans 96 links and passes |
-| `editorial_data` complete | done | 85 of 85; rule 20 makes it mandatory |
+| `editorial_data` complete | done | 87 of 87; rule 20 makes it mandatory |
 | British English | done | rule 21 scans page prose; 0 findings |
 | `make build` / gate pass | done | build 9,951 pages; `node scripts/qms-check.mjs` exits 0 with 0 warnings |
 | `STATUS.md` | done | this file |
@@ -35,10 +35,10 @@
 
 | Item | State | Evidence |
 |---|---|---|
-| Every chart traced to a table | done | `analysis/<slug>/results.json`, 85 of 85 |
+| Every chart traced to a table | done | `analysis/<slug>/results.json`, 87 of 87 |
 | Table hash recorded and checked | done | `table.sha256` plus the recipe's `output_sha256`; rule 24 recomputes both |
-| `n` recomputed from data | 71 of 85 | `n_basis` = `sum:<column>`, `rows`, `coverage:<key>` or `count:<col>=<value>` |
-| `n` published as an aggregate | 14 of 85 | `n_basis: aggregate` with a written `n_note`; no silent pass |
+| `n` recomputed from data | 73 of 87 | `n_basis` = `sum:<column>`, `rows`, `coverage:<key>` or `count:<col>=<value>` |
+| `n` published as an aggregate | 14 of 87 | `n_basis: aggregate` with a written `n_note`; no silent pass |
 | Headline statistic recomputed | done | money-like coverage totals, otherwise the charted-unit count; all column sums, mins, maxes and medians stay in `statistics` |
 | Page shows the computed figure | done | `ChartFrame` reads `results.json`; rule 24 fails when the built page does not show the value, the hash prefix and the small-sample note |
 | Small-sample disclosure | 23 of 23 | each sub-100 chart carries a written `small_n_note`; the page prints it under the caption |
@@ -48,7 +48,7 @@
 | Gate fails on a hand-typed figure | done | rule 25: 63 printed figures checked, 51 allowed literals in `data/charts-prose.csv` with reasons |
 | Seeded data change reaches the page | done | one `eur` value +1 → results and h1 became €2,305,251 with no `.astro` edit |
 | Seeded contradiction fails | done | typed €9,999,999 → `R25 CH-062: prints €9,999,999` |
-| Rule 25 covers all 85 charts | done | `scripts/tamper_r25.py`: one injected headline per chart; 85 R25 errors naming 85 charts; revert → exit 0 |
+| Rule 25 covers all 87 charts | done | `scripts/tamper_r25.py`: one injected headline per chart; 87 R25 errors naming 87 charts; revert → exit 0 |
 
 ## Phase 1 — core data build
 
@@ -113,9 +113,18 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Item | State |
 |---|---|
 | Section 8.1 page template | done for `/charts/profile-taxonomy/`: question title, answer line, density chart, 400-word story, beginner box, nerd box, limits, related charts; 105 KB |
-| `/charts/` thumbnails | done | one range thumbnail per card, drawn from `analysis/<slug>/results.json`; 85 of 85 |
-| Other chart pages to the §8.1 template | done | 85 of 85 carry the order question → answer → chart → story → limits → related; `ChartFrame` limits block and `RelatedCharts` |
+| `/charts/` thumbnails | done | one range thumbnail per card, drawn from `analysis/<slug>/results.json`; 87 of 87 |
+| Other chart pages to the §8.1 template | done | 87 of 87 carry the order question → answer → chart → story → limits → related; `ChartFrame` limits block and `RelatedCharts` |
 | Thin race pages: enrich or `noindex` | done | race template and edition template gained record and limits sections; lowest page 312 words, edition 398 (AUD-010) |
+
+## Finish pass — 2026-12-18
+
+| Item | State | Evidence |
+|---|---|---|
+| B4 DNF hazard chart | done | `CH-086`, `/charts/dnf-hazard/`, `DT-110`, `SRC-054`; 4,941 UCI individual road-race result lists 2024–2026, 521,122 starters, 76,340 non-finishers |
+| Grand-tour stage-length chart | done | `CH-087`, `/charts/grand-tour-stage-length/`, `DT-111` from `DT-108` (`SRC-053`); 5,417 road stages 1903–2024 |
+| Catalogue | done | 42 studies = 26 executed + 16 written dispositions; counts read from the tables by R15, R17 and R18 |
+| Stale copy | done | `/about-the-data/` "What is missing", branch gaps and `/charts/` cards refreshed to the held tables |
 
 ## Phase 6 — writing and credibility
 
@@ -129,7 +138,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 ## Decisions recorded
 
 - **Small samples (MAJ-2):** the brief allows two routes, a complete census or a disclosed small sample. Every sub-100 chart stays published with a written note that says which it is. No data was padded, no chart was withheld, and no `n` was changed to reach 100.
-- **`n` that cannot be rebuilt from an aggregate table:** the record says `n_recomputed: false` and carries the recipe's own explanation. 71 of 85 are rebuilt from the table itself.
+- **`n` that cannot be rebuilt from an aggregate table:** the record says `n_recomputed: false` and carries the recipe's own explanation. 73 of 87 are rebuilt from the table itself.
 - **Headline:** a figure the page must show, written by the generator, not by the page.
 
 ## Standing backlog — closed this pass (2026-12-12)
@@ -166,14 +175,14 @@ Every row here is recorded as a stated limitation with an owner and a trigger in
 | Archive the old `main` branch | repo settings | untouched; needs the owner's yes |
 | Raw-data mirror (not GitHub; the owner declined GitHub on 2026-12-18) | MAJ-6 | needs the owner's choice of a non-GitHub destination and access (LIM-010) |
 | GoldenCheetah timeseries table (46.95 GB) | data/raw/goldencheetah | not held; larger than the 27 GB workspace (LIM-016); needs a larger workspace or the off-worktree mirror (LIM-010) |
-| UCI results 2024–2026 | data | held via the official UCI Competition API (`SRC-054`, `DS-031`, `DT-109`); `LIM-017` now covers pre-2010 placements |
+| UCI results 2024–2026 | data | held via the official UCI Competition API (`SRC-054`, `DS-031`, `DT-109`) and charted as CH-086 (`DT-110`); `LIM-017` now covers pre-2010 placements |
 | Management review MR-001 | QMS | not held; the owner must schedule it (LIM-015) |
 
 ## Major findings — closed or deferred
 
 - **MAJ-1**: closed. Register facts, headline figures and printed prose figures are traced. Rule 25 fails on any typed figure that duplicates a computed value, and on any currency or thousands figure without a record or a written reason. The 51 allowed literals are reviewed with the chart record.
 - **MAJ-2**: closed by decision. Every sub-100 chart carries a written small-sample note; no data was padded and no chart was withheld.
-- **MAJ-4**: closed for the 74 chart pages audited. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order. CH-075 to CH-085 use the same template and are checked by R24, R25 and R26.
+- **MAJ-4**: closed for the 74 chart pages audited. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order. CH-075 to CH-087 use the same template and are checked by R24, R25 and R26.
 - **MAJ-5**: closed in code. The gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings (LIM-014).
 - **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. Data acquisition is closed (2026-12-18): the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, cyclingdata is held as published stage facts, and UCI road results 2024–2026 are held from the official Competition API. The 46.95 GB timeseries table is LIM-016; pre-2010 placements are LIM-017. The off-GitHub mirror is deferred to the owner (LIM-010); the custom domain is LIM-007.
 

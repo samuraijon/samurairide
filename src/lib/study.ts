@@ -2728,6 +2728,85 @@ export const chartStudies: Record<string, ChartStudy> = {
     conclusion:
       'Rain and wind are visible in the record and small: the windiest days cost the winner about half a percent, less than the normal spread between editions of the same race.',
   },
+
+  '/charts/dnf-hazard/': {
+    background:
+      'A race result lists who finished. It can also list who did not, and the gap between starters and finishers is the closest thing road racing has to a hazard rate. The UCI Competition API publishes an explicit finish mark beside each rider, from the 2024 season onward.',
+    priorArt:
+      'The UCI results deposit for 2010–2020 holds ranked finishers only: a non-finisher is simply absent, so the DNF hazard study carried a written disposition instead of a chart. The 2024–2026 seasons publish DNF, DNS, OTL, ABD, DSQ, LAP and OVL marks per rider.',
+    gap:
+      'No open UCI table previously held starters and non-finishers together for road races, so the share of starters who abandon could not be counted without a guess.',
+    problem:
+      'A one-day race and a stage of a stage race are both individual road races, but only one offers another day. A pooled finish share mixes the two formats.',
+    aim:
+      'Count the share of starters who did not finish in UCI individual road races by result list, 2024–2026, and compare one-day races with stages of stage races.',
+    objectives: [
+      'Keep one main result list per race: Stage Classification for a stage and General Classification for a one-day race.',
+      'Exclude DNS rows, count starters without a place as non-finishers, and record each failure mark.',
+      'Compare the distribution across 1,990 one-day races and 2,951 stages.',
+      'Check that the gap holds in each season and in the UCI WorldTour.',
+    ],
+    hypothesis:
+      'If the format matters, one-day races should lose a much larger share of starters than stages, and the gap should persist across seasons and classes.',
+    axes:
+      'Vertical: result lists per panel, separate scales. Horizontal: share of starters who did not finish, in 5-point bins. Top: one-day races; bottom: stages.',
+    derivation:
+      'From DS-031 (UCI Competition API placements). Starters = rows minus DNS; finishers = numeric place with no failure mark (DNF, OTL, ABD, DSQ, LAP, OVL). Lists under 10 starters dropped. Table DT-110 (`scripts/uci_dnf.py`): 4,941 lists, 521,122 starters, 76,340 non-finishers.',
+    limits:
+      'Three seasons only (2024–2026); the earlier deposit has no DNF mark, so no trend before 2024. UCI individual road races only. Ranked rows marked DNF count as non-finishers, as do 364 starters with no place and no mark.',
+    results: [
+      '4,941 result lists (1,990 one-day, 2,951 stages): 521,122 starters, 76,340 non-finishers (14.65%).',
+      'One-day races lost 33.9% of starters (median race 28.2%); stages lost 4.6% (median stage 2.3%).',
+      'The gap held in each season (one-day 33.3–34.9%, stages 4.5–4.7%) and in the WorldTour: 30.8% against 1.8%.',
+      'DNF was the commonest mark (70,373 of 76,340); 3,760 were outside the time limit and 1,088 abandoned.',
+    ],
+    discussion: [
+      'The likely mechanism is format: a stage race lets a dropped rider finish inside the time cut and start again; a one-day race ends the ride.',
+      'A non-finish is not an injury or a crash: neither cause is coded, and riders stop for tactical, mechanical or time-cut reasons.',
+      'Class mix differs: one-day lists include national championships and under-23 races with high shares, so the panels are not matched groups.',
+    ],
+    conclusion:
+      'A one-day road race loses about a third of its starters and a stage about one in twenty; the results measure the difference, not its cause.',
+  },
+
+  '/charts/grand-tour-stage-length/': {
+    background:
+      'A grand-tour stage has a published distance. The cyclingdata package collects the stage list of 11 professional races from 1903 to 2024, with distance, stage type and, where recorded, vertical metres.',
+    priorArt:
+      'Winning speed by decade is charted from Wikipedia infoboxes (CH-016) and gradient from GPX traces for 2017–2023 (CH-017). The stage list itself, 1903–2024 from one source, had not been charted.',
+    gap:
+      'Before 2017 no open GPX census covers grand-tour routes, and the stage distance series over a century had no chart.',
+    problem:
+      'Stages today are not held under the same rules as in 1903. Distance is the one field present for every stage in the package.',
+    aim:
+      'Measure how the median grand-tour road-stage distance changed by decade from 1903 to 2024.',
+    objectives: [
+      'Keep the three grand tours and road-race stages with a positive distance.',
+      'Compute the median and the 10th–90th percentile band for each decade.',
+      'Show where the largest change happened and state what distance alone cannot say.',
+    ],
+    hypothesis:
+      'If stages shortened as the sport modernised, the early-century median should sit clearly above the 21st-century median, with the break visible by decade.',
+    axes:
+      'Vertical: published stage distance (km). Horizontal: decade, 1900s to 2020s. Line: median; band: 10th–90th percentile.',
+    derivation:
+      'From DT-108 (cyclingdata 0.2.0; MIT published stage facts; owner decision 2026-12-18). Keep the Tour, Giro and Vuelta, road-race stages with distance > 0: 5,417 of 6,118 stages. DT-111 (`scripts/grand_tour_stages.py`); linear-interpolation quantiles.',
+    limits:
+      'Published stage facts, not measured GPS. Three grand tours only; the 2020s cover 2020–2024; vertical metres are mostly missing; the reasons for the change are not tested.',
+    results: [
+      '5,417 road stages in 13 decades: the median fell from 311.0 km in the 1900s and 334.0 km in the 1910s to 178.0 km in the 2020s.',
+      'The largest break came in the 1930s: the median went from 300.0 km in the 1920s to 199.0 km in the 1930s, a fall of 33.7%.',
+      'The band narrowed: p10–p90 was 252.0–423.5 km in the 1900s and 141.1–203.7 km in the 2020s.',
+      'The median has stayed between 178.0 and 196.0 km since the 1970s.',
+    ],
+    discussion: [
+      'The break predates television and modern team tactics; the table gives the timing, not the cause.',
+      'A shorter distance is not an easier race: climbing and speed are separate, and vertical metres are mostly missing here.',
+      'The 2020s hold five seasons, and early decades lean toward the Tour de France.',
+    ],
+    conclusion:
+      'The grand-tour road stage is now a little over half its century-ago length, with most of the fall in the 1930s and a stable median since the 1970s.',
+  },
 };
 
 export interface BranchNote {

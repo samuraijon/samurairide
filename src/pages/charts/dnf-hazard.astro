@@ -1,0 +1,281 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/uci-road-dnf.csv?raw';
+import res from '../../../analysis/dnf-hazard/results.json';
+const F = res.figures;
+
+function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let field = '';
+  let row: string[] = [];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() ?? [];
+  return rows.filter((r) => r.length === head.length && r[0] !== '').map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const all = parseCsv(raw).map((r) => ({
+  season: Number(r.season),
+  type: r.list_type,
+  cls: r.class_name,
+  starters: Number(r.starters),
+  finishers: Number(r.finishers),
+  nonFinishers: Number(r.non_finishers),
+  share: Number(r.non_finish_pct),
+  dnf: Number(r.dnf),
+  otl: Number(r.otl),
+  abd: Number(r.abd),
+  dsq: Number(r.dsq),
+  lap: Number(r.lap),
+  ovl: Number(r.ovl),
+  noPlace: Number(r.no_place),
+}));
+
+const oneDay = all.filter((r) => r.type === 'one-day');
+const stages = all.filter((r) => r.type === 'stage');
+const total = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+const quantile = (xs: number[], p: number) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const pos = (s.length - 1) * p;
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  return lo === hi ? s[lo] : s[lo] + (s[hi] - s[lo]) * (pos - lo);
+};
+const pooled = (rows: typeof all) => {
+  const starters = total(rows.map((r) => r.starters));
+  const non = total(rows.map((r) => r.nonFinishers));
+  return { lists: rows.length, starters, non, rate: (100 * non) / starters };
+};
+const describe = (rows: typeof all) => {
+  const p = pooled(rows);
+  const shares = rows.map((r) => r.share);
+  return { ...p, median: quantile(shares, 0.5), p10: quantile(shares, 0.1), p90: quantile(shares, 0.9) };
+};
+
+const od = describe(oneDay);
+const st = describe(stages);
+const tot = pooled(all);
+const binOf = (share: number) => Math.min(19, Math.floor(share / 5));
+const bins = (rows: typeof all) => Array.from({ length: 20 }, (_, i) => rows.filter((r) => binOf(r.share) === i).length);
+const odBins = bins(oneDay);
+const stBins = bins(stages);
+const classStats = (rows: typeof all, cls: string) => pooled(rows.filter((r) => r.cls === cls));
+const wtOneDay = classStats(oneDay, '1 day - UCI WorldTour');
+const wtStage = classStats(stages, 'Stages - UCI WorldTour');
+const u23OneDay = classStats(oneDay, '1 day - Class 2 - U23');
+const wwtOneDay = classStats(oneDay, '1 day - UCI Women’s WorldTour');
+const wwtStage = classStats(stages, 'Stages - UCI Women’s WorldTour');
+const seasonRows = [2024, 2025, 2026].map((year) => ({
+  year,
+  oneDay: pooled(oneDay.filter((r) => r.season === year)),
+  stage: pooled(stages.filter((r) => r.season === year)),
+}));
+const marks = {
+  dnf: total(all.map((r) => r.dnf)),
+  otl: total(all.map((r) => r.otl)),
+  abd: total(all.map((r) => r.abd)),
+  dsq: total(all.map((r) => r.dsq)),
+  lap: total(all.map((r) => r.lap)),
+  ovl: total(all.map((r) => r.ovl)),
+  noPlace: total(all.map((r) => r.noPlace)),
+};
+
+const n = all.length;
+const fmt = (v: number) => v.toLocaleString('en-GB');
+const pct = (v: number) => `${v.toFixed(1)}%`;
+
+const values = [
+  { label: 'Result lists, 2024–2026', value: `${fmt(tot.lists)} · ${fmt(od.lists)} one-day · ${fmt(st.lists)} stages` },
+  { label: 'Starters', value: fmt(tot.starters) },
+  { label: 'Did not finish', value: `${fmt(tot.non)} (${tot.rate.toFixed(1)}%)` },
+  { label: 'One-day races', value: `${pct(od.rate)} of starters · median race ${pct(od.median)}` },
+  { label: 'Stages', value: `${pct(st.rate)} of starters · median stage ${pct(st.median)}` },
+  { label: 'WorldTour one-day races', value: `${pct(wtOneDay.rate)} of ${fmt(wtOneDay.starters)} starters · ${wtOneDay.lists} lists` },
+  { label: 'WorldTour stages', value: `${pct(wtStage.rate)} of ${fmt(wtStage.starters)} starters · ${wtStage.lists} lists` },
+  { label: 'Under-23 one-day Class 2', value: `${pct(u23OneDay.rate)} · ${u23OneDay.lists} lists` },
+];
+
+const W = 960;
+const H = 534;
+const left = 92;
+const right = 28;
+const plotW = W - left - right;
+const slot = plotW / 20;
+const barW = slot * 0.72;
+const xPct = (v: number) => left + (v / 100) * plotW;
+const xBin = (i: number) => left + i * slot + slot / 2;
+const panels = [
+  { key: 'one-day', top: 46, h: 168, max: 350, ticks: [0, 100, 200, 300], data: od, bins: odBins, colour: 'var(--accent)' },
+  { key: 'stages', top: 312, h: 168, max: 2200, ticks: [0, 500, 1000, 1500, 2000], data: st, bins: stBins, colour: 'var(--orange)' },
+].map((p) => ({ ...p, base: p.top + p.h, y: (c: number) => p.top + p.h * (1 - c / p.max) }));
+---
+
+<Base
+  title="How often do riders fail to finish a road race?"
+  description="Share of starters who did not finish UCI individual road races, 2024–2026: one-day races against stages of stage races, from official UCI Competition API results."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-086 · Racing &amp; events</p>
+      <h1>One-day races lose a third of their starters. A stage loses fewer than one in twenty.</h1>
+      <p class="lede">
+        Across {fmt(tot.lists)} UCI individual road-race result lists from the 2024, 2025 and 2026
+        seasons, {fmt(tot.non)} of {fmt(tot.starters)} starters did not finish: {pct(tot.rate)}.
+        The pooled share is far higher in one-day races ({pct(od.rate)}) than in stages of stage
+        races ({pct(st.rate)}). A typical one-day race loses {od.median.toFixed(1)}% of its
+        starters; a typical stage loses {st.median.toFixed(1)}%.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-086"
+      data-dt="DT-110"
+      data-source-id="SRC-054"
+      data-licence="Official facts; UCI federation copyright on presentation"
+      data-n={n}
+      kicker={`${fmt(tot.lists)} result lists · 2024–2026 · one-day races against stages`}
+      title="Share of starters who did not finish a UCI individual road race"
+      source="Union Cycliste Internationale, UCI Competition API, road (ROA) results, seasons 2024–2026"
+      sourceUrl="https://uci-competition.tech.uci.ch/api"
+      licence="Official facts; UCI federation copyright on presentation"
+      n={n}
+      method={`Every UCI individual road race result list in the 2024–2026 Competition API is read once. A stage of a stage race uses its Stage Classification; a one-day race uses its General Classification. Starters are listed riders minus DNS (did not start). A finisher has a numeric place and no failure mark (DNF, OTL, ABD, DSQ, LAP or OVL); non-finishers are starters minus finishers. Lists with fewer than 10 starters (524) are dropped. Bars count result lists in 5-point bins of the share of starters who did not finish; the dashed line is the median list.`}
+      dataDate="2026-12-18"
+      caveat={`<b>Three seasons, and two kinds of race.</b> The API carries finish marks from the 2024 season onward; the older UCI deposit has no DNF field, so no trend before 2024 is drawn. Starters exclude DNS rows. A ranked row that still carries a DNF mark is counted as a non-finisher, and ${fmt(marks.noPlace)} starters with no place and no mark are counted as non-finishers. The two panels use different count scales. The comparison is descriptive: distance, terrain, weather and field size are not held here, and a stage inside a three-week race differs from a one-day classic in more than its length.`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Two histograms of the share of starters who did not finish. One-day races: ${od.lists} lists, ${od.rate.toFixed(1)} percent of starters, median ${od.median.toFixed(1)} percent. Stages: ${st.lists} lists, ${st.rate.toFixed(1)} percent of starters, median ${st.median.toFixed(1)} percent.`}
+      >
+        <text class="axis-title" x={left} y={20}>Result lists in 5-point bins of the share of starters who did not finish</text>
+        {panels.map((p) => (
+          <g>
+            <text class="annotation-muted" x={left} y={p.top - 20}>
+              {p.key === 'one-day' ? 'One-day races' : 'Stages of stage races'} · {fmt(p.data.lists)} lists · {pct(p.data.rate)} of {fmt(p.data.starters)} starters
+            </text>
+            {p.ticks.map((t) => (
+              <g>
+                <line class="grid" x1={left} x2={W - right} y1={p.y(t)} y2={p.y(t)} />
+                <text class="annotation-muted" x={left - 10} y={p.y(t) + 4} text-anchor="end">{fmt(t)}</text>
+              </g>
+            ))}
+            <text
+              class="axis-title"
+              x={20}
+              y={p.top + p.h / 2}
+              text-anchor="middle"
+              transform={`rotate(-90 20 ${p.top + p.h / 2})`}
+            >
+              result lists
+            </text>
+            {p.bins.map((c, i) => (
+              <g>
+                <title>{`${i * 5}–${i === 19 ? 100 : i * 5 + 5}% · ${fmt(c)} lists`}</title>
+                <rect
+                  x={xBin(i) - barW / 2}
+                  y={p.y(c)}
+                  width={barW}
+                  height={p.base - p.y(c)}
+                  rx="2"
+                  fill={p.colour}
+                  opacity="0.72"
+                />
+              </g>
+            ))}
+            <line x1={left} x2={W - right} y1={p.base} y2={p.base} stroke="var(--ink)" stroke-width="1" />
+            <line
+              x1={xPct(p.data.median)}
+              x2={xPct(p.data.median)}
+              y1={p.top}
+              y2={p.base}
+              stroke="var(--ink)"
+              stroke-width="1.3"
+              stroke-dasharray="4 4"
+            />
+            <text class="annotation-muted" x={xPct(p.data.median) + 6} y={p.top + 16}>
+              median {p.data.median.toFixed(1)}%
+            </text>
+            <text class="annotation-muted" x={W - right - 4} y={p.top + 16} text-anchor="end">
+              90th percentile {p.data.p90.toFixed(1)}%
+            </text>
+          </g>
+        ))}
+        {[0, 20, 40, 60, 80, 100].map((t) => (
+          <g>
+            <line x1={xPct(t)} x2={xPct(t)} y1={panels[1].base} y2={panels[1].base + 6} stroke="var(--ink)" />
+            <text class="annotation-muted" x={xPct(t)} y={panels[1].base + 24} text-anchor="middle">{t}%</text>
+          </g>
+        ))}
+        <text class="axis-title" x={(left + W - right) / 2} y={H - 10} text-anchor="middle">
+          Share of starters who did not finish (%)
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>A stage offers another day; a one-day race does not.</h2>
+      </div>
+      <div class="prose">
+        <h3>The gap holds in every season and at the top level</h3>
+        <p>
+          The pooled share barely moves across the three seasons: one-day races lose
+          {seasonRows.map((s) => pct(s.oneDay.rate)).join(', ')} of starters in 2024, 2025 and 2026,
+          while stages lose {seasonRows.map((s) => pct(s.stage.rate)).join(', ')}. It is not only a
+          feature of small races. In the UCI WorldTour, one-day races lost {pct(wtOneDay.rate)} of
+          {fmt(wtOneDay.starters)} starters and stages lost {pct(wtStage.rate)} of
+          {fmt(wtStage.starters)}. The women's WorldTour shows the same pattern:
+          {' '}{pct(wwtOneDay.rate)} of starters in one-day races against {pct(wwtStage.rate)} in
+          stages.
+        </p>
+        <h3>What the marks say, and what they do not</h3>
+        <p>
+          Most non-finishers carry an explicit DNF mark ({fmt(marks.dnf)} starters). Outside the time
+          limit accounts for {fmt(marks.otl)}, abandonment for {fmt(marks.abd)}, disqualification for
+          {' '}{fmt(marks.dsq)},           being lapped for {fmt(marks.lap)} and the remaining marks for
+          {' '}{fmt(marks.ovl)}. The format fits: in a stage race a dropped rider can finish inside
+          the time cut and start again tomorrow; a one-day race has no tomorrow.
+        </p>
+        <h3>What this cannot say</h3>
+        <p>
+          Only UCI-registered individual road races are held here, and only from the 2024 season,
+          when the API begins to publish finish marks. Lists with fewer than ten starters are
+          dropped, so the smallest races are absent. A non-finish is not an injury and not a crash:
+          neither is coded. One-day races range from a {pct(classStats(oneDay, '1 day - UCI WorldTour').rate)}
+          WorldTour classic to a {pct(u23OneDay.rate)} under-23 Class 2 race, and the class mix differs
+          between the panels, so they are not matched groups.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/race-days/">How many race editions a season holds →</a>
+    </div>
+  </div>
+
+  <RelatedCharts id="CH-086" />
+</Base>

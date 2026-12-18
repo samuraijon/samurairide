@@ -8,6 +8,7 @@ Every row is generated from data/charts.csv, so the register cannot drift from
 the registry. qms-check rule 17 re-reads the block and fails if the two differ.
 """
 import csv
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,13 @@ def main() -> None:
     rows = list(csv.DictReader(open(CHARTS, newline="", encoding="utf-8")))
     if not rows:
         raise SystemExit("data/charts.csv is empty")
+
+    text = DOC.read_text(encoding="utf-8")
+    m_exec = re.search(r"^## Executed \((\d+)\)$", text, re.M)
+    m_disp = re.search(r"^## Disposition[^\n]*\((\d+)\)$", text, re.M)
+    n_exec = int(m_exec.group(1)) if m_exec else 0
+    n_disp = int(m_disp.group(1)) if m_disp else 0
+    n_studies = n_exec + n_disp
 
     lines = [
         BEGIN,
@@ -58,13 +66,13 @@ def main() -> None:
     lines += [
         "",
         f"**Arithmetic.** {len(rows)} charts = {len(rows)} executed + 0 written-only + 0 excluded. "
-        "The 42-study catalogue above is the other view: 25 studies are charted and 17 carry a "
-        "written disposition, so 42 = 25 + 17. No chart and no study is pending or blocked.",
+        f"The {n_studies}-study catalogue above is the other view: {n_exec} studies are charted and "
+        f"{n_disp} carry a written disposition, so {n_studies} = {n_exec} + {n_disp}. "
+        "No chart and no study is pending or blocked.",
         END,
     ]
     block = "\n".join(lines)
 
-    text = DOC.read_text(encoding="utf-8")
     if BEGIN in text and END in text:
         head, rest = text.split(BEGIN, 1)
         _, tail = rest.split(END, 1)

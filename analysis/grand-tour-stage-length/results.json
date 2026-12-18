@@ -1,0 +1,272 @@
+{
+  "chart": "CH-087",
+  "title": "How long is a grand-tour stage?",
+  "page": "/charts/grand-tour-stage-length/",
+  "datasets": [
+    "DT-111"
+  ],
+  "sources": [
+    "SRC-053"
+  ],
+  "licence": "MIT (cyclingdata package); published facts",
+  "n": 5417,
+  "n_basis": "sum:stages",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Median road-race stage distance and the 10th-90th percentile band by decade for the Tour de France, Giro d'Italia and Vuelta a Espana, 1903-2024: 5,417 road stages from cyclingdata 0.2.0; time trials, prologues and three zero-distance stages excluded",
+  "editorial_data": "no",
+  "headline": {
+    "label": "grand-tour road stages, 1903-2024",
+    "value": 5417.0,
+    "column": "stages",
+    "agg": "sum",
+    "formatted": "5,417"
+  },
+  "figures": {
+    "n": {
+      "value": 5417,
+      "formatted": "5,417",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 5417.0,
+      "formatted": "5,417",
+      "label": "grand-tour road stages, 1903-2024"
+    },
+    "table_rows": {
+      "value": 13,
+      "formatted": "13",
+      "label": "table rows"
+    },
+    "decade_sum": {
+      "value": 25480.0,
+      "formatted": "25,480",
+      "label": "sum of decade"
+    },
+    "decade_min": {
+      "value": 1900.0,
+      "formatted": "1,900",
+      "label": "min of decade"
+    },
+    "decade_max": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "max of decade"
+    },
+    "decade_median": {
+      "value": 1960.0,
+      "formatted": "1,960",
+      "label": "median of decade"
+    },
+    "first_year_sum": {
+      "value": 25483.0,
+      "formatted": "25,483",
+      "label": "sum of first_year"
+    },
+    "first_year_min": {
+      "value": 1903.0,
+      "formatted": "1,903",
+      "label": "min of first_year"
+    },
+    "first_year_max": {
+      "value": 2020.0,
+      "formatted": "2,020",
+      "label": "max of first_year"
+    },
+    "first_year_median": {
+      "value": 1960.0,
+      "formatted": "1,960",
+      "label": "median of first_year"
+    },
+    "last_year_sum": {
+      "value": 25592.0,
+      "formatted": "25,592",
+      "label": "sum of last_year"
+    },
+    "last_year_min": {
+      "value": 1909.0,
+      "formatted": "1,909",
+      "label": "min of last_year"
+    },
+    "last_year_max": {
+      "value": 2024.0,
+      "formatted": "2,024",
+      "label": "max of last_year"
+    },
+    "last_year_median": {
+      "value": 1969.0,
+      "formatted": "1,969",
+      "label": "median of last_year"
+    },
+    "stages_sum": {
+      "value": 5417.0,
+      "formatted": "5,417",
+      "label": "sum of stages"
+    },
+    "stages_min": {
+      "value": 86.0,
+      "formatted": "86",
+      "label": "min of stages"
+    },
+    "stages_max": {
+      "value": 597.0,
+      "formatted": "597",
+      "label": "max of stages"
+    },
+    "stages_median": {
+      "value": 493.0,
+      "formatted": "493",
+      "label": "median of stages"
+    },
+    "median_km_sum": {
+      "value": 2866.9,
+      "formatted": "2,866.9",
+      "label": "sum of median_km"
+    },
+    "median_km_min": {
+      "value": 178.0,
+      "formatted": "178",
+      "label": "min of median_km"
+    },
+    "median_km_max": {
+      "value": 334.0,
+      "formatted": "334",
+      "label": "max of median_km"
+    },
+    "median_km_median": {
+      "value": 196.0,
+      "formatted": "196",
+      "label": "median of median_km"
+    },
+    "p10_km_sum": {
+      "value": 2029.4,
+      "formatted": "2,029.4",
+      "label": "sum of p10_km"
+    },
+    "p10_km_min": {
+      "value": 107.3,
+      "formatted": "107.3",
+      "label": "min of p10_km"
+    },
+    "p10_km_max": {
+      "value": 264.8,
+      "formatted": "264.8",
+      "label": "max of p10_km"
+    },
+    "p10_km_median": {
+      "value": 144.0,
+      "formatted": "144",
+      "label": "median of p10_km"
+    },
+    "p90_km_sum": {
+      "value": 3649.0,
+      "formatted": "3,649",
+      "label": "sum of p90_km"
+    },
+    "p90_km_min": {
+      "value": 203.7,
+      "formatted": "203.7",
+      "label": "min of p90_km"
+    },
+    "p90_km_max": {
+      "value": 423.5,
+      "formatted": "423.5",
+      "label": "max of p90_km"
+    },
+    "p90_km_median": {
+      "value": 245.0,
+      "formatted": "245",
+      "label": "median of p90_km"
+    },
+    "coverage_road_stages": {
+      "value": 5417,
+      "formatted": "5,417",
+      "label": "road stages"
+    },
+    "coverage_decades": {
+      "value": 13,
+      "formatted": "13",
+      "label": "decades"
+    },
+    "coverage_excluded_zero_distance": {
+      "value": 3,
+      "formatted": "3",
+      "label": "excluded zero distance"
+    },
+    "coverage_first_year": {
+      "value": 1903,
+      "formatted": "1,903",
+      "label": "first year"
+    },
+    "coverage_last_year": {
+      "value": 2024,
+      "formatted": "2,024",
+      "label": "last year"
+    }
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/grand-tour-stage-length.csv",
+    "rows": 13,
+    "sha256": "06337479bba5f56fc10788dd4ff2ed2ad04f65e417e35abcfd4380d085910dc4",
+    "recipe": "scripts/grand_tour_stages.py",
+    "inputs": [
+      {
+        "id": "SRC-053",
+        "path": "https://github.com/will-ball/cyclingdata"
+      },
+      {
+        "id": "DT-108",
+        "path": "data/derived/cyclingdata-stages.csv"
+      }
+    ],
+    "recorded_sha256": "06337479bba5f56fc10788dd4ff2ed2ad04f65e417e35abcfd4380d085910dc4",
+    "hash_matches": true
+  },
+  "statistics": {
+    "decade": {
+      "sum": 25480.0,
+      "min": 1900.0,
+      "max": 2020.0,
+      "median": 1960.0
+    },
+    "first_year": {
+      "sum": 25483.0,
+      "min": 1903.0,
+      "max": 2020.0,
+      "median": 1960.0
+    },
+    "last_year": {
+      "sum": 25592.0,
+      "min": 1909.0,
+      "max": 2024.0,
+      "median": 1969.0
+    },
+    "stages": {
+      "sum": 5417.0,
+      "min": 86.0,
+      "max": 597.0,
+      "median": 493.0
+    },
+    "median_km": {
+      "sum": 2866.9,
+      "min": 178.0,
+      "max": 334.0,
+      "median": 196.0
+    },
+    "p10_km": {
+      "sum": 2029.4,
+      "min": 107.3,
+      "max": 264.8,
+      "median": 144.0
+    },
+    "p90_km": {
+      "sum": 3649.0,
+      "min": 203.7,
+      "max": 423.5,
+      "median": 245.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

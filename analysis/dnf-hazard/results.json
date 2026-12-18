@@ -1,0 +1,448 @@
+{
+  "chart": "CH-086",
+  "title": "How often do riders fail to finish a road race?",
+  "page": "/charts/dnf-hazard/",
+  "datasets": [
+    "DT-110"
+  ],
+  "sources": [
+    "SRC-054"
+  ],
+  "licence": "Official facts; UCI federation copyright on presentation",
+  "n": 4941,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Share of starters who did not finish, from 4,941 individual road race result lists in the UCI Competition API, seasons 2024-2026: Stage Classification for each stage of a stage race and General Classification for a one-day race; starters exclude DNS, finishers have a numeric place and no failure mark; lists with fewer than 10 starters dropped",
+  "editorial_data": "no",
+  "headline": {
+    "label": "starters who did not finish, 2024-2026",
+    "value": 76340.0,
+    "column": "non_finishers",
+    "agg": "sum",
+    "formatted": "76,340"
+  },
+  "figures": {
+    "n": {
+      "value": 4941,
+      "formatted": "4,941",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 76340.0,
+      "formatted": "76,340",
+      "label": "starters who did not finish, 2024-2026"
+    },
+    "table_rows": {
+      "value": 4941,
+      "formatted": "4,941",
+      "label": "table rows"
+    },
+    "season_sum": {
+      "value": 10005574.0,
+      "formatted": "10,005,574",
+      "label": "sum of season"
+    },
+    "season_min": {
+      "value": 2024.0,
+      "formatted": "2,024",
+      "label": "min of season"
+    },
+    "season_max": {
+      "value": 2026.0,
+      "formatted": "2,026",
+      "label": "max of season"
+    },
+    "season_median": {
+      "value": 2025.0,
+      "formatted": "2,025",
+      "label": "median of season"
+    },
+    "starters_sum": {
+      "value": 521122.0,
+      "formatted": "521,122",
+      "label": "sum of starters"
+    },
+    "starters_min": {
+      "value": 10.0,
+      "formatted": "10",
+      "label": "min of starters"
+    },
+    "starters_max": {
+      "value": 195.0,
+      "formatted": "195",
+      "label": "max of starters"
+    },
+    "starters_median": {
+      "value": 113.0,
+      "formatted": "113",
+      "label": "median of starters"
+    },
+    "finishers_sum": {
+      "value": 444782.0,
+      "formatted": "444,782",
+      "label": "sum of finishers"
+    },
+    "finishers_min": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "min of finishers"
+    },
+    "finishers_max": {
+      "value": 184.0,
+      "formatted": "184",
+      "label": "max of finishers"
+    },
+    "finishers_median": {
+      "value": 95.0,
+      "formatted": "95",
+      "label": "median of finishers"
+    },
+    "non_finishers_sum": {
+      "value": 76340.0,
+      "formatted": "76,340",
+      "label": "sum of non_finishers"
+    },
+    "non_finishers_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of non_finishers"
+    },
+    "non_finishers_max": {
+      "value": 158.0,
+      "formatted": "158",
+      "label": "max of non_finishers"
+    },
+    "non_finishers_median": {
+      "value": 5.0,
+      "formatted": "5",
+      "label": "median of non_finishers"
+    },
+    "non_finish_pct_sum": {
+      "value": 73248.72,
+      "formatted": "73,248.72",
+      "label": "sum of non_finish_pct"
+    },
+    "non_finish_pct_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of non_finish_pct"
+    },
+    "non_finish_pct_max": {
+      "value": 92.31,
+      "formatted": "92.31",
+      "label": "max of non_finish_pct"
+    },
+    "non_finish_pct_median": {
+      "value": 5.49,
+      "formatted": "5.49",
+      "label": "median of non_finish_pct"
+    },
+    "dnf_sum": {
+      "value": 70373.0,
+      "formatted": "70,373",
+      "label": "sum of dnf"
+    },
+    "dnf_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of dnf"
+    },
+    "dnf_max": {
+      "value": 158.0,
+      "formatted": "158",
+      "label": "max of dnf"
+    },
+    "dnf_median": {
+      "value": 4.0,
+      "formatted": "4",
+      "label": "median of dnf"
+    },
+    "otl_sum": {
+      "value": 3760.0,
+      "formatted": "3,760",
+      "label": "sum of otl"
+    },
+    "otl_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of otl"
+    },
+    "otl_max": {
+      "value": 70.0,
+      "formatted": "70",
+      "label": "max of otl"
+    },
+    "otl_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of otl"
+    },
+    "abd_sum": {
+      "value": 1088.0,
+      "formatted": "1,088",
+      "label": "sum of abd"
+    },
+    "abd_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of abd"
+    },
+    "abd_max": {
+      "value": 55.0,
+      "formatted": "55",
+      "label": "max of abd"
+    },
+    "abd_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of abd"
+    },
+    "dsq_sum": {
+      "value": 324.0,
+      "formatted": "324",
+      "label": "sum of dsq"
+    },
+    "dsq_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of dsq"
+    },
+    "dsq_max": {
+      "value": 12.0,
+      "formatted": "12",
+      "label": "max of dsq"
+    },
+    "dsq_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of dsq"
+    },
+    "lap_sum": {
+      "value": 360.0,
+      "formatted": "360",
+      "label": "sum of lap"
+    },
+    "lap_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of lap"
+    },
+    "lap_max": {
+      "value": 84.0,
+      "formatted": "84",
+      "label": "max of lap"
+    },
+    "lap_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of lap"
+    },
+    "ovl_sum": {
+      "value": 71.0,
+      "formatted": "71",
+      "label": "sum of ovl"
+    },
+    "ovl_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of ovl"
+    },
+    "ovl_max": {
+      "value": 17.0,
+      "formatted": "17",
+      "label": "max of ovl"
+    },
+    "ovl_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of ovl"
+    },
+    "no_place_sum": {
+      "value": 364.0,
+      "formatted": "364",
+      "label": "sum of no_place"
+    },
+    "no_place_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of no_place"
+    },
+    "no_place_max": {
+      "value": 144.0,
+      "formatted": "144",
+      "label": "max of no_place"
+    },
+    "no_place_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of no_place"
+    },
+    "dns_sum": {
+      "value": 5338.0,
+      "formatted": "5,338",
+      "label": "sum of dns"
+    },
+    "dns_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of dns"
+    },
+    "dns_max": {
+      "value": 57.0,
+      "formatted": "57",
+      "label": "max of dns"
+    },
+    "dns_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of dns"
+    },
+    "coverage_lists": {
+      "value": 4941,
+      "formatted": "4,941",
+      "label": "lists"
+    },
+    "coverage_lists_dropped_small": {
+      "value": 524,
+      "formatted": "524",
+      "label": "lists dropped small"
+    },
+    "coverage_one_day_lists": {
+      "value": 1990,
+      "formatted": "1,990",
+      "label": "one day lists"
+    },
+    "coverage_stage_lists": {
+      "value": 2951,
+      "formatted": "2,951",
+      "label": "stage lists"
+    },
+    "coverage_starters": {
+      "value": 521122,
+      "formatted": "521,122",
+      "label": "starters"
+    },
+    "coverage_finishers": {
+      "value": 444782,
+      "formatted": "444,782",
+      "label": "finishers"
+    },
+    "coverage_non_finishers": {
+      "value": 76340,
+      "formatted": "76,340",
+      "label": "non finishers"
+    },
+    "coverage_seasons": {
+      "value": 3,
+      "formatted": "3",
+      "label": "seasons"
+    },
+    "coverage_placements_rows": {
+      "value": 1367575,
+      "formatted": "1,367,575",
+      "label": "placements rows"
+    }
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/uci-road-dnf.csv",
+    "rows": 4941,
+    "sha256": "fc2b456a00c415adba29a1ca9326d315839976020d2d5722a2e38f141c2e714f",
+    "recipe": "scripts/uci_dnf.py",
+    "inputs": [
+      {
+        "id": "SRC-054",
+        "path": "https://uci-competition.tech.uci.ch/api"
+      },
+      {
+        "id": "DS-031",
+        "path": "data/raw/uci/api/placements_2024_2026.csv.gz"
+      }
+    ],
+    "recorded_sha256": "fc2b456a00c415adba29a1ca9326d315839976020d2d5722a2e38f141c2e714f",
+    "hash_matches": true
+  },
+  "statistics": {
+    "season": {
+      "sum": 10005574.0,
+      "min": 2024.0,
+      "max": 2026.0,
+      "median": 2025.0
+    },
+    "starters": {
+      "sum": 521122.0,
+      "min": 10.0,
+      "max": 195.0,
+      "median": 113.0
+    },
+    "finishers": {
+      "sum": 444782.0,
+      "min": 1.0,
+      "max": 184.0,
+      "median": 95.0
+    },
+    "non_finishers": {
+      "sum": 76340.0,
+      "min": 0.0,
+      "max": 158.0,
+      "median": 5.0
+    },
+    "non_finish_pct": {
+      "sum": 73248.72,
+      "min": 0.0,
+      "max": 92.31,
+      "median": 5.49
+    },
+    "dnf": {
+      "sum": 70373.0,
+      "min": 0.0,
+      "max": 158.0,
+      "median": 4.0
+    },
+    "otl": {
+      "sum": 3760.0,
+      "min": 0.0,
+      "max": 70.0,
+      "median": 0.0
+    },
+    "abd": {
+      "sum": 1088.0,
+      "min": 0.0,
+      "max": 55.0,
+      "median": 0.0
+    },
+    "dsq": {
+      "sum": 324.0,
+      "min": 0.0,
+      "max": 12.0,
+      "median": 0.0
+    },
+    "lap": {
+      "sum": 360.0,
+      "min": 0.0,
+      "max": 84.0,
+      "median": 0.0
+    },
+    "ovl": {
+      "sum": 71.0,
+      "min": 0.0,
+      "max": 17.0,
+      "median": 0.0
+    },
+    "no_place": {
+      "sum": 364.0,
+      "min": 0.0,
+      "max": 144.0,
+      "median": 0.0
+    },
+    "dns": {
+      "sum": 5338.0,
+      "min": 0.0,
+      "max": 57.0,
+      "median": 0.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

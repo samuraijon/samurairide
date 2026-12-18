@@ -474,6 +474,13 @@ if (exists(cataloguePath)) {
       states[cells[3]] = (states[cells[3]] || 0) + 1;
     }
 
+    const dispBlock = text.split(/^## Disposition[^\n]*$/m)[1]?.split(/^## /m)[0] ?? '';
+    const dispositionCount = dispBlock
+      .split(/\r?\n/)
+      .filter((l) => /^\|/.test(l))
+      .map((l) => l.split('|').map((s) => s.trim()))
+      .filter((c) => c[1] && !/^Study$/i.test(c[1]) && !/^:?-{2,}$/.test(c[1])).length;
+
     const num = (label) => {
       const m = rec.match(new RegExp(`\\| ${label} \\| \\*\\*(\\d+)\\*\\* \\|`));
       return m ? Number(m[1]) : null;
@@ -483,7 +490,7 @@ if (exists(cataloguePath)) {
       'Charts that serve a charted study': studyCharts.size,
       'Charts outside the 42-study catalogue': outside.length,
       'Studies charted': mapping.length,
-      'Studies with a written disposition': 17,
+      'Studies with a written disposition': dispositionCount,
       'Charts executed': states.executed || 0,
       'Charts written-only': states.written || 0,
       'Charts excluded': states.excluded || 0,
@@ -526,7 +533,7 @@ if (exists(cataloguePath)) {
     }
     note(
       `R18 reconciliation ${charts.length} charts = ${studyCharts.size} study charts + ${outside.length} outside; ` +
-        `${mapping.length} studies charted; states ${states.executed || 0}/${states.written || 0}/${states.excluded || 0}`,
+        `${mapping.length} studies charted, ${dispositionCount} dispositions; states ${states.executed || 0}/${states.written || 0}/${states.excluded || 0}`,
     );
   }
 }

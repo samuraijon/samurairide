@@ -84,3 +84,5 @@ CH-082,data/derived/wikipedia-cyclists-by-language.csv,rows,,,,"25 Wikipedia lan
 CH-083,data/derived/pageviews-tour-winners.csv,rows,,,,57 unique Tour winners; 2025 pageviews.,
 CH-084,data/derived/rider-gender-share.csv,rows,,,,"11 seasons; ranked riders, not federation registrations.",
 CH-085,data/derived/kit-supplier-tiers.csv,rows,,,,Two tiers; one kit supplier per team in the source.,
+CH-086,data/derived/uci-road-dnf.csv,rows,non_finishers,sum,"starters who did not finish, 2024-2026",,
+CH-087,data/derived/grand-tour-stage-length.csv,sum:stages,stages,sum,"grand-tour road stages, 1903-2024",,

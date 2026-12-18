@@ -1,0 +1,39 @@
+{
+  "id": "DT-110",
+  "path": "data/derived/uci-road-dnf.csv",
+  "recipe": "scripts/uci_dnf.py",
+  "inputs": [
+    {
+      "id": "SRC-054",
+      "path": "https://uci-competition.tech.uci.ch/api"
+    },
+    {
+      "id": "DS-031",
+      "path": "data/raw/uci/api/placements_2024_2026.csv.gz"
+    }
+  ],
+  "output_sha256": "fc2b456a00c415adba29a1ca9326d315839976020d2d5722a2e38f141c2e714f",
+  "rows": 4941,
+  "licence": "official-facts (UCI Competition API)",
+  "generated": "2026-12-18",
+  "rules": [
+    "one row per UCI individual road race result list, seasons 2024-2026",
+    "stage races use each stage's Stage Classification (ST); one-day races use General Classification (FNGE)",
+    "time trials and team time trials are excluded; only Individual Road Race lists are kept",
+    "starters = listed result rows minus DNS rows; finishers = rows with a numeric place and no failure mark",
+    "failure marks are DNF, OTL, ABD, DSQ, LAP and OVL; non_finishers = starters minus finishers",
+    "lists with fewer than 10 starters are dropped; dropped count is in coverage",
+    "no value is imputed; a row with no place and no mark is counted as a non-finisher and shown as no_place"
+  ],
+  "coverage": {
+    "lists": 4941,
+    "lists_dropped_small": 524,
+    "one_day_lists": 1990,
+    "stage_lists": 2951,
+    "starters": 521122,
+    "finishers": 444782,
+    "non_finishers": 76340,
+    "seasons": 3,
+    "placements_rows": 1367575
+  }
+}

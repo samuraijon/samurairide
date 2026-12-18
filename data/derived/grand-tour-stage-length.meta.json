@@ -1,0 +1,33 @@
+{
+  "id": "DT-111",
+  "path": "data/derived/grand-tour-stage-length.csv",
+  "recipe": "scripts/grand_tour_stages.py",
+  "inputs": [
+    {
+      "id": "SRC-053",
+      "path": "https://github.com/will-ball/cyclingdata"
+    },
+    {
+      "id": "DT-108",
+      "path": "data/derived/cyclingdata-stages.csv"
+    }
+  ],
+  "output_sha256": "06337479bba5f56fc10788dd4ff2ed2ad04f65e417e35abcfd4380d085910dc4",
+  "rows": 13,
+  "licence": "MIT (cyclingdata package); published facts",
+  "generated": "2026-12-18",
+  "rules": [
+    "one row per decade, 1900s-2020s, for the Tour de France, Giro d'Italia and Vuelta a Espana",
+    "only stage_type = Road race is kept; individual and team time trials and prologues are excluded",
+    "distance is the published stage distance in km; stages with zero distance are dropped",
+    "median and the 10th-90th percentiles use linear interpolation between order statistics (R type 7)",
+    "the 2020s cover 2020-2024 only, the last season in the cyclingdata 0.2.0 package"
+  ],
+  "coverage": {
+    "road_stages": 5417,
+    "decades": 13,
+    "excluded_zero_distance": 3,
+    "first_year": 1903,
+    "last_year": 2024
+  }
+}

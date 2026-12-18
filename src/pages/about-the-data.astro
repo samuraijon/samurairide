@@ -110,10 +110,10 @@ const noJoin = tables.filter((t) => !t.join_keys);
 
         <h2>What is missing</h2>
         <ul>
-          <li><b>GoldenCheetah's full deposit.</b> One 300,448-activity shard was read; the 107 GB deposit is not held.</li>
-          <li><b>Eco-Counter and GBFS.</b> Neither publishes an open historical bulk export. A live snapshot is one day, not a time series, and is not presented as one.</li>
-          <li><b>STATS19 2019–2020.</b> The per-year endpoint serves 2021–2023; the older years sit in a different DfT bundle and need their own retrieval and hash.</li>
-          <li><b>Placements before 2010.</b> No open source exists; ProCyclingStats is the only complete route and remains a licence question, not a crawl.</li>
+          <li><b>GoldenCheetah's timeseries table.</b> The activities, raw_json and timeseries_exceptions tables are held, but the 46.95 GB timeseries table is not (LIM-016). The held summary is 9 activity shards, not the full 107 GB deposit.</li>
+          <li><b>GBFS as a time series.</b> The held snapshot is three systems and 4,594 stations at one moment, not a series. Eco-Counter is held for 624 counter-years (2019–2024, all-direction only) from MobiData BW.</li>
+          <li><b>STATS19 outside 2019–2023.</b> 2019–2020 are now held from the older DfT bundle; earlier years are not.</li>
+          <li><b>Placements before 2010 and a clean race join.</b> Full-field road placements run 2010–2026 from the UCI deposit, the UGent corpus and the UCI Competition API. Pre-2010 is held at top-ten depth only; ProCyclingStats remains a licence question, not a crawl.</li>
         </ul>
         <p>
           The full list, with the reason beside each gap, is in

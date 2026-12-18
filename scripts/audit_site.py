@@ -89,7 +89,7 @@ def main() -> None:
     edition_words = [prose_words(p.read_text(errors="ignore")) for p in edition_pages]
 
     gate_code, gate_out = run("node scripts/qms-check.mjs")
-    r24 = "R24" in gate_out and "74 results.json record(s) for 74 charts" in gate_out
+    r24 = "R24" in gate_out and f"{len(charts)} results.json record(s) for {len(charts)} charts" in gate_out
     warnings = re.search(r"(\d+) warning", gate_out)
 
     broken = []
@@ -186,7 +186,7 @@ def main() -> None:
         f"| HTML pages | {len(pages)} |",
         f"| Chart pages | {len(charts)} |",
         f"| Gate | exit {gate_code}; {warnings.group(1) + ' warning(s)' if warnings else 'no warning line'} |",
-        f"| Rule 24 coverage | {'74 of 74' if r24 else 'not reported'} |",
+        f"| Rule 24 coverage | {f'{len(charts)} of {len(charts)}' if r24 else 'not reported'} |",
         f"| results.json records | {len(records)} |",
         f"| Charts with n < 100 | {small_n} |",
         f"| Chart prose, median / lowest / highest | {median_words} / {low_words} / {high_words} words |",
