@@ -1313,6 +1313,7 @@ if (existsSync(join(ROOT, 'dist'))) {
   const canonical =
     'PG-002 is blocked, not signed: PR-005 requires an audit sample covering all 88 release-1 charts (AUD-010 covers 74; CH-075 to CH-088 were added later), a release manifest (site version, data version, script versions), and a signature by a permitted signer who did not author the content; LIM-011 human checks must also pass.';
   const norm = (s) => s.split(/\r?\n/).map((line) => line.replace(/^\s*>\s?/, '')).join(' ').replace(/\s+/g, ' ').trim();
+  const plainMd = (s) => s.replace(/`/g, '').replace(/\*/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
   const hasCanonical = (text) => norm(text).includes(canonical);
   const required = [
     'PLAN-V4.md',
@@ -1380,6 +1381,20 @@ if (existsSync(join(ROOT, 'dist'))) {
     if (limitIds.join(',') !== sec31LimitIds.join(',')) {
       fail('R30', `PLAN §31 LIM rows (${sec31LimitIds.join(', ')}) disagree with limitations.csv (${limitIds.join(', ')})`);
     }
+    const limitRows = new Map();
+    for (const line of sec31.split('\n')) {
+      const m = line.match(/^\| (LIM-\d{3}) \| (.*?) \| (.*?) \|$/);
+      if (m) limitRows.set(m[1], { disposition: m[2], input: m[3] });
+    }
+    const badRows = [];
+    for (const row of limits) {
+      const planRow = limitRows.get(row.id);
+      if (!planRow) continue;
+      if (!planRow.disposition.includes(`Owner: ${row.owner}.`)) badRows.push(`${row.id} owner`);
+      if (!planRow.disposition.includes(`Limitation: ${row.limitation}.`)) badRows.push(`${row.id} limitation`);
+      if (plainMd(planRow.input) !== plainMd(row.trigger)) badRows.push(`${row.id} trigger`);
+    }
+    if (badRows.length) fail('R30', `PLAN §31 LIM row(s) disagree with limitations.csv: ${badRows.join(', ')}`);
     if (!/18 stated limit/i.test(planOpen)) fail('R30', 'PLAN opening does not state 18 limits');
     if (!/18 stated limit/i.test(status)) fail('R30', 'STATUS does not state 18 limits');
     const lim18 = limits.find((r) => r.id === 'LIM-018');
@@ -1466,6 +1481,10 @@ if (existsSync(join(ROOT, 'dist'))) {
     if (!/R4/.test(status) || !/blocked/i.test(status)) fail('R30', 'STATUS does not record R4 as blocked');
     const boardR4 = board.split('\n').find((line) => /^\| \*\*R4\*\*/.test(line)) || '';
     if (!/blocked/i.test(boardR4) || !/PLAN §31/.test(boardR4)) fail('R30', 'restoration board R4 row is not blocked or does not point to PLAN §31');
+    const boardR5 = board.split('\n').find((line) => /^\| \*\*R5\*\*/.test(line)) || '';
+    if (!/blocked/i.test(boardR5) || !/LIM-011/.test(boardR5) || !/LIM-018/.test(boardR5) || !/PLAN §31/.test(boardR5)) {
+      fail('R30', 'restoration board R5 row does not record blocked LIM-011/LIM-018 and point to PLAN §31');
+    }
 
     // CR-046 is in the records CSV, not only in prose.
     const crs = csvRows('qms/records/change-requests.csv');

@@ -20,8 +20,9 @@
   (PLAN rev 66); CR-049 records this pass, total 46 CR. PLAN rev 52 and CHANGELOG rev 95 carry the
   change.
 - **Gate.** R30 checks the canonical sentence, LIM-018 inputs, blocked PG-002 fields, the six
-  deferred/blocked §31 rows, the LIM register and counts, fact agreement across current docs,
-  CR-046 in the CSV, and the neutral `/imprint/` wording. Build 9,954 pages; gate PASS 0 warnings;
+  deferred/blocked §31 rows, row-by-row owner/limitation/trigger agreement between §31 and
+  `limitations.csv`, restoration board R4 and R5 states, fact agreement across current docs, CR-046
+  in the CSV, and the neutral `/imprint/` wording. Build 9,954 pages; gate PASS 0 warnings;
   figures/branch check passes.
 
 ## Done 2026-12-18 — closure review corrections

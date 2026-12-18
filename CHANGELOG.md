@@ -12,9 +12,11 @@ signature by a permitted signer who did not author the content; LIM-011 human ch
 pass. `releases.csv` gains a blocked `PG-002` row and canonical note; `PG-001` stays released.
 `STATUS.md` and the restoration board point to §31 instead of duplicating open rows. Stale
 placement coverage (now 2010–2026), raw size (7.6 GB in 83,624 files) and workspace notes are
-fixed; CR-046 is backfilled in `change-requests.csv` (46 CR) and CR-049 records this pass. Gate
-rule R30 fails when §31, `limitations.csv`, `releases.csv`, STATUS or the restoration board
-disagree, and checks the neutral `/imprint/` wording.
+fixed; CR-046 is backfilled in `change-requests.csv` (25 executed, 17 dispositions, 74 charts on
+2026-12-11; 46 CR total) and CR-049 records this pass. Every §31 LIM row names its register
+owner, limitation and exact input; gate rule R30 compares those row by row with
+`limitations.csv`, checks the restoration board R4/R5 rows and `releases.csv`, and checks the
+neutral `/imprint/` wording.
 
 Build 9,954 pages; gate PASS, 0 warnings.
 
