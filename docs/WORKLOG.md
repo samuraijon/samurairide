@@ -1,5 +1,20 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — H4 provenance and rounding correction
+
+- **Demographics.** `Dem.txt` does publish age (18–60) and a binary `Sex` code (10 coded 0, 2 coded
+  1); `DT-112` now carries `age_years` and `sex_code` from it, with no subgroup comparison because
+  the archive gives no label mapping. The chart, study entry, branch copy and analysis doc no
+  longer say age and sex are unpublished; stale OpenData wording is removed.
+- **Rounding.** Phase medians are stored to 2 decimal places and `rise_bpm`/`exercise_ratio` are
+  computed from unrounded medians before rounding (median rise 18.27, ratio 2.29; exercise range
+  28.9–45.55). The `/charts/` card prints 16.25, 34.05 and 18.65.
+- **Records.** DT-112 hash, coverage and register notes updated; PLAN rev 48, CHANGELOG rev 91,
+  STATUS, CR-044 and generated audit, figure and raw-input files refreshed; PLAN §23 physiology
+  source now names Sport DB 2.0.
+- **Checks.** Build 9,954 pages; gate PASS with 0 warnings; 88 thumbnail cards; chart prose inside
+  the 300–600 word guide.
+
 ## Done 2026-12-18 — H4 respiratory rate (CH-088)
 
 - **Ingest.** `scripts/sportdb_respiratory.py` reads the CYC folder inside `SportDB2.zip`, checks

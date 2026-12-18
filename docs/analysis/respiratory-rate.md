@@ -18,11 +18,15 @@
   - trim 60 seconds from both ends of every phase;
   - drop values outside 3–80 breaths/min as sensor artefacts: 4 values in the raw series
     (all 6,553.5), 2 of them inside the analysis windows;
-  - each row is one participant: median breathing rate in each phase, exercise minus rest
-    (`rise_bpm`), exercise/rest ratio, recovery-above-rest and recovery-above-exercise flags,
-    analysed minutes and valid sample counts;
-  - age and sex are not copied; `S1`–`S12` are the source's anonymous subject codes.
-- Table: `data/derived/sportdb-respiratory.csv` (12 rows, sha256 `1074808e…`), metadata in
+  - `Dem.txt` gives age (18–60) and a binary `Sex` code (10 coded 0, 2 coded 1); both are
+    copied to the table as sample context. The archive gives no label mapping for the code, and
+    no subgroup comparison is made. Other `Dem.txt` fields are `NA` and are not copied;
+    `S1`–`S12` are the source's anonymous subject codes;
+  - each row is one participant: phase medians rounded to 2 decimal places, exercise minus rest
+    (`rise_bpm`, 2 dp), exercise/rest ratio (3 dp), recovery-above-rest and
+    recovery-above-exercise flags, analysed minutes and valid sample counts;
+  - `rise_bpm` and `exercise_ratio` are computed from the unrounded phase medians before rounding.
+- Table: `data/derived/sportdb-respiratory.csv` (12 rows, sha256 `301147b9…`), metadata in
   `data/derived/sportdb-respiratory.meta.json`. 51,932 of 56,254 raw 1 Hz samples are analysed.
 - Descriptive census of the deposit's 12 cycling sessions; no model is fitted and no hypothesis
   test is run.
@@ -32,11 +36,11 @@
 | Phase | Median of participant medians (breaths/min) | Range |
 |---|---:|---:|
 | Resting | 16.25 | 9.1–18.8 |
-| Exercise | 34.05 | 28.9–45.5 |
+| Exercise | 34.05 | 28.9–45.55 |
 | Recovery | 18.65 | 11.6–34.7 |
 
-- Every participant rose from rest to exercise: median rise 18.25 breaths/min, median ratio 2.29
-  (range 1.67–4.71).
+- Every participant rose from rest to exercise: median rise 18.27 breaths/min (18.275 before
+  display rounding), median ratio 2.29 (2.2865; range 1.67–4.71).
 - Recovery was above the participant's own resting median in 10 of 12 sessions; 11 of 12 fell
   below exercise. S5 stayed above exercise (recovery 34.7 against exercise 32.5); S1 and S7 sat
   slightly below rest.
@@ -45,12 +49,13 @@
 
 ## Limits
 
-- 12 healthy adults, one outdoor loop each (13.9 km, 473 m elevation as described in the deposit
-  paper); one session per participant and no repeat measures.
+- 12 healthy adults aged 18–60 (10 coded sex 0, 2 coded sex 1), one outdoor loop each (13.9 km,
+  473 m elevation as described in the deposit paper); one session per participant and no repeat
+  measures.
 - Chest-strap breathing-rate estimate at 1 Hz, not laboratory gas analysis; phase boundaries are
   stopwatch marks and phase lengths are uneven.
-- Age and sex are not published; no subgroup is compared and women are under-represented in the
-  wider OpenData sample.
+- No subgroup is compared: the sample is small, and the archive gives no label mapping for its
+  binary sex code.
 - Power, speed, distance and weather are not joined; the chart cannot explain the S5 recovery
   value or test a fitness effect.
 

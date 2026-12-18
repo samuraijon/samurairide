@@ -102,7 +102,7 @@ cyclingdata-stages.csv,DT-108,11125,18,1903,2024,23.7,year,MIT (cyclingdata pack
 uci-road-2024-2026.csv,DT-109,26805,30,2024,2026,3.5,race name (normalised); season,official-facts (UCI Competition API)
 uci-road-dnf.csv,DT-110,4941,22,2024,2026,0.0,race name (normalised); season,official-facts (UCI Competition API)
 grand-tour-stage-length.csv,DT-111,13,8,,,0.0,,MIT (cyclingdata package); published facts
-sportdb-respiratory.csv,DT-112,12,14,,,0.0,,CC BY 4.0 (Sport DB 2.0)
+sportdb-respiratory.csv,DT-112,12,16,,,0.0,,CC BY 4.0 (Sport DB 2.0)
 brand-founding-review.csv,,337,11,,,35.2,,
 colour-share.csv,,194,7,2010,2026,0.0,season,
 deal-survival.csv,,15,7,,,0.0,,

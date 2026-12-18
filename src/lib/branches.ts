@@ -254,7 +254,7 @@ export const branches: Branch[] = [
       {
         id: 'DT-112',
         name: 'Breathing rate across a cycling session',
-        note: '12 cycling sessions from Sport DB 2.0, one row per participant: median breathing rate at rest, during exercise and in recovery from the BioHarness 3.0 series at 1 Hz. CC BY 4.0.',
+        note: '12 cycling sessions from Sport DB 2.0, one row per participant: median breathing rate at rest, during exercise and in recovery from the BioHarness 3.0 series at 1 Hz, plus age and binary sex code from Dem.txt. CC BY 4.0.',
       },
     ],
     charts: [
@@ -271,7 +271,7 @@ export const branches: Branch[] = [
     gaps: [
       'The power curve is self-selected riders from one activity shard, not a population; no laboratory test, body mass or training history is held.',
       'Durability (H2) and TT pacing (H3) need per-second time series: the activities, raw_json and timeseries_exceptions tables are held, but the 46.95 GB timeseries table is not (LIM-016).',
-      'Sport DB 2.0 adds 12 cycling sessions with breathing rate, but it is a small sample with one ride per participant and no power or speed is joined; women are under-represented in the OpenData sample.',
+      'Sport DB 2.0 adds 12 cycling sessions with breathing rate; Dem.txt gives age 18–60 and a binary sex code, but the sample is small, one ride per participant, no subgroup is compared and no power or speed is joined.',
     ],
     nextStep:
       'Read more held activity shards to test whether the median curve moves, and add the W′ balance before claiming anything about fatigue.',

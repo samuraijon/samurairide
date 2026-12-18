@@ -38,9 +38,49 @@
       "formatted": "12",
       "label": "table rows"
     },
+    "age_years_sum": {
+      "value": 391.0,
+      "formatted": "391",
+      "label": "sum of age_years"
+    },
+    "age_years_min": {
+      "value": 18.0,
+      "formatted": "18",
+      "label": "min of age_years"
+    },
+    "age_years_max": {
+      "value": 60.0,
+      "formatted": "60",
+      "label": "max of age_years"
+    },
+    "age_years_median": {
+      "value": 24.0,
+      "formatted": "24",
+      "label": "median of age_years"
+    },
+    "sex_code_sum": {
+      "value": 2.0,
+      "formatted": "2",
+      "label": "sum of sex_code"
+    },
+    "sex_code_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of sex_code"
+    },
+    "sex_code_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of sex_code"
+    },
+    "sex_code_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of sex_code"
+    },
     "rest_bpm_sum": {
-      "value": 183.5,
-      "formatted": "183.5",
+      "value": 183.45,
+      "formatted": "183.45",
       "label": "sum of rest_bpm"
     },
     "rest_bpm_min": {
@@ -59,8 +99,8 @@
       "label": "median of rest_bpm"
     },
     "exercise_bpm_sum": {
-      "value": 429.6,
-      "formatted": "429.6",
+      "value": 429.65,
+      "formatted": "429.65",
       "label": "sum of exercise_bpm"
     },
     "exercise_bpm_min": {
@@ -69,8 +109,8 @@
       "label": "min of exercise_bpm"
     },
     "exercise_bpm_max": {
-      "value": 45.5,
-      "formatted": "45.5",
+      "value": 45.55,
+      "formatted": "45.55",
       "label": "max of exercise_bpm"
     },
     "exercise_bpm_median": {
@@ -99,8 +139,8 @@
       "label": "median of recovery_bpm"
     },
     "rise_bpm_sum": {
-      "value": 246.1,
-      "formatted": "246.1",
+      "value": 246.2,
+      "formatted": "246.2",
       "label": "sum of rise_bpm"
     },
     "rise_bpm_min": {
@@ -114,27 +154,27 @@
       "label": "max of rise_bpm"
     },
     "rise_bpm_median": {
-      "value": 18.25,
-      "formatted": "18.25",
+      "value": 18.275,
+      "formatted": "18.27",
       "label": "median of rise_bpm"
     },
     "exercise_ratio_sum": {
-      "value": 29.52,
-      "formatted": "29.52",
+      "value": 29.539,
+      "formatted": "29.54",
       "label": "sum of exercise_ratio"
     },
     "exercise_ratio_min": {
-      "value": 1.67,
+      "value": 1.671,
       "formatted": "1.67",
       "label": "min of exercise_ratio"
     },
     "exercise_ratio_max": {
-      "value": 4.71,
+      "value": 4.714,
       "formatted": "4.71",
       "label": "max of exercise_ratio"
     },
     "exercise_ratio_median": {
-      "value": 2.285,
+      "value": 2.2865,
       "formatted": "2.29",
       "label": "median of exercise_ratio"
     },
@@ -372,6 +412,26 @@
       "value": 1,
       "formatted": "1",
       "label": "recovery above exercise"
+    },
+    "coverage_age_min": {
+      "value": 18,
+      "formatted": "18",
+      "label": "age min"
+    },
+    "coverage_age_max": {
+      "value": 60,
+      "formatted": "60",
+      "label": "age max"
+    },
+    "coverage_sex_code_0": {
+      "value": 10,
+      "formatted": "10",
+      "label": "sex code 0"
+    },
+    "coverage_sex_code_1": {
+      "value": 2,
+      "formatted": "2",
+      "label": "sex code 1"
     }
   },
   "small_n": true,
@@ -379,7 +439,7 @@
   "table": {
     "path": "data/derived/sportdb-respiratory.csv",
     "rows": 12,
-    "sha256": "1074808e9fd2e15915e644872203a53335f66e3e7669bbffd086dc5da3b2b1c7",
+    "sha256": "301147b92ef8a981f1264b353f397045f9c0026f314418a4d7e9af749ce8c627",
     "recipe": "scripts/sportdb_respiratory.py",
     "inputs": [
       {
@@ -391,20 +451,32 @@
         "path": "data/raw/sportdb/SportDB2.zip"
       }
     ],
-    "recorded_sha256": "1074808e9fd2e15915e644872203a53335f66e3e7669bbffd086dc5da3b2b1c7",
+    "recorded_sha256": "301147b92ef8a981f1264b353f397045f9c0026f314418a4d7e9af749ce8c627",
     "hash_matches": true
   },
   "statistics": {
+    "age_years": {
+      "sum": 391.0,
+      "min": 18.0,
+      "max": 60.0,
+      "median": 24.0
+    },
+    "sex_code": {
+      "sum": 2.0,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
     "rest_bpm": {
-      "sum": 183.5,
+      "sum": 183.45,
       "min": 9.1,
       "max": 18.8,
       "median": 16.25
     },
     "exercise_bpm": {
-      "sum": 429.6,
+      "sum": 429.65,
       "min": 28.9,
-      "max": 45.5,
+      "max": 45.55,
       "median": 34.05
     },
     "recovery_bpm": {
@@ -414,16 +486,16 @@
       "median": 18.65
     },
     "rise_bpm": {
-      "sum": 246.1,
+      "sum": 246.2,
       "min": 11.6,
       "max": 33.8,
-      "median": 18.25
+      "median": 18.275
     },
     "exercise_ratio": {
-      "sum": 29.52,
-      "min": 1.67,
-      "max": 4.71,
-      "median": 2.285
+      "sum": 29.539,
+      "min": 1.671,
+      "max": 4.714,
+      "median": 2.2865
     },
     "recovery_above_rest": {
       "sum": 10.0,

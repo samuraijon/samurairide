@@ -7,10 +7,13 @@ holds the median breathing rate (breaths/min) in the resting, exercise and
 recovery phases marked in TrNote.txt, after trimming 60 seconds from both
 ends of each phase and dropping values outside 3-80 breaths/min.
 
-The BioHarness 3.0 BR channel is sampled at 1 Hz. Demographics (age, sex)
-are not published; the source subject codes S1-S12 are kept as anonymous
-session labels. No value is imputed and no statistical model is fitted: the
-table is a complete descriptive summary of the deposit's 12 CYC sessions.
+The BioHarness 3.0 BR channel is sampled at 1 Hz. Age and the binary source
+sex code are read from each session's Dem.txt and kept as participant context;
+the source subject codes S1-S12 are kept as anonymous session labels. Phase
+medians are stored to 2 decimal places; rise and ratio are computed from the
+unrounded medians before rounding. No value is imputed and no statistical
+model is fitted: the table is a complete descriptive summary of the deposit's
+12 CYC sessions.
 
 Input  data/raw/sportdb/SportDB2.zip        (DS-029, sha256 b12b8a2a...)
 Output data/derived/sportdb-respiratory.csv (DT-112)
@@ -40,6 +43,8 @@ BR_MIN = 3.0
 BR_MAX = 80.0
 COLUMNS = [
     "subject",
+    "age_years",
+    "sex_code",
     "rest_bpm",
     "exercise_bpm",
     "recovery_bpm",
@@ -121,6 +126,18 @@ def load_session(archive: zipfile.ZipFile, subject: str) -> list[float]:
     return br
 
 
+def load_demographics(archive: zipfile.ZipFile, subject: str) -> tuple[int, int]:
+    path = f"SportDB2/CYC/{subject}/CRD1/Dem.txt"
+    text = archive.read(path).decode("utf-8-sig")
+    record = next(csv.DictReader(text.splitlines(), delimiter="\t"))
+    try:
+        age = int(record["Age"].strip())
+        sex_code = int(record["Sex"].strip())
+    except (KeyError, TypeError, ValueError) as exc:
+        raise SystemExit(f"{path}: missing or non-numeric Age/Sex ({exc})") from exc
+    return age, sex_code
+
+
 def parse_phases(note: str) -> dict[str, tuple[int, int]]:
     phases: dict[str, tuple[int, int]] = {}
     pattern = re.compile(
@@ -188,7 +205,9 @@ def main() -> int:
                 out_of_range_total += 1
         note = archive.read(f"SportDB2/CYC/{subject}/CRD1/TrNote.txt").decode("utf-8-sig")
         phases = parse_phases(note)
-        row: dict[str, object] = {"subject": subject}
+        age, sex_code = load_demographics(archive, subject)
+        row: dict[str, object] = {"subject": subject, "age_years": age, "sex_code": sex_code}
+        medians: dict[str, float] = {}
         for phase_name, key in phase_order:
             if phase_name not in phases:
                 raise SystemExit(f"{subject}: TrNote.txt has no {phase_name} phase")
@@ -208,13 +227,14 @@ def main() -> int:
             dropped = len(segment) - len(valid)
             out_of_range_window += dropped
             values = sorted(float(x) for x in valid)
-            row[f"{key}_bpm"] = round(quantile(values, 0.5), 1)
+            medians[key] = quantile(values, 0.5)
+            row[f"{key}_bpm"] = round(medians[key], 2)
             row[f"{key}_minutes"] = round((b - a) / 60, 1)
             row[f"{key}_samples"] = len(valid)
-        row["rise_bpm"] = round(float(row["exercise_bpm"]) - float(row["rest_bpm"]), 1)
-        row["exercise_ratio"] = round(float(row["exercise_bpm"]) / float(row["rest_bpm"]), 2)
-        row["recovery_above_rest"] = int(float(row["recovery_bpm"]) > float(row["rest_bpm"]))
-        row["recovery_above_exercise"] = int(float(row["recovery_bpm"]) > float(row["exercise_bpm"]))
+        row["rise_bpm"] = round(medians["exercise"] - medians["rest"], 2)
+        row["exercise_ratio"] = round(medians["exercise"] / medians["rest"], 3)
+        row["recovery_above_rest"] = int(medians["recovery"] > medians["rest"])
+        row["recovery_above_exercise"] = int(medians["recovery"] > medians["exercise"])
         rows.append(row)
 
     # Boundary samples are raw samples outside the analysis windows that are
@@ -247,9 +267,10 @@ def main() -> int:
             "phase bounds parsed from TrNote.txt (Resting, Exercise, Recovery); a phase end beyond the series is clamped to the last sample (1 session)",
             "60 seconds are trimmed from both ends of each phase to avoid transitions",
             "values outside 3-80 breaths/min are treated as sensor artefacts and dropped; no value is imputed",
-            "each row holds the participant's phase median, exercise minus rest, exercise/rest ratio, recovery flags, analysed minutes and valid sample counts",
-            "age and sex are not published; S1-S12 are the anonymous subject codes carried by the source",
-            "descriptive census of the deposit's 12 cycling sessions; no model is fitted",
+            "each row holds the participant's age and binary sex code from Dem.txt, phase median, exercise minus rest, exercise/rest ratio, recovery flags, analysed minutes and valid sample counts",
+            "phase medians are stored to 2 decimal places; rise_bpm and exercise_ratio are computed from the unrounded medians and then rounded to 2 and 3 decimal places",
+            "Dem.txt Sex is kept as the source's numeric code (0 or 1); the archive does not give a label mapping; S1-S12 are the source's anonymous subject codes",
+            "descriptive census of the deposit's 12 cycling sessions; no model is fitted and no subgroup comparison is made",
         ],
         "coverage": {
             "sessions": len(rows),
@@ -267,6 +288,10 @@ def main() -> int:
             "exercise_above_rest": sum(1 for r in rows if float(r["exercise_bpm"]) > float(r["rest_bpm"])),
             "recovery_above_rest": sum(int(r["recovery_above_rest"]) for r in rows),
             "recovery_above_exercise": sum(int(r["recovery_above_exercise"]) for r in rows),
+            "age_min": min(int(r["age_years"]) for r in rows),
+            "age_max": max(int(r["age_years"]) for r in rows),
+            "sex_code_0": sum(1 for r in rows if int(r["sex_code"]) == 0),
+            "sex_code_1": sum(1 for r in rows if int(r["sex_code"]) == 1),
             "sha256": {"SportDB2.zip": digest},
         },
     }
@@ -276,8 +301,9 @@ def main() -> int:
     print(f"out-of-range dropped {out_of_range_total} raw / {out_of_range_window} in window; clipped phase ends {clipped_phase_ends}")
     for r in rows:
         print(
-            f"  {r['subject']:>3s} rest={r['rest_bpm']:4.1f} exercise={r['exercise_bpm']:4.1f} "
-            f"recovery={r['recovery_bpm']:4.1f} rise={r['rise_bpm']:4.1f} ratio={r['exercise_ratio']:4.2f}"
+            f"  {r['subject']:>3s} age={r['age_years']:>2} sex_code={r['sex_code']} "
+            f"rest={r['rest_bpm']:5.2f} exercise={r['exercise_bpm']:5.2f} "
+            f"recovery={r['recovery_bpm']:5.2f} rise={r['rise_bpm']:5.2f} ratio={r['exercise_ratio']:.3f}"
         )
     print(f"wrote {len(rows)} rows to {OUT.relative_to(ROOT)}; sha256 {output_sha}")
     return 0

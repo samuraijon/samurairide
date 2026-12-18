@@ -2829,11 +2829,11 @@ export const chartStudies: Record<string, ChartStudy> = {
     axes:
       'Vertical: breathing rate (breaths/min). Horizontal: session phase — resting, exercise, recovery. Lines: one per participant; bold line: median across participants; bar: interquartile range.',
     derivation:
-      'From DS-029 (Sport DB 2.0, CYC folder); scripts/sportdb_respiratory.py writes DT-112 (12 rows): phase medians, rise, exercise/rest ratio, analysed minutes and valid sample counts; 51,932 of 56,254 1 Hz samples analysed after boundary and artefact exclusions.',
+      'From DS-029 (Sport DB 2.0, CYC folder); scripts/sportdb_respiratory.py writes DT-112 (12 rows): phase medians, age and binary sex code from Dem.txt, rise, exercise/rest ratio, analysed minutes and valid sample counts; 51,932 of 56,254 1 Hz samples analysed after boundary and artefact exclusions.',
     limits:
-      '12 sessions from 12 healthy adults, one ride each; uneven phase lengths; chest-strap BR estimate; age and sex not published and no subgroup compared; power, speed, distance and weather absent; S5 stayed above its exercise median in recovery.',
+      '12 sessions from 12 healthy adults aged 18–60 (10 coded sex 0, 2 coded sex 1), one ride each; no subgroup is compared; uneven phase lengths; chest-strap BR estimate; power, speed, distance and weather absent; S5 stayed above its exercise median in recovery.',
     results: [
-      'All 12 participants rose from rest to exercise: median 16.25 to 34.05 breaths/min, median rise 18.25.',
+      'All 12 participants rose from rest to exercise: median 16.25 to 34.05 breaths/min, median rise 18.27.',
       'Recovery median was 18.65 breaths/min; 10 of 12 were above their own resting median and 11 of 12 fell below exercise.',
       'One session, S5, stayed above exercise in recovery (34.7 against 32.5); S7 returned to rest after the longest recovery window.',
       'The sample is 51,932 analysed 1 Hz samples from 56,254 raw samples; 4 values above 80 breaths/min were dropped, 2 inside the analysis windows.',

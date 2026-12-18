@@ -576,8 +576,8 @@
    "path": "data/derived/women-share.csv"
   }
  ],
- "output_sha256": "5b1c4e85fc542f498ada8037307ada72d0c0e86b9de95bfd157a250561a1eecd",
- "rows": 1285,
+ "output_sha256": "dd5978ea9d00faa2888f4452be312c36927c5731e577d5d0d6c9b34c11d97ed9",
+ "rows": 1287,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",
  "rules": [

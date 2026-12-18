@@ -8,7 +8,7 @@
    "path": "data/variables.csv"
   }
  ],
- "output_sha256": "508c0eef69a4dfaedfef56ce2aa32112fda3e2cc0ab791a3c5e57974b64942f9",
+ "output_sha256": "2b64a05292466cbb3a57d44e63dee86f8ef63149750e1997d1f615dbdacfe36d",
  "rows": 143,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",

@@ -1,3 +1,18 @@
+## rev 91 — 2026-12-18
+
+**H4 provenance corrected: age and sex are in the archive, and derived values use unrounded medians.**
+
+`DT-112` now carries `age_years` (18–60) and the source's binary `sex_code` (10 coded 0, 2 coded
+1) from each session's `Dem.txt`; the chart, study text and analysis doc no longer say age and sex
+are unpublished. `Sex` stays a source code because the archive gives no label mapping, and no
+subgroup is compared. Phase medians are stored to 2 decimal places, and `rise_bpm` and
+`exercise_ratio` are computed from unrounded medians before rounding: the median rise is 18.27
+(18.275 before display) and the median ratio 2.29; the exercise range is 28.9–45.55. The `/charts/`
+card prints 16.25, 34.05 and 18.65. Stale OpenData wording and the physiology source line in
+PLAN §23 are fixed, and the derived table hash, register row and generated outputs are refreshed.
+
+Build 9,954 pages; gate PASS, 0 warnings.
+
 ## rev 90 — 2026-12-18
 
 **The last executable study is charted: breathing rate across a cycling session.**

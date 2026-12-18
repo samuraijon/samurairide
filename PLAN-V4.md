@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 47 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
+> **QMS-DOC-001** · rev 48 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -27,6 +27,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 48 | 2026-12-18 | H4 provenance and rounding correction: DT-112 carries age (18–60) and binary sex code from Dem.txt; phase medians stored to 2 dp and rise/ratio computed from unrounded medians; card and copy aligned; physiology source line updated | The review found Dem.txt was not read, derived values used rounded medians, and stale OpenData wording remained | CR-044 |
 | 47 | 2026-12-18 | H4 respiratory rate built as CH-088 (DT-112, Sport DB 2.0, 12 cycling sessions); catalogue 27 executed, 0 executable, 15 dispositions; 87 → 88 charts; Riders branch, study page, thumbnail manifest and records updated | The owner asked to finish the plan: the last executable study is ingested and charted | CR-043 |
 | 46 | 2026-12-18 | Chart thumbnails move to one manifest (`analysis/chart-thumbs.csv`) with reader labels; 78 cards show a verified statistic and 9 use explicit no-preview states; gate rule 29 validates the manifest and built HTML | The review found legacy thumbnails showing unrelated table measures and inline mappings in `/charts/` | CR-041, CR-042 |
 | 45 | 2026-12-18 | Review closeout: H4 moved to executable from held data (26 executed, 1 executable, 15 dispositions); catalogue summary and counts generated; ChartThumb requires a verified column on every card; shared CSV/quantile helper; stale counts removed; H2/H3 held-data wording corrected; branch counts derived; legacy card statistics remapped | The review found stale held-data text and hand-typed counts; the site and catalogue now derive them from the files | CR-038, CR-039, CR-040 |
@@ -590,7 +591,7 @@ The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/in
 | **E. Money** | prize by race and year · **men vs women prize gap** · prize €/km · **team budgets from filed accounts** · press estimate vs filed accounts · wage bill vs UCI points · salaries | ✅ official rulebooks and statutory filings (§23.1); individual salaries ⛔, aggregate wage bill ✅ via the staff-cost line |
 | **F. Equipment and kit** | price vs mass · stack–reach · kit colours over time · kit sponsors | 🔁 geometry; ✅ colour hex values as facts; aero per euro ⛔ |
 | **G. Safety** | crashes per race-year · severity and DNF cause · casualties per billion km | ✅ press + government, with a stated denominator |
-| **H. Physiology** | power–duration · durability · 20 km TT pacing · respiratory rate | ✅ GoldenCheetah CC0 (no GPS) |
+| **H. Physiology** | power–duration · durability · 20 km TT pacing · respiratory rate | ✅ GoldenCheetah CC0 (no GPS) + Sport DB 2.0 CC BY 4.0 |
 | **I. Infrastructure and touring** | EuroVelo development status · cycleway km · destination month-suitability | ✅ ODbL + your 24 route brochures |
 
 **Blocked for reasons no crawl fixes:** bike price × rider age (no dataset carries both), rider salaries (none open), aero per euro (no common protocol). Each ships as a named gap, not as a caveat on a weak chart.
@@ -656,7 +657,7 @@ The request was for stage winners, placements, and ride-level data (heart rate, 
 | UCI Competition API — road 2024–2026 | 2,419 competitions, 26,805 events, 1,367,575 result rows (1,277,471 ranked), 35,382 riders; rank, mark, riderRef, name, team, age, nationality, result, points | official-facts | ✅ held — `SRC-054`, `DS-031`, `DT-109` (per-event API, 0 errors) |
 | GoldenCheetah OpenData | 6,613 athletes, 2.6 M activities, power/HR/cadence — **no GPS** | CC0 | manifest, README, athletes, activities, raw_json and timeseries_exceptions held (`DS-022`, `DS-027`, `DT-095`); 46.95 GB timeseries table not downloaded (LIM-016) |
 | MMASH | 22 subjects, daily HRV, sleep, mood | ODC ODbL 1.0 | ✅ held — `SRC-051`, `DS-028` (24.6 MB, sha256 verified); small n |
-| Sport DB 2.0 | 168 cardiorespiratory datasets, 130 subjects, 11 sports (12 cycling) | CC BY 4.0 | ✅ held — `SRC-052`, `DS-029` (177.8 MB, sha256 verified); ingested to `DT-112` and charted as `CH-088` |
+| Sport DB 2.0 | 168 cardiorespiratory datasets, 130 subjects, 11 sports (12 cycling) | CC BY 4.0 | ✅ held — `SRC-052`, `DS-029` (177.8 MB, sha256 verified); ingested to `DT-112` (age 18–60 and binary sex code included) and charted as `CH-088` |
 | Wikipedia / Wikidata | winners and GC back to 1903; editions, dates, countries | CC0 / CC BY-SA | ✅ in use |
 
 **Garmin and in-race FIT files: no public source exists.** Garmin does not publish race files, teams do not release them, and Strava Metro is aggregated counts with redistribution restrictions. Saying so is the honest end state; it is recorded here so it is not chased a fourth time.

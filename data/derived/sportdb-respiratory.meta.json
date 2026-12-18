@@ -12,7 +12,7 @@
       "path": "data/raw/sportdb/SportDB2.zip"
     }
   ],
-  "output_sha256": "1074808e9fd2e15915e644872203a53335f66e3e7669bbffd086dc5da3b2b1c7",
+  "output_sha256": "301147b92ef8a981f1264b353f397045f9c0026f314418a4d7e9af749ce8c627",
   "rows": 12,
   "licence": "CC BY 4.0 (Sport DB 2.0)",
   "generated": "2026-12-18",
@@ -22,9 +22,10 @@
     "phase bounds parsed from TrNote.txt (Resting, Exercise, Recovery); a phase end beyond the series is clamped to the last sample (1 session)",
     "60 seconds are trimmed from both ends of each phase to avoid transitions",
     "values outside 3-80 breaths/min are treated as sensor artefacts and dropped; no value is imputed",
-    "each row holds the participant's phase median, exercise minus rest, exercise/rest ratio, recovery flags, analysed minutes and valid sample counts",
-    "age and sex are not published; S1-S12 are the anonymous subject codes carried by the source",
-    "descriptive census of the deposit's 12 cycling sessions; no model is fitted"
+    "each row holds the participant's age and binary sex code from Dem.txt, phase median, exercise minus rest, exercise/rest ratio, recovery flags, analysed minutes and valid sample counts",
+    "phase medians are stored to 2 decimal places; rise_bpm and exercise_ratio are computed from the unrounded medians and then rounded to 2 and 3 decimal places",
+    "Dem.txt Sex is kept as the source's numeric code (0 or 1); the archive does not give a label mapping; S1-S12 are the source's anonymous subject codes",
+    "descriptive census of the deposit's 12 cycling sessions; no model is fitted and no subgroup comparison is made"
   ],
   "coverage": {
     "sessions": 12,
@@ -42,6 +43,10 @@
     "exercise_above_rest": 12,
     "recovery_above_rest": 10,
     "recovery_above_exercise": 1,
+    "age_min": 18,
+    "age_max": 60,
+    "sex_code_0": 10,
+    "sex_code_1": 2,
     "sha256": {
       "SportDB2.zip": "b12b8a2a94dd9f0c6bba89cdb9fdf9211f4cf0923ab09a319b6bf5be384c6b36"
     }
