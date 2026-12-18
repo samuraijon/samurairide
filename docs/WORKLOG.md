@@ -1,5 +1,23 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — R30 derives closure facts from PLAN §31
+
+- **One owner, gate reads it.** R30 now reads the release gate, limit rows, chart and measure
+  totals, workspace/raw figures, placement range, R4/R5 states, PG statuses and deferred rows from
+  PLAN §31 instead of a hard-coded copy. It fails when PLAN §31 disagrees with `limitations.csv`,
+  STATUS, `data/register.csv`, `releases.csv`, the restoration board or the fact-bearing docs.
+- **Historical WORKLOG claims marked.** The rev 50/51 entries now name their historical context
+  and mark the LIM-011-only sign-off and CR-046-missing-row lines as superseded; the old 27 GB
+  workspace note is past tense with the current 32 GB / 22 GB fact. CR-048 is qualified as a
+  rev 51 record.
+- **Facts aligned.** LIM-010, STATUS and the restoration board now state raw data 7.6 GB in
+  83,624 files; the board states the workspace 32 GB / 22 GB free; workspace, raw and placement
+  checks catch a wrong value in any copy.
+- **Checks.** Tamper tests on PLAN §31, STATUS, `limitations.csv`, `data/register.csv`,
+  `releases.csv`, the restoration board and WORKLOG make R30 fail; restored files give gate PASS
+  0 warnings. Build 9,954 pages; figures check passes. CR-050 records the pass (47 CR); PLAN rev 53
+  and CHANGELOG rev 96.
+
 ## Done 2026-12-18 — canonical closure records and R30 gate
 
 - **One release-gate statement.** PLAN opening and §31, STATUS top, `qms/records/README.md`, the
@@ -27,12 +45,16 @@
 
 ## Done 2026-12-18 — closure review corrections
 
-- **Release record added to the blockers.** LIM-018 records that `qms/records/releases.csv` holds
+> **Historical record, superseded 2026-12-18 by rev 52 / CR-049:** this entry describes the rev 51
+> pass. `releases.csv` then held only PG-001; it now holds PG-001 (`released`) and PG-002 (`blocked`).
+> Current closure state is PLAN §31.
+
+- **Release record added to the blockers.** At rev 51, LIM-018 recorded that `qms/records/releases.csv` held
   only PG-001, no release manifest exists, and PR-005 requires an audit sample covering all 88
   release charts (AUD-010 covered 74; CH-075–CH-088 were added later), a release manifest and a
   signature by a permitted role. PG-002 cannot be signed until LIM-011 and LIM-018 close.
-- **R4 not declared out of scope.** Restored to blocked: the owner must decide to close R4 out of
-  scope or supply licensed per-event route files; index pages from DT-030 remain live.
+- **R4 not declared out of scope.** Restored to blocked: the owner must decide to close R4 without
+  the lost layer or supply licensed per-event route files; index pages from DT-030 remain live.
   Loss-register LR-006/LR-007 and the restoration board are aligned.
 - **Scope rows.** PLAN §31 lists deferred models and sensitive/excluded scope; phase 4 points to
   catalogue dispositions; GR-007 shows 2010–2026 coverage.
@@ -40,14 +62,19 @@
   27 GB workspace notes changed to 32 GB (22 GB free on 2026-12-18) in STATUS, register and data
   docs; `qms/records/README.md` lists `releases.csv`; PLAN rev 51 and CR-048 record the pass.
 - **Checks.** Build 9,954 pages; gate PASS 0 warnings; figures/branch check passes; 18 limitations
-  all `stated`; `PG-001` remains the only release row.
+  all `stated`. At rev 51, `PG-001` was the only release row; rev 52 adds the blocked `PG-002` row
+  (CR-049).
 
 ## Done 2026-12-18 — plan closure
 
-- **Final status.** PLAN rev 50 adds §31, which covers every remaining row (LIM-001–017 and
+> **Historical record, superseded 2026-12-18 by rev 52 / CR-049:** this entry describes the rev 50
+> pass before LIM-018, the CR-046 backfill and CR-049. Current closure state is PLAN §31.
+
+- **Final status.** PLAN rev 50 added §31, which covered every row then open (LIM-001–017 and
   restoration R4) with a final disposition and the exact owner or external input still needed.
-  No executable engineering item remains; the formal `PG` sign-off waits only on the human checks
-  in LIM-011.
+  No executable engineering item remained. At rev 50, the formal `PG` sign-off had LIM-011 as its
+  only listed dependency; **superseded:** PLAN §31 now records PG-002 blocked on LIM-011 and
+  LIM-018 (88-chart audit sample, release manifest and permitted signer).
 - **Rows answered by records.** GitHub Pages host and ads-off are final for this build (CR-034);
   built output was checked for the absence of an AdSense script and a comment-only `ads.txt`.
   Pre-2010 placements are out of scope for release 1 by the recorded 2026-12-08 decision
@@ -57,11 +84,13 @@
   (LIM-007); later ad inputs (LIM-008/009); non-GitHub raw mirror and write credentials
   (LIM-010); workspace or mirror with at least 47 GB free for the GoldenCheetah timeseries
   (LIM-016); MR-001 schedule and minutes (LIM-015; inputs ready: AUD-012, QO-1…15, 22 risks,
-  25 NC, 21 CA, 43 CR, 17 limits); four human accessibility/comprehension checks (LIM-011);
+  25 NC, 21 CA, 43 CR, 17 limits at rev 50; PLAN §31 now records 46 CR and 18 limits); four human
+  accessibility/comprehension checks (LIM-011);
   branch archive (LIM-013); GitHub failure email confirmation (LIM-014).
 - **Records.** `STATUS.md`, `qms/records/limitations.csv`, `docs/restoration/STATUS.md` (stale R3
-  prose corrected), `docs/deploy.md`, `PLAN-V4.md` and CR-047 (CR-046 is already cited by the
-  historical rev 66 line and has no CSV row). No code, data or chart changed.
+  prose corrected), `docs/deploy.md`, `PLAN-V4.md` and CR-047. At rev 50, CR-046 was cited by the
+  historical rev 66 line and had no CSV row; **superseded:** CR-046 is now backfilled in
+  `qms/records/change-requests.csv` (CR-049). No code, data or chart changed.
 - **Checks.** Build 9,954 pages; gate PASS with 0 warnings; figures and branch table check pass.
 
 ## Done 2026-12-18 — H4 single-source figures
@@ -203,7 +232,7 @@
   2.77 GB) and timeseries_exceptions (3.7 MB) are held; all 90 files match the LFS sha256 in
   `DT-095`. `DS-027`; `DT-090` now records 38 rows (37 present, 1 missing); `DT-040` reads the
   held shard instead of `/tmp`. The 92-file timeseries table (46.95 GB) is not held: larger than
-  the 27 GB workspace (`LIM-016`).
+  the 27 GB workspace then in use (now 32 GB with 22 GB free; `LIM-016`).
 - **MMASH 1.0.0 and Sport DB 2.0 acquired.** MMASH (PhysioNet, ODC ODbL 1.0, 24.6 MB, 22
   subjects, 153 zip members) in `data/raw/mmash/` (`SRC-051`, `DS-028`). Sport DB 2.0
   (Mendeley Data V2, CC BY 4.0, 177.8 MB, 168 datasets, 11 sports, 12 cycling) in

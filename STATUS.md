@@ -84,7 +84,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Item | Reason | What the owner must decide |
 |---|---|---|
 | GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 32 GB workspace (22 GB free on 2026-12-18; LIM-016) | See PLAN §31 (LIM-016) |
-| Raw-data mirror off this worktree | Needs a destination and access (LIM-010); the owner declined GitHub as the destination on 2026-12-18 | See PLAN §31 (LIM-010) |
+| Raw-data mirror off this worktree | Raw data is 7.6 GB in 83,624 files (2026-12-18); needs a destination and access (LIM-010); the owner declined GitHub as the destination on 2026-12-18 | See PLAN §31 (LIM-010) |
 | Road placements before 2010 | No open bulk source; ProCyclingStats is the only complete route (LIM-017; GR-015 decision recorded 2026-12-08) | See PLAN §31 (LIM-017) |
 
 ## Phase 2 — variable audit

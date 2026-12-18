@@ -1,3 +1,19 @@
+## rev 96 — 2026-12-18
+
+**R30 now reads its closure facts from PLAN §31.**
+
+PLAN rev 53 records the change. R30 no longer keeps a second copy of the release-gate sentence,
+limit count, chart/measure totals, workspace/raw figures, placement range, R4/R5 states, PG
+statuses or deferred rows: it reads them from PLAN §31 and fails when `limitations.csv`,
+`STATUS.md`, `data/register.csv`, `releases.csv`, the restoration board or the fact-bearing docs
+disagree. Historical WORKLOG entries now state the rev 50/51 context and mark the LIM-011-only
+sign-off, the CR-046 missing row and the old 27 GB workspace note as superseded; CR-048 is
+qualified as a rev 51 record. LIM-010, STATUS and the restoration board now state raw data 7.6 GB
+in 83,624 files; the board states 32 GB / 22 GB free; CR-050 records the pass (47 CR). No chart or
+data values changed.
+
+Build 9,954 pages; gate PASS, 0 warnings.
+
 ## rev 95 — 2026-12-18
 
 **Closure records have one owner and one gate: PLAN §31.**

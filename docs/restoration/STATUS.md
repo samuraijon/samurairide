@@ -43,7 +43,8 @@ Anyone rebuilding the compact path should start from DP, not from a stride.
 ## Current release boundary
 
 Placement coverage is 2010–2026 (GR-007: UCI 2010–2020, UGent 2017–2023, UCI API 2024–2026);
-pre-2010 is closed by record (LIM-017, GR-015).
+pre-2010 is closed by record (LIM-017, GR-015). The workspace is 32 GB total with 22 GB free on
+2026-12-18; raw data holds 7.6 GB in 83,624 files (2026-12-18).
 
 R0–R3 are done. R4 is blocked on lost data: the owner must decide to close R4 without the lost
 layer or supply licensed per-event route files; no engineering work can proceed from held data.
