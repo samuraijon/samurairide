@@ -1,3 +1,15 @@
+## rev 92 — 2026-12-18
+
+**H4 summary figures now have one source: `analysis/respiratory-rate/results.json`.**
+
+The `/charts/` card, the appended study entry, the Rider branch notes and the aggregate labels and
+counts in `src/pages/charts/respiratory-rate.astro` read the H4 figures from
+`analysis/respiratory-rate/results.json`. Hand-typed copies of the phase medians, recovery counts,
+sample counts and age/sex counts are removed. The chart page still reads `DT-112` for the 12
+session lines and points.
+
+Build 9,954 pages; gate PASS, 0 warnings.
+
 ## rev 91 — 2026-12-18
 
 **H4 provenance corrected: age and sex are in the archive, and derived values use unrounded medians.**

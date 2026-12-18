@@ -1,5 +1,15 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — H4 single-source figures
+
+- **Wired to results.** The `/charts/` card, the `src/lib/study.ts` entry, Rider branch notes and
+  the aggregate labels and counts in `src/pages/charts/respiratory-rate.astro` read
+  `analysis/respiratory-rate/results.json`; per-session lines and points still read `DT-112`.
+- **No copied figures.** Phase medians, recovery counts, sample counts and age/sex counts are no
+  longer typed by hand in presentation code.
+- **Checks.** Build 9,954 pages; gate PASS with 0 warnings; H4 figures match across the card, chart
+  page, study entry and results record; stale provenance search passes.
+
 ## Done 2026-12-18 — H4 provenance and rounding correction
 
 - **Demographics.** `Dem.txt` does publish age (18–60) and a binary `Sex` code (10 coded 0, 2 coded

@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 48 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
+> **QMS-DOC-001** · rev 49 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -27,6 +27,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 49 | 2026-12-18 | H4 single-source display: `/charts/` card, study entry, Rider branch notes and chart page aggregates read `analysis/respiratory-rate/results.json`; hand-typed summary figures removed | A final consistency pass found copied H4 figures and CSV-side aggregate recalculation outside `results.json` | CR-045 |
 | 48 | 2026-12-18 | H4 provenance and rounding correction: DT-112 carries age (18–60) and binary sex code from Dem.txt; phase medians stored to 2 dp and rise/ratio computed from unrounded medians; card and copy aligned; physiology source line updated | The review found Dem.txt was not read, derived values used rounded medians, and stale OpenData wording remained | CR-044 |
 | 47 | 2026-12-18 | H4 respiratory rate built as CH-088 (DT-112, Sport DB 2.0, 12 cycling sessions); catalogue 27 executed, 0 executable, 15 dispositions; 87 → 88 charts; Riders branch, study page, thumbnail manifest and records updated | The owner asked to finish the plan: the last executable study is ingested and charted | CR-043 |
 | 46 | 2026-12-18 | Chart thumbnails move to one manifest (`analysis/chart-thumbs.csv`) with reader labels; 78 cards show a verified statistic and 9 use explicit no-preview states; gate rule 29 validates the manifest and built HTML | The review found legacy thumbnails showing unrelated table measures and inline mappings in `/charts/` | CR-041, CR-042 |

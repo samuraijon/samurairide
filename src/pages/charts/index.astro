@@ -6,7 +6,9 @@ import { branches } from '../../lib/branches';
 import { parseCsv } from '../../lib/csv';
 import ChartThumb from '../../components/ChartThumb.astro';
 import chartsRaw from '../../../data/charts.csv?raw';
+import h4Results from '../../../analysis/respiratory-rate/results.json';
 
+const h4F = h4Results.figures;
 const chartCount = parseCsv(chartsRaw).length;
 const catalogue = fs.readFileSync('docs/analysis/catalogue-status.md', 'utf8');
 const headingCount = (re: RegExp, label: string) => {
@@ -44,11 +46,13 @@ const nStudies = nCharted + nExecutable + nDisposition;
           <span class="num">CH-088</span>
           <h3>Breathing roughly doubles on the bike</h3>
           <p>
-            Across 12 cycling sessions in Sport DB 2.0, median breathing rate rose from 16.25 at rest
-            to 34.05 during the ride. Recovery was 18.65 and stayed above rest in 10 of 12 sessions.
+            Across {h4F.coverage_sessions.formatted} cycling sessions in Sport DB 2.0, median breathing
+            rate rose from {h4F.rest_bpm_median.formatted} at rest to {h4F.exercise_bpm_median.formatted}
+            during the ride. Recovery was {h4F.recovery_bpm_median.formatted} and stayed above rest in
+            {' '}{h4F.coverage_recovery_above_rest.formatted} of {h4F.coverage_sessions.formatted} sessions.
           </p>
           <div class="card-foot">
-            <span class="big">34.05<small> · median exercise breathing rate, breaths/min</small></span>
+            <span class="big">{h4F.exercise_bpm_median.formatted}<small> · median exercise breathing rate, breaths/min</small></span>
             <span class="arrow">→</span>
           </div>
         </a>

@@ -7,6 +7,11 @@
  * a reader should not have to guess what the vertical axis measures.
  */
 
+import h4Results from '../../analysis/respiratory-rate/results.json';
+
+const h4F = h4Results.figures;
+const h4BelowExercise = h4F.coverage_sessions.value - h4F.coverage_recovery_above_exercise.value;
+
 export interface ChartStudy {
   background: string;
   priorArt: string;
@@ -2810,41 +2815,41 @@ export const chartStudies: Record<string, ChartStudy> = {
 
   '/charts/respiratory-rate/': {
     background:
-      'Breathing rate is one of the body’s immediate responses to riding. Sport DB 2.0 publishes cardiorespiratory signals recorded with a BioHarness 3.0 chest strap across 12 cycling sessions, each with timed resting, exercise and recovery phases.',
+      `Breathing rate is one of the body’s immediate responses to riding. Sport DB 2.0 publishes cardiorespiratory signals recorded with a BioHarness 3.0 chest strap across ${h4F.coverage_sessions.formatted} cycling sessions, each with timed resting, exercise and recovery phases.`,
     priorArt:
-      'The project charts power–duration from GoldenCheetah OpenData (CH-032), but no chart has used the held Sport DB 2.0 breathing-rate series until now.',
+      'The project charts power–duration from GoldenCheetah OpenData (CH-032). No chart had used the held Sport DB 2.0 breathing-rate series before H4.',
     gap:
-      'Sport DB 2.0 was held under CC BY 4.0 but not ingested, so the respiratory-rate study (H4) had no chart.',
+      'Before H4, Sport DB 2.0 was held under CC BY 4.0 but not ingested, so the respiratory-rate study had no chart.',
     problem:
       'A ride has three phases with different breathing demands, and one summary over the whole session would hide how rate changes from rest through exercise to recovery.',
     aim:
-      'Describe median breathing rate in the resting, exercise and recovery phases of the deposit’s 12 cycling sessions and how the participants differ.',
+      `Describe median breathing rate in the resting, exercise and recovery phases of the deposit’s ${h4F.coverage_sessions.formatted} cycling sessions and how the participants differ.`,
     objectives: [
-      'Read the BR series at 1 Hz and the phase bounds from TrNote.txt for all 12 CYC sessions.',
-      'Trim 60 seconds from both ends of each phase and drop values outside 3–80 breaths/min as sensor artefacts.',
-      'Summarise each participant by phase median and compare phase medians across the 12 sessions without fitting a model.',
+      `Read the BR series at 1 Hz and the phase bounds from TrNote.txt for all ${h4F.coverage_sessions.formatted} CYC sessions.`,
+      `Trim ${h4F.coverage_trim_seconds.formatted} seconds from both ends of each phase and drop values outside 3–80 breaths/min as sensor artefacts.`,
+      `Summarise each participant by phase median and compare phase medians across the ${h4F.coverage_sessions.formatted} sessions without fitting a model.`,
     ],
     hypothesis:
       'If breathing tracks exercise demand, every participant’s median should rise from rest to exercise and fall during recovery; the descriptive chart checks that expectation without a formal model.',
     axes:
       'Vertical: breathing rate (breaths/min). Horizontal: session phase — resting, exercise, recovery. Lines: one per participant; bold line: median across participants; bar: interquartile range.',
     derivation:
-      'From DS-029 (Sport DB 2.0, CYC folder); scripts/sportdb_respiratory.py writes DT-112 (12 rows): phase medians, age and binary sex code from Dem.txt, rise, exercise/rest ratio, analysed minutes and valid sample counts; 51,932 of 56,254 1 Hz samples analysed after boundary and artefact exclusions.',
+      `From DS-029 (Sport DB 2.0, CYC folder); scripts/sportdb_respiratory.py writes DT-112 (${h4F.table_rows.formatted} rows): phase medians, age and binary sex code from Dem.txt, rise, exercise/rest ratio, analysed minutes and valid sample counts; ${h4F.coverage_analysed_samples.formatted} of ${h4F.coverage_raw_samples.formatted} 1 Hz samples analysed after boundary and artefact exclusions.`,
     limits:
-      '12 sessions from 12 healthy adults aged 18–60 (10 coded sex 0, 2 coded sex 1), one ride each; no subgroup is compared; uneven phase lengths; chest-strap BR estimate; power, speed, distance and weather absent; S5 stayed above its exercise median in recovery.',
+      `${h4F.coverage_sessions.formatted} sessions from ${h4F.coverage_sessions.formatted} healthy adults aged ${h4F.coverage_age_min.formatted}–${h4F.coverage_age_max.formatted} (${h4F.coverage_sex_code_0.formatted} coded sex 0, ${h4F.coverage_sex_code_1.formatted} coded sex 1), one ride each; no subgroup is compared; uneven phase lengths; chest-strap BR estimate; power, speed, distance and weather absent; S5 stayed above its exercise median in recovery.`,
     results: [
-      'All 12 participants rose from rest to exercise: median 16.25 to 34.05 breaths/min, median rise 18.27.',
-      'Recovery median was 18.65 breaths/min; 10 of 12 were above their own resting median and 11 of 12 fell below exercise.',
-      'One session, S5, stayed above exercise in recovery (34.7 against 32.5); S7 returned to rest after the longest recovery window.',
-      'The sample is 51,932 analysed 1 Hz samples from 56,254 raw samples; 4 values above 80 breaths/min were dropped, 2 inside the analysis windows.',
+      `All ${h4F.coverage_exercise_above_rest.formatted} participants rose from rest to exercise: median ${h4F.rest_bpm_median.formatted} to ${h4F.exercise_bpm_median.formatted} breaths/min, median rise ${h4F.rise_bpm_median.formatted}.`,
+      `Recovery median was ${h4F.recovery_bpm_median.formatted} breaths/min; ${h4F.coverage_recovery_above_rest.formatted} of ${h4F.coverage_sessions.formatted} were above their own resting median and ${h4BelowExercise} of ${h4F.coverage_sessions.formatted} fell below exercise.`,
+      `${h4F.coverage_recovery_above_exercise.formatted} session, S5, stayed above exercise in recovery; S7 returned to rest after the longest recovery window.`,
+      `The sample is ${h4F.coverage_analysed_samples.formatted} analysed 1 Hz samples from ${h4F.coverage_raw_samples.formatted} raw samples; ${h4F.coverage_out_of_range_total.formatted} values above 80 breaths/min were dropped, ${h4F.coverage_out_of_range_in_window.formatted} inside the analysis windows.`,
     ],
     discussion: [
       'The rise is expected physiology, but its size varies more than twofold across participants; the chart cannot separate fitness from measurement noise or effort.',
-      'Recovery was not uniform: 10 of 12 stayed above rest and one did not fall below exercise, so a stopwatch recovery window is not a fixed measurement.',
+      `Recovery was not uniform: ${h4F.coverage_recovery_above_rest.formatted} of ${h4F.coverage_sessions.formatted} stayed above rest and ${h4F.coverage_recovery_above_exercise.formatted} did not fall below exercise, so a stopwatch recovery window is not a fixed measurement.`,
       'With one self-selected session per participant and no power or speed, the chart describes this group and does not test a training effect.',
     ],
     conclusion:
-      'Breathing rate rose in every one of the 12 cycling sessions and usually remained above resting level in the first minutes of recovery; the data are a small descriptive sample, not a test of fitness.',
+      `Breathing rate rose in every one of the ${h4F.coverage_sessions.formatted} cycling sessions and usually remained above resting level in the first minutes of recovery; the data are a small descriptive sample, not a test of fitness.`,
   },
 };
 

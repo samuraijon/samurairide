@@ -11,41 +11,21 @@ const rows = parseCsv(raw).map((r) => ({
   rest: Number(r.rest_bpm),
   exercise: Number(r.exercise_bpm),
   recovery: Number(r.recovery_bpm),
-  rise: Number(r.rise_bpm),
   ratio: Number(r.exercise_ratio),
-  restMin: Number(r.rest_minutes),
-  exerciseMin: Number(r.exercise_minutes),
-  recoveryMin: Number(r.recovery_minutes),
 }));
 
 const F = res.figures;
-const n = rows.length;
+const n = F.coverage_sessions.value;
 const rest = rows.map((r) => r.rest);
 const exercise = rows.map((r) => r.exercise);
 const recovery = rows.map((r) => r.recovery);
-const restMed = quantile(rest, 0.5);
-const exMed = quantile(exercise, 0.5);
-const recMed = quantile(recovery, 0.5);
-const restMin = Math.min(...rest);
-const restMax = Math.max(...rest);
-const exMin = Math.min(...exercise);
-const exMax = Math.max(...exercise);
-const recMin = Math.min(...recovery);
-const recMax = Math.max(...recovery);
-const recMinMin = Math.min(...rows.map((r) => r.recoveryMin));
-const recMinMax = Math.max(...rows.map((r) => r.recoveryMin));
-const restMinMin = Math.min(...rows.map((r) => r.restMin));
-const restMinMax = Math.max(...rows.map((r) => r.restMin));
-const exMinMin = Math.min(...rows.map((r) => r.exerciseMin));
-const exMinMax = Math.max(...rows.map((r) => r.exerciseMin));
-const rose = rows.filter((r) => r.exercise > r.rest).length;
-const aboveRest = rows.filter((r) => r.recovery > r.rest).length;
-const belowRest = n - aboveRest;
-const aboveExercise = rows.filter((r) => r.recovery > r.exercise).length;
-const belowExercise = n - aboveExercise;
+const restMed = F.rest_bpm_median.value;
+const exMed = F.exercise_bpm_median.value;
+const recMed = F.recovery_bpm_median.value;
+const belowRest = n - F.coverage_recovery_above_rest.value;
+const belowExercise = n - F.coverage_recovery_above_exercise.value;
 const s5 = rows.find((r) => r.subject === 'S5')!;
 const s12 = rows.find((r) => r.subject === 'S12')!;
-const f2 = (v: number) => v.toFixed(2);
 const num = (v: number) => String(Number(v.toFixed(2)));
 
 const values = [
@@ -55,31 +35,31 @@ const values = [
   },
   {
     label: 'Resting median',
-    value: `${num(restMed)} breaths/min · range ${num(restMin)}–${num(restMax)}`,
+    value: `${F.rest_bpm_median.formatted} breaths/min · range ${F.rest_bpm_min.formatted}–${F.rest_bpm_max.formatted}`,
   },
   {
     label: 'Exercise median',
-    value: `${num(exMed)} breaths/min · range ${num(exMin)}–${num(exMax)}`,
+    value: `${F.exercise_bpm_median.formatted} breaths/min · range ${F.exercise_bpm_min.formatted}–${F.exercise_bpm_max.formatted}`,
   },
   {
     label: 'Exercise rise',
-    value: `median +${F.rise_bpm_median.formatted} · all ${rose} sessions rose`,
+    value: `median +${F.rise_bpm_median.formatted} · all ${F.coverage_exercise_above_rest.formatted} sessions rose`,
   },
   {
     label: 'Recovery median',
-    value: `${num(recMed)} breaths/min · ${aboveRest} of ${n} above rest`,
+    value: `${F.recovery_bpm_median.formatted} breaths/min · ${F.coverage_recovery_above_rest.formatted} of ${F.coverage_sessions.formatted} above rest`,
   },
   {
     label: 'Recovery against exercise',
-    value: `${belowExercise} fell below exercise · ${aboveExercise} stayed above`,
+    value: `${belowExercise} fell below exercise · ${F.coverage_recovery_above_exercise.formatted} stayed above`,
   },
   {
     label: 'Analysed phase length',
-    value: `rest ${restMinMin.toFixed(1)}–${restMinMax.toFixed(1)} min · exercise ${exMinMin.toFixed(1)}–${exMinMax.toFixed(1)} min`,
+    value: `rest ${F.rest_minutes_min.formatted}–${F.rest_minutes_max.formatted} min · exercise ${F.exercise_minutes_min.formatted}–${F.exercise_minutes_max.formatted} min`,
   },
   {
     label: 'Recovery length after trim',
-    value: `${recMinMin.toFixed(1)}–${recMinMax.toFixed(1)} min · uneven by design`,
+    value: `${F.recovery_minutes_min.formatted}–${F.recovery_minutes_max.formatted} min · uneven by design`,
   },
 ];
 
@@ -93,9 +73,9 @@ const maxBr = 50;
 const xs = [190, 480, 776];
 const y = (v: number) => base - (v / maxBr) * (base - top);
 const phases = [
-  { label: 'Resting', values: rest, median: restMed },
-  { label: 'Exercise', values: exercise, median: exMed },
-  { label: 'Recovery', values: recovery, median: recMed },
+  { label: 'Resting', values: rest, median: restMed, formatted: F.rest_bpm_median.formatted },
+  { label: 'Exercise', values: exercise, median: exMed, formatted: F.exercise_bpm_median.formatted },
+  { label: 'Recovery', values: recovery, median: recMed, formatted: F.recovery_bpm_median.formatted },
 ];
 const bands = phases.map((p) => ({
   q1: quantile(p.values, 0.25),
@@ -111,16 +91,18 @@ const line = (r: (typeof rows)[number]) =>
 
 <Base
   title="How does breathing rate change during a cycling session?"
-  description="Breathing rate at rest, during exercise and in recovery for 12 cycling sessions in Sport DB 2.0, from BioHarness 3.0 1 Hz records: every session rose during exercise, and 10 of 12 stayed above rest in recovery."
+  description={`Breathing rate at rest, during exercise and in recovery for ${F.coverage_sessions.formatted} cycling sessions in Sport DB 2.0, from BioHarness 3.0 1 Hz records: all ${F.coverage_exercise_above_rest.formatted} rose during exercise, and ${F.coverage_recovery_above_rest.formatted} of ${F.coverage_sessions.formatted} stayed above rest in recovery.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-088 · Rider</p>
       <h1>Breathing rate roughly doubles on the bike and often stays above rest in early recovery.</h1>
       <p class="lede">
-        Across {n} cycling sessions in Sport DB 2.0, breathing rate rose in every one. The median of
-        the participant medians went from {f2(restMed)} breaths/min at rest to {f2(exMed)} during
-        exercise, then fell to {f2(recMed)} in recovery, above rest in {aboveRest} of {n}.
+        Across {F.coverage_sessions.formatted} cycling sessions in Sport DB 2.0, breathing rate rose in
+        all {F.coverage_exercise_above_rest.formatted}. The median of the participant medians went from
+        {' '}{F.rest_bpm_median.formatted} breaths/min at rest to {F.exercise_bpm_median.formatted}
+        during exercise, then fell to {F.recovery_bpm_median.formatted} in recovery, above rest in
+        {' '}{F.coverage_recovery_above_rest.formatted} of {F.coverage_sessions.formatted}.
       </p>
     </header>
   </div>
@@ -132,22 +114,22 @@ const line = (r: (typeof rows)[number]) =>
       data-source-id="SRC-052"
       data-licence="CC BY 4.0 (Sport DB 2.0)"
       data-n={n}
-      kicker={`${n} sessions · ${F.coverage_analysed_samples.formatted} 1 Hz samples · median with interquartile range`}
+      kicker={`${F.coverage_sessions.formatted} sessions · ${F.coverage_analysed_samples.formatted} 1 Hz samples · median with interquartile range`}
       title="Breathing rate at rest, during exercise and in recovery"
       source="Sport DB 2.0 (Romagnoli et al.), Mendeley Data V2, cycling (CYC) sessions, BioHarness 3.0 breathing rate"
       sourceUrl="https://doi.org/10.17632/kzkjkt7mx2.2"
       licence="CC BY 4.0 (Sport DB 2.0)"
       n={n}
-      method={`All 12 cycling (CYC) sessions in Sport DB 2.0 are read once. The BioHarness 3.0 BR series is sampled at 1 Hz; phase start and end times come from TrNote.txt. The first and last 60 seconds of every phase are dropped, and values outside 3–80 breaths/min are dropped (${F.coverage_out_of_range_in_window.formatted} samples inside the analysis windows; no value is imputed). Each point is one participant's median breathing rate in that phase. The bold line joins the median of the 12 participant medians; the vertical bar is the interquartile range (25th–75th percentile, linear interpolation between order statistics).`}
+      method={`All ${F.coverage_sessions.formatted} cycling (CYC) sessions in Sport DB 2.0 are read once. The BioHarness 3.0 BR series is sampled at 1 Hz; phase start and end times come from TrNote.txt. The first and last ${F.coverage_trim_seconds.formatted} seconds of every phase are dropped, and values outside 3–80 breaths/min are dropped (${F.coverage_out_of_range_in_window.formatted} samples inside the analysis windows; no value is imputed). Each point is one participant's median breathing rate in that phase. The bold line joins the median of the ${F.coverage_sessions.formatted} participant medians; the vertical bar is the interquartile range (25th–75th percentile, linear interpolation between order statistics).`}
       dataDate="2026-12-18"
-      caveat={`<b>Twelve sessions, one ride each.</b> The table is the complete CYC folder of Sport DB 2.0: ${n} healthy adults, one outdoor loop each (13.9 km with 473 m of elevation, as described in the deposit paper), with no repeat session. Phase lengths are stopwatch-marked and uneven after the 60-second trim: rest covered ${restMinMin.toFixed(1)}–${restMinMax.toFixed(1)} minutes, exercise ${exMinMin.toFixed(1)}–${exMinMax.toFixed(1)} minutes and recovery ${recMinMin.toFixed(1)}–${recMinMax.toFixed(1)} minutes. Recovery is therefore not one fixed test window. The breathing rate is a chest-strap estimate, not laboratory gas analysis; ${F.coverage_out_of_range_total.formatted} impossible values in the raw BR series (above 80 breaths/min) were treated as sensor artefacts, ${F.coverage_out_of_range_in_window.formatted} of them inside the analysis windows. Dem.txt gives age (18–60) and a binary sex code (10 coded 0, 2 coded 1); no subgroup is compared, and power, speed, distance and weather are not joined. One participant's phase end ran 2 seconds past the recording and was clamped to the last sample.`}
+      caveat={`<b>${F.coverage_sessions.formatted} sessions, one ride each.</b> The table is the complete CYC folder of Sport DB 2.0: ${F.coverage_sessions.formatted} healthy adults, one outdoor loop each (13.9 km with 473 m of elevation, as described in the deposit paper), with no repeat session. Phase lengths are stopwatch-marked and uneven after the ${F.coverage_trim_seconds.formatted}-second trim: rest covered ${F.rest_minutes_min.formatted}–${F.rest_minutes_max.formatted} minutes, exercise ${F.exercise_minutes_min.formatted}–${F.exercise_minutes_max.formatted} minutes and recovery ${F.recovery_minutes_min.formatted}–${F.recovery_minutes_max.formatted} minutes. Recovery is therefore not one fixed test window. The breathing rate is a chest-strap estimate, not laboratory gas analysis; ${F.coverage_out_of_range_total.formatted} impossible values in the raw BR series (above 80 breaths/min) were treated as sensor artefacts, ${F.coverage_out_of_range_in_window.formatted} of them inside the analysis windows. Dem.txt gives age (${F.coverage_age_min.formatted}–${F.coverage_age_max.formatted}) and a binary sex code (${F.coverage_sex_code_0.formatted} coded 0, ${F.coverage_sex_code_1.formatted} coded 1); no subgroup is compared, and power, speed, distance and weather are not joined. For ${F.coverage_clipped_phase_ends.formatted} participant, a phase end ran 2 seconds past the recording and was clamped to the last sample.`}
       values={values}
     >
       <svg
         class="chart-svg"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Line chart of breathing rate for ${n} cycling sessions across Resting, Exercise and Recovery. Resting median ${f2(restMed)} breaths per minute, exercise median ${f2(exMed)}, recovery median ${f2(recMed)}. All ${rose} sessions rose during exercise; ${aboveRest} of ${n} stayed above rest in recovery.`}
+        aria-label={`Line chart of breathing rate for ${F.coverage_sessions.formatted} cycling sessions across Resting, Exercise and Recovery. Resting median ${F.rest_bpm_median.formatted} breaths per minute, exercise median ${F.exercise_bpm_median.formatted}, recovery median ${F.recovery_bpm_median.formatted}. All ${F.coverage_exercise_above_rest.formatted} sessions rose during exercise; ${F.coverage_recovery_above_rest.formatted} of ${F.coverage_sessions.formatted} stayed above rest in recovery.`}
       >
         {ticks.map((t) => (
           <g>
@@ -188,14 +170,14 @@ const line = (r: (typeof rows)[number]) =>
         <path d={medianPath} fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linejoin="round" />
         {phases.map((p, i) => (
           <g>
-            <title>{`${p.label}: median ${f2(p.median)} breaths/min`}</title>
+            <title>{`${p.label}: median ${p.formatted} breaths/min`}</title>
             <circle cx={xs[i]} cy={y(p.median)} r="5.5" fill="var(--accent)" stroke="var(--paper, #fff)" stroke-width="1.8" />
           </g>
         ))}
 
-        <text class="value-label" x={xs[0] - 10} y={y(restMed) - 14} text-anchor="end">{f2(restMed)}</text>
-        <text class="value-label" x={xs[1]} y={y(exMed) - 14} text-anchor="middle">{f2(exMed)}</text>
-        <text class="value-label" x={xs[2] + 10} y={y(recMed) - 14} text-anchor="start">{f2(recMed)}</text>
+        <text class="value-label" x={xs[0] - 10} y={y(restMed) - 14} text-anchor="end">{F.rest_bpm_median.formatted}</text>
+        <text class="value-label" x={xs[1]} y={y(exMed) - 14} text-anchor="middle">{F.exercise_bpm_median.formatted}</text>
+        <text class="value-label" x={xs[2] + 10} y={y(recMed) - 14} text-anchor="start">{F.recovery_bpm_median.formatted}</text>
 
         {phases.map((p, i) => (
           <text class="annotation-muted" x={xs[i]} y={base + 24} text-anchor="middle">{p.label}</text>
@@ -226,29 +208,32 @@ const line = (r: (typeof rows)[number]) =>
       <div class="prose">
         <h3>Every session rose during exercise</h3>
         <p>
-          All {rose} participant medians were higher during exercise than at rest. The median rise was
-          {' '}{F.rise_bpm_median.formatted} breaths/min and the median exercise-to-rest ratio was
-          {' '}{F.exercise_ratio_median.formatted}. S12 rose from {num(s12.rest)} to {num(s12.exercise)}
-          (factor {s12.ratio.toFixed(2)}). With one ride per person, these differences describe the
-          participants, not a training effect.
+          All {F.coverage_exercise_above_rest.formatted} participant medians were higher during exercise
+          than at rest. The median rise was {F.rise_bpm_median.formatted} breaths/min and the median
+          exercise-to-rest ratio was {F.exercise_ratio_median.formatted}. S12 rose from
+          {' '}{num(s12.rest)} to {num(s12.exercise)} (factor {num(s12.ratio)}). With one ride per
+          person, these differences describe the participants, not a training effect.
         </p>
         <h3>Recovery usually stays above rest</h3>
         <p>
           Recovery was not a return to rest in most sessions. The median recovery value was
-          {' '}{f2(recMed)}; {aboveRest} of {n} sessions were above their own resting median, and
+          {' '}{F.recovery_bpm_median.formatted}; {F.coverage_recovery_above_rest.formatted} of
+          {' '}{F.coverage_sessions.formatted} sessions were above their own resting median, and
           {' '}{belowRest} (S1 and S7) sat slightly below it. {belowExercise} sessions fell below
-          exercise; S5 stayed above, with recovery {s5.recovery.toFixed(1)} against exercise
-          {' '}{s5.exercise.toFixed(1)}. Recovery windows ran from {recMinMin.toFixed(1)} to
-          {' '}{recMinMax.toFixed(1)} minutes after trimming, so the windows are not one fixed test.
+          exercise; S5 stayed above, with recovery {num(s5.recovery)} against exercise
+          {' '}{num(s5.exercise)}. Recovery windows ran from {F.recovery_minutes_min.formatted} to
+          {' '}{F.recovery_minutes_max.formatted} minutes after trimming, so the windows are not one
+          fixed test.
         </p>
         <h3>What this cannot say</h3>
         <p>
-          The {n} sessions are the complete cycling folder of Sport DB 2.0: a small, self-selected
-          sample of healthy adults. Dem.txt gives age (18–60) and a binary sex code (10 coded 0, 2
-          coded 1); no subgroup is compared. Breathing rate comes from a BioHarness 3.0 chest strap at
-          1 Hz, not laboratory gas analysis;
-          phase bounds are stopwatch marks; values outside 3–80 breaths/min were dropped as artefacts.
-          Power, speed, distance, weather and fitness are not joined.
+          The {F.coverage_sessions.formatted} sessions are the complete cycling folder of Sport DB 2.0:
+          a small, self-selected sample of healthy adults. Dem.txt gives age
+          {' '}({F.coverage_age_min.formatted}–{F.coverage_age_max.formatted}) and a binary sex code
+          {' '}({F.coverage_sex_code_0.formatted} coded 0, {F.coverage_sex_code_1.formatted} coded 1); no
+          subgroup is compared. Breathing rate comes from a BioHarness 3.0 chest strap at 1 Hz, not
+          laboratory gas analysis; phase bounds are stopwatch marks; values outside 3–80 breaths/min
+          were dropped as artefacts. Power, speed, distance, weather and fitness are not joined.
         </p>
       </div>
     </div>
