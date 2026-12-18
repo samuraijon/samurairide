@@ -14,7 +14,8 @@ imports. Stale held-data text and hand-typed chart counts are removed from the c
 `/charts/`, `PREREG.md`, the audit checklist and `/method/`. A follow-up pass corrected the
 H2/H3 held-data text (`raw_json` is one original JSON per athlete; the per-second samples are in
 the missing `timeseries` table), derived the branch and home-page counts from the register,
-mapped legacy card thumbnails to the chart's own measure, and formatted thumbnail labels.
+mapped legacy card thumbnails to the chart's own measure, formatted thumbnail labels, and removed
+the last typed study total from the generated catalogue prose.
 
 Build 9,953 pages; gate PASS, 0 warnings.
 

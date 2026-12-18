@@ -1,6 +1,6 @@
 """Write the chart register into docs/analysis/catalogue-status.md.
 
-The 42-study catalogue answers "which studies are done". This register answers
+The study catalogue answers "which studies are done". This register answers
 the other question an auditor asks: "what is the state of each of the published
 charts, and where are its source, licence, n and method recorded".
 
@@ -68,7 +68,7 @@ def main() -> None:
     lines += [
         "",
         f"**Arithmetic.** {len(rows)} charts = {len(rows)} executed + 0 written-only + 0 excluded. "
-        f"The {n_studies}-study catalogue above is the other view: {n_exec} studies are charted, "
+        f"The study catalogue above is the other view: {n_exec} studies are charted, "
         f"{n_wait} executable from held data and {n_disp} carry a written disposition, so "
         f"{n_studies} = {n_exec} + {n_wait} + {n_disp}. No chart is pending or blocked.",
         END,

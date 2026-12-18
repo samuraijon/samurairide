@@ -19,9 +19,11 @@
   per activity, `raw_json` one original JSON per athlete, per-second samples in the missing
   `timeseries` table); the catalogue H1 no longer types its size; branch-index and home counts come
   from `branches.ts`; `/charts/` unbuilt copy names held data; legacy card thumbnails point at each
-  chart's own measure where one exists, with formatted labels (`CR-039`).
-- **Records.** PLAN rev 45, STATUS, CHANGELOG rev 88, CR-038 and CR-039 updated; `PREREG.md` and
-  the audit checklist no longer carry chart counts.
+  chart's own measure where one exists, with formatted labels (`CR-039`); the generated
+  reconciliation prose no longer types the study total and the unbuilt subtitle no longer claims a
+  limit row on every card (`CR-040`).
+- **Records.** PLAN rev 45, STATUS, CHANGELOG rev 88, CR-038, CR-039 and CR-040 updated;
+  `PREREG.md` and the audit checklist no longer carry chart counts.
 
 ## Done 2026-12-18 — site finished
 
