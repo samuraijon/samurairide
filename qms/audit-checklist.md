@@ -28,6 +28,7 @@ It is the wider, slower look; `node scripts/qms-check.mjs` stays the release gat
 |---|---|
 | Gate | exit 0, 0 warnings |
 | Rule 24 | every chart has a matching results.json record |
+| Rule 29 | every `/charts/` thumbnail has a manifest entry with a valid statistic or an explicit no-preview state |
 | Internal links | 0 broken |
 | Images | 0 without alt text |
 | Trust pages | 10 present: about, imprint, privacy, terms, disclaimer, corrections, accessibility, advertising, method, changelog |

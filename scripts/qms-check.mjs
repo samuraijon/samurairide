@@ -1163,6 +1163,137 @@ if (existsSync(join(ROOT, 'dist'))) {
 }
 
 // ---------------------------------------------------------------------------
+// Rule 29: the thumbnail manifest owns the slug -> statistic mapping
+// ---------------------------------------------------------------------------
+// The /charts/ card preview must show a statistic that describes its chart, or
+// an explicit no-preview state. The mapping lives in analysis/chart-thumbs.csv;
+// inline columns on ChartThumb and generic table measures fail here.
+{
+  const manifestPath = 'analysis/chart-thumbs.csv';
+  if (!exists(manifestPath)) {
+    fail('R29', `${manifestPath} is missing`);
+  } else {
+    const charts = csvRows('data/charts.csv');
+    const rows = csvRows(manifestPath);
+    const header = read(manifestPath).split(/\r?\n/)[0];
+    if (header !== 'chart,slug,mode,column,reason') {
+      fail('R29', `${manifestPath} header is "${header}", expected chart,slug,mode,column,reason`);
+    }
+    const indexSrc = exists('src/pages/charts/index.astro') ? read('src/pages/charts/index.astro') : '';
+    if (/<ChartThumb\b[^>]*\bcolumn=/i.test(indexSrc)) {
+      fail('R29', 'src/pages/charts/index.astro passes an inline column to ChartThumb; the manifest is the single owner');
+    }
+    const thumbUses = (indexSrc.match(/<ChartThumb\b/g) || []).length;
+    if (thumbUses !== charts.length) {
+      fail('R29', `/charts/ has ${thumbUses} ChartThumb card(s) for ${charts.length} charts`);
+    }
+    const generic = new Set(['price_rows', 'team_contracts', 'start_year', 'active_from', 'active_to', 'season']);
+    const seen = new Set();
+    for (const row of rows) {
+      const cid = row.chart || '(no chart)';
+      const chart = charts.find((c) => c.id === cid);
+      if (!chart) {
+        fail('R29', `${cid}: manifest row is not a chart in data/charts.csv`);
+        continue;
+      }
+      if (seen.has(cid)) fail('R29', `${cid}: repeated in ${manifestPath}`);
+      seen.add(cid);
+      const slug = chart.page.replace(/^\/|\/$/g, '').split('/').pop();
+      if (row.slug !== slug) fail('R29', `${cid}: manifest slug "${row.slug}" is not "${slug}"`);
+      if (!indexSrc.includes(`<ChartThumb slug="${slug}" />`)) {
+        fail('R29', `${cid}: /charts/ has no <ChartThumb slug="${slug}" /> card`);
+      }
+      const resPath = `analysis/${slug}/results.json`;
+      if (!exists(resPath)) {
+        fail('R29', `${cid}: ${resPath} is missing`);
+        continue;
+      }
+      let rec;
+      try {
+        rec = JSON.parse(read(resPath));
+      } catch {
+        fail('R29', `${cid}: ${resPath} is not valid JSON`);
+        continue;
+      }
+      if (rec.chart !== cid) fail('R29', `${cid}: ${resPath} says chart ${rec.chart}`);
+      if (row.mode === 'none') {
+        if (row.column) fail('R29', `${cid}: no-preview row must not name a column`);
+        if (!row.reason || row.reason.trim().length < 12) {
+          fail('R29', `${cid}: no-preview row needs a reason`);
+        }
+      } else if (row.mode === 'stat') {
+        if (!row.column) {
+          fail('R29', `${cid}: statistic row needs a column`);
+        } else {
+          if (generic.has(row.column)) {
+            fail('R29', `${cid}: column "${row.column}" is a generic table measure, not a chart statistic`);
+          }
+          const s = rec.statistics?.[row.column];
+          const ok =
+            s &&
+            [s.min, s.max, s.median].every((v) => typeof v === 'number' && Number.isFinite(v)) &&
+            s.max !== s.min;
+          if (!ok) {
+            fail('R29', `${cid}: column "${row.column}" has no usable numeric range in ${resPath}`);
+          }
+        }
+        if (row.reason) fail('R29', `${cid}: statistic row must not carry a no-preview reason`);
+      } else {
+        fail('R29', `${cid}: mode "${row.mode}" must be stat or none`);
+      }
+    }
+    for (const c of charts) {
+      if (!seen.has(c.id)) fail('R29', `${c.id}: missing from ${manifestPath}`);
+    }
+
+    if (exists('dist/charts/index.html')) {
+      const html = read('dist/charts/index.html');
+      if (html.includes('No numeric range')) {
+        fail('R29', 'built /charts/ still shows a fallback "No numeric range" label');
+      }
+      const built = new Map();
+      for (const m of html.matchAll(/<svg[^>]*\bclass="[^"]*\bthumb\b[^"]*"[^>]*>/g)) {
+        const tag = m[0];
+        const thumb = tag.match(/data-thumb="([^"]+)"/);
+        if (thumb) built.set(thumb[1], tag);
+      }
+      for (const row of rows) {
+        const tag = built.get(row.chart);
+        if (!tag) {
+          fail('R29', `${row.chart}: built /charts/ has no thumbnail`);
+          continue;
+        }
+        if (!tag.includes(`data-thumb-mode="${row.mode}"`)) {
+          fail('R29', `${row.chart}: built thumbnail mode does not match the manifest`);
+        }
+        if (row.mode === 'stat') {
+          if (!tag.includes(`data-thumb-column="${row.column}"`)) {
+            fail('R29', `${row.chart}: built thumbnail column does not match "${row.column}"`);
+          }
+          const label = row.column.replace(/_/g, ' ');
+          if (!tag.includes(`aria-label="Range of ${label} in this chart`)) {
+            fail('R29', `${row.chart}: built thumbnail label does not describe "${row.column}"`);
+          }
+        } else {
+          if (!tag.includes(`aria-label="No numeric preview for chart ${row.chart}"`)) {
+            fail('R29', `${row.chart}: built thumbnail is not the explicit no-preview state`);
+          }
+          if (/Range of /.test(tag)) {
+            fail('R29', `${row.chart}: built no-preview thumbnail still shows a range`);
+          }
+        }
+      }
+      if (built.size !== rows.length) {
+        fail('R29', `built /charts/ has ${built.size} thumbnail(s) for ${rows.length} manifest rows`);
+      }
+      note(`R29 thumbnail manifest ${rows.length} cards: ${rows.filter((r) => r.mode === 'stat').length} statistics, ${rows.filter((r) => r.mode === 'none').length} explicit no-preview states`);
+    } else {
+      note(`R29 thumbnail manifest ${rows.length} cards validated; built-page check will run after the build`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 and IMS aligned\n');

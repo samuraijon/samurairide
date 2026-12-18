@@ -1,3 +1,17 @@
+## rev 89 — 2026-12-18
+
+**Chart thumbnails now show a real statistic or say they have no preview.**
+
+The 87 card statistics move into one manifest, `analysis/chart-thumbs.csv`, and `ChartThumb` reads
+it by slug. 78 cards show a verified statistic from their own `results.json`; nine charts with no
+honest numeric summary (brand origin, age and ownership; kit colours and atlas; sponsor counts and
+churn; winners' span; route shape families) render an explicit no-preview state with a reason.
+`team-budgets` now previews staff cost per FTE instead of turnover. Gate rule 29 validates the
+manifest against the registry, results files and built `/charts/` HTML, and fails if `/charts/`
+passes inline columns or uses a generic table measure.
+
+Build 9,953 pages; gate PASS, 0 warnings.
+
 ## rev 88 — 2026-12-18
 
 **The review findings are closed; the catalogue now counts what is actually held.**

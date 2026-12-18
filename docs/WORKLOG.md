@@ -1,5 +1,18 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-18 — thumbnail manifest
+
+- **One mapping owner.** `analysis/chart-thumbs.csv` maps each of the 87 chart slugs to a verified
+  statistic column or an explicit no-preview state with a reason. `/charts/` now calls
+  `<ChartThumb slug="..." />` with no inline column.
+- **No bogus previews.** 78 cards show a real statistic from their own `results.json`; nine charts
+  without an honest numeric summary (CH-003, CH-005, CH-012, CH-013, CH-014, CH-019, CH-020,
+  CH-025, CH-072) render a dashed no-preview thumbnail. CH-074 previews staff cost per FTE.
+- **Gate rule 29.** `qms-check` validates the manifest against `data/charts.csv` and
+  `analysis/*/results.json`, rejects generic columns and inline columns, and checks the built
+  `/charts/` thumbnail state, column and aria-label for all 87 cards.
+- **Records.** PLAN rev 46, STATUS, CHANGELOG rev 89, CR-041 and the audit checklist updated.
+
 ## Done 2026-12-18 — review closeout
 
 - **H4 moved to executable from data already held.** Sport DB 2.0 (`SRC-052`, `DS-029`) is held

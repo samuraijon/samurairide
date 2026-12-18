@@ -1,59 +1,139 @@
 ---
 import fs from 'node:fs';
+import { parseCsv } from '../lib/csv';
 
 // A small preview of the chart's own data: the range of one named statistic from
-// analysis/<slug>/results.json, with a tick at its median. The column is
-// required and checked against the results file, so a card cannot silently pick
-// an unrelated first numeric statistic.
+// analysis/<slug>/results.json, with a tick at its median. The slug -> statistic
+// mapping lives in analysis/chart-thumbs.csv. A chart whose results have no
+// honest numeric summary uses mode "none" and renders an explicit no-preview
+// state instead of a bogus range.
 interface Props {
   slug: string;
-  column: string;
 }
-const { slug, column } = Astro.props;
-if (!slug || !column) {
-  throw new Error('ChartThumb requires slug and column');
+const { slug } = Astro.props;
+if (!slug) {
+  throw new Error('ChartThumb requires slug');
 }
 
-const res = JSON.parse(fs.readFileSync(`analysis/${slug}/results.json`, 'utf8'));
-const stats = (res.statistics ?? {}) as Record<string, { min?: number; max?: number; median?: number }>;
-const stat = stats[column];
-const lo = stat?.min;
-const hi = stat?.max;
-const median = stat?.median;
-if (
-  typeof lo !== 'number' ||
-  typeof hi !== 'number' ||
-  typeof median !== 'number' ||
-  !Number.isFinite(lo) ||
-  !Number.isFinite(hi) ||
-  !Number.isFinite(median) ||
-  hi === lo
-) {
+const manifest = parseCsv(fs.readFileSync('analysis/chart-thumbs.csv', 'utf8'));
+const matches = manifest.filter((row) => row.slug === slug);
+if (matches.length !== 1) {
   throw new Error(
-    `ChartThumb ${slug}: column "${column}" is missing or has no numeric range in analysis/${slug}/results.json`,
+    `ChartThumb ${slug}: expected one row in analysis/chart-thumbs.csv, found ${matches.length}`,
   );
+}
+const entry = matches[0];
+const res = JSON.parse(fs.readFileSync(`analysis/${slug}/results.json`, 'utf8'));
+if (entry.chart !== res.chart) {
+  throw new Error(
+    `ChartThumb ${slug}: manifest chart ${entry.chart} differs from results.json ${res.chart}`,
+  );
+}
+
+const mode = entry.mode;
+const chartLabel = res.chart ?? '';
+let column = '';
+let label = '';
+let lo = 0;
+let hi = 0;
+let median = 0;
+
+if (mode === 'none') {
+  if (entry.column || !entry.reason?.trim()) {
+    throw new Error(`ChartThumb ${slug}: no-preview state needs an empty column and a reason`);
+  }
+} else if (mode === 'stat') {
+  column = entry.column;
+  if (!column || entry.reason?.trim()) {
+    throw new Error(`ChartThumb ${slug}: statistic state needs a column and no no-preview reason`);
+  }
+  const stats = (res.statistics ?? {}) as Record<
+    string,
+    { min?: number; max?: number; median?: number }
+  >;
+  const stat = stats[column];
+  const min = stat?.min;
+  const max = stat?.max;
+  const mid = stat?.median;
+  if (
+    typeof min !== 'number' ||
+    typeof max !== 'number' ||
+    typeof mid !== 'number' ||
+    !Number.isFinite(min) ||
+    !Number.isFinite(max) ||
+    !Number.isFinite(mid) ||
+    max === min
+  ) {
+    throw new Error(
+      `ChartThumb ${slug}: column "${column}" is missing or has no numeric range in analysis/${slug}/results.json`,
+    );
+  }
+  lo = min;
+  hi = max;
+  median = mid;
+  label = column.replace(/_/g, ' ');
+} else {
+  throw new Error(`ChartThumb ${slug}: manifest mode "${mode}" is not stat or none`);
 }
 
 const W = 132;
 const H = 34;
 const x = (v: number) => 6 + ((v - lo) / (hi - lo)) * (W - 12);
-const label = column.replace(/_/g, ' ');
-const chartLabel = res.chart ?? '';
 const fmt = (v: number) =>
   Number.isInteger(v)
     ? v.toLocaleString('en-GB')
     : v.toLocaleString('en-GB', { maximumFractionDigits: 2 });
 ---
 
-<svg
-  class="thumb"
-  data-thumb={chartLabel}
-  viewBox={`0 0 ${W} ${H}`}
-  role="img"
-  aria-label={`Range of ${label} in this chart, from ${fmt(lo)} to ${fmt(hi)}, median ${fmt(median)}`}
->
-  <line x1="6" x2={W - 6} y1={H - 12} y2={H - 12} stroke="var(--line)" stroke-width="1" />
-  <line x1={x(lo)} x2={x(hi)} y1={H - 12} y2={H - 12} stroke="var(--accent)" stroke-width="6" stroke-linecap="round" opacity="0.35" />
-  <line x1={x(median)} x2={x(median)} y1={H - 21} y2={H - 3} stroke="var(--accent)" stroke-width="2" />
-  <text x="6" y="10" fill="var(--muted)" font-size="8.5">{label} · range, median marked</text>
-</svg>
+{mode === 'none' ? (
+  <svg
+    class="thumb thumb-none"
+    data-thumb={chartLabel}
+    data-thumb-mode="none"
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-label={`No numeric preview for chart ${chartLabel}`}
+  >
+    <line
+      x1="6"
+      x2={W - 6}
+      y1={H - 12}
+      y2={H - 12}
+      stroke="var(--line)"
+      stroke-width="1"
+      stroke-dasharray="2 3"
+    />
+    <text x="6" y="10" fill="var(--muted)" font-size="8.5">no numeric preview</text>
+  </svg>
+) : (
+  <svg
+    class="thumb"
+    data-thumb={chartLabel}
+    data-thumb-mode="stat"
+    data-thumb-column={column}
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-label={`Range of ${label} in this chart, from ${fmt(lo)} to ${fmt(hi)}, median ${fmt(median)}`}
+  >
+    <line x1="6" x2={W - 6} y1={H - 12} y2={H - 12} stroke="var(--line)" stroke-width="1" />
+    <line
+      x1={x(lo)}
+      x2={x(hi)}
+      y1={H - 12}
+      y2={H - 12}
+      stroke="var(--accent)"
+      stroke-width="6"
+      stroke-linecap="round"
+      opacity="0.35"
+    />
+    <line
+      x1={x(median)}
+      x2={x(median)}
+      y1={H - 21}
+      y2={H - 3}
+      stroke="var(--accent)"
+      stroke-width="2"
+    />
+    <text x="6" y="10" fill="var(--muted)" font-size="8.5">{label} · range, median marked</text>
+  </svg>
+)}

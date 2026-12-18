@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 45 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
+> **QMS-DOC-001** · rev 46 · owner: Quality Owner · effective 2026-12-18 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -26,6 +26,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 46 | 2026-12-18 | Chart thumbnails move to one manifest (`analysis/chart-thumbs.csv`); 78 cards show a verified statistic and 9 use explicit no-preview states; gate rule 29 validates the manifest and built HTML | The review found legacy thumbnails showing unrelated table measures and inline mappings in `/charts/` | CR-041 |
 | 45 | 2026-12-18 | Review closeout: H4 moved to executable from held data (26 executed, 1 executable, 15 dispositions); catalogue summary and counts generated; ChartThumb requires a verified column on every card; shared CSV/quantile helper; stale counts removed; H2/H3 held-data wording corrected; branch counts derived; legacy card statistics remapped | The review found stale held-data text and hand-typed counts; the site and catalogue now derive them from the files | CR-038, CR-039, CR-040 |
 | 44 | 2026-12-18 | B4 DNF hazard built as CH-086 (DT-110, UCI Competition API 2024–2026); grand-tour stage length built as CH-087 (DT-111, cyclingdata); stale copy fixed; catalogue 26 executed and 16 dispositions; 85 → 87 charts | The owner asked to finish the site: the chart the site named as unbuilt was built from the acquired API and the stage facts were charted | CR-037 |
 | 43 | 2026-12-18 | Owner decisions applied: cyclingdata re-acquired (MIT, published stage facts; SRC-053, DS-030, DT-108); UCI road results 2024–2026 acquired from the official Competition API (SRC-054, DS-031, DT-109); raw-data mirror not GitHub; LIM-017 re-scoped to pre-2010 placements | The owner approved the UCI per-event parser project, asked to take cyclingdata again as published facts, and declined GitHub as the mirror destination | CR-036 |
