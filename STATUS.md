@@ -152,7 +152,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 
 | Row | State | Evidence |
 |---|---|---|
-| GR-002 kit image crawl | closed | `kit-images.csv` 600 images, `kit-palettes.csv` 4,793 rows, `kit-crawl-log.csv` 600 decisions; DT-005/DT-098 registered and hashes refreshed |
+| GR-002 kit image crawl | closed | `kit-images.csv` 720 images, `kit-palettes.csv` 5,753 rows, `kit-crawl-log.csv` 720 decisions; DT-005/DT-098 registered and hashes refreshed |
 | GR-012 crawl automation | closed, fully automated | run [`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) green; it committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to `handbook/main` with 21 new images, 168 palette rows and 21 new decisions; the workflow skips a no-op and retries a rejected push; gate R27 |
 | GR-013 restoration R0–R5 | R0–R3 done; R4 and R5 blocked | R3 five of five families; R4 blocked on lost data and owner choice; R5: `AUD-011` 106 template witnesses, 0 DOM violations; human checks LIM-011 and release record LIM-018/PG-002 blocked; exact inputs in PLAN §31 |
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |

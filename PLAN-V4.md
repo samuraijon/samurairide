@@ -732,8 +732,8 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Kit Index tables held | **22** | the two manifests |
 | Kit Index rows held | **860** | the two manifests |
 | Measured jersey palettes (one hex each) | **103** | `data/derived/kit-colours.csv` |
-| Kit images archived and measured | **600** | `data/derived/kit-images.csv` |
-| Palette measurements (8 per image) | **4,793** | `data/derived/kit-palettes.csv` |
+| Kit images archived and measured | **720** | `data/derived/kit-images.csv` |
+| Palette measurements (8 per image) | **5,753** | `data/derived/kit-palettes.csv` |
 | Charts published | **88** | `data/charts.csv` |
 | Sources registered | **55** | `data/register.csv` |
 | Statutory filings registered | **2** | `data/register.csv` |
@@ -742,7 +742,7 @@ Every figure below is computed by `scripts/project_figures.py` and compared agai
 | Road race-years 2010–2020 (UCI deposit) | **9,749** | `data/derived/uci-road-race-years.csv` |
 | Ranked road placements 2010–2020 | **3,335,389** | `data/derived/uci-road-coverage.csv` |
 | …years those placements cover | **11** | `data/derived/uci-road-coverage.csv` |
-<!-- FIGURES:JSON {"charts": 88, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 600, "kit_palette_rows": 4793, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 55, "tour_editions": 98} -->
+<!-- FIGURES:JSON {"charts": 88, "corpus_editions": 8094, "corpus_with_results": 6378, "deposit_gpx": 8092, "deposit_members": 8093, "filings": 2, "kit_colour_rows": 103, "kit_images": 720, "kit_palette_rows": 5753, "kit_rows": 860, "kit_tables": 22, "road_placement_years": 11, "road_placements": 3335389, "road_race_years": 9749, "sources": 55, "tour_editions": 98} -->
 <!-- FIGURES:END -->
 
 Read plainly: the corpus is real and large, the kit index is small but structured, the colour measurements are thin, and **execution is 88 charts, and every one of the 42 catalogued studies is charted (27) or carries a written disposition (15)**. The plan has been describing intent; this table describes assets.
@@ -783,7 +783,7 @@ Every gap carries a closure test, so "closed" is a fact rather than an opinion. 
 | ID | Gap | Closure test | State |
 |---|---|---|---|
 | **GR-001** | No git remote. `PR-007` requires a push; nothing can be pushed. | `git push` succeeds and the published branch matches `HEAD`. | **closed 2026-12-08** — `origin` = `github.com/samuraijon/samurairide`; the fresh-clone test that closed this ran at `main` = `c9fdcd2`, and the handbook now publishes to `handbook/main` = `e04d4aa` = `HEAD` (`main` carries another build); the previous `main` is kept as `archive/trip-briefs` |
-| **GR-002** | Kit image archive held **6** measured images against 298 brands. | ≥100 images decoded and measured. | **closed 2026-12-12** — **600** images and **4,793** palette rows (up to 8 each; one monochrome image honestly has one) in `DT-005`; the crawl uses permitted Wikimedia thumbnail sizes and four workers. The 2026-12-19 audit restored 156 missing raw files, retried 177 skipped/refused candidates and added 120 unseen candidates, all kept. The raw files stay gitignored; the manifest carries each `sha1`, size, licence and source title |
+| **GR-002** | Kit image archive held **6** measured images against 298 brands. | ≥100 images decoded and measured. | **closed 2026-12-12** — **720** images and **5,753** palette rows (up to 8 each; one monochrome image honestly has one) in `DT-005`; the crawl uses permitted Wikimedia thumbnail sizes and four workers. The 2026-12-19 audit restored 156 missing raw files, retried 177 skipped/refused candidates and added 120 unseen candidates, all kept. The raw files stay gitignored; the manifest carries each `sha1`, size, licence and source title |
 | **GR-003** | **8 of 44** teams have no supplier recorded (Burgos, Kern Pharma, Euskaltel, MBH Bank, Modern Adventure, Polti, Toscana Nippo, Unibet). | Each is either sourced or marked `no supplier found` with a date. | **closed 2026-12-07** — 8 teams carry `supplier_status = no supplier found` with a date |
 | **GR-004** | No chart exists from any Kit Index table. | ≥2 charts registered with formula, source, n, caveat. | **closed 2026-12-07** — CH-004, CH-005 |
 | **GR-005** | 23 of 70 deals are right-censored and no survival analysis exists. | Kaplan–Meier published with censoring stated. | **closed 2026-12-07** — Kaplan–Meier, 102 deals, 37 censored, median 3 years |
