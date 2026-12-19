@@ -30,6 +30,7 @@ PAL = ROOT / "data/derived/kit-palettes.csv"
 LOG = ROOT / "data/derived/kit-crawl-log.csv"
 REGISTER = ROOT / "data/register.csv"
 META = ROOT / "data/derived/kit-crawl-log.meta.json"
+BRANCHES = ROOT / "src/lib/branches.ts"
 
 
 def count(path: Path) -> int:
@@ -113,8 +114,9 @@ def main() -> int:
             "`.github/workflows/kit-crawl.yml` runs it monthly, on dispatch and when the crawler changes. "
             "A run that changes a manifest refreshes the register, meta and plan figures, then commits "
             "the CSVs and records directly to `handbook/main`; a run with no real diff creates no commit. "
-            "Run [48990607899](https://github.com/samuraijon/samurairide/actions/runs/48990607899) "
-            "completed green and produced commit `896982286cd2ececd28b5ef823d026bbd8100068`.",
+            "Run [48994591641](https://github.com/samuraijon/samurairide/actions/runs/48994591641) "
+            "completed green and produced commit `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` "
+            "(21 new images, 168 palette rows, 21 decisions).",
             "workflow paragraph")
 
     rewrite(ROOT / "docs/data/kit-colours.md", r"holds \d+ images",
@@ -128,6 +130,15 @@ def main() -> int:
             "a dispatch run commits any real change directly to `handbook/main`",
             "source workflow wording")
 
+    rewrite(BRANCHES,
+            r"note: '\d+ archived images with [\d,]+ palette measurements",
+            f"note: '{images} archived images with {palettes:,} palette measurements",
+            "branch DT-005 count")
+    rewrite(BRANCHES,
+            r"'The image archive holds \d+ measured images against",
+            f"'The image archive holds {images} measured images against",
+            "branch gap count")
+
     rewrite(ROOT / "STATUS.md",
             r"^\| GR-002 kit image crawl \| closed \|.*$",
             f"| GR-002 kit image crawl | closed | `kit-images.csv` {images} images, "
@@ -137,10 +148,10 @@ def main() -> int:
     rewrite(ROOT / "STATUS.md",
             r"^\| GR-012 crawl automation \| closed, fully automated \|.*$",
             "| GR-012 crawl automation | closed, fully automated | run "
-            "[`48990607899`](https://github.com/samuraijon/samurairide/actions/runs/48990607899) "
-            "green; it committed `896982286cd2ececd28b5ef823d026bbd8100068` directly to "
-            "`handbook/main` with 70 new images and 120 new decisions; the workflow skips a no-op "
-            "and retries a rejected push; gate R27 |",
+            "[`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) "
+            "green; it committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to "
+            "`handbook/main` with 21 new images, 168 palette rows and 21 new decisions; the "
+            "workflow skips a no-op and retries a rejected push; gate R27 |",
             "GR-012 row")
     rewrite(ROOT / "PLAN-V4.md", r"\*\*\d+\*\* images and \*\*[\d,]+\*\* palette rows",
             f"**{images}** images and **{palettes:,}** palette rows", "GR-002 counts")

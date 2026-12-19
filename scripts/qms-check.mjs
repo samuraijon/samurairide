@@ -1034,8 +1034,16 @@ if (existsSync(join(ROOT, 'dist'))) {
   const keptTitles = new Set(log.filter((r) => r.decision === 'kept').map((r) => r.commons_title));
   const unlogged = images.filter((r) => !keptTitles.has(r.commons_title));
   if (unlogged.length) fail('R27', `${unlogged.length} held image(s) have no kept row in the crawl log`);
+  const branchesText = exists('src/lib/branches.ts') ? read('src/lib/branches.ts') : '';
+  const paletteText = String(palettes.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  if (!branchesText.includes(`${images.length} archived images with ${paletteText} palette measurements`)) {
+    fail('R27', `src/lib/branches.ts DT-005 note is stale (expected ${images.length} images and ${paletteText} palettes)`);
+  }
+  if (!branchesText.includes(`holds ${images.length} measured images against`)) {
+    fail('R27', `src/lib/branches.ts gap note is stale (expected ${images.length} measured images)`);
+  }
   if (!exists('.github/workflows/kit-crawl.yml')) fail('R27', 'no scheduled kit-crawl workflow');
-  note(`R27 ${images.length} images, ${palettes.length} palette rows, ${log.length} crawl decisions, workflow present`);
+  note(`R27 ${images.length} images, ${palettes.length} palette rows, ${log.length} crawl decisions, branch counts and workflow present`);
 }
 
 // ---------------------------------------------------------------------------

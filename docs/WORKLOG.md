@@ -1,5 +1,36 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-19 — audit and repair public Commons kit archive
+
+- **What the audit found.** The private Wikipedia kit corpus was complete (only the recorded 404 and
+  commented-out value; no missed active values). The public archive had 156 of 303 raw files missing
+  (75 SVG, 75 JPEG, 6 PNG; 20,205,382 bytes), 167 distinct skipped candidates (100 metadata-batch
+  misses and 67 failed downloads), 10 wrongly refused `No restrictions` files, 17 duplicate log rows
+  (497 rows / 480 distinct titles), and a collector that sliced its first `limit * 4` candidates
+  before filtering known titles, stalling the crawl at 480 candidates. Direct unscaled originals
+  also hit Wikimedia's new standard-thumbnail HTTP 429 rule.
+- **Repairs and downloads.** `scripts/kit_fast_crawl.py --repair-missing` restored all 156 missing
+  raw files: 146 byte-identical and 10 re-rendered at permitted standard sizes (7 small originals
+  and 3 changed API renders), with manifest, palette and log paths updated. Retrying the 167
+  skipped candidates kept all 167; accepting `No restrictions` / `No known copyright restrictions`
+  and retrying the 10 refusals kept all 10; the fixed collector selected 120 unseen candidates,
+  all kept. The log is deduplicated to 600 rows (all kept); `DT-005` has 600 images, 4,793 palette
+  rows and 600 decisions; every raw file exists, all SHA-1 path stems and dimensions match, and
+  palette coverage is complete. The 1,689-title collected pool leaves 1,089 unseen candidates for
+  later scheduled runs.
+- **Code and records.** The crawler now repairs missing raw files, retries skipped/refused rows,
+  deduplicates the log, paginates categories and searches 0/200/400 without pre-slicing, uses
+  25-title metadata batches with single-title fallback, and builds only permitted standard
+  thumbnail URLs. `scripts/kit_manifest_records.py` restores the verified automation run evidence;
+  register hashes, meta, `kit-archive.md`, `kit-colours.md`, `jersey-colour-sources.md`, PLAN
+  figures, PLAN rev 58, GR-002/GR-012, STATUS latest rev 101, CHANGELOG rev 101, CR-055 (52 CR)
+  and this log are updated. `src/lib/branches.ts` carries the 600-image / 4,793-palette counts,
+  is refreshed by `scripts/kit_manifest_records.py` and added to the workflow commit list, and
+  R27 fails if the branch page counts drift from `DT-005`.
+- **Checks.** Build passes (9,954 pages); `qms-check` PASS 0 warnings; figures/branch-table check
+  passes; 600 raw files present with 0 missing and 0 orphan; 600 images / 600 kept decisions /
+  4,793 palettes consistent.
+
 ## Done 2026-12-19 — complete private Wikipedia kit image corpus and image-kind analysis
 
 - **Full coverage.** `scripts/wiki_kit_crawl.py --seasons --teams --fresh` crawled 1,121

@@ -140,7 +140,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Trust pages | done: imprint, disclaimer, privacy, terms, corrections, accessibility, advertising |
 | IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps; 18 stated limitations are now recorded; gate R28 |
 | Methods page to §25 | done (`/method/`) |
-| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 100) |
+| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 101) |
 
 ## Decisions recorded
 
@@ -152,8 +152,8 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 
 | Row | State | Evidence |
 |---|---|---|
-| GR-002 kit image crawl | closed | `kit-images.csv` 303 images, `kit-palettes.csv` 2,417 rows, `kit-crawl-log.csv` 497 decisions; DT-005/DT-098 registered and hashes refreshed |
-| GR-012 crawl automation | closed, fully automated | run [`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) green; it committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to `handbook/main` with 21 new images and 21 new decisions; the workflow refreshes records before committing, skips a no-op and retries a rejected push; gate R27 |
+| GR-002 kit image crawl | closed | `kit-images.csv` 600 images, `kit-palettes.csv` 4,793 rows, `kit-crawl-log.csv` 600 decisions; DT-005/DT-098 registered and hashes refreshed |
+| GR-012 crawl automation | closed, fully automated | run [`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) green; it committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to `handbook/main` with 21 new images, 168 palette rows and 21 new decisions; the workflow skips a no-op and retries a rejected push; gate R27 |
 | GR-013 restoration R0–R5 | R0–R3 done; R4 and R5 blocked | R3 five of five families; R4 blocked on lost data and owner choice; R5: `AUD-011` 106 template witnesses, 0 DOM violations; human checks LIM-011 and release record LIM-018/PG-002 blocked; exact inputs in PLAN §31 |
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |
 | GR-020 390 px reflow | closed | key-number fallback at ≤720 px; 390 px measurements in `verification/reflow-390.txt`; gate R26 on every chart page |

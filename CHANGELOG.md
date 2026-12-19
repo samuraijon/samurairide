@@ -1,3 +1,11 @@
+## rev 101 — 2026-12-19
+
+**Public Commons kit archive audited and repaired: 156 missing raw files restored, 167 skipped and 10 refused candidates recovered, 120 unseen candidates added; archive grows from 303 to 600 images.**
+
+The owner-requested audit found 156 of 303 raw files absent from the gitignored store, 167 distinct skipped candidates (100 metadata-lookup misses and 67 failed downloads), 10 free `No restrictions` files refused by the licence gate, 17 duplicate decision-log rows (497 rows / 480 distinct candidates), and a collector that sliced the first `limit * 4` candidates before filtering known titles, so later runs could not reach unseen candidates. `scripts/kit_fast_crawl.py --repair-missing` restored all 156 files: 146 byte-identical restores and 10 re-rendered under Wikimedia's permitted standard thumbnail steps (7 small originals and 3 API renders whose bytes changed), with manifest, palette and log paths updated. Retrying all 167 skipped candidates kept all 167; adding `No restrictions` / `No known copyright restrictions` to the free-licence gate and retrying the 10 refusals kept all 10; the fixed collector selected 120 unseen candidates, all kept. The log is now one row per candidate (600 kept, 0 skipped, 0 refused); `DT-005` has 600 images and 4,793 palette rows; every raw path exists, every file's SHA-1 stem matches, and palette coverage is complete. PLAN rev 58, GR-002/GR-012, CR-055 (52 CR), STATUS, WORKLOG and the kit archive notes record the pass; `src/lib/branches.ts` now carries the same counts, is refreshed by `scripts/kit_manifest_records.py`, and is checked by R27. The collected candidate pool has 1,689 titles, with 1,089 unseen candidates left for later scheduled runs.
+
+Changelog checks: build passes (9,954 pages); gate PASS 0 warnings; figures/branch-table check passes; 600 raw files present with 0 missing and 0 orphan; 600 images / 600 kept decisions / 4,793 palettes consistent; no private paths or fair-use images in the public archive.
+
 ## rev 100 — 2026-12-19
 
 **Private kit image corpus completed: team-article `kit_image` photos added, `image_kind` classified, failures and skips logged.**

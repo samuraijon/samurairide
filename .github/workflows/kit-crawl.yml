@@ -51,7 +51,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          files="data/derived/kit-images.csv data/derived/kit-palettes.csv data/derived/kit-crawl-log.csv data/register.csv data/derived/kit-crawl-log.meta.json data/derived/project-figures.json PLAN-V4.md STATUS.md docs/data/kit-archive.md docs/data/kit-colours.md docs/data/jersey-colour-sources.md"
+          files="data/derived/kit-images.csv data/derived/kit-palettes.csv data/derived/kit-crawl-log.csv data/register.csv data/derived/kit-crawl-log.meta.json data/derived/project-figures.json PLAN-V4.md STATUS.md docs/data/kit-archive.md docs/data/kit-colours.md docs/data/jersey-colour-sources.md src/lib/branches.ts"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $files

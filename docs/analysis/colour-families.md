@@ -47,5 +47,5 @@ than in the page.
 ## What it still cannot say
 
 Which team a colour belongs to without opening a square's title; secondary and trim colours, which need
-the archived jersey images (`DT-005`, 6 files) rather than the dominant-colour record; and anything about
+the archived jersey images (`DT-005`, 600 images) rather than the dominant-colour record; and anything about
 the full peloton, because the record holds 7–15 teams a season against roughly 20 WorldTeams.
