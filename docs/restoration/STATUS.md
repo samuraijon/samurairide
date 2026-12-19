@@ -48,7 +48,9 @@ pre-2010 is closed by record (LIM-017, GR-015). The workspace is 32 GB total wit
 timeseries table (92 files) is an accepted limit for release 1 (LIM-016): it is out of scope
 because it does not fit the 32 GB workspace (22 GB free on 2026-12-18), release charts use the
 GoldenCheetah files already held, and no release step depends on the remaining 92 files. LIM-010
-remains the raw-data mirror limit for held raw data only.
+remains the raw-data mirror limit for held raw data only. The local mirror set is ready: four
+extract-verified archives (6.26 GB), the manifest, the rclone/S3 mirror script and the env template
+are in place; only the owner's private non-GitHub bucket and project secrets remain.
 
 R0–R3 are done. R4 is blocked on lost data: the owner must decide to close R4 without the lost
 layer or supply licensed per-event route files; no engineering work can proceed from held data.

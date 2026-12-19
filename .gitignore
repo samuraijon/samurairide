@@ -11,5 +11,10 @@ verification/*.png
 tmp/
 backups/
 
+# Local secret files never belong in git
+.env
+.env.*
+*.env
+
 # Screenshots and scratch renders never belong in git
 /*.png

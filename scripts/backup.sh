@@ -10,7 +10,8 @@
 # Bundles go to backups/ (gitignored) and are named by the minute. The newest 10
 # are kept; older ones are removed, because a bundle is about 55 MB. The raw
 # deposits are gitignored and live in one place, so --raw writes a tarball; the
-# newest 2 are kept.
+# newest 2 are kept. The off-worktree mirror uses scripts/build_raw_mirror.py and
+# scripts/mirror_raw.py; see docs/mirror.md.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

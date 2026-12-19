@@ -1,3 +1,11 @@
+## rev 98 — 2026-12-19
+
+**LIM-010 raw-data mirror prepared: archives, manifest, rclone/S3 script and template ready; only bucket credentials remain.**
+
+The held raw set in `data/raw/` (7.6 GB on disk, 83,624 files, 7,933,383,619 content bytes) is packed into four compressed archives in `backups/mirror/` (gitignored): `raw-goldencheetah-activities.tar.zst`, `raw-goldencheetah-raw-json.tar.zst`, `raw-bikebook.tar.zst` and `raw-other.tar.zst`. The archives total 6,262,364,205 bytes (6.26 GB), inside the 10 GB Backblaze B2 free tier. `data/derived/raw-mirror-manifest.json` records every archive size, SHA-256, file count and tree hash; `scripts/build_raw_mirror.py` extract-verified all 83,624 files against `data/raw/` with tree SHA-256 `9898dc6e991bb39d1c56be6181b2e34206768b2cef6bf1ffe133834b01e44f92`. `scripts/mirror_raw.py` checks, dry-runs, local-tests and uploads through rclone S3 env vars; when rclone is absent it bootstraps pinned rclone v1.76.1 into `.cache/tools/rclone` with SHA-256 verification, derives the Backblaze B2 region from the endpoint, preflights bucket access, and verifies names, sizes and checksums after upload. `scripts/raw_mirror_common.py` owns manifest validation, `.gitignore` excludes local `.env`/`*.env` files, and `mirror.env.example` defaults to Backblaze B2 with placeholders only. `docs/mirror.md` documents restore and owner steps. `LIM-010`, PLAN §31/§22, `STATUS.md`, closure docs and R30 now record that only the owner's private non-GitHub bucket and project secrets (`MIRROR_ENDPOINT`, `MIRROR_BUCKET`, `MIRROR_KEY_ID`, `MIRROR_SECRET`) remain; the mirror is not uploaded yet. CR-052 records the pass (49 CR); PLAN rev 55.
+
+Changelog checks: build passes (9,954 pages); gate PASS 0 warnings; figures/branch-table check passes; archives extract to the original `data/raw/` file set; mirror `--check`, `--dry-run`, rclone local copy/verify and automatic pinned rclone bootstrap local test pass.
+
 ## rev 97 — 2026-12-19
 
 **LIM-016 accepted: the GoldenCheetah timeseries table is out of scope for release 1.**

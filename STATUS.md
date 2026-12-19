@@ -84,7 +84,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Item | Reason | What the owner must decide |
 |---|---|---|
 | GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; does not fit the 32 GB workspace (22 GB free on 2026-12-18); accepted out-of-scope limit for release 1 (LIM-016); release charts use held GoldenCheetah files and no release step depends on the remaining 92 files | Accepted; no action for release 1. Reopen only if a larger workspace, or an expanded LIM-010 mirror scope, with at least 47 GB free plus headroom is supplied (PLAN §31) |
-| Raw-data mirror off this worktree | Raw data is 7.6 GB in 83,624 files (2026-12-18); needs a destination and access (LIM-010); the owner declined GitHub as the destination on 2026-12-18. The mirror covers held raw data only. The accepted LIM-016 table (92 files, 46.95 GB) is not held; no release step depends on it | See PLAN §31 (LIM-010) |
+| Raw-data mirror off this worktree | Raw data is 7.6 GB in 83,624 files (2026-12-18); the local mirror set is ready in `backups/mirror/` (4 extract-verified archives, 6.26 GB; manifest `data/derived/raw-mirror-manifest.json`); `scripts/mirror_raw.py` and `mirror.env.example` upload and verify through rclone/S3; only a private non-GitHub bucket and project secrets remain (LIM-010); the owner declined GitHub as the destination on 2026-12-18. The mirror covers held raw data only. The accepted LIM-016 table (92 files, 46.95 GB) is not held; no release step depends on it | Create a private Backblaze B2 bucket (default) or another S3-compatible bucket, add `MIRROR_ENDPOINT`, `MIRROR_BUCKET`, `MIRROR_KEY_ID` and `MIRROR_SECRET` as project secrets, then follow `docs/mirror.md`; see PLAN §31 (LIM-010) |
 | Road placements before 2010 | No open bulk source; ProCyclingStats is the only complete route (LIM-017; GR-015 decision recorded 2026-12-08) | See PLAN §31 (LIM-017) |
 
 ## Phase 2 — variable audit
@@ -140,7 +140,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Trust pages | done: imprint, disclaimer, privacy, terms, corrections, accessibility, advertising |
 | IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps; 18 stated limitations are now recorded; gate R28 |
 | Methods page to §25 | done (`/method/`) |
-| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 97) |
+| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 98) |
 
 ## Decisions recorded
 
@@ -191,7 +191,7 @@ LR-006/I3 and LR-008 point to PLAN §31.
 - **MAJ-2**: closed by decision. Every sub-100 chart carries a written small-sample note; no data was padded and no chart was withheld.
 - **MAJ-4**: closed for the 74 chart pages audited. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order. CH-075 to CH-088 use the same template and are checked by R24, R25 and R26.
 - **MAJ-5**: closed in code. The gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings (LIM-014).
-- **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. Data acquisition is closed (2026-12-18): the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, cyclingdata is held as published stage facts, and UCI road results 2024–2026 are held from the official Competition API. The 46.95 GB timeseries table is an accepted out-of-scope limit for release 1 (LIM-016); pre-2010 placements are LIM-017. The off-GitHub mirror is deferred to the owner (LIM-010) and covers held raw data only; the custom domain is LIM-007.
+- **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. Data acquisition is closed (2026-12-18): the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, cyclingdata is held as published stage facts, and UCI road results 2024–2026 are held from the official Competition API. The 46.95 GB timeseries table is an accepted out-of-scope limit for release 1 (LIM-016); pre-2010 placements are LIM-017. The off-GitHub mirror set is prepared (4 extract-verified archives, manifest, rclone/S3 script and template) and awaits only owner bucket credentials (LIM-010); it covers held raw data only; the custom domain is LIM-007.
 
 Every remaining limitation, blocked scope decision, deferred item and release-record row is in
 PLAN §31. The structured limit register is

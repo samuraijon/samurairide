@@ -99,7 +99,7 @@ workspace (32 GB total; 22 GB free on 2026-12-18 at closure). No candidate is le
 | Item | Reason | What the owner must decide |
 |---|---|---|
 | GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; does not fit the 32 GB workspace (22 GB free on 2026-12-18); accepted out-of-scope limit for release 1 (`LIM-016`); release charts use held GoldenCheetah files and no release step depends on the remaining 92 files | Accepted; no action for release 1. Reopen only if a larger workspace, or an expanded LIM-010 mirror scope, with at least 47 GB free plus headroom is supplied (PLAN §31, `LIM-016`) |
-| Raw-data mirror off this worktree | Needs a destination and access (`LIM-010`); the owner declined GitHub as the destination on 2026-12-18; covers held raw data only, not the accepted unheld `LIM-016` table | See PLAN §31 (`LIM-010`) |
+| Raw-data mirror off this worktree | Local mirror set ready (`backups/mirror/`: 4 archives, 6.26 GB; manifest `data/derived/raw-mirror-manifest.json`; `scripts/mirror_raw.py`; template `mirror.env.example`); only a private non-GitHub bucket and project secrets remain (`LIM-010`); the owner declined GitHub as the destination on 2026-12-18; covers held raw data only, not the accepted unheld `LIM-016` table | Create bucket and add secrets; see `docs/mirror.md` and PLAN §31 (`LIM-010`) |
 | Road placements before 2010 | Out of scope for release 1 (owner decision 2026-12-08, `GR-015`; no open bulk source; `LIM-017`) | No action now; reopen only on the inputs in PLAN §31 (`LIM-017`) |
 
 ## What changed in the repo

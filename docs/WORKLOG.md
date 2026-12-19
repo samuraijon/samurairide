@@ -1,5 +1,36 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-19 — prepare LIM-010 raw mirror archives and upload script
+
+- **Ready without cloud credentials.** Four compressed archives in `backups/mirror/` pack the held
+  raw set (83,624 files, 7.6 GB on disk) and total 6,262,364,205 bytes (6.26 GB), inside the 10 GB
+  Backblaze B2 free tier. `data/derived/raw-mirror-manifest.json` records each archive size,
+  SHA-256, file count and tree hash; the source tree hash is
+  `9898dc6e991bb39d1c56be6181b2e34206768b2cef6bf1ffe133834b01e44f92`.
+- **Build and mirror tools.** `scripts/build_raw_mirror.py` builds sorted tar+zstd archives and
+  extract-verifies every path, size and SHA-256 against `data/raw/`. `scripts/mirror_raw.py`
+  checks local archives, prints a dry-run plan, copies to a local test directory, or uploads via
+  rclone S3 env vars and verifies names, sizes and checksums after upload. If rclone is absent,
+  `--upload` and `--local-dir` bootstrap pinned rclone v1.76.1 into `.cache/tools/rclone` with
+  SHA-256 verification; the script also derives the Backblaze B2 region from the endpoint and
+  runs an `rclone lsf` bucket preflight before copying. `scripts/raw_mirror_common.py` owns the
+  shared manifest validation, `.gitignore` excludes local `.env`/`*.env` files, and
+  `mirror.env.example` defaults to Backblaze B2 with placeholders only. `docs/mirror.md`
+  documents restore and the four project secrets. No archive was uploaded and no credential was
+  committed.
+- **LIM-010 state.** PLAN §31/§22, `limitations.csv`, `STATUS.md`, the restoration board, loss
+  register, candidates and records index now record the local mirror set as ready and state that
+  only the owner's private non-GitHub bucket and project secrets (`MIRROR_ENDPOINT`,
+  `MIRROR_BUCKET`, `MIRROR_KEY_ID`, `MIRROR_SECRET`) remain. The mirror covers held raw data only
+  and excludes the accepted unheld LIM-016 table. CR-052 added (49 CR); PLAN rev 55 and CHANGELOG
+  rev 98.
+- **Checks.** Archives extract to the original 83,624-file `data/raw` set; manifest sizes and
+  SHA-256 match; `--check`, `--dry-run`, a full rclone local copy-and-verify test and an
+  automatic pinned rclone bootstrap local test pass; R30 validates the manifest, shared helper,
+  scripts, env template, docs facts and LIM-010 wording; tamper tests on LIM-010 readiness,
+  manifest, docs, template, bootstrap pin and gitignore fail R30; build 9,954 pages, gate PASS
+  0 warnings, figures check passes.
+
 ## Done 2026-12-19 — accept LIM-016 GoldenCheetah limit; record MR-001 decision
 
 - **Accepted limit.** The owner adopted option 1: the 92-file, 46,950,388,626-byte (46.95 GB)

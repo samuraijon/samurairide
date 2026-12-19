@@ -1333,6 +1333,11 @@ if (existsSync(join(ROOT, 'dist'))) {
     'docs/data/candidates.md',
     'docs/data/phase1-ingest.md',
     'docs/WORKLOG.md',
+    'docs/mirror.md',
+    'data/derived/raw-mirror-manifest.json',
+    'scripts/build_raw_mirror.py',
+    'scripts/mirror_raw.py',
+    'mirror.env.example',
     'src/pages/about-the-data.astro',
     'src/lib/branches.ts',
     'src/pages/charts/index.astro',
@@ -1521,6 +1526,9 @@ if (existsSync(join(ROOT, 'dist'))) {
       if (!/\bLIM-016\b[^.]*\baccept(?:ed|ance)?\b|\baccept(?:ed|ance)?\b[^.]*\bLIM-016\b/i.test(verifiedLine) || !lim016GbRe || !lim016GbRe.test(verifiedLine) || !lim016WsTotalRe || !lim016WsTotalRe.test(verifiedLine)) {
         fail('R30', `PLAN §31 verified line does not record LIM-016 acceptance and its ${lim016Gb || '?'} GB workspace reason`);
       }
+      if (!/\bLIM-010\b[^;.]*\bonly\b[^;.]*\b(?:bucket|secret)/i.test(verifiedLine)) {
+        fail('R30', 'PLAN §31 verified line does not record that only the LIM-010 owner bucket and project secrets remain');
+      }
       if (/0 management-review rows|header-only/i.test(verifiedLine)) {
         fail('R30', 'PLAN §31 verified line still says there are no management-review rows');
       }
@@ -1613,6 +1621,137 @@ if (existsSync(join(ROOT, 'dist'))) {
         if (!/\bLIM-016\b/.test(text) || !/\baccept(?:ed|ance)?\b/i.test(text) || !/\bnot held\b/i.test(text) || !/held raw data only/i.test(text)) {
           fail('R30', `LIM-010 in ${where} does not align with the accepted LIM-016 limit and held-raw mirror scope`);
         }
+      }
+    }
+    // LIM-010 raw mirror readiness: local archives and upload tooling are ready;
+    // only the owner bucket and project secrets remain. Archive bytes stay
+    // gitignored, so R30 validates the committed manifest and code, not backups/.
+    const mirrorManifestText = read('data/derived/raw-mirror-manifest.json');
+    let mirrorManifest = null;
+    try {
+      mirrorManifest = JSON.parse(mirrorManifestText);
+    } catch {
+      fail('R30', 'data/derived/raw-mirror-manifest.json is not valid JSON');
+    }
+    let mirrorArchiveCount = 0;
+    let mirrorArchiveBytes = '';
+    const mirrorEnvNames = ['MIRROR_ENDPOINT', 'MIRROR_BUCKET', 'MIRROR_KEY_ID', 'MIRROR_SECRET'];
+    if (mirrorManifest) {
+      if (mirrorManifest.schema !== 'raw-mirror-manifest-v1') fail('R30', 'raw mirror manifest schema is not raw-mirror-manifest-v1');
+      const archives = Array.isArray(mirrorManifest.archives) ? mirrorManifest.archives : [];
+      mirrorArchiveCount = archives.length;
+      if (archives.length < 1 || archives.length > 6) fail('R30', 'raw mirror manifest must list 1 to 6 compressed archives');
+      const names = new Set();
+      for (const entry of archives) {
+        if (typeof entry.name !== 'string' || !entry.name.endsWith('.tar.zst') || entry.name.includes('/') || names.has(entry.name)) {
+          fail('R30', `raw mirror manifest has an invalid archive name: ${entry.name}`);
+        }
+        names.add(entry.name);
+        if (!Number.isInteger(entry.size_bytes) || entry.size_bytes <= 0 || !Number.isInteger(entry.file_count) || entry.file_count <= 0 || !Number.isInteger(entry.uncompressed_bytes) || entry.uncompressed_bytes <= 0) {
+          fail('R30', `raw mirror archive ${entry.name} has invalid size or count fields`);
+        }
+        if (!/^[0-9a-f]{64}$/.test(entry.sha256 || '') || !/^[0-9a-f]{64}$/.test(entry.tree_sha256 || '')) {
+          fail('R30', `raw mirror archive ${entry.name} is missing a sha256 or tree_sha256`);
+        }
+        if (!Array.isArray(entry.roots) || !entry.roots.length) fail('R30', `raw mirror archive ${entry.name} has no content roots`);
+      }
+      const sumBytes = archives.reduce((n, a) => n + (a.size_bytes || 0), 0);
+      const sumFiles = archives.reduce((n, a) => n + (a.file_count || 0), 0);
+      const sumRawBytes = archives.reduce((n, a) => n + (a.uncompressed_bytes || 0), 0);
+      if (mirrorManifest.archive_count !== archives.length || mirrorManifest.archive_bytes !== sumBytes) {
+        fail('R30', 'raw mirror manifest archive count/bytes do not match its archives');
+      }
+      if (mirrorManifest.source_file_count !== sumFiles || mirrorManifest.source_bytes !== sumRawBytes) {
+        fail('R30', 'raw mirror manifest source file count/bytes do not match its archives');
+      }
+      if (!/^[0-9a-f]{64}$/.test(mirrorManifest.tree_sha256 || '')) fail('R30', 'raw mirror manifest has no tree_sha256');
+      if (!/raw data/i.test(mirrorManifest.scope || '') || !/LIM-016/.test(mirrorManifest.scope || '')) {
+        fail('R30', 'raw mirror manifest does not scope the set to held raw data only and exclude LIM-016');
+      }
+      if (sumBytes > 10_000_000_000) fail('R30', 'raw mirror archives do not fit the 10 GB Backblaze B2 free tier');
+      mirrorArchiveBytes = sumBytes.toLocaleString('en-US');
+      const rawFact = lim010Plan && lim010Plan.disposition.match(/raw data \(([\d.]+) GB, ([\d,]+) files\)/);
+      if (!rawFact) {
+        fail('R30', 'PLAN §31 LIM-010 does not state raw data size and file count');
+      } else {
+        const rawFactFiles = Number(rawFact[2].replace(/,/g, ''));
+        if (mirrorManifest.source_file_count !== rawFactFiles) {
+          fail('R30', `raw mirror manifest has ${mirrorManifest.source_file_count} files; PLAN §31 LIM-010 says ${rawFactFiles}`);
+        }
+        for (const [where, text] of [['PLAN §31', lim010Plan.disposition], ['limitations.csv', lim010Csv.why_not_closed]]) {
+          if (!new RegExp(`\\b${archives.length}\\s+(?:compressed\\s+)?archives\\b`).test(text)) {
+            fail('R30', `LIM-010 in ${where} does not state the ${archives.length}-archive count from the manifest`);
+          }
+          if (!text.includes(mirrorArchiveBytes)) {
+            fail('R30', `LIM-010 in ${where} does not state the manifest archive bytes ${mirrorArchiveBytes}`);
+          }
+          if (!/only remaining owner action/i.test(text) || !/private non-GitHub bucket/i.test(text)) {
+            fail('R30', `LIM-010 in ${where} does not state that only the owner bucket and credentials remain`);
+          }
+          for (const name of mirrorEnvNames) {
+            if (!text.includes(name)) fail('R30', `LIM-010 in ${where} does not name project secret ${name}`);
+          }
+        }
+      }
+    }
+    const mirrorScript = read('scripts/mirror_raw.py');
+    const mirrorBuild = read('scripts/build_raw_mirror.py');
+    const mirrorCommon = read('scripts/raw_mirror_common.py');
+    const mirrorTemplate = read('mirror.env.example');
+    const mirrorDoc = read('docs/mirror.md');
+    for (const [label, text] of [['scripts/build_raw_mirror.py', mirrorBuild], ['scripts/mirror_raw.py', mirrorScript]]) {
+      if (!text.includes('from raw_mirror_common import')) fail('R30', `${label} does not use the shared raw mirror manifest helper`);
+    }
+    if (!mirrorCommon.includes('raw-mirror-manifest-v1') || !mirrorCommon.includes('def load_manifest(')) {
+      fail('R30', 'scripts/raw_mirror_common.py does not own the manifest schema and validation');
+    }
+    for (const name of mirrorEnvNames) {
+      if (!mirrorScript.includes(name)) fail('R30', `scripts/mirror_raw.py does not use ${name}`);
+      if (!mirrorTemplate.includes(name)) fail('R30', `mirror.env.example does not name ${name}`);
+      if (!mirrorDoc.includes(name)) fail('R30', `docs/mirror.md does not name ${name}`);
+    }
+    if (!/Backblaze B2/i.test(mirrorTemplate) || !/^MIRROR_ENDPOINT=https:\/\/s3\.[^\s]+\.backblazeb2\.com$/m.test(mirrorTemplate)) {
+      fail('R30', 'mirror.env.example does not default to a Backblaze B2 S3 endpoint');
+    }
+    for (const name of ['MIRROR_BUCKET', 'MIRROR_KEY_ID', 'MIRROR_SECRET']) {
+      const match = mirrorTemplate.match(new RegExp(`^${name}=(.*)$`, 'm'));
+      if (!match || !/^replace-with-[a-z0-9-]+$/.test(match[1].trim())) {
+        fail('R30', `mirror.env.example must keep ${name} as a placeholder, not a real credential`);
+      }
+    }
+    for (const flag of ['--check', '--dry-run', '--local-dir', '--upload']) {
+      if (!mirrorScript.includes(flag)) fail('R30', `scripts/mirror_raw.py is missing mode ${flag}`);
+    }
+    for (const token of ['copyto', 'lsjson', 'rclone']) {
+      if (!mirrorScript.includes(token)) fail('R30', `scripts/mirror_raw.py does not implement rclone ${token} verification`);
+    }
+    for (const token of ['RCLONE_ZIP_SHA256', 'RCLONE_BINARY_SHA256', 'downloads.rclone.org/v1.76.1', 'derive_region', 'preflight']) {
+      if (!mirrorScript.includes(token)) fail('R30', `scripts/mirror_raw.py is missing ${token} (pinned rclone bootstrap, B2 region or bucket preflight)`);
+    }
+    for (const token of ['tar', 'zstd', 'sha256']) {
+      if (!mirrorBuild.includes(token)) fail('R30', `scripts/build_raw_mirror.py is missing ${token}`);
+    }
+    if (!mirrorTemplate.includes('MIRROR_REGION') || !mirrorDoc.includes('MIRROR_REGION')) {
+      fail('R30', 'mirror.env.example and docs/mirror.md must name MIRROR_REGION');
+    }
+    if (!mirrorDoc.includes(`${mirrorArchiveCount} compressed archives`)) {
+      fail('R30', `docs/mirror.md does not state the ${mirrorArchiveCount}-archive count from the manifest`);
+    }
+    if (mirrorArchiveBytes && !mirrorDoc.includes(mirrorArchiveBytes)) {
+      fail('R30', `docs/mirror.md does not state the manifest archive bytes ${mirrorArchiveBytes}`);
+    }
+    if (mirrorManifest && mirrorManifest.tree_sha256 && !mirrorDoc.includes(mirrorManifest.tree_sha256)) {
+      fail('R30', 'docs/mirror.md does not state the manifest source tree_sha256');
+    }
+    const ignoreText = read('.gitignore');
+    if (!/^backups\/$/m.test(ignoreText)) fail('R30', '.gitignore does not keep backups/ out of git');
+    if (!/^\.env$/m.test(ignoreText) || !/^\*\.env$/m.test(ignoreText)) fail('R30', '.gitignore does not ignore local secret env files');
+    if (lim010Plan && lim010Csv) {
+      for (const name of mirrorEnvNames) {
+        if (!lim010Csv.trigger.includes(name)) fail('R30', `LIM-010 trigger does not name project secret ${name}`);
+      }
+      if (!/scripts\/mirror_raw\.py --upload/.test(lim010Csv.trigger)) {
+        fail('R30', 'LIM-010 trigger does not give the upload command');
       }
     }
     const wrongGoldenSize = (text) => {

@@ -1,0 +1,87 @@
+{
+  "schema": "raw-mirror-manifest-v1",
+  "created": "2026-12-19",
+  "source": "data/raw",
+  "source_report": "83,624 files, 7,933,383,619 bytes (scanned 2026-12-19)",
+  "source_file_count": 83624,
+  "source_bytes": 7933383619,
+  "tree_sha256_rule": "sha256 of sorted UTF-8 lines '<file_sha256>  <size_bytes>  <relative_path>\\n'",
+  "tree_sha256": "9898dc6e991bb39d1c56be6181b2e34206768b2cef6bf1ffe133834b01e44f92",
+  "archive_format": "GNU tar (sorted, fixed mtime 2026-12-18 00:00:00Z, owner/group 0) + zstd level 3; paths relative to data/raw",
+  "archive_dir": "backups/mirror",
+  "archive_count": 4,
+  "archive_bytes": 6262364205,
+  "archives": [
+    {
+      "name": "raw-goldencheetah-activities.tar.zst",
+      "roots": [
+        "goldencheetah/README.md",
+        "goldencheetah/activities",
+        "goldencheetah/athletes.parquet"
+      ],
+      "file_count": 11,
+      "uncompressed_bytes": 2474197892,
+      "tree_sha256": "07cc0d660f3a19d6434795b4ab89433c6c12edfab7988a754c14ee0b8ec07021",
+      "size_bytes": 2386198321,
+      "sha256": "5999e24681ad7cea1e2df8e33135d2c42e1680fdbe0ac1143c788323746385a6"
+    },
+    {
+      "name": "raw-goldencheetah-raw-json.tar.zst",
+      "roots": [
+        "goldencheetah/raw_json",
+        "goldencheetah/timeseries_exceptions"
+      ],
+      "file_count": 81,
+      "uncompressed_bytes": 2775847916,
+      "tree_sha256": "c8591a72309ca4410630b5c6bfdf52644880277643d79f5e650e65a73f9f177a",
+      "size_bytes": 2775681880,
+      "sha256": "c89d7774552fad9ab115ad795dd5e6fe41ec8fcf712de1d8446d0a596378c861"
+    },
+    {
+      "name": "raw-bikebook.tar.zst",
+      "roots": [
+        "bikebook"
+      ],
+      "file_count": 80413,
+      "uncompressed_bytes": 543691897,
+      "tree_sha256": "30e9795289f582c35e38a47328e7c6f73fe375d9552647a689c396e1baca9d36",
+      "size_bytes": 32257226,
+      "sha256": "0b5ab56840f51b57c178fdf3fa068476286f45bf1fe0e4ec8e6c6516679beed3"
+    },
+    {
+      "name": "raw-other.tar.zst",
+      "roots": [
+        "comtrade",
+        "cyclingdata",
+        "dem-terrarium",
+        "ecocounter",
+        "gbfs",
+        "kit",
+        "kit-images",
+        "kit-index",
+        "letour",
+        "mmash",
+        "ngram",
+        "open-meteo",
+        "osm-eurovelo",
+        "regulations",
+        "sportdb",
+        "stats19",
+        "tour-winners.html",
+        "tw-cycling",
+        "uci",
+        "ugent",
+        "wikidata",
+        "wikipedia",
+        "worldbank"
+      ],
+      "file_count": 3119,
+      "uncompressed_bytes": 2139645914,
+      "tree_sha256": "d3934401a2a73284f5b7f3de2ab07bfe7a062bf90a34ce9a837445f5a08b379e",
+      "size_bytes": 1068226778,
+      "sha256": "3a18b154f66affcde715e57f4197246bac0a3a0292286096832d37269b3a0512"
+    }
+  ],
+  "restore_command": "mkdir -p restore && for a in backups/mirror/*.tar.zst; do tar --zstd -xf \"$a\" -C restore; done",
+  "scope": "Held raw data only; excludes the accepted unheld GoldenCheetah timeseries table (LIM-016)."
+}

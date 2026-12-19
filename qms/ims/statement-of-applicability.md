@@ -38,7 +38,7 @@ It is not a full ISMS and it is not a certification claim.
 | A.8.10 | Information deletion | Reader correspondence deleted after resolution | `qms/ims/deidentification-policy.md` §10 |
 | A.8.11 | Data masking | Keyed hash, suppression and generalisation | `qms/ims/deidentification-policy.md` §6 |
 | A.8.12 | Data leakage prevention | Gate scans for direct identifiers and raw files | `qms-check` R28, audit sample |
-| A.8.13 | Information backup | Git remote plus the raw-data mirror decision | `PR-007`, `GR-014` |
+| A.8.13 | Information backup | Git remote, local raw-data mirror archives/manifest and rclone/S3 upload script ready; bucket credentials pending | `PR-007`, `GR-014`, `docs/mirror.md` |
 | A.8.15 | Logging | CI logs and audit records retained | GitHub Actions, `verification/` |
 | A.8.16 | Monitoring activities | Gate runs on every push; audit each release | `.github/workflows/quality.yml` |
 | A.8.24 | Use of cryptography | HMAC-SHA256 for pseudonyms; SHA-256 for retrieval hashes | `qms/ims/deidentification-policy.md` §6 |
@@ -60,7 +60,7 @@ It is not a full ISMS and it is not a certification claim.
 | A.6.4 Disciplinary process | No employees. |
 | A.6.5–A.6.8 | No employment lifecycle, remote working, event reporting or knowledge transfer beyond the records already kept. |
 | A.5.19–A.5.22 Supplier and service delivery | No suppliers beyond GitHub and the host; their standard terms apply. |
-| A.5.29–A.5.30 Continuity | A static site can be rebuilt from git; the raw-data mirror is the only continuity gap and is recorded as `GR-014`. |
+| A.5.29–A.5.30 Continuity | A static site can be rebuilt from git; the raw-data mirror archives and upload script are ready, with only the owner bucket and project secrets pending, recorded as `GR-014` / `LIM-010`. |
 | A.8.20–A.8.23 Network security | The host owns the network. The site serves static files over HTTPS. |
 | A.8.27 Secure architecture | The site has no server-side application, session or database. |
 | A.8.30 Outsourced development | No outsourced development. |
