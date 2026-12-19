@@ -1379,10 +1379,16 @@ if (existsSync(join(ROOT, 'dist'))) {
       fail('R30', 'R4 is described with a release-scope decision that no owner recorded');
     }
     const closureText = `${planOpen}\n${sec31}\n${status}\n${board}\n${readme}`;
+    const closureAndLimits = `${closureText}\n${limitationsText}`;
+    const closureChecksText = `${sec31}\n${status}\n${board}\n${readme}\n${limitationsText}`;
     if (/outside release 1/i.test(closureText)) fail('R30', 'closure text uses "outside release 1"');
     if (/none for release 1/i.test(closureText)) fail('R30', 'closure text uses "none for release 1"');
-    if (/(LIM-011[^.\n]{0,80}\bonly\b|\bonly\b[^.\n]{0,80}LIM-011|only withheld sign-off)/i.test(closureText)) {
-      fail('R30', 'closure text treats LIM-011 as the only withheld sign-off');
+    const lim011OnlyRe = /\bLIM-011\b[^.\n]{0,100}\b(?:only|sole|alone)\b|\b(?:only|sole|alone)\b[^.\n]{0,100}\bLIM-011\b|\bonly\s+withheld\s+sign-off\b/i;
+    if (lim011OnlyRe.test(closureAndLimits)) {
+      fail('R30', 'closure or limitation text treats LIM-011 as the only withheld sign-off');
+    }
+    if (/\b(?:only|sole)\s+PG-\d{3}\b|\breleases\.csv\b[^.\n]{0,80}\b(?:only|sole)\b|\breleases\.csv\b[^.\n]{0,80}\b(?:does not|doesn't|never)\b[^.\n]{0,40}\bPG-\d{3}\b/i.test(closureAndLimits)) {
+      fail('R30', 'closure or limitation text contradicts the PG release rows');
     }
 
     // Limitation register and PLAN section 31 table must name the same rows.
@@ -1423,6 +1429,10 @@ if (existsSync(join(ROOT, 'dist'))) {
     if (!new RegExp(`\\b${expectedLimitCount} stated ${limitWord}\\b`, 'i').test(norm(status))) {
       fail('R30', `STATUS does not state ${expectedLimitCount} stated ${limitWord}`);
     }
+    const statedLimitValues = [...norm(closureChecksText).matchAll(/\b(\d+)\s+stated\s+limitations?\b/gi)].map((m) => Number(m[1]));
+    if (statedLimitValues.some((v) => v !== expectedLimitCount)) {
+      fail('R30', `closure or limitation text states a limit count other than ${expectedLimitCount}`);
+    }
 
     // releases.csv: PG statuses, gate inputs and chart count derive from PLAN §31.
     const relHeader = read('qms/records/releases.csv').split(/\r?\n/)[0];
@@ -1445,6 +1455,29 @@ if (existsSync(join(ROOT, 'dist'))) {
       planReleaseStatuses.set(id, st);
     }
     if (!planReleaseStatuses.size) fail('R30', 'PLAN §31 does not name a PG release status');
+    const verifiedLine = planLines.find((line) => /^\*\*Verified for this closure/.test(line.trim())) || '';
+    if (!verifiedLine) {
+      fail('R30', 'PLAN §31 has no verified closure summary line');
+    } else {
+      const verifiedStatuses = new Map();
+      for (const m of verifiedLine.matchAll(/\b(PG-\d{3})\b\s*[`']*\(\s*[`']*(released|blocked)\b/gi)) verifiedStatuses.set(m[1], m[2].toLowerCase());
+      for (const [id, st] of planReleaseStatuses) {
+        if (!verifiedStatuses.has(id)) fail('R30', `PLAN §31 verified line omits ${id} (${st})`);
+        else if (verifiedStatuses.get(id) !== st) fail('R30', `PLAN §31 verified line says ${id} ${verifiedStatuses.get(id)}; release gate/table says ${st}`);
+      }
+      for (const [id, st] of verifiedStatuses) {
+        if (!planReleaseStatuses.has(id) || planReleaseStatuses.get(id) !== st) fail('R30', `PLAN §31 verified line names ${id} (${st}) without a matching release gate or LIM row`);
+      }
+      if (/\bonly\s+PG-\d{3}\b|\bsingle\s+PG-\d{3}\b|\breleases\.csv\b[^.\n]{0,60}\bonly\b/i.test(verifiedLine)) {
+        fail('R30', 'PLAN §31 verified line says releases.csv holds only one PG record');
+      }
+      if (/not signed/i.test(expectedGate) && !/\b(unsigned|not signed)\b/i.test(verifiedLine)) {
+        fail('R30', 'PLAN §31 verified line does not record that the release gate is unsigned');
+      }
+      if (/release manifest/i.test(expectedGate) && !/\bno manifest\b/i.test(verifiedLine)) {
+        fail('R30', 'PLAN §31 verified line does not record that no release manifest exists');
+      }
+    }
     for (const [id, expectedStatus] of planReleaseStatuses) {
       const row = releases.find((r) => r.id === id);
       if (!row) { fail('R30', `${id} is missing from releases.csv`); continue; }
@@ -1546,7 +1579,11 @@ if (existsSync(join(ROOT, 'dist'))) {
     } else {
       const [, rawGb, rawFiles] = rawMatch;
       const hasRaw = (text) => norm(text).includes(`${rawGb} GB`) && norm(text).includes(`${rawFiles} files`);
-      const wrongRaw = (text) => [...norm(text).matchAll(/(?:raw data|data\/raw\/)[^.]{0,60}?([\d.]+)\s*GB/gi)].some((m) => m[1] !== rawGb);
+      const wrongRaw = (text) => {
+        const n = norm(text);
+        return [...n.matchAll(/(?:raw data|data\/raw\/)[^.]{0,80}?([\d.]+)\s*GB/gi)].some((m) => m[1] !== rawGb)
+          || [...n.matchAll(/(?:raw data|data\/raw\/)[^.]{0,80}?([\d,]+)\s+files/gi)].some((m) => m[1] !== rawFiles);
+      };
       const rawCsv = limByPlanId(rawRow[0]);
       if (!rawCsv || !hasRaw(`${rawCsv.why_not_closed} ${rawCsv.trigger}`) || wrongRaw(`${rawCsv.why_not_closed} ${rawCsv.trigger}`)) {
         fail('R30', `limitations.csv row ${rawRow[0]} does not match the PLAN §31 raw data figures`);
@@ -1584,22 +1621,55 @@ if (existsSync(join(ROOT, 'dist'))) {
       }
       const registerPlacementRe = new RegExp(`placements[^.]{0,120}?${placementMatch[1]}[–-]${placementMatch[2]}|${placementMatch[1]}[–-]${placementMatch[2]}[^.]{0,120}?placements`, 'i');
       if (!registerPlacementRe.test(norm(register))) fail('R30', 'data/register.csv does not tie the placement range to placements');
+      const expectedStart = placementMatch[1];
+      const expectedEnd = placementMatch[2];
+      const placementPatterns = [
+        /\b(?:road\s+)?placements?\s+(?:are\s+)?held\s+(\d{4})\s*[–-]\s*(\d{4})/gi,
+        /\b(\d{4})\s*[–-]\s*(\d{4})\s+placements?\s+(?:are\s+)?held/gi,
+        /\bplacement coverage is\s+(\d{4})\s*[–-]\s*(\d{4})/gi,
+        /\bplacements?\s+(\d{4})\s*[–-]\s*(\d{4})\b/gi,
+        /\bheld (?:for|from)\s+(\d{4})\s*[–-]\s*(\d{4})/gi,
+      ];
+      const wrongPlacement = (text, patternIndexes) => patternIndexes.some((i) => [...norm(text).matchAll(placementPatterns[i])].some((m) => m[1] !== expectedStart || m[2] !== expectedEnd));
+      const placementChecks = [
+        ['PLAN §31', sec31, [0, 1, 2, 3]],
+        ['STATUS.md', status, [0, 1, 2, 3]],
+        ['qms/records/limitations.csv', limitationsText, [0, 1]],
+        ['data/register.csv', register, [0]],
+        ['docs/restoration/STATUS.md', board, [0, 1, 2, 3]],
+        ['docs/restoration/loss-register.md', loss, [0, 1, 2, 3, 4]],
+        ['docs/data/pre-2010-placements.md', pre2010, [0, 1, 2, 3]],
+        ['docs/data/uci-results.md', uci, [0, 1, 2, 3]],
+      ];
+      for (const [file, text, patternIndexes] of placementChecks) {
+        if (wrongPlacement(text, patternIndexes)) fail('R30', `${file} states a placement range other than ${expectedStart}–${expectedEnd}`);
+      }
     }
 
     const charts = csvRows('data/charts.csv');
     if (expectedCharts !== null) {
       if (charts.length !== expectedCharts) fail('R30', `data/charts.csv has ${charts.length} charts; PLAN §31 states ${expectedCharts}`);
       if (!new RegExp(`\\b${expectedCharts} charts are live\\b`).test(norm(planOpen))) fail('R30', `PLAN opening does not state ${expectedCharts} charts are live`);
-      if (!new RegExp(`\\b${expectedCharts} charts;`).test(norm(status))) fail('R30', `STATUS does not state ${expectedCharts} charts`);
+      if (!new RegExp(`\\b${expectedCharts} charts\\b`).test(norm(status))) fail('R30', `STATUS does not state ${expectedCharts} charts`);
       if (!new RegExp(`\\bCharts:\\s*${expectedCharts}\\b`).test(sec31)) fail('R30', `PLAN §31 does not state Charts: ${expectedCharts}`);
       const gateChartsMatch = expectedGate.match(/all (\d+) release-1 charts/i);
       if (gateChartsMatch && Number(gateChartsMatch[1]) !== expectedCharts) {
         fail('R30', `PLAN §31 release gate chart count (${gateChartsMatch[1]}) disagrees with Charts: ${expectedCharts}`);
       }
+      const chartValues = [];
+      for (const re of [/\b(\d+)-chart\b/gi, /\ball\s+(\d+)\s+(?:release-1\s+)?charts\b/gi, /(?<![-\w])(\d+)\s+charts\s*;/gi]) {
+        for (const m of norm(closureChecksText).matchAll(re)) chartValues.push(Number(m[1]));
+      }
+      if (chartValues.some((v) => v !== expectedCharts)) {
+        fail('R30', `closure or limitation text states a chart count other than ${expectedCharts}`);
+      }
     }
     if (expectedMeasures !== null) {
       if (!new RegExp(`\\b${expectedMeasures}-measure table\\b`).test(norm(status))) fail('R30', `STATUS does not state the ${expectedMeasures}-measure table`);
-      if (!new RegExp(`\\b${expectedMeasures}-measure table\\b`).test(sec31)) fail('R30', `PLAN §31 does not state the ${expectedMeasures}-measure table`);
+      const measureValues = [...norm(closureChecksText).matchAll(/\b(\d+)-measure\b/gi)].map((m) => Number(m[1]));
+      if (measureValues.some((v) => v !== expectedMeasures)) {
+        fail('R30', `closure or limitation text states a measure count other than ${expectedMeasures}`);
+      }
     }
 
     // R4 and R5 states derive from PLAN §31.
@@ -1659,8 +1729,8 @@ if (existsSync(join(ROOT, 'dist'))) {
     }
     // WORKLOG historical entries must mark old closure claims as superseded.
     for (const [label, re] of [
-      ['LIM-011-only sign-off claim', /LIM-011[^.\n]{0,80}\bonly\b|\bonly\b[^.\n]{0,80}LIM-011/i],
-      ['CR-046 missing CSV row claim', /CR-046[^.\n]{0,120}has no CSV row/i],
+      ['LIM-011-only sign-off claim', /\bLIM-011\b[^.\n]{0,100}\b(?:only|sole|alone)\b|\b(?:only|sole|alone)\b[^.\n]{0,100}\bLIM-011\b/i],
+      ['CR-046 missing CSV row claim', /\bCR-046\b[^.\n]{0,140}\b(?:has no|had no|lacks|missing|absent|no CSV|no row)\b/i],
     ]) {
       const bad = worklog.split(/\r?\n/).find((line) => re.test(line) && !/superseded/i.test(line));
       if (bad) fail('R30', `WORKLOG has an unqualified ${label}: ${bad.trim().slice(0, 100)}`);
