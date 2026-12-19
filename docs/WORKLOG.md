@@ -149,7 +149,7 @@
   7.6 GB in 83,624 files; 18 stated limits; 88 charts; 16-measure table; R4 blocked. Stale
   2010–2023, 1.6 GB and "three built" notes are superseded in current-state docs.
 - **Records.** CR-046 is backfilled in `change-requests.csv` for the 2026-12-11 catalogue closure
-  (PLAN rev 66); CR-049 records this pass, total 46 CR. PLAN rev 52 and CHANGELOG rev 95 carry the
+  (PLAN rev 30.1, formerly labelled 66); CR-049 records this pass, total 46 CR. PLAN rev 52 and CHANGELOG rev 95 carry the
   change.
 - **Gate.** R30 checks the canonical sentence, LIM-018 inputs, blocked PG-002 fields, the six
   deferred/blocked §31 rows, row-by-row owner/limitation/trigger agreement between §31 and
@@ -203,7 +203,7 @@
   branch archive (LIM-013); GitHub failure email confirmation (LIM-014).
 - **Records.** `STATUS.md`, `qms/records/limitations.csv`, `docs/restoration/STATUS.md` (stale R3
   prose corrected), `docs/deploy.md`, `PLAN-V4.md` and CR-047. At rev 50, CR-046 was cited by the
-  historical rev 66 line and had no CSV row; **superseded:** CR-046 is now backfilled in
+  historical rev 30.1 line (formerly labelled 66) and had no CSV row; **superseded:** CR-046 is now backfilled in
   `qms/records/change-requests.csv` (CR-049). No code, data or chart changed.
 - **Checks.** Build 9,954 pages; gate PASS with 0 warnings; figures and branch table check pass.
 
