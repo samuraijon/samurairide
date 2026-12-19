@@ -1,0 +1,40 @@
+{
+  "id": "DT-115",
+  "name": "Wikipedia kit image crawl log",
+  "path": "data/derived/wiki-kit-crawl-log.csv",
+  "recipe": "scripts/wiki_kit_crawl.py",
+  "inputs": [
+    {
+      "id": "SRC-055",
+      "path": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=insource%3A%22kitimage%22&srnamespace=0&srlimit=500&format=json&formatversion=2"
+    },
+    {
+      "id": "SRC-056",
+      "path": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=insource%3A%2Fkit_image%5B+%5D%2A%3D%5B+%5D%2A%5B%5E+%5Cn%7C%7D%5D%2F&srnamespace=0&srlimit=500&format=json&formatversion=2"
+    }
+  ],
+  "generated": "2026-12-19",
+  "licence": "Crawl decisions only; source article text CC BY-SA 4.0",
+  "rules": [
+    "one row per kit-image candidate or article fetch failure",
+    "decision is stored, failed or skipped; failed and skipped rows carry a reason",
+    "unresolved_errors counts articles that failed to fetch plus failed or skipped rows without a reason; recorded failures are resolved decisions",
+    "file titles and public page URLs only; no image bytes, hashes or local paths"
+  ],
+  "coverage": {
+    "rows": 258,
+    "decisions": {
+      "stored": 256,
+      "failed": 1,
+      "skipped": 1
+    },
+    "unresolved_errors": 0,
+    "scopes": {
+      "team-season": 95,
+      "team": 163
+    }
+  },
+  "retrieved": "2026-12-19",
+  "output_sha256": "7b8cd5ad0cbf37dd4b1d2b525909ff1664f86a647e5d1d6e63441b3b1ba6bd9d",
+  "rows": 258
+}

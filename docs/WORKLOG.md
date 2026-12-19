@@ -1,17 +1,54 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-19 — complete private Wikipedia kit image corpus and image-kind analysis
+
+- **Full coverage.** `scripts/wiki_kit_crawl.py --seasons --teams --fresh` crawled 1,121
+  articles: 296 English team-season `kitimage` pages, 162 English team-article `kit_image`
+  search hits and 663 Dutch `Wielerploeg` team articles (0 article fetch errors, 0 unresolved
+  errors). All 258 candidates have decisions in `DT-115`: 256 stored (95 team-season + 161
+  English team-article), 1 failed (`File:Jersey ctw FLX.jpg` on Team Flexpoint, HTTP 404 on
+  nlwiki and Commons) and 1 skipped (`Xerez DFC Fútbol Sala` has only a commented-out
+  `kit_image`); the crawl meta records `unresolved_errors: 0` because every row has a
+  reasoned decision.
+  No Dutch team-article photo file exists; 64 Dutch and 4 English kit-parameter rows are
+  regenerated from template colours.
+- **Private store and licence split.** 256 manifest rows / 251 distinct files (5 shared files
+  used on two articles each), 10,318,817 bytes, 118 JPEG / 134 PNG / 4 GIF, width 113–330
+  px, height 100–497 px; 229 fair-use-analysis-only, 27 free (CC BY-SA 17, CC BY 3, public
+  domain 3, GFDL 2, CC0 2), 0 licence unread. Images stay only in the gitignored private
+  store; no image hash, stem or local path is published.
+- **Measurements and `image_kind`.** `DT-113` has 324 rows: 95 team-season + 161 team-article
+  image rows + 68 kit-parameter rows (208 teams in image rows); 95 season rows cover 49
+  teams, 2007 and 2013–2022. `image_kind`: flat_jersey_drawing 194, colour_swatch 3,
+  other 59, photograph 0, kit_params 68; the rule is in `docs/data/wiki-kit-crawl.md`
+  (evidence precedence: swatch, photograph, flat drawing, measured swatch fallback, other;
+  explicit kit images are never filename-skipped; kit params labelled). `DT-114` has 2,008
+  palette rows = 251 distinct files × 8, repeating `image_kind`; palettes deduplicate shared
+  files. Public tables drop sha1; hashes stay in the private manifest.
+- **Records, plan and privacy.** `scripts/wiki_kit_records.py` verifies meta hashes/rows,
+  manifest SHA-1 matches and public-table privacy before refreshing `SRC-055`, `SRC-056`,
+  `DS-032`, `DT-113`, `DT-114` and `DT-115` (register 202 rows, 55 sources). PLAN rev 57 and
+  §26 plus revision history updated; CHANGELOG rev 100; STATUS latest rev 100; WORKLOG;
+  `kit-archive.md`, `kit-colours.md`, `jersey-colour-sources.md`, variable audit and
+  descriptives regenerated. CR-054 added (51 CR); CR-053 and old entries scrubbed of the
+  private filesystem path.
+- **Checks.** Crawl exits 0 with 0 unresolved errors; variables audit 145 tables / 1,308 variables; descriptives 145
+  tables; figures/branch-table check passes; build passes (9,954 pages); `qms-check` PASS 0
+  warnings; all 256 manifest SHA-1 values match stored files; privacy scan finds no private
+  path, image stem or image hash in committed files or `dist/` (gitignore rule excepted).
+
 ## Done 2026-12-19 — download and measure Wikipedia team-season kit images privately
 
 - **Private copy.** `scripts/wiki_kit_crawl.py --seasons` searched English Wikipedia for
   `insource:"kitimage"` and found 296 team-season articles. 94 had a non-empty `kitimage` file;
   202 had the parameter blank. All 94 images (92 fair-use, 2 free; 63 JPEG, 31 PNG; 2,666,691
-  bytes; 113–361 px) are saved in gitignored `data/private/wiki-kits/images/` with a private
+  bytes; 113–361 px) are saved in the gitignored private store with a private
   manifest. The crawler resolves file redirects and Commons fallback for licences, and stays on
   the cached page endpoints with a 0.35 s pause; no image bytes enter `data/raw/`, git, `dist/` or
   the site.
 - **Analysis tables.** `data/derived/wiki-kit-images.csv` (`DT-113`, 120 rows = 94 season-image
   rows + 26 Dutch kit-parameter rows; 48 teams; seasons 2007 and 2013–2022) records measurements
-  only: hex, area share, family, licence, author, sha1 and citation. `stored` marks
+  only: hex, area share, family, licence, author and citation. `stored` marks
   `fair-use-analysis-only` (92), `free` (2) or blank. `data/derived/wiki-kit-palettes.csv`
   (`DT-114`, 752 rows = 94 × 8 colours) adds saturation and lightness. Dominant families: mixed
   71, black 9, blue 4, red 4, navy 2, white/pink/green/yellow 1 each; top-share mean 0.264.

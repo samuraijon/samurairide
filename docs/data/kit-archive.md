@@ -22,7 +22,7 @@ Median-cut quantisation to 8 colours on a 360 px fit, with area share taken from
 
 Accepted: CC0, public domain, CC BY, CC BY-SA. Refused before download: fair use, non-free, unknown. Refusal happens at the metadata step, so no non-free bytes are ever written to disk for this archive.
 
-**Separate private analysis path (2026-12-19).** English Wikipedia team-season `kitimage` files, including fair-use files, are saved only in gitignored `data/private/wiki-kits/` and measured into `DT-113`/`DT-114`; they never enter `data/raw/kit-images/`, git or the site. See [`wiki-kit-crawl.md`](wiki-kit-crawl.md).
+**Separate private analysis path (2026-12-19).** English and Dutch Wikipedia team-season and team-article kit image files, including fair-use files, are saved only in the gitignored private store and measured into `DT-113`/`DT-114`; their candidate decisions are in `DT-115`. They never enter `data/raw/kit-images/`, git or the site. See [`wiki-kit-crawl.md`](wiki-kit-crawl.md).
 
 ## Coverage
 

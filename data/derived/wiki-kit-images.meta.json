@@ -1,28 +1,52 @@
 {
   "id": "DT-113",
-  "name": "Wikipedia team-season kit colours (measurements only)",
+  "name": "Wikipedia team kit colours (measurements only)",
   "path": "data/derived/wiki-kit-images.csv",
   "recipe": "scripts/wiki_kit_crawl.py",
   "inputs": [
     {
       "id": "SRC-055",
-      "path": "https://en.wikipedia.org/w/index.php?action=query&list=search&srsearch=insource%3A%22kitimage%22&srnamespace=0&srlimit=500&format=json&formatversion=2"
+      "path": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=insource%3A%22kitimage%22&srnamespace=0&srlimit=500&format=json&formatversion=2"
+    },
+    {
+      "id": "SRC-056",
+      "path": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=insource%3A%2Fkit_image%5B+%5D%2A%3D%5B+%5D%2A%5B%5E+%5Cn%7C%7D%5D%2F&srnamespace=0&srlimit=500&format=json&formatversion=2"
     }
   ],
   "generated": "2026-12-19",
   "licence": "Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)",
   "rules": [
-    "images are saved only in gitignored data/private/wiki-kits/images and never published",
+    "images are saved only in a gitignored private store and never published",
     "fair-use images are marked fair-use-analysis-only in the stored column",
+    "image_kind is one of flat_jersey_drawing, photograph, colour_swatch or other; kit_params marks template-only rows",
     "a colour is the largest area share of the image after border removal; white is kept",
-    "season comes from the team-season article title; a photo is evidence for that page, not a colour timeline",
-    "only derived measurements (hex, share, family, citation) are committed"
+    "season comes from the team-season article title or the pattern name; a photo is evidence for that page, not a complete timeline",
+    "only derived measurements (hex, share, family, kind, citation) are committed; no image hash is published"
   ],
   "coverage": {
-    "articles": 296,
-    "with_image": 94
+    "articles": 1121,
+    "team_season_articles": 296,
+    "team_articles": 825,
+    "en_team_articles": 162,
+    "nl_team_articles": 663,
+    "stored_images": 256,
+    "stored_files": 251,
+    "season_images": 95,
+    "team_images": 161,
+    "failed_candidates": 1,
+    "skipped_candidates": 1,
+    "unresolved_errors": 0,
+    "article_errors": 0,
+    "season_image_rows": 95,
+    "team_image_rows": 161,
+    "kit_param_rows": 68,
+    "image_kinds": {
+      "flat_jersey_drawing": 194,
+      "colour_swatch": 3,
+      "other": 59
+    }
   },
   "retrieved": "2026-12-19",
-  "output_sha256": "f8920fc1596a5b5e8f3028d602b8f83efb097672c6b278715f6fecb78b6d1099",
-  "rows": 120
+  "output_sha256": "10c46a1eae2cd34c1743c6ec621303113a25c026042a8fd411903c09ff281b1a",
+  "rows": 324
 }

@@ -3,9 +3,9 @@
 > Written 2026-12-08 for the per-team timeline on `/charts/kit-colours/`. `DT-019` holds **35 teams**
 > (21 men's, 14 women's) and **284 team-seasons**, 2010–2026, from the owner's Kit Index (`SRC-010`).
 > This note records what else exists, under which class, and what each would actually add. Most
-> candidates here are not registered because they are not held. The Wikipedia team-season kit images
-> are now held privately for analysis and registered as `SRC-055`, `DS-032`, `DT-113` and `DT-114`;
-> their image files are never published.
+> candidates here are not registered because they are not held. The Wikipedia team-season and team-article
+> kit images are now held privately for analysis and registered as `SRC-055`, `SRC-056`, `DS-032`,
+> `DT-113`, `DT-114` and `DT-115`; their image files are never published.
 
 ## What the held record can and cannot do
 
@@ -23,7 +23,7 @@
 | **Team press kits and team sites** | the primary statement "this is our 2024 kit", with year | C | Press use with credit; numbers/facts, no image mirroring | The recent seasons, where the Kit Index is thinnest (4 of 13 men's 2026 spans editorial) |
 | **UCI team presentation pages** (`uci.org`, team presentation releases) | registered WorldTeam/Women's WorldTeam lists plus kit imagery per season | B | Official facts, cited | Confirms **which teams existed** each season — the roster that stops a timeline inventing or missing a team |
 | **Wikimedia Commons** — `Cycling jerseys` (61 files), `Cycling team jerseys` (54), `SVG cycling jerseys` (175), `Cycling kit templates` (258) | free-licensed flat jersey graphics, plus championship jerseys | A | CC0 / PD / CC BY / CC BY-SA per file | `SRC-008` now holds **303 measured images** and 2,417 palette rows. The crawl adds **championship** and some trade-team palettes, not a full team-season timeline. It is automated: a dispatch run commits any real change directly to `handbook/main` (`GR-002`, `GR-012` closed) |
-| **Wikipedia team-season articles** | infobox kit colours, supplier, sponsors, changes, `kitimage` file | A/B | CC BY-SA text; each image under its own file-page licence (92 fair-use, 2 free) | `DT-113`/`DT-114` hold measurements for 94 team-season `kitimage` files (seasons 2007 and 2013–2022; 48 teams); images stay in gitignored private storage, measurements only are published. See [`wiki-kit-crawl.md`](wiki-kit-crawl.md) |
+| **Wikipedia team-season and team-article pages** | infobox kit colours, supplier, sponsors, changes, `kitimage`/`kit_image` files (en and nl team articles) | A/B | CC BY-SA text; each image under its own file-page licence (229 fair-use, 27 free) | `DT-113`/`DT-114` hold measurements for 256 page-image rows / 251 distinct files (95 team-season, 161 English team-article; 229 fair-use, 27 free) plus 68 kit-parameter rows; `image_kind` separates drawings, swatches, ambiguous files and kit-parameter rows; images stay in gitignored private storage, measurements only are published. See [`wiki-kit-crawl.md`](wiki-kit-crawl.md) |
 | **Wikidata** | team, season, supplier, sponsor statements | CC0 | — | Roster and sponsor joins (team identity across renames, `GR-011`), not colour |
 | **Editorial retrospectives** (Cyclist "history in 15 jerseys", Sicycle "13 years of ProCycling kits") | narrative, mid-season changes, one-off kits | C | Editorial; cite facts only | Anecdotes and caveats (mid-season sponsor changes), not a dataset |
 

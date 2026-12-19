@@ -48,6 +48,6 @@ Commons answered HTTP 429 on a 200-file metadata pass. The script now backs off 
 
 ## Next
 
-1. ~~Extend to en.wikipedia team-season jerseys, recording non-free status per file and publishing measurements only.~~ Done 2026-12-19: 94 team-season `kitimage` files are saved privately and measured into `DT-113`/`DT-114` (92 fair-use analysis-only, 2 free); see [`wiki-kit-crawl.md`](wiki-kit-crawl.md).
+1. ~~Extend to en.wikipedia team-season jerseys, recording non-free status per file and publishing measurements only.~~ Done 2026-12-19: 256 page-image rows / 251 distinct files are saved privately and measured into `DT-113`/`DT-114` (95 team-season + 161 English team-article; 229 fair-use analysis-only, 27 free), with `image_kind` classification and `DT-115` candidate decisions; see [`wiki-kit-crawl.md`](wiki-kit-crawl.md).
 2. Join colours to a team-season table so the timeline has a unit of observation.
 3. Chart: dominant colour by edition for championship jerseys (ready now), then trade-team palettes once coverage allows.
