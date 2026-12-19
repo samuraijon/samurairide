@@ -2019,6 +2019,99 @@ if (existsSync(join(ROOT, 'dist'))) {
 }
 
 // ---------------------------------------------------------------------------
+// Rule 31: PLAN revision history is strictly newest-first and dates descend
+// ---------------------------------------------------------------------------
+// Revision labels may carry a decimal sub-revision (for example 30.1), so compare
+// major and minor parts as numbers: 31 > 30.1 > 30. Dated rows run newest-first;
+// undated historical rows ("—") may appear only at the end.
+{
+  const before = failures.length;
+  if (!exists('PLAN-V4.md')) {
+    fail('R31', 'PLAN-V4.md missing');
+  } else {
+    const plan = read('PLAN-V4.md');
+    const lines = plan.split(/\r?\n/);
+    const start = lines.findIndex((line) => /^## Revision history\s*$/.test(line));
+    if (start < 0) {
+      fail('R31', 'PLAN-V4.md has no "## Revision history" section');
+    } else {
+      let end = lines.findIndex((line, i) => i > start && /^##\s+/.test(line));
+      if (end < 0) end = lines.length;
+      const rows = [];
+      let tableStarted = false;
+      for (let i = start + 1; i < end; i++) {
+        const line = lines[i];
+        if (!/^\|/.test(line)) {
+          if (tableStarted && line.includes('|')) {
+            fail('R31', `PLAN revision history has a malformed table row at line ${i + 1}: ${line.trim().slice(0, 80)}`);
+          }
+          continue;
+        }
+        if (/^\|\s*Rev\s*\|/i.test(line)) { tableStarted = true; continue; }
+        if (/^\|(?:\s*:?-+:?\s*\|)+$/.test(line)) continue;
+        const m = line.match(/^\|\s*([0-9]+(?:\.[0-9]+)?)\s*\|\s*([^|]*?)\s*\|/);
+        if (!m) {
+          fail('R31', `PLAN revision history has an unparseable table row at line ${i + 1}: ${line.trim().slice(0, 80)}`);
+          continue;
+        }
+        rows.push({ rev: m[1], date: m[2].trim(), line: i + 1 });
+      }
+      if (rows.length === 0) {
+        fail('R31', 'PLAN revision history table has no revision rows');
+      } else {
+        const revKey = (s) => {
+          const [major, minor = '0'] = s.split('.');
+          return [Number(major), Number(minor)];
+        };
+        const cmp = (a, b) => (a[0] !== b[0] ? a[0] - b[0] : a[1] - b[1]);
+        for (let i = 1; i < rows.length; i++) {
+          const prev = rows[i - 1];
+          const cur = rows[i];
+          if (cmp(revKey(prev.rev), revKey(cur.rev)) <= 0) {
+            fail('R31', `PLAN revision history is out of order: rev ${cur.rev} (line ${cur.line}) follows rev ${prev.rev} (line ${prev.line}); revisions must be strictly descending, newest first`);
+          }
+        }
+        const header = plan.match(/^>\s*\*\*QMS-DOC-001\*\*\s*·\s*rev\s+([0-9]+(?:\.[0-9]+)?)/m);
+        if (!header) {
+          fail('R31', 'PLAN-V4.md header has no QMS-DOC-001 revision number');
+        } else if (cmp(revKey(header[1]), revKey(rows[0].rev)) !== 0) {
+          fail('R31', `PLAN header rev ${header[1]} does not match the first history row rev ${rows[0].rev}`);
+        }
+        let lastDated = null;
+        let undatedStarted = false;
+        for (const row of rows) {
+          if (/^[—–-]$/.test(row.date)) {
+            undatedStarted = true;
+            continue;
+          }
+          const dm = row.date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          let validDate = false;
+          if (dm) {
+            const [y, m, d] = [Number(dm[1]), Number(dm[2]), Number(dm[3])];
+            const dt = new Date(Date.UTC(y, m - 1, d));
+            validDate = dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+          }
+          if (!validDate) {
+            fail('R31', `PLAN revision history has an invalid date "${row.date}" for rev ${row.rev} (line ${row.line})`);
+            continue;
+          }
+          if (undatedStarted) {
+            fail('R31', `PLAN revision history has a dated row (rev ${row.rev}, ${row.date}) after an undated row; undated rows must be last`);
+          }
+          if (lastDated && row.date > lastDated.date) {
+            fail('R31', `PLAN revision history dates are out of order: rev ${row.rev} (${row.date}, line ${row.line}) is newer than preceding rev ${lastDated.rev} (${lastDated.date}, line ${lastDated.line}); dates must be newest first`);
+          }
+          lastDated = row;
+        }
+        if (failures.length === before) {
+          note(`R31 PLAN revision history ${rows.length} rows strictly descending (newest first) and dates newest-first`);
+        }
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 console.log('QMS check — ISO 9001:2015 and IMS aligned\n');
