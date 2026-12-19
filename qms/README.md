@@ -2,7 +2,7 @@
 
 > QMS-DOC-000 · rev 2 · owner: Quality Owner · effective 2026-12-12 · approver: Quality Owner · supersedes: rev 1
 
-This is the quality management system for Samurai Ride. The project plan is complete; Phase 7 and MR-001 are owner-only and are stated limits. The system is aligned to ISO 9001:2015, clause for clause, and to ISO/IEC 20889, ISO/IEC 29100 and a proportionate ISO/IEC 27001 subset for privacy and de-identification. **Aligned, not certified.** Certification requires an accredited certification body, an external stage-1 and stage-2 audit, and a period of records; this system is built so that such an audit is a review rather than a rebuild.
+This is the quality management system for Samurai Ride. The project plan is complete; Phase 7 and the full MR-001 review are owner-only and are stated limits (MR-001 records the LIM-016 acceptance decision; full review open under LIM-015). The system is aligned to ISO 9001:2015, clause for clause, and to ISO/IEC 20889, ISO/IEC 29100 and a proportionate ISO/IEC 27001 subset for privacy and de-identification. **Aligned, not certified.** Certification requires an accredited certification body, an external stage-1 and stage-2 audit, and a period of records; this system is built so that such an audit is a review rather than a rebuild.
 
 The system is deliberately small: a six-document quality core, a minimum IMS set for privacy and de-identification, seven record types, and a script that enforces the parts a machine can check.
 

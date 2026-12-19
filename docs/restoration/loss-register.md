@@ -73,5 +73,7 @@ containment field says so; this register is the list.
 `GR-014` / `CA-005` remain open: `data/raw/` holds 7.6 GB in 83,624 files (2026-12-18) and is
 still gitignored with no off-worktree mirror; the workspace filesystem is 32 GB total with 22 GB
 free on 2026-12-18. The hashes are registered, so every file is re-fetchable, but a worktree
-restart still deletes the local copies. The mirror destination is LIM-010 in PLAN §31. This
-register records the first loss; nothing yet prevents a second.
+restart still deletes the local copies. The mirror destination is LIM-010 in PLAN §31 and covers
+held raw data only. The unheld GoldenCheetah timeseries table is an accepted out-of-scope limit
+for release 1 (LIM-016) and is not required for the mirror. This register records the first loss;
+nothing yet prevents a second.

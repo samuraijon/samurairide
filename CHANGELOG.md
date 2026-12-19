@@ -1,3 +1,23 @@
+## rev 97 — 2026-12-19
+
+**LIM-016 accepted: the GoldenCheetah timeseries table is out of scope for release 1.**
+
+The owner adopted option 1. The 92-file, 46,950,388,626-byte (46.95 GB) GoldenCheetah OpenData
+timeseries table is not held because the 46.95 GB download does not fit the 32 GB workspace
+(22 GB free on 2026-12-18). Release charts use the GoldenCheetah activities, raw_json and
+timeseries_exceptions tables already held (`DS-027`); no release step depends on the remaining
+92 files.
+
+LIM-016 is recorded as an accepted stated limitation in `limitations.csv`, PLAN §31 and the
+PG-002 note in `releases.csv`. `MR-001` in `management-reviews.csv` and `MR-001.md` records the
+owner decision; the full MR-001 agenda remains open under LIM-015. LIM-010 stays the raw-data
+mirror limit and now states that it covers held raw data only, excluding the accepted unheld
+table. R30 checks the acceptance, LIM-010 consistency, PG-002 note, MR-001 record and closure
+docs. The Phase 1 generator, inventory, register notes and site copy give the current reason and
+size constraint; stale 27 GB code notes are fixed. CR-051 records the pass (48 CR); PLAN rev 54.
+
+Build 9,954 pages; gate PASS, 0 warnings; figures check passes.
+
 ## rev 96 — 2026-12-18
 
 **R30 now reads its closure facts from PLAN §31.**

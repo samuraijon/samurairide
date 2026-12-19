@@ -274,7 +274,7 @@ export const branches: Branch[] = [
     pages: [],
     gaps: [
       'The power curve is self-selected riders from one activity shard, not a population; no laboratory test, body mass or training history is held.',
-      'Durability (H2) and TT pacing (H3) need per-second time series: the activities, raw_json and timeseries_exceptions tables are held, but the 46.95 GB timeseries table is not (LIM-016).',
+      'Durability (H2) and TT pacing (H3) need per-second time series: the activities, raw_json and timeseries_exceptions tables are held, but the 46.95 GB timeseries table is not held (LIM-016): it is an accepted out-of-scope limit for release 1 because it does not fit the 32 GB workspace, and no release step depends on it.',
       `Sport DB 2.0 adds ${h4F.coverage_sessions.formatted} cycling sessions with breathing rate; Dem.txt gives age ${h4F.coverage_age_min.formatted}–${h4F.coverage_age_max.formatted} and a binary sex code (${h4F.coverage_sex_code_0.formatted} coded 0, ${h4F.coverage_sex_code_1.formatted} coded 1), but the sample is small, one ride per participant, no subgroup is compared and no power or speed is joined.`,
     ],
     nextStep:

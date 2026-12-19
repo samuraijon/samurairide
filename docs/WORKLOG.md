@@ -1,5 +1,21 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-19 — accept LIM-016 GoldenCheetah limit; record MR-001 decision
+
+- **Accepted limit.** The owner adopted option 1: the 92-file, 46,950,388,626-byte (46.95 GB)
+  GoldenCheetah OpenData timeseries table is out of scope for release 1 because it does not fit
+  the 32 GB workspace (22 GB free on 2026-12-18). The 46.95 GB download is not held; release
+  charts use the GoldenCheetah activities, raw_json and timeseries_exceptions tables already
+  held (`DS-027`), and no release step depends on the remaining 92 files.
+- **Records.** `LIM-016` is an accepted stated limit in `qms/records/limitations.csv` and PLAN §31;
+  `LIM-010` states that the mirror covers held raw data only and excludes the accepted unheld
+  table. The `PG-002` note in `releases.csv`, `MR-001` in `management-reviews.csv` and `MR-001.md`
+  record the decision; full MR-001 remains open under `LIM-015`. `CR-051` added; PLAN rev 54 and
+  CHANGELOG rev 97.
+- **Checks.** R30 derives the acceptance from PLAN §31 and checks LIM-010, PG-002, MR-001 and
+  current-state docs; tamper tests make R30 fail for the accepted-limit facts, and restore
+  passes. Build 9,954 pages; gate PASS 0 warnings; figures/branch-table check passes.
+
 ## Done 2026-12-18 — R30 derives closure facts from PLAN §31
 
 - **One owner, gate reads it.** R30 now reads the release gate, limit rows, chart and measure

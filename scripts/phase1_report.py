@@ -101,8 +101,10 @@ def main() -> int:
             f"- **GoldenCheetah:** the 185-file Hub manifest is DT-095, {total:,} bytes, with the "
             "LFS sha256 of every file. The README, the 725,712-byte athletes table, the activities "
             "table (9 shards, 2.47 GB), the raw_json table (80 files, 2.77 GB) and the "
-            "timeseries_exceptions file are held; the 92-file timeseries table (46.95 GB) is not "
-            "downloaded because it is larger than the 27 GB workspace."
+            "timeseries_exceptions file are held; the 92-file timeseries table (46.95 GB) is an "
+            "accepted out-of-scope limit for release 1 (LIM-016) because it does not fit the "
+            "32 GB workspace (22 GB free on 2026-12-18); release charts use the held GoldenCheetah "
+            "files and no release step depends on the remaining 92 files."
         )
     if eco:
         lines.append(
@@ -171,9 +173,12 @@ def main() -> int:
     ]
     if missing:
         for r in missing:
-            lines.append(f"- **{r['dataset']}** - the inventory row is still `missing`; see its note for the endpoint and the reason.")
+            if r["register_id"] == "SRC-027":
+                lines.append(f"- **{r['dataset']}** - the inventory row is still `missing`; {r['note']}")
+            else:
+                lines.append(f"- **{r['dataset']}** - the inventory row is still `missing`; see its note for the endpoint and the reason.")
     else:
-        lines.append("No Tier 0 row is open. The one remaining limit is physical: the full GoldenCheetah shard set is 52.2 GB and the workspace holds 27 GB.")
+        lines.append("No Tier 0 row is open. LIM-016 is an accepted out-of-scope limit for release 1: the 92-file GoldenCheetah timeseries table (46.95 GB) does not fit the 32 GB workspace (22 GB free on 2026-12-18), and no release step depends on it.")
     lines += [
         "",
         "Eco-Counter and GBFS are now ingested, not asserted: Eco-Counter through the official annual",

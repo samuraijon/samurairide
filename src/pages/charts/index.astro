@@ -1294,7 +1294,9 @@ const nStudies = nCharted + nExecutable + nDisposition;
           <p>
             Needs second-by-second power for identified time trials. The held GoldenCheetah tables
             are per-activity metrics and one original JSON per athlete; the per-second samples sit
-            in the timeseries table, which is not held (LIM-016).
+            in the timeseries table, which is not held (LIM-016): it is an accepted out-of-scope
+            limit for release 1 because the 46.95 GB download does not fit the 32 GB workspace,
+            and no release step depends on it.
           </p>
         </div>
       </div>

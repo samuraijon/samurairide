@@ -38,6 +38,6 @@
   "the LFS oid is the sha256 of the file content",
   "the README, athletes, activities, raw_json and timeseries_exceptions tables are held; the 92-file timeseries table is recorded, not held",
   "the manifest covers 185 files and 52,200,436,938 bytes",
-  "the timeseries download is blocked by workspace size, not by the licence"
+  "the 92-file timeseries table is an accepted limit for release 1 because 46.95 GB exceeds the 32 GB workspace, not because of the licence"
  ]
 }

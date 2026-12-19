@@ -48,8 +48,10 @@ workspace (32 GB total; 22 GB free on 2026-12-18 at closure). No candidate is le
   2,473,457,311 bytes), raw_json table (80 files, 2,772,164,506 bytes) and timeseries_exceptions
   file (3,683,410 bytes): 90 files, 5,249,305,227 bytes.
 - Every file's sha256 matches the LFS sha256 in `DT-095`.
-- The 92-file timeseries table (46,950,388,626 bytes) is not held: larger than the 32 GB workspace
-  (22 GB free on 2026-12-18; `LIM-016`).
+- The 92-file timeseries table (46,950,388,626 bytes; 46.95 GB) is not held: it does not fit
+  the 32 GB workspace (22 GB free on 2026-12-18) and is an accepted out-of-scope limit for
+  release 1 (`LIM-016`). Release charts use the GoldenCheetah files already held; nothing in
+  release 1 depends on downloading the remaining 92 files.
 - Registered as `SRC-027`, `DS-022`, `DS-027`, `DT-095`; `DT-040` now reads
   `data/raw/goldencheetah/activities/part-00000.parquet` instead of `/tmp`.
 
@@ -92,12 +94,12 @@ workspace (32 GB total; 22 GB free on 2026-12-18 at closure). No candidate is le
 | MMASH 1.0.0 (PhysioNet, doi:10.13026/cerq-fc86) | ODC ODbL 1.0, `open-licence` | 24.6 MB; 22 subjects, 153 zip members | `data/raw/mmash/`; `MMASH.zip` and `LICENSE.txt` match `SHA256SUMS.txt` | `SRC-051`, `DS-028` |
 | Sport DB 2.0 (Mendeley Data V2, doi:10.17632/kzkjkt7mx2.2) | CC BY 4.0, `open-licence` | 177.8 MB; 504 zip members, 168 datasets, 11 sports, 12 cycling datasets | `data/raw/sportdb/`; both files match the Mendeley API sha256; fetched through the browser download because the public URL is behind a Cloudflare challenge | `SRC-052`, `DS-029` |
 
-## Blocked items and what the owner must decide
+## Blocked or accepted items and what the owner must decide
 
 | Item | Reason | What the owner must decide |
 |---|---|---|
-| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 32 GB workspace (22 GB free on 2026-12-18; `LIM-016`) | See PLAN §31 (`LIM-016`) |
-| Raw-data mirror off this worktree | Needs a destination and access (`LIM-010`); the owner declined GitHub as the destination on 2026-12-18 | See PLAN §31 (`LIM-010`) |
+| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; does not fit the 32 GB workspace (22 GB free on 2026-12-18); accepted out-of-scope limit for release 1 (`LIM-016`); release charts use held GoldenCheetah files and no release step depends on the remaining 92 files | Accepted; no action for release 1. Reopen only if a larger workspace, or an expanded LIM-010 mirror scope, with at least 47 GB free plus headroom is supplied (PLAN §31, `LIM-016`) |
+| Raw-data mirror off this worktree | Needs a destination and access (`LIM-010`); the owner declined GitHub as the destination on 2026-12-18; covers held raw data only, not the accepted unheld `LIM-016` table | See PLAN §31 (`LIM-010`) |
 | Road placements before 2010 | Out of scope for release 1 (owner decision 2026-12-08, `GR-015`; no open bulk source; `LIM-017`) | No action now; reopen only on the inputs in PLAN §31 (`LIM-017`) |
 
 ## What changed in the repo

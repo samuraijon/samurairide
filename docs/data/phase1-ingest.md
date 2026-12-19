@@ -51,7 +51,7 @@
 
 ### Missing rows, with the reason
 
-- **GoldenCheetah OpenData — timeseries table** - 46.95 GB of 92 parquet shards, larger than this 32 GB workspace (22 GB free on 2026-12-18); the activities, raw_json and timeseries_exceptions tables are held. The manifest DT-095 holds every file name, size and LFS sha256.
+- **GoldenCheetah OpenData — timeseries table** - 46.95 GB of 92 parquet shards, larger than this 32 GB workspace (22 GB free on 2026-12-18); accepted out-of-scope limit for release 1 (LIM-016); the activities, raw_json and timeseries_exceptions tables are held and release charts use them; no release step depends on the remaining 92 files. The manifest DT-095 holds every file name, size and LFS sha256.
 
 ### What the held data contains
 
@@ -67,7 +67,7 @@
   - casualty: 2019 153,158, 2020 115,584, 2021 128,209, 2022 135,480, 2023 132,977
   - collision: 2019 117,536, 2020 91,199, 2021 101,087, 2022 106,004, 2023 104,258
   - vehicle: 2019 216,381, 2020 167,375, 2021 186,443, 2022 193,545, 2023 189,815
-- **GoldenCheetah:** the 185-file Hub manifest is DT-095, 52,200,436,938 bytes, with the LFS sha256 of every file. The README, the 725,712-byte athletes table, the activities table (9 shards, 2.47 GB), the raw_json table (80 files, 2.77 GB) and the timeseries_exceptions file are held; the 92-file timeseries table (46.95 GB) is not downloaded because it is larger than the 32 GB workspace (22 GB free on 2026-12-18).
+- **GoldenCheetah:** the 185-file Hub manifest is DT-095, 52,200,436,938 bytes, with the LFS sha256 of every file. The README, the 725,712-byte athletes table, the activities table (9 shards, 2.47 GB), the raw_json table (80 files, 2.77 GB) and the timeseries_exceptions file are held; the 92-file timeseries table (46.95 GB) is an accepted out-of-scope limit for release 1 (LIM-016) because it does not fit the 32 GB workspace (22 GB free on 2026-12-18); release charts use the held GoldenCheetah files and no release step depends on the remaining 92 files.
 - **Eco-Counter:** 624 counter-year rows over 6 years (2019-2024), 306,736,084 counts, all-direction only. Source: the official MobiData BW annual daily files, Dl-de/by-2-0.
 - **GBFS:** one snapshot of 3 systems with 4,594 stations. A snapshot is one timestamp, not a time series, and the page says so.
 
@@ -125,7 +125,7 @@ The narrative summary is `docs/data/variable-audit.md`, written by the same reci
 
 ## What Phase 1 leaves open
 
-- **GoldenCheetah OpenData — timeseries table** - the inventory row is still `missing`; see its note for the endpoint and the reason.
+- **GoldenCheetah OpenData — timeseries table** - the inventory row is still `missing`; 46.95 GB of 92 parquet shards, larger than this 32 GB workspace (22 GB free on 2026-12-18); accepted out-of-scope limit for release 1 (LIM-016); the activities, raw_json and timeseries_exceptions tables are held and release charts use them; no release step depends on the remaining 92 files. The manifest DT-095 holds every file name, size and LFS sha256.
 
 Eco-Counter and GBFS are now ingested, not asserted: Eco-Counter through the official annual
 MobiData BW files, GBFS as a dated snapshot. Neither is presented as a time series it is not.

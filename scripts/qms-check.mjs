@@ -1320,6 +1320,8 @@ if (existsSync(join(ROOT, 'dist'))) {
     'qms/records/README.md',
     'qms/records/limitations.csv',
     'qms/records/releases.csv',
+    'qms/records/management-reviews.csv',
+    'qms/records/MR-001.md',
     'qms/records/change-requests.csv',
     'data/register.csv',
     'data/charts.csv',
@@ -1331,6 +1333,9 @@ if (existsSync(join(ROOT, 'dist'))) {
     'docs/data/candidates.md',
     'docs/data/phase1-ingest.md',
     'docs/WORKLOG.md',
+    'src/pages/about-the-data.astro',
+    'src/lib/branches.ts',
+    'src/pages/charts/index.astro',
     'src/pages/imprint.astro',
   ];
   for (const p of required) if (!exists(p)) fail('R30', `${p} is missing`);
@@ -1345,6 +1350,12 @@ if (existsSync(join(ROOT, 'dist'))) {
     const loss = read('docs/restoration/loss-register.md');
     const register = read('data/register.csv');
     const limitationsText = read('qms/records/limitations.csv');
+    const reviewsText = read('qms/records/management-reviews.csv');
+    const mrMinute = read('qms/records/MR-001.md');
+    const aboutData = read('src/pages/about-the-data.astro');
+    const branchesText = read('src/lib/branches.ts');
+    const chartsIndex = read('src/pages/charts/index.astro');
+    const reviews = csvRows('qms/records/management-reviews.csv');
     const worklog = read('docs/WORKLOG.md');
     const candidates = read('docs/data/candidates.md');
     const phase1 = read('docs/data/phase1-ingest.md');
@@ -1422,6 +1433,30 @@ if (existsSync(join(ROOT, 'dist'))) {
       if (plainMd(planRow.input) !== plainMd(row.trigger)) badRows.push(`${row.id} trigger`);
     }
     if (badRows.length) fail('R30', `PLAN §31 LIM row(s) disagree with limitations.csv: ${badRows.join(', ')}`);
+    const reEsc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const noDependencyRe = /no release (?:chart|step|chart or step) depends|nothing in release 1 depends/i;
+    const lim016ContradictionRe = /\bLIM-016\b`?\s+(?:is\s+|remains?\s+|was\s+|still\s+)?(?:a\s+)?(?:blocked|rejected)\b|\bLIM-016\b`?[^.]{0,40}\b(?:blocks?|rejects?)\b|\b(?:blocks?|rejects?)\s+`?LIM-016\b|\b(?:blocked|rejected)\b(?:\s+[\w-]+){0,8}\s+\(?`?LIM-016\b/i;
+    const lim016Plan = limitRows.get('LIM-016');
+    const lim016Csv = limits.find((r) => r.id === 'LIM-016');
+    const lim016Spec = lim016Plan && lim016Plan.disposition.match(/timeseries table \((\d+) files, [\d,]+ bytes; ([\d.]+) GB\)/i);
+    const lim016Ws = lim016Plan && lim016Plan.disposition.match(/workspace filesystem is (\d+) GB with (\d+) GB free on (\d{4}-\d{2}-\d{2})/);
+    const lim016Files = lim016Spec ? lim016Spec[1] : '';
+    const lim016Gb = lim016Spec ? lim016Spec[2] : '';
+    const lim016WsTotal = lim016Ws ? lim016Ws[1] : '';
+    const lim016WsFree = lim016Ws ? lim016Ws[2] : '';
+    const lim016WsDate = lim016Ws ? lim016Ws[3] : '';
+    const lim016GbRe = lim016Gb ? new RegExp(`\\b${reEsc(lim016Gb)}\\s*GB\\b`) : null;
+    const lim016FilesRe = lim016Files ? new RegExp(`\\b${reEsc(lim016Files)}\\s+files\\b|\\b${reEsc(lim016Files)}-file\\b`) : null;
+    const lim016WorkspaceRe = lim016Ws ? new RegExp(`workspace filesystem is ${reEsc(lim016WsTotal)} GB with ${reEsc(lim016WsFree)} GB free on ${reEsc(lim016WsDate)}`) : null;
+    const lim016BelowRe = lim016Gb ? new RegExp(`below the ${reEsc(lim016Gb)} GB needed`) : null;
+    const lim016WsTotalRe = lim016WsTotal ? new RegExp(`\\b${reEsc(lim016WsTotal)}\\s*GB\\b`) : null;
+    const lim016WsTotalWorkspaceRe = lim016WsTotal ? new RegExp(`(?:\\b${reEsc(lim016WsTotal)} GB workspace|workspace filesystem is ${reEsc(lim016WsTotal)} GB)`, 'i') : null;
+    const lim016ExceedRe = lim016Gb && lim016WsTotal ? new RegExp(`${reEsc(lim016Gb)} GB exceeds the ${reEsc(lim016WsTotal)} GB workspace`, 'i') : null;
+    if (!lim016Plan || !lim016Csv) {
+      fail('R30', 'LIM-016 is missing from PLAN §31 or limitations.csv');
+    } else if (!lim016Spec || !lim016Ws) {
+      fail('R30', 'PLAN §31 LIM-016 does not state the file count, size and workspace constraint');
+    }
     const limitWord = expectedLimitCount === 1 ? 'limit' : 'limits';
     if (!new RegExp(`\\b${expectedLimitCount} stated ${limitWord}\\b`, 'i').test(norm(planOpen))) {
       fail('R30', `PLAN opening does not state ${expectedLimitCount} stated ${limitWord}`);
@@ -1477,6 +1512,18 @@ if (existsSync(join(ROOT, 'dist'))) {
       if (/release manifest/i.test(expectedGate) && !/\bno manifest\b/i.test(verifiedLine)) {
         fail('R30', 'PLAN §31 verified line does not record that no release manifest exists');
       }
+      const verifiedMr = verifiedLine.match(/(\d+) management-review rows?/i);
+      if (!verifiedMr) {
+        fail('R30', 'PLAN §31 verified line does not state the management-review row count');
+      } else if (Number(verifiedMr[1]) !== reviews.length) {
+        fail('R30', `PLAN §31 verified line states ${verifiedMr[1]} management-review row(s); management-reviews.csv has ${reviews.length}`);
+      }
+      if (!/\bLIM-016\b[^.]*\baccept(?:ed|ance)?\b|\baccept(?:ed|ance)?\b[^.]*\bLIM-016\b/i.test(verifiedLine) || !lim016GbRe || !lim016GbRe.test(verifiedLine) || !lim016WsTotalRe || !lim016WsTotalRe.test(verifiedLine)) {
+        fail('R30', `PLAN §31 verified line does not record LIM-016 acceptance and its ${lim016Gb || '?'} GB workspace reason`);
+      }
+      if (/0 management-review rows|header-only/i.test(verifiedLine)) {
+        fail('R30', 'PLAN §31 verified line still says there are no management-review rows');
+      }
     }
     for (const [id, expectedStatus] of planReleaseStatuses) {
       const row = releases.find((r) => r.id === id);
@@ -1494,6 +1541,10 @@ if (existsSync(join(ROOT, 'dist'))) {
         fail('R30', `${gateMatch[1]} is missing from releases.csv`);
       } else {
         if (!hasCanonical(pg.note || '')) fail('R30', `${gateMatch[1]} note does not carry the PLAN §31 release gate sentence`);
+        const pgNote = pg.note || '';
+        if (!/\bLIM-016\b/.test(pgNote) || !lim016GbRe || !lim016GbRe.test(pgNote) || !/\baccept(?:ed|ance)?\b/i.test(pgNote) || !lim016WsTotalWorkspaceRe || !lim016WsTotalWorkspaceRe.test(pgNote) || !noDependencyRe.test(pgNote)) {
+          fail('R30', `${gateMatch[1]} note does not record the accepted LIM-016 limit with its workspace reason and no release dependency`);
+        }
         const gateCharts = expectedGate.match(/all (\d+) release-1 charts/i);
         if (!gateCharts) {
           fail('R30', 'PLAN §31 release gate sentence does not state the release chart count');
@@ -1510,6 +1561,94 @@ if (existsSync(join(ROOT, 'dist'))) {
           fail('R30', `${gateMatch[1]} must leave signed_role and signed pending for the signer`);
         }
       }
+    }
+
+    // LIM-016 acceptance, LIM-010 consistency and the MR-001 decision record.
+    const reviewHeader = reviewsText.split(/\r?\n/)[0];
+    if (reviewHeader !== 'id,date,inputs,decisions,actions,next') {
+      fail('R30', `management-reviews.csv header is "${reviewHeader}", expected id,date,inputs,decisions,actions,next`);
+    }
+    if (reviews.length !== 1) fail('R30', `management-reviews.csv has ${reviews.length} rows; expected the single MR-001 closure decision row`);
+    const mr001 = reviews.find((r) => r.id === 'MR-001');
+    if (!mr001) {
+      fail('R30', 'management-reviews.csv has no MR-001 closure decision row');
+    } else {
+      const mrInputs = mr001.inputs || '';
+      const mrDecisions = mr001.decisions || '';
+      const mrText = [mr001.date, mrInputs, mrDecisions, mr001.actions, mr001.next].filter(Boolean).join(' ');
+      if (!/\bLIM-016\b/.test(mrInputs) || !lim016GbRe || !lim016GbRe.test(mrInputs) || !lim016WsTotalRe || !lim016WsTotalRe.test(mrInputs)) {
+        fail('R30', `MR-001 inputs do not record the LIM-016 ${lim016Gb || '?'} GB / ${lim016WsTotal || '?'} GB workspace reason`);
+      }
+      if (!/\bLIM-016\b/.test(mrDecisions) || !/\baccept(?:ed|ance)?\b/i.test(mrDecisions) || !lim016ExceedRe || !lim016ExceedRe.test(mrDecisions) || !/\bLIM-010\b/.test(mrDecisions) || !noDependencyRe.test(mrDecisions)) {
+        fail('R30', 'MR-001 does not record LIM-016 as accepted with the workspace reason, LIM-010 scope and no release dependency');
+      }
+      if (!/\bLIM-016\b/.test(mrText)) fail('R30', 'MR-001 has no LIM-016 closure decision');
+    }
+    if (!/Accept\s+`?LIM-016`?\s+as an out-of-scope stated limitation/i.test(mrMinute) || /Reject(?:ed|ing)?\s+`?LIM-016/i.test(mrMinute) || !lim016GbRe || !lim016GbRe.test(mrMinute) || !lim016WsTotalRe || !lim016WsTotalRe.test(mrMinute) || !/\bLIM-010\b/.test(mrMinute) || !noDependencyRe.test(mrMinute)) {
+      fail('R30', 'qms/records/MR-001.md does not record the LIM-016 acceptance, workspace reason, LIM-010 scope and no release dependency');
+    }
+    if (/management-reviews\.csv\s+is\s+header-only/i.test(closureChecksText)) {
+      fail('R30', 'closure text still says management-reviews.csv is header-only');
+    }
+    if (lim016Plan && lim016Csv) {
+      if (!/Disposition:\s*Stated limit:\s*accepted\b/i.test(lim016Plan.disposition)) fail('R30', 'PLAN §31 does not record LIM-016 as an accepted stated limit');
+      if (/\bblocked\b/i.test(lim016Plan.disposition) || /\bblocked\b/i.test(lim016Csv.why_not_closed)) fail('R30', 'LIM-016 is still treated as blocked');
+      for (const [where, text] of [['PLAN §31', lim016Plan.disposition], ['limitations.csv', lim016Csv.why_not_closed]]) {
+        const nt = norm(text);
+        if (!/\baccept(?:ed|ance)?\b/i.test(text) || !lim016GbRe || !lim016GbRe.test(text) || !lim016FilesRe || !lim016FilesRe.test(text) || !lim016WorkspaceRe || !lim016WorkspaceRe.test(nt) || !lim016BelowRe || !lim016BelowRe.test(nt)) {
+          fail('R30', `LIM-016 in ${where} does not state the ${lim016Gb || '?'} GB, ${lim016Files || '?'}-file, ${lim016WsTotal || '?'} GB workspace reason`);
+        }
+        if (!/release charts use/i.test(text) || !/GoldenCheetah files|activities, raw_json and timeseries_exceptions/.test(text) || !noDependencyRe.test(text)) {
+          fail('R30', `LIM-016 in ${where} does not state that release charts use the held GoldenCheetah files and no release step depends on the unheld files`);
+        }
+      }
+      if (!/^None unless reopened\./i.test(lim016Csv.trigger)) fail('R30', 'LIM-016 trigger does not say it is accepted unless reopened');
+    }
+    const lim010Plan = limitRows.get('LIM-010');
+    const lim010Csv = limits.find((r) => r.id === 'LIM-010');
+    if (!lim010Plan || !lim010Csv) {
+      fail('R30', 'LIM-010 is missing from PLAN §31 or limitations.csv');
+    } else {
+      for (const [where, text] of [['PLAN §31', lim010Plan.disposition], ['limitations.csv', lim010Csv.why_not_closed]]) {
+        if (!/\bLIM-016\b/.test(text) || !/\baccept(?:ed|ance)?\b/i.test(text) || !/\bnot held\b/i.test(text) || !/held raw data only/i.test(text)) {
+          fail('R30', `LIM-010 in ${where} does not align with the accepted LIM-016 limit and held-raw mirror scope`);
+        }
+      }
+    }
+    const wrongGoldenSize = (text) => {
+      const n = norm(text);
+      const vals = [];
+      for (const re of [
+        /GoldenCheetah timeseries table\s*\([^)]{0,80}?(\d+(?:\.\d+)?)\s*GB/gi,
+        /(\d+(?:\.\d+)?)\s*GB\s+GoldenCheetah timeseries table/gi,
+      ]) {
+        for (const m of n.matchAll(re)) vals.push(m[1]);
+      }
+      return lim016Gb ? vals.some((v) => v !== lim016Gb) : vals.length > 0;
+    };
+    for (const [file, text] of [
+      ['PLAN opening', planOpen],
+      ['STATUS.md', status],
+      ['docs/restoration/STATUS.md', board],
+      ['qms/records/README.md', readme],
+      ['docs/data/candidates.md', candidates],
+      ['docs/data/phase1-ingest.md', phase1],
+      ['data/register.csv', register],
+      ['src/pages/about-the-data.astro', aboutData],
+      ['src/lib/branches.ts', branchesText],
+      ['src/pages/charts/index.astro', chartsIndex],
+    ]) {
+      const nt = norm(text);
+      if (!/\bLIM-016\b/.test(text) || !/\baccept(?:ed|s|ance)?\b/i.test(text) || !lim016GbRe || !lim016GbRe.test(text) || !lim016WsTotalRe || !lim016WsTotalRe.test(text) || !noDependencyRe.test(text)) {
+        fail('R30', `${file} does not record the accepted LIM-016 limit, its ${lim016Gb || '?'} GB workspace reason and no release dependency`);
+      }
+      if (!/\bLIM-016\b[^.]{0,120}\baccept(?:ed|s|ance)?\b|\baccept(?:ed|s|ance)?\b[^.]{0,120}\bLIM-016\b/i.test(nt)) {
+        fail('R30', `${file} does not state LIM-016 as accepted in the same sentence`);
+      }
+      if (lim016ContradictionRe.test(nt)) {
+        fail('R30', `${file} contradicts the LIM-016 acceptance`);
+      }
+      if (wrongGoldenSize(text)) fail('R30', `${file} states a GoldenCheetah timeseries size other than ${lim016Gb || '?'} GB`);
     }
 
     // Blocked and deferred scope rows, and the R4 state, derive from PLAN §31.

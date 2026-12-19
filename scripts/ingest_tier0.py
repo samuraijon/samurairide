@@ -198,7 +198,7 @@ def main() -> int:
     # GoldenCheetah: manifest, the two small files, and the tables that fit the
     # workspace. The activities, raw_json and timeseries_exceptions tables are
     # held and hash-checked against the manifest; the 46.95 GB timeseries table
-    # does not fit.
+    # does not fit the 32 GB workspace and is an accepted limit for release 1.
     for rel, label, note, url in (
         ("data/raw/goldencheetah/README.md", "GoldenCheetah OpenData — README", "Deposit description, CC0",
          "https://huggingface.co/datasets/GoldenCheetah/opendata-test/resolve/main/README.md"),
@@ -268,9 +268,11 @@ def main() -> int:
             "files": len(ts), "bytes": sum(int(m["bytes"]) for m in ts),
             "sha256": "", "rows": "", "columns": 0, "header": "", "status": "missing",
             "note": f"{sum(int(m['bytes']) for m in ts) / 1e9:.2f} GB of {len(ts)} parquet shards, "
-                    "larger than this 27 GB workspace; the activities, raw_json and "
-                    "timeseries_exceptions tables are held. The manifest DT-095 holds every "
-                    "file name, size and LFS sha256.",
+                    "larger than this 32 GB workspace (22 GB free on 2026-12-18); accepted "
+                    "out-of-scope limit for release 1 (LIM-016); the activities, raw_json and "
+                    "timeseries_exceptions tables are held and release charts use them; no "
+                    "release step depends on the remaining 92 files. The manifest DT-095 holds "
+                    "every file name, size and LFS sha256.",
         })
     else:
         rows.append(missing_row(

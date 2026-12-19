@@ -1,8 +1,8 @@
 # STATUS — Samurai Ride rewrite
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
-**Last updated:** 18 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** final — content, data and chart engineering complete (2026-12-18). PLAN §31 is the single closure record; this file does not keep a second open-row table. No executable content, data or chart engineering item remains. The 18 stated limits are in `qms/records/limitations.csv`. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, UCI road results 2024–2026 are held and charted, cyclingdata is held as published stage facts, placements are held 2010–2026 (GR-007), and pre-2010 placements are out of scope for release 1 (LIM-017; recorded owner decision 2026-12-08, GR-015). 88 charts; 16-measure table and 88-chart branch table match the files; 42 studies = 27 executed + 0 executable + 15 written dispositions; 9,954 pages build; `qms-check` PASS, 0 warnings.
+**Last updated:** 19 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
+**Plan status:** final — content, data and chart engineering complete (2026-12-19). PLAN §31 is the single closure record; this file does not keep a second open-row table. No executable content, data or chart engineering item remains. The 18 stated limits are in `qms/records/limitations.csv`. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, UCI road results 2024–2026 are held and charted, cyclingdata is held as published stage facts, placements are held 2010–2026 (GR-007), and pre-2010 placements are out of scope for release 1 (LIM-017; recorded owner decision 2026-12-08, GR-015). The full 46.95 GB GoldenCheetah timeseries table (92 files) is an accepted limit for release 1 (LIM-016): it is out of scope because it does not fit the 32 GB workspace (22 GB free on 2026-12-18), release charts use the GoldenCheetah files already held, and no release step depends on the remaining 92 files. 88 charts; 16-measure table and 88-chart branch table match the files; 42 studies = 27 executed + 0 executable + 15 written dispositions; 9,954 pages build; `qms-check` PASS, 0 warnings.
 
 **Release gate status:** PG-002 is blocked, not signed: PR-005 requires an audit sample covering all 88 release-1 charts (AUD-010 covers 74; CH-075 to CH-088 were added later), a release manifest (site version, data version, script versions), and a signature by a permitted signer who did not author the content; LIM-011 human checks must also pass.
 
@@ -59,7 +59,7 @@
 | Tier 0 ingest (Korf, Janssens, Bike Book, GoldenCheetah, STATS19, Eco-Counter, GBFS) | done, one physical limit | `data/derived/tier0-inventory.csv`: 38 rows, 37 present, 1 blocked; Korf 4,466,832 rows, Janssens 769,311 results + 8,094 course rows + 8,093 GPX members, Bike Book 80,413 files; STATS19 2019–2023 × 3 tables; Eco-Counter 624 counter-years; GBFS 4,594 stations; GoldenCheetah 185-file manifest, activities/raw_json/timeseries_exceptions tables held (90 files, 5.25 GB, hashes match DT-095) |
 | Wikidata cycling extract and coverage funnel | done | `wikidata-races.csv` 41,480 race items, `wikidata-teams.csv` 304, `wikidata-coverage.csv` 12 steps; 508/1,659 corpus names match exactly and 1,064 by tokens; registry teams 0/72 exact and 6/72 by tokens |
 | LeTourDataSet ingest and validation | done | `letour-editions.csv` 118 editions (113 men, 5 women); `letour-validation.csv` 6/6 ingest checks pass; 198 cross-check rows against DT-001, 179 agree and 19 differ (as-ran 2025 and 2026) |
-| GoldenCheetah full deposit, Eco-Counter, GBFS | done, one physical limit | GoldenCheetah: manifest + README + athletes + activities (9 shards, 2.47 GB) + raw_json (80 files, 2.77 GB) + timeseries_exceptions (3.7 MB) held (DT-095, 185 files, 52.2 GB listed with LFS sha256; DS-027); Eco-Counter: DT-096, 624 counter-years 2019–2024, 306,736,084 counts; GBFS: DT-097, 3 systems, 4,594 stations at one timestamp. The 92-file timeseries table (46.95 GB) is not downloaded: larger than the 32 GB workspace (22 GB free on 2026-12-18; LIM-016) |
+| GoldenCheetah full deposit, Eco-Counter, GBFS | done, one accepted limit | GoldenCheetah: manifest + README + athletes + activities (9 shards, 2.47 GB) + raw_json (80 files, 2.77 GB) + timeseries_exceptions (3.7 MB) held (DT-095, 185 files, 52.2 GB listed with LFS sha256; DS-027); Eco-Counter: DT-096, 624 counter-years 2019–2024, 306,736,084 counts; GBFS: DT-097, 3 systems, 4,594 stations at one timestamp. The 92-file timeseries table (46.95 GB) is not downloaded: it does not fit the 32 GB workspace (22 GB free on 2026-12-18) and is an accepted out-of-scope limit for release 1 (LIM-016); release charts use the held GoldenCheetah files and no release step depends on it |
 | STATS19 2019–2020 | done | DT-094: streamed from the complete 1979-latest files, hashed whole responses; 2019 casualty 153,158 / collision 117,536 / vehicle 216,381; 2020 115,584 / 91,199 / 167,375; 2019–2020 keeps 268,742 / 208,735 / 383,756 rows |
 
 ## Data acquisition — candidate queue and open data (2026-12-18)
@@ -79,12 +79,12 @@
 
 Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages × 18 columns, 1903–2024, MIT, published stage facts) and UCI road results 2024–2026 (`SRC-054`, `DS-031`, `DT-109`; 2,419 competitions, 26,805 events, 1,367,575 result rows, official-facts). From PLAN §25: MMASH 1.0.0 (`SRC-051`, `DS-028`; 24.6 MB, ODC ODbL 1.0, sha256 verified) and Sport DB 2.0 (`SRC-052`, `DS-029`; 177.8 MB, CC BY 4.0, sha256 verified; CYC sessions ingested to `DT-112` with age and binary sex code from `Dem.txt`, charted as `CH-088`).
 
-### Blocked data items — exact reason and owner decision
+### Blocked or accepted data items — exact reason and owner decision
 
 | Item | Reason | What the owner must decide |
 |---|---|---|
-| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; larger than the 32 GB workspace (22 GB free on 2026-12-18; LIM-016) | See PLAN §31 (LIM-016) |
-| Raw-data mirror off this worktree | Raw data is 7.6 GB in 83,624 files (2026-12-18); needs a destination and access (LIM-010); the owner declined GitHub as the destination on 2026-12-18 | See PLAN §31 (LIM-010) |
+| GoldenCheetah timeseries table | 46.95 GB across 92 parquet files; does not fit the 32 GB workspace (22 GB free on 2026-12-18); accepted out-of-scope limit for release 1 (LIM-016); release charts use held GoldenCheetah files and no release step depends on the remaining 92 files | Accepted; no action for release 1. Reopen only if a larger workspace, or an expanded LIM-010 mirror scope, with at least 47 GB free plus headroom is supplied (PLAN §31) |
+| Raw-data mirror off this worktree | Raw data is 7.6 GB in 83,624 files (2026-12-18); needs a destination and access (LIM-010); the owner declined GitHub as the destination on 2026-12-18. The mirror covers held raw data only. The accepted LIM-016 table (92 files, 46.95 GB) is not held; no release step depends on it | See PLAN §31 (LIM-010) |
 | Road placements before 2010 | No open bulk source; ProCyclingStats is the only complete route (LIM-017; GR-015 decision recorded 2026-12-08) | See PLAN §31 (LIM-017) |
 
 ## Phase 2 — variable audit
@@ -140,7 +140,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Trust pages | done: imprint, disclaimer, privacy, terms, corrections, accessibility, advertising |
 | IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps; 18 stated limitations are now recorded; gate R28 |
 | Methods page to §25 | done (`/method/`) |
-| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 95) |
+| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 97) |
 
 ## Decisions recorded
 
@@ -173,13 +173,17 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 PLAN §31 is the only closure record. It lists every remaining limitation, blocked scope decision,
 deferred item and release-record row with the exact owner or external input required. This file
 does not keep a second copy. `qms/records/limitations.csv` holds the 18 structured limitation rows;
-`qms/records/releases.csv` holds `PG-001` (`released`) and `PG-002` (`blocked`). The agent does not
+`qms/records/releases.csv` holds `PG-001` (`released`) and `PG-002` (`blocked`), whose note records
+the accepted `LIM-016` limitation. `qms/records/management-reviews.csv` and `MR-001.md` record the
+owner's LIM-016 acceptance decision; full MR-001 remains open under LIM-015. The agent does not
 invent legal facts, owner approvals, credentials or human test results.
 
 Closed since the previous pass (not open items): UCI road results 2024–2026 are held from the
 official Competition API (`SRC-054`, `DS-031`, `DT-109`) and charted as CH-086 (`DT-110`).
-IMS limits LIM-001–005 and LIM-012 keep their stated triggers in PLAN §31. R4, the remaining
-crossover cards, deferred models, sensitive charts, LR-006/I3 and LR-008 point to PLAN §31.
+IMS limits LIM-001–005 and LIM-012 keep their stated triggers in PLAN §31. LIM-016 is accepted
+as an out-of-scope limit for release 1, and MR-001 records that decision; the full MR-001 review
+remains open under LIM-015. R4, the remaining crossover cards, deferred models, sensitive charts,
+LR-006/I3 and LR-008 point to PLAN §31.
 
 ## Major findings — closed or deferred
 
@@ -187,7 +191,7 @@ crossover cards, deferred models, sensitive charts, LR-006/I3 and LR-008 point t
 - **MAJ-2**: closed by decision. Every sub-100 chart carries a written small-sample note; no data was padded and no chart was withheld.
 - **MAJ-4**: closed for the 74 chart pages audited. AUD-010 measured 74 of 74 with limits and related blocks, 74 of 74 inside 300–600 words, and 74 of 74 `/charts/` thumbnails; `/charts/profile-taxonomy/` is the 105 KB reference page for the §8.1 order. CH-075 to CH-088 use the same template and are checked by R24, R25 and R26.
 - **MAJ-5**: closed in code. The gate runs in CI and a fatal opens or updates a GitHub issue. Delivery of GitHub's email depends on the owner's notification settings (LIM-014).
-- **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. Data acquisition is closed (2026-12-18): the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, cyclingdata is held as published stage facts, and UCI road results 2024–2026 are held from the official Competition API. The 46.95 GB timeseries table is LIM-016; pre-2010 placements are LIM-017. The off-GitHub mirror is deferred to the owner (LIM-010); the custom domain is LIM-007.
+- **MAJ-6**: the fetch path, clean-clone reproduction and CI deploy are done. Data acquisition is closed (2026-12-18): the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, cyclingdata is held as published stage facts, and UCI road results 2024–2026 are held from the official Competition API. The 46.95 GB timeseries table is an accepted out-of-scope limit for release 1 (LIM-016); pre-2010 placements are LIM-017. The off-GitHub mirror is deferred to the owner (LIM-010) and covers held raw data only; the custom domain is LIM-007.
 
 Every remaining limitation, blocked scope decision, deferred item and release-record row is in
 PLAN §31. The structured limit register is

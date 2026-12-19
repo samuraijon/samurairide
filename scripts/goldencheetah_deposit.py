@@ -9,9 +9,10 @@ LFS sha256 in the API, which is the checksum this inventory records.
 The full deposit is about 52 GB of compressed shards (the plan's 107 GB figure
 is the uncompressed activity set). The README, athletes, activities (2.47 GB),
 raw_json (2.77 GB) and timeseries_exceptions tables are held and hash-checked;
-the 92-file timeseries table (46.95 GB) does not fit in this 27 GB workspace and
-is recorded by name, size and LFS hash. The full download remains a written
-blocker with the exact endpoint.
+the 92-file timeseries table (46.95 GB) does not fit in the 32 GB workspace
+(22 GB free on 2026-12-18) and is an accepted out-of-scope limit for release 1
+(LIM-016). It is recorded by name, size and LFS hash, and no release step
+depends on downloading it.
 
 Outputs
   data/raw/goldencheetah/README.md
@@ -123,7 +124,7 @@ def main() -> int:
             "the LFS oid is the sha256 of the file content",
             "the README, athletes, activities, raw_json and timeseries_exceptions tables are held; the 92-file timeseries table is recorded, not held",
             f"the manifest covers {len(files)} files and {total:,} bytes",
-            "the timeseries download is blocked by workspace size, not by the licence",
+            "the 92-file timeseries table is an accepted limit for release 1 because 46.95 GB exceeds the 32 GB workspace, not because of the licence",
         ],
     }, indent=1) + "\n", encoding="utf-8")
 

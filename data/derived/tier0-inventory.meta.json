@@ -169,7 +169,7 @@
    "url": "https://github.com/MobilityData/gbfs/blob/master/systems.csv"
   }
  ],
- "output_sha256": "59d75c4d11638402ed5ec2a9299956f02b688b531b776a2065ca174a3c9dd879",
+ "output_sha256": "fcbb9084131e3fae5b6b43e9c5714aa90c510f1d9af2237079f862e9081dd6dd",
  "rows": 38,
  "generated": "2026-12-18",
  "licence": "Mixed: CC BY 4.0 (Korf, Janssens), CC BY-SA 4.0 (Bike Book), OGL v3.0 (STATS19), ODbL (OSM), CC0 (GoldenCheetah)",

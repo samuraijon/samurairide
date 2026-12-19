@@ -252,7 +252,7 @@ def main() -> int:
         "url": "https://huggingface.co/api/datasets/GoldenCheetah/opendata-test/tree/main?recursive=true",
         "licence": "CC0 1.0", "class": "A", "retrieved": day, "sha256": "",
         "coverage": "185 files, 52.2 GB manifest; README and 725,712-byte athletes table held",
-        "notes": "Every file's LFS sha256 is recorded in DT-095. The shards are not downloaded: 52.2 GB is larger than the 27 GB workspace, and only the activities table feeds this project.",
+        "notes": "Every file's LFS sha256 is recorded in DT-095. The README, athletes, activities, raw_json and timeseries_exceptions tables are held; the 92-file timeseries table (46.95 GB) is not downloaded and is an accepted out-of-scope limit for release 1 (LIM-016) because it does not fit the 32 GB workspace (22 GB free on 2026-12-18). Release charts use the held GoldenCheetah files and no release step depends on the remaining 92 files.",
         "refresh_grade": "R2", "last_verified": verify, "next_due": r2_due,
         "usage_basis": "open-licence",
     })
