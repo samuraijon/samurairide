@@ -1,5 +1,35 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-19 — download and measure Wikipedia team-season kit images privately
+
+- **Private copy.** `scripts/wiki_kit_crawl.py --seasons` searched English Wikipedia for
+  `insource:"kitimage"` and found 296 team-season articles. 94 had a non-empty `kitimage` file;
+  202 had the parameter blank. All 94 images (92 fair-use, 2 free; 63 JPEG, 31 PNG; 2,666,691
+  bytes; 113–361 px) are saved in gitignored `data/private/wiki-kits/images/` with a private
+  manifest. The crawler resolves file redirects and Commons fallback for licences, and stays on
+  the cached page endpoints with a 0.35 s pause; no image bytes enter `data/raw/`, git, `dist/` or
+  the site.
+- **Analysis tables.** `data/derived/wiki-kit-images.csv` (`DT-113`, 120 rows = 94 season-image
+  rows + 26 Dutch kit-parameter rows; 48 teams; seasons 2007 and 2013–2022) records measurements
+  only: hex, area share, family, licence, author, sha1 and citation. `stored` marks
+  `fair-use-analysis-only` (92), `free` (2) or blank. `data/derived/wiki-kit-palettes.csv`
+  (`DT-114`, 752 rows = 94 × 8 colours) adds saturation and lightness. Dominant families: mixed
+  71, black 9, blue 4, red 4, navy 2, white/pink/green/yellow 1 each; top-share mean 0.264.
+  The 2021 Deceuninck–Quick-Step row is present (fair-use, 250 × 250, `#004090` 0.299 / `#002030`
+  0.250).
+- **Records and separation.** `SRC-055`, `DS-032`, `DT-113` and `DT-114` added to
+  `data/register.csv`; `scripts/wiki_kit_records.py` refreshes their counts and hashes after a
+  crawl, and the public register omits private paths. PLAN §26 and rev 56 document the
+  private-analysis exception, with the Commons public archive free-only gate unchanged. `docs/data/wiki-kit-crawl.md` records the
+  method, licence separation, coverage gaps (202 blank pages, two women's teams, some photos and
+  colour swatches rather than flat drawings) and replay command. `kit-colours.md`,
+  `jersey-colour-sources.md`, `kit-archive.md`, `variables.csv`, `descriptives.csv` and their
+  generated docs are refreshed. CR-053 added (50 CR); PLAN rev 56 and CHANGELOG rev 99.
+- **Checks.** Build passes (9,954 pages); gate PASS 0 warnings including R2 200 register rows,
+  R3 `DT-113` 120 rows and `DT-114` 752 rows, and R30 closure records; figures/branch-table check
+  passes; variables audit 144 tables / 1,295 variables; private images are gitignored, untracked
+  and absent from the build output.
+
 ## Done 2026-12-19 — prepare LIM-010 raw mirror archives and upload script
 
 - **Ready without cloud credentials.** Four compressed archives in `backups/mirror/` pack the held

@@ -1,0 +1,27 @@
+{
+  "id": "DT-114",
+  "name": "Wikipedia team-season kit palettes",
+  "path": "data/derived/wiki-kit-palettes.csv",
+  "recipe": "scripts/wiki_kit_crawl.py",
+  "inputs": [
+    {
+      "id": "SRC-055",
+      "path": "https://en.wikipedia.org/w/index.php?action=query&list=search&srsearch=insource%3A%22kitimage%22&srnamespace=0&srlimit=500&format=json&formatversion=2"
+    }
+  ],
+  "generated": "2026-12-19",
+  "licence": "Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)",
+  "rules": [
+    "one row per ranked colour, up to 8 per image",
+    "share is the area share of kept pixels after border removal",
+    "sat and light are HSL saturation and lightness of the quantised colour",
+    "images stay private; only these measurements are committed"
+  ],
+  "coverage": {
+    "images": 94,
+    "colours_per_image": 8
+  },
+  "retrieved": "2026-12-19",
+  "output_sha256": "61df341b6c62914d01d60699d3f15e7dd59cf1037cebf9063e075d269550493c",
+  "rows": 752
+}

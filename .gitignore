@@ -2,6 +2,8 @@ node_modules/
 dist/
 .astro/
 data/raw/
+# Private analysis copies of Wikipedia kit images (fair-use and free; never published)
+data/private/
 .DS_Store
 *.log
 

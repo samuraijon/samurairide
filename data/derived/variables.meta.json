@@ -549,6 +549,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/wiki-kit-palettes.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/wikidata-coverage.csv"
   },
   {
@@ -576,8 +580,8 @@
    "path": "data/derived/women-share.csv"
   }
  ],
- "output_sha256": "dd5978ea9d00faa2888f4452be312c36927c5731e577d5d0d6c9b34c11d97ed9",
- "rows": 1287,
+ "output_sha256": "0c0445c11bc4862aee299941c71dcc7afc260e71b87fd11dd6c51c4989a15ac4",
+ "rows": 1295,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",
  "rules": [

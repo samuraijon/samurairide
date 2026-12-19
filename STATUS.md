@@ -140,7 +140,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages ร
 | Trust pages | done: imprint, disclaimer, privacy, terms, corrections, accessibility, advertising |
 | IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps; 18 stated limitations are now recorded; gate R28 |
 | Methods page to ยง25 | done (`/method/`) |
-| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 98) |
+| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 99) |
 
 ## Decisions recorded
 

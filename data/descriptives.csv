@@ -103,6 +103,8 @@ uci-road-2024-2026.csv,DT-109,26805,30,2024,2026,3.5,race name (normalised); sea
 uci-road-dnf.csv,DT-110,4941,22,2024,2026,0.0,race name (normalised); season,official-facts (UCI Competition API)
 grand-tour-stage-length.csv,DT-111,13,8,,,0.0,,MIT (cyclingdata package); published facts
 sportdb-respiratory.csv,DT-112,12,16,,,0.0,,CC BY 4.0 (Sport DB 2.0)
+wiki-kit-images.csv,DT-113,120,21,2007,2023,21.2,season,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-palettes.csv,DT-114,752,7,,,0.0,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
 brand-founding-review.csv,,337,11,,,35.2,,
 colour-share.csv,,194,7,2010,2026,0.0,season,
 deal-survival.csv,,15,7,,,0.0,,
@@ -141,4 +143,3 @@ sportive-events.csv,,13,14,2026,2027,0.0,ISO country; year,
 team-registry.csv,,72,2,,,0.0,team id,
 wiki-cycling-census.csv,,1200,6,,,0.0,,
 wiki-cycling-pages.csv,,7304,6,,,0.0,,
-wiki-kit-images.csv,,26,20,2019,2023,34.2,season,

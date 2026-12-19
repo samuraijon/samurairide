@@ -1226,26 +1226,34 @@ wiki-cycling-pages.csv,,category,descriptive,text,7304,7304,0.0,644,,,,,
 wiki-cycling-pages.csv,,depth,descriptive,int,7304,7304,0.0,4,0,3,,,
 wiki-cycling-pages.csv,,is_list,descriptive,text,7304,7304,0.0,2,,,,,
 wiki-cycling-pages.csv,,bytes,descriptive,int,7304,7304,0.0,5000,61,466621,,,
-wiki-kit-images.csv,,wiki,descriptive,text,26,26,0.0,1,,,,,
-wiki-kit-images.csv,,page,descriptive,text,26,26,0.0,26,,,,,
-wiki-kit-images.csv,,team,key,text,26,26,0.0,26,,,,,
-wiki-kit-images.csv,,season,key,int,26,14,46.2,2,2019,2023,season,,
-wiki-kit-images.csv,,sex,descriptive,text,26,26,0.0,2,,,,,
-wiki-kit-images.csv,,level,descriptive,text,26,26,0.0,1,,,,,
-wiki-kit-images.csv,,provenance,descriptive,text,26,26,0.0,1,,,,,
-wiki-kit-images.csv,,pattern,descriptive,text,26,14,46.2,14,,,,,
-wiki-kit-images.csv,,colour,descriptive,text,26,26,0.0,19,,,,,
-wiki-kit-images.csv,,share,outcome,float,26,26,0.0,5,0.25,1,,total;all_rows;n,
-wiki-kit-images.csv,,colour2,descriptive,text,26,19,26.9,18,,,,,
-wiki-kit-images.csv,,family,descriptive,text,26,26,0.0,6,,,,,
-wiki-kit-images.csv,,file,descriptive,text,26,1,96.2,1,,,,,
-wiki-kit-images.csv,,file_date,descriptive,empty,26,0,100.0,0,,,,,
-wiki-kit-images.csv,,licence,descriptive,empty,26,0,100.0,0,,,,,
-wiki-kit-images.csv,,artist,descriptive,empty,26,0,100.0,0,,,,,
-wiki-kit-images.csv,,sha1,descriptive,empty,26,0,100.0,0,,,,,
-wiki-kit-images.csv,,disbanded,descriptive,int,26,8,69.2,6,2002,2025,,,
-wiki-kit-images.csv,,page_url,descriptive,text,26,26,0.0,26,,,,,
-wiki-kit-images.csv,,confidence,descriptive,text,26,26,0.0,2,,,,,
+wiki-kit-images.csv,DT-113,wiki,descriptive,text,120,120,0.0,2,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,page,descriptive,text,120,120,0.0,120,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,team,key,text,120,120,0.0,74,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,season,key,int,120,108,10.0,12,2007,2023,season,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,sex,descriptive,text,120,120,0.0,2,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,level,descriptive,text,120,120,0.0,3,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,provenance,descriptive,text,120,120,0.0,2,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,pattern,descriptive,text,120,14,88.3,14,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,colour,descriptive,text,120,120,0.0,80,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,share,outcome,float,120,120,0.0,88,0.06,1,,total;all_rows;n,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,colour2,descriptive,text,120,113,5.8,77,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,family,descriptive,text,120,120,0.0,9,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,file,descriptive,text,120,95,20.8,95,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,file_date,descriptive,text,120,2,98.3,2,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,licence,descriptive,text,120,94,21.7,3,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,artist,descriptive,text,120,43,64.2,34,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,sha1,descriptive,text,120,94,21.7,94,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,disbanded,descriptive,int,120,8,93.3,6,2002,2025,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,page_url,descriptive,text,120,120,0.0,120,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,confidence,descriptive,text,120,120,0.0,2,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-images.csv,DT-113,stored,descriptive,text,120,94,21.7,2,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-palettes.csv,DT-114,file,descriptive,text,752,752,0.0,94,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-palettes.csv,DT-114,sha1,descriptive,text,752,752,0.0,94,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-palettes.csv,DT-114,rank,descriptive,int,752,752,0.0,8,1,8,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-palettes.csv,DT-114,hex,descriptive,text,752,752,0.0,301,,,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-palettes.csv,DT-114,share,outcome,float,752,752,0.0,199,0.005,0.778,,total;all_rows;n,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-palettes.csv,DT-114,sat,descriptive,float,752,752,0.0,68,0,1,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-palettes.csv,DT-114,light,descriptive,float,752,752,0.0,31,0,0.941,,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
 wikidata-coverage.csv,DT-089,step,descriptive,text,12,12,0.0,12,,,,,CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)
 wikidata-coverage.csv,DT-089,n,descriptive,int,12,12,0.0,11,0,41480,,,CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)
 wikidata-coverage.csv,DT-089,of,descriptive,int,12,12,0.0,5,0,41480,,,CC0 1.0 (Wikidata); CC BY 4.0 (DT-003)

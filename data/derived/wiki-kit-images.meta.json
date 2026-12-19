@@ -1,0 +1,28 @@
+{
+  "id": "DT-113",
+  "name": "Wikipedia team-season kit colours (measurements only)",
+  "path": "data/derived/wiki-kit-images.csv",
+  "recipe": "scripts/wiki_kit_crawl.py",
+  "inputs": [
+    {
+      "id": "SRC-055",
+      "path": "https://en.wikipedia.org/w/index.php?action=query&list=search&srsearch=insource%3A%22kitimage%22&srnamespace=0&srlimit=500&format=json&formatversion=2"
+    }
+  ],
+  "generated": "2026-12-19",
+  "licence": "Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)",
+  "rules": [
+    "images are saved only in gitignored data/private/wiki-kits/images and never published",
+    "fair-use images are marked fair-use-analysis-only in the stored column",
+    "a colour is the largest area share of the image after border removal; white is kept",
+    "season comes from the team-season article title; a photo is evidence for that page, not a colour timeline",
+    "only derived measurements (hex, share, family, citation) are committed"
+  ],
+  "coverage": {
+    "articles": 296,
+    "with_image": 94
+  },
+  "retrieved": "2026-12-19",
+  "output_sha256": "f8920fc1596a5b5e8f3028d602b8f83efb097672c6b278715f6fecb78b6d1099",
+  "rows": 120
+}
