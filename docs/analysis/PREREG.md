@@ -195,6 +195,6 @@ precedent described above. The next analysis fills an entry here first, then wri
   rides or 5 athletes, publish descriptively only and make no population claim. Report the secondary
   half difference and Bland–Altman summary beside the primary result regardless of its sign, and do
   not add further subgroup tests.
-- **Registered:** 2026-12-20, author role Methods Reviewer. The commit that first adds this PR-003
-  entry to `docs/analysis/PREREG.md` is the proof of order; its hash is recorded here by the next
-  commit before any outcome is read.
+- **Registered:** 2026-12-20, author role Methods Reviewer; first committed at `3bdda55`
+  ("Register H3 20 km TT pacing test PR-003 before reading the outcome"), before any per-second
+  pacing outcome was read. This commit records that hash, and the analysis recipe follows.
