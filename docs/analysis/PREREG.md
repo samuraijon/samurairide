@@ -118,6 +118,6 @@ recipe.
   athletes, publish descriptively only and make no population claim. Report the secondary work
   association beside the primary result regardless of its sign, and do not add further subgroup
   tests.
-- **Registered:** 2026-12-20, author role Methods Reviewer. The commit that first adds this PR-002
-  entry to `docs/analysis/PREREG.md` is the proof of order; its hash is recorded here by the next
-  commit before any outcome aggregate is read.
+- **Registered:** 2026-12-20, author role Methods Reviewer; first committed at `73688ad`
+  ("Register H2 durability test PR-002 before reading the outcome"), before any outcome aggregate was
+  computed from `DT-119`. This commit records that hash, and the analysis recipe follows.
