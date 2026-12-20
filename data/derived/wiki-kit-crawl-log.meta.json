@@ -11,30 +11,97 @@
     {
       "id": "SRC-056",
       "path": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=insource%3A%2Fkit_image%5B+%5D%2A%3D%5B+%5D%2A%5B%5E+%5Cn%7C%7D%5D%2F&srnamespace=0&srlimit=500&format=json&formatversion=2"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://ca.wikipedia.org/wiki/Categoria%3AClubs_ciclistes"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://de.wikipedia.org/wiki/Kategorie%3ARadsportteam"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_WorldTeams"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_ProTeams"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Continental_Teams_%28Europe%29"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Continental_Teams_%28America%29"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Continental_Teams_%28Asia%29"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Women%27s_Teams"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://es.wikipedia.org/wiki/Categor%C3%ADa%3AEquipos_ciclistas"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://eu.wikipedia.org/wiki/Kategoria%3ATxirrindularitza_taldeak"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://fr.wikipedia.org/wiki/Cat%C3%A9gorie%3A%C3%89quipe_cycliste"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://it.wikipedia.org/wiki/Categoria%3ASquadre_ciclistiche"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://nl.wikipedia.org/wiki/Categorie%3AWielerploeg"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://no.wikipedia.org/wiki/Kategori%3ASykkellag"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://pt.wikipedia.org/wiki/Categoria%3AEquipas_de_ciclismo"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%3A%D0%92%D0%B5%D0%BB%D0%BE%D1%81%D0%B8%D0%BF%D0%B5%D0%B4%D0%BD%D1%8B%D0%B5_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://sv.wikipedia.org/wiki/Kategori%3ACykellag"
     }
   ],
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "licence": "Crawl decisions only; source article text CC BY-SA 4.0",
   "rules": [
-    "one row per kit-image candidate or article fetch failure",
+    "one row per image candidate (kit image, page photo or lead image) or article fetch failure",
     "decision is stored, failed or skipped; failed and skipped rows carry a reason",
     "unresolved_errors counts articles that failed to fetch plus failed or skipped rows without a reason; recorded failures are resolved decisions",
     "file titles and public page URLs only; no image bytes, hashes or local paths"
   ],
   "coverage": {
-    "rows": 258,
+    "rows": 3207,
     "decisions": {
-      "stored": 256,
-      "failed": 1,
-      "skipped": 1
+      "stored": 3203,
+      "failed": 4
     },
     "unresolved_errors": 0,
     "scopes": {
-      "team-season": 95,
-      "team": 163
+      "team": 2987,
+      "team-season": 220
     }
   },
-  "retrieved": "2026-12-19",
-  "output_sha256": "7b8cd5ad0cbf37dd4b1d2b525909ff1664f86a647e5d1d6e63441b3b1ba6bd9d",
-  "rows": 258
+  "retrieved": "2026-12-20",
+  "output_sha256": "9c2debbebc2c458fafb3b2dbf543cafd09c1b3fb1c3285a88efa2b23f87e5a3d",
+  "rows": 3207
 }

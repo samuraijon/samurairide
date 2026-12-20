@@ -1,0 +1,135 @@
+{
+  "id": "DT-116",
+  "name": "Wikipedia team pages: multilingual names, images, rosters and results links",
+  "path": "data/derived/wiki-team-pages.csv",
+  "recipe": "scripts/wiki_kit_crawl.py",
+  "inputs": [
+    {
+      "id": "SRC-055",
+      "path": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=insource%3A%22kitimage%22&srnamespace=0&srlimit=500&format=json&formatversion=2"
+    },
+    {
+      "id": "SRC-056",
+      "path": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=insource%3A%2Fkit_image%5B+%5D%2A%3D%5B+%5D%2A%5B%5E+%5Cn%7C%7D%5D%2F&srnamespace=0&srlimit=500&format=json&formatversion=2"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://ca.wikipedia.org/wiki/Categoria%3AClubs_ciclistes"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://de.wikipedia.org/wiki/Kategorie%3ARadsportteam"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_WorldTeams"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_ProTeams"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Continental_Teams_%28Europe%29"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Continental_Teams_%28America%29"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Continental_Teams_%28Asia%29"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Women%27s_Teams"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://es.wikipedia.org/wiki/Categor%C3%ADa%3AEquipos_ciclistas"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://eu.wikipedia.org/wiki/Kategoria%3ATxirrindularitza_taldeak"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://fr.wikipedia.org/wiki/Cat%C3%A9gorie%3A%C3%89quipe_cycliste"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://it.wikipedia.org/wiki/Categoria%3ASquadre_ciclistiche"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://nl.wikipedia.org/wiki/Categorie%3AWielerploeg"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://no.wikipedia.org/wiki/Kategori%3ASykkellag"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://pt.wikipedia.org/wiki/Categoria%3AEquipas_de_ciclismo"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%3A%D0%92%D0%B5%D0%BB%D0%BE%D1%81%D0%B8%D0%BF%D0%B5%D0%B4%D0%BD%D1%8B%D0%B5_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://sv.wikipedia.org/wiki/Kategori%3ACykellag"
+    }
+  ],
+  "generated": "2026-12-20",
+  "licence": "Public page titles, links and counts only; article text CC BY-SA 4.0",
+  "rules": [
+    "one row per crawled team or team-season article on each Wikipedia language edition",
+    "team is the local-language page title; this records local team names, not an English translation",
+    "has_kit_image, has_photo and has_kit_params record which template/source fields exist on the page",
+    "roster_links counts unique linked article titles inside roster/squad sections and rytter templates (heuristic)",
+    "results_links counts unique linked article titles inside palmares/victory sections (heuristic; races, riders and teams can be mixed)",
+    "no private image bytes, image hashes or local paths are published"
+  ],
+  "coverage": {
+    "rows": 5213,
+    "wikis": [
+      "ca",
+      "de",
+      "en",
+      "es",
+      "eu",
+      "fr",
+      "it",
+      "nl",
+      "no",
+      "pt",
+      "ru",
+      "sv"
+    ],
+    "pages_by_wiki": {
+      "ca": 572,
+      "de": 874,
+      "en": 458,
+      "es": 531,
+      "eu": 122,
+      "fr": 956,
+      "it": 346,
+      "nl": 664,
+      "no": 191,
+      "pt": 288,
+      "ru": 162,
+      "sv": 49
+    },
+    "with_kit_image": 320,
+    "with_photo": 2885,
+    "with_kit_params": 803,
+    "roster_sections": 3192,
+    "results_sections": 4012,
+    "roster_links_total": 49307,
+    "results_links_total": 50808
+  },
+  "retrieved": "2026-12-20",
+  "output_sha256": "403178d25a5c7ef37557a36c38356dc0625d9a62cc448931d52deca4318e0ea7",
+  "rows": 5213
+}

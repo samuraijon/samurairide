@@ -11,42 +11,158 @@
     {
       "id": "SRC-056",
       "path": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=insource%3A%2Fkit_image%5B+%5D%2A%3D%5B+%5D%2A%5B%5E+%5Cn%7C%7D%5D%2F&srnamespace=0&srlimit=500&format=json&formatversion=2"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://ca.wikipedia.org/wiki/Categoria%3AClubs_ciclistes"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://de.wikipedia.org/wiki/Kategorie%3ARadsportteam"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_WorldTeams"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_ProTeams"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Continental_Teams_%28Europe%29"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Continental_Teams_%28America%29"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Continental_Teams_%28Asia%29"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://en.wikipedia.org/wiki/Category%3AUCI_Women%27s_Teams"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://es.wikipedia.org/wiki/Categor%C3%ADa%3AEquipos_ciclistas"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://eu.wikipedia.org/wiki/Kategoria%3ATxirrindularitza_taldeak"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://fr.wikipedia.org/wiki/Cat%C3%A9gorie%3A%C3%89quipe_cycliste"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://it.wikipedia.org/wiki/Categoria%3ASquadre_ciclistiche"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://nl.wikipedia.org/wiki/Categorie%3AWielerploeg"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://no.wikipedia.org/wiki/Kategori%3ASykkellag"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://pt.wikipedia.org/wiki/Categoria%3AEquipas_de_ciclismo"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%3A%D0%92%D0%B5%D0%BB%D0%BE%D1%81%D0%B8%D0%BF%D0%B5%D0%B4%D0%BD%D1%8B%D0%B5_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B"
+    },
+    {
+      "id": "SRC-057",
+      "path": "https://sv.wikipedia.org/wiki/Kategori%3ACykellag"
     }
   ],
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "licence": "Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)",
   "rules": [
-    "images are saved only in a gitignored private store and never published",
-    "fair-use images are marked fair-use-analysis-only in the stored column",
+    "images, including photographs and non-CC/fair-use files, are saved only in a gitignored private store and never published",
+    "fair-use images are marked fair-use-analysis-only; other non-free or unread licences are private-analysis-only",
+    "jersey-photo covers explicit kit image fields; page-photo covers localized infobox photos and lead page images",
     "image_kind is one of flat_jersey_drawing, photograph, colour_swatch or other; kit_params marks template-only rows",
     "a colour is the largest area share of the image after border removal; white is kept",
     "season comes from the team-season article title or the pattern name; a photo is evidence for that page, not a complete timeline",
-    "only derived measurements (hex, share, family, kind, citation) are committed; no image hash is published"
+    "only derived measurements (hex, share, family, kind, citation) are committed; no image hash or private path is published"
   ],
   "coverage": {
-    "articles": 1121,
+    "articles": 5517,
     "team_season_articles": 296,
-    "team_articles": 825,
-    "en_team_articles": 162,
-    "nl_team_articles": 663,
-    "stored_images": 256,
-    "stored_files": 251,
-    "season_images": 95,
-    "team_images": 161,
-    "failed_candidates": 1,
-    "skipped_candidates": 1,
+    "team_articles": 5221,
+    "wikis": [
+      "ca",
+      "de",
+      "en",
+      "es",
+      "eu",
+      "fr",
+      "it",
+      "nl",
+      "no",
+      "pt",
+      "ru",
+      "sv"
+    ],
+    "articles_by_wiki": {
+      "ca": 743,
+      "de": 878,
+      "en": 458,
+      "es": 557,
+      "eu": 124,
+      "fr": 971,
+      "it": 347,
+      "nl": 664,
+      "no": 193,
+      "pt": 363,
+      "ru": 162,
+      "sv": 57
+    },
+    "team_articles_by_wiki": {
+      "ca": 743,
+      "de": 878,
+      "en": 162,
+      "es": 557,
+      "eu": 124,
+      "fr": 971,
+      "it": 347,
+      "nl": 664,
+      "no": 193,
+      "pt": 363,
+      "ru": 162,
+      "sv": 57
+    },
+    "filtered_nonteam_articles": 304,
+    "stored_images": 2841,
+    "stored_files": 1936,
+    "season_images": 220,
+    "team_images": 2621,
+    "failed_candidates": 4,
+    "skipped_candidates": 0,
     "unresolved_errors": 0,
     "article_errors": 0,
-    "season_image_rows": 95,
-    "team_image_rows": 161,
-    "kit_param_rows": 68,
+    "season_image_rows": 220,
+    "team_image_rows": 2983,
+    "kit_param_rows": 803,
     "image_kinds": {
-      "flat_jersey_drawing": 194,
-      "colour_swatch": 3,
-      "other": 59
-    }
+      "photograph": 2722,
+      "flat_jersey_drawing": 381,
+      "colour_swatch": 34,
+      "other": 66
+    },
+    "provenance": {
+      "page-photo": 2886,
+      "jersey-photo": 317
+    },
+    "team_page_rows": 5213
   },
-  "retrieved": "2026-12-19",
-  "output_sha256": "10c46a1eae2cd34c1743c6ec621303113a25c026042a8fd411903c09ff281b1a",
-  "rows": 324
+  "retrieved": "2026-12-20",
+  "output_sha256": "3a99d0d4ec576ab931e94667cb0432c9f85551aa7b1ae56587e0074560e56c43",
+  "rows": 4006
 }

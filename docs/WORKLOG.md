@@ -1,5 +1,35 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-20 — multilingual private Wikipedia kit and team-page corpus
+
+- **Scope.** `scripts/wiki_kit_crawl.py --seasons --teams --fresh` now covers 12 Wikipedia
+  language editions (en, nl, fr, de, it, es, pt, no, sv, ru, eu, ca), not only English
+  team-season `kitimage` pages and English/Dutch team articles. Localized kit-image fields,
+  generic photo fields and lead `pageimage` values are captured; photos are allowed and
+  stored in the gitignored private store whether free, fair-use or licence unread.
+- **Run and result.** 5,517 articles fetched (0 article fetch errors), 304 non-team pages
+  filtered, **5,213 pages** retained. **3,207 candidates** logged: **3,203 stored**, 4
+  failed, 0 skipped, 0 unresolved errors. The stored candidates collapse to **2,841 manifest
+  rows / 1,936 distinct files** (103,872,248 bytes; 2,468 JPEG, 353 PNG, 18 GIF; 28–864 px).
+  Manifest/store audit: 0 missing, 0 orphan, all SHA-1 and byte sizes match; store remains
+  gitignored and outside git, the build, the site and the LIM-010 mirror.
+- **Measurements and inventory.** `DT-113` 4,006 rows (220 team-season, 2,983 team-article,
+  803 kit-parameter; 2,722 `photograph`, 381 `flat_jersey_drawing`, 34 `colour_swatch`,
+  66 `other`); `DT-114` 15,429 palette rows for 1,941 distinct images; `DT-115` 3,207
+  decisions; new `DT-116` `wiki-team-pages.csv` 5,213 pages (3,948 distinct local
+  page/team names; 320 kit-image fields, 2,885 photo fields, 803 kit-parameter pages;
+  3,192 roster sections with 49,307 unique links and 4,012 results sections with 50,808
+  unique links). `SRC-057` added; `SRC-055`, `SRC-056`, `DS-032`, `DT-113`–`DT-116`
+  refreshed. The four failed candidates are recorded in `DT-115`; the roster/results
+  counts are heuristic signals, not verified rosters or winner tables, and image kinds
+  are automated with no visual review.
+- **Privacy and checks.** Public derived tables contain no private path, no image hash and
+  no image bytes; 3,203 stored image rows = 2,662 free, 265 fair-use analysis-only and
+  276 unread-licence private-analysis-only (manifest rows 2,841 reflect page/provenance/
+  SHA-1 collapse). `wiki_kit_records.py` passes; figures check and `qms-check` pass with
+  0 warnings; build passes with 9,954 pages; PLAN rev 60, CHANGELOG rev 103, CR-057
+  (54 CR), STATUS and `docs/data/wiki-kit-crawl.md` record the pass.
+
 ## Done 2026-12-20 — full Commons kit candidate pool consumed
 
 - **No search ceiling.** `scripts/kit_fast_crawl.py --collect-only` followed the Commons API

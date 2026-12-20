@@ -7,22 +7,31 @@ Scope (canonical full run):
   `insource:"kitimage"`, 296 titles);
 * English Wikipedia team articles with a non-empty `kit_image` (search
   `insource:/kit_image[ ]*=[ ]*[^ \\n|}]/`, 162 titles);
-* Dutch Wikipedia team articles from the `Categorie:Wielerploeg` tree (663 team
-  articles after season/list pages are excluded), which also regenerate the
-  Dutch kit-parameter rows from template colours.
+* team articles on 12 Wikipedia language editions from their local team
+  category trees: English, Dutch, French, German, Italian, Spanish, Portuguese,
+  Norwegian, Swedish, Russian, Basque and Catalan.  Localized infobox fields
+  feed kit colours, kit images (`kitimage`, `kit_image`, `tenue`,
+  `ИзображениеФормы`, `trikot`) and team/race photographs (`imagen`, `imagem`,
+  `immagine`, `foto`, `bild`, `bilde`, `afbeelding`, `image`, `изображение`);
+  when a page has no image field the lead page image is used.  A separate
+  `wiki-team-pages.csv` inventory records local team names and heuristic
+  roster and palmares/victory-section link counts.
 
-The crawler uses page endpoints (`action=raw`, category HTML,
-`Special:FilePath`) and search API calls for discovery.  Every HTTP response is
-cached under `.cache/wiki-kits/http/`.  `kit_archive.py` and
-`kit_fast_crawl.py` remain the free-only public archive for Commons files.
+The crawler uses batch API calls for page texts, lead images and file pages,
+and `Special:FilePath` for image thumbnails.  Responses are cached under
+`.cache/wiki-kits/http/` and `.cache/wiki-kits/pages/` for replay.
+`kit_archive.py` and `kit_fast_crawl.py` remain the free-only public archive for
+Commons files.
 
-Storage rule (owner instruction, 2026-12-19): every downloaded image is saved
-under a gitignored private store, with a private manifest.  Images are never
-committed, built into the site or published, whether free or fair-use.  Only
-derived measurements are published: hex values, area shares, colour family,
-image kind, licence and citation.  Image dimensions, bytes, hashes and local
-paths stay in the private manifest.  Fair-use files are labelled
-`fair-use-analysis-only` so the owner can include or exclude them explicitly.
+Storage rule (owner instructions, 2026-12-19/20): every downloaded image,
+including photographs, is saved under a gitignored private store, with a private
+manifest.  Images are never committed, built into the site or published, whether
+free, fair-use or licence unread.  Only derived measurements are published: hex
+values, area shares, colour family, image kind, licence and citation.  Image
+dimensions, bytes, hashes and local paths stay in the private manifest.
+Fair-use files are labelled `fair-use-analysis-only`; other non-free or unread
+licences are labelled `private-analysis-only` so the owner can include or
+exclude them explicitly.
 
 Every kit-image candidate is recorded in the committed crawl log
 (`data/derived/wiki-kit-crawl-log.csv`) as stored, failed or skipped with a
@@ -61,11 +70,13 @@ import io
 import json
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
@@ -73,12 +84,18 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 HTTP = ROOT / ".cache" / "wiki-kits" / "http"
+PAGE_CACHE = ROOT / ".cache" / "wiki-kits" / "pages"
 PRIVATE = ROOT / "data" / "private" / "wiki-kits"
 IMAGES = PRIVATE / "images"
 MANIFEST = PRIVATE / "manifest.csv"
 IMG_OUT = ROOT / "data/derived/wiki-kit-images.csv"
 PAL_OUT = ROOT / "data/derived/wiki-kit-palettes.csv"
 LOG_OUT = ROOT / "data/derived/wiki-kit-crawl-log.csv"
+PAGES_OUT = ROOT / "data/derived/wiki-team-pages.csv"
+TEAM_PAGE_FIELDS = [
+    "wiki", "page", "scope", "team", "has_kit_image", "has_photo", "has_kit_params",
+    "roster_section", "roster_links", "results_section", "results_links", "page_url",
+]
 UA = "SamuraiRideDataBot/0.5 (https://github.com/samuraijon; samuraijon@users.noreply.github.com)"
 FREE = re.compile(r"(cc0|cc[- ]?zero|public domain|pd-|cc[ -]by(-sa)?|cc-by|cc by|gfdl|gnu free documentation)", re.I)
 KITIMAGE_QUERY = 'insource:"kitimage"'
@@ -95,17 +112,58 @@ CATEGORIES = {
         "Category:UCI Women's Teams",
     ],
     "nl": ["Categorie:Wielerploeg"],
-    "de": ["Kategorie:Radsportteam"],
     "fr": ["Catégorie:Équipe cycliste"],
+    "de": ["Kategorie:Radsportteam"],
+    "it": ["Categoria:Squadre ciclistiche"],
+    "es": ["Categoría:Equipos ciclistas"],
+    "pt": ["Categoria:Equipas de ciclismo"],
+    "no": ["Kategori:Sykkellag"],
+    "sv": ["Kategori:Cykellag"],
+    "ru": ["Категория:Велосипедные команды"],
+    "eu": ["Kategoria:Txirrindularitza taldeak"],
+    "ca": ["Categoria:Clubs ciclistes"],
 }
 
 KIT_KEYS = re.compile(
-    r"^[ \t]*\|[ \t]*(pattern_[a-z]+\d*|body\d*|leftarm\d*|rightarm\d*|shorts\d*|socks\d*|"
-    r"kit_image|kitimage|tenue|geldig|valid|disbanded|opgeheven|status)[ \t]*=[ \t]*([^\r\n]*)$",
+    r"^[ \t]*\|[ \t]*(pattern_[a-z_]+\d*|patron_[a-z_áéíóúñ]+\d*|trama_[a-z_áéíóúñ]+\d*|"
+    r"body\d*|leftarm\d*|rightarm\d*|shorts\d*|socks\d*|cuerpo\d*|brazoizq\d*|brazoder\d*|"
+    r"braçoesquerdo|braçodireito|pantalon|pantalón|calcetines|calcetines\d*|"
+    r"kit_image|kitimage|tenue|maillot|maglia|camiseta|trikot|uniforme|equipacion|equipación|"
+    r"изображениеформы|изображение|imagen|imagem|immagine|image|bild|foto|bilde|afbeelding|photo|"
+    r"geldig|valid|saison|season|sesong|stagione|temporada|disbanded|opgeheven|aufgeloest|"
+    r"dissoute|dismessa|распалась|status)[ \t]*=[ \t]*([^\r\n]*)$",
     re.I | re.M,
 )
 YEAR = re.compile(r"(19|20)\d{2}")
-JERSEY_WORDS = re.compile(r"(jersey|maillot|tenue|shirt|tricot|trikot|camiseta|maglia|\bkit\b)", re.I)
+JERSEY_WORDS = re.compile(r"(jersey|maillot|tenue|shirt|tricot|trikot|camiseta|maglia|camisola|\bkit\b)", re.I)
+KIT_IMAGE_PARAMS = ("kit_image", "kitimage", "tenue", "изображениеформы", "trikot")
+PAGE_IMAGE_PARAMS = (
+    "image", "imagen", "imagem", "immagine", "foto", "bild", "bilde", "afbeelding",
+    "изображение", "photo",
+)
+TEAM_EVIDENCE = re.compile(
+    r"(?:Infobox\s+(?:Équipe cycliste|cycling team|Radsportteam|Squadra di ciclismo)|"
+    r"Ficha de equipo ciclista|Info/Equipa de ciclismo|Squadra di ciclismo|Cykelsportlag|"
+    r"Infoboks sykkellag|Велосипедная команда|équipe cycliste|radsportteam|squadra di ciclismo|"
+    r"equipo ciclista|equipa de ciclismo|equipe de ciclismo|cykellag|sykkellag|велокоманда|"
+    r"txirrindularitza taldea|clubs ciclistes|wielerploeg)",
+    re.I,
+)
+SUBCAT_SKIP = re.compile(
+    r"(?:\b(?:19|20)\d{2}\b|\b(?:by year|naar jaar|per anno|por a[nñ]o|par ann[eé]e|nach Saison|"
+    r"saison|season|seizoen|stagione|temporada|s[eä]song|сезон|по годам|stub|manager|coach|directeur|"
+    r"ploegleider|nazional[ei]|riders?|cyclists?|coureurs?|ciclisti|wielrenners?|radrennfahrer|"
+    r"corredores?|kolarze|велогонщики|plantilla|list|lista|lijst|listes)\b|plantilles|"
+    r"wielerploegleider|futbol|futbolistes|football|futebol|calcio|fussball|baloncesto|basket|"
+    r"handbal|atletes|entrenadors|jugadors|esportistes|sportistes|nadadors|tenistes|rugby|hockey|"
+    r"beisbol|voleibol)",
+    re.I,
+)
+SEASON_TITLE = re.compile(
+    r"^(?:(?:19|20)\d{2}\s+.+\sseason|Saison\s+\d{4}\b.*|Season\s+\d{4}\b.*|"
+    r"\d{4}\s+[^:]+\s(?:saison|season))$",
+    re.I,
+)
 NON_KIT = re.compile(
     r"(champion|maillot.*(belg|fran|ital|esp|neder|wereld|europ)|logo|car\b|bus\b|flag|map\b)", re.I
 )
@@ -138,7 +196,7 @@ PHOTO_RE = re.compile(
     re.I,
 )
 DRAWING_RE = re.compile(
-    r"\b(jerseys?|kits?|teamkits?|tenues?|shirts?|tricots?|trikots?|camisetas?|"
+    r"\b(jerseys?|kits?|teamkits?|tenues?|shirts?|tricots?|trikots?|camisetas?|camisolas?|"
     r"maglias?|drawings?|illustrations?|graphics?)\b|maillots?", re.I,
 )
 
@@ -174,7 +232,12 @@ def api_search_url(host: str, query: str, limit: int = 500, offset: int = 0) -> 
     return f"https://{host}/w/api.php?" + urllib.parse.urlencode(params)
 
 
-def http_get(url: str, binary: bool = False, attempts: int = 5):
+FETCH_LOCK = threading.Lock()
+FETCH_NEXT = [0.0]
+FETCH_SPACING = 0.25
+
+
+def http_get(url: str, binary: bool = False, attempts: int = 6):
     """Page endpoints only: these answer where api.php is throttled."""
     key = hashlib.sha1(url.encode()).hexdigest()
     cache_path = HTTP / key
@@ -182,18 +245,30 @@ def http_get(url: str, binary: bool = False, attempts: int = 5):
         return cache_path.read_bytes() if binary else cache_path.read_text(encoding="utf-8", errors="replace")
     delay = 3.0
     for _ in range(attempts):
+        with FETCH_LOCK:
+            wait = FETCH_NEXT[0] - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            FETCH_NEXT[0] = time.monotonic() + FETCH_SPACING
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = r.read()
             HTTP.mkdir(parents=True, exist_ok=True)
-            cache_path.write_bytes(data)
-            time.sleep(0.35)
+            try:
+                cache_path.write_bytes(data)
+            except OSError:
+                pass
             return data if binary else data.decode("utf-8", "replace")
         except urllib.error.HTTPError as exc:
             if exc.code not in (429, 503):
                 raise
-            time.sleep(delay)
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                pause = max(delay, float(retry_after)) if retry_after else delay
+            except ValueError:
+                pause = delay
+            time.sleep(pause)
             delay *= 2
         except (urllib.error.URLError, TimeoutError):
             time.sleep(delay)
@@ -201,13 +276,77 @@ def http_get(url: str, binary: bool = False, attempts: int = 5):
     raise RuntimeError(f"failed: {url}")
 
 
+def page_cache_path(host: str, title: str) -> Path:
+    key = hashlib.sha1(f"{host}|{title}".encode()).hexdigest()
+    return PAGE_CACHE / f"{key}.json"
+
+
 def raw(host: str, title: str) -> str:
+    cache = page_cache_path(host, title)
+    if cache.exists():
+        try:
+            return json.loads(cache.read_text(encoding="utf-8")).get("text", "")
+        except (ValueError, OSError):
+            pass
     url = f"https://{host}/w/index.php?title={urllib.parse.quote(title.replace(' ', '_'))}&action=raw"
     try:
-        return http_get(url)
+        text = http_get(url)
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(
+            json.dumps({"text": text, "pageimage": ""}, ensure_ascii=False), encoding="utf-8"
+        )
+        return text
     except Exception as exc:  # noqa: BLE001
         print(f"  raw {host} {title}: {exc}", file=sys.stderr)
         return ""
+
+
+def page_image(host: str, title: str) -> str:
+    cache = page_cache_path(host, title)
+    if not cache.exists():
+        return ""
+    try:
+        return json.loads(cache.read_text(encoding="utf-8")).get("pageimage", "") or ""
+    except (ValueError, OSError):
+        return ""
+
+
+def prefetch_pages(host: str, titles: list[str], chunk_size: int = 25) -> None:
+    """Cache article text and lead-image names through the batch API."""
+    pending = [t for t in dict.fromkeys(titles) if t and not page_cache_path(host, t).exists()]
+    for start in range(0, len(pending), chunk_size):
+        chunk = pending[start : start + chunk_size]
+        params = {
+            "action": "query", "prop": "revisions|pageimages", "rvprop": "content",
+            "rvslots": "main", "piprop": "name", "titles": "|".join(chunk),
+            "format": "json", "formatversion": "2", "redirects": "1",
+        }
+        url = f"https://{host}/w/api.php?" + urllib.parse.urlencode(params)
+        try:
+            doc = json.loads(http_get(url))
+        except Exception as exc:  # noqa: BLE001
+            print(f"  prefetch {host} batch {start // chunk_size + 1}: {exc}", file=sys.stderr)
+            continue
+        query = doc.get("query") or {}
+        norm = {n.get("from"): n.get("to") for n in query.get("normalized", [])}
+        redir = {r.get("from"): r.get("to") for r in query.get("redirects", [])}
+        pages = {p.get("title"): p for p in query.get("pages", [])}
+        for title in chunk:
+            final = norm.get(title, title)
+            final = redir.get(final, final)
+            page = pages.get(final) or pages.get(title)
+            if not page or page.get("missing"):
+                continue
+            revs = page.get("revisions") or []
+            text = ""
+            if revs:
+                text = revs[0].get("slots", {}).get("main", {}).get("content", "") or ""
+            entry = {"text": text, "pageimage": page.get("pageimage", "") or ""}
+            for key_title in dict.fromkeys((title, final)):
+                path = page_cache_path(host, key_title)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(entry, ensure_ascii=False), encoding="utf-8")
+        print(f"  prefetch {host}: +{len(chunk)} pages ({start + len(chunk)}/{len(pending)})", flush=True)
 
 
 def _mw_blocks(html: str) -> tuple[str, str]:
@@ -272,6 +411,25 @@ def category_files(host: str, category: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+def category_members(host: str, category: str) -> list[dict]:
+    out: list[dict] = []
+    cont: dict[str, str] = {}
+    for _ in range(20):
+        params = {
+            "action": "query", "list": "categorymembers", "cmtitle": category,
+            "cmtype": "page|subcat", "cmlimit": "500", "format": "json",
+            "formatversion": "2", **cont,
+        }
+        url = f"https://{host}/w/api.php?" + urllib.parse.urlencode(params)
+        doc = json.loads(http_get(url))
+        out.extend(doc.get("query", {}).get("categorymembers", []))
+        if "continue" in doc:
+            cont = doc["continue"]
+        else:
+            break
+    return out
+
+
 def category_tree(host: str, category: str, depth: int = 3, cap: int = 2500) -> list[str]:
     out: list[str] = []
     seen: set[str] = set()
@@ -280,21 +438,18 @@ def category_tree(host: str, category: str, depth: int = 3, cap: int = 2500) -> 
         cat, level = queue.pop(0)
         if cat in seen or level > depth:
             continue
+        if cat != category and SUBCAT_SKIP.search(cat.split(":", 1)[-1]):
+            continue
         seen.add(cat)
-        arts, subs = page_links(host, cat)
+        members = category_members(host, cat)
+        arts = [m["title"] for m in members if m.get("ns") == 0]
+        subs = [m["title"] for m in members if m.get("ns") == 14]
         out.extend(arts)
         for sub in subs:
-            low = sub.lower()
-            if re.search(r"\b(in|per|de|saison)\s+\d{4}\b", sub, re.I):
-                continue
-            if re.search(r"(ploegleider|manager|coach|directeur)", sub, re.I):
-                continue
-            if re.search(r"(naar jaar|by year|seasons?\b)", low):
-                continue
             if sub not in seen:
                 queue.append((sub, level + 1))
         print(f"  {host} {cat}: {len(arts)} articles, {len(subs)} subcats", flush=True)
-    return out[:cap]
+    return list(dict.fromkeys(out))[:cap]
 
 
 def search_pages(host: str, query: str, limit: int = 500) -> list[str]:
@@ -319,17 +474,17 @@ def search_kitimage_pages(
 
 
 def is_season_title(title: str) -> bool:
-    return bool(re.match(r"^\d{4}\s+.+\sseason$", title, re.I))
+    return bool(SEASON_TITLE.match(title.strip()))
 
 
 def keep_team_article(title: str) -> bool:
     if is_season_title(title) or re.search(r"/\d{4}$", title):
         return False
-    if re.search(r"^(List of|Lists of|Lijst van|Lijsten van)\b", title, re.I):
+    if re.search(r"^(List of|Lists of|Liste|Lista|Llista|Lijst van|Lijsten van|Список|Участники)\b", title, re.I):
         return False
-    if re.match(r"^(UCI|Hoofdpagina|Alles|Wielrennen|Kenmerk|Onderwerp|Portaal|Wikipedia)\b", title):
+    if re.match(r"^(UCI|Hoofdpagina|Alles|Wielrennen|Kenmerk|Onderwerp|Portaal|Wikipedia|Catégorie|Categoria|Categoría|Kategorie)\b", title):
         return False
-    if title.strip() in ("Wielerploeg",):
+    if title.strip() in ("Wielerploeg", "Radsportteam", "Squadre ciclistiche"):
         return False
     return True
 
@@ -486,17 +641,22 @@ def family_of(hexv: str) -> str:
     return min(FAMILIES, key=lambda f: sum((a - b) ** 2 for a, b in zip(rgb, f[1])))[0]
 
 
-def classify_image(file_title: str, page_text: str, ph: list[tuple[str, float]] | None = None) -> str:
+def classify_image(
+    file_title: str, page_text: str, ph: list[tuple[str, float]] | None = None,
+    field_hint: str = "",
+) -> str:
     """Classify an image from file-page evidence, then a measured fallback."""
     title = file_title.lower()
     text = page_text or ""
-    desc = _field(text, ("description", "desc")).lower()
+    desc = _field(text, ("description", "desc")) .lower()
     cats = " ".join(
         re.findall(
-            r"\[\[(?:Category|Categorie|Catégorie|Categoría|Kategorie):([^\]|]+)", text, re.I
+            r"\[\[(?:Category|Categorie|Catégorie|Categoría|Categoria|Kategorie|Категория):([^\]|]+)",
+            text, re.I,
         )
     ).lower()
     evidence = f"{title} {desc} {cats}"
+
     if SWATCH_RE.search(evidence) or title.split(":", 1)[-1].startswith("600px"):
         return "colour_swatch"
     if PHOTO_RE.search(evidence):
@@ -508,6 +668,8 @@ def classify_image(file_title: str, page_text: str, ph: list[tuple[str, float]] 
         strong = sum(1 for _, share in ph if share >= 0.05)
         if top >= 0.75 and strong <= 2:
             return "colour_swatch"
+    if field_hint in (("page-photo", "pageimage", *PAGE_IMAGE_PARAMS)):
+        return "photograph"
     return "other"
 
 
@@ -588,6 +750,46 @@ def palette_rows_for(file_title: str, ph: list[tuple[str, float]], image_kind: s
     return rows
 
 
+def process_candidate(job: dict) -> dict:
+    """Fetch, measure and store one image candidate (runs in a worker thread)."""
+    host = job["host"]
+    fname = job["fname"]
+    provenance = job["provenance"]
+    field = job["field"]
+    photo = fname if fname.lower().startswith("file:") else f"File:{fname}"
+    pinfo = licence_of(host, photo)
+    if not pinfo.get("licence"):
+        commons_info = licence_of("commons.wikimedia.org", photo)
+        if commons_info.get("licence"):
+            pinfo = commons_info
+    image_url = thumb_url(host, photo)
+    resolved_host = pinfo.get("host", host)
+    resolved_title = pinfo.get("file_title", photo)
+    source_page = f"https://{resolved_host}/wiki/" + urllib.parse.quote(resolved_title.replace(" ", "_"))
+    licence = pinfo.get("licence", "")
+    try:
+        data = http_get(image_url, binary=True)
+        ph = palette(data, max_colours=8)
+        if not ph:
+            raise ValueError("palette empty")
+        hint = "pageimage" if field == "pageimage" else (provenance if provenance == "page-photo" else "")
+        image_kind = classify_image(resolved_title, pinfo.get("text", ""), ph, field_hint=hint)
+        stored = store_image(
+            data, resolved_title, wiki=job["wiki"], page=job["title"], team=job["team"],
+            season=job["season"], provenance=provenance, scope=job["scope"], licence=licence,
+            image_url=image_url, source_page=source_page, image_kind=image_kind,
+        )
+        return {
+            "ok": True, "photo": photo, "resolved_title": resolved_title, "stored": stored,
+            "ph": ph, "pinfo": pinfo, "licence": licence, "image_kind": image_kind,
+        }
+    except Exception as exc:  # noqa: BLE001
+        return {
+            "ok": False, "photo": photo, "licence": licence,
+            "err": f"{type(exc).__name__}: {exc}"[:240],
+        }
+
+
 def team_from_title(title: str) -> str:
     team = re.sub(r"^\d{4}\s+", "", title).strip()
     team = re.sub(r"\s+season$", "", team, flags=re.I).strip()
@@ -595,15 +797,33 @@ def team_from_title(title: str) -> str:
     return team or title
 
 
+def first_param(params: dict[str, str], names: tuple[str, ...]) -> tuple[str, str]:
+    for name in names:
+        value = (params.get(name) or "").strip()
+        if value:
+            return name, value
+    return "", ""
+
+
+NS_IMAGE = (
+    r"(?:File|Image|Fichier|Archivo|Datei|Bestand|Immagine|Imagem|Imatge|Irudi|Afbeelding|"
+    r"Bild|Bilde|Файл|Изображение|Ficheiro|Fitxategi|Fitxer)"
+)
+
+
 def kitimage_name(value: str) -> str:
-    m = re.search(
-        r"(?:File:|Image:|Fichier:)?\s*([^|\[\]\n{}]+?\.(?:jpg|jpeg|png|webp|gif|svg|tif|tiff))",
-        value or "", re.I,
+    value = value or ""
+    pattern = (
+        r"(?:\[\[\s*" + NS_IMAGE + r"\s*:\s*|" + NS_IMAGE + r"\s*:\s*)?"
+        r"([^|\[\]\n{}:]+?\.(?:jpg|jpeg|png|webp|gif|svg|tif|tiff))"
     )
+    m = re.search(pattern, value, re.I)
     if not m:
         return ""
-    name = m.group(1).strip().replace("_", " ")
-    return re.sub(r"^(?:File|Image|Fichier):\s*", "", name, flags=re.I).strip()
+    name = urllib.parse.unquote(m.group(1).strip()).replace("_", " ")
+    return re.sub(
+        r"^" + NS_IMAGE + r"\s*:\s*", "", name, flags=re.I,
+    ).strip()
 
 
 def parse(text: str, title: str) -> dict:
@@ -615,21 +835,82 @@ def parse(text: str, title: str) -> dict:
             params[key] = value
     if "kitimage" in params and "kit_image" not in params:
         params["kit_image"] = params["kitimage"]
-    cats = [c[1] for c in re.findall(r"\[\[(Category|Categorie|Catégorie|Categoría|Kategorie):([^\]|]+)", text)]
+    if "изображениеформы" in params and "kit_image" not in params:
+        params["kit_image"] = params["изображениеформы"]
+    cats = [
+        c[1] for c in re.findall(
+            r"\[\[(Category|Categorie|Catégorie|Categoría|Categoria|Kategorie|Категория):([^\]|]+)",
+            text, re.I,
+        )
+    ]
     blob = (" ".join(cats) + " " + title).lower()
     if not cats:
         blob += " " + text[:1200].lower()
     status = (params.get("status", "") + " " + " ".join(cats[:6])).lower()
-    sex = "women" if re.search(r"women|vrouw|f[ée]min|femme|frau", blob + " " + status) else "men"
-    if re.search(r"worldteam|world tour", blob + " " + status):
+    sex = "women" if re.search(
+        r"women|vrouw|vrouwen|f[ée]min|femme|frau|femminile|femenin|femenino|feminina|женск|emakume",
+        blob + " " + status,
+    ) else "men"
+    if re.search(r"worldteam|world tour|worldtour|uci worldteam|world team", blob + " " + status):
         level = "world"
-    elif re.search(r"proteam|pro team|professional continental|pro series|proseries", blob + " " + status):
+    elif re.search(r"proteam|pro team|professional continental|pro series|proseries|continentale pro", blob + " " + status):
         level = "pro"
-    elif re.search(r"continental|continentale", blob + " " + status):
+    elif re.search(r"continental|continentale|continente|континент", blob + " " + status):
         level = "continental"
     else:
         level = "unknown"
     return {"params": params, "sex": sex, "level": level}
+
+
+def roster_and_results(text: str) -> dict:
+    """Count linked names in roster and palmarès/victory sections (heuristic)."""
+    roster_heading = re.compile(
+        r"\b(effectif|kader|squad|team roster|roster|rosa|formazione|organico|plantilla|plantel|"
+        r"elenco|equipa|equipe|sk[łl]ad|tropp|laguppställning|состав|sestava|team|joueurs|"
+        r"fahrer|rider|cyclistes?|renners|rytter(?:e|ne)?|mannschaft|taldea?k?|txirrindulariak|"
+        r"stallet|stall|composici[oó] de l'equip)\b",
+        re.I,
+    )
+    results_heading = re.compile(
+        r"(palmar[eèé]s|palmaresa|victoires?|victorias?|vict[oò]ries?|victories?|vittori[ae]|"
+        r"triomfs?|erfolge|segrar|побед|wyniki|overwinningen|seire|seiere|resultados|resultats|"
+        r"results|resultater|principales?|principais?|principals?|ema[itz]a nagusiak|"
+        r"major wins?)",
+        re.I,
+    )
+    roster_section = False
+    results_section = False
+    roster_links: set[str] = set()
+    results_links: set[str] = set()
+    heading = re.compile(r"^(={1,6})\s*(.*?)\s*\1\s*$", re.M)
+    text = text or ""
+    matches = list(heading.finditer(text))
+    for idx, m in enumerate(matches):
+        title = m.group(2).strip()
+        start = m.end()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
+        body = text[start:end]
+        links = set()
+        for target in re.findall(r"\[\[([^\]#|]+)(?:\|[^\]]*)?\]\]", body):
+            target = target.strip()
+            if not target or ":" in target:
+                continue
+            links.add(target.replace("_", " "))
+        if roster_heading.search(title):
+            roster_section = True
+            roster_links |= links
+        if results_heading.search(title):
+            results_section = True
+            results_links |= links
+    for m in re.finditer(r"\{\{[^{}]*rytter[^{}]*navn\s*=\s*\[\[([^\]|#]+)", text, re.I):
+        roster_section = True
+        roster_links.add(m.group(1).strip().replace("_", " "))
+    return {
+        "roster_section": "yes" if roster_section else "no",
+        "roster_links": len(roster_links),
+        "results_section": "yes" if results_section else "no",
+        "results_links": len(results_links),
+    }
 
 
 def write_meta(path: Path, meta_path: Path, meta: dict) -> None:
@@ -645,14 +926,15 @@ def write_meta(path: Path, meta_path: Path, meta: dict) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wikis", default="en,nl")
+    ap.add_argument("--wikis", default="en,nl,fr,de,it,es,pt,no,sv,ru,eu,ca")
     ap.add_argument("--max-articles", type=int, default=500)
     ap.add_argument("--team-limit", type=int, default=0, help="cap team articles per wiki (0 = all)")
     ap.add_argument("--out", default=str(IMG_OUT.relative_to(ROOT)))
     ap.add_argument("--palettes-out", default=str(PAL_OUT.relative_to(ROOT)))
     ap.add_argument("--log-out", default=str(LOG_OUT.relative_to(ROOT)))
+    ap.add_argument("--pages-out", default=str(PAGES_OUT.relative_to(ROOT)))
     ap.add_argument("--seasons", action="store_true", help="include en.wikipedia team-season pages that set kitimage")
-    ap.add_argument("--teams", action="store_true", help="include en/nl team articles for kit_image photos and kit parameters")
+    ap.add_argument("--teams", action="store_true", help="include team articles on every wiki in --wikis (kit images, photos and kit parameters)")
     ap.add_argument("--fresh", action="store_true", help="replace existing outputs instead of merging")
     ap.add_argument("--season-query", default=KITIMAGE_QUERY)
     ap.add_argument("--pages", nargs="*", default=None, help="specific article titles to crawl")
@@ -705,15 +987,49 @@ def main() -> int:
 
     articles.sort(key=lambda item: (item[0], item[1].lower()))
     print(f"articles to crawl: {len(articles)}", flush=True)
+    by_host: dict[str, list[str]] = {}
+    for host, title, _ in articles:
+        by_host.setdefault(host, []).append(title)
+    for host, titles in sorted(by_host.items()):
+        print(f"prefetch {host}: {len(titles)} page texts", flush=True)
+        prefetch_pages(host, titles)
+    file_titles: dict[str, set[str]] = defaultdict(set)
+    for host, title, scope in articles:
+        text = raw(host, title)
+        if not text:
+            continue
+        wiki = host.split(".")[0]
+        if scope == "team" and wiki not in ("en", "nl") and not TEAM_EVIDENCE.search(text[:8000]):
+            continue
+        params = parse(text, title)["params"]
+        kit_field, kit_value = first_param(params, KIT_IMAGE_PARAMS)
+        vals = [kit_value] + [params.get(f, "") for f in PAGE_IMAGE_PARAMS if f != kit_field]
+        if not any((v or "").strip() for v in vals):
+            pi = page_image(host, title)
+            if pi:
+                vals.append(pi)
+        for val in vals:
+            fname = kitimage_name(val)
+            if fname:
+                file_titles[host].add(f"File:{fname}")
+                file_titles["commons.wikimedia.org"].add(f"File:{fname}")
+    for host, titles in sorted(file_titles.items()):
+        print(f"prefetch files {host}: {len(titles)}", flush=True)
+        prefetch_pages(host, sorted(titles), chunk_size=30)
 
     results: list[dict] = []
     palette_rows: list[dict] = []
     log_rows: list[dict] = []
     manifest_rows: list[dict] = []
+    team_page_rows: list[dict] = []
     failures: list[str] = []
     skipped: list[str] = []
     page_failures: list[str] = []
     article_errors = 0
+    filtered_nonteam = 0
+    executor = ThreadPoolExecutor(max_workers=4)
+    pending: list[tuple] = []
+    candidate_total = len(articles)
 
     for i, (host, title, scope) in enumerate(articles, 1):
         wiki = host.split(".")[0]
@@ -732,16 +1048,28 @@ def main() -> int:
             })
             print(f"  [{i}/{len(articles)}] {title}: article fetch failed", flush=True)
             continue
+        if scope == "team" and wiki not in ("en", "nl") and not TEAM_EVIDENCE.search(text[:8000]):
+            filtered_nonteam += 1
+            continue
         p = parse(text, title)
         params = p["params"]
 
-        pattern = params.get("pattern_b1") or params.get("pattern_b") or ""
-        body = params.get("body1", "").lstrip("#")
-        arms = [params.get("leftarm1", "").lstrip("#"), params.get("rightarm1", "").lstrip("#")]
-        shorts = params.get("shorts1", "").lstrip("#")
+        pattern, _ = first_param(
+            params, ("pattern_b1", "pattern_b", "patron_c", "patron_cuerpo", "trama_cuerpo")
+        )
+        body = first_param(params, ("body1", "body", "cuerpo", "color_cuerpo"))[1].lstrip("#")
+        arms = [
+            first_param(params, ("leftarm1", "leftarm", "brazoizq", "braçoesquerdo"))[1].lstrip("#"),
+            first_param(params, ("rightarm1", "rightarm", "brazoder", "braçodireito"))[1].lstrip("#"),
+        ]
+        shorts = first_param(params, ("shorts1", "shorts", "pantalon", "pantalón"))[1].lstrip("#")
         season = ""
         season_conf = "low"
-        for candidate in (pattern, params.get("geldig", ""), params.get("valid", ""), title):
+        for candidate in (
+            pattern, params.get("geldig", ""), params.get("valid", ""), params.get("saison", ""),
+            params.get("season", ""), params.get("sesong", ""), params.get("stagione", ""),
+            params.get("temporada", ""), title,
+        ):
             yr = YEAR.search(candidate or "")
             if yr:
                 season = yr.group(0)
@@ -750,7 +1078,8 @@ def main() -> int:
                 else:
                     season_conf = "high" if (pattern and candidate == pattern) else "medium"
                 break
-        tri = params.get("disbanded") or params.get("opgeheven") or ""
+        tri = (params.get("disbanded") or params.get("opgeheven") or params.get("aufgeloest")
+               or params.get("dissoute") or params.get("dismessa") or params.get("распалась") or "")
         disbanded = YEAR.search(tri).group(0) if YEAR.search(tri) else ""
 
         # ---- kit parameters (template hex values only) ----
@@ -758,7 +1087,8 @@ def main() -> int:
         for h in (body, *arms, shorts):
             if re.fullmatch(r"[0-9a-fA-F]{3,6}", h or ""):
                 hexes.append((f"#{h}", 0.08))
-        if hexes and not season_page:
+        has_kit_params = bool(hexes and not season_page)
+        if has_kit_params:
             total = sum(s for _, s in hexes) or 1
             hexes = [(h, s / total) for h, s in hexes]
             top = max(hexes, key=lambda q: q[1])
@@ -773,109 +1103,135 @@ def main() -> int:
                 "confidence": "medium", "stored": "", "image_kind": KIT_PARAMS_KIND,
             })
 
-        # ---- kit image candidate ----
-        photo_value = params.get("kit_image") or params.get("tenue") or ""
-        explicit = bool(photo_value.strip())
-        if not photo_value.strip():
-            maybe = params.get("image", "")
-            if JERSEY_WORDS.search(maybe) and not NON_KIT.search(maybe):
-                photo_value = maybe
-                explicit = False
-        fname = kitimage_name(photo_value)
-        if photo_value.strip() and not fname:
-            err = "unparseable kit image file name"
-            failures.append(f"{title}: {photo_value[:80]} ({err})")
-            log_rows.append({
-                "wiki": wiki, "page": title, "scope": scope, "provenance": "jersey-photo",
-                "team": team, "season": season, "file": photo_value.strip()[:160],
-                "decision": "failed", "reason": err, "licence": "", "stored": "",
-                "image_kind": "", "page_url": page_url,
-            })
-            print(f"  [{i}/{len(articles)}] {title}: failed ({err})", flush=True)
-            continue
-        if not fname:
-            commented = re.search(r"<!--(.*?)-->", text, re.S)
-            cfile = ""
-            if commented and re.search(r"kit_?image\s*=", commented.group(1), re.I):
-                cval = re.search(r"kit_?image\s*=\s*([^|\n]+)", commented.group(1), re.I)
-                cfile = kitimage_name(cval.group(1)) if cval else ""
-            if cfile:
-                reason = "commented out in wikitext; not an active kit_image"
-                skipped.append(f"{title}: {cfile} ({reason})")
+        # ---- image candidates: kit image, infobox photos, and lead page image ----
+        kit_field, kit_value = first_param(params, KIT_IMAGE_PARAMS)
+        candidate_specs: list[dict] = []
+        if kit_value.strip():
+            fname = kitimage_name(kit_value)
+            if not fname:
+                err = "unparseable kit image file name"
+                failures.append(f"{title}: {kit_value[:80]} ({err})")
                 log_rows.append({
                     "wiki": wiki, "page": title, "scope": scope, "provenance": "jersey-photo",
-                    "team": team, "season": season, "file": cfile, "decision": "skipped",
-                    "reason": reason, "licence": "", "stored": "", "image_kind": "", "page_url": page_url,
+                    "team": team, "season": season, "file": kit_value.strip()[:160],
+                    "decision": "failed", "reason": err, "licence": "", "stored": "",
+                    "image_kind": "", "page_url": page_url,
                 })
-                print(f"  [{i}/{len(articles)}] {title}: skipped ({reason})", flush=True)
+                print(f"  [{i}/{len(articles)}] {title}: failed ({err})", flush=True)
             else:
-                print(f"  [{i}/{len(articles)}] {title}: no photo", flush=True)
-            continue
-        if not explicit and (NON_KIT.search(fname) or not JERSEY_WORDS.search(fname)):
-            reason = "non-kit fallback image name" if NON_KIT.search(fname) else "fallback image parameter is not a jersey file"
-            skipped.append(f"{title}: {fname} ({reason})")
-            log_rows.append({
-                "wiki": wiki, "page": title, "scope": scope, "provenance": "jersey-photo",
-                "team": team, "season": season, "file": fname, "decision": "skipped",
-                "reason": reason, "licence": "", "stored": "", "image_kind": "", "page_url": page_url,
-            })
-            print(f"  [{i}/{len(articles)}] {title}: skipped ({reason})", flush=True)
-            continue
+                candidate_specs.append({
+                    "fname": fname, "provenance": "jersey-photo", "field": kit_field,
+                })
+        for field in PAGE_IMAGE_PARAMS:
+            val = (params.get(field) or "").strip()
+            if not val or field == kit_field:
+                continue
+            fname = kitimage_name(val)
+            if not fname:
+                continue
+            if any(c["fname"].lower() == fname.lower() for c in candidate_specs):
+                continue
+            candidate_specs.append({"fname": fname, "provenance": "page-photo", "field": field})
+        if not candidate_specs and not kit_value.strip():
+            pi = page_image(host, title)
+            if pi:
+                fname = kitimage_name(pi)
+                if fname:
+                    candidate_specs.append({
+                        "fname": fname, "provenance": "page-photo", "field": "pageimage",
+                    })
+        if not candidate_specs:
+            if kit_value.strip():
+                pass
+            else:
+                commented = re.search(r"<!--(.*?)-->", text, re.S)
+                cfile = ""
+                if commented and re.search(r"kit_?image\s*=", commented.group(1), re.I):
+                    cval = re.search(r"kit_?image\s*=\s*([^|\n]+)", commented.group(1), re.I)
+                    cfile = kitimage_name(cval.group(1)) if cval else ""
+                if cfile:
+                    reason = "commented out in wikitext; not an active kit_image"
+                    skipped.append(f"{title}: {cfile} ({reason})")
+                    log_rows.append({
+                        "wiki": wiki, "page": title, "scope": scope, "provenance": "jersey-photo",
+                        "team": team, "season": season, "file": cfile, "decision": "skipped",
+                        "reason": reason, "licence": "", "stored": "", "image_kind": "", "page_url": page_url,
+                    })
+                    print(f"  [{i}/{len(articles)}] {title}: skipped ({reason})", flush=True)
+                else:
+                    print(f"  [{i}/{len(articles)}] {title}: no photo", flush=True)
 
-        photo = fname if fname.lower().startswith("file:") else f"File:{fname}"
-        pinfo = licence_of(host, photo)
-        if not pinfo.get("licence"):
-            commons_info = licence_of("commons.wikimedia.org", photo)
-            if commons_info.get("licence"):
-                pinfo = commons_info
-        image_url = thumb_url(host, photo)
-        resolved_host = pinfo.get("host", host)
-        resolved_title = pinfo.get("file_title", photo)
-        source_page = f"https://{resolved_host}/wiki/" + urllib.parse.quote(resolved_title.replace(" ", "_"))
-        licence = pinfo.get("licence", "")
-        try:
-            data = http_get(image_url, binary=True)
-            ph = palette(data, max_colours=8)
-            if not ph:
-                raise ValueError("palette empty")
-            image_kind = classify_image(resolved_title, pinfo.get("text", ""), ph)
-            stored = store_image(
-                data, resolved_title, wiki=wiki, page=title, team=team, season=season,
-                provenance="jersey-photo", scope=scope, licence=licence,
-                image_url=image_url, source_page=source_page, image_kind=image_kind,
-            )
-            manifest_rows = upsert_rows(manifest_rows, stored, MANIFEST_FIELDS, manifest_key)
-            palette_rows.extend(palette_rows_for(resolved_title, ph, image_kind))
-        except Exception as exc:  # noqa: BLE001
-            err = f"{type(exc).__name__}: {exc}"[:240]
+        for spec in candidate_specs:
+            job = {
+                "host": host, "wiki": wiki, "title": title, "scope": scope, "team": team,
+                "season": season, "disbanded": disbanded, "page_url": page_url,
+                "sex": p["sex"], "level": p["level"], "season_page": season_page,
+                "fname": spec["fname"], "provenance": spec["provenance"], "field": spec["field"],
+                "index": i, "total": len(articles),
+            }
+            pending.append((executor.submit(process_candidate, job), job))
+
+        rr = roster_and_results(text)
+        team_page_rows.append({
+            "wiki": wiki, "page": title, "scope": scope, "team": title,
+            "has_kit_image": "yes" if any(c["provenance"] == "jersey-photo" for c in candidate_specs) else "no",
+            "has_photo": "yes" if any(c["provenance"] == "page-photo" for c in candidate_specs) else "no",
+            "has_kit_params": "yes" if has_kit_params else "no",
+            **rr, "page_url": page_url,
+        })
+
+    executor.shutdown(wait=True)
+    for fut, job in pending:
+        outcome = fut.result()
+        wiki = job["wiki"]
+        title = job["title"]
+        host = job["host"]
+        scope = job["scope"]
+        team = job["team"]
+        season = job["season"]
+        disbanded = job["disbanded"]
+        page_url = job["page_url"]
+        provenance = job["provenance"]
+        if not outcome["ok"]:
+            err = outcome["err"]
+            photo = outcome["photo"]
+            licence = outcome["licence"]
             failures.append(f"{photo} ({title}): {err}")
             log_rows.append({
-                "wiki": wiki, "page": title, "scope": scope, "provenance": "jersey-photo",
+                "wiki": wiki, "page": title, "scope": scope, "provenance": provenance,
                 "team": team, "season": season, "file": photo, "decision": "failed",
                 "reason": err, "licence": licence, "stored": "", "image_kind": "", "page_url": page_url,
             })
-            print(f"  [{i}/{len(articles)}] {title}: failed ({err})", flush=True)
+            print(f"  [{job['index']}/{job['total']}] {title}: failed ({err})", flush=True)
             continue
+        stored = outcome["stored"]
+        ph = outcome["ph"]
+        pinfo = outcome["pinfo"]
+        licence = outcome["licence"]
+        image_kind = outcome["image_kind"]
+        resolved_title = outcome["resolved_title"]
+        manifest_rows = upsert_rows(manifest_rows, stored, MANIFEST_FIELDS, manifest_key)
+        palette_rows.extend(palette_rows_for(resolved_title, ph, image_kind))
         top = ph[0]
         results.append({
-            "wiki": wiki, "page": title, "team": team, "season": season, "sex": p["sex"],
-            "level": p["level"], "provenance": "jersey-photo", "pattern": "",
+            "wiki": wiki, "page": title, "team": team, "season": season, "sex": job["sex"],
+            "level": job["level"], "provenance": provenance, "pattern": "",
             "colour": top[0], "share": round(top[1], 3),
             "colour2": ph[1][0] if len(ph) > 1 else "",
             "family": "mixed" if top[1] < 0.35 else family_of(top[0]),
             "file": resolved_title, "file_date": pinfo.get("file_date", ""),
             "licence": licence, "artist": pinfo.get("author", ""), "disbanded": disbanded,
-            "page_url": page_url, "confidence": "medium" if season_page else "low",
+            "page_url": page_url, "confidence": "medium" if job["season_page"] else "low",
             "stored": stored["stored"], "image_kind": image_kind,
         })
         log_rows.append({
-            "wiki": wiki, "page": title, "scope": scope, "provenance": "jersey-photo",
+            "wiki": wiki, "page": title, "scope": scope, "provenance": provenance,
             "team": team, "season": season, "file": resolved_title, "decision": "stored",
             "reason": "", "licence": licence, "stored": stored["stored"],
             "image_kind": image_kind, "page_url": page_url,
         })
         print(
-            f"  [{i}/{len(articles)}] {title}: {stored['stored']} | {image_kind} | {licence or 'unknown'}",
+            f"  [{job['index']}/{job['total']}] {title}: {stored['stored']} | {image_kind} | {licence or 'unknown'}",
             flush=True,
         )
 
@@ -942,6 +1298,10 @@ def main() -> int:
         w.writeheader()
         w.writerows(merged_log)
 
+    is_default = (
+        out.resolve() == IMG_OUT.resolve() and pal_out.resolve() == PAL_OUT.resolve()
+        and log_out.resolve() == LOG_OUT.resolve()
+    )
     if args.fresh or not MANIFEST.exists():
         merged_manifest: list[dict] = []
     else:
@@ -950,23 +1310,45 @@ def main() -> int:
     for row in manifest_rows:
         merged_manifest = upsert_rows(merged_manifest, row, MANIFEST_FIELDS, manifest_key)
     merged_manifest.sort(key=lambda r: (r["scope"], r["page"].lower(), r["file"].lower(), r["sha1"]))
-    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    with MANIFEST.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=MANIFEST_FIELDS)
-        w.writeheader()
-        w.writerows(merged_manifest)
+    if is_default:
+        MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+        with MANIFEST.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=MANIFEST_FIELDS)
+            w.writeheader()
+            w.writerows(merged_manifest)
 
-    if args.fresh and out.resolve() == IMG_OUT.resolve():
+    if args.fresh and is_default:
         # Keep the private store to exactly the files the fresh manifest references.
         referenced = {(ROOT / r["local_path"]).resolve() for r in merged_manifest if r.get("local_path")}
         for path in IMAGES.glob("*"):
             if path.is_file() and path.resolve() not in referenced:
                 path.unlink()
 
+    # ---- multilingual team-page inventory ----
+    pages_out = ROOT / args.pages_out
+    pages_out.parent.mkdir(parents=True, exist_ok=True)
+    if args.fresh or not pages_out.exists():
+        merged_pages: list[dict] = []
+    else:
+        with pages_out.open(encoding="utf-8", newline="") as fh:
+            merged_pages = [{k: r.get(k, "") for k in TEAM_PAGE_FIELDS} for r in csv.DictReader(fh)]
+    page_keys = {(r["wiki"], r["page"]) for r in team_page_rows}
+    merged_pages = [
+        r for r in merged_pages if (r.get("wiki", ""), r.get("page", "")) not in page_keys
+    ]
+    merged_pages.extend({k: r.get(k, "") for k in TEAM_PAGE_FIELDS} for r in team_page_rows)
+    merged_pages.sort(key=lambda r: (r["wiki"], r["page"].lower()))
+    with pages_out.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=TEAM_PAGE_FIELDS)
+        w.writeheader()
+        w.writerows(merged_pages)
+
     # ---- metadata ----
     stored_manifest = [r for r in merged_manifest if r.get("sha1")]
     scope_counts = Counter(r.get("scope", "") for r in stored_manifest)
-    kind_counts = Counter(r.get("image_kind", "") for r in results if r.get("provenance") == "jersey-photo")
+    photo_provenance = ("jersey-photo", "page-photo")
+    photo_rows = [r for r in results if r.get("provenance") in photo_provenance]
+    kind_counts = Counter(r.get("image_kind", "") for r in photo_rows)
     pal_kind_counts = Counter(r.get("image_kind", "") for r in merged_pal)
     decision_counts = Counter(r.get("decision", "") for r in merged_log)
     fail_count = decision_counts.get("failed", 0)
@@ -974,19 +1356,30 @@ def main() -> int:
         1 for r in merged_log
         if not r.get("decision") or (r.get("decision") in ("failed", "skipped") and not r.get("reason"))
     )
-    season_rows = [r for r in results if r.get("provenance") == "jersey-photo" and is_season_title(r.get("page", ""))]
-    team_rows = [r for r in results if r.get("provenance") == "jersey-photo" and not is_season_title(r.get("page", ""))]
+    season_rows = [r for r in photo_rows if is_season_title(r.get("page", ""))]
+    team_rows = [r for r in photo_rows if not is_season_title(r.get("page", ""))]
     param_rows = [r for r in results if r.get("provenance") == "kit-params"]
+    wiki_letters = sorted({h.split(".")[0] for h, _, _ in articles})
     inputs = [
         {"id": "SRC-055", "path": api_search_url("en.wikipedia.org", KITIMAGE_QUERY, 500)},
         {"id": "SRC-056", "path": api_search_url("en.wikipedia.org", KIT_IMAGE_QUERY, 500)},
     ]
+    for wiki in wiki_letters:
+        for cat in CATEGORIES.get(wiki, []):
+            inputs.append({
+                "id": "SRC-057",
+                "path": f"https://{wiki}.wikipedia.org/wiki/" + urllib.parse.quote(cat.replace(" ", "_")),
+            })
+    articles_by_wiki = dict(sorted(Counter(h.split(".")[0] for h, _, _ in articles).items()))
+    team_by_wiki = dict(sorted(Counter(h.split(".")[0] for h, _, s in articles if s == "team").items()))
     coverage = {
         "articles": len(articles),
         "team_season_articles": sum(1 for _, _, s in articles if s == "team-season"),
         "team_articles": sum(1 for _, _, s in articles if s == "team"),
-        "en_team_articles": sum(1 for h, _, s in articles if s == "team" and h.startswith("en.")),
-        "nl_team_articles": sum(1 for h, _, s in articles if s == "team" and h.startswith("nl.")),
+        "wikis": wiki_letters,
+        "articles_by_wiki": articles_by_wiki,
+        "team_articles_by_wiki": team_by_wiki,
+        "filtered_nonteam_articles": filtered_nonteam,
         "stored_images": len(stored_manifest),
         "stored_files": len({r.get("sha1", "") for r in stored_manifest}),
         "season_images": scope_counts.get("team-season", 0),
@@ -999,8 +1392,10 @@ def main() -> int:
         "team_image_rows": len(team_rows),
         "kit_param_rows": len(param_rows),
         "image_kinds": dict(kind_counts),
+        "provenance": dict(Counter(r.get("provenance", "") for r in photo_rows)),
+        "team_page_rows": len(merged_pages),
     }
-    if out.resolve() == IMG_OUT.resolve() and pal_out.resolve() == PAL_OUT.resolve() and log_out.resolve() == LOG_OUT.resolve():
+    if is_default:
         write_meta(
             out, out.with_name("wiki-kit-images.meta.json"),
             {
@@ -1012,12 +1407,13 @@ def main() -> int:
                 "generated": date.today().isoformat(),
                 "licence": "Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)",
                 "rules": [
-                    "images are saved only in a gitignored private store and never published",
-                    "fair-use images are marked fair-use-analysis-only in the stored column",
+                    "images, including photographs and non-CC/fair-use files, are saved only in a gitignored private store and never published",
+                    "fair-use images are marked fair-use-analysis-only; other non-free or unread licences are private-analysis-only",
+                    "jersey-photo covers explicit kit image fields; page-photo covers localized infobox photos and lead page images",
                     "image_kind is one of flat_jersey_drawing, photograph, colour_swatch or other; kit_params marks template-only rows",
                     "a colour is the largest area share of the image after border removal; white is kept",
                     "season comes from the team-season article title or the pattern name; a photo is evidence for that page, not a complete timeline",
-                    "only derived measurements (hex, share, family, kind, citation) are committed; no image hash is published",
+                    "only derived measurements (hex, share, family, kind, citation) are committed; no image hash or private path is published",
                 ],
                 "coverage": coverage,
                 "retrieved": date.today().isoformat(),
@@ -1059,7 +1455,7 @@ def main() -> int:
                 "generated": date.today().isoformat(),
                 "licence": "Crawl decisions only; source article text CC BY-SA 4.0",
                 "rules": [
-                    "one row per kit-image candidate or article fetch failure",
+                    "one row per image candidate (kit image, page photo or lead image) or article fetch failure",
                     "decision is stored, failed or skipped; failed and skipped rows carry a reason",
                     "unresolved_errors counts articles that failed to fetch plus failed or skipped rows without a reason; recorded failures are resolved decisions",
                     "file titles and public page URLs only; no image bytes, hashes or local paths",
@@ -1073,15 +1469,47 @@ def main() -> int:
                 "retrieved": date.today().isoformat(),
             },
         )
+        write_meta(
+            pages_out, pages_out.with_name("wiki-team-pages.meta.json"),
+            {
+                "id": "DT-116",
+                "name": "Wikipedia team pages: multilingual names, images, rosters and results links",
+                "path": args.pages_out,
+                "recipe": "scripts/wiki_kit_crawl.py",
+                "inputs": inputs,
+                "generated": date.today().isoformat(),
+                "licence": "Public page titles, links and counts only; article text CC BY-SA 4.0",
+                "rules": [
+                    "one row per crawled team or team-season article on each Wikipedia language edition",
+                    "team is the local-language page title; this records local team names, not an English translation",
+                    "has_kit_image, has_photo and has_kit_params record which template/source fields exist on the page",
+                    "roster_links counts unique linked article titles inside roster/squad sections and rytter templates (heuristic)",
+                    "results_links counts unique linked article titles inside palmares/victory sections (heuristic; races, riders and teams can be mixed)",
+                    "no private image bytes, image hashes or local paths are published",
+                ],
+                "coverage": {
+                    "rows": len(merged_pages),
+                    "wikis": wiki_letters,
+                    "pages_by_wiki": dict(sorted(Counter(r.get("wiki", "") for r in merged_pages).items())),
+                    "with_kit_image": sum(1 for r in merged_pages if r.get("has_kit_image") == "yes"),
+                    "with_photo": sum(1 for r in merged_pages if r.get("has_photo") == "yes"),
+                    "with_kit_params": sum(1 for r in merged_pages if r.get("has_kit_params") == "yes"),
+                    "roster_sections": sum(1 for r in merged_pages if r.get("roster_section") == "yes"),
+                    "results_sections": sum(1 for r in merged_pages if r.get("results_section") == "yes"),
+                },
+                "retrieved": date.today().isoformat(),
+            },
+        )
 
     print(f"private images stored: {len(stored_manifest)}")
     print(f"wrote {len(merged)} rows -> {out}")
     print(f"wrote {len(merged_pal)} palette rows -> {pal_out}")
     print(f"wrote {len(merged_log)} log rows -> {log_out}")
+    print(f"wrote {len(merged_pages)} team-page rows -> {pages_out}")
     print(f"  decisions: {dict(decision_counts.most_common())}")
-    print(f"  image_kind (jersey-photo rows): {dict(kind_counts.most_common())}")
+    print(f"  image_kind (photo rows): {dict(kind_counts.most_common())}")
     print(f"  scopes (stored images): {dict(scope_counts.most_common())}")
-    print(f"  failed candidates: {len(failures)}, skipped candidates: {len(skipped)}, article errors: {len(page_failures)}")
+    print(f"  failed candidates: {len(failures)}, skipped candidates: {len(skipped)}, article errors: {len(page_failures)}, filtered non-team: {filtered_nonteam}")
     for item in failures[:10]:
         print("   failed:", item)
     for item in page_failures[:10]:

@@ -1,173 +1,196 @@
-# Wikipedia kit images — private copy and measurement, 2026-12-19
+# Wikipedia kit and team-page corpus — private copy and measurement, 2026-12-20
 
-> Status: **full run complete; registered as `SRC-055`, `SRC-056`, `DS-032`, `DT-113`, `DT-114` and `DT-115`.**
-> `scripts/wiki_kit_crawl.py --seasons --teams --fresh` crawled **1,121 articles**:
-> 296 English Wikipedia team-season pages that set `kitimage`, 162 English team articles
-> with a non-empty `kit_image`, and 663 Dutch team articles from the `Wielerploeg` tree.
-> It stored **256 page-image rows (251 distinct files)** in the gitignored private store
-> and published only measurements. Every candidate has an explicit decision: 256 stored,
-> 1 failed (a missing Dutch file page) and 1 skipped (a commented-out value).
+> Status: **full multilingual run complete; registered as `SRC-055`, `SRC-056`, `SRC-057`,
+> `DS-032`, `DT-113`, `DT-114`, `DT-115` and `DT-116`.**
+> `scripts/wiki_kit_crawl.py --seasons --teams --fresh` crawled **5,517 articles** across
+> **12 Wikipedia language editions** (English, Dutch, French, German, Italian, Spanish,
+> Portuguese, Norwegian, Swedish, Russian, Basque and Catalan). It stored **2,841 manifest
+> rows representing 1,936 distinct image files** in the gitignored private store and published
+> only measurements and public page-level inventory. Every image candidate has an explicit
+> decision: 3,203 stored, 4 failed, 0 skipped, 0 unresolved errors.
 
-The owner instruction for this pass: download the fan-drawn or fair-use Wikipedia jersey
-images, save them locally, do analysis with them, and do not publish the image files.
-This page records what was saved, what was measured, how `image_kind` is assigned, and
-what stays private.
+This pass follows the owner's instructions of 2026-12-19/20: download kit and team/race
+photographs, including fair-use or other non-CC files, keep them in the gitignored private
+store for analysis, and check other language editions for more pictures, team names, rosters,
+winners and races. Image files are never committed, published or served; the public tables
+contain no image bytes, no image hashes and no local paths.
 
 ## What is held
 
 | Layer | Where | Committed? | Contents |
 |---|---|---|---|
-| Private images | gitignored private store (`images/<sha1-16>.<ext>`) | **No** | 251 distinct files, 10,318,817 bytes; 118 JPEG, 134 PNG, 4 GIF; width 113–330 px, height 100–497 px |
-| Private manifest | gitignored private store (`manifest.csv`) | **No** | 256 page-image rows: file, article, scope, licence, `stored`, `image_kind`, source page, image URL, local path, sha1, bytes, width, height, MIME, retrieval date |
-| Measurements | `data/derived/wiki-kit-images.csv` (`DT-113`) | Yes | 324 rows: 95 team-season image rows + 161 team-article image rows + 68 kit-parameter rows; 208 teams in image rows |
-| Palettes | `data/derived/wiki-kit-palettes.csv` (`DT-114`) | Yes | 2,008 rows: 251 distinct files × 8 ranked colours, with hex, area share, HSL saturation and lightness, and `image_kind` |
-| Crawl log | `data/derived/wiki-kit-crawl-log.csv` (`DT-115`) | Yes | 258 candidate decisions: 256 stored, 1 failed, 1 skipped; file titles and page URLs only |
-| HTTP cache | `.cache/wiki-kits/http/` (gitignored) | **No** | Page wikitext, file wikitext, search response and image responses for replay |
+| Private images | gitignored private store (`images/<sha1-16>.<ext>`) | **No** | 1,936 distinct files, 103,872,248 bytes; 2,468 JPEG, 353 PNG, 18 GIF; 28–864 px |
+| Private manifest | gitignored private store (`manifest.csv`) | **No** | 2,841 rows: file, article, scope, provenance, licence, `stored`, `image_kind`, source page, image URL, local path, sha1, bytes, width, height, MIME, retrieval date |
+| Measurements | `data/derived/wiki-kit-images.csv` (`DT-113`) | Yes | 4,006 rows: 220 team-season image rows + 2,983 team-article image rows + 803 kit-parameter rows |
+| Palettes | `data/derived/wiki-kit-palettes.csv` (`DT-114`) | Yes | 15,429 rows: 1,941 distinct images × up to 8 ranked colours, with hex, area share, HSL saturation and lightness, and `image_kind` |
+| Crawl log | `data/derived/wiki-kit-crawl-log.csv` (`DT-115`) | Yes | 3,207 candidate decisions: 3,203 stored, 4 failed, 0 skipped; public file titles and page URLs only |
+| Team-page inventory | `data/derived/wiki-team-pages.csv` (`DT-116`) | Yes | 5,213 pages: local team/page name, `scope`, image/parameter flags, roster/results-section flags and unique link counts, page URL |
+| Caches | `.cache/wiki-kits/http/` and `.cache/wiki-kits/pages/` (gitignored) | **No** | Page wikitext, file wikitext, batch API responses and image responses for replay |
 
-Five image files are used on two articles each, so the manifest has 256 page-image rows
-for 251 distinct files (`DT-114` deduplicates palettes by file):
-
-- `File:Gazprom–RusVelo jersey.png` — Gazprom–RusVelo and RusVelo Women's Team
-- `File:Human Powered Health Kit Image.png` — Human Powered Health men's and women's teams
-- `File:2021 Intermarché–Wanty–Gobert Matériaux.jpg` — team article and 2021 season article
-- `File:Movistar Team jersey.png` — Movistar Team (Continental Team) and 2016 Movistar Team season
-- `File:Philippe Wagner–Bazin.png` — Philippe Wagner–Bazin and Wagner Bazin WB
+Manifest rows outnumber distinct files because one file can be used on several articles (for
+example a team and its season page, or a men's and women's team page). `DT-114` deduplicates
+palettes by file; `DS-032` records the manifest SHA-256, while image SHA-1 values and local
+paths stay in the private manifest. Removing the gitignored private store removes the images
+and leaves the measurements, citations and public inventory.
 
 No image is in git, `data/raw/`, the build output or the site. The committed tables contain
-no local image path, no image hash and no image bytes. The private manifest is the only map
-from a citation to its stored file. The manifest SHA-256 is registered in `DS-032`; image
-SHA-1 values stay in the private manifest. Removing the gitignored private store removes
-the images and leaves the measurements and citations.
+no local image path, no image hash and no image bytes.
 
 ## Scope and discovery
 
-1. **English team-season pages.** Search `insource:"kitimage"` in article namespace returns
-   **296** team-season articles. **95** set an active image file (including
-   `File:600px Rosso e Blu3-Flag.svg` on `2014 Team Katusha season`, which the earlier pass
-   silently skipped as a flag file); **201** have the parameter blank.
-2. **English team articles.** Search `insource:/kit_image[ ]*=[ ]*[^ \n|}]/` returns
-   **162** articles. **161** yield an active image stored in this pass; one
-   (`Xerez DFC Fútbol Sala`) has only a commented-out `kit_image` and is logged as skipped.
-   Two pages (`Doltcini–Van Eyck–Proximus` and `AG Insurance–Soudal`) repeat `kit_image` with
-   a later blank value; the parser keeps the first non-empty value instead of letting the
-   blank overwrite it.
-3. **Dutch team articles.** `Categorie:Wielerploeg` (depth 3, year/list categories excluded)
-   yields **663** team articles; the Dutch `kitimage` search adds Team Flexpoint. The crawl
-   finds **64 Dutch kit-parameter rows** and **1 image candidate**:
-   `Team Flexpoint` sets `kitimage = Jersey_ctw_FLX.jpg`, but that file page returns HTTP
-   404 on nl.wikipedia.org and Commons. It is recorded as **failed** in `DT-115`, not
-   skipped. No Dutch team-article photo file was resolvable; the Dutch coverage is the
-   full article crawl plus template-colour rows. Four English team articles also supply
-   kit-parameter rows.
-4. **File resolution and licence.** For every candidate the crawler reads the file page,
-   follows a file redirect, and falls back to Commons for the licence and author. It downloads
-   through `Special:FilePath` at width 260 (SVG files arrive as PNG renders), hashes the
-   bytes with SHA-1, and saves the bytes in the private store. Licence labels in this run:
-   fair use 229, CC BY-SA 17, CC BY 3, public domain 3, GFDL 2, CC0 2. No file has an
-   unreadable licence (0 `private-analysis-only`).
-5. **Measurement.** Fit to 200 px; drop the modal border colour for opaque images (alpha
-   masks transparent pixels); quantise each channel to 16 levels (white is kept as a kit
-   colour); rank up to 8 colours by area share; compute HSL saturation and lightness. The
-   top two colours are copied into the `DT-113` summary row; all eight are in `DT-114`.
+1. **English team-season pages.** Search `insource:"kitimage"` returns **296** team-season
+   articles. This pass stores **220 season image rows** (kit images plus localized/lead
+   photos) across **73 teams** and seasons 2007 and 2009–2025.
+2. **English team articles.** Search `insource:/kit_image[ ]*=[ ]*[^ \n|}]/` supplies the
+   English team-article seed (162 pages), within the English category crawl. English pages
+   contribute **497 `DT-113` rows** in total.
+3. **Other language editions.** Team categories on 11 more wikis are paged through the
+   MediaWiki API: Dutch, French, German, Italian, Spanish, Portuguese, Norwegian, Swedish,
+   Russian, Basque and Catalan. Discovery yields 5,221 non-season team-candidate pages;
+   **304** pages are filtered out as non-team pages (lists, seasons, categories or unrelated
+   clubs), leaving **5,213 team-page inventory rows** across all 12 wikis. Article fetch
+   errors: **0**.
+4. **Localized fields.** The crawler reads page wikitext from batch API responses. Localized
+   kit-image fields (`kitimage`, `kit_image`, `tenue`, `ИзображениеФормы`, `trikot`) are
+   tagged `jersey-photo`; generic localized photo fields (`image`, `imagen`, `imagem`,
+   `immagine`, `foto`, `bild`, `bilde`, `afbeelding`, `изображение`, `photo`) and MediaWiki
+   lead `pageimage` values are tagged `page-photo`. Localized kit-colour parameters
+   (`patron_izq`, `patron_c`, `patron_der`, `brazoizq`, `cuerpo`, `brazoder`, `pantalon`,
+   `pattern_*`, `braçoesquerdo`, `braçodireito`, `body`, `shorts`, `socks`, `trikot`, etc.)
+   produce `kit-params` rows when no stored image supplies the colours.
+5. **File resolution and licence.** For every candidate the crawler reads the file page,
+   follows a file redirect, and falls back to Commons. It downloads through
+   `Special:FilePath` at width 260 (SVG files arrive as PNG renders), hashes the bytes with
+   SHA-1, and saves the bytes in the private store. Four candidates failed and are recorded
+   in `DT-115`: `Team Flanders-Baloise` (unparseable kit image value `}}`),
+   `File:Jersey ctw FLX.jpg` on Team Flexpoint (HTTP 404),
+   `File:BMC.png` on CCC Team (HTTP 404) and `File:Colombia-Coldeportes jersey.jpg` on
+   Colombia (equipa ciclista) (HTTP 404). No candidate was silently skipped.
+6. **Team-page inventory.** For every retained page `DT-116` records the local page title as
+   `team`, flags for kit-image, photo and kit-parameter fields, whether a roster/squad section
+   and a palmarès/results section are present, and counts of unique linked article titles in
+   those sections. Localized headings are matched heuristically (`Effectif`, `Kader`,
+   `Plantilla`, `Elenco`, `Plantel`, `Composició de l'equip`, `Renners`, `Ryttere`,
+   `Laguppställning`, `Состав`, `Palmarés`, `Palmarès`, `Palmaresa`, `Principals resultats`,
+   `Overwinningen`, `Seire`, `Erfolge`, etc.).
 
-Wikimedia's `api.php` is rate-limited from this host; the crawl uses the search API for
-discovery once, then page endpoints (`action=raw`, category HTML, `Special:FilePath`) with
-a 0.35 s pause and 429/503 backoff. Every response is cached under `.cache/wiki-kits/http/`;
-a replay of the full run from that cache took about 8 seconds. The separate free-only
-Commons archive (`scripts/kit_archive.py`, `scripts/kit_fast_crawl.py`, `DT-005`) is
-unchanged.
+## Coverage by wiki
+
+| Wiki | Pages in `DT-116` | Kit-image fields | Photo fields | Kit-parameter pages | Roster sections | Results sections | `DT-113` rows |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ca | 572 | 0 | 276 | 0 | 174 | 518 | 276 |
+| de | 874 | 49 | 346 | 1 | 699 | 726 | 396 |
+| en | 458 | 256 | 237 | 4 | 412 | 423 | 497 |
+| es | 531 | 0 | 333 | 357 | 328 | 487 | 690 |
+| eu | 122 | 0 | 74 | 0 | 69 | 7 | 74 |
+| fr | 956 | 0 | 486 | 0 | 489 | 788 | 486 |
+| it | 346 | 0 | 265 | 196 | 185 | 309 | 462 |
+| nl | 664 | 1 | 437 | 64 | 406 | 344 | 501 |
+| no | 191 | 0 | 99 | 1 | 124 | 82 | 100 |
+| pt | 288 | 3 | 200 | 151 | 193 | 227 | 352 |
+| ru | 162 | 11 | 104 | 29 | 90 | 99 | 144 |
+| sv | 49 | 0 | 28 | 0 | 23 | 2 | 28 |
+| **Total** | **5,213** | **320** | **2,885** | **803** | **3,192** | **4,012** | **4,006** |
+
+`DT-116` holds **3,948 distinct local page/team names** across 5,213 rows (the difference is
+season pages and repeated team labels). Across pages with matching sections, roster
+sections link **49,307** distinct article titles and results sections link **50,808**
+distinct titles. These are inventory signals, not verified rosters or winner tables: links
+mix riders, teams and races, and a page can list a season roster or a single honours section.
+
+## Result of the 2026-12-20 run
+
+- **Articles:** 5,517 fetched; 5,213 retained in `DT-116`; 304 filtered as non-team;
+  **0 article fetch errors**.
+- **Candidates:** 3,207 logged: **3,203 stored**, **4 failed**, **0 skipped**;
+  `unresolved_errors = 0` because every failed candidate carries a reason.
+- **Private store:** 2,841 manifest rows / 1,936 distinct files, 103,872,248 bytes
+  (2,468 JPEG, 353 PNG, 18 GIF; 28–864 px). `DS-032` registers the manifest SHA-256;
+  the private manifest's SHA-1, byte and size checks all pass (0 missing, 0 orphan).
+- **Provenance (`DT-113`):** `page-photo` 2,886, `jersey-photo` 317, `kit-params` 803.
+- **Image kinds (`DT-113` rows / distinct `DT-114` images):** `photograph` 2,722 / 1,563;
+  `flat_jersey_drawing` 381 / 289; `colour_swatch` 34 / 26; `other` 66 / 63;
+  `kit_params` 803 / 0. Photographs are now the majority (2,722 of 3,203 stored image
+  rows); the earlier pass had only kit-image fields and no photograph rows.
+- **Stored licence split (image rows):** free 2,662 (CC BY-SA 1,873, public domain 356,
+  CC BY 202, CC0 130, GFDL 101); fair use analysis-only 265; licence unread
+  (`private-analysis-only`) 276; blank for 803 kit-parameter rows. Manifest rows split
+  team-season 220 (126 free, 92 fair-use, 2 unread) and team-article 2,621 (2,186 free,
+  173 fair-use, 262 unread). Unread licences arise mostly on local-language file pages with
+  no licence template found; those files are still private-analysis-only.
+- **Palettes:** 15,429 rows for 1,941 distinct images, up to 8 ranked colours each;
+  `DT-114` repeats each image's `image_kind`.
+- **Failures:** 4 candidate failures listed above; 0 skipped candidates; 0 unresolved
+  errors.
 
 ## Image-kind classification rule
 
 Every row in `DT-113`, `DT-114` and the private manifest carries `image_kind`. Evidence is
 read from the file title, the file-page description and the file-page categories (English,
-Dutch, French, German and Spanish category prefixes). Rules apply in this order:
+Dutch, French, German, Spanish, Italian, Portuguese, Russian and Catalan category prefixes).
+Rules apply in this order:
 
-| Value | Evidence rule | Meaning | Rows in `DT-113` | Unique images in `DT-114` |
-|---|---|---|---:|---:|
-| `colour_swatch` | Title, description or category contains `swatch`, `colour swatch`, `flag`, `flag icon`, `colour combination`, `colour icon` (or US spellings), or the title starts with `600px`; measured fallback: top colour share ≥ 0.75 and no more than two palette colours reach 0.05 | Flag/colour swatch, not a jersey drawing | 3 | 3 |
-| `photograph` | Title, description or category contains `photo`, `photograph`, `picture`, `team photo`, `group photo`, `in action`, `riding`, `wearing`, `podium`, `training`, `portrait`, `squad`, `line-up`, `in the peloton`, `race photo`, `stage photo`, or `at/during a race`, `stage` or `tour` | Photograph of a jersey, rider or team | 0 | 0 |
-| `flat_jersey_drawing` | Title, description or category contains `jersey`, `kit`, `teamkit`, `maillot`, `tenue`, `shirt`, `tricot`, `trikot`, `camiseta`, `maglia`, `drawing`, `illustration` or `graphic` (singular or plural; `maillot` also matches inside a word) | Flat kit/jersey drawing or graphic | 194 | 190 |
-| `other` | No keyword match above and the measured fallback is not a swatch | Ambiguous file (for example a low-resolution team-named PNG whose file page gives only the team name and no jersey keyword); the measured palette alone cannot separate a flat graphic from a jersey photograph | 59 | 58 |
-| `kit_params` | Kit-parameter row with no stored image; colours come from infobox template hex values | Not an image row; label keeps every row filterable | 68 | 0 |
+| Value | Evidence rule | Meaning |
+|---|---|---|
+| `colour_swatch` | Title, description or category contains `swatch`, `colour swatch`, `flag`, `flag icon`, `colour combination`, `colour icon` (or US spellings), or the title starts with `600px`; measured fallback: top colour share ≥ 0.75 and no more than two palette colours reach 0.05 | Flag/colour swatch, not a jersey or photo |
+| `photograph` | Title, description or category contains `photo`, `photograph`, `picture`, `team photo`, `group photo`, `in action`, `riding`, `wearing`, `podium`, `training`, `portrait`, `squad`, `line-up`, `in the peloton`, `race photo`, `stage photo`, or `at/during a race`, `stage` or `tour`; or the image comes from a generic photo field or lead page image with no swatch/drawing evidence | Photograph of a jersey, rider, team or race |
+| `flat_jersey_drawing` | Title, description or category contains `jersey`, `kit`, `teamkit`, `maillot`, `tenue`, `shirt`, `tricot`, `trikot`, `camiseta`, `maglia`, `drawing`, `illustration` or `graphic` (singular or plural; `maillot` also matches inside a word) | Flat kit/jersey drawing or graphic |
+| `other` | No keyword match above and the measured fallback is not a swatch; explicit kit-image provenance that matches no drawing/photo keyword | Ambiguous file, often a low-resolution team logo or kit image with only the team name as description |
+| `kit_params` | Kit-parameter row with no stored image; colours come from infobox template hex values | Not an image row; label keeps every row filterable |
 
-Palette rows repeat their image's `image_kind`: `DT-114` has 1,520 `flat_jersey_drawing`
-rows, 464 `other` rows and 24 `colour_swatch` rows (190 + 58 + 3 = 251 distinct files × 8).
-The three `colour_swatch` images are `File:600px rossonero.png`,
-`File:600px Giallo e Verde.png` and `File:600px Rosso e Blu3-Flag.svg`, all on team-season
-pages. Explicit `kit_image`, `kitimage` and `tenue` values are never skipped on filename
-content: a swatch or a team named Champion System is a source image and is classified after
-measurement. The skipped row in this run is the commented-out value on Xerez DFC Fútbol
-Sala; the failed row is the missing Team Flexpoint file.
+Classification is automated from text and fallback measurements; **no image was visually
+reviewed**. A small file named after a team can be a logo, a drawing or a photograph. The
+fallback rule deliberately labels generic page/photo-field images as `photograph` unless
+drawing/swatch evidence exists, so photos are not hidden among flat drawings. Explicit kit
+images are classified after measurement; a swatch or photograph in a kit-image field stays
+filterable under its actual `image_kind`.
 
-## Result of the 2026-12-19 run
+## What the corpus can and cannot say
 
-- **1,121 articles** crawled: 296 team-season + 162 English team + 663 Dutch team;
-  **0 article fetch errors**.
-- **258 candidates** logged: **256 stored** (95 team-season, 161 team-article),
-  **1 failed** (`File:Jersey ctw FLX.jpg` on Team Flexpoint, HTTP 404) and **1 skipped**
-  (commented-out `Segunda Equipación Xerez DFC 15-16.png`).
-- **256 manifest rows / 251 distinct files**, 10,318,817 bytes (118 JPEG, 134 PNG, 4 GIF;
-  width 113–330 px, height 100–497 px). **229 fair-use analysis-only**, **27 free**
-  (CC BY-SA 17, CC BY 3, public domain 3, GFDL 2, CC0 2); **0 licence unread**.
-- **Team-season images: 95 rows**, 49 teams; seasons **2007** (1), **2013** (1), **2014** (6),
-  **2015** (2), **2016** (7), **2017** (6), **2018** (6), **2019** (8), **2020** (19),
-  **2021** (20), **2022** (19). Sex: 93 men's, 2 women's; levels: 74 world, 14 pro, 7 unknown.
-- **Team-article images: 161 rows**, all English; 135 men's, 26 women's; levels: 65 unknown,
-  48 continental, 28 pro, 20 world. Team-article photos are dated only where the article
-  pattern or title supplies a year; most have blank season and `confidence = low`.
-- **Kit-parameter rows: 68** (64 Dutch, 4 English; 67 teams) with `image_kind = kit_params`
-  and blank `stored`.
-- **Image-kind rows:** `flat_jersey_drawing` 194, `colour_swatch` 3, `other` 59,
-  `photograph` 0, `kit_params` 68. The 59 `other` rows are mostly low-resolution local
-  fair-use PNGs (plus one free Commons file, `File:Kas862.jpg`) named after the team with
-  only the team name as description; some are clean drawings and some look like product
-  photographs, so they are left filterable as `other` rather than guessed.
-- **Colour summary:** dominant family mixed 165, black 24, white 17, red 14, navy 10,
-  blue 8, yellow 8, green 4, orange 3, grey 1, pink 1, purple 1. Top-colour area share
-  averages 0.297; 92 of 256 images have a top share below 0.20. Authors are stated on
-  148 of 256 file pages.
-- `File:Topsport Vlaanderen-Mercator jersey.jpg` (Team Flanders–Baloise),
-  `File:Mercier-1960 jersey.png` (Mercier), `File:Champion System jersey.jpg` and
-  `File:Roompot–Oranje Peloton jersey.png` are present and classified
-  `flat_jersey_drawing`. The 2021 Deceuninck–Quick-Step image is present as
-  `File:2021 Deceuninck–Quick-Step jersey.jpg` (fair-use analysis-only).
-
-## What the measurements can and cannot say
-
-- **Can:** compare measured palettes for 256 page images across 208 teams and 68
-  kit-parameter rows, filter drawings from swatches and ambiguous files by `image_kind`,
-  count colour families, and check secondary-colour shares from the 2,008-row palette
-  table. All palette rows are derived from the saved private copies, so a second pass
-  (different crop, quantiser or mask) can run offline.
-- **Cannot:** call this a full team-season timeline. 201 of 296 team-season pages carry no
-  image; team-article photos are mostly undated; only two women's team-season rows and no
-  Dutch team-article photos resolved. A page image is evidence for that page, not a
-  complete wardrobe or a verified first-use date.
-- **Cannot:** verify that every file is fan-drawn. The licence and author are what the
-  Wikipedia file page states; 229 files are marked fair-use/non-free and held for private
-  analysis only. The 59 `other` files lack descriptive jersey/photo evidence, and the corpus has no
-  `photograph` row: files described as "Jersey of ..." and categorised as cycling jerseys
-  are classified as flat drawings by the documented rule, not by visual inspection.
-- **Cannot:** claim zero failures at source. Team Flexpoint's Dutch `kitimage` points to a
-  file that returns HTTP 404 on nl.wikipedia.org and Commons; the failure is recorded in
-  `DT-115` rather than hidden. The crawl meta reports `unresolved_errors = 0`: every
-  candidate has a decision with a reason, so this recorded 404 is a resolved failure row,
-  not an unresolved error.
+- **Can:** compare measured palettes across 1,941 distinct images and 2,095 team labels
+  from `DT-113`; separate photographs, flat drawings, swatches and ambiguous files;
+  compare local-language team names and identify which pages carry roster/squad and
+  palmarès/results links across 12 wikis; re-run measurements or classification offline
+  from the private store and page cache.
+- **Can:** locate pages with squad or results sections: the inventory counts **3,192
+  roster sections** and **4,012 results sections**, with 49,307 roster links and 50,808
+  results links; use these as discovery signals for a later structured roster/winner
+  extraction, not as verified data.
+- **Cannot:** call this a full team-season timeline or a complete wardrobe. Many pages have
+  no image; many are photographs of riders or teams rather than flat jerseys; local names
+  include disambiguation suffixes (for example `Agritubel (ciclisme)`); and page images
+  are evidence for that page, not a complete history.
+- **Cannot:** verify that every file is fan-drawn or that the licence is complete. Licence
+  and author are what the Wikipedia file page states; 265 files are fair-use/non-free and
+  held for private analysis only, and 276 image rows have no readable licence and are also
+  private-analysis-only. The 66 `other` files lack descriptive jersey/photo evidence.
+- **Cannot:** treat section link counts as winners or rosters. Results-section links can
+  point to races, riders, teams or seasons, and sections differ in whether they list wins
+  by season or career totals. Existing race, results and winner tables (`corpus.csv`,
+  UCI results, tour winners) remain the authoritative structured sources.
+- **Cannot:** claim the private images are in the mirror. They remain only in the
+  workspace private store, not in git or the LIM-010 raw-data mirror.
+- **Cannot:** claim zero failures at source. Four candidates failed and are recorded in
+  `DT-115` with their reasons; the meta reports `unresolved_errors = 0` because each failure
+  is a resolved failure row.
 
 ## Licence separation and owner choice
 
-`DT-113` and the private manifest both carry a `stored` column:
+`DT-113` and the private manifest both carry a `stored` column. The manifest key is
+`(page, provenance, sha1)`, so repeated image hits on the same page collapse there; this is
+why the manifest has 2,841 stored rows while `DT-113` has 3,203 stored image rows, and why
+the per-status totals differ between the two files:
 
-| `stored` | Meaning | Team-season | Team-article | Total image rows |
+| `stored` | Meaning | `DT-113` image rows | Manifest rows | Manifest team-season / team-article |
 |---|---|---:|---:|---:|
-| `fair-use-analysis-only` | Fair-use/non-free file page; private copy for analysis only, never published | 92 | 137 | 229 |
-| `free` | Free licence (CC BY-SA, CC BY, public domain, GFDL or CC0); still held only in the private store for this pass | 3 | 24 | 27 |
-| `private-analysis-only` | Licence could not be read from the file page or Commons | 0 | 0 | 0 |
-| blank | Kit-parameter row with no stored image (`kit_params`) | 0 | 0 | 68 |
+| `fair-use-analysis-only` | Fair-use/non-free file page; private copy for analysis only, never published | 265 | 265 | 92 / 173 |
+| `free` | Free licence (CC BY-SA, CC BY, public domain, GFDL or CC0); still held only in the private store | 2,662 | 2,312 | 126 / 2,186 |
+| `private-analysis-only` | Licence could not be read from the file page or Commons | 276 | 264 | 2 / 262 |
+| blank | Kit-parameter row with no stored image (`kit_params`) | 803 | 0 | 0 / 0 |
+| **Total** | | **4,006** | **2,841** | **220 / 2,621** |
 
-The owner can therefore exclude fair-use rows from any later chart or table by filtering
-`stored = fair-use-analysis-only`, or use the 229 fair-use plus 27 free measurements for
+The owner can exclude fair-use or unread-licence rows from any later analysis by filtering
+`stored`; the free image rows and fair-use analysis copies are otherwise available for
 analysis. Removing the gitignored private store removes the images and leaves the
 measurements and citations.
 
@@ -176,21 +199,24 @@ measurements and citations.
 ```bash
 python3 scripts/wiki_kit_crawl.py --seasons --teams --fresh
 python3 scripts/wiki_kit_records.py
-python3 scripts/variables_audit.py
-python3 scripts/descriptives.py
 python3 scripts/project_figures.py
 # or one page, with no merge into the committed tables when --out is changed:
 python3 scripts/wiki_kit_crawl.py --pages "Team Flanders–Baloise" \
-  --out tmp/test.csv --palettes-out tmp/test-palettes.csv --log-out tmp/test-log.csv
+  --out tmp/test.csv --palettes-out tmp/test-palettes.csv \
+  --log-out tmp/test-log.csv --pages-out tmp/test-pages.csv
 ```
 
-The run reads the `.cache/wiki-kits/http/` cache when present. It writes the gitignored
-private store and manifest, then `data/derived/wiki-kit-images.csv`,
-`data/derived/wiki-kit-palettes.csv`, `data/derived/wiki-kit-crawl-log.csv` and their
-`.meta.json` files. The dataset ids are `DT-113` (image measurements), `DT-114` (palettes)
-and `DT-115` (crawl decisions). `scripts/wiki_kit_records.py` verifies the meta hashes,
-row counts, manifest SHA-1 matches and privacy rules before refreshing the register rows
-`SRC-055`, `SRC-056`, `DS-032`, `DT-113`, `DT-114` and `DT-115`.
+The default crawl uses `--wikis en,nl,fr,de,it,es,pt,no,sv,ru,eu,ca`; `--seasons` adds the
+English team-season `kitimage` search and `--teams` adds team-article categories. Page text
+and lead images are prefetched through batch API calls and cached under
+`.cache/wiki-kits/pages/`; image and file-page responses are cached under
+`.cache/wiki-kits/http/`. The run writes the gitignored private store and manifest, then
+`data/derived/wiki-kit-images.csv`, `wiki-kit-palettes.csv`, `wiki-kit-crawl-log.csv`,
+`wiki-team-pages.csv` and their `.meta.json` files. Dataset ids are `DT-113` (image
+measurements), `DT-114` (palettes), `DT-115` (crawl decisions) and `DT-116` (team-page
+inventory). `scripts/wiki_kit_records.py` verifies meta hashes, row counts, manifest SHA-1
+and privacy rules before refreshing `SRC-055`, `SRC-056`, `SRC-057`, `DS-032`, `DT-113`,
+`DT-114`, `DT-115` and `DT-116`.
 
 ## Privacy rule
 
@@ -198,4 +224,5 @@ Nothing in the private store is committed, copied to `data/raw/`, built into `di
 served. The public register, derived tables, metas, docs and built site expose no private
 filesystem path, no image filename stem and no image hash. The gitignored store is named
 only in `.gitignore` and in the crawler/records path constants; the manifest SHA-256 in
-`DS-032` identifies the private manifest without revealing any image hash.
+`DS-032` identifies the private manifest without revealing any image hash. Images are not
+added to the LIM-010 mirror; that mirror covers held raw data only.

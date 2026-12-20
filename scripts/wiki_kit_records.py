@@ -6,11 +6,13 @@ measurements.  The crawl owns the gitignored private images and manifest plus
 the derived tables; this recipe owns the public register facts that follow:
 
   SRC-055  English Wikipedia team-season kitimage source
-  SRC-056  English and Dutch Wikipedia team-article kit_image source
+  SRC-056  multilingual Wikipedia team-article kit and page image source
+  SRC-057  multilingual Wikipedia team-page source (names, rosters, results links)
   DS-032   private analysis copies (sha256 of the private manifest)
   DT-113   measurement-only image table (hash, row counts, coverage, image_kind)
   DT-114   palette table (hash, row counts, coverage)
   DT-115   crawl log of stored, failed and skipped candidates
+  DT-116   multilingual team-page inventory (names, roster and results link counts)
 
 The private paths stay out of the public register text, and image hashes are
 not published: they remain in the private manifest only.  Running this recipe
@@ -37,13 +39,15 @@ LOG = ROOT / "data/derived/wiki-kit-crawl-log.csv"
 IMG_META = ROOT / "data/derived/wiki-kit-images.meta.json"
 PAL_META = ROOT / "data/derived/wiki-kit-palettes.meta.json"
 LOG_META = ROOT / "data/derived/wiki-kit-crawl-log.meta.json"
+PAGES = ROOT / "data/derived/wiki-team-pages.csv"
+PAGES_META = ROOT / "data/derived/wiki-team-pages.meta.json"
 MANIFEST = ROOT / "data" / "private" / "wiki-kits" / "manifest.csv"
 SEASON_URL = "https://en.wikipedia.org/w/index.php?search=insource%3A%22kitimage%22&ns0=1"
-CITE = (
-    "Cite: Wikipedia contributors, English and Dutch Wikipedia team articles and file pages "
-    "(kitimage and kit_image searches), accessed 2026-12-19, https://en.wikipedia.org/ and "
-    "https://nl.wikipedia.org/."
-)
+WIKI_NAMES = {
+    "en": "English", "nl": "Dutch", "fr": "French", "de": "German", "it": "Italian",
+    "es": "Spanish", "pt": "Portuguese", "no": "Norwegian", "sv": "Swedish",
+    "ru": "Russian", "eu": "Basque", "ca": "Catalan",
+}
 SEASON_TITLE = re.compile(r"^\d{4}\s+.+\sseason$", re.I)
 
 
@@ -102,14 +106,26 @@ def main() -> int:
     rows = read_csv(IMG)
     pal = read_csv(PAL)
     log = read_csv(LOG)
+    pages = read_csv(PAGES) if PAGES.exists() else []
     meta_img = json.loads(IMG_META.read_text(encoding="utf-8"))
     meta_pal = json.loads(PAL_META.read_text(encoding="utf-8"))
     meta_log = json.loads(LOG_META.read_text(encoding="utf-8"))
+    meta_pages = json.loads(PAGES_META.read_text(encoding="utf-8")) if PAGES_META.exists() else {}
     verify_meta(IMG, meta_img, "DT-113")
     verify_meta(PAL, meta_pal, "DT-114")
     verify_meta(LOG, meta_log, "DT-115")
+    if pages:
+        verify_meta(PAGES, meta_pages, "DT-116")
+    wikis = meta_img.get("coverage", {}).get("wikis") or ["en", "nl"]
+    cite = (
+        "Cite: Wikipedia contributors, "
+        + ", ".join(WIKI_NAMES.get(w, w) for w in wikis)
+        + " Wikipedia team and team-season articles and file pages (kitimage, kit_image, localized infobox fields), "
+        + "accessed " + date.today().isoformat() + ", https://" + ".wikipedia.org/, https://".join(wikis)
+        + ".wikipedia.org/."
+    )
 
-    photos = [r for r in rows if r.get("provenance") == "jersey-photo"]
+    photos = [r for r in rows if r.get("provenance") in ("jersey-photo", "page-photo")]
     params = [r for r in rows if r.get("provenance") == "kit-params"]
     season_photos = [r for r in photos if SEASON_TITLE.match(r.get("page", ""))]
     team_photos = [r for r in photos if not SEASON_TITLE.match(r.get("page", ""))]
@@ -122,8 +138,9 @@ def main() -> int:
     span = season_span([r.get("season", "") for r in season_photos])
     cov = meta_img.get("coverage") or {}
     season_articles = cov.get("team_season_articles", 0)
-    en_team_articles = cov.get("en_team_articles", 0)
-    nl_team_articles = cov.get("nl_team_articles", 0)
+    team_by_wiki = cov.get("team_articles_by_wiki") or {}
+    en_team_articles = team_by_wiki.get("en", cov.get("en_team_articles", 0))
+    nl_team_articles = team_by_wiki.get("nl", cov.get("nl_team_articles", 0))
     log_decisions = Counter(r.get("decision", "") for r in log)
     failed = log_decisions.get("failed", 0)
     skipped = log_decisions.get("skipped", 0)
@@ -145,7 +162,8 @@ def main() -> int:
         if bad:
             raise SystemExit("manifest audit failed: " + "; ".join(bad[:5]))
         # Publish no image hash, hash stem or private path in the public tables.
-        public_text = "\n".join(p.read_text(encoding="utf-8") for p in (IMG, PAL, LOG))
+        public_files = [IMG, PAL, LOG] + ([PAGES] if PAGES.exists() else [])
+        public_text = "\n".join(p.read_text(encoding="utf-8") for p in public_files)
         for r in manifest:
             digest = r.get("sha1", "")
             if digest and (digest in public_text or digest[:16] in public_text):
@@ -163,10 +181,13 @@ def main() -> int:
     season_failed = sum(1 for r in log if r.get("scope") == "team-season" and r.get("decision") == "failed")
     team_failed = sum(1 for r in log if r.get("scope") == "team" and r.get("decision") == "failed")
     team_skipped = sum(1 for r in log if r.get("scope") == "team" and r.get("decision") == "skipped")
-    en_team_photos = [r for r in team_photos if (r.get("wiki") == "en")]
-    nl_team_photos = [r for r in team_photos if (r.get("wiki") == "nl")]
+    team_photos_by_wiki = Counter(r.get("wiki", "") for r in team_photos)
     season_teams = len({r.get("team", "") for r in season_photos if r.get("team")})
     images_in_pal = len({r.get("file", "") for r in pal if r.get("file")})
+    team_photo_split = ", ".join(
+        f"{team_photos_by_wiki.get(w, 0)} {w}" for w in wikis if team_photos_by_wiki.get(w, 0)
+    ) or "0"
+    wiki_list = ", ".join(WIKI_NAMES.get(w, w) for w in wikis)
     max_rank = max((int(r["rank"]) for r in pal if r.get("rank", "").isdigit()), default=0)
 
     today = date.today()
@@ -187,28 +208,31 @@ def main() -> int:
             by_id[row["id"]] = full
 
     team_url = next(
-        (item.get("path", "") for item in meta_img.get("inputs", []) if item.get("id") == "SRC-056"),
-        "https://en.wikipedia.org/",
+        (item.get("path", "") for item in meta_img.get("inputs", []) if item.get("id") == "SRC-057"),
+        next(
+            (item.get("path", "") for item in meta_img.get("inputs", []) if item.get("id") == "SRC-056"),
+            "https://en.wikipedia.org/",
+        ),
     )
     saved_season = len(manifest_season) if manifest else len(season_photos)
     saved_team = len(manifest_team) if manifest else len(team_photos)
 
     upsert({
         "id": "SRC-055", "kind": "source",
-        "name": "English Wikipedia team-season kit images (kitimage)",
+        "name": "English Wikipedia team-season kit images (kitimage + page photos)",
         "url": SEASON_URL,
         "licence": "CC BY-SA 4.0 article text; images free or fair-use/non-free per file (analysis only; not redistributed)",
         "class": "B", "retrieved": day, "sha256": "",
         "coverage": (
-            f"{season_articles} team-season articles; {saved_season} kitimage images saved privately "
-            f"({split_phrase(m_season_stored)}); {season_failed} recorded failure(s); seasons {span}; "
-            f"{season_teams} teams"
+            f"{season_articles} team-season articles; {saved_season} image rows saved privately "
+            f"(kit images, localized photos and lead photos; {split_phrase(m_season_stored)}); "
+            f"{season_failed} recorded failure(s); seasons {span}; {season_teams} teams"
         ),
-        "notes": CITE + (
+        "notes": cite + (
             " Each file page states its licence and author; the article title states the season. "
-            "Images, including fair-use files, are saved only in a gitignored private store for "
+            "Images, including photographs and fair-use files, are saved only in a gitignored private store for "
             "private analysis and are never committed, published or served; only derived "
-            "measurements are published. Owner instruction 2026-12-19 requires this private analysis copy."
+            "measurements are published. Owner instructions 2026-12-19/20 require this private analysis copy."
         ),
         "refresh_grade": "R2", "last_verified": day, "next_due": due,
         "usage_basis": "academic-citation",
@@ -216,21 +240,23 @@ def main() -> int:
 
     upsert({
         "id": "SRC-056", "kind": "source",
-        "name": "English and Dutch Wikipedia team-article kit images (kit_image)",
+        "name": "Multilingual Wikipedia team-article kit and page images",
         "url": team_url,
-        "licence": "CC BY-SA 4.0 article text; images free or fair-use/non-free per file (analysis only; not redistributed)",
+        "licence": "CC BY-SA 4.0 article text; images free, fair-use/non-free or unread per file (analysis only; not redistributed)",
         "class": "B", "retrieved": day, "sha256": "",
         "coverage": (
-            f"{en_team_articles} en + {nl_team_articles} nl team articles crawled; {saved_team} team-article "
-            f"kit_image photos saved privately ({len(en_team_photos)} en, {len(nl_team_photos)} nl; "
-            f"{split_phrase(m_team_stored)}); {team_failed} recorded failure(s), {team_skipped} skipped; "
+            f"{len(pages)} team pages across {len(wikis)} wikis ({wiki_list}); {saved_team} team-article "
+            f"image rows saved privately ({team_photo_split}; {split_phrase(m_team_stored)}); "
+            f"{team_failed} recorded failure(s), {team_skipped} skipped; "
             f"{len(params)} kit-parameter rows use template colours"
         ),
-        "notes": CITE + (
-            " English team articles come from a non-empty `kit_image` search; Dutch team articles come "
-            "from the `Categorie:Wielerploeg` tree, which also supplies kit-parameter rows where no "
-            "photo exists. Images, including fair-use files, stay only in the gitignored private store; "
-            "every candidate decision (stored, failed or skipped) is recorded in DT-115."
+        "notes": cite + (
+            " English team articles come from a non-empty `kit_image` search; Dutch, French, German, "
+            "Italian, Spanish, Portuguese, Norwegian, Swedish, Russian, Basque and Catalan team articles "
+            "come from local team category trees. Localized infobox photos and lead page images are "
+            "included as well as kit images; photos are allowed for private analysis. Images, including "
+            "fair-use and other non-free files, stay only in the gitignored private store; every "
+            "candidate decision (stored, failed or skipped) is recorded in DT-115."
         ),
         "refresh_grade": "R2", "last_verified": day, "next_due": due,
         "usage_basis": "academic-citation",
@@ -250,7 +276,7 @@ def main() -> int:
         extra = f"; {len(manifest_other)} other scope" if manifest_other else ""
         upsert({
             "id": "DS-032", "kind": "retrieval",
-            "name": "English and Dutch Wikipedia kit images, private analysis copies",
+            "name": "Multilingual Wikipedia kit and team images, private analysis copies",
             "url": SEASON_URL,
             "licence": (
                 f"Mixed per file: {m_all_stored.get('fair-use-analysis-only', 0)} fair-use/non-free, "
@@ -265,9 +291,10 @@ def main() -> int:
                 f"{len(manifest_team)} team-article files{extra}; {failed} recorded failure(s) not stored; "
                 "private manifest held with the images"
             ),
-            "notes": CITE + (
-                " Raw images are held in a gitignored private store, not in data/raw, by owner "
-                "instruction for analysis only; they are never committed, built or served. The "
+            "notes": cite + (
+                " Images include kit graphics and team/race photographs from localized infobox fields and "
+                "lead page images. Raw images are held in a gitignored private store, not in data/raw, by owner "
+                "instructions for analysis only; they are never committed, built or served. The "
                 "manifest sha256 identifies the private manifest; its local paths and image hashes are not published."
             ),
             "refresh_grade": "R2", "last_verified": day, "next_due": due,
@@ -282,7 +309,7 @@ def main() -> int:
     )
     upsert({
         "id": "DT-113", "kind": "derived",
-        "name": "Wikipedia team kit colours (measurements only)",
+        "name": "Wikipedia team kit colours and page-image measurements",
         "url": "data/derived/wiki-kit-images.csv",
         "licence": (
             f"Measurements only; source article text CC BY-SA 4.0; images per file "
@@ -296,10 +323,11 @@ def main() -> int:
         "notes": (
             "Produced by scripts/wiki_kit_crawl.py from SRC-055, SRC-056 and DS-032. Measurements only "
             "(hex, area share, colour family, image_kind, licence, citation); raw images stay private "
-            "and no image hash is published. image_kind: " + (kind_note or "none") + " (rule in "
+            "and no image hash is published. jersey-photo marks explicit kit image fields and page-photo "
+            "marks localized infobox photos or lead page images. image_kind: " + (kind_note or "none") + " (rule in "
             "docs/data/wiki-kit-crawl.md). stored: fair-use-analysis-only "
             f"({fair}), free ({free}), private-analysis-only ({unknown}), or blank for the "
-            f"{len(params)} kit-parameter rows. " + CITE
+            f"{len(params)} kit-parameter rows. " + cite
         ),
         "refresh_grade": "R3", "last_verified": day, "next_due": due,
         "usage_basis": "official-facts",
@@ -321,7 +349,7 @@ def main() -> int:
         "notes": (
             "Produced by scripts/wiki_kit_crawl.py from SRC-055, SRC-056 and DS-032. Ranked colours "
             "(hex, share, saturation, lightness, image_kind) measured from the private analysis copies; "
-            "no image is committed or served and no image hash is published. " + CITE
+            "no image is committed or served and no image hash is published. " + cite
         ),
         "refresh_grade": "R3", "last_verified": day, "next_due": due,
         "usage_basis": "official-facts",
@@ -338,24 +366,80 @@ def main() -> int:
             f"{meta_log.get('coverage', {}).get('unresolved_errors', 0)} unresolved errors"
         ),
         "notes": (
-            "Produced by scripts/wiki_kit_crawl.py from SRC-055 and SRC-056. One row per kit-image "
-            "candidate or article fetch failure; failed and skipped rows carry a reason, so a missing "
-            "or unparseable file is never silently skipped; unresolved_errors counts articles that "
-            "failed to fetch plus failed or skipped rows without a reason. Public file titles and page "
-            "URLs only; no image bytes, image hashes or local paths. " + CITE
+            "Produced by scripts/wiki_kit_crawl.py from SRC-055, SRC-056 and SRC-057. One row per image "
+            "candidate (kit image, localized infobox photo or lead page image) or article fetch failure; "
+            "failed and skipped rows carry a reason, so a missing or unparseable file is never silently "
+            "skipped; unresolved_errors counts articles that failed to fetch plus failed or skipped rows "
+            "without a reason. Public file titles and page URLs only; no image bytes, image hashes or "
+            "local paths. " + cite
         ),
         "refresh_grade": "R3", "last_verified": day, "next_due": due,
         "usage_basis": "official-facts",
     })
 
+    pages_by_wiki = Counter(r.get("wiki", "") for r in pages)
+    roster_pages = sum(1 for r in pages if r.get("roster_section") == "yes")
+    results_pages = sum(1 for r in pages if r.get("results_section") == "yes")
+    roster_links_total = sum(int(r.get("roster_links") or 0) for r in pages)
+    results_links_total = sum(int(r.get("results_links") or 0) for r in pages)
+    kit_pages = sum(1 for r in pages if r.get("has_kit_image") == "yes")
+    photo_pages = sum(1 for r in pages if r.get("has_photo") == "yes")
+    param_pages = sum(1 for r in pages if r.get("has_kit_params") == "yes")
+    upsert({
+        "id": "SRC-057", "kind": "source",
+        "name": "Multilingual Wikipedia cycling team pages (names, images, rosters, results)",
+        "url": team_url,
+        "licence": "CC BY-SA 4.0 article text; page titles and link counts are public facts",
+        "class": "B", "retrieved": day, "sha256": "",
+        "coverage": (
+            f"{len(pages)} article pages across {len(wikis)} wikis ({wiki_list}); "
+            f"{kit_pages} with kit image fields, {photo_pages} with infobox/lead photos, "
+            f"{param_pages} with kit colour parameters; {roster_pages} with roster/squad sections "
+            f"({roster_links_total} unique links) and {results_pages} with palmares/victory sections "
+            f"({results_links_total} unique links)"
+        ),
+        "notes": cite + (
+            " Local-language team page titles are recorded as local team names; roster and results "
+            "counts are heuristic counts of unique linked article titles in matching sections. "
+            "Only public titles, links and counts are stored; no private image bytes, hashes or paths."
+        ),
+        "refresh_grade": "R2", "last_verified": day, "next_due": due,
+        "usage_basis": "academic-citation",
+    })
+
+    if pages:
+        upsert({
+            "id": "DT-116", "kind": "derived",
+            "name": "Wikipedia team pages: multilingual names, images, rosters and results links",
+            "url": "data/derived/wiki-team-pages.csv",
+            "licence": "Public page titles, links and counts only; article text CC BY-SA 4.0",
+            "class": "B", "retrieved": day, "sha256": meta_pages["output_sha256"],
+            "coverage": (
+                f"{len(pages)} team pages across {len(wikis)} wikis ({', '.join(f'{w} {pages_by_wiki.get(w, 0)}' for w in wikis)}); "
+                f"{kit_pages} kit-image fields, {photo_pages} photo fields, {param_pages} kit-parameter pages; "
+                f"{roster_pages} roster sections ({roster_links_total} unique links), "
+                f"{results_pages} results sections ({results_links_total} unique links)"
+            ),
+            "notes": (
+                "Produced by scripts/wiki_kit_crawl.py from SRC-057. One row per crawled team or "
+                "team-season article; team is the local-language page title. roster_links and "
+                "results_links are heuristic counts of unique linked article titles in matching "
+                "sections (races, riders and teams can be mixed); they are inventory signals, not "
+                "verified roster or winner tables. " + cite
+            ),
+            "refresh_grade": "R3", "last_verified": day, "next_due": due,
+            "usage_basis": "official-facts",
+        })
+
     with REG.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\r\n")
         w.writeheader()
         w.writerows(register)
-    print(f"register: {len(register)} rows; SRC-055, SRC-056, DS-032, DT-113, DT-114, DT-115 refreshed")
+    print(f"register: {len(register)} rows; SRC-055, SRC-056, SRC-057, DS-032, DT-113, DT-114, DT-115, DT-116 refreshed")
     print(
         f"DT-113 {len(rows)} rows / {len(season_photos)} season photos / {len(team_photos)} team photos / "
-        f"{len(params)} params; DT-114 {len(pal)} palette rows; DT-115 {len(log)} log rows"
+        f"{len(params)} params; DT-114 {len(pal)} palette rows; DT-115 {len(log)} log rows; "
+        f"DT-116 {len(pages)} team-page rows"
     )
     if manifest:
         print(f"DS-032 {len(manifest)} private images; manifest sha256 {sha256(MANIFEST)[:12]}")

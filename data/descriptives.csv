@@ -88,7 +88,7 @@ stats19-series.csv,DT-094,15,10,2019,2023,12.7,year,Open Government Licence v3.0
 goldencheetah-deposit.csv,DT-095,185,6,,,0.1,,CC0 1.0
 ecocounter-daily.csv,DT-096,624,12,2019,2024,0.0,year,Datenlizenz Deutschland - Namensnennung 2.0
 gbfs-snapshot.csv,DT-097,3,10,,,0.0,ISO country,GBFS public feeds; each operator's terms
-kit-crawl-log.csv,DT-098,497,7,,,14.0,,Commons licence per row
+kit-crawl-log.csv,DT-098,6971,7,,,0.0,,Commons licence per row; free only accepted
 article-lengths.csv,DT-099,7304,5,,,0.0,,CC BY-SA 4.0
 bike-industry-2023.csv,DT-100,11,9,2023,2023,0.0,year,"Eurostat, free reuse with attribution"
 bike-gears.csv,DT-101,6,8,,,0.0,,CC BY-SA 4.0
@@ -103,9 +103,10 @@ uci-road-2024-2026.csv,DT-109,26805,30,2024,2026,3.5,race name (normalised); sea
 uci-road-dnf.csv,DT-110,4941,22,2024,2026,0.0,race name (normalised); season,official-facts (UCI Competition API)
 grand-tour-stage-length.csv,DT-111,13,8,,,0.0,,MIT (cyclingdata package); published facts
 sportdb-respiratory.csv,DT-112,12,16,,,0.0,,CC BY 4.0 (Sport DB 2.0)
-wiki-kit-images.csv,DT-113,324,21,1955,2023,19.3,season,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
-wiki-kit-palettes.csv,DT-114,2008,7,,,0.0,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
-wiki-kit-crawl-log.csv,DT-115,258,13,1955,2022,12.6,season,Crawl decisions only; source article text CC BY-SA 4.0
+wiki-kit-images.csv,DT-113,4006,21,1900,2026,16.9,season,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-palettes.csv,DT-114,15429,7,,,0.0,,"Measurements only; source article text CC BY-SA 4.0; images per file (free or fair-use, not redistributed)"
+wiki-kit-crawl-log.csv,DT-115,3207,13,1900,2026,12.8,season,Crawl decisions only; source article text CC BY-SA 4.0
+wiki-team-pages.csv,DT-116,5213,12,,,0.0,,"Public page titles, links and counts only; article text CC BY-SA 4.0"
 brand-founding-review.csv,,337,11,,,35.2,,
 colour-share.csv,,194,7,2010,2026,0.0,season,
 deal-survival.csv,,15,7,,,0.0,,
@@ -118,14 +119,14 @@ kit-colours-national.csv,,100,12,,,0.4,,
 kit-colours.csv,,103,12,,,0.4,,
 kit-deals.csv,,70,8,,,10.7,team id,
 kit-discipline-legend.csv,,8,2,,,0.0,,
-kit-images.csv,,303,12,,,0.6,,
+kit-images.csv,,6971,12,,,0.1,,
 kit-index-manifest-2.csv,,13,3,,,0.0,,
 kit-index-manifest.csv,,9,3,,,0.0,,
 kit-listed.csv,,7,5,,,0.0,,
 kit-milestones.csv,,15,4,2006,2027,0.0,year,
 kit-national-deals.csv,,14,6,,,10.7,ISO country,
 kit-owners.csv,,19,3,,,1.8,,
-kit-palettes.csv,,2417,6,,,0.0,,
+kit-palettes.csv,,55706,6,,,0.0,,
 kit-price-pairs.csv,,8,6,,,0.0,,
 kit-prices.csv,,8,5,2013,2026,0.0,year,
 kit-profile-facets.csv,,9,2,,,0.0,,
