@@ -456,14 +456,14 @@ export const branches: Branch[] = [
       { label: 'Where the routes are', href: '/map/' },
     ],
     gaps: [
-      'Pre-2010 placements are held at top-ten depth only (DT-020): 4,868 placings from 513 editions, with the field beyond tenth simply absent from the source. Full-field road placements run 2010–2026 from three sources (UCI deposit 2010–2020, UGent corpus 2017–2023, UCI Competition API 2024–2026), but its race names are organiser strings and the join to the corpus and team registry is not done. The women’s record is 22 editions — enough for a winners list, not a decade trend.',
+      'Pre-2010 placements are held at top-ten depth only (DT-020): 4,868 placings from 513 editions, with the field beyond tenth simply absent from the source. Full-field road placements run 2010–2026 from three sources (UCI deposit 2010–2020, UGent corpus 2017–2023, UCI Competition API 2024–2026). The name-level joins are DT-117 (race units to the corpus) and DT-118 (team strings to the team registry); unmatched and ambiguous rows stay blank, and team matches are name-level because the registry has no season attribute. The women’s record is 22 editions — enough for a winners list, not a decade trend.',
       'The DNF hazard (B4) is charted for 2024–2026 only (CH-086, DT-110): the API publishes finish marks from the 2024 season, the 2010–2020 deposit ranks finishers only and the 2017–2023 corpus counts starters only. No DNF series before 2024 is held.',
       'The cyclingdata stage table (DT-108) carries stage characteristics only, with no rider results, and vertical metres are missing for two-thirds of its stages; the stage-length chart uses the three grand tours only.',
       'Mass participation is held as 13 hand-checked events with field sizes, not as a route layer: 6 offer an official GPX, but every one is a free download with no stated redistribution licence, so no sportive geometry is published. Participation by age, sex or home town is not published by any organiser checked.',
       'Route reuse is measured on the drawn line at 1.1 km cells, so a reversed or slightly shifted course reads as shared and a new road beside the old one does not. Direction, surface and exact road are not compared, and the deposit covers 2017–2023 only.',
     ],
     nextStep:
-      'Join the 2024–2026 riders to the race and team registries, extend the DNF series before 2024 only from a source that publishes starters and non-finishers, and ask each organiser for written permission to publish its sportive route file.',
+      'Apply the DT-117 race and DT-118 team crosswalks where a by-rider join is needed, extend the DNF series before 2024 only from a source that publishes starters and non-finishers, and ask each organiser for written permission to publish its sportive route file.',
     absurd:
       'The slowest Tour (1924) averaged 23.97 km/h. The fastest (2026) averaged 43.89 — the 1924 winner covered 55% of the distance per hour that the 2026 winner did.',
   },

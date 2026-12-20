@@ -1,0 +1,70 @@
+{
+  "id": "DT-118",
+  "path": "data/derived/uci-team-registry-matches.csv",
+  "recipe": "scripts/uci_join.py",
+  "inputs": [
+    {
+      "id": "DS-031",
+      "path": "data/raw/uci/api/placements_2024_2026.csv.gz"
+    },
+    {
+      "id": "DS-006",
+      "path": "data/raw/uci/results_2021_10_08.csv"
+    },
+    {
+      "id": "team-registry",
+      "path": "data/derived/team-registry.csv"
+    }
+  ],
+  "licence": "CC BY 4.0 (UCI deposit); official-facts (UCI Competition API); owner-authored (team registry)",
+  "generated": "2026-12-20",
+  "rules": [
+    "one row per distinct UCI team string per source: Competition API placements 2024-2026 (DS-031) and 2010-2020 road deposit rows (DS-006)",
+    "team names are case/accent/punctuation-normalised; a leading/trailing TEAM word is ignored for core matching",
+    "development/continental/U23/junior and women flags must agree with the registry name; a mixed men's/women's string is left ambiguous_gender when the registry has a matching name",
+    "matched, ambiguous and unmatched rows are all kept; blank team_id means no guessed match",
+    "name-level join only: team-registry has 72 Kit Index entries with no season or gender attribute and includes some federations/non-team entries; match rate reflects that scope"
+  ],
+  "coverage": {
+    "registry_entries": 72,
+    "team_strings": 1995,
+    "api_placements_2024_2026": {
+      "distinct_team_strings": 524,
+      "team_rows_nonempty": 875942,
+      "missing_or_empty_team_rows": 491633,
+      "total_rows_scanned": 1367575,
+      "matched_distinct": 45,
+      "matched_rows": 293373,
+      "ambiguous_gender_distinct": 4,
+      "ambiguous_gender_rows": 62071,
+      "ambiguous_distinct": 0,
+      "unmatched_distinct": 475,
+      "methods": {
+        "ambiguous_gender": 4,
+        "exact_core": 12,
+        "exact_normalized": 31,
+        "gender_resolved": 2,
+        "unmatched": 475
+      }
+    },
+    "deposit_road_2010_2020": {
+      "distinct_team_strings": 1471,
+      "team_rows_nonempty": 2140141,
+      "missing_or_empty_team_rows": 1195252,
+      "total_rows_scanned": 3335393,
+      "matched_distinct": 10,
+      "matched_rows": 86856,
+      "ambiguous_gender_distinct": 0,
+      "ambiguous_gender_rows": 0,
+      "ambiguous_distinct": 0,
+      "unmatched_distinct": 1461,
+      "methods": {
+        "exact_core": 2,
+        "exact_normalized": 8,
+        "unmatched": 1461
+      }
+    }
+  },
+  "output_sha256": "e9aca85e9d85c9dad4e9e58dfc17c2d1e8fdec5a73e237384f53b7ccebc5c0b2",
+  "rows": 1995
+}

@@ -521,6 +521,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/uci-race-corpus-matches.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/uci-road-2024-2026.csv"
   },
   {
@@ -534,6 +538,10 @@
   {
    "id": "DT-derived",
    "path": "data/derived/uci-road-race-years.csv"
+  },
+  {
+   "id": "DT-derived",
+   "path": "data/derived/uci-team-registry-matches.csv"
   },
   {
    "id": "DT-derived",
@@ -588,8 +596,8 @@
    "path": "data/derived/women-share.csv"
   }
  ],
- "output_sha256": "db32d5b4ab99ee56caab9e88ec498646588f9fc97d5cac52a114a70533c6d520",
- "rows": 1320,
+ "output_sha256": "b669231201d46f6ee332fd9d0e48a7bd6e9476a05947303390731d77658f2104",
+ "rows": 1354,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",
  "rules": [

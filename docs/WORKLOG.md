@@ -1,5 +1,42 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-20 — UCI name join (DT-117, DT-118) and roster/winner scope decision
+
+- **What was open.** PLAN §25 still called the join of UCI race names to `corpus.csv`
+  and `team-registry.csv` undone. The previous turn's Wikipedia roster/results counts were
+  discovery signals without a recorded scope decision.
+- **Race crosswalk (`DT-117`).** `scripts/uci_join.py` matches 11,983 UCI race units to
+  the 1,452 canonical corpus race names: API 2024–2026 823/2,234 matched (771 canonical,
+  9 part exact, 43 token Jaccard ≥ 0.80; 1,411 unmatched) and deposit 2010–2020
+  3,399/9,749 matched (3,167 canonical, 62 part exact, 170 token; 9 ambiguous, 6,341
+  unmatched; 1,092 same-season matches of 4,548 eligible 2017–2020 race-years). Leading
+  years, ordinals, `(ME)`/`(WE)` codes and stage/prologue suffixes are stripped; race
+  gender and junior/U23 flags must agree; ambiguous/unmatched stay blank. API matches are
+  name-only because API seasons postdate the corpus.
+- **Team matches (`DT-118`).** Distinct UCI team strings per source: API placements
+  45/524 strings and 293,373/875,942 non-empty rows matched (31 exact-normalised, 12
+  exact-core, 2 gender-resolved), 4 mixed-gender strings / 62,071 rows `ambiguous_gender`,
+  475 unmatched; deposit road 2010–2020 10/1,471 strings and 86,856/2,140,141 non-empty rows
+  matched (8 exact, 2 core), 1,461 unmatched. Matching is exact-normalised/core with
+  women and development flags; no fuzzy guesses. The 72-entry registry has no season or
+  gender attribute and includes some non-team entries, so matches are name-level, not
+  season-resolved entity resolution.
+- **Scope decision (CR-058).** Structured Wikipedia team-season rosters and
+  Wikipedia-derived winners/race results are out of release-1 scope. `DT-116` roster and
+  results section counts stay discovery signals; no roster/winner table is derived from
+  them in release 1. Authoritative structured results remain `corpus.csv`, UCI tables and
+  tour-winner tables. Reopening needs an owner decision with fields, provenance,
+  validation and licence/privacy review.
+- **Registration and docs.** `DT-117` (11,983 rows) and `DT-118` (1,995 rows) are
+  registered with meta hashes/rows; `scripts/uci_join.py` refreshes their register rows.
+  PLAN rev 61, CR-058 (55 CR), `docs/data/uci-results.md`, `docs/data/wiki-kit-crawl.md`,
+  STATUS, CHANGELOG rev 104, site copy (`src/lib/branches.ts`,
+  `src/pages/about-the-data.astro`) and generated variables/descriptives/figures are updated.
+- **Checks.** `uci_join.py` exits 0; meta hashes and row counts verified; variables and
+  descriptives pass; figures check passes; `qms-check` PASS 0 warnings; build passes with
+  9,954 pages; privacy scan finds no private path or image hash in committed files or
+  `dist/`; manifest/store audit passes (2,841 rows, 1,936 files, 0 missing, 0 orphan).
+
 ## Done 2026-12-20 — multilingual private Wikipedia kit and team-page corpus
 
 - **Scope.** `scripts/wiki_kit_crawl.py --seasons --teams --fresh` now covers 12 Wikipedia

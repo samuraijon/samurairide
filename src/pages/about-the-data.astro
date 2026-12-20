@@ -97,7 +97,7 @@ const noJoin = tables.filter((t) => !t.join_keys);
           The usual keys are year or season, a normalised race name, a team id, a rider name and an
           ISO country. A name join is a guess with a stated failure rate, not an identifier: the UCI
           deposit stores organiser strings such as “102nd Scandinavian Race Uppsala – 1909 to 2010”,
-          so its join to the corpus is a task, not an assumption.
+          so its join to the corpus is a name-level crosswalk (DT-117) with unmatched names left blank, not an identifier assumption.
         </p>
 
         <h2>Banned predictors</h2>
@@ -113,7 +113,7 @@ const noJoin = tables.filter((t) => !t.join_keys);
           <li><b>GoldenCheetah's timeseries table.</b> The activities, raw_json and timeseries_exceptions tables are held and used by the release charts. The 92-file, 46.95 GB timeseries table does not fit the 32 GB workspace, so it is not held and is an accepted out-of-scope limit for release 1 (LIM-016); no release step depends on the remaining 92 files. The held summary is 9 activity shards, not the full 107 GB deposit.</li>
           <li><b>GBFS as a time series.</b> The held snapshot is three systems and 4,594 stations at one moment, not a series. Eco-Counter is held for 624 counter-years (2019–2024, all-direction only) from MobiData BW.</li>
           <li><b>STATS19 outside 2019–2023.</b> 2019–2020 are now held from the older DfT bundle; earlier years are not.</li>
-          <li><b>Placements before 2010 and a clean race join.</b> Full-field road placements run 2010–2026 from the UCI deposit, the UGent corpus and the UCI Competition API. Pre-2010 is held at top-ten depth only; ProCyclingStats remains a licence question, not a crawl.</li>
+          <li><b>Placements before 2010 and name-level joins.</b> Full-field road placements run 2010–2026 from the UCI deposit, the UGent corpus and the UCI Competition API. The UCI race and team joins are name-level crosswalks (DT-117, DT-118) with unmatched and ambiguous values left blank. Pre-2010 is held at top-ten depth only; ProCyclingStats remains a licence question, not a crawl.</li>
         </ul>
         <p>
           The full list, with the reason beside each gap, is in

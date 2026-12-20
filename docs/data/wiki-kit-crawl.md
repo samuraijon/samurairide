@@ -98,6 +98,14 @@ sections link **49,307** distinct article titles and results sections link **50,
 distinct titles. These are inventory signals, not verified rosters or winner tables: links
 mix riders, teams and races, and a page can list a season roster or a single honours section.
 
+**Scope decision (CR-058, 2026-12-20): structured Wikipedia team-season rosters and
+Wikipedia-derived winners or race results are out of release-1 scope.** PLAN §25 does not
+list these tables as release-1 deliverables. `DT-116` roster and results section counts stay
+discovery signals; no team-season roster table, rider list or winner table is derived from
+them in this release. The authoritative structured results and winners remain `corpus.csv`,
+the UCI result tables and the tour-winner tables. Reopening requires an owner decision that
+defines the fields, provenance, validation against those tables and licence/privacy review.
+
 ## Result of the 2026-12-20 run
 
 - **Articles:** 5,517 fetched; 5,213 retained in `DT-116`; 304 filtered as non-team;
@@ -154,8 +162,8 @@ filterable under its actual `image_kind`.
   from the private store and page cache.
 - **Can:** locate pages with squad or results sections: the inventory counts **3,192
   roster sections** and **4,012 results sections**, with 49,307 roster links and 50,808
-  results links; use these as discovery signals for a later structured roster/winner
-  extraction, not as verified data.
+  results links; use these as discovery signals only — structured roster/winner extraction
+  is out of release-1 scope by the scope decision above, not verified data.
 - **Cannot:** call this a full team-season timeline or a complete wardrobe. Many pages have
   no image; many are photographs of riders or teams rather than flat jerseys; local names
   include disambiguation suffixes (for example `Agritubel (ciclisme)`); and page images

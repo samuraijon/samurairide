@@ -1,0 +1,72 @@
+{
+  "id": "DT-117",
+  "path": "data/derived/uci-race-corpus-matches.csv",
+  "recipe": "scripts/uci_join.py",
+  "inputs": [
+    {
+      "id": "DT-003",
+      "path": "data/derived/corpus.csv"
+    },
+    {
+      "id": "DT-007",
+      "path": "data/derived/uci-road-race-years.csv"
+    },
+    {
+      "id": "DT-109",
+      "path": "data/derived/uci-road-2024-2026.csv"
+    },
+    {
+      "id": "DS-006",
+      "path": "data/raw/uci/results_2021_10_08.csv"
+    },
+    {
+      "id": "DS-031",
+      "path": "data/raw/uci/api/placements_2024_2026.csv.gz"
+    }
+  ],
+  "licence": "CC BY 4.0 (UGent corpus and UCI deposit); official-facts (UCI Competition API)",
+  "generated": "2026-12-20",
+  "rules": [
+    "one row per UCI race unit: API competition-season 2024-2026 (key season+competition_id) or deposit race-year 2010-2020 (key year+competition+class_code+gender+category+discipline)",
+    "case/accent/punctuation-normalised canonical race names; leading years, edition ordinals and stage/prologue suffixes removed",
+    "gender and junior/U23 flags must agree between the UCI unit and the corpus race",
+    "match methods: canonical exact, part exact (slash-separated race names), token Jaccard >= 0.80; ties become ambiguous and stay blank",
+    "corpus_seasons, corpus_rows and corpus_stage_rows describe the matched corpus base name; no edition is invented where the corpus has no season",
+    "unmatched and ambiguous rows keep empty corpus fields; no fuzzy guess is forced"
+  ],
+  "coverage": {
+    "units": 11983,
+    "corpus_canonical_races": 1452,
+    "api_2024_2026": {
+      "rows": 2234,
+      "matched": 823,
+      "unmatched": 1411,
+      "ambiguous": 0,
+      "methods": {
+        "canonical": 771,
+        "part_exact": 9,
+        "token_match": 43
+      },
+      "matched_share_pct": 36.8,
+      "same_season_matches": 0,
+      "same_season_eligible": 0
+    },
+    "deposit_2010_2020": {
+      "rows": 9749,
+      "matched": 3399,
+      "unmatched": 6341,
+      "ambiguous": 9,
+      "methods": {
+        "canonical": 3167,
+        "part_exact": 62,
+        "token_match": 170
+      },
+      "matched_share_pct": 34.9,
+      "same_season_matches": 1092,
+      "same_season_eligible": 4548
+    },
+    "note": "API seasons 2024-2026 postdate the corpus (2017-2023); API matches are name-only crosswalks, not edition joins."
+  },
+  "output_sha256": "008dfdac9b48ab35a129bcff06c55e64f4ff8a10b7f131483117aa8d693a6bf2",
+  "rows": 11983
+}
