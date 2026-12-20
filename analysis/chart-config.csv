@@ -88,3 +88,4 @@ CH-086,data/derived/uci-road-dnf.csv,rows,non_finishers,sum,"starters who did no
 CH-087,data/derived/grand-tour-stage-length.csv,sum:stages,stages,sum,"grand-tour road stages, 1903-2024",,
 CH-088,data/derived/sportdb-respiratory.csv,rows,exercise_bpm,median,"median exercise breathing rate, 12 cycling sessions","Small sample: 12 cycling sessions from 12 participants in Sport DB 2.0. Descriptive only; one session per participant, no population inference.",
 CH-089,data/derived/goldencheetah-durability.csv,rows,power_change_pct,median,"median change in time-weighted power, late vs early (%)",,
+CH-090,data/derived/goldencheetah-tt-pacing.csv,rows,first_half_cp_pct,median,"median first-half power, % of recorded CP","Small sample: 18 title-labelled 20 km time-trial rides from 7 athletes; descriptive only, no population claim. The title proxy mixes race efforts with easier rides on a time-trial bike.",

@@ -44,8 +44,8 @@ size and LFS SHA-256 in `DT-095` (`data/derived/goldencheetah-deposit.csv`). The
 
 Peak local disk for three workers is about **1.5 GB of temporary shard files**; total
 network transfer is 46.95 GB once. No second repository, no LFS quota and no full raw copy
-are needed. `LIM-016` stays as the accepted limit for the raw table (not held); this work
-does not change a release-1 chart or its closure record.
+are needed. `LIM-016` stays as the accepted limit for the raw table (not held); each derived
+chart is added through the normal catalogue and closure records.
 
 ## Reproduce
 
@@ -66,7 +66,7 @@ rebuilds them.
 | 1 | Record the storage decision: one repo, no multi-repo split; GitHub limits and workspace facts | done — this page |
 | 2 | Add the shard verifier/streamer and build `DT-119`, one row per activity reaching 3,000 kJ, with early (<1,000 kJ) and late (>=3,000 kJ) time-weighted mean power | done — all 92 shards verified and streamed; 31,729 rides from 2,512,109 activities |
 | 3 | Use `DT-119` for the H2 durability study; add a `PREREG` entry before testing the relationship and a chart only if the result is publishable | done — PR-002 at `73688ad`, `DT-120` (27,585 complete rides), `CH-089` at `/charts/durability/`; secondary work association failed as registered |
-| 4 | Re-check H3 20 km TT pacing: the timeseries has power and distance, but no field in `activities`, `raw_json` or `timeseries` marks a time trial, so identification needs an explicit proxy rule or stays a written disposition | planned; still blocked on a TT label |
+| 4 | Re-check H3 20 km TT pacing: register an explicit proxy rule before testing | done — PR-003 at `3bdda55` registered free-text time-trial activity titles (`activities.sport`), the 18–22 km band and quality thresholds; 8 of 92 timeseries shards streamed and deleted; `DT-121` (18 rides, 7 athletes), `CH-090` at `/charts/tt-pacing/`; the above-threshold start claim failed as registered |
 | 5 | Reopen `LIM-016` only if the owner supplies a workspace or mirror with at least 47 GB free plus headroom | not reopened |
 
 ## Progress log
@@ -92,3 +92,19 @@ rebuilds them.
   `work_kj` was positive (+0.1588, CI +0.1388 to +0.1790), so that pre-registered secondary
   expectation failed. Chart `CH-089` is `/charts/durability/`; no raw shard was fetched,
   held or committed.
+- 2026-12-20: H3 20 km TT pacing re-checked and resolved. The held `activities.sport` field is
+  free text that often holds the activity title, and 21 rides match a time-trial term in the
+  18.0–22.0 km band. PR-003 was committed at `3bdda55` before any per-second outcome was read,
+  fixing the title and session-modifier terms, `cp_setting` requirement, coverage floor, half-split
+  rule, bootstrap and falsifier; the hash is recorded at `38d5c2b`. `scripts/goldencheetah_tt_pacing.py`
+  removed one recovery-titled ride and one ride without `cp_setting` (19 candidates from 8
+  athletes), then streamed only the 8 shards holding those athletes (7, 17, 21, 37, 56, 66, 79,
+  91 of 92; verified against `DT-095`, deleted after reading). One candidate failed the 95%
+  power-coverage floor, leaving 18 rides from 7 athletes in `DT-121`
+  (`data/derived/goldencheetah-tt-pacing.csv`, sha256
+  `d17948b8645860cd819764d9e6d1abccca518611fbde995492abdfaeddbdba1b`). Median first-half
+  power is 54.35% of recorded CP (95% athlete-cluster bootstrap CI 53.40% to 107.90%), only
+  27.78% start above CP (95% CI 8.57% to 85.71%), and median first-minus-second-half power is
+  +2.35 W (CI -22.20 to +19.10 W; Bland–Altman mean -9.67 W, SD 30.12 W, LoA -68.71 to
+  +49.37 W): the registered above-threshold claim failed and the result is descriptive only.
+  Chart `CH-090` is `/charts/tt-pacing/`.

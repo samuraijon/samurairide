@@ -8,9 +8,11 @@ import ChartThumb from '../../components/ChartThumb.astro';
 import chartsRaw from '../../../data/charts.csv?raw';
 import h4Results from '../../../analysis/respiratory-rate/results.json';
 import durabilityResults from '../../../analysis/durability/results.json';
+import ttResults from '../../../analysis/tt-pacing/results.json';
 
 const h4F = h4Results.figures;
 const durabilityF = durabilityResults.figures;
+const ttF = ttResults.figures;
 const durabilityDrop = Math.abs(Number(durabilityF.headline.value)).toFixed(1);
 const chartCount = parseCsv(chartsRaw).length;
 const catalogue = fs.readFileSync('docs/analysis/catalogue-status.md', 'utf8');
@@ -44,6 +46,23 @@ const nStudies = nCharted + nExecutable + nDisposition;
   <section class="section">
     <div class="wrap">
       <div class="card-grid">
+        <a class="card" href="/charts/tt-pacing/">
+          <ChartThumb slug="tt-pacing" />
+          <span class="num">CH-090</span>
+          <h3>Title-labelled 20 km time trials do not start above threshold</h3>
+          <p>
+            Across {ttF.coverage_eligible_rides.formatted} GoldenCheetah rides from
+            {' '}{ttF.coverage_athletes.formatted} athletes whose activity title marks a time trial,
+            the opening half averaged {ttF.headline.formatted}% of the recorded threshold and
+            {' '}{ttF.coverage_share_above_cp_pct.formatted}% started above it. The preregistered
+            expectation failed, and the title proxy is a small sample.
+          </p>
+          <div class="card-foot">
+            <span class="big">{ttF.headline.formatted}%<small> · median first-half power, % of recorded CP</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
         <a class="card" href="/charts/durability/">
           <ChartThumb slug="durability" />
           <span class="num">CH-089</span>

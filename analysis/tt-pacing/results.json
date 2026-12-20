@@ -1,0 +1,745 @@
+{
+  "chart": "CH-090",
+  "title": "Title-labelled 20 km time trials do not start above threshold",
+  "page": "/charts/tt-pacing/",
+  "datasets": [
+    "DT-121"
+  ],
+  "sources": [
+    "SRC-027"
+  ],
+  "licence": "CC0 (GoldenCheetah OpenData)",
+  "n": 18,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Time-weighted mean power in the first half against the second half and against each ride's recorded critical-power threshold (cp_setting) for 18 GoldenCheetah rides labelled as a time trial in the free-text title, 18.0-22.0 km, power coverage >= 95% and both halves >= 600 s; median with 95% athlete-cluster bootstrap interval (10,000 resamples); PR-003 registered before testing",
+  "editorial_data": "no",
+  "headline": {
+    "label": "median first-half power, % of recorded CP",
+    "value": 54.35,
+    "column": "first_half_cp_pct",
+    "agg": "median",
+    "formatted": "54.35"
+  },
+  "figures": {
+    "n": {
+      "value": 18,
+      "formatted": "18",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": 54.35,
+      "formatted": "54.35",
+      "label": "median first-half power, % of recorded CP"
+    },
+    "table_rows": {
+      "value": 18,
+      "formatted": "18",
+      "label": "table rows"
+    },
+    "activity_id_sum": {
+      "value": 362974232670273.0,
+      "formatted": "362,974,232,670,273",
+      "label": "sum of activity_id"
+    },
+    "activity_id_min": {
+      "value": 20130908122200.0,
+      "formatted": "20,130,908,122,200",
+      "label": "min of activity_id"
+    },
+    "activity_id_max": {
+      "value": 20191210191017.0,
+      "formatted": "20,191,210,191,017",
+      "label": "max of activity_id"
+    },
+    "activity_id_median": {
+      "value": 20161122653857.5,
+      "formatted": "20,161,122,653,857.5",
+      "label": "median of activity_id"
+    },
+    "total_distance_km_sum": {
+      "value": 358.113,
+      "formatted": "358.11",
+      "label": "sum of total_distance_km"
+    },
+    "total_distance_km_min": {
+      "value": 18.274,
+      "formatted": "18.27",
+      "label": "min of total_distance_km"
+    },
+    "total_distance_km_max": {
+      "value": 21.843,
+      "formatted": "21.84",
+      "label": "max of total_distance_km"
+    },
+    "total_distance_km_median": {
+      "value": 19.98,
+      "formatted": "19.98",
+      "label": "median of total_distance_km"
+    },
+    "cp_setting_w_sum": {
+      "value": 5183.0,
+      "formatted": "5,183",
+      "label": "sum of cp_setting_w"
+    },
+    "cp_setting_w_min": {
+      "value": 200.0,
+      "formatted": "200",
+      "label": "min of cp_setting_w"
+    },
+    "cp_setting_w_max": {
+      "value": 320.0,
+      "formatted": "320",
+      "label": "max of cp_setting_w"
+    },
+    "cp_setting_w_median": {
+      "value": 292.5,
+      "formatted": "292.5",
+      "label": "median of cp_setting_w"
+    },
+    "n_samples_sum": {
+      "value": 40659.0,
+      "formatted": "40,659",
+      "label": "sum of n_samples"
+    },
+    "n_samples_min": {
+      "value": 1578.0,
+      "formatted": "1,578",
+      "label": "min of n_samples"
+    },
+    "n_samples_max": {
+      "value": 2869.0,
+      "formatted": "2,869",
+      "label": "max of n_samples"
+    },
+    "n_samples_median": {
+      "value": 2362.0,
+      "formatted": "2,362",
+      "label": "median of n_samples"
+    },
+    "n_power_sum": {
+      "value": 40659.0,
+      "formatted": "40,659",
+      "label": "sum of n_power"
+    },
+    "n_power_min": {
+      "value": 1578.0,
+      "formatted": "1,578",
+      "label": "min of n_power"
+    },
+    "n_power_max": {
+      "value": 2869.0,
+      "formatted": "2,869",
+      "label": "max of n_power"
+    },
+    "n_power_median": {
+      "value": 2362.0,
+      "formatted": "2,362",
+      "label": "median of n_power"
+    },
+    "power_coverage_pct_sum": {
+      "value": 1800.0,
+      "formatted": "1,800",
+      "label": "sum of power_coverage_pct"
+    },
+    "power_coverage_pct_min": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "min of power_coverage_pct"
+    },
+    "power_coverage_pct_max": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "max of power_coverage_pct"
+    },
+    "power_coverage_pct_median": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "median of power_coverage_pct"
+    },
+    "duration_s_sum": {
+      "value": 42127.0,
+      "formatted": "42,127",
+      "label": "sum of duration_s"
+    },
+    "duration_s_min": {
+      "value": 1577.0,
+      "formatted": "1,577",
+      "label": "min of duration_s"
+    },
+    "duration_s_max": {
+      "value": 3637.0,
+      "formatted": "3,637",
+      "label": "max of duration_s"
+    },
+    "duration_s_median": {
+      "value": 2390.5,
+      "formatted": "2,390.5",
+      "label": "median of duration_s"
+    },
+    "distance_m_sum": {
+      "value": 357808.1,
+      "formatted": "357,808.1",
+      "label": "sum of distance_m"
+    },
+    "distance_m_min": {
+      "value": 18274.3,
+      "formatted": "18,274.3",
+      "label": "min of distance_m"
+    },
+    "distance_m_max": {
+      "value": 21842.7,
+      "formatted": "21,842.7",
+      "label": "max of distance_m"
+    },
+    "distance_m_median": {
+      "value": 19893.25,
+      "formatted": "19,893.25",
+      "label": "median of distance_m"
+    },
+    "whole_power_w_sum": {
+      "value": 3575.5,
+      "formatted": "3,575.5",
+      "label": "sum of whole_power_w"
+    },
+    "whole_power_w_min": {
+      "value": 115.6,
+      "formatted": "115.6",
+      "label": "min of whole_power_w"
+    },
+    "whole_power_w_max": {
+      "value": 302.5,
+      "formatted": "302.5",
+      "label": "max of whole_power_w"
+    },
+    "whole_power_w_median": {
+      "value": 171.2,
+      "formatted": "171.2",
+      "label": "median of whole_power_w"
+    },
+    "first_half_time_s_sum": {
+      "value": 20346.0,
+      "formatted": "20,346",
+      "label": "sum of first_half_time_s"
+    },
+    "first_half_time_s_min": {
+      "value": 789.0,
+      "formatted": "789",
+      "label": "min of first_half_time_s"
+    },
+    "first_half_time_s_max": {
+      "value": 1434.0,
+      "formatted": "1,434",
+      "label": "max of first_half_time_s"
+    },
+    "first_half_time_s_median": {
+      "value": 1181.5,
+      "formatted": "1,181.5",
+      "label": "median of first_half_time_s"
+    },
+    "first_half_power_w_sum": {
+      "value": 3488.3,
+      "formatted": "3,488.3",
+      "label": "sum of first_half_power_w"
+    },
+    "first_half_power_w_min": {
+      "value": 105.1,
+      "formatted": "105.1",
+      "label": "min of first_half_power_w"
+    },
+    "first_half_power_w_max": {
+      "value": 312.3,
+      "formatted": "312.3",
+      "label": "max of first_half_power_w"
+    },
+    "first_half_power_w_median": {
+      "value": 166.4,
+      "formatted": "166.4",
+      "label": "median of first_half_power_w"
+    },
+    "first_half_cp_pct_sum": {
+      "value": 1246.0,
+      "formatted": "1,246",
+      "label": "sum of first_half_cp_pct"
+    },
+    "first_half_cp_pct_min": {
+      "value": 36.0,
+      "formatted": "36",
+      "label": "min of first_half_cp_pct"
+    },
+    "first_half_cp_pct_max": {
+      "value": 119.8,
+      "formatted": "119.8",
+      "label": "max of first_half_cp_pct"
+    },
+    "first_half_cp_pct_median": {
+      "value": 54.35,
+      "formatted": "54.35",
+      "label": "median of first_half_cp_pct"
+    },
+    "second_half_time_s_sum": {
+      "value": 20339.0,
+      "formatted": "20,339",
+      "label": "sum of second_half_time_s"
+    },
+    "second_half_time_s_min": {
+      "value": 788.0,
+      "formatted": "788",
+      "label": "min of second_half_time_s"
+    },
+    "second_half_time_s_max": {
+      "value": 1434.0,
+      "formatted": "1,434",
+      "label": "max of second_half_time_s"
+    },
+    "second_half_time_s_median": {
+      "value": 1181.5,
+      "formatted": "1,181.5",
+      "label": "median of second_half_time_s"
+    },
+    "second_half_power_w_sum": {
+      "value": 3662.4,
+      "formatted": "3,662.4",
+      "label": "sum of second_half_power_w"
+    },
+    "second_half_power_w_min": {
+      "value": 126.0,
+      "formatted": "126",
+      "label": "min of second_half_power_w"
+    },
+    "second_half_power_w_max": {
+      "value": 293.1,
+      "formatted": "293.1",
+      "label": "max of second_half_power_w"
+    },
+    "second_half_power_w_median": {
+      "value": 183.6,
+      "formatted": "183.6",
+      "label": "median of second_half_power_w"
+    },
+    "second_half_cp_pct_sum": {
+      "value": 1299.9,
+      "formatted": "1,299.9",
+      "label": "sum of second_half_cp_pct"
+    },
+    "second_half_cp_pct_min": {
+      "value": 43.8,
+      "formatted": "43.8",
+      "label": "min of second_half_cp_pct"
+    },
+    "second_half_cp_pct_max": {
+      "value": 114.9,
+      "formatted": "114.9",
+      "label": "max of second_half_cp_pct"
+    },
+    "second_half_cp_pct_median": {
+      "value": 59.15,
+      "formatted": "59.15",
+      "label": "median of second_half_cp_pct"
+    },
+    "half_diff_w_sum": {
+      "value": -174.1,
+      "formatted": "-174.1",
+      "label": "sum of half_diff_w"
+    },
+    "half_diff_w_min": {
+      "value": -89.1,
+      "formatted": "-89.1",
+      "label": "min of half_diff_w"
+    },
+    "half_diff_w_max": {
+      "value": 32.7,
+      "formatted": "32.7",
+      "label": "max of half_diff_w"
+    },
+    "half_diff_w_median": {
+      "value": 2.35,
+      "formatted": "2.35",
+      "label": "median of half_diff_w"
+    },
+    "half_mean_w_sum": {
+      "value": 3575.2,
+      "formatted": "3,575.2",
+      "label": "sum of half_mean_w"
+    },
+    "half_mean_w_min": {
+      "value": 115.5,
+      "formatted": "115.5",
+      "label": "min of half_mean_w"
+    },
+    "half_mean_w_max": {
+      "value": 302.5,
+      "formatted": "302.5",
+      "label": "max of half_mean_w"
+    },
+    "half_mean_w_median": {
+      "value": 171.2,
+      "formatted": "171.2",
+      "label": "median of half_mean_w"
+    },
+    "start_above_cp_sum": {
+      "value": 5.0,
+      "formatted": "5",
+      "label": "sum of start_above_cp"
+    },
+    "start_above_cp_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of start_above_cp"
+    },
+    "start_above_cp_max": {
+      "value": 1.0,
+      "formatted": "1",
+      "label": "max of start_above_cp"
+    },
+    "start_above_cp_median": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "median of start_above_cp"
+    },
+    "coverage_activities_scanned": {
+      "value": 2612687,
+      "formatted": "2,612,687",
+      "label": "activities scanned"
+    },
+    "coverage_tt_label_in_band": {
+      "value": 21,
+      "formatted": "21",
+      "label": "tt label in band"
+    },
+    "coverage_excluded_modifier": {
+      "value": 1,
+      "formatted": "1",
+      "label": "excluded modifier"
+    },
+    "coverage_excluded_no_timeseries": {
+      "value": 0,
+      "formatted": "0",
+      "label": "excluded no timeseries"
+    },
+    "coverage_excluded_no_cp_setting": {
+      "value": 1,
+      "formatted": "1",
+      "label": "excluded no cp setting"
+    },
+    "coverage_candidate_rides_expected": {
+      "value": 19,
+      "formatted": "19",
+      "label": "candidate rides expected"
+    },
+    "coverage_candidate_athletes_expected": {
+      "value": 8,
+      "formatted": "8",
+      "label": "candidate athletes expected"
+    },
+    "coverage_timeseries_shards_processed": {
+      "value": 8,
+      "formatted": "8",
+      "label": "timeseries shards processed"
+    },
+    "coverage_timeseries_shards_total": {
+      "value": 92,
+      "formatted": "92",
+      "label": "timeseries shards total"
+    },
+    "coverage_timeseries_rows_scanned": {
+      "value": 1155445902,
+      "formatted": "1,155,445,902",
+      "label": "timeseries rows scanned"
+    },
+    "coverage_excluded_coverage_lt_95": {
+      "value": 1,
+      "formatted": "1",
+      "label": "excluded coverage lt 95"
+    },
+    "coverage_excluded_half_time_lt_600": {
+      "value": 0,
+      "formatted": "0",
+      "label": "excluded half time lt 600"
+    },
+    "coverage_excluded_invalid_half_power": {
+      "value": 0,
+      "formatted": "0",
+      "label": "excluded invalid half power"
+    },
+    "coverage_eligible_rides": {
+      "value": 18,
+      "formatted": "18",
+      "label": "eligible rides"
+    },
+    "coverage_athletes": {
+      "value": 7,
+      "formatted": "7",
+      "label": "athletes"
+    },
+    "coverage_median_first_half_cp_pct": {
+      "value": 54.35,
+      "formatted": "54.35",
+      "label": "median first half cp pct"
+    },
+    "coverage_ci_low_first_half_cp_pct": {
+      "value": 53.4,
+      "formatted": "53.4",
+      "label": "ci low first half cp pct"
+    },
+    "coverage_ci_high_first_half_cp_pct": {
+      "value": 107.9,
+      "formatted": "107.9",
+      "label": "ci high first half cp pct"
+    },
+    "coverage_share_above_cp_pct": {
+      "value": 27.78,
+      "formatted": "27.78",
+      "label": "share above cp pct"
+    },
+    "coverage_share_above_cp_ci_low_pct": {
+      "value": 8.57,
+      "formatted": "8.57",
+      "label": "share above cp ci low pct"
+    },
+    "coverage_share_above_cp_ci_high_pct": {
+      "value": 85.71,
+      "formatted": "85.71",
+      "label": "share above cp ci high pct"
+    },
+    "coverage_material_threshold_pct": {
+      "value": 105.0,
+      "formatted": "105",
+      "label": "material threshold pct"
+    },
+    "coverage_median_half_diff_w": {
+      "value": 2.35,
+      "formatted": "2.35",
+      "label": "median half diff w"
+    },
+    "coverage_ci_low_half_diff_w": {
+      "value": -22.2,
+      "formatted": "-22.2",
+      "label": "ci low half diff w"
+    },
+    "coverage_ci_high_half_diff_w": {
+      "value": 19.1,
+      "formatted": "19.1",
+      "label": "ci high half diff w"
+    },
+    "coverage_median_first_half_power_w": {
+      "value": 166.4,
+      "formatted": "166.4",
+      "label": "median first half power w"
+    },
+    "coverage_median_second_half_power_w": {
+      "value": 183.6,
+      "formatted": "183.6",
+      "label": "median second half power w"
+    },
+    "coverage_median_whole_power_w": {
+      "value": 171.2,
+      "formatted": "171.2",
+      "label": "median whole power w"
+    },
+    "coverage_median_second_half_cp_pct": {
+      "value": 59.15,
+      "formatted": "59.15",
+      "label": "median second half cp pct"
+    },
+    "coverage_median_cp_setting_w": {
+      "value": 292.5,
+      "formatted": "292.5",
+      "label": "median cp setting w"
+    },
+    "coverage_median_distance_km": {
+      "value": 19.98,
+      "formatted": "19.98",
+      "label": "median distance km"
+    },
+    "coverage_median_duration_s": {
+      "value": 2390.5,
+      "formatted": "2,390.5",
+      "label": "median duration s"
+    },
+    "coverage_median_first_half_time_s": {
+      "value": 1181.5,
+      "formatted": "1,181.5",
+      "label": "median first half time s"
+    },
+    "coverage_median_second_half_time_s": {
+      "value": 1181.5,
+      "formatted": "1,181.5",
+      "label": "median second half time s"
+    },
+    "coverage_bland_altman_mean_diff_w": {
+      "value": -9.67,
+      "formatted": "-9.67",
+      "label": "bland altman mean diff w"
+    },
+    "coverage_bland_altman_sd_w": {
+      "value": 30.12,
+      "formatted": "30.12",
+      "label": "bland altman sd w"
+    },
+    "coverage_bland_altman_loa_low_w": {
+      "value": -68.71,
+      "formatted": "-68.71",
+      "label": "bland altman loa low w"
+    },
+    "coverage_bland_altman_loa_high_w": {
+      "value": 49.37,
+      "formatted": "49.37",
+      "label": "bland altman loa high w"
+    },
+    "coverage_first_year": {
+      "value": 2013,
+      "formatted": "2,013",
+      "label": "first year"
+    },
+    "coverage_last_year": {
+      "value": 2019,
+      "formatted": "2,019",
+      "label": "last year"
+    },
+    "coverage_bootstrap_resamples": {
+      "value": 10000,
+      "formatted": "10,000",
+      "label": "bootstrap resamples"
+    },
+    "coverage_bootstrap_seed": {
+      "value": 20261220,
+      "formatted": "20,261,220",
+      "label": "bootstrap seed"
+    }
+  },
+  "small_n": true,
+  "small_n_note": "Small sample: 18 title-labelled 20 km time-trial rides from 7 athletes; descriptive only, no population claim. The title proxy mixes race efforts with easier rides on a time-trial bike.",
+  "table": {
+    "path": "data/derived/goldencheetah-tt-pacing.csv",
+    "rows": 18,
+    "sha256": "d17948b8645860cd819764d9e6d1abccca518611fbde995492abdfaeddbdba1b",
+    "recipe": "scripts/goldencheetah_tt_pacing.py",
+    "inputs": [
+      {
+        "id": "DT-095",
+        "path": "data/derived/goldencheetah-deposit.csv",
+        "url": "https://huggingface.co/api/datasets/GoldenCheetah/opendata-test/tree/main?recursive=true"
+      },
+      {
+        "id": "DS-027",
+        "path": "data/raw/goldencheetah/activities/part-*.parquet (held); data/timeseries/part-*.parquet (streamed shards; not held)",
+        "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/timeseries"
+      }
+    ],
+    "recorded_sha256": "d17948b8645860cd819764d9e6d1abccca518611fbde995492abdfaeddbdba1b",
+    "hash_matches": true
+  },
+  "statistics": {
+    "activity_id": {
+      "sum": 362974232670273.0,
+      "min": 20130908122200.0,
+      "max": 20191210191017.0,
+      "median": 20161122653857.5
+    },
+    "total_distance_km": {
+      "sum": 358.113,
+      "min": 18.274,
+      "max": 21.843,
+      "median": 19.98
+    },
+    "cp_setting_w": {
+      "sum": 5183.0,
+      "min": 200.0,
+      "max": 320.0,
+      "median": 292.5
+    },
+    "n_samples": {
+      "sum": 40659.0,
+      "min": 1578.0,
+      "max": 2869.0,
+      "median": 2362.0
+    },
+    "n_power": {
+      "sum": 40659.0,
+      "min": 1578.0,
+      "max": 2869.0,
+      "median": 2362.0
+    },
+    "power_coverage_pct": {
+      "sum": 1800.0,
+      "min": 100.0,
+      "max": 100.0,
+      "median": 100.0
+    },
+    "duration_s": {
+      "sum": 42127.0,
+      "min": 1577.0,
+      "max": 3637.0,
+      "median": 2390.5
+    },
+    "distance_m": {
+      "sum": 357808.1,
+      "min": 18274.3,
+      "max": 21842.7,
+      "median": 19893.25
+    },
+    "whole_power_w": {
+      "sum": 3575.5,
+      "min": 115.6,
+      "max": 302.5,
+      "median": 171.2
+    },
+    "first_half_time_s": {
+      "sum": 20346.0,
+      "min": 789.0,
+      "max": 1434.0,
+      "median": 1181.5
+    },
+    "first_half_power_w": {
+      "sum": 3488.3,
+      "min": 105.1,
+      "max": 312.3,
+      "median": 166.4
+    },
+    "first_half_cp_pct": {
+      "sum": 1246.0,
+      "min": 36.0,
+      "max": 119.8,
+      "median": 54.35
+    },
+    "second_half_time_s": {
+      "sum": 20339.0,
+      "min": 788.0,
+      "max": 1434.0,
+      "median": 1181.5
+    },
+    "second_half_power_w": {
+      "sum": 3662.4,
+      "min": 126.0,
+      "max": 293.1,
+      "median": 183.6
+    },
+    "second_half_cp_pct": {
+      "sum": 1299.9,
+      "min": 43.8,
+      "max": 114.9,
+      "median": 59.15
+    },
+    "half_diff_w": {
+      "sum": -174.1,
+      "min": -89.1,
+      "max": 32.7,
+      "median": 2.35
+    },
+    "half_mean_w": {
+      "sum": 3575.2,
+      "min": 115.5,
+      "max": 302.5,
+      "median": 171.2
+    },
+    "start_above_cp": {
+      "sum": 5.0,
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

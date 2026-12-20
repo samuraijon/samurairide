@@ -1,5 +1,44 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-20 — H3 20 km TT pacing (PR-003, DT-121, CH-090)
+
+- **Preregistration first.** H3 was the last executable catalogue study and had a written disposition
+  because no controlled time-trial field exists. A re-check found that the held `activities.sport`
+  free-text field often holds the activity title, including time-trial terms. PR-003 was written in
+  `docs/analysis/PREREG.md` and committed at `3bdda55` before any per-second outcome was read; a
+  follow-up commit `38d5c2b` recorded the hash. The entry fixes title and session-modifier terms, the
+  18.0–22.0 km band, `has_timeseries`, finite `cp_setting > 0`, the 95% power-coverage floor, both
+  halves >= 600 s, the valid-time half split, the athlete-cluster bootstrap (10,000 resamples, seed
+  20261220), the 105% material threshold and the falsifier.
+- **Analysis.** `scripts/goldencheetah_tt_pacing.py` read the held `activities` shards (2,612,687
+  activities; 21 title-and-distance matches; 1 recovery-titled ride and 1 ride without `cp_setting`
+  excluded; 19 candidates from 8 athletes). It streamed only the 8 timeseries shards holding those
+  athletes (shards 7, 17, 21, 37, 56, 66, 79, 91 of 92; size and SHA-256 verified against `DT-095`;
+  each raw shard deleted after reading; 1,155,445,902 rows scanned) and dropped one candidate for
+  power coverage below 95%, leaving 18 rides from 7 athletes in `DT-121`
+  (`data/derived/goldencheetah-tt-pacing.csv`, sha256
+  `d17948b8645860cd819764d9e6d1abccca518611fbde995492abdfaeddbdba1b`). No raw shard was held or
+  committed.
+- **Result.** The registered above-threshold claim failed: median `first_half_cp_pct` is 54.35%
+  (95% athlete-cluster bootstrap CI 53.40% to 107.90%) and 27.78% of rides start above CP (95% CI
+  8.57% to 85.71%). Median first-minus-second-half power is +2.35 W (95% CI -22.20 to +19.10 W);
+  Bland–Altman mean difference -9.67 W (SD 30.12 W; 95% limits -68.71 to +49.37 W). Median half
+  power is 166.4 W first and 183.6 W second, median whole-ride power 171.2 W, median recorded CP
+  292.5 W, median distance 19.98 km and median duration 2,390.5 s. With 18 rides from 7 athletes the
+  result is descriptive only; the title proxy mixes race efforts with easier TT-bike rides and no
+  post-hoc subgroup test was added.
+- **Chart and records.** `CH-090` is `/charts/tt-pacing/` (title states the failed falsifier) with
+  threshold scatter, Bland–Altman panel, values and small-sample note; `/charts/` card, Riders
+  branch (10 charts), study entry, analysis doc `docs/analysis/tt-pacing.md`, catalogue (29 executed,
+  0 executable, 13 dispositions), PLAN rev 64, CR-061, STATUS, restoration board, release/LIM-018
+  records and generated variables/descriptives/figures are updated. Counts: 90 charts = 30 study +
+  60 outside; thumbnails 90 = 81 statistics + 9 no-preview; 151 tables, 1,401 variables, 482,273
+  descriptive rows; 9,956 pages.
+- **Checks and push.** `python3 scripts/emit_results.py` (90/90), `python3 scripts/project_figures.py
+  --check` passes; `qms-check` PASS 0 warnings; `npm run build` passes 9,956 pages. Changed files
+  committed and pushed to `handbook/main`; working tree clean. The new chart page was not viewed in a
+  browser this pass (the preview server remains on port 3001).
+
 ## Done 2026-12-20 — H2 durability (PR-002, DT-120, CH-089)
 
 - **Preregistration first.** PR-002 was written in `docs/analysis/PREREG.md` and committed at

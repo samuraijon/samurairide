@@ -111,6 +111,7 @@ uci-race-corpus-matches.csv,DT-117,11983,22,2010,2026,11.8,season,CC BY 4.0 (UGe
 uci-team-registry-matches.csv,DT-118,1995,12,,,16.4,team id,CC BY 4.0 (UCI deposit); official-facts (UCI Competition API); owner-authored (team registry)
 goldencheetah-activity-work.csv,DT-119,31729,13,,,0.0,,CC0 (GoldenCheetah OpenData)
 goldencheetah-durability.csv,DT-120,27585,13,,,0.0,,CC0 (GoldenCheetah OpenData)
+goldencheetah-tt-pacing.csv,DT-121,18,21,,,0.0,,CC0 (GoldenCheetah OpenData)
 brand-founding-review.csv,,337,11,,,35.2,,
 colour-share.csv,,194,7,2010,2026,0.0,season,
 deal-survival.csv,,15,7,,,0.0,,

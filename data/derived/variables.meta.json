@@ -209,6 +209,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/goldencheetah-tt-pacing.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/gradient-speed.csv"
   },
   {
@@ -604,8 +608,8 @@
    "path": "data/derived/women-share.csv"
   }
  ],
- "output_sha256": "14e6a4d42a9e82106906936c82073a387559b8bfcb8d5bde95120e48768f6985",
- "rows": 1380,
+ "output_sha256": "c2701b3d7d21bb581ee103877fdd4940c76bb20910851392c6f37471012c4516",
+ "rows": 1401,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",
  "rules": [

@@ -1,0 +1,79 @@
+{
+  "id": "DT-121",
+  "path": "data/derived/goldencheetah-tt-pacing.csv",
+  "recipe": "scripts/goldencheetah_tt_pacing.py",
+  "inputs": [
+    {
+      "id": "DT-095",
+      "path": "data/derived/goldencheetah-deposit.csv",
+      "url": "https://huggingface.co/api/datasets/GoldenCheetah/opendata-test/tree/main?recursive=true"
+    },
+    {
+      "id": "DS-027",
+      "path": "data/raw/goldencheetah/activities/part-*.parquet (held); data/timeseries/part-*.parquet (streamed shards; not held)",
+      "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/timeseries"
+    }
+  ],
+  "output_sha256": "d17948b8645860cd819764d9e6d1abccca518611fbde995492abdfaeddbdba1b",
+  "rows": 18,
+  "generated": "2026-12-20",
+  "licence": "CC0 (GoldenCheetah OpenData)",
+  "preregistration": {
+    "id": "PR-003",
+    "path": "docs/analysis/PREREG.md",
+    "commit": "3bdda55"
+  },
+  "rules": [
+    "PR-003 registered in docs/analysis/PREREG.md at commit 3bdda55 before any per-second pacing outcome was read",
+    "selection from the held activities table: activities.sport free text matches a time-trial term (time trial, ITT, TT, CLM, contre-la-montre, zeitfahren), contains no session modifier, total_distance 18.0-22.0 km, has_timeseries true, finite cp_setting > 0",
+    "timeseries shards holding the selected athletes are verified by size and SHA-256 against DT-095, streamed, and deleted; no raw shard is held or committed",
+    "halves split by cumulative valid riding time; dt is the time_s difference from the previous sample clamped 0-5 s; power = sum(power_w * dt) / sum(dt) over valid samples in each half",
+    "quality thresholds fixed before outcomes: power_coverage_pct >= 95.0, first_half_time_s >= 600, second_half_time_s >= 600, finite positive half power; no outcome-based trimming",
+    "primary: first_half_cp_pct = 100 * first_half_power_w / cp_setting; 95% athlete-cluster bootstrap percentile interval, 10,000 resamples, seed 20261220; share with first_half_power_w > cp_setting",
+    "secondary: half_diff_w = first_half_power_w - second_half_power_w with the same cluster bootstrap; descriptive Bland-Altman mean difference and 95% limits of agreement"
+  ],
+  "coverage": {
+    "activities_scanned": 2612687,
+    "tt_label_in_band": 21,
+    "excluded_modifier": 1,
+    "excluded_no_timeseries": 0,
+    "excluded_no_cp_setting": 1,
+    "candidate_rides_expected": 19,
+    "candidate_athletes_expected": 8,
+    "timeseries_shards_processed": 8,
+    "timeseries_shards_total": 92,
+    "timeseries_rows_scanned": 1155445902,
+    "excluded_coverage_lt_95": 1,
+    "excluded_half_time_lt_600": 0,
+    "excluded_invalid_half_power": 0,
+    "eligible_rides": 18,
+    "athletes": 7,
+    "median_first_half_cp_pct": 54.35,
+    "ci_low_first_half_cp_pct": 53.4,
+    "ci_high_first_half_cp_pct": 107.9,
+    "share_above_cp_pct": 27.78,
+    "share_above_cp_ci_low_pct": 8.57,
+    "share_above_cp_ci_high_pct": 85.71,
+    "material_threshold_pct": 105.0,
+    "median_half_diff_w": 2.35,
+    "ci_low_half_diff_w": -22.2,
+    "ci_high_half_diff_w": 19.1,
+    "median_first_half_power_w": 166.4,
+    "median_second_half_power_w": 183.6,
+    "median_whole_power_w": 171.2,
+    "median_second_half_cp_pct": 59.15,
+    "median_cp_setting_w": 292.5,
+    "median_distance_km": 19.98,
+    "median_duration_s": 2390.5,
+    "median_first_half_time_s": 1181.5,
+    "median_second_half_time_s": 1181.5,
+    "bland_altman_mean_diff_w": -9.67,
+    "bland_altman_sd_w": 30.12,
+    "bland_altman_loa_low_w": -68.71,
+    "bland_altman_loa_high_w": 49.37,
+    "first_year": 2013,
+    "last_year": 2019,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261220
+  }
+}

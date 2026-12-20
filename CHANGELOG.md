@@ -1,3 +1,37 @@
+## rev 107 — 2026-12-20
+
+**H3 20 km time-trial pacing preregistered and charted: `PR-003`, `DT-121`, `CH-090`.**
+
+H3 carried a written disposition because the source has no controlled time-trial field. A re-check
+found that the held `activities` table's free-text `sport` field often holds the activity title and
+names time trials (TT, ITT, CLM, Zeitfahren). PR-003 was registered in `docs/analysis/PREREG.md`
+at `3bdda55` before any per-second outcome was read, and the hash recorded at `38d5c2b`; it fixes
+the title and session-modifier terms, the 18.0–22.0 km band, the `cp_setting` requirement, the 95%
+power-coverage floor, the half-split rule, the athlete-cluster bootstrap (10,000 resamples, seed
+20261220) and the falsifier. `scripts/goldencheetah_tt_pacing.py` selected 19 candidates from 8
+athletes out of 2,612,687 held activities, streamed only the 8 of 92 timeseries shards holding
+those athletes (size and SHA-256 checked against `DT-095`, deleted after reading; no raw shard held),
+and dropped one candidate for power coverage below 95%. `DT-121`
+(`data/derived/goldencheetah-tt-pacing.csv`, 18 rows from 7 athletes, sha256
+`d17948b8645860cd819764d9e6d1abccca518611fbde995492abdfaeddbdba1b`) is registered.
+
+The registered above-threshold claim failed: median first-half power is 54.35% of recorded CP
+(95% athlete-cluster bootstrap CI 53.40% to 107.90%) and only 27.78% of rides start above CP (95%
+CI 8.57% to 85.71%). Median first-minus-second-half power is +2.35 W (95% CI -22.20 to +19.10 W);
+Bland–Altman mean difference -9.67 W (SD 30.12 W; 95% limits -68.71 to +49.37 W). With 18 rides
+from 7 athletes the result is descriptive only and the title proxy mixes race efforts with easier
+rides on a time-trial bike; no post-hoc filter was added. The chart says so in its title.
+
+`CH-090` is `/charts/tt-pacing/` with `DT-121` / `SRC-027` and `PR-003`, a two-panel chart
+(threshold scatter and Bland–Altman), a values list, the small-sample note and the failed-falsifier
+statement. `/charts/` card, Riders branch (10 charts), study entry, page, limitations and small-n
+note, catalogue (H3 moved from Disposition to Executed: 29 executed, 0 executable, 13 dispositions),
+PLAN rev 64, CR-061, STATUS, restoration board, release/LIM-018 records and generated
+variables/descriptives/figures are updated. Counts: 90 charts = 30 study + 60 outside; thumbnails
+90 = 81 statistics + 9 no-preview; 151 tables, 1,401 variables; 9,956 pages. Checks:
+`python3 scripts/emit_results.py`, `python3 scripts/project_figures.py --check`,
+`node scripts/qms-check.mjs` and `npm run build` pass.
+
 ## rev 106 — 2026-12-20
 
 **H2 durability preregistered and charted: `PR-002`, `DT-120`, `CH-089`.**

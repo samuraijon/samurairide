@@ -56,7 +56,7 @@ R0–R3 are done. R4 is blocked on lost data: the owner must decide to close R4 
 layer or supply licensed per-event route files; no engineering work can proceed from held data.
 R5's automated gates pass; its four human checks wait on a person (`LIM-011`).
 
-**Release gate status:** PG-002 is blocked, not signed: PR-005 requires an audit sample covering all 89 release-1 charts (AUD-010 covers 74; CH-075 to CH-089 were added later), a release manifest (site version, data version, script versions), and a signature by a permitted signer who did not author the content; LIM-011 human checks must also pass.
+**Release gate status:** PG-002 is blocked, not signed: PR-005 requires an audit sample covering all 90 release-1 charts (AUD-010 covers 74; CH-075 to CH-090 were added later), a release manifest (site version, data version, script versions), and a signature by a permitted signer who did not author the content; LIM-011 human checks must also pass.
 
 PLAN §31 lists the exact owner or external inputs for every remaining row and records the plan as
 closed for content, data and chart engineering. This board points to PLAN §31 instead of keeping

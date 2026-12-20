@@ -7,7 +7,7 @@
 > rendered page; no row is left merely "blocked".
 >
 > <!-- CATALOGUE-SUMMARY:BEGIN -->
-> **Current state:** **28 executed**, **0 executable from data already held**, **14 written dispositions**. 42 studies = 28 charted + 0 executable + 14 with a written disposition. 89 charts = 89 executed + 0 written-only + 0 excluded; 89 = 29 study charts + 60 outside the catalogue.
+> **Current state:** **29 executed**, **0 executable from data already held**, **13 written dispositions**. 42 studies = 29 charted + 0 executable + 13 with a written disposition. 90 charts = 90 executed + 0 written-only + 0 excluded; 90 = 30 study charts + 60 outside the catalogue.
 > <!-- CATALOGUE-SUMMARY:END -->
 >
 > The second half of this file is the **chart register**: every published chart, one row each,
@@ -20,7 +20,7 @@
 > study is a question in the catalogue; a chart is a published page with its own source, licence, n
 > and method.
 
-## Executed (28)
+## Executed (29)
 
 | Study | Chart | Evidence |
 |---|---|---|
@@ -52,11 +52,15 @@
 | B4 DNF hazard | `CH-086` | `DT-110`, page `/charts/dnf-hazard/`, `docs/analysis/dnf-hazard.md`; 2024–2026 only, from the official UCI Competition API (`SRC-054`) |
 | H4 respiratory rate | `CH-088` | `DT-112`, page `/charts/respiratory-rate/`, `docs/analysis/respiratory-rate.md`; all 12 cycling sessions in Sport DB 2.0 (`SRC-052`, `DS-029`), one row per participant |
 | H2 durability | `CH-089` | `DT-120` from `DT-119`, page `/charts/durability/`, `docs/analysis/durability.md`; PR-002 registered at `73688ad` before testing; 27,585 complete rides from 2,476 athletes |
+| H3 20 km TT pacing | `CH-090` | `DT-121`, page `/charts/tt-pacing/`, `docs/analysis/tt-pacing.md`; PR-003 registered at `3bdda55` before testing; 18 title-labelled 18–22 km rides from 7 athletes; the above-threshold start claim failed |
 
 B4 moved here from the disposition list on 2026-12-18: the UCI Competition API publishes finish
 marks from the 2024 season, which makes the share countable. The 2010–2020 deposit still has no DNF
 flag, so the chart covers three seasons and says so. H2 moved here on 2026-12-20 after the 92-shard
-stream produced `DT-119`; the preregistered test is `PR-002` in `docs/analysis/PREREG.md`.
+stream produced `DT-119`; the preregistered test is `PR-002` in `docs/analysis/PREREG.md`. H3 moved
+here on 2026-12-20 under `PR-003`: the free-text `activities.sport` field often holds the activity
+title and names time trials, which gives an explicit title-and-distance proxy rule; the
+preregistered above-threshold claim failed and the sample is small.
 
 Three further charts are studies the catalogue does not enumerate: `CH-003` winning span,
 `CH-004` kit-deal survival (K6), `CH-007` home advantage. They are counted in `§27`, not here.
@@ -72,10 +76,10 @@ other seven races in `CH-064` are unaffected.
 
 ## Executable from data already held (0)
 
-None. H4 and H2 are now charted as `CH-088` and `CH-089`, so every catalogue row is either charted
-or carries a written disposition.
+None. H4, H2 and H3 are now charted as `CH-088`, `CH-089` and `CH-090`, so every catalogue row is
+either charted or carries a written disposition.
 
-## Disposition — no reachable source can build it (14)
+## Disposition — no reachable source can build it (13)
 
 Each row states what it would have measured, the sources and years searched with URLs, and the point
 at which each one failed. No number is guessed and no placeholder chart is drawn.
@@ -93,7 +97,6 @@ at which each one failed. No number is guessed and no placeholder chart is drawn
 | F5 aero per euro | drag saved per euro across wheels, frames and helmets | no common protocol found; the only public comparisons are manufacturer white papers, `https://www.uci.org/` | wind-tunnel protocols differ in yaw sweep, wheel-only versus bike-plus-rider, and baseline. A ratio across tests would compare protocols, not equipment. The plan marks this row unbuildable without a common test, and no such test exists |
 | G1 crashes per race-year | crashes per 1,000 race-km, by race and year | UCI results archive 2010–2020, `https://www.uci.org/results`; DfT road-casualty data, `https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data`; race reports in the trade press, `https://www.cyclingnews.com/` | no dataset counts crashes in races. Results record who finished; DfT records public-road casualties. Race reports mention crashes without a consistent count or denominator, so any series would be an extraction from prose with an unknown error rate |
 | G2 severity and DNF cause | injury severity and the reason for each abandonment | UCI results archive 2010–2020, `https://www.uci.org/results`; DfT road-casualty data, `https://www.gov.uk/government/statistical-data-sets/road-accident-safety-data` | no crash or abandonment record carries a cause code, and injury severity is reported, if at all, as a team statement. The row needs a medical or commissaire record that is not published |
-| H3 20 km TT pacing | whether riders start a time trial above threshold | GoldenCheetah OpenData `SRC-027`, `https://huggingface.co/datasets/GoldenCheetah/opendata-test`; `DT-095` | the held `activities` table (`DS-027`) is one row per activity with `sport` as free text and summary metrics, and `raw_json` is one original JSON per athlete; neither marks a time trial, and the per-second samples (`time_s`, `distance_m`, `power_w`, `hr_bpm`, `cadence_rpm`, `altitude_m`) sit in the undownloaded 92-file `timeseries` table (46.95 GB, accepted out-of-scope `LIM-016` for release 1 because it does not fit the 32 GB workspace; no release step depends on it) |
 | I2 cycleway km | kilometres of cycleway per country and year | Eurostat transport statistics, `https://ec.europa.eu/eurostat`; OpenStreetMap via Overpass, `https://overpass-turbo.eu/`; ECF EuroVelo status report 2026, `https://pro.eurovelo.com/download/document/2026-EuroVelo-Route-development-status-report.pdf` | Eurostat publishes no cycleway-kilometre series. National figures exist but define a cycleway differently (shared path, lane, route), so a cross-country series would compare definitions. OSM can be queried but needs a per-country bulk extraction with a tagging rule, which this pass did not run |
 | I3 destination month-suitability | which month suits each touring destination | Open-Meteo archive (held), `https://open-meteo.com/`; the 24 route brochures, no surviving list | the brochures were lost with an earlier build and no file in the repo records which 24 destinations they covered. Re-picking 24 destinations would be a different study with a different sample, not a repair of this one. The weather side is ready; the sample is not recoverable |
 
@@ -125,9 +128,9 @@ an executable study waiting on work, or a written refusal, and a refusal has to 
 checking its sources.
 
 <!-- CHART-REGISTER:BEGIN -->
-## Chart register — all 89 published charts (89)
+## Chart register — all 90 published charts (90)
 
-Every chart in `data/charts.csv` appears once. State counts: **89 executed**, **0 written-only**, **0 excluded**, **0 pending**, **0 blocked**. The row is generated from the registry by `scripts/chart_register.py`; `qms-check` rule 17 fails if this table and `data/charts.csv` disagree by one row or one field.
+Every chart in `data/charts.csv` appears once. State counts: **90 executed**, **0 written-only**, **0 excluded**, **0 pending**, **0 blocked**. The row is generated from the registry by `scripts/chart_register.py`; `qms-check` rule 17 fails if this table and `data/charts.csv` disagree by one row or one field.
 
 | Chart | Title | State | Source | Licence | n | Method |
 |---|---|---|---|---|---:|---|
@@ -220,12 +223,13 @@ Every chart in `data/charts.csv` appears once. State counts: **89 executed**, **
 | CH-087 | How long is a grand-tour stage? | executed | SRC-053 | MIT (cyclingdata package); published facts | 5417 | Median road-race stage distance and the 10th-90th percentile band by decade for the Tour de France, Giro d'Italia and Vuelta a Espana, 1903-2024: 5,417 road stages from cyclingdata 0.2.0; time trials, prologues and three zero-distance stages excluded |
 | CH-088 | How does breathing rate change during a cycling session? | executed | SRC-052 | CC BY 4.0 (Sport DB 2.0) | 12 | Median breathing rate in the resting, exercise and recovery phases of 12 cycling sessions in Sport DB 2.0: BR at 1 Hz from the BioHarness 3.0, each phase trimmed by 60 seconds at both ends, values outside 3-80 breaths/min dropped; one row per participant |
 | CH-089 | How much power does a rider lose after 3,000 kJ? | executed | SRC-027 | CC0 (GoldenCheetah OpenData) | 27585 | Within-ride time-weighted mean power in the early bucket (<1,000 kJ) against the late bucket (>=3,000 kJ) for 27,585 GoldenCheetah rides with >=3,000 kJ work, >=600 s in each bucket and >=95% power coverage; median change with 95% athlete-cluster bootstrap interval (10,000 resamples); PR-002 registered before testing |
+| CH-090 | Title-labelled 20 km time trials do not start above threshold | executed | SRC-027 | CC0 (GoldenCheetah OpenData) | 18 | Time-weighted mean power in the first half against the second half and against each ride's recorded critical-power threshold (cp_setting) for 18 GoldenCheetah rides labelled as a time trial in the free-text title, 18.0-22.0 km, power coverage >= 95% and both halves >= 600 s; median with 95% athlete-cluster bootstrap interval (10,000 resamples); PR-003 registered before testing |
 
-**Arithmetic.** 89 charts = 89 executed + 0 written-only + 0 excluded. The study catalogue above is the other view: 28 studies are charted, 0 executable from held data and 14 carry a written disposition, so 42 = 28 + 0 + 14. No chart is pending or blocked.
+**Arithmetic.** 90 charts = 90 executed + 0 written-only + 0 excluded. The study catalogue above is the other view: 29 studies are charted, 0 executable from held data and 13 carry a written disposition, so 42 = 29 + 0 + 13. No chart is pending or blocked.
 <!-- CHART-REGISTER:END -->
 
 <!-- RECONCILIATION:BEGIN -->
-## Reconciliation — charts, studies and states (89)
+## Reconciliation — charts, studies and states (90)
 
 Two units are counted in this file and they are not the same unit. A **study** is a question in
 the study catalogue. A **chart** is a published page with its own source, licence, n and
@@ -235,21 +239,21 @@ study catalogue never enumerated. The arithmetic below is generated by
 
 | Quantity | Count | Read from |
 |---|---:|---|
-| Charts published | **89** | `data/charts.csv` |
-| Charts that serve a charted study | **29** | the `Chart` column of `## Executed` |
+| Charts published | **90** | `data/charts.csv` |
+| Charts that serve a charted study | **30** | the `Chart` column of `## Executed` |
 | Charts outside the study catalogue | **60** | `data/charts.csv` minus the row above |
-| Studies charted | **28** | `## Executed` |
+| Studies charted | **29** | `## Executed` |
 | Studies executable from data already held | **0** | `## Executable from data already held` |
-| Studies with a written disposition | **14** | `## Disposition` |
-| Charts executed | **89** | `## Chart register` |
+| Studies with a written disposition | **13** | `## Disposition` |
+| Charts executed | **90** | `## Chart register` |
 | Charts written-only | **0** | `## Chart register` |
 | Charts excluded | **0** | `## Chart register` |
 
-**Charts.** 89 = 29 that serve a charted study + 60 outside the study catalogue. The two sets do not overlap: a chart is counted once, in the set that names it.
+**Charts.** 90 = 30 that serve a charted study + 60 outside the study catalogue. The two sets do not overlap: a chart is counted once, in the set that names it.
 
-**Studies.** 42 = 28 charted + 0 executable + 14 with a written disposition. Every charted study names at least one registered chart; every executable study names held data and the work still to do; every disposition names its sources and why no chart exists.
+**Studies.** 42 = 29 charted + 0 executable + 13 with a written disposition. Every charted study names at least one registered chart; every executable study names held data and the work still to do; every disposition names its sources and why no chart exists.
 
-**States.** 89 charts = 89 executed + 0 written-only + 0 excluded. No chart is pending and no chart is blocked.
+**States.** 90 charts = 90 executed + 0 written-only + 0 excluded. No chart is pending and no chart is blocked.
 
 ### How the charted studies map to charts
 
@@ -283,10 +287,11 @@ study catalogue never enumerated. The arithmetic below is generated by
 | B4 DNF hazard | CH-086 |
 | H4 respiratory rate | CH-088 |
 | H2 durability | CH-089 |
+| H3 20 km TT pacing | CH-090 |
 
 The other 60 charts are branch charts: they answer a question on a branch page and carry the same evidence standard, but the study catalogue does not enumerate them. Their ids: CH-003, CH-004, CH-007, CH-012, CH-013, CH-014, CH-018, CH-019, CH-020, CH-022, CH-023, CH-021, CH-025, CH-024, CH-027, CH-030, CH-031, CH-033, CH-034, CH-035, CH-036, CH-037, CH-038, CH-039, CH-040, CH-041, CH-042, CH-043, CH-045, CH-046, CH-047, CH-048, CH-049, CH-050, CH-051, CH-052, CH-053, CH-054, CH-055, CH-056, CH-057, CH-058, CH-059, CH-060, CH-061, CH-062, CH-063, CH-065, CH-075, CH-076, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083, CH-084, CH-085, CH-087.
 
 **Why an earlier report looked contradictory.** It once quoted a study count beside a chart count.
 The study count counts studies, not charts. Today the honest sentence is:
-28 of 42 studies are charted, 0 is executable from data already held, and 14 carry a written disposition; the charted studies use 29 charts, 60 further charts sit outside the study catalogue, and all 89 charts are executed.
+29 of 42 studies are charted, 0 is executable from data already held, and 13 carry a written disposition; the charted studies use 30 charts, 60 further charts sit outside the study catalogue, and all 90 charts are executed.
 <!-- RECONCILIATION:END -->

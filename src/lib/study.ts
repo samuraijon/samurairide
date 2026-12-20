@@ -9,10 +9,12 @@
 
 import h4Results from '../../analysis/respiratory-rate/results.json';
 import durabilityResults from '../../analysis/durability/results.json';
+import ttResults from '../../analysis/tt-pacing/results.json';
 
 const h4F = h4Results.figures;
 const h4BelowExercise = h4F.coverage_sessions.value - h4F.coverage_recovery_above_exercise.value;
 const durabilityF = durabilityResults.figures;
+const ttF = ttResults.figures;
 
 export interface ChartStudy {
   background: string;
@@ -2891,6 +2893,44 @@ export const chartStudies: Record<string, ChartStudy> = {
     conclusion:
       `Across ${durabilityF.coverage_eligible_rides.formatted} long rides, time-weighted power in the late bucket was a median ${Math.abs(Number(durabilityF.headline.value)).toFixed(1)}% below the early bucket, with the preregistered material-fade threshold cleared; total work did not predict a steeper fall, so the secondary hypothesis failed.`,
   },
+
+  '/charts/tt-pacing/': {
+    background:
+      'A short time trial rewards pacing: start too hard and the closing half falls away; start too easily and time is lost. GoldenCheetah OpenData holds a free-text activities.sport field that often carries the activity title, and its timeseries table holds the per-second power needed to compare the two halves of a ride.',
+    priorArt:
+      'The project charts power–duration (CH-032), long-ride durability (CH-089) and breathing rate (CH-088). None of them measured the opening half of a 20 km time trial against a recorded threshold; H3 had carried a written disposition because the source has no controlled time-trial field.',
+    gap:
+      'Before PR-003, H3 had no preregistered proxy rule or chart. The held activities table is one row per activity and its sport field is free text; many titles name a time trial (TT, ITT, CLM, Zeitfahren), but the label also covers easier rides on a time-trial bike, and the raw timeseries shards remain unheld under LIM-016.',
+    problem:
+      'In rides whose free-text title marks a time trial of about 20 km, does the opening half average above the athlete’s recorded threshold power, and how does the second half compare?',
+    aim:
+      `Register an explicit title-and-distance proxy rule as PR-003, then estimate median first-half power as a percentage of recorded cp_setting with a 95% athlete-cluster bootstrap interval across the title-labelled 18–22 km rides, and describe the first-minus-second-half contrast with a Bland–Altman summary.`,
+    objectives: [
+      'Register the title terms, session-modifier exclusions, 18.0–22.0 km band, cp_setting requirement, quality thresholds, uncertainty method and falsifier as PR-003 before reading any per-second outcome.',
+      'Stream only the timeseries shards holding the selected athletes, verify each by size and SHA-256 against DT-095, extract candidate samples and delete each raw shard; write every eligible ride to DT-121 without outcome trimming.',
+      'Estimate the median first-half power as a percentage of recorded CP, the share above CP and the first-minus-second-half contrast with a 10,000-resample athlete-cluster bootstrap; report the Bland–Altman summary.',
+    ],
+    hypothesis:
+      'H3: riders start a 20 km time trial above threshold, so median first-half power is above 100% of recorded cp_setting and the 95% interval lower bound clears 100%; a material start is at least 105%. The secondary expectation is a positive first-minus-second-half difference (a positive split).',
+    axes:
+      'Top panel: vertical first-half power as a percentage of recorded cp_setting; horizontal ride distance (km); one dot per ride, filled orange when the first half exceeds recorded CP, with the 100% and 105% lines, the median and its 95% athlete-cluster bootstrap band. Bottom panel: Bland–Altman of first-half minus second-half power (W) against the mean of the two halves (W), with zero, the mean difference and the 95% limits of agreement.',
+    derivation:
+      `scripts/goldencheetah_tt_pacing.py reads the held activities table (9 shards, 2,612,687 activities) and applies PR-003: ${ttF.coverage_tt_label_in_band.formatted} title-and-distance matches, ${ttF.coverage_excluded_modifier.formatted} recovery-titled ride and ${ttF.coverage_excluded_no_cp_setting.formatted} ride without cp_setting removed, leaving ${ttF.coverage_candidate_rides_expected.formatted} candidates from ${ttF.coverage_candidate_athletes_expected.formatted} athletes. Only the ${ttF.coverage_timeseries_shards_processed.formatted} timeseries shards holding those athletes were streamed and deleted; ${ttF.coverage_excluded_coverage_lt_95.formatted} candidate failed the 95% power-coverage floor, leaving ${ttF.coverage_eligible_rides.formatted} rides from ${ttF.coverage_athletes.formatted} athletes in DT-121. PR-003 was first committed at 3bdda55 before any outcome was read.`,
+    limits:
+      'Small self-selected sample; the time-trial label is free text and mixes race efforts with easier rides on a time-trial bike; cp_setting is the athlete’s recorded threshold setting, not a laboratory test; road and virtual rides are mixed; terrain, weather, body mass and W′ are not held; repeated rides by one athlete are clustered in the bootstrap; only 8 of the 92 timeseries shards were needed and the raw table is not held under the accepted LIM-016 limit.',
+    results: [
+      `Median first-half power is ${ttF.headline.formatted}% of recorded CP (95% athlete-cluster bootstrap CI ${ttF.coverage_ci_low_first_half_cp_pct.formatted}% to ${ttF.coverage_ci_high_first_half_cp_pct.formatted}%) across ${ttF.coverage_eligible_rides.formatted} rides from ${ttF.coverage_athletes.formatted} athletes; ${ttF.coverage_share_above_cp_pct.formatted}% of rides start above CP (95% CI ${ttF.coverage_share_above_cp_ci_low_pct.formatted}% to ${ttF.coverage_share_above_cp_ci_high_pct.formatted}%).`,
+      `The median first-minus-second-half difference is ${ttF.coverage_median_half_diff_w.formatted} W (95% CI ${ttF.coverage_ci_low_half_diff_w.formatted} to ${ttF.coverage_ci_high_half_diff_w.formatted} W); the Bland–Altman mean difference is ${ttF.coverage_bland_altman_mean_diff_w.formatted} W (SD ${ttF.coverage_bland_altman_sd_w.formatted} W; 95% limits ${ttF.coverage_bland_altman_loa_low_w.formatted} to ${ttF.coverage_bland_altman_loa_high_w.formatted} W).`,
+      `Median half power is ${ttF.coverage_median_first_half_power_w.formatted} W first against ${ttF.coverage_median_second_half_power_w.formatted} W second, with a median recorded threshold of ${ttF.coverage_median_cp_setting_w.formatted} W and median ride ${ttF.coverage_median_distance_km.formatted} km in ${(Number(ttF.coverage_median_duration_s.value) / 60).toFixed(1)} min.`,
+    ],
+    discussion: [
+      'The registered above-threshold claim failed: the median sits well below 100% of recorded CP and the interval reaches both sides of it, so the chart is published with the failure in its title and no population claim.',
+      'The title proxy is the main weakness. A title of “TT” does not distinguish a race effort from an easier ride on a time-trial bike, and several rides here average roughly half their recorded threshold; that is a limitation of this registered rule, not a licence to add a post-hoc effort filter.',
+      'The sample is below the registered 30-ride floor and every cluster resample moves only seven athletes, so intervals are wide; a cleaner effort label would need a new preregistered study and a controlled time-trial field or explicit rules.',
+    ],
+    conclusion:
+      `In the ${ttF.coverage_eligible_rides.formatted} title-labelled 18–22 km time-trial rides, the opening half averaged ${ttF.headline.formatted}% of recorded CP and only ${ttF.coverage_share_above_cp_pct.formatted}% started above threshold, so the preregistered above-threshold expectation failed; the result is descriptive and the title proxy mixes race efforts with easier rides.`,
+  },
 };
 
 export interface BranchNote {
@@ -2913,7 +2953,7 @@ export const branchNotes: Record<string, BranchNote> = {
   rider: {
     background: 'A rider is a body and a career. The career can be counted from results; the body needs physiology data, of which only fragments are held.',
     priorArt: 'The UCI results deposit gives 51,861 riders and 3.3 million results for 2010–2020. GoldenCheetah OpenData offers power and timeseries-derived summaries under CC0, and Sport DB 2.0 offers 12 cycling breathing-rate sessions under CC BY 4.0.',
-    gap: 'The held GoldenCheetah tables give descriptive power profiles (H1) and a long-ride durability contrast (H2), and Sport DB 2.0 gives breathing rate (H4). Time-trial pacing (H3) has no TT label in the source, and laboratory physiology, body mass and W′ are not held.',
+    gap: 'The held GoldenCheetah tables give descriptive power profiles (H1) and a long-ride durability contrast (H2), and Sport DB 2.0 gives breathing rate (H4). Time-trial pacing (H3) is charted from free-text activity titles under PR-003, but that proxy is small and the above-threshold claim failed; laboratory physiology, body mass and W′ are not held.',
   },
   'racing-events': {
     background: 'Racing produces a result for every edition: a winner, a time and a route. That makes it the densest part of the handbook.',
