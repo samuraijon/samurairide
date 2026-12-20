@@ -152,8 +152,8 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 
 | Row | State | Evidence |
 |---|---|---|
-| GR-002 kit image crawl | closed | `kit-images.csv` 6966 images, `kit-palettes.csv` 55,666 rows, `kit-crawl-log.csv` 6966 decisions; DT-005/DT-098 registered and hashes refreshed |
-| GR-012 crawl automation | closed, fully automated | full continuation pass consumed the 6,966-title pool: 6,966 kept, 0 refused, 0 skipped, 0 unseen; a manifest change refreshes register hashes, meta, branch counts, docs and PLAN figures; earlier workflow run [`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) green and committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to `handbook/main`; the workflow skips a no-op and retries a rejected push; gate R27 |
+| GR-002 kit image crawl | closed | `kit-images.csv` 6971 images, `kit-palettes.csv` 55,706 rows, `kit-crawl-log.csv` 6971 decisions; DT-005/DT-098 registered and hashes refreshed |
+| GR-012 crawl automation | closed, fully automated | full continuation pass consumed the 6,971-title pool: 6,971 kept, 0 refused, 0 skipped, 0 unseen; a manifest change refreshes register hashes, meta, branch counts, docs and PLAN figures; earlier workflow run [`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) green and committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to `handbook/main`; the workflow skips a no-op and retries a rejected push; gate R27 |
 | GR-013 restoration R0–R5 | R0–R3 done; R4 and R5 blocked | R3 five of five families; R4 blocked on lost data and owner choice; R5: `AUD-011` 106 template witnesses, 0 DOM violations; human checks LIM-011 and release record LIM-018/PG-002 blocked; exact inputs in PLAN §31 |
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |
 | GR-020 390 px reflow | closed | key-number fallback at ≤720 px; 390 px measurements in `verification/reflow-390.txt`; gate R26 on every chart page |

@@ -36,9 +36,9 @@ On 2026-12-19 the collector took the three categories first (`Cycling jerseys` 6
 
 Most pro team marks on Wikipedia are fair-use files and will be refused. Free geometric marks on Commons pass. Where no free mark exists, the team is described in words and no image is stored.
 
-## Status at 2026-12-20: 6966 images, automated
+## Status at 2026-12-20: 6971 images, automated
 
-Measured state: **6966 images, 55,666 palette rows, 6966 crawl decisions**. The manifest carries each file's `sha1`, size, licence and source title; the raw files stay gitignored.
+Measured state: **6971 images, 55,706 palette rows, 6971 crawl decisions**. The manifest carries each file's `sha1`, size, licence and source title; the raw files stay gitignored.
 
 The crawl is paced and parallel (`scripts/kit_fast_crawl.py`). It pages each Commons search to the end of its continuation chain and refreshes records, branch counts and PLAN figures itself after a manifest change. `.github/workflows/kit-crawl.yml` runs it monthly, on dispatch and when the crawler changes. A run that changes a manifest refreshes the register, meta and plan figures, then commits the CSVs and records directly to `handbook/main`; a run with no real diff creates no commit. An earlier workflow run [48994591641](https://github.com/samuraijon/samurairide/actions/runs/48994591641) completed green and produced commit `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` (21 new images, 168 palette rows, 21 decisions); later full-pool runs refresh the same records.
 
