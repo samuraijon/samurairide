@@ -5,16 +5,60 @@
  "inputs": [
   {
    "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/wiki/Category:Cycling_jerseys"
+  },
+  {
+   "id": "SRC-008",
    "path": "https://commons.wikimedia.org/wiki/Category:Cycling_team_jerseys"
+  },
+  {
+   "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/wiki/Category:Cycling_clothing"
+  },
+  {
+   "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/w/index.php?search=cycling+jersey&ns6=1"
+  },
+  {
+   "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/w/index.php?search=jersey+cycling&ns6=1"
+  },
+  {
+   "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/w/index.php?search=cycling+jersey+team&ns6=1"
+  },
+  {
+   "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/w/index.php?search=cycling+kit&ns6=1"
+  },
+  {
+   "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/w/index.php?search=bike+jersey&ns6=1"
+  },
+  {
+   "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/w/index.php?search=cycling+shirt&ns6=1"
+  },
+  {
+   "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/w/index.php?search=maillot+cycling+team&ns6=1"
+  },
+  {
+   "id": "SRC-008",
+   "path": "https://commons.wikimedia.org/w/index.php?search=vintage+cycling+jersey&ns6=1"
   }
  ],
- "output_sha256": "0321f528e6ad75a337ce78a46976642e7e36cac1d1f37b5fb2e995b5fc0fa503",
- "rows": 720,
- "generated": "2026-12-19",
- "licence": "Commons licence per row",
+ "output_sha256": "81b7ca602faddbd0b4983fc234828a2066a420d74bad81856d24081f639c2b70",
+ "rows": 6966,
+ "generated": "2026-12-20",
+ "licence": "Commons licence per row; free only accepted",
  "rules": [
   "one row per candidate with a decision and a reason",
-  "a non-free file is refused before download",
-  "a held image with no earlier decision is backfilled, not hidden"
+  "non-free files are refused before download; NC/ND licences are never accepted",
+  "accepted free licences: CC0, public domain, CC BY, CC BY-SA, GFDL, OGL, Free Art Licence, No restrictions",
+  "collected from three Commons categories and eight searches, each followed to the end of its continuation chain",
+  "candidates are deduplicated by Commons title",
+  "a held image with no earlier decision is backfilled, not hidden",
+  "the active recipe refreshes register hashes, meta, branch counts, docs and PLAN figures when a manifest changes"
  ]
 }

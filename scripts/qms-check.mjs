@@ -1036,14 +1036,101 @@ if (existsSync(join(ROOT, 'dist'))) {
   if (unlogged.length) fail('R27', `${unlogged.length} held image(s) have no kept row in the crawl log`);
   const branchesText = exists('src/lib/branches.ts') ? read('src/lib/branches.ts') : '';
   const paletteText = String(palettes.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   if (!branchesText.includes(`${images.length} archived images with ${paletteText} palette measurements`)) {
     fail('R27', `src/lib/branches.ts DT-005 note is stale (expected ${images.length} images and ${paletteText} palettes)`);
   }
   if (!branchesText.includes(`holds ${images.length} measured images against`)) {
     fail('R27', `src/lib/branches.ts gap note is stale (expected ${images.length} measured images)`);
   }
+  const archiveText = exists('docs/data/kit-archive.md') ? read('docs/data/kit-archive.md') : '';
+  const measuredState = `Measured state: **${images.length} images, ${paletteText} palette rows, ${log.length} crawl decisions**.`;
+  if (!archiveText.includes(measuredState)) {
+    fail('R27', 'docs/data/kit-archive.md measured state is stale');
+  }
+  const coloursText = exists('docs/data/kit-colours.md') ? read('docs/data/kit-colours.md') : '';
+  if (!coloursText.includes(`holds ${images.length} images`)) {
+    fail('R27', 'docs/data/kit-colours.md image count is stale');
+  }
+  const sourcesText = exists('docs/data/jersey-colour-sources.md') ? read('docs/data/jersey-colour-sources.md') : '';
+  if (!sourcesText.includes(`**${images.length} measured images** and ${paletteText} palette rows`)) {
+    fail('R27', 'docs/data/jersey-colour-sources.md count is stale');
+  }
+  const statusText = exists('STATUS.md') ? read('STATUS.md') : '';
+  if (!statusText.includes(`\`kit-images.csv\` ${images.length} images`) ||
+      !statusText.includes(`\`kit-palettes.csv\` ${paletteText} rows`) ||
+      !statusText.includes(`\`kit-crawl-log.csv\` ${log.length} decisions`)) {
+    fail('R27', 'STATUS.md GR-002 counts are stale');
+  }
+  const planText = exists('PLAN-V4.md') ? read('PLAN-V4.md') : '';
+  if (!planText.includes(`**${images.length}** images and **${paletteText}** palette rows`)) {
+    fail('R27', 'PLAN-V4.md GR-002 counts are stale');
+  }
+  const keptLog = log.filter((r) => r.decision === 'kept').length;
+  const refusedLog = log.filter((r) => r.decision === 'refused').length;
+  const skippedLog = log.filter((r) => r.decision === 'skipped').length;
+  if (!planText.includes(`\`DT-098\` (${fmt(log.length)} rows: ${fmt(keptLog)} kept, ${fmt(refusedLog)} refused, ${fmt(skippedLog)} skipped, each with a reason)`)) {
+    fail('R27', 'PLAN-V4.md GR-012 decision breakdown is stale');
+  }
+  const registerRows = exists('data/register.csv') ? csvRows('data/register.csv') : [];
+  const regById = new Map(registerRows.map((r) => [r.id, r]));
+  const src008 = regById.get('SRC-008');
+  if (!src008) {
+    fail('R27', 'data/register.csv has no SRC-008 row');
+  } else {
+    if (src008.coverage !== `${fmt(images.length)} measured images; ${paletteText} palette rows; 0 non-free`) {
+      fail('R27', `SRC-008 coverage is stale (expected ${fmt(images.length)} measured images and ${paletteText} palette rows)`);
+    }
+    if (!/GFDL/.test(src008.licence) || !/Free Art Licence/.test(src008.licence)) {
+      fail('R27', 'SRC-008 licence list is stale');
+    }
+    if (/103 SVGs|Flat-colour vector jersey templates/.test(src008.coverage + ' ' + src008.notes)) {
+      fail('R27', 'SRC-008 still describes the old 103-SVG template sample');
+    }
+  }
+  const dt005 = regById.get('DT-005');
+  if (!dt005 || dt005.sha256 !== sha256('data/derived/kit-images.csv')) {
+    fail('R27', 'DT-005 register hash is missing or stale');
+  } else if (dt005.coverage !== `${fmt(images.length)} images and ${paletteText} palette rows (up to 8 per image)`) {
+    fail('R27', `DT-005 coverage is stale (expected ${fmt(images.length)} images and ${paletteText} palette rows)`);
+  }
+  const dt098 = regById.get('DT-098');
+  if (!dt098 || dt098.sha256 !== sha256('data/derived/kit-crawl-log.csv')) {
+    fail('R27', 'DT-098 register hash is missing or stale');
+  } else if (!dt098.coverage.startsWith(`${fmt(log.length)} candidate decisions`)) {
+    fail('R27', 'DT-098 coverage is stale');
+  }
+  if (!exists('data/derived/kit-crawl-log.meta.json')) {
+    fail('R27', 'kit-crawl-log.meta.json is missing');
+  } else {
+    let meta;
+    try { meta = JSON.parse(read('data/derived/kit-crawl-log.meta.json')); } catch { meta = null; }
+    if (!meta) {
+      fail('R27', 'kit-crawl-log.meta.json is not valid JSON');
+    } else {
+      if (meta.rows !== log.length || meta.output_sha256 !== sha256('data/derived/kit-crawl-log.csv')) {
+        fail('R27', 'kit-crawl-log.meta.json rows or output hash is stale');
+      }
+      const inputs = Array.isArray(meta.inputs) ? meta.inputs.map((i) => i.path || '') : [];
+      const categories = ['Cycling_jerseys', 'Cycling_team_jerseys', 'Cycling_clothing'];
+      const searches = ['cycling jersey', 'jersey cycling', 'cycling jersey team', 'cycling kit', 'bike jersey', 'cycling shirt', 'maillot cycling team', 'vintage cycling jersey'];
+      if (inputs.length !== 11 ||
+          !categories.every((c) => inputs.includes(`https://commons.wikimedia.org/wiki/Category:${c}`)) ||
+          !searches.every((s) => inputs.includes(`https://commons.wikimedia.org/w/index.php?search=${s.replace(/ /g, '+')}&ns6=1`))) {
+        fail('R27', 'kit-crawl-log.meta.json does not list the three categories and eight searches');
+      }
+      if (!Array.isArray(meta.rules) || !meta.rules.some((r) => /continuation/.test(r))) {
+        fail('R27', 'kit-crawl-log.meta.json rules do not describe continuation collection');
+      }
+    }
+  }
+  const queueRows = exists('data/derived/refresh-queue.csv') ? csvRows('data/derived/refresh-queue.csv') : [];
+  const queue005 = queueRows.find((r) => r.id === 'DT-005');
+  if (!queue005 || !dt005 || queue005.last_verified !== dt005.last_verified || queue005.state !== 'current') {
+    fail('R27', 'refresh-queue.csv DT-005 row is missing or stale');
+  }
   if (!exists('.github/workflows/kit-crawl.yml')) fail('R27', 'no scheduled kit-crawl workflow');
-  note(`R27 ${images.length} images, ${palettes.length} palette rows, ${log.length} crawl decisions, branch counts and workflow present`);
+  note(`R27 ${images.length} images, ${palettes.length} palette rows, ${log.length} crawl decisions, branch and doc counts, workflow present`);
 }
 
 // ---------------------------------------------------------------------------

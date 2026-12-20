@@ -1,7 +1,7 @@
 # STATUS — Samurai Ride rewrite
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
-**Last updated:** 19 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
+**Last updated:** 20 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
 **Plan status:** final — content, data and chart engineering complete (2026-12-19). PLAN §31 is the single closure record; this file does not keep a second open-row table. No executable content, data or chart engineering item remains. The 18 stated limits are in `qms/records/limitations.csv`. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, UCI road results 2024–2026 are held and charted, cyclingdata is held as published stage facts, placements are held 2010–2026 (GR-007), and pre-2010 placements are out of scope for release 1 (LIM-017; recorded owner decision 2026-12-08, GR-015). The full 46.95 GB GoldenCheetah timeseries table (92 files) is an accepted limit for release 1 (LIM-016): it is out of scope because it does not fit the 32 GB workspace (22 GB free on 2026-12-18), release charts use the GoldenCheetah files already held, and no release step depends on the remaining 92 files. 88 charts; 16-measure table and 88-chart branch table match the files; 42 studies = 27 executed + 0 executable + 15 written dispositions; 9,954 pages build; `qms-check` PASS, 0 warnings.
 
 **Release gate status:** PG-002 is blocked, not signed: PR-005 requires an audit sample covering all 88 release-1 charts (AUD-010 covers 74; CH-075 to CH-088 were added later), a release manifest (site version, data version, script versions), and a signature by a permitted signer who did not author the content; LIM-011 human checks must also pass.
@@ -140,7 +140,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Trust pages | done: imprint, disclaimer, privacy, terms, corrections, accessibility, advertising |
 | IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps; 18 stated limitations are now recorded; gate R28 |
 | Methods page to §25 | done (`/method/`) |
-| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 101) |
+| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 102) |
 
 ## Decisions recorded
 
@@ -152,8 +152,8 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 
 | Row | State | Evidence |
 |---|---|---|
-| GR-002 kit image crawl | closed | `kit-images.csv` 720 images, `kit-palettes.csv` 5,753 rows, `kit-crawl-log.csv` 720 decisions; DT-005/DT-098 registered and hashes refreshed |
-| GR-012 crawl automation | closed, fully automated | run [`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) green; it committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to `handbook/main` with 21 new images, 168 palette rows and 21 new decisions; the workflow skips a no-op and retries a rejected push; gate R27 |
+| GR-002 kit image crawl | closed | `kit-images.csv` 6966 images, `kit-palettes.csv` 55,666 rows, `kit-crawl-log.csv` 6966 decisions; DT-005/DT-098 registered and hashes refreshed |
+| GR-012 crawl automation | closed, fully automated | full continuation pass consumed the 6,966-title pool: 6,966 kept, 0 refused, 0 skipped, 0 unseen; a manifest change refreshes register hashes, meta, branch counts, docs and PLAN figures; earlier workflow run [`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) green and committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to `handbook/main`; the workflow skips a no-op and retries a rejected push; gate R27 |
 | GR-013 restoration R0–R5 | R0–R3 done; R4 and R5 blocked | R3 five of five families; R4 blocked on lost data and owner choice; R5: `AUD-011` 106 template witnesses, 0 DOM violations; human checks LIM-011 and release record LIM-018/PG-002 blocked; exact inputs in PLAN §31 |
 | GR-017 scheduled refresh | closed | `.github/workflows/refresh.yml` runs on push, dispatch and monthly cron; run `48903598586` at `1a36d34` completed success, evidence in `verification/github-runs.txt` |
 | GR-020 390 px reflow | closed | key-number fallback at ≤720 px; 390 px measurements in `verification/reflow-390.txt`; gate R26 on every chart page |

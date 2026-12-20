@@ -18,5 +18,5 @@ DT-003,corpus.csv,A,R4,2026-12-08,,,,event-driven,data/derived/corpus.csv
 SRC-009,Kit Index - owner-built cycling kit encyclopedia,A,R4,2026-12-08,,,,event-driven,https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU
 SRC-010,Kit Index artefact data (browser extraction),A,R4,2026-12-08,,,,event-driven,https://claude.ai/artifact/2KEn7KS5v2NMZHC5D3WngU
 DT-004,Kit Index tables (9 files),A,R4,2026-12-08,,,,event-driven,data/derived/kit-index-manifest.csv
-DT-005,Kit image archive (files + palette),A,R2,2026-12-08,92,2027-03-10,92,current,data/derived/kit-images.csv
+DT-005,Kit image archive (files + palette),A,R2,2026-12-20,92,2027-03-22,92,current,data/derived/kit-images.csv
 DT-006,"Kit Index tables, second pass (13 files)",A,R4,2026-12-08,,,,event-driven,data/derived/kit-index-manifest-2.csv

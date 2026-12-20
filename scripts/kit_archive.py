@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Archive freely licensed cycling kit graphics, with full palettes.
+"""LEGACY pilot: do not use for new crawls or repairs.
+
+The active crawler and repair path is `scripts/kit_fast_crawl.py`, which follows
+Commons continuation tokens, uses the strict free-licence gate and standard
+render sizes, and refreshes derived records. This file is kept only as the
+historical 103-SVG pilot recipe.
+
+Archive freely licensed cycling kit graphics, with full palettes.
 
 The point of keeping the file -- not just its dominant hex -- is that a jersey has
 a primary and a secondary colour, and sometimes trim. Storing the image lets a

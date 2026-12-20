@@ -2,21 +2,28 @@
 """Paced parallel crawl for the kit image archive (GR-002/GR-012).
 
 The serial crawler waits up to 25 s on each rate-limited original. This recipe
-separates the two jobs: it asks the API for metadata in batches of 25, then
-downloads permitted standard-size Wikimedia renders (the API rounds 900 to
-960 px) with four workers and a short backoff. Every candidate still gets a
-decision row, and an image is measured only after its Commons licence passes
-the free-licence gate.
+separates the two jobs: it asks the API for metadata in batches of 50 (with a
+25-title fallback and a same-day cache), then downloads permitted standard-size
+Wikimedia renders with up to six paced workers (repair uses one worker) and a
+429-aware retry. Every candidate still gets a decision row, and an image is
+measured only after its Commons licence passes the free-licence gate. Direct
+originals are never requested: when no standard render URL can be built the
+candidate is skipped with a reason.
 
 The decision log has one row per candidate. Re-running with --retry-skipped or
 --retry-refused revisits those candidates instead of treating them as settled;
 repeated failures update the existing row rather than appending duplicates.
 --repair-missing re-downloads held images whose gitignored raw file is absent
-and checks the bytes against the local_path hash stem before writing. After a
-manifest change, run scripts/kit_manifest_records.py and
-scripts/project_figures.py to refresh the records, branch counts and plan.
+and checks the bytes against the local_path hash stem before writing. Candidate
+discovery pages each Commons search query to the end of its continuation chain
+(no fixed offset ceiling). When a run changes a manifest, it runs
+scripts/kit_manifest_records.py and scripts/project_figures.py itself so the
+meta, register, docs, branch counts and PLAN figures stay consistent.
 
 Run: python3 scripts/kit_fast_crawl.py --limit 120
+Exhaust the collected pool: python3 scripts/kit_fast_crawl.py --all
+Exhaust a recent cached pool (today or yesterday): python3 scripts/kit_fast_crawl.py --all --from-cache
+Inspect the full continuation pool: python3 scripts/kit_fast_crawl.py --collect-only
 Repair and retry: python3 scripts/kit_fast_crawl.py --repair-missing --retry-skipped --limit 0
 """
 from __future__ import annotations
@@ -27,12 +34,15 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date
 from pathlib import Path
 
 from PIL import Image
@@ -42,7 +52,7 @@ os.chdir(ROOT)
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "SamuraiRide/1.0 (cycling research; contact via project repo)"
 FREE = ("cc0", "public domain", "pd", "cc by", "cc-by", "attribution", "no restrictions",
-        "no known copyright restrictions")
+        "no known copyright restrictions", "gfdl", "ogl", "free art license", "free art licence")
 RAW = Path("data/raw/kit-images")
 IMG_CSV = Path("data/derived/kit-images.csv")
 PAL_CSV = Path("data/derived/kit-palettes.csv")
@@ -51,7 +61,21 @@ IMG_HEADER = ["local_path", "commons_title", "sha1", "width", "height", "mime", 
               "saved", "licence", "artist", "description", "retrieved"]
 PAL_HEADER = ["local_path", "rank", "hex", "share", "sat", "light"]
 LOG_HEADER = ["commons_title", "decision", "reason", "licence", "sha1", "local_path", "retrieved"]
-RETRY = [2, 6, 12, 20, 30]
+RETRY = [2, 3, 5, 8, 12, 20, 30, 45, 60]
+API_RETRY = [1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, 8, 10]
+RETRYABLE_API_CODES = {
+    "cirrussearch-too-busy-error", "ratelimited", "maxlag", "readonly",
+    "internal_api_error_DBQueryError", "internal_api_error_DBConnectionError",
+}
+SEARCH_PAUSE = 0.2
+META_PAUSE = 0.2
+API_MIN_INTERVAL = 1.5
+_next_api_at = 0.0
+FETCH_SPACING = 0.15
+_FETCH_LOCK = threading.Lock()
+next_fetch_at = 0.0
+POOL_CACHE = Path(".cache/kit-candidate-pool.json")
+META_CACHE = Path(".cache/kit-metadata.json")
 # Wikimedia production serves standard thumbnail steps only; direct original or
 # non-standard thumbnail requests now return HTTP 429.
 STEPS = (20, 40, 60, 120, 250, 330, 500, 960)
@@ -61,44 +85,95 @@ def strip(h: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h or "")).strip()
 
 
+def cache_date_ok(value: str) -> bool:
+    try:
+        return 0 <= (date.today() - date.fromisoformat(value or "")).days <= 1
+    except ValueError:
+        return False
+
+
 def api(params: dict) -> dict:
+    global API_MIN_INTERVAL, _next_api_at
     params = dict(params)
     params["format"] = "json"
     url = API + "?" + urllib.parse.urlencode(params)
-    for attempt in range(len(RETRY)):
+    last_error = "unknown error"
+    for attempt in range(len(API_RETRY)):
+        delay = _next_api_at - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        _next_api_at = time.monotonic() + API_MIN_INTERVAL
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return json.loads(r.read())
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=45) as r:
+                d = json.loads(r.read())
+            if isinstance(d, dict) and d.get("error"):
+                err = d["error"]
+                code = str(err.get("code", ""))
+                last_error = f"{code}: {err.get('info', '')}"
+                if code in RETRYABLE_API_CODES:
+                    print(f"api retry {code} (attempt {attempt + 1})", flush=True)
+                    time.sleep(API_RETRY[attempt])
+                    continue
+                raise RuntimeError(f"Commons API error: {last_error}")
+            API_MIN_INTERVAL = max(1.5, API_MIN_INTERVAL * 0.9)
+            return d
         except urllib.error.HTTPError as e:
+            last_error = f"HTTP {e.code}"
             if e.code in (429, 500, 502, 503, 504):
-                time.sleep(RETRY[attempt])
+                API_MIN_INTERVAL = min(API_MIN_INTERVAL * 1.5, 20.0)
+                ra = e.headers.get("Retry-After")
+                wait = float(ra) if ra and ra.isdigit() else API_RETRY[attempt]
+                wait = min(max(wait, API_RETRY[attempt]), 120)
+                print(f"api HTTP {e.code} (attempt {attempt + 1}, wait {wait:g}s, "
+                      f"interval {API_MIN_INTERVAL:g}s)", flush=True)
+                time.sleep(wait)
                 continue
             raise
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
-            time.sleep(RETRY[attempt])
-    return {}
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+            last_error = f"{type(e).__name__}: {e}"
+            print(f"api error {last_error[:100]} (attempt {attempt + 1})", flush=True)
+            time.sleep(API_RETRY[attempt])
+    raise RuntimeError(f"Commons API failed after {len(API_RETRY)} attempts: {last_error}")
 
 
 def fetch(url: str) -> bytes | None:
-    for attempt in range(len(RETRY)):
+    global next_fetch_at
+    for attempt in range(15):
+        with _FETCH_LOCK:
+            delay = next_fetch_at - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            next_fetch_at = time.monotonic() + FETCH_SPACING
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=35) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504):
-                time.sleep(RETRY[attempt])
+            if e.code == 429:
+                ra = e.headers.get("Retry-After")
+                wait = float(ra) if ra and ra.replace(".", "", 1).isdigit() else 1.0
+                time.sleep(min(max(wait, 0.5), 10.0))
+                continue
+            if e.code in (500, 502, 503, 504):
+                time.sleep(RETRY[min(attempt, len(RETRY) - 1)])
                 continue
             return None
         except Exception:
-            time.sleep(RETRY[attempt])
+            time.sleep(RETRY[min(attempt, len(RETRY) - 1)])
     return None
 
 
 def free(lic: str) -> bool:
-    l = (lic or "").lower()
-    return bool(l) and "fair use" not in l and "non-free" not in l and any(k in l for k in FREE)
+    l = (lic or "").lower().strip()
+    if not l or "fair use" in l or "non-free" in l:
+        return False
+    # CC BY-NC and CC BY-ND are not free for this archive; reject them before
+    # any permissive substring (such as "cc by" or "attribution") can match.
+    if ("-nc" in l or "-nd" in l or
+            re.search(r"(?:^|[^a-z])(nc|nd|noncommercial|non-commercial|no derivative|no derivatives)(?:$|[^a-z])", l)):
+        return False
+    return any(k in l for k in FREE) or bool(re.search(r"\bfal\b", l))
 
 
 def palette(img: Image.Image, n: int = 8, size: int = 360) -> list[dict]:
@@ -126,68 +201,156 @@ def read_rows(path: Path) -> list[dict]:
         return list(csv.DictReader(fh))
 
 
+def add_titles(titles: list[str], seen: set[str], items: list[dict]) -> int:
+    added = 0
+    for m in items:
+        title = m.get("title", "")
+        if title and title not in seen:
+            seen.add(title)
+            titles.append(title)
+            added += 1
+    return added
+
+
 def collect() -> list[str]:
     cats = ["Category:Cycling jerseys", "Category:Cycling team jerseys", "Category:Cycling clothing"]
     searches = ["cycling jersey", "maillot cycling team", "cycling kit", "jersey cycling",
                 "cycling shirt", "cycling jersey team", "vintage cycling jersey", "bike jersey"]
     titles, seen = [], set()
+    stats: dict[str, dict] = {"categories": {}, "searches": {}}
     for cat in cats:
-        cont = None
+        cont = {}
+        pages = total = 0
         while True:
             params = {"action": "query", "list": "categorymembers", "cmtitle": cat,
                       "cmlimit": "500", "cmtype": "file"}
-            if cont:
-                params["cmcontinue"] = cont
+            params.update(cont)
             d = api(params)
-            for m in d.get("query", {}).get("categorymembers", []):
-                if m["title"] not in seen:
-                    seen.add(m["title"])
-                    titles.append(m["title"])
-            cont = d.get("continue", {}).get("cmcontinue")
+            pages += 1
+            found = d.get("query", {}).get("categorymembers", [])
+            total += len(found)
+            add_titles(titles, seen, found)
+            cont = d.get("continue") or {}
             if not cont:
                 break
+            time.sleep(SEARCH_PAUSE)
+        stats["categories"][cat] = {"pages": pages, "returned": total, "pool": len(titles)}
+        print(f"collect category {cat!r}: {pages} page(s), {total} hits, pool {len(titles)}", flush=True)
     for q in searches:
-        for offset in (0, 200, 400):
-            d = api({"action": "query", "list": "search", "srsearch": q + " filetype:bitmap|drawing",
-                     "srnamespace": "6", "srlimit": "200", "sroffset": str(offset)})
-            found = d.get("query", {}).get("search", [])
-            if not found:
+        base = {"action": "query", "list": "search",
+                "srsearch": q + " filetype:bitmap|drawing", "srnamespace": "6", "srlimit": "500",
+                "srprop": "size", "srinfo": "totalhits"}
+        cont = {}
+        pages = hits = 0
+        total = None
+        while True:
+            params = dict(base)
+            params.update(cont)
+            d = api(params)
+            pages += 1
+            qd = d.get("query", {})
+            total = qd.get("searchinfo", {}).get("totalhits", total)
+            found = qd.get("search", [])
+            hits += len(found)
+            add_titles(titles, seen, found)
+            new_cont = d.get("continue") or {}
+            if not new_cont:
                 break
-            for m in found:
-                if m["title"] not in seen:
-                    seen.add(m["title"])
-                    titles.append(m["title"])
+            if new_cont == cont:
+                raise RuntimeError(f"search continuation stalled for {q!r}")
+            cont = new_cont
+            time.sleep(SEARCH_PAUSE)
+        stats["searches"][q] = {"totalhits": total, "pages": pages, "returned": hits, "pool": len(titles)}
+        print(f"collect search {q!r}: totalhits {total}, pages {pages}, returned {hits}, pool {len(titles)}",
+              flush=True)
+        time.sleep(SEARCH_PAUSE)
+    POOL_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    POOL_CACHE.write_text(json.dumps({"retrieved": time.strftime("%Y-%m-%d"), "count": len(titles),
+                                      "sources": stats, "titles": titles}, indent=1, ensure_ascii=False) + "\n",
+                          encoding="utf-8")
+    print(f"collect: {len(titles)} unique candidates after full continuation; cache {POOL_CACHE}", flush=True)
     return titles
 
 
 def metadata(titles: list[str]) -> dict[str, dict]:
     meta: dict[str, dict] = {}
     aliases: dict[str, str] = {}
-    for i in range(0, len(titles), 25):
-        batch = titles[i:i + 25]
-        d = api({"action": "query", "prop": "imageinfo", "titles": "|".join(batch),
-                 "iiprop": "url|size|mime|sha1|extmetadata", "iiurlwidth": "900"})
+    today = time.strftime("%Y-%m-%d")
+
+    def save_cache() -> None:
+        META_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        META_CACHE.write_text(json.dumps({"retrieved": today, "pages": meta, "aliases": aliases},
+                                         ensure_ascii=False),
+                              encoding="utf-8")
+
+    if META_CACHE.exists():
+        try:
+            cached = json.loads(META_CACHE.read_text(encoding="utf-8"))
+            if cache_date_ok(cached.get("retrieved", "")):
+                meta.update(cached.get("pages", {}))
+                aliases.update(cached.get("aliases", {}))
+                print(f"metadata: {len(meta)} cached pages loaded", flush=True)
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    def absorb(d: dict) -> None:
         q = d.get("query", {})
         for n in q.get("normalized", []) or []:
             aliases[n.get("from", "")] = n.get("to", "")
         for n in q.get("redirects", []) or []:
             aliases[n.get("from", "")] = n.get("to", "")
-        pages = q.get("pages", {}) or {}
-        for page in pages.values():
+        for page in (q.get("pages", {}) or {}).values():
             meta[page.get("title", "")] = page
-        if not pages and batch:
-            # If a batch is lost, fall back to single-title queries so the
-            # failure is recorded per candidate, not as a whole-batch skip.
-            for title in batch:
-                d1 = api({"action": "query", "prop": "imageinfo", "titles": title,
+
+    def resolved(title: str) -> bool:
+        return bool(meta.get(title) or meta.get(aliases.get(title, "")))
+
+    for i in range(0, len(titles), 50):
+        batch = titles[i:i + 50]
+        if all(resolved(t) for t in batch):
+            continue
+        try:
+            d = api({"action": "query", "prop": "imageinfo", "titles": "|".join(batch),
+                     "iiprop": "url|size|mime|sha1|extmetadata", "iiurlwidth": "900"})
+            absorb(d)
+            time.sleep(META_PAUSE)
+            if not d.get("query", {}).get("pages"):
+                for title in batch:
+                    if resolved(title):
+                        continue
+                    d1 = api({"action": "query", "prop": "imageinfo", "titles": title,
+                              "iiprop": "url|size|mime|sha1|extmetadata", "iiurlwidth": "900"})
+                    absorb(d1)
+                    time.sleep(META_PAUSE)
+        except RuntimeError as e:
+            if len(batch) <= 25 or "toomanyvalues" not in str(e).lower():
+                raise
+            for j in range(0, len(batch), 25):
+                d1 = api({"action": "query", "prop": "imageinfo", "titles": "|".join(batch[j:j + 25]),
                           "iiprop": "url|size|mime|sha1|extmetadata", "iiurlwidth": "900"})
-                for page in (d1.get("query", {}).get("pages", {}) or {}).values():
-                    meta[page.get("title", "")] = page
+                absorb(d1)
+                time.sleep(META_PAUSE)
+        if (i // 50 + 1) % 10 == 0:
+            save_cache()
+            print(f"metadata: {min(i + 50, len(titles))}/{len(titles)} titles ({len(meta)} pages)", flush=True)
+    save_cache()
     out = {}
     for title in titles:
         page = meta.get(title) or meta.get(aliases.get(title, ""))
         if page:
             out[title] = page
+    missing = [t for t in titles if t not in out]
+    if missing:
+        # Retry absent titles individually before recording a gap.
+        for title in missing:
+            d1 = api({"action": "query", "prop": "imageinfo", "titles": title,
+                      "iiprop": "url|size|mime|sha1|extmetadata", "iiurlwidth": "900"})
+            absorb(d1)
+            time.sleep(META_PAUSE)
+        for title in missing:
+            page = meta.get(title) or meta.get(aliases.get(title, ""))
+            if page:
+                out[title] = page
     return out
 
 
@@ -202,16 +365,18 @@ def download_url(ii: dict) -> tuple[str, str]:
         return url, "render900"
     orig = (ii.get("url") or "").split("?")[0]
     if not orig:
-        return url, "render900"
+        return "", "no-standard-url"
     step = standard_step(int(ii.get("width") or 0))
     parsed = urllib.parse.urlparse(orig)
+    if "wikimedia.org" not in (parsed.hostname or ""):
+        return "", "no-standard-url"
     parts = parsed.path.split("/")
     try:
         cidx = parts.index("commons")
         base = parts[:cidx + 1]
         hash1, hash2, fname = parts[cidx + 1], parts[cidx + 2], parts[cidx + 3]
     except (ValueError, IndexError):
-        return orig, "original"
+        return "", "no-standard-url"
     name = f"{step}px-{fname}"
     if (ii.get("mime") or "").startswith("image/svg"):
         name += ".png"
@@ -240,6 +405,19 @@ def write_rows(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
             writer.writerow(r)
     tmp.replace(path)
 
+
+def manifest_digest() -> str:
+    h = hashlib.sha256()
+    for p in (IMG_CSV, PAL_CSV, LOG_CSV):
+        h.update(p.read_bytes() if p.exists() else b"")
+    return h.hexdigest()
+
+
+def refresh_records() -> None:
+    print("refresh: scripts/kit_manifest_records.py", flush=True)
+    subprocess.run([sys.executable, "scripts/kit_manifest_records.py"], check=True)
+    print("refresh: scripts/project_figures.py", flush=True)
+    subprocess.run([sys.executable, "scripts/project_figures.py"], check=True)
 
 def repair_missing() -> tuple[int, int]:
     rows = read_rows(IMG_CSV)
@@ -284,7 +462,7 @@ def repair_missing() -> tuple[int, int]:
         return r, len(blob), "", (updated, im)
 
     ok, total, failures, changed = 0, 0, [], []
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=1) as pool:
         futures = [pool.submit(job, r) for r in missing]
         for fut in as_completed(futures):
             r, size, err, replacement = fut.result()
@@ -339,7 +517,16 @@ def main() -> int:
     repair = "--repair-missing" in sys.argv
     retry_skipped = "--retry-skipped" in sys.argv
     retry_refused = "--retry-refused" in sys.argv
+    all_candidates = "--all" in sys.argv
+    collect_only = "--collect-only" in sys.argv
+    from_cache = "--from-cache" in sys.argv
     RAW.mkdir(parents=True, exist_ok=True)
+    start_digest = manifest_digest()
+
+    def finish(code: int) -> int:
+        if manifest_digest() != start_digest:
+            refresh_records()
+        return code
 
     img_rows = read_rows(IMG_CSV)
     held = {(r.get("commons_title") or "").strip() for r in img_rows}
@@ -369,23 +556,36 @@ def main() -> int:
     if repair:
         _, failed = repair_missing()
         if failed:
-            return 1
+            return finish(1)
 
     retry_titles = sorted(t for t, r in log.items()
                           if (retry_skipped and r.get("decision") == "skipped")
                           or (retry_refused and r.get("decision") == "refused"))
     new_titles: list[str] = []
-    if limit > 0:
-        pool = collect()
+    if limit > 0 or all_candidates or collect_only:
+        if from_cache:
+            cached = json.loads(POOL_CACHE.read_text(encoding="utf-8"))
+            if not cache_date_ok(cached.get("retrieved", "")):
+                raise SystemExit(f"{POOL_CACHE}: cache is stale; run without --from-cache")
+            pool = cached.get("titles", [])
+            print(f"pool: {len(pool)} candidates loaded from {POOL_CACHE} ({cached.get('retrieved')})", flush=True)
+        else:
+            pool = collect()
         known = set(log) | held | set(retry_titles)
-        new_titles = [t for t in pool if t not in known][:limit]
-        print(f"collect: {len(pool)} candidates seen; {len(new_titles)} new selected", flush=True)
+        unseen = [t for t in pool if t not in known]
+        if collect_only:
+            print(f"collect-only: {len(pool)} unique candidates, {len(unseen)} unseen, "
+                  f"log {len(log)}, held {len(held)}", flush=True)
+            return finish(0)
+        new_titles = unseen if all_candidates else unseen[:limit]
+        print(f"collect: {len(pool)} candidates seen; {len(unseen)} unseen; {len(new_titles)} selected",
+              flush=True)
     titles = retry_titles + new_titles
     print(f"held {len(held)}; decisions {len(log)}; retrying {len(retry_titles)}; trying {len(new_titles)}",
           flush=True)
     if not titles:
         print("nothing to do", flush=True)
-        return 0
+        return finish(0)
 
     today = time.strftime("%Y-%m-%d")
     new_img = not IMG_CSV.exists() or IMG_CSV.stat().st_size == 0
@@ -399,11 +599,24 @@ def main() -> int:
     if new_pal:
         wp.writerow(PAL_HEADER)
 
+    pending_updates = 0
+
     def log_decision(title: str, decision: str, reason: str, licence: str = "",
                      sha1: str = "", local_path: str = "") -> None:
-        log[title] = {"commons_title": title, "decision": decision, "reason": reason,
-                      "licence": licence, "sha1": sha1, "local_path": local_path, "retrieved": today}
-        save_log()
+        nonlocal pending_updates
+        row = {"commons_title": title, "decision": decision, "reason": reason,
+               "licence": licence, "sha1": sha1, "local_path": local_path, "retrieved": today}
+        is_new = title not in log
+        log[title] = row
+        if is_new:
+            with LOG_CSV.open("a", encoding="utf-8", newline="") as fh:
+                csv.DictWriter(fh, fieldnames=LOG_HEADER, extrasaction="ignore").writerow(row)
+            if len(log) % 100 == 0:
+                save_log()
+        else:
+            pending_updates += 1
+            if pending_updates % 100 == 0:
+                save_log()
 
     meta = metadata(titles)
     jobs = []
@@ -432,10 +645,14 @@ def main() -> int:
 
     print(f"metadata: {len(jobs)} downloads queued; {len(titles) - len(jobs)} settled before download", flush=True)
     kept = 0
+    processed = 0
     try:
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=6) as pool:
             futures = [pool.submit(download, j) for j in jobs]
             for fut in as_completed(futures):
+                processed += 1
+                if processed % 250 == 0:
+                    print(f"download: {processed}/{len(jobs)} processed, {kept} kept", flush=True)
                 (title, ii, lic, url, em, saved), blob = fut.result()
                 if not blob:
                     log_decision(title, "skipped", "download failed", lic)
@@ -478,7 +695,7 @@ def main() -> int:
     images = len(read_rows(IMG_CSV))
     print(f"kept {kept}; images now {images}; decisions {len(log)} "
           f"({remaining_skipped} skipped, {remaining_refused} refused)", flush=True)
-    return 0
+    return finish(0)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,35 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-20 — full Commons kit candidate pool consumed
+
+- **No search ceiling.** `scripts/kit_fast_crawl.py --collect-only` followed the Commons API
+  continuation token to the end of every query. `cycling jersey` returned 4,902 hits over 10
+  pages (4,302 beyond the old 600-hit offset cap), `cycling kit` 1,194 over 3 pages, `cycling
+  jersey team` 1,417 over 3 pages and `bike jersey` 992 over 2 pages. The deduplicated pool is
+  6,966 unique candidates, 5,277 more than the previous 1,689-title pool, with 6,366 unseen
+  titles (old 1,089 unseen + 5,277 new).
+- **Workflow overlap.** Scheduled workflow run `50551069866` committed 120 new images to
+  `handbook/main` during the pass (archive 600 → 720). All 120 titles are in the 6,966-title
+  pool and in the final archive; the full-pool pass supersedes that intermediate count.
+- **Full consumption.** The gate accepted CC0, public domain, CC BY, CC BY-SA, GFDL, OGL, Free
+  Art Licence and `No restrictions`; it refused fair use, non-free and unknown licences before
+  download, and accepted 32 free GFDL/OGL/Free Art Licence files. All 6,366 unseen candidates
+  were gated, downloaded, measured and logged. Thirty-one download failures under the thumbnail
+  host's HTTP 429 limit were retried with `--retry-skipped` and all kept. Final archive: 6,966
+  images, 6,966 raw files, 55,666 palette rows, 6,966 kept decisions, 0 skipped, 0 refused,
+  0 unseen pool titles. Raw store: 1,311,384,374 bytes; 0 missing, 0 orphan.
+- **Self-refreshing paths.** The collect and repair path ran `scripts/kit_manifest_records.py`
+  and `scripts/project_figures.py` itself when a manifest changed, refreshing meta, register
+  hashes, `src/lib/branches.ts`, docs, STATUS, PLAN GR-002/GR-012 and PLAN figures. Repair
+  output prints `repair: N rows re-rendered at permitted standard sizes` and each changed row.
+  R27 now checks branch-page, docs, STATUS and PLAN counts plus GR-012's decision breakdown.
+- **Verification.** Raw-store audit passes: 6,966 manifest rows and distinct paths, 6,966 raw
+  files (0 missing, 0 orphan), palette coverage complete (6,926 images with 8 rows, 40 with
+  fewer honestly), all path SHA-1 stems and dimensions match, all 6,966 kept log paths and
+  SHA-1 fields match; 0 duplicate images/log rows; pool minus log = 0. PLAN rev 59,
+  CHANGELOG rev 102, CR-056 (53 CR), STATUS, this entry and the kit archive notes record the
+  pass.
+
 ## Done 2026-12-19 — audit and repair public Commons kit archive
 
 - **What the audit found.** The private Wikipedia kit corpus was complete (only the recorded 404 and

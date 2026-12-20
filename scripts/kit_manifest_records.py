@@ -4,8 +4,8 @@
 The crawl appends to three CSVs. This script keeps the QMS records and the
 reader-facing counts in step with those files:
 
-  DT-005 register row and DT-098 register row and meta.json
-  PLAN §27 figures (via project_figures.py, called by the workflow)
+  SRC-008, DT-005 and DT-098 register rows, crawl meta.json and refresh-queue.csv
+  PLAN §27 figures (via project_figures.py, called by the crawler and workflow)
   the kit archive, colour and source notes
   the GR-002 and GR-012 status rows
 
@@ -30,7 +30,13 @@ PAL = ROOT / "data/derived/kit-palettes.csv"
 LOG = ROOT / "data/derived/kit-crawl-log.csv"
 REGISTER = ROOT / "data/register.csv"
 META = ROOT / "data/derived/kit-crawl-log.meta.json"
+QUEUE = ROOT / "data/derived/refresh-queue.csv"
 BRANCHES = ROOT / "src/lib/branches.ts"
+CATEGORIES = ["Cycling jerseys", "Cycling team jerseys", "Cycling clothing"]
+SEARCHES = [
+    "cycling jersey", "jersey cycling", "cycling jersey team", "cycling kit",
+    "bike jersey", "cycling shirt", "maillot cycling team", "vintage cycling jersey",
+]
 
 
 def count(path: Path) -> int:
@@ -77,8 +83,14 @@ def main() -> int:
     images = count(IMG)
     palettes = count(PAL)
     decisions = count(LOG)
+    with LOG.open(encoding="utf-8", newline="") as fh:
+        log_rows = list(csv.DictReader(fh))
+    kept = sum(1 for r in log_rows if r.get("decision") == "kept")
+    refused = sum(1 for r in log_rows if r.get("decision") == "refused")
+    skipped = sum(1 for r in log_rows if r.get("decision") == "skipped")
     today = date.today().isoformat()
     next_due = (date.today() + timedelta(days=90)).isoformat()
+    queue_next_due = (date.today() + timedelta(days=92)).isoformat()
     image_sha = digest(IMG)
     log_sha = digest(LOG)
 
@@ -86,21 +98,53 @@ def main() -> int:
     meta["output_sha256"] = log_sha
     meta["rows"] = decisions
     meta["generated"] = today
+    meta["licence"] = "Commons licence per row; free only accepted"
+    meta["inputs"] = ([{"id": "SRC-008", "path": f"https://commons.wikimedia.org/wiki/Category:{c.replace(' ', '_')}"}
+                       for c in CATEGORIES] +
+                      [{"id": "SRC-008", "path": "https://commons.wikimedia.org/w/index.php?search=" +
+                        s.replace(" ", "+") + "&ns6=1"} for s in SEARCHES])
+    meta["rules"] = [
+        "one row per candidate with a decision and a reason",
+        "non-free files are refused before download; NC/ND licences are never accepted",
+        "accepted free licences: CC0, public domain, CC BY, CC BY-SA, GFDL, OGL, Free Art Licence, No restrictions",
+        "collected from three Commons categories and eight searches, each followed to the end of its continuation chain",
+        "candidates are deduplicated by Commons title",
+        "a held image with no earlier decision is backfilled, not hidden",
+        "the active recipe refreshes register hashes, meta, branch counts, docs and PLAN figures when a manifest changes",
+    ]
     META.write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    set_register_row(REGISTER, "SRC-008", {
+        "name": "Wikimedia Commons - cycling kit and jersey images",
+        "licence": "CC0 / Public domain / CC BY / CC BY-SA / GFDL / OGL / Free Art Licence / No restrictions (per file)",
+        "coverage": f"{images:,} measured images; {palettes:,} palette rows; 0 non-free",
+        "notes": "Free-licensed cycling jerseys, kit graphics and event photographs; licence recorded per row from extmetadata. API and thumbnail host rate-limits (429); crawler paces requests and retries.",
+        "last_verified": today,
+        "next_due": next_due,
+    })
     set_register_row(REGISTER, "DT-005", {
+        "licence": "Commons licences per row (CC0/PD/CC BY/CC BY-SA/GFDL/OGL/FAL/No restrictions)",
         "sha256": image_sha,
-        "coverage": f"{images} images and {palettes} palette rows (up to 8 per image)",
+        "coverage": f"{images:,} images and {palettes:,} palette rows (up to 8 per image)",
+        "notes": "Stored files in data/raw/kit-images; palettes in data/derived/kit-palettes.csv. Built by the active scripts/kit_fast_crawl.py (legacy pilot scripts/kit_archive.py); every candidate has a row in DT-098. The raw files stay gitignored, the manifest and hashes are committed.",
         "retrieved": today,
         "last_verified": today,
         "next_due": next_due,
     })
     set_register_row(REGISTER, "DT-098", {
+        "licence": "Commons licence per row; free only accepted",
         "sha256": log_sha,
-        "coverage": f"{decisions} candidate decisions; kept, refused and skipped all recorded",
+        "coverage": f"{decisions:,} candidate decisions; kept, refused and skipped all recorded",
+        "notes": "Active recipe scripts/kit_fast_crawl.py (legacy pilot scripts/kit_archive.py). One row per candidate with a reason; non-free files are refused before download; six pre-log images are backfilled, not hidden. The scheduled run is .github/workflows/kit-crawl.yml.",
         "retrieved": today,
         "last_verified": today,
         "next_due": next_due,
+    })
+    set_register_row(QUEUE, "DT-005", {
+        "last_verified": today,
+        "next_due": queue_next_due,
+        "days_left": "92",
+        "state": "current",
     })
 
     archive = ROOT / "docs/data/kit-archive.md"
@@ -111,12 +155,14 @@ def main() -> int:
             "measured state")
     rewrite(archive, r"^The crawl is paced and parallel.*$",
             "The crawl is paced and parallel (`scripts/kit_fast_crawl.py`). "
+            "It pages each Commons search to the end of its continuation chain and refreshes records, "
+            "branch counts and PLAN figures itself after a manifest change. "
             "`.github/workflows/kit-crawl.yml` runs it monthly, on dispatch and when the crawler changes. "
             "A run that changes a manifest refreshes the register, meta and plan figures, then commits "
             "the CSVs and records directly to `handbook/main`; a run with no real diff creates no commit. "
-            "Run [48994591641](https://github.com/samuraijon/samurairide/actions/runs/48994591641) "
+            "An earlier workflow run [48994591641](https://github.com/samuraijon/samurairide/actions/runs/48994591641) "
             "completed green and produced commit `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` "
-            "(21 new images, 168 palette rows, 21 decisions).",
+            "(21 new images, 168 palette rows, 21 decisions); later full-pool runs refresh the same records.",
             "workflow paragraph")
 
     rewrite(ROOT / "docs/data/kit-colours.md", r"holds \d+ images",
@@ -147,14 +193,19 @@ def main() -> int:
             "GR-002 row")
     rewrite(ROOT / "STATUS.md",
             r"^\| GR-012 crawl automation \| closed, fully automated \|.*$",
-            "| GR-012 crawl automation | closed, fully automated | run "
-            "[`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) "
-            "green; it committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to "
-            "`handbook/main` with 21 new images, 168 palette rows and 21 new decisions; the "
-            "workflow skips a no-op and retries a rejected push; gate R27 |",
+            f"| GR-012 crawl automation | closed, fully automated | full continuation pass consumed the "
+            f"{decisions:,}-title pool: {kept:,} kept, {refused} refused, {skipped} skipped, 0 unseen; "
+            "a manifest change refreshes register hashes, meta, branch counts, docs and PLAN figures; "
+            "earlier workflow run [`48994591641`](https://github.com/samuraijon/samurairide/actions/runs/48994591641) "
+            "green and committed `7ac50afbf98d8c5534661d039caa2e5aa0c09b21` directly to `handbook/main`; "
+            "the workflow skips a no-op and retries a rejected push; gate R27 |",
             "GR-012 row")
     rewrite(ROOT / "PLAN-V4.md", r"\*\*\d+\*\* images and \*\*[\d,]+\*\* palette rows",
             f"**{images}** images and **{palettes:,}** palette rows", "GR-002 counts")
+    rewrite(ROOT / "PLAN-V4.md",
+            r"`DT-098` \([^)]*\)",
+            f"`DT-098` ({decisions:,} rows: {kept:,} kept, {refused:,} refused, {skipped:,} skipped, "
+            "each with a reason)", "GR-012 decision breakdown")
 
     print(f"{images} images, {palettes} palette rows, {decisions} decisions")
     print(f"DT-005 sha256 {image_sha}")
