@@ -1,0 +1,574 @@
+{
+  "chart": "CH-089",
+  "title": "How much power does a rider lose after 3,000 kJ?",
+  "page": "/charts/durability/",
+  "datasets": [
+    "DT-120"
+  ],
+  "sources": [
+    "SRC-027"
+  ],
+  "licence": "CC0 (GoldenCheetah OpenData)",
+  "n": 27585,
+  "n_basis": "rows",
+  "n_recomputed": true,
+  "n_note": "",
+  "method": "Within-ride time-weighted mean power in the early bucket (<1,000 kJ) against the late bucket (>=3,000 kJ) for 27,585 GoldenCheetah rides with >=3,000 kJ work, >=600 s in each bucket and >=95% power coverage; median change with 95% athlete-cluster bootstrap interval (10,000 resamples); PR-002 registered before testing",
+  "editorial_data": "no",
+  "headline": {
+    "label": "median change in time-weighted power, late vs early (%)",
+    "value": -12.4,
+    "column": "power_change_pct",
+    "agg": "median",
+    "formatted": "-12.4"
+  },
+  "figures": {
+    "n": {
+      "value": 27585,
+      "formatted": "27,585",
+      "label": "charted units"
+    },
+    "headline": {
+      "value": -12.4,
+      "formatted": "-12.4",
+      "label": "median change in time-weighted power, late vs early (%)"
+    },
+    "table_rows": {
+      "value": 27585,
+      "formatted": "27,585",
+      "label": "table rows"
+    },
+    "activity_id_sum": {
+      "value": 5.555517369337941e+17,
+      "formatted": "555,551,736,933,794,112",
+      "label": "sum of activity_id"
+    },
+    "activity_id_min": {
+      "value": 20000624000000.0,
+      "formatted": "20,000,624,000,000",
+      "label": "min of activity_id"
+    },
+    "activity_id_max": {
+      "value": 20200524091823.0,
+      "formatted": "20,200,524,091,823",
+      "label": "max of activity_id"
+    },
+    "activity_id_median": {
+      "value": 20180119100474.0,
+      "formatted": "20,180,119,100,474",
+      "label": "median of activity_id"
+    },
+    "n_samples_sum": {
+      "value": 596435028.0,
+      "formatted": "596,435,028",
+      "label": "sum of n_samples"
+    },
+    "n_samples_min": {
+      "value": 867.0,
+      "formatted": "867",
+      "label": "min of n_samples"
+    },
+    "n_samples_max": {
+      "value": 695202.0,
+      "formatted": "695,202",
+      "label": "max of n_samples"
+    },
+    "n_samples_median": {
+      "value": 19746.0,
+      "formatted": "19,746",
+      "label": "median of n_samples"
+    },
+    "n_power_sum": {
+      "value": 596435028.0,
+      "formatted": "596,435,028",
+      "label": "sum of n_power"
+    },
+    "n_power_min": {
+      "value": 867.0,
+      "formatted": "867",
+      "label": "min of n_power"
+    },
+    "n_power_max": {
+      "value": 695202.0,
+      "formatted": "695,202",
+      "label": "max of n_power"
+    },
+    "n_power_median": {
+      "value": 19746.0,
+      "formatted": "19,746",
+      "label": "median of n_power"
+    },
+    "power_coverage_pct_sum": {
+      "value": 2758500.0,
+      "formatted": "2,758,500",
+      "label": "sum of power_coverage_pct"
+    },
+    "power_coverage_pct_min": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "min of power_coverage_pct"
+    },
+    "power_coverage_pct_max": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "max of power_coverage_pct"
+    },
+    "power_coverage_pct_median": {
+      "value": 100.0,
+      "formatted": "100",
+      "label": "median of power_coverage_pct"
+    },
+    "duration_s_sum": {
+      "value": 6404566268.4,
+      "formatted": "6,404,566,268.4",
+      "label": "sum of duration_s"
+    },
+    "duration_s_min": {
+      "value": 1941.0,
+      "formatted": "1,941",
+      "label": "min of duration_s"
+    },
+    "duration_s_max": {
+      "value": 2465989888.0,
+      "formatted": "2,465,989,888",
+      "label": "max of duration_s"
+    },
+    "duration_s_median": {
+      "value": 22112.0,
+      "formatted": "22,112",
+      "label": "median of duration_s"
+    },
+    "distance_m_sum": {
+      "value": 4875180785.6,
+      "formatted": "4,875,180,785.6",
+      "label": "sum of distance_m"
+    },
+    "distance_m_min": {
+      "value": 0.0,
+      "formatted": "0",
+      "label": "min of distance_m"
+    },
+    "distance_m_max": {
+      "value": 171019008.0,
+      "formatted": "171,019,008",
+      "label": "max of distance_m"
+    },
+    "distance_m_median": {
+      "value": 150687.0,
+      "formatted": "150,687",
+      "label": "median of distance_m"
+    },
+    "work_kj_sum": {
+      "value": 106338850.1,
+      "formatted": "106,338,850.1",
+      "label": "sum of work_kj"
+    },
+    "work_kj_min": {
+      "value": 3001.6,
+      "formatted": "3,001.6",
+      "label": "min of work_kj"
+    },
+    "work_kj_max": {
+      "value": 50073.6,
+      "formatted": "50,073.6",
+      "label": "max of work_kj"
+    },
+    "work_kj_median": {
+      "value": 3563.1,
+      "formatted": "3,563.1",
+      "label": "median of work_kj"
+    },
+    "early_time_s_sum": {
+      "value": 149296748.7,
+      "formatted": "149,296,748.7",
+      "label": "sum of early_time_s"
+    },
+    "early_time_s_min": {
+      "value": 615.5,
+      "formatted": "615.5",
+      "label": "min of early_time_s"
+    },
+    "early_time_s_max": {
+      "value": 41912.0,
+      "formatted": "41,912",
+      "label": "max of early_time_s"
+    },
+    "early_time_s_median": {
+      "value": 5237.0,
+      "formatted": "5,237",
+      "label": "median of early_time_s"
+    },
+    "early_power_w_sum": {
+      "value": 5507795.0,
+      "formatted": "5,507,795",
+      "label": "sum of early_power_w"
+    },
+    "early_power_w_min": {
+      "value": 23.9,
+      "formatted": "23.9",
+      "label": "min of early_power_w"
+    },
+    "early_power_w_max": {
+      "value": 6801.9,
+      "formatted": "6,801.9",
+      "label": "max of early_power_w"
+    },
+    "early_power_w_median": {
+      "value": 191.0,
+      "formatted": "191",
+      "label": "median of early_power_w"
+    },
+    "late_time_s_sum": {
+      "value": 144247439.8,
+      "formatted": "144,247,439.8",
+      "label": "sum of late_time_s"
+    },
+    "late_time_s_min": {
+      "value": 600.0,
+      "formatted": "600",
+      "label": "min of late_time_s"
+    },
+    "late_time_s_max": {
+      "value": 677969.0,
+      "formatted": "677,969",
+      "label": "max of late_time_s"
+    },
+    "late_time_s_median": {
+      "value": 3359.0,
+      "formatted": "3,359",
+      "label": "median of late_time_s"
+    },
+    "late_power_w_sum": {
+      "value": 4847483.2,
+      "formatted": "4,847,483.2",
+      "label": "sum of late_power_w"
+    },
+    "late_power_w_min": {
+      "value": 0.8,
+      "formatted": "0.8",
+      "label": "min of late_power_w"
+    },
+    "late_power_w_max": {
+      "value": 12546.8,
+      "formatted": "12,546.8",
+      "label": "max of late_power_w"
+    },
+    "late_power_w_median": {
+      "value": 166.9,
+      "formatted": "166.9",
+      "label": "median of late_power_w"
+    },
+    "power_change_pct_sum": {
+      "value": -322182.1,
+      "formatted": "-322,182.1",
+      "label": "sum of power_change_pct"
+    },
+    "power_change_pct_min": {
+      "value": -99.6,
+      "formatted": "-99.6",
+      "label": "min of power_change_pct"
+    },
+    "power_change_pct_max": {
+      "value": 3513.3,
+      "formatted": "3,513.3",
+      "label": "max of power_change_pct"
+    },
+    "power_change_pct_median": {
+      "value": -12.4,
+      "formatted": "-12.4",
+      "label": "median of power_change_pct"
+    },
+    "coverage_source_rows": {
+      "value": 31729,
+      "formatted": "31,729",
+      "label": "source rows"
+    },
+    "coverage_excluded_work_lt_3000": {
+      "value": 0,
+      "formatted": "0",
+      "label": "excluded work lt 3000"
+    },
+    "coverage_excluded_early_time_lt_600": {
+      "value": 15,
+      "formatted": "15",
+      "label": "excluded early time lt 600"
+    },
+    "coverage_excluded_late_time_lt_600": {
+      "value": 4129,
+      "formatted": "4,129",
+      "label": "excluded late time lt 600"
+    },
+    "coverage_excluded_power_coverage_lt_95": {
+      "value": 0,
+      "formatted": "0",
+      "label": "excluded power coverage lt 95"
+    },
+    "coverage_excluded_invalid_power_change": {
+      "value": 0,
+      "formatted": "0",
+      "label": "excluded invalid power change"
+    },
+    "coverage_eligible_rides": {
+      "value": 27585,
+      "formatted": "27,585",
+      "label": "eligible rides"
+    },
+    "coverage_athletes": {
+      "value": 2476,
+      "formatted": "2,476",
+      "label": "athletes"
+    },
+    "coverage_median_power_change_pct": {
+      "value": -12.4,
+      "formatted": "-12.4",
+      "label": "median power change pct"
+    },
+    "coverage_ci_low_power_change_pct": {
+      "value": -13.1,
+      "formatted": "-13.1",
+      "label": "ci low power change pct"
+    },
+    "coverage_ci_high_power_change_pct": {
+      "value": -11.7,
+      "formatted": "-11.7",
+      "label": "ci high power change pct"
+    },
+    "coverage_share_declining_pct": {
+      "value": 76.31,
+      "formatted": "76.31",
+      "label": "share declining pct"
+    },
+    "coverage_share_no_fade_pct": {
+      "value": 23.69,
+      "formatted": "23.69",
+      "label": "share no fade pct"
+    },
+    "coverage_share_material_fade_pct": {
+      "value": 55.92,
+      "formatted": "55.92",
+      "label": "share material fade pct"
+    },
+    "coverage_material_fade_threshold_pct": {
+      "value": -10.0,
+      "formatted": "-10",
+      "label": "material fade threshold pct"
+    },
+    "coverage_median_early_power_w": {
+      "value": 191.0,
+      "formatted": "191",
+      "label": "median early power w"
+    },
+    "coverage_median_late_power_w": {
+      "value": 166.9,
+      "formatted": "166.9",
+      "label": "median late power w"
+    },
+    "coverage_work_min_kj": {
+      "value": 3001.6,
+      "formatted": "3,001.6",
+      "label": "work min kj"
+    },
+    "coverage_work_median_kj": {
+      "value": 3563.1,
+      "formatted": "3,563.1",
+      "label": "work median kj"
+    },
+    "coverage_work_max_kj": {
+      "value": 50073.6,
+      "formatted": "50,073.6",
+      "label": "work max kj"
+    },
+    "coverage_duration_median_s": {
+      "value": 22112.0,
+      "formatted": "22,112",
+      "label": "duration median s"
+    },
+    "coverage_work_tertile_1_cut_kj": {
+      "value": 3366.5,
+      "formatted": "3,366.5",
+      "label": "work tertile 1 cut kj"
+    },
+    "coverage_work_tertile_2_cut_kj": {
+      "value": 3839.5,
+      "formatted": "3,839.5",
+      "label": "work tertile 2 cut kj"
+    },
+    "coverage_work_tertile_1_n": {
+      "value": 9195,
+      "formatted": "9,195",
+      "label": "work tertile 1 n"
+    },
+    "coverage_work_tertile_2_n": {
+      "value": 9195,
+      "formatted": "9,195",
+      "label": "work tertile 2 n"
+    },
+    "coverage_work_tertile_3_n": {
+      "value": 9195,
+      "formatted": "9,195",
+      "label": "work tertile 3 n"
+    },
+    "coverage_work_tertile_1_median_change_pct": {
+      "value": -16.9,
+      "formatted": "-16.9",
+      "label": "work tertile 1 median change pct"
+    },
+    "coverage_work_tertile_2_median_change_pct": {
+      "value": -10.1,
+      "formatted": "-10.1",
+      "label": "work tertile 2 median change pct"
+    },
+    "coverage_work_tertile_3_median_change_pct": {
+      "value": -11.1,
+      "formatted": "-11.1",
+      "label": "work tertile 3 median change pct"
+    },
+    "coverage_work_tertile_1_min_kj": {
+      "value": 3001.6,
+      "formatted": "3,001.6",
+      "label": "work tertile 1 min kj"
+    },
+    "coverage_work_tertile_1_max_kj": {
+      "value": 3366.4,
+      "formatted": "3,366.4",
+      "label": "work tertile 1 max kj"
+    },
+    "coverage_work_tertile_2_min_kj": {
+      "value": 3366.5,
+      "formatted": "3,366.5",
+      "label": "work tertile 2 min kj"
+    },
+    "coverage_work_tertile_2_max_kj": {
+      "value": 3839.5,
+      "formatted": "3,839.5",
+      "label": "work tertile 2 max kj"
+    },
+    "coverage_work_tertile_3_min_kj": {
+      "value": 3839.6,
+      "formatted": "3,839.6",
+      "label": "work tertile 3 min kj"
+    },
+    "coverage_work_tertile_3_max_kj": {
+      "value": 50073.6,
+      "formatted": "50,073.6",
+      "label": "work tertile 3 max kj"
+    },
+    "coverage_spearman_rho": {
+      "value": 0.1588,
+      "formatted": "0.16",
+      "label": "spearman rho"
+    },
+    "coverage_spearman_ci_low": {
+      "value": 0.1388,
+      "formatted": "0.14",
+      "label": "spearman ci low"
+    },
+    "coverage_spearman_ci_high": {
+      "value": 0.179,
+      "formatted": "0.18",
+      "label": "spearman ci high"
+    },
+    "coverage_bootstrap_resamples": {
+      "value": 10000,
+      "formatted": "10,000",
+      "label": "bootstrap resamples"
+    },
+    "coverage_bootstrap_seed": {
+      "value": 20261220,
+      "formatted": "20,261,220",
+      "label": "bootstrap seed"
+    }
+  },
+  "small_n": false,
+  "small_n_note": "",
+  "table": {
+    "path": "data/derived/goldencheetah-durability.csv",
+    "rows": 27585,
+    "sha256": "c4b0f0bf7aa85a5b7bddb957806719adf8438d770d41a93237ce5f43feb6680d",
+    "recipe": "scripts/goldencheetah_durability.py",
+    "inputs": [
+      {
+        "id": "DT-119",
+        "path": "data/derived/goldencheetah-activity-work.csv",
+        "sha256": "2406ce7bb06ec4e8ef282089171750cc6f84bb0fc5c32e0d9b8158a9f36ac8e0"
+      }
+    ],
+    "recorded_sha256": "c4b0f0bf7aa85a5b7bddb957806719adf8438d770d41a93237ce5f43feb6680d",
+    "hash_matches": true
+  },
+  "statistics": {
+    "activity_id": {
+      "sum": 5.555517369337941e+17,
+      "min": 20000624000000.0,
+      "max": 20200524091823.0,
+      "median": 20180119100474.0
+    },
+    "n_samples": {
+      "sum": 596435028.0,
+      "min": 867.0,
+      "max": 695202.0,
+      "median": 19746.0
+    },
+    "n_power": {
+      "sum": 596435028.0,
+      "min": 867.0,
+      "max": 695202.0,
+      "median": 19746.0
+    },
+    "power_coverage_pct": {
+      "sum": 2758500.0,
+      "min": 100.0,
+      "max": 100.0,
+      "median": 100.0
+    },
+    "duration_s": {
+      "sum": 6404566268.4,
+      "min": 1941.0,
+      "max": 2465989888.0,
+      "median": 22112.0
+    },
+    "distance_m": {
+      "sum": 4875180785.6,
+      "min": 0.0,
+      "max": 171019008.0,
+      "median": 150687.0
+    },
+    "work_kj": {
+      "sum": 106338850.1,
+      "min": 3001.6,
+      "max": 50073.6,
+      "median": 3563.1
+    },
+    "early_time_s": {
+      "sum": 149296748.7,
+      "min": 615.5,
+      "max": 41912.0,
+      "median": 5237.0
+    },
+    "early_power_w": {
+      "sum": 5507795.0,
+      "min": 23.9,
+      "max": 6801.9,
+      "median": 191.0
+    },
+    "late_time_s": {
+      "sum": 144247439.8,
+      "min": 600.0,
+      "max": 677969.0,
+      "median": 3359.0
+    },
+    "late_power_w": {
+      "sum": 4847483.2,
+      "min": 0.8,
+      "max": 12546.8,
+      "median": 166.9
+    },
+    "power_change_pct": {
+      "sum": -322182.1,
+      "min": -99.6,
+      "max": 3513.3,
+      "median": -12.4
+    }
+  },
+  "generated_by": "scripts/emit_results.py"
+}

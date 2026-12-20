@@ -9,8 +9,10 @@
  */
 
 import h4Results from '../../analysis/respiratory-rate/results.json';
+import durabilityResults from '../../analysis/durability/results.json';
 
 const h4F = h4Results.figures;
+const durabilityF = durabilityResults.figures;
 
 export interface HeldTable {
   id: string;
@@ -260,8 +262,14 @@ export const branches: Branch[] = [
         name: 'Breathing rate across a cycling session',
         note: `${h4F.coverage_sessions.formatted} cycling sessions from Sport DB 2.0, one row per participant: median breathing rate at rest, during exercise and in recovery from the BioHarness 3.0 series at 1 Hz, plus age (${h4F.coverage_age_min.formatted}–${h4F.coverage_age_max.formatted}) and binary sex code (${h4F.coverage_sex_code_0.formatted} coded 0, ${h4F.coverage_sex_code_1.formatted} coded 1) from Dem.txt. CC BY 4.0.`,
       },
+      {
+        id: 'DT-120',
+        name: 'Durability after 3,000 kJ',
+        note: `${durabilityF.coverage_eligible_rides.formatted} complete rides from ${durabilityF.coverage_athletes.formatted} athletes: early (<1,000 kJ) against late (>=3,000 kJ) time-weighted mean power. Median change ${durabilityF.headline.formatted}% (95% athlete-cluster bootstrap CI ${durabilityF.coverage_ci_low_power_change_pct.formatted}% to ${durabilityF.coverage_ci_high_power_change_pct.formatted}%). PR-002; CC0.`,
+      },
     ],
     charts: [
+      { id: 'CH-089', title: 'How much power does a rider lose after 3,000 kJ?', href: '/charts/durability/' },
       { id: 'CH-088', title: 'How does breathing rate change during a cycling session?', href: '/charts/respiratory-rate/' },
       { id: 'CH-032', title: 'How much power can a rider hold?', href: '/charts/rider-power/' },
       { id: 'CH-052', title: 'How many ranked riders win a race', href: '/charts/race-wins/' },
@@ -274,11 +282,11 @@ export const branches: Branch[] = [
     pages: [],
     gaps: [
       'The power curve is self-selected riders from one activity shard, not a population; no laboratory test, body mass or training history is held.',
-      'Durability (H2) and TT pacing (H3) need per-second time series: the activities, raw_json and timeseries_exceptions tables are held, but the 46.95 GB timeseries table is not held (LIM-016): it is an accepted out-of-scope limit for release 1 because it does not fit the 32 GB workspace, and no release step depends on it.',
+      'Durability (H2) is charted from DT-119 and DT-120, which hold one early/late contrast per ride and no sport, terrain, temperature or body-mass fields. TT pacing (H3) is still not charted: no field in the held GoldenCheetah tables marks a time trial, and the raw timeseries shards are not held (LIM-016): it is an accepted out-of-scope limit for release 1 because the 46.95 GB table does not fit the 32 GB workspace, and no release step depends on it.',
       `Sport DB 2.0 adds ${h4F.coverage_sessions.formatted} cycling sessions with breathing rate; Dem.txt gives age ${h4F.coverage_age_min.formatted}–${h4F.coverage_age_max.formatted} and a binary sex code (${h4F.coverage_sex_code_0.formatted} coded 0, ${h4F.coverage_sex_code_1.formatted} coded 1), but the sample is small, one ride per participant, no subgroup is compared and no power or speed is joined.`,
     ],
     nextStep:
-      'Read more held activity shards to test whether the median curve moves, and add the W′ balance before claiming anything about fatigue.',
+      'H2 is charted; H3 remains open until the source carries a defensible time-trial label or proxy rule. More held activity shards could test whether the power curve moves, and W′ balance is not held.',
   },
   {
     number: 4,

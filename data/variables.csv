@@ -440,6 +440,19 @@ goldencheetah-deposit.csv,DT-095,bytes,descriptive,int,185,185,0.0,185,2504,5761
 goldencheetah-deposit.csv,DT-095,sha256,descriptive,text,185,184,0.5,184,,,,,CC0 1.0
 goldencheetah-deposit.csv,DT-095,held,descriptive,text,185,185,0.0,2,,,,,CC0 1.0
 goldencheetah-deposit.csv,DT-095,note,descriptive,text,185,185,0.0,2,,,,,CC0 1.0
+goldencheetah-durability.csv,DT-120,athlete_id,key,text,27585,27585,0.0,2476,,,,,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,activity_id,key,int,27585,27585,0.0,5000,20000624000000,20200524091823,,,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,n_samples,descriptive,int,27585,27585,0.0,5000,867,695202,,,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,n_power,descriptive,int,27585,27585,0.0,5000,867,695202,,,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,power_coverage_pct,outcome,int,27585,27585,0.0,1,100,100,,,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,duration_s,descriptive,float,27585,27585,0.0,5000,1941,2.466e+09,,,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,distance_m,descriptive,float,27585,27585,0.0,5000,0,1.71e+08,,,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,work_kj,descriptive,float,27585,27585,0.0,5000,3002,5.007e+04,,,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,early_time_s,outcome,float,27585,27585,0.0,5000,615.5,4.191e+04,,distance_km;speed_kmh;average_speed,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,early_power_w,descriptive,float,27585,27585,0.0,2510,23.9,6802,,,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,late_time_s,outcome,float,27585,27585,0.0,5000,600,6.78e+05,,distance_km;speed_kmh;average_speed,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,late_power_w,descriptive,float,27585,27585,0.0,2838,0.8,1.255e+04,,,CC0 (GoldenCheetah OpenData)
+goldencheetah-durability.csv,DT-120,power_change_pct,outcome,float,27585,27585,0.0,1487,-99.6,3513,,,CC0 (GoldenCheetah OpenData)
 gradient-speed.csv,DT-027,race_name,key,text,5791,5791,0.0,5000,,,race name (normalised),,
 gradient-speed.csv,DT-027,season,key,int,5791,5791,0.0,7,2017,2023,season,,
 gradient-speed.csv,DT-027,route_id,key,text,5791,5791,0.0,5000,,,,,

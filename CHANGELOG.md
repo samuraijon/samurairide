@@ -1,3 +1,32 @@
+## rev 106 — 2026-12-20
+
+**H2 durability preregistered and charted: `PR-002`, `DT-120`, `CH-089`.**
+
+H2 was registered as PR-002 in `docs/analysis/PREREG.md` at `73688ad` before any outcome aggregate
+was read, and the hash was recorded by `d315769`; the entry fixes the question, outcome metric,
+DT-119 inclusion thresholds (work >= 3,000 kJ, both buckets >= 600 s, power coverage >= 95%),
+athlete-cluster bootstrap and falsifier. `scripts/goldencheetah_durability.py` then filtered
+`DT-119` to 27,585 complete rides from 2,476 athletes, wrote `DT-120`
+(`data/derived/goldencheetah-durability.csv`, sha256
+`c4b0f0bf7aa85a5b7bddb957806719adf8438d770d41a93237ce5f43feb6680d`) and registered it. Median
+within-ride `power_change_pct` is -12.4% (95% athlete-cluster bootstrap CI -13.1% to -11.7% over
+10,000 resamples, seed 20261220); 76.31% of rides declined and 55.92% fell by at least 10%, so the
+primary material-fade threshold is cleared. The secondary work association was registered as a
+negative rank correlation and failed: Spearman rho is +0.1588 (95% CI +0.1388 to +0.1790) with
+non-monotone tertile medians -16.9%, -10.1% and -11.1%; the chart reports the failure.
+
+`CH-089` is `/charts/durability/` with `DT-120` / `SRC-027`, a histogram, work-tertile panel and
+`project_figures.py` branch/figure counts (89 charts; Rider 9). The catalogue is 42 studies = 28
+executed + 0 executable + 14 written dispositions; 89 charts = 29 study + 60 outside; thumbnails 89
+= 80 statistics + 9 no-preview. PLAN rev 63, CR-060, STATUS, restoration board, release/limitation
+records, PREREG, Riders branch, study page, `/charts/` card, variables (150 tables, 1,380 variables),
+descriptives and manifest docs are updated. No raw GoldenCheetah shard was held, re-downloaded or
+committed; LIM-016 remains the accepted limit for the raw table.
+
+Changelog checks: `goldencheetah_durability.py` exits 0; DT-120 27,585 rows and sha256 match meta;
+`project_figures.py --check` passes with 89 charts; `qms-check` PASS 0 warnings; build passes
+(9,955 pages).
+
 ## rev 105 — 2026-12-20
 
 **GoldenCheetah timeseries storage decision: one repository, no multi-repo split; all 92 shards streamed one at a time into `DT-119`.**

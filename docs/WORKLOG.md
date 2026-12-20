@@ -1,5 +1,28 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-20 — H2 durability (PR-002, DT-120, CH-089)
+
+- **Preregistration first.** PR-002 was written in `docs/analysis/PREREG.md` and committed at
+  `73688ad` before any outcome aggregate was computed; a follow-up commit `d315769` recorded the
+  hash. The entry fixes the hypothesis, `power_change_pct` definition, DT-119 inclusion thresholds,
+  athlete-cluster bootstrap (10,000 resamples, seed 20261220), material-fade threshold and falsifier.
+- **Analysis.** `scripts/goldencheetah_durability.py` verified and read `DT-119` only, applied the
+  complete-case filter (work >= 3,000 kJ, both buckets >= 600 s, power coverage >= 95%, finite power)
+  and wrote `DT-120` (`data/derived/goldencheetah-durability.csv`, 27,585 rows from 2,476 athletes,
+  sha256 `c4b0f0bf7aa85a5b7bddb957806719adf8438d770d41a93237ce5f43feb6680d`). Exclusions: 15 early
+  windows and 4,129 late windows under 600 s; no outcome trimming. No raw shard was fetched or held.
+- **Result.** Median within-ride power change is -12.4% (95% athlete-cluster bootstrap CI -13.1% to
+  -11.7%); 76.31% of rides declined and 55.92% fell by at least 10%, so the preregistered material
+  threshold is cleared. The secondary expectation of a negative Spearman association with total work
+  failed: rho is +0.1588 (CI +0.1388 to +0.1790), and tertile medians are -16.9%, -10.1%, -11.1%.
+- **Chart and records.** `CH-089` is `/charts/durability/` with histogram, work-tertile panel and
+  key numbers; `/charts/` card, Riders branch, study entry, analysis doc, catalogue
+  (28 executed, 14 dispositions), PLAN rev 63, CR-060, STATUS, restoration board, release/LIM-018
+  records and generated variables/descriptives/figures are updated. Counts: 89 charts = 29 study +
+  60 outside; thumbnails 89 = 80 statistics + 9 no-preview; 150 tables, 1,380 variables; 9,955 pages.
+- **Checks.** `goldencheetah_durability.py` exits 0; DT-120 hash and rows match meta;
+  `project_figures.py --check` passes; `qms-check` PASS 0 warnings; `npm run build` passes 9,955 pages.
+
 ## Done 2026-12-20 — GoldenCheetah timeseries storage decision and DT-119 stream
 
 - **What was asked.** The owner asked whether the 46.95 GB GoldenCheetah timeseries

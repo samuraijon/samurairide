@@ -8,9 +8,11 @@
  */
 
 import h4Results from '../../analysis/respiratory-rate/results.json';
+import durabilityResults from '../../analysis/durability/results.json';
 
 const h4F = h4Results.figures;
 const h4BelowExercise = h4F.coverage_sessions.value - h4F.coverage_recovery_above_exercise.value;
+const durabilityF = durabilityResults.figures;
 
 export interface ChartStudy {
   background: string;
@@ -2851,6 +2853,44 @@ export const chartStudies: Record<string, ChartStudy> = {
     conclusion:
       `Breathing rate rose in every one of the ${h4F.coverage_sessions.formatted} cycling sessions and usually remained above resting level in the first minutes of recovery; the data are a small descriptive sample, not a test of fitness.`,
   },
+
+  '/charts/durability/': {
+    background:
+      'A long ride asks a rider to keep producing power after a large amount of work has already been done. GoldenCheetah OpenData holds per-sample power in its timeseries table; the streamed summary DT-119 compares early and late power in rides that reach 3,000 kJ.',
+    priorArt:
+      'The project charts power–duration from one activity shard (CH-032) and breathing rate from Sport DB 2.0 (CH-088). Neither chart measured within-ride durability, and the H2 row carried a written disposition while the timeseries table was unheld.',
+    gap:
+      'Before PR-002, H2 had no preregistered test or chart; the raw 46.95 GB timeseries table is still not held (LIM-016), but DT-119 preserves an early/late power contrast for every recorded-powered ride of at least 3,000 kJ.',
+    problem:
+      'How much lower is time-weighted mean power after 3,000 kJ than in the opening 1,000 kJ of the same ride, and does total work predict a deeper fall?',
+    aim:
+      `Estimate the median within-ride change in time-weighted mean power with a 95% athlete-cluster bootstrap interval across the ${durabilityF.coverage_eligible_rides.formatted} complete rides in DT-120, and report the preregistered secondary work association.`,
+    objectives: [
+      'Register the hypothesis, metric, inclusion thresholds, uncertainty method and falsifier as PR-002 before reading any outcome aggregate.',
+      'Filter DT-119 to rides with at least 600 s in both the early (<1,000 kJ) and late (>=3,000 kJ) buckets, power coverage of at least 95% and finite power values; write every eligible ride to DT-120 without outcome trimming.',
+      'Estimate the median change with a 10,000-resample athlete-cluster bootstrap and report the secondary Spearman association with work and work-tertile medians.',
+    ],
+    hypothesis:
+      'H2: time-weighted mean power is lower after 3,000 kJ than in the first 1,000 kJ, so median power_change_pct is below 0 and the 95% interval upper bound is below 0; a material fall is a median at or below -10%. The secondary expectation of a negative rank association with total work was registered and failed.',
+    axes:
+      'Top panel: vertical rides (count); horizontal within-ride change in time-weighted power, late against early (%), in 10-point bins with an open bin above +100%. Bottom panel: vertical median change (%); horizontal sample tertile of total work (kJ). Lines mark the median, its 95% athlete-cluster bootstrap interval and zero.',
+    derivation:
+      `From SRC-027/DS-027 the streamed summary DT-119 holds ${durabilityF.coverage_source_rows.formatted} rides >= 3,000 kJ; scripts/goldencheetah_durability.py filters to ${durabilityF.coverage_eligible_rides.formatted} complete rides from ${durabilityF.coverage_athletes.formatted} athletes in DT-120 and computes the preregistered median, athlete-cluster bootstrap interval (${durabilityF.coverage_bootstrap_resamples.formatted} resamples, seed ${durabilityF.coverage_bootstrap_seed.formatted}), work-tertile medians and Spearman association. PR-002 was first committed at 73688ad before any outcome aggregate was computed.`,
+    limits:
+      'Observational self-selected GoldenCheetah rides; no sport, terrain, temperature, body mass, threshold or W′; unequal early and late window lengths; the 1,000–3,000 kJ gap is excluded; power meters are not laboratory-calibrated; repeated rides are clustered by athlete but confounding and selection remain. Raw timeseries shards are not held under the accepted LIM-016 limit.',
+    results: [
+      `Median power_change_pct is ${durabilityF.headline.formatted}% (95% athlete-cluster bootstrap CI ${durabilityF.coverage_ci_low_power_change_pct.formatted}% to ${durabilityF.coverage_ci_high_power_change_pct.formatted}%) across ${durabilityF.coverage_eligible_rides.formatted} rides from ${durabilityF.coverage_athletes.formatted} athletes.`,
+      `${durabilityF.coverage_share_declining_pct.formatted}% of rides had lower late power and ${durabilityF.coverage_share_material_fade_pct.formatted}% fell by at least ${Math.abs(Number(durabilityF.coverage_material_fade_threshold_pct.value))}%; median early power was ${durabilityF.early_power_w_median.formatted} W against ${durabilityF.late_power_w_median.formatted} W late.`,
+      `The secondary Spearman correlation between total work and change is ${durabilityF.coverage_spearman_rho.formatted} (95% CI ${durabilityF.coverage_spearman_ci_low.formatted} to ${durabilityF.coverage_spearman_ci_high.formatted}), and tertile medians are ${durabilityF.coverage_work_tertile_1_median_change_pct.formatted}%, ${durabilityF.coverage_work_tertile_2_median_change_pct.formatted}% and ${durabilityF.coverage_work_tertile_3_median_change_pct.formatted}%: the registered expectation of greater depletion at higher work failed.`,
+    ],
+    discussion: [
+      'The main estimate is a within-ride paired contrast, so stable rider traits cancel; it still describes who rides long and how they pace, not a controlled depletion experiment.',
+      'The failed secondary association is informative: rides just above the work floor may include harder efforts with steep late drops, while much longer rides may be steadier, but DT-120 has no sport or intensity label to test that explanation.',
+      'The athlete-cluster bootstrap accounts for repeated rides by the same athlete; it does not make the self-selected GoldenCheetah sample representative of cyclists.',
+    ],
+    conclusion:
+      `Across ${durabilityF.coverage_eligible_rides.formatted} long rides, time-weighted power in the late bucket was a median ${Math.abs(Number(durabilityF.headline.value)).toFixed(1)}% below the early bucket, with the preregistered material-fade threshold cleared; total work did not predict a steeper fall, so the secondary hypothesis failed.`,
+  },
 };
 
 export interface BranchNote {
@@ -2871,9 +2911,9 @@ export const branchNotes: Record<string, BranchNote> = {
     gap: 'Kit data is fragmented: colour, maker, sponsor and contract live in different tables with different coverage.',
   },
   rider: {
-    background: 'A rider is a body and a career. The career can be counted from results; the body needs physiology data that is not held.',
-    priorArt: 'The UCI results deposit gives 51,861 riders and 3.3 million results for 2010–2020. GoldenCheetah OpenData offers power files under CC0.',
-    gap: 'No physiology dataset is held, so power–duration, durability and pacing cannot be drawn. The branch holds a career table only.',
+    background: 'A rider is a body and a career. The career can be counted from results; the body needs physiology data, of which only fragments are held.',
+    priorArt: 'The UCI results deposit gives 51,861 riders and 3.3 million results for 2010–2020. GoldenCheetah OpenData offers power and timeseries-derived summaries under CC0, and Sport DB 2.0 offers 12 cycling breathing-rate sessions under CC BY 4.0.',
+    gap: 'The held GoldenCheetah tables give descriptive power profiles (H1) and a long-ride durability contrast (H2), and Sport DB 2.0 gives breathing rate (H4). Time-trial pacing (H3) has no TT label in the source, and laboratory physiology, body mass and W′ are not held.',
   },
   'racing-events': {
     background: 'Racing produces a result for every edition: a winner, a time and a route. That makes it the densest part of the handbook.',

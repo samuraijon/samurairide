@@ -87,3 +87,4 @@ CH-085,data/derived/kit-supplier-tiers.csv,rows,,,,Two tiers; one kit supplier p
 CH-086,data/derived/uci-road-dnf.csv,rows,non_finishers,sum,"starters who did not finish, 2024-2026",,
 CH-087,data/derived/grand-tour-stage-length.csv,sum:stages,stages,sum,"grand-tour road stages, 1903-2024",,
 CH-088,data/derived/sportdb-respiratory.csv,rows,exercise_bpm,median,"median exercise breathing rate, 12 cycling sessions","Small sample: 12 cycling sessions from 12 participants in Sport DB 2.0. Descriptive only; one session per participant, no population inference.",
+CH-089,data/derived/goldencheetah-durability.csv,rows,power_change_pct,median,"median change in time-weighted power, late vs early (%)",,

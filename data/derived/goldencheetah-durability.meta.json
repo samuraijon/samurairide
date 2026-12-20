@@ -1,0 +1,70 @@
+{
+  "id": "DT-120",
+  "path": "data/derived/goldencheetah-durability.csv",
+  "recipe": "scripts/goldencheetah_durability.py",
+  "inputs": [
+    {
+      "id": "DT-119",
+      "path": "data/derived/goldencheetah-activity-work.csv",
+      "sha256": "2406ce7bb06ec4e8ef282089171750cc6f84bb0fc5c32e0d9b8158a9f36ac8e0"
+    }
+  ],
+  "output_sha256": "c4b0f0bf7aa85a5b7bddb957806719adf8438d770d41a93237ce5f43feb6680d",
+  "rows": 27585,
+  "generated": "2026-12-20",
+  "licence": "CC0 (GoldenCheetah OpenData)",
+  "preregistration": {
+    "id": "PR-002",
+    "path": "docs/analysis/PREREG.md",
+    "commit": "73688ad"
+  },
+  "rules": [
+    "PR-002 registered in docs/analysis/PREREG.md at commit 73688ad before any outcome aggregate was computed",
+    "one row per DT-119 activity with work_kj >= 3000, early_time_s >= 600, late_time_s >= 600, power_coverage_pct >= 95.0 and finite early_power_w > 0, late_power_w >= 0, power_change_pct",
+    "values copied from DT-119; no outcome-based trimming or imputation; raw timeseries remains unheld under LIM-016",
+    "median power_change_pct across rides; 95% athlete-cluster bootstrap percentile interval from 10,000 resamples of athlete_id clusters, seed 20261220",
+    "secondary: Spearman rho between work_kj and power_change_pct with the same cluster bootstrap; medians by work_kj sample tertiles (numpy linear quantile cut points)"
+  ],
+  "coverage": {
+    "source_rows": 31729,
+    "excluded_work_lt_3000": 0,
+    "excluded_early_time_lt_600": 15,
+    "excluded_late_time_lt_600": 4129,
+    "excluded_power_coverage_lt_95": 0,
+    "excluded_invalid_power_change": 0,
+    "eligible_rides": 27585,
+    "athletes": 2476,
+    "median_power_change_pct": -12.4,
+    "ci_low_power_change_pct": -13.1,
+    "ci_high_power_change_pct": -11.7,
+    "share_declining_pct": 76.31,
+    "share_no_fade_pct": 23.69,
+    "share_material_fade_pct": 55.92,
+    "material_fade_threshold_pct": -10.0,
+    "median_early_power_w": 191.0,
+    "median_late_power_w": 166.9,
+    "work_min_kj": 3001.6,
+    "work_median_kj": 3563.1,
+    "work_max_kj": 50073.6,
+    "duration_median_s": 22112.0,
+    "work_tertile_1_cut_kj": 3366.5,
+    "work_tertile_2_cut_kj": 3839.5,
+    "work_tertile_1_n": 9195,
+    "work_tertile_2_n": 9195,
+    "work_tertile_3_n": 9195,
+    "work_tertile_1_median_change_pct": -16.9,
+    "work_tertile_2_median_change_pct": -10.1,
+    "work_tertile_3_median_change_pct": -11.1,
+    "work_tertile_1_min_kj": 3001.6,
+    "work_tertile_1_max_kj": 3366.4,
+    "work_tertile_2_min_kj": 3366.5,
+    "work_tertile_2_max_kj": 3839.5,
+    "work_tertile_3_min_kj": 3839.6,
+    "work_tertile_3_max_kj": 50073.6,
+    "spearman_rho": 0.1588,
+    "spearman_ci_low": 0.1388,
+    "spearman_ci_high": 0.179,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261220
+  }
+}

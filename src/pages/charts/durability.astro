@@ -1,0 +1,371 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartFrame from '../../components/ChartFrame.astro';
+import RelatedCharts from '../../components/RelatedCharts.astro';
+import raw from '../../../data/derived/goldencheetah-durability.csv?raw';
+import res from '../../../analysis/durability/results.json';
+import { parseCsv } from '../../lib/csv';
+
+const rows = parseCsv(raw);
+const changes = rows.map((r) => Number(r.power_change_pct));
+
+const F = res.figures;
+const n = res.n;
+const EARLY_KJ = 1000;
+const LATE_KJ = 3000;
+const MIN_WINDOW_S = 600;
+const COVERAGE_PCT = 95;
+const MATERIAL_FADE_PCT = Math.abs(Number(F.coverage_material_fade_threshold_pct.value));
+const earlyLabel = EARLY_KJ.toLocaleString('en-GB');
+const lateLabel = LATE_KJ.toLocaleString('en-GB');
+const medianDrop = Math.abs(Number(F.headline.value));
+const drop = medianDrop.toFixed(1);
+const fmt = (v: number) => v.toLocaleString('en-GB');
+
+// Histogram: 10-point bins from -100% to just below +100%, plus one open bin
+// for rides above +100%. Bin counts are a drawing of DT-120, not a headline.
+const binStarts = Array.from({ length: 20 }, (_, i) => -100 + i * 10);
+const bins = new Array(21).fill(0) as number[];
+for (const v of changes) {
+  if (v >= 100) bins[20] += 1;
+  else {
+    const i = Math.max(0, Math.min(19, Math.floor((v + 100) / 10)));
+    bins[i] += 1;
+  }
+}
+const overflowCount = bins[20];
+const maxCount = Math.max(...bins);
+const yMax = Math.ceil(maxCount / 2000) * 2000;
+
+const W = 960;
+const H = 650;
+const left = 86;
+const right = 28;
+const plotW = W - left - right;
+const plotRight = W - right;
+
+// Top panel: distribution of within-ride power change.
+const top = 76;
+const base = 312;
+const slot = plotW / 21;
+const regularW = 20 * slot;
+const gap = 2;
+const yTop = (c: number) => base - (c / yMax) * (base - top);
+const xVal = (v: number) => left + ((Math.max(-100, Math.min(100, v)) + 100) / 200) * regularW;
+const xOverflow = left + 20 * slot + slot / 2;
+const topTicks = [0, 2000, 4000, 6000, 8000].filter((t) => t <= yMax);
+const xTicks = [-100, -50, 0, 50, 100];
+const medianX = xVal(Number(F.headline.value));
+const ciLowX = xVal(Number(F.coverage_ci_low_power_change_pct.value));
+const ciHighX = xVal(Number(F.coverage_ci_high_power_change_pct.value));
+
+// Bottom panel: median change by sample tertile of total work.
+const barTop = 420;
+const barBase = 552;
+const barH = barBase - barTop;
+const yBar = (v: number) => barBase - ((v + 20) / 20) * barH;
+const barTicks = [-20, -10, 0];
+const tertiles = [
+  {
+    min: F.coverage_work_tertile_1_min_kj.formatted,
+    max: F.coverage_work_tertile_1_max_kj.formatted,
+    count: F.coverage_work_tertile_1_n.formatted,
+    median: Number(F.coverage_work_tertile_1_median_change_pct.value),
+    medianLabel: F.coverage_work_tertile_1_median_change_pct.formatted,
+  },
+  {
+    min: F.coverage_work_tertile_2_min_kj.formatted,
+    max: F.coverage_work_tertile_2_max_kj.formatted,
+    count: F.coverage_work_tertile_2_n.formatted,
+    median: Number(F.coverage_work_tertile_2_median_change_pct.value),
+    medianLabel: F.coverage_work_tertile_2_median_change_pct.formatted,
+  },
+  {
+    min: F.coverage_work_tertile_3_min_kj.formatted,
+    max: F.coverage_work_tertile_3_max_kj.formatted,
+    count: F.coverage_work_tertile_3_n.formatted,
+    median: Number(F.coverage_work_tertile_3_median_change_pct.value),
+    medianLabel: F.coverage_work_tertile_3_median_change_pct.formatted,
+  },
+];
+const barSlot = plotW / 3;
+const barW = Math.min(190, barSlot * 0.52);
+const barX = (i: number) => left + barSlot * (i + 0.5);
+
+const values = [
+  {
+    label: 'Rides analysed',
+    value: `${F.coverage_eligible_rides.formatted} rides · ${F.coverage_athletes.formatted} athletes`,
+  },
+  {
+    label: 'Median change',
+    value: `${F.headline.formatted}% · 95% athlete-cluster bootstrap CI ${F.coverage_ci_low_power_change_pct.formatted}% to ${F.coverage_ci_high_power_change_pct.formatted}%`,
+  },
+  {
+    label: 'Rides that faded',
+    value: `${F.coverage_share_declining_pct.formatted}% declined · ${F.coverage_share_material_fade_pct.formatted}% fell by at least ${MATERIAL_FADE_PCT}%`,
+  },
+  {
+    label: 'Median bucket power',
+    value: `${F.early_power_w_median.formatted} W early → ${F.late_power_w_median.formatted} W late`,
+  },
+  {
+    label: 'Total work',
+    value: `${F.coverage_work_min_kj.formatted}–${F.coverage_work_max_kj.formatted} kJ · median ${F.coverage_work_median_kj.formatted} kJ`,
+  },
+  {
+    label: 'Work tertile medians',
+    value: `${F.coverage_work_tertile_1_median_change_pct.formatted}% · ${F.coverage_work_tertile_2_median_change_pct.formatted}% · ${F.coverage_work_tertile_3_median_change_pct.formatted}%`,
+  },
+  {
+    label: 'Work against change',
+    value: `Spearman rho ${F.coverage_spearman_rho.formatted} · 95% CI ${F.coverage_spearman_ci_low.formatted} to ${F.coverage_spearman_ci_high.formatted}`,
+  },
+  {
+    label: 'Median ride duration',
+    value: `${(Number(F.coverage_duration_median_s.value) / 3600).toFixed(1)} h · ${fmt(res.table.rows)} table rows`,
+  },
+];
+---
+
+<Base
+  title="How much power does a rider lose after 3,000 kJ?"
+  description={`In ${F.coverage_eligible_rides.formatted} GoldenCheetah rides of at least ${lateLabel} kJ, median time-weighted power fell ${drop}% from the first ${earlyLabel} kJ to beyond ${lateLabel} kJ (95% athlete-cluster bootstrap CI ${F.coverage_ci_low_power_change_pct.formatted}% to ${F.coverage_ci_high_power_change_pct.formatted}%).`}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Chart CH-089 · Rider</p>
+      <h1>Power falls {drop}% after {lateLabel} kJ, and most rides fade.</h1>
+      <p class="lede">
+        Across {F.coverage_eligible_rides.formatted} GoldenCheetah rides from {F.coverage_athletes.formatted}
+        {' '}athletes that reached {lateLabel} kJ of integrated work, time-weighted mean power in the
+        late bucket was a median {drop}% below the opening {earlyLabel} kJ. The 95% athlete-cluster
+        bootstrap interval runs from {F.coverage_ci_low_power_change_pct.formatted}% to
+        {' '}{F.coverage_ci_high_power_change_pct.formatted}%, and {F.coverage_share_declining_pct.formatted}%
+        of rides had lower power late than early. The hypothesis and its falsifier were registered as
+        PR-002 before the outcome was read.
+      </p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <ChartFrame
+      data-chart="CH-089"
+      data-dt="DT-120"
+      data-source-id="SRC-027"
+      data-licence="CC0 (GoldenCheetah OpenData)"
+      data-n={n}
+      kicker={`${F.coverage_eligible_rides.formatted} rides · ${F.coverage_athletes.formatted} athletes · preregistered PR-002 · median with 95% CI`}
+      title="Change in time-weighted power from the first 1,000 kJ to beyond 3,000 kJ"
+      source="GoldenCheetah OpenData, timeseries table streamed shard by shard (92 shards, not held), long-ride summary DT-119 and analysis table DT-120"
+      sourceUrl="https://huggingface.co/datasets/GoldenCheetah/opendata-test"
+      licence="CC0 (GoldenCheetah OpenData)"
+      n={n}
+      method={`Within each ride, time-weighted mean power is compared between an early bucket (samples whose work before them is below ${earlyLabel} kJ) and a late bucket (work before the sample is at least ${lateLabel} kJ); the gap between is a washout. Rides need at least ${lateLabel} kJ of work, ${MIN_WINDOW_S} s in each bucket and power coverage of at least ${COVERAGE_PCT}%. The median change is shown with a 95% athlete-cluster bootstrap percentile interval (${F.coverage_bootstrap_resamples.formatted} resamples of athlete_id clusters, seed ${F.coverage_bootstrap_seed.formatted}); the secondary Spearman association with work and tertile medians are preregistered. Registration PR-002 was first committed at 73688ad before any outcome aggregate was computed.`}
+      dataDate="2026-12-20"
+      caveat={`<b>Observational long rides, not a controlled depletion test.</b> The sample is ${F.coverage_eligible_rides.formatted} self-selected GoldenCheetah rides from ${F.coverage_athletes.formatted} athletes that already reached ${lateLabel} kJ; ${F.coverage_excluded_early_time_lt_600.formatted} rides with an early window under ${MIN_WINDOW_S} s and ${F.coverage_excluded_late_time_lt_600.formatted} with a late window under ${MIN_WINDOW_S} s were excluded before analysis, and no ride was dropped for the size or sign of its change. The early and late windows have different lengths, the 1,000–3,000 kJ gap is excluded, and power devices are not laboratory-calibrated. Sport, terrain, temperature, body mass, threshold and W′ are not held, so the chart cannot separate fatigue from pacing, fuelling, stops or route profile. Repeated rides by one athlete are kept and handled by the athlete-cluster bootstrap; the rides are not a random sample of cyclists. The secondary work association failed as registered: more total work came with a slightly less negative change, and the tertile medians are not monotone. Raw timeseries shards are not held (LIM-016 accepted: the 46.95 GB table does not fit the 32 GB workspace, and no release step depends on it).`}
+      values={values}
+    >
+      <svg
+        class="chart-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`Top: histogram of within-ride percentage change in time-weighted power across ${F.coverage_eligible_rides.formatted} rides, with median ${F.headline.formatted}% and 95% athlete-cluster bootstrap interval ${F.coverage_ci_low_power_change_pct.formatted}% to ${F.coverage_ci_high_power_change_pct.formatted}%. Bottom: median change by total work tertile, ${F.coverage_work_tertile_1_median_change_pct.formatted}%, ${F.coverage_work_tertile_2_median_change_pct.formatted}% and ${F.coverage_work_tertile_3_median_change_pct.formatted}%.`}
+      >
+        <defs>
+          <pattern id="dur-overflow" width="6" height="6" patternUnits="userSpaceOnUse">
+            <rect width="6" height="6" fill="var(--orange)" opacity="0.22" />
+            <path d="M 0 6 L 6 0" stroke="var(--orange)" stroke-width="1.4" opacity="0.7" />
+          </pattern>
+        </defs>
+
+        <text class="annotation-muted" x={left} y="24">
+          Bars: 10-percentage-point bins of within-ride power change.
+        </text>
+        <text class="annotation-muted" x={left} y="41">
+          {overflowCount} rides above +100% are in the open hatched bin (maximum {F.power_change_pct_max.formatted}%).
+        </text>
+        <g>
+          <rect x={plotRight - 246} y="15" width="10" height="10" rx="2" fill="var(--accent)" opacity="0.75" />
+          <text class="annotation-muted" x={plotRight - 230} y="24">lower power late</text>
+          <rect x={plotRight - 112} y="15" width="10" height="10" rx="2" fill="var(--orange)" opacity="0.75" />
+          <text class="annotation-muted" x={plotRight - 96} y="24">higher power late</text>
+        </g>
+
+        {topTicks.map((t) => (
+          <g>
+            <line class="grid" x1={left} x2={plotRight} y1={yTop(t)} y2={yTop(t)} />
+            <text class="annotation-muted" x={left - 10} y={yTop(t) + 4} text-anchor="end">{fmt(t)}</text>
+          </g>
+        ))}
+        <text
+          class="axis-title"
+          x="24"
+          y={(top + base) / 2}
+          text-anchor="middle"
+          transform={`rotate(-90 24 ${(top + base) / 2})`}
+        >
+          Rides
+        </text>
+
+        <rect
+          x={ciLowX}
+          y={top}
+          width={Math.max(2, ciHighX - ciLowX)}
+          height={base - top}
+          fill="var(--ink)"
+          opacity="0.10"
+        />
+        {bins.map((c, i) => {
+          const overflow = i === 20;
+          const x = overflow ? left + 20 * slot + gap / 2 : left + i * slot + gap / 2;
+          const w = slot - gap;
+          const start = overflow ? 100 : binStarts[i];
+          const end = overflow ? null : start + 10;
+          const label = overflow ? '>100%' : `${start}% to ${end}%`;
+          return (
+            <g>
+              <title>{`${label}: ${fmt(c)} rides`}</title>
+              <rect
+                x={x}
+                y={yTop(c)}
+                width={w}
+                height={base - yTop(c)}
+                rx="1.5"
+                fill={overflow ? 'url(#dur-overflow)' : i < 10 ? 'var(--accent)' : 'var(--orange)'}
+                opacity={overflow ? 1 : 0.72}
+              />
+            </g>
+          );
+        })}
+
+        <line x1={xVal(0)} x2={xVal(0)} y1={top} y2={base} stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4" />
+        <line x1={medianX} x2={medianX} y1={top} y2={base} stroke="var(--ink)" stroke-width="1.8" />
+        <text class="annotation" x={medianX + 8} y={top + 18}>
+          Median {F.headline.formatted}%
+        </text>
+        <text class="annotation-muted" x={medianX + 8} y={top + 34}>
+          95% CI {F.coverage_ci_low_power_change_pct.formatted}% to {F.coverage_ci_high_power_change_pct.formatted}%
+        </text>
+
+        <line x1={left} x2={plotRight} y1={base} y2={base} stroke="var(--ink)" stroke-width="1" />
+        {xTicks.map((t) => (
+          <text class="annotation-muted" x={xVal(t)} y={base + 18} text-anchor="middle">{t}%</text>
+        ))}
+        <text class="annotation-muted" x={xOverflow} y={base + 18} text-anchor="middle">&gt;100%</text>
+        <text class="axis-title" x={(left + plotRight) / 2} y={base + 48} text-anchor="middle">
+          Change in time-weighted power, late vs early (%)
+        </text>
+
+        <text class="annotation" x={left} y={barTop - 18}>
+          Median change by total work tertile
+        </text>
+        <text class="annotation-muted" x={plotRight} y={barTop - 18} text-anchor="end">
+          Spearman rho {F.coverage_spearman_rho.formatted} · 95% CI {F.coverage_spearman_ci_low.formatted} to {F.coverage_spearman_ci_high.formatted}
+        </text>
+        {barTicks.map((t) => (
+          <g>
+            <line class="grid" x1={left} x2={plotRight} y1={yBar(t)} y2={yBar(t)} />
+            <text class="annotation-muted" x={left - 10} y={yBar(t) + 4} text-anchor="end">{t}%</text>
+          </g>
+        ))}
+        <text
+          class="axis-title"
+          x="24"
+          y={(barTop + barBase) / 2}
+          text-anchor="middle"
+          transform={`rotate(-90 24 ${(barTop + barBase) / 2})`}
+        >
+          Median change (%)
+        </text>
+
+        {tertiles.map((t, i) => (
+          <g>
+            <title>{`Work ${t.min}–${t.max} kJ: median ${t.medianLabel}%, ${t.count} rides`}</title>
+            <rect
+              x={barX(i) - barW / 2}
+              y={yBar(t.median)}
+              width={barW}
+              height={barBase - yBar(t.median)}
+              rx="2"
+              fill="var(--accent)"
+              opacity="0.62"
+            />
+            <text class="annotation" x={barX(i)} y={yBar(t.median) - 9} text-anchor="middle">
+              {t.medianLabel}%
+            </text>
+            <text class="annotation-muted" x={barX(i)} y={barBase + 18} text-anchor="middle">
+              {t.min}–{t.max} kJ
+            </text>
+            <text class="annotation-muted" x={barX(i)} y={barBase + 34} text-anchor="middle">
+              n = {t.count}
+            </text>
+          </g>
+        ))}
+        <line x1={left} x2={plotRight} y1={barBase} y2={barBase} stroke="var(--ink)" stroke-width="1" />
+        <text class="axis-title" x={(left + plotRight) / 2} y={H - 8} text-anchor="middle">
+          Total work tertile (kJ)
+        </text>
+      </svg>
+    </ChartFrame>
+  </div>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2>Most long rides fade, but total work did not predict a deeper fall.</h2>
+      </div>
+      <div class="prose">
+        <h3>The primary result clears the preregistered threshold</h3>
+        <p>
+          The median change is {F.headline.formatted}% (95% athlete-cluster bootstrap interval
+          {' '}{F.coverage_ci_low_power_change_pct.formatted}% to {F.coverage_ci_high_power_change_pct.formatted}%),
+          with {F.coverage_share_declining_pct.formatted}% of the {F.coverage_eligible_rides.formatted}
+          {' '}rides lower in the late bucket and {F.coverage_share_material_fade_pct.formatted}% at or below
+          {' '}{F.coverage_material_fade_threshold_pct.formatted}%. Under PR-002 that is a material fall,
+          because the whole interval sits below {F.coverage_material_fade_threshold_pct.formatted}%. Median
+          early power was {F.early_power_w_median.formatted} W and median late power
+          {' '}{F.late_power_w_median.formatted} W; these are separate column medians, not a paired rider
+          average. Rides span {F.coverage_work_min_kj.formatted}–{F.coverage_work_max_kj.formatted} kJ
+          {' '}(median {F.coverage_work_median_kj.formatted} kJ).
+        </p>
+        <h3>The secondary work association failed as registered</h3>
+        <p>
+          PR-002 expected longer or harder rides to fade more, which would give a negative rank
+          correlation. The observed Spearman rho is {F.coverage_spearman_rho.formatted}
+          {' '}(95% interval {F.coverage_spearman_ci_low.formatted} to {F.coverage_spearman_ci_high.formatted}),
+          positive and away from zero. The tertile medians are not monotone either:
+          {' '}{F.coverage_work_tertile_1_median_change_pct.formatted}% in the lowest third,
+          {' '}{F.coverage_work_tertile_2_median_change_pct.formatted}% in the middle and
+          {' '}{F.coverage_work_tertile_3_median_change_pct.formatted}% in the highest. Rides just above
+          {' '}{lateLabel} kJ may include harder efforts with a steep late drop, while much longer rides may
+          be steadier; the table has no sport, terrain or intensity label to test that explanation, so it
+          stays a named failure, not a story.
+        </p>
+        <h3>What this cannot say</h3>
+        <p>
+          DT-119 holds {F.coverage_source_rows.formatted} rides; the filter removed
+          {' '}{F.coverage_excluded_early_time_lt_600.formatted} with an early window under
+          {' '}{MIN_WINDOW_S} s, {F.coverage_excluded_late_time_lt_600.formatted} with a late window under
+          {' '}{MIN_WINDOW_S} s and left {F.n.formatted} complete rides for {F.coverage_athletes.formatted}
+          {' '}athletes. The early and late windows are not equal in length, the {earlyLabel}–{lateLabel} kJ
+          gap is omitted, and power-device calibration, body mass, threshold, W′, weather and terrain are not
+          held. Repeated rides by one athlete stay in the table; the cluster bootstrap covers that
+          dependence but cannot remove confounding from who chooses to ride long and how they pace.
+          Raw GoldenCheetah timeseries shards are not held (LIM-016 accepted: the 46.95 GB table does not
+          fit the 32 GB workspace, and no release step depends on it).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="next">
+      <span class="label">Next chart</span>
+      <a href="/charts/rider-power/">How much power can a rider hold? →</a>
+    </div>
+  </div>
+
+  <RelatedCharts id="CH-089" />
+</Base>

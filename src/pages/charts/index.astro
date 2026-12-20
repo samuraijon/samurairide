@@ -7,8 +7,11 @@ import { parseCsv } from '../../lib/csv';
 import ChartThumb from '../../components/ChartThumb.astro';
 import chartsRaw from '../../../data/charts.csv?raw';
 import h4Results from '../../../analysis/respiratory-rate/results.json';
+import durabilityResults from '../../../analysis/durability/results.json';
 
 const h4F = h4Results.figures;
+const durabilityF = durabilityResults.figures;
+const durabilityDrop = Math.abs(Number(durabilityF.headline.value)).toFixed(1);
 const chartCount = parseCsv(chartsRaw).length;
 const catalogue = fs.readFileSync('docs/analysis/catalogue-status.md', 'utf8');
 const headingCount = (re: RegExp, label: string) => {
@@ -41,6 +44,23 @@ const nStudies = nCharted + nExecutable + nDisposition;
   <section class="section">
     <div class="wrap">
       <div class="card-grid">
+        <a class="card" href="/charts/durability/">
+          <ChartThumb slug="durability" />
+          <span class="num">CH-089</span>
+          <h3>Power falls {durabilityDrop}% after 3,000 kJ, and most rides fade</h3>
+          <p>
+            Across {durabilityF.coverage_eligible_rides.formatted} GoldenCheetah rides from
+            {' '}{durabilityF.coverage_athletes.formatted} athletes, median time-weighted power fell
+            {' '}{durabilityF.headline.formatted}% from the first 1,000 kJ to beyond 3,000 kJ.
+            {' '}{durabilityF.coverage_share_declining_pct.formatted}% of rides faded; the secondary work
+            association failed as preregistered.
+          </p>
+          <div class="card-foot">
+            <span class="big">{durabilityF.headline.formatted}%<small> · median change in time-weighted power</small></span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
         <a class="card" href="/charts/respiratory-rate/">
           <ChartThumb slug="respiratory-rate" />
           <span class="num">CH-088</span>
@@ -1292,11 +1312,11 @@ const nStudies = nCharted + nExecutable + nDisposition;
           <span class="num">No chart</span>
           <h3>Time-trial pacing</h3>
           <p>
-            Needs second-by-second power for identified time trials. The held GoldenCheetah tables
-            are per-activity metrics and one original JSON per athlete; the per-second samples sit
-            in the timeseries table, which is not held (LIM-016): it is an accepted out-of-scope
-            limit for release 1 because the 46.95 GB download does not fit the 32 GB workspace,
-            and no release step depends on it.
+            Needs second-by-second power for identified time trials. The timeseries table has power
+            and distance, but no field in <code>activities</code>, <code>raw_json</code> or
+            {' '}<code>timeseries</code> marks a time trial, and the raw shards are not held (LIM-016):
+            it is an accepted out-of-scope limit for release 1 because the 46.95 GB table does not fit
+            the 32 GB workspace, and no release step depends on it.
           </p>
         </div>
       </div>

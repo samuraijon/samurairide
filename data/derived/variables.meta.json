@@ -205,6 +205,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/goldencheetah-durability.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/gradient-speed.csv"
   },
   {
@@ -600,8 +604,8 @@
    "path": "data/derived/women-share.csv"
   }
  ],
- "output_sha256": "e096369da708aebb7bb0c6c7438efb3836957534b82571e56f54e9a49ce156a6",
- "rows": 1367,
+ "output_sha256": "14e6a4d42a9e82106906936c82073a387559b8bfcb8d5bde95120e48768f6985",
+ "rows": 1380,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",
  "rules": [
