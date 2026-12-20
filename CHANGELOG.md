@@ -1,3 +1,11 @@
+## rev 105 — 2026-12-20
+
+**GoldenCheetah timeseries storage decision: one repository, no multi-repo split; all 92 shards streamed one at a time into `DT-119`.**
+
+More GitHub repositories do not add storage for the 46.95 GB GoldenCheetah timeseries table. Git blocks files over 100 MiB, GitHub Free Git LFS has 10 GiB of account-wide storage (not per repository) and the workspace has only 20 GB free. `docs/data/goldencheetah-timeseries-plan.md` records that decision and the work plan. `scripts/goldencheetah_timeseries.py` downloads one shard at a time into gitignored `tmp/`, verifies its size and SHA-256 against `DT-095`, streams it row group by row group, deletes the raw shard and keeps a compact summary. All 92 shards passed verification: 13,295,542,039 samples across 2,512,109 activities. `DT-119` (`data/derived/goldencheetah-activity-work.csv`, 31,729 rows, 4.0 MB, sha256 `2406ce7bb06ec4e8ef282089171750cc6f84bb0fc5c32e0d9b8158a9f36ac8e0`) holds every activity with integrated work >= 3,000 kJ: early (<1,000 kJ) and late (>=3,000 kJ) time-weighted mean power, `power_change_pct`, duration and distance. 27,585 rides have early and late windows of at least 600 s, power coverage >= 95% and a change value; 2,600 athletes contribute. `DT-119` is registered; PLAN rev 62, CR-059, STATUS, variables/descriptives and the plan doc record the pass. H2 durability is now testable from a committed table but is not charted; H3 20 km TT pacing still lacks a TT label in the source, and LIM-016 stays the accepted limit for the raw table (not held).
+
+Changelog checks: `goldencheetah_timeseries.py --merge-only` exits 0; DT-119 31,729 rows and sha256 match meta; 92 shards verified against DT-095 and deleted; variables/descriptives regenerated (149 tables, 1,367 variables); figures/branch-table check passes; qms-check PASS 0 warnings; build passes (9,954 pages).
+
 ## rev 104 — 2026-12-20
 
 **PLAN §25 UCI name join completed (`DT-117`, `DT-118`); structured Wikipedia roster/winner extraction recorded out of release-1 scope.**

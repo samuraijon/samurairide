@@ -197,6 +197,10 @@
   },
   {
    "id": "DT-derived",
+   "path": "data/derived/goldencheetah-activity-work.csv"
+  },
+  {
+   "id": "DT-derived",
    "path": "data/derived/goldencheetah-deposit.csv"
   },
   {
@@ -596,8 +600,8 @@
    "path": "data/derived/women-share.csv"
   }
  ],
- "output_sha256": "b669231201d46f6ee332fd9d0e48a7bd6e9476a05947303390731d77658f2104",
- "rows": 1354,
+ "output_sha256": "e096369da708aebb7bb0c6c7438efb3836957534b82571e56f54e9a49ce156a6",
+ "rows": 1367,
  "generated": "2026-12-11",
  "licence": "Mixed; the licence column repeats each table's own licence",
  "rules": [

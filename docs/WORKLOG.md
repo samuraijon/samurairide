@@ -1,5 +1,32 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-20 — GoldenCheetah timeseries storage decision and DT-119 stream
+
+- **What was asked.** The owner asked whether the 46.95 GB GoldenCheetah timeseries
+  table needs multiple GitHub repositories to store and work on the dataset.
+- **Decision.** No repository split. Git refuses a single file over 100 MiB and GitHub
+  Free Git LFS includes 10 GiB of storage per account, not per repository; the workspace
+  has 20 GB free, which repository count cannot change. The single-repository route is
+  recorded in `docs/data/goldencheetah-timeseries-plan.md` (CR-059).
+- **Streaming recipe.** `scripts/goldencheetah_timeseries.py` fetched each of the 92 shards
+  into gitignored `tmp/`, checked its size and SHA-256 against `DT-095`, streamed it in
+  parquet row groups and deleted the raw shard. All 92 hashes matched. The run covered
+  13,295,542,039 samples and 2,512,109 activities.
+- **Derived table.** `DT-119` (`data/derived/goldencheetah-activity-work.csv`, 31,729 rows,
+  4.0 MB) holds every activity with integrated work >= 3,000 kJ: early (<1,000 kJ) and late
+  (>=3,000 kJ) time-weighted mean power, `power_change_pct`, duration, distance and power
+  coverage. 27,585 rides have early and late windows of at least 600 s, power coverage
+  >= 95% and a change value; 2,600 athletes contribute. Raw shards are not held; the
+  table is CC0 and has meta hash `2406ce7bb06e...`.
+- **State.** `DT-119` is registered; PLAN rev 62, CR-059, STATUS, variables/descriptives
+  (149 tables, 1,367 variables) and the plan doc are updated. H2 durability can now be
+  tested from a committed table but is not charted; H3 20 km TT pacing still lacks a TT
+  label in `activities`, `raw_json` or `timeseries`; LIM-016 remains the accepted limit
+  for the raw table.
+- **Checks.** `goldencheetah_timeseries.py --merge-only` exits 0; DT-119 meta hash and
+  row count match; `project_figures.py --check` passes; `qms-check` PASS 0 warnings;
+  build passes (9,954 pages).
+
 ## Done 2026-12-20 — UCI name join (DT-117, DT-118) and roster/winner scope decision
 
 - **What was open.** PLAN §25 still called the join of UCI race names to `corpus.csv`

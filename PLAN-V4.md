@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 61 · owner: Quality Owner · effective 2026-12-20 · approver: Quality Owner
+> **QMS-DOC-001** · rev 62 · owner: Quality Owner · effective 2026-12-20 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -32,6 +32,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 62 | 2026-12-20 | Record the GoldenCheetah timeseries storage decision (one repository; no multi-repo split) and add `scripts/goldencheetah_timeseries.py`, which verifies and streams all 92 shards one at a time and builds `DT-119` (31,729 rides >= 3,000 kJ from 2,512,109 activities; 27,585 complete early/late windows); plan in `docs/data/goldencheetah-timeseries-plan.md` | The owner asked whether multiple GitHub repositories would hold the 46.95 GB table and asked to start dataset work; repository count adds no local disk or LFS quota, so the work runs shard-by-shard in one repository | CR-059, DT-119 |
 | 61 | 2026-12-20 | Complete the §25 UCI name join: add `DT-117` race-name crosswalk (11,983 UCI race units; API 823/2,234 and deposit 3,399/9,749 matched, 1,092 same-season) and `DT-118` team-name matches (1,995 distinct strings; API 45/524 strings and 293,373 rows, deposit 10/1,471 strings and 86,856 rows; ambiguous/unmatched left blank); record structured Wikipedia roster/winner extraction as out of release-1 scope; CR-058 | Every remaining non-owner engineering item in the plan is now complete; the last open join task in §25 was the UCI name join, and the Wikipedia roster/winner discovery signals needed an explicit scope decision | CR-058 |
 | 60 | 2026-12-20 | Multilingual private Wikipedia kit and team-page corpus: crawl 5,517 articles across 12 wikis, store 2,841 manifest rows / 1,936 distinct images privately (2,722 photograph rows; 220 season, 2,983 team and 803 kit-parameter rows); add `DT-116` team-page inventory (5,213 pages, local names, 3,192 roster sections and 4,012 results sections) and `SRC-057`; refresh `SRC-055`/`SRC-056`/`DS-032`/`DT-113`/`DT-114`/`DT-115`; CR-057 | The owner asked to check other languages for more photos, team names, rosters, winners and races, allowed non-CC photos kept in gitignore for analysis, and asked to finish the plan | CR-057 |
 | 59 | 2026-12-20 | Consume the full Commons kit candidate pool: page every search to the end of its continuation chain (no 600-hit ceiling), collect 6,966 unique candidates (5,277 beyond the previous 1,689-title pool) and keep all 6,366 unseen free candidates; final 6,966 images, 55,666 palette rows, 6,966 kept decisions, 0 skipped, 0 refused; accept free GFDL/OGL/Free Art Licence classes; repair/collect path auto-refreshes register, meta, docs, branch counts and PLAN figures; CR-056 | The owner asked to finish the plan, prove discovery past the old ceiling and leave no unseen free candidates | CR-056 |
@@ -673,7 +674,7 @@ The request was for stage winners, placements, and ride-level data (heart rate, 
 | `tw-cycling-data` | 210,691 rows, 2009–2026, 20 columns, de-identified | CC BY 4.0 | ✅ held — `SRC-050`, `DS-026` (release dataset-v2026.11.06, sha256 verified) |
 | `cyclingdata` 0.2.0 | 11,125 stages, 1903–2024, 18 columns, 11 races; stage characteristics only, no rider results | MIT; published stage facts | ✅ held — `SRC-053`, `DS-030`, `DT-108` (copy at `will-ball/cyclingdata`, sha256 verified) |
 | UCI Competition API — road 2024–2026 | 2,419 competitions, 26,805 events, 1,367,575 result rows (1,277,471 ranked), 35,382 riders; rank, mark, riderRef, name, team, age, nationality, result, points | official-facts | ✅ held — `SRC-054`, `DS-031`, `DT-109` (per-event API, 0 errors) |
-| GoldenCheetah OpenData | 6,613 athletes, 2.6 M activities, power/HR/cadence — **no GPS** | CC0 | manifest, README, athletes, activities, raw_json and timeseries_exceptions held (`DS-022`, `DS-027`, `DT-095`); 46.95 GB timeseries table not downloaded, accepted limit for release 1 (LIM-016) |
+| GoldenCheetah OpenData | 6,613 athletes, 2.6 M activities, power/HR/cadence — **no GPS** | CC0 | manifest, README, athletes, activities, raw_json and timeseries_exceptions held (`DS-022`, `DS-027`, `DT-095`); 46.95 GB timeseries table not held, accepted limit for release 1 (LIM-016); streamed summary `DT-119` holds 31,729 rides >= 3,000 kJ from 2,512,109 activities (raw shards deleted after hashing) |
 | MMASH | 22 subjects, daily HRV, sleep, mood | ODC ODbL 1.0 | ✅ held — `SRC-051`, `DS-028` (24.6 MB, sha256 verified); small n |
 | Sport DB 2.0 | 168 cardiorespiratory datasets, 130 subjects, 11 sports (12 cycling) | CC BY 4.0 | ✅ held — `SRC-052`, `DS-029` (177.8 MB, sha256 verified); ingested to `DT-112` (age 18–60 and binary sex code included) and charted as `CH-088` |
 | Wikipedia / Wikidata | winners and GC back to 1903; editions, dates, countries | CC0 / CC BY-SA | ✅ in use |

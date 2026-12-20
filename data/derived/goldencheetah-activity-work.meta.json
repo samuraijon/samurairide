@@ -1,0 +1,42 @@
+{
+ "id": "DT-119",
+ "path": "data/derived/goldencheetah-activity-work.csv",
+ "recipe": "scripts/goldencheetah_timeseries.py",
+ "inputs": [
+  {
+   "id": "DT-095",
+   "path": "data/derived/goldencheetah-deposit.csv",
+   "url": "https://huggingface.co/api/datasets/GoldenCheetah/opendata-test/tree/main?recursive=true"
+  },
+  {
+   "id": "DS-027",
+   "path": "data/timeseries/part-*.parquet (streamed shard by shard; not held)",
+   "url": "https://huggingface.co/datasets/GoldenCheetah/opendata-test/tree/main/data/timeseries"
+  }
+ ],
+ "output_sha256": "2406ce7bb06ec4e8ef282089171750cc6f84bb0fc5c32e0d9b8158a9f36ac8e0",
+ "rows": 31729,
+ "generated": "2026-12-20",
+ "licence": "CC0 (GoldenCheetah OpenData)",
+ "rules": [
+  "one row per activity with recorded power and integrated work >= 3,000 kJ",
+  "each of the 92 shards is verified by size and SHA-256 against DT-095 before use, streamed in row groups and deleted; the raw table is never held",
+  "dt is the time_s difference from the previous sample of the same activity, clamped to 0-5 s; the first sample has no interval",
+  "work_kj = sum(power_w * dt) / 1000; missing power contributes no work",
+  "early bucket = samples with work before the sample < 1,000 kJ",
+  "late bucket = samples with work before the sample >= 3,000 kJ",
+  "early_power_w and late_power_w are time-weighted mean power in each bucket; power_change_pct = (late - early) / early * 100",
+  "duration_s and distance_m are the observed span and maximum cumulative distance; rows are not imputed",
+  "raw timeseries remains unheld under LIM-016; this table does not change release-1 charts"
+ ],
+ "coverage": {
+  "shards": 92,
+  "timeseries_rows": 13295542039,
+  "activities_with_samples": 2512109,
+  "work_ge_3000kj": 31729,
+  "work_ge_3000kj_late_ge_600s": 27598,
+  "work_ge_3000kj_power_cov_ge_95": 31729,
+  "work_ge_3000kj_complete": 27585,
+  "athletes": 2600
+ }
+}
