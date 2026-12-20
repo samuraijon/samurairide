@@ -52,5 +52,72 @@ standard a new registration is held to.
 
 ## What is registered now
 
-Nothing new. This file records the protocol and the one precedent. The next analysis — including any
-use of the newly ingested LeTourDataSet — fills an entry here first, then writes its recipe.
+**PR-002 (H2 durability)** is registered below, before any outcome aggregate was computed from
+`DT-119`. The Soup (`CH-071`) remains the retrospective precedent described above. The next analysis —
+including any use of the newly ingested LeTourDataSet — fills an entry here first, then writes its
+recipe.
+
+### PR-002 — H2 durability after 3,000 kJ
+
+- **Question:** In long rides that reach 3,000 kJ of integrated work, how much lower is time-weighted
+  mean power after 3,000 kJ than in the opening 1,000 kJ?
+- **Unit:** one ride (one activity) for the paired early-versus-late contrast; `athlete_id` is the
+  resampling cluster because athletes contribute more than one ride.
+- **Data:** GoldenCheetah OpenData `SRC-027` (`DS-027`), 92 timeseries shards streamed one at a time
+  and deleted under `LIM-016`; derived table `DT-119`
+  (`data/derived/goldencheetah-activity-work.csv`, sha256
+  `2406ce7bb06ec4e8ef282089171750cc6f84bb0fc5c32e0d9b8158a9f36ac8e0`), which holds every activity
+  with recorded power and integrated work of at least 3,000 kJ. No raw shard is held, re-downloaded
+  or committed by this test.
+- **n rule:** include every `DT-119` row that satisfies all of these thresholds before any outcome
+  value is inspected: integrated `work_kj >= 3000` (already the `DT-119` inclusion threshold),
+  `early_time_s >= 600` and `late_time_s >= 600` (both buckets have at least 10 minutes of observed
+  time), `power_coverage_pct >= 95.0` (at least 95% of samples carry finite power), and non-empty
+  finite `early_power_w > 0`, `late_power_w >= 0` and `power_change_pct`. Expected n is all
+  `work_ge_3000kj_complete` rows recorded in the `DT-119` metadata (27,585 of 31,729 rides, from up to
+  2,600 athletes). No row is dropped for the size or sign of `power_change_pct`.
+- **Outcome:** `power_change_pct`, the within-ride percentage change in time-weighted mean power:
+  `100 * (late_power_w - early_power_w) / early_power_w` (negative means late-ride power is lower).
+  The early bucket is every sample whose cumulative work before that sample is below 1,000 kJ; the late
+  bucket is every sample whose cumulative work before that sample is at least 3,000 kJ; the 1,000–3,000
+  kJ gap is excluded as a washout. Bucket power is `sum(power_w * dt) / sum(dt)` over samples with
+  finite time and power, where `dt` is the time since the previous sample clamped to 0–5 s; missing
+  power contributes no work. `work_kj = sum(power_w * dt) / 1000`; `power_coverage_pct` is its
+  percentage of all samples.
+- **Predictors:** primary predictor is the within-ride accumulated-work contrast (late bucket at
+  >=3,000 kJ against early bucket at <1,000 kJ), paired inside each activity; mechanism: glycogen
+  depletion, neuromuscular fatigue and pacing drift reduce sustainable power as work accumulates.
+  Secondary predictor is `work_kj` (total integrated work), mechanism: longer or harder rides should
+  show greater depletion; tested only as a descriptive rank association.
+- **Banned:** `early_power_w`, `late_power_w` and `power_change_pct` are definitional terms of the
+  outcome; `power_coverage_pct`, `n_samples`, `n_power`, `early_time_s` and `late_time_s` are
+  selection or measurement-quality fields; `distance_m` and `duration_s` are not used as predictors
+  because they are consequences of work and duration, not independent mechanisms. No predictor
+  marked banned in `data/variables.csv` is used.
+- **Model:** no regression and no imputation. Primary estimate: median `power_change_pct` across
+  eligible rides (a paired within-ride contrast). Secondary estimates: Spearman rank correlation
+  between `work_kj` and `power_change_pct`, and medians of `power_change_pct` by sample tertiles of
+  `work_kj` (tertile cut points computed from eligible rides and reported). Repeated rides per
+  athlete are retained; clustering is handled in the uncertainty, not by collapsing to one row per
+  athlete.
+- **Uncertainty:** 95% athlete-cluster bootstrap percentile interval with 10,000 resamples of
+  `athlete_id` clusters (all rides of a resampled athlete move together), fixed seed `20261220`, for
+  the median `power_change_pct` and for the secondary Spearman correlation. No normal-theory
+  approximation. The chart prints the median, its interval, the share of rides that decline, and the
+  secondary work association.
+- **Falsifier:** the directional hypothesis is falsified if median `power_change_pct >= 0`, or if the
+  95% interval upper bound is `>= 0` (the decline is not distinguishable from zero). A **material**
+  fade is pre-defined as a median at or below `-10%`; if the interval upper bound is below 0 but the
+  lower bound is above `-10%`, the result is a measurable decline smaller than the material
+  threshold. The secondary association is falsified if the 95% interval for Spearman rho includes 0
+  or lies above 0.
+- **Decision rule:** with at least 1,000 eligible rides and 100 athletes, if the 95% interval upper
+  bound is below 0, publish the chart and title the fade, adding "more than 10%" only when the lower
+  bound is at or below -10%; if the median is at or above 0 or the interval reaches 0, still publish
+  the chart with the failed falsifier in its title (no measurable fade). Below 1,000 rides or 100
+  athletes, publish descriptively only and make no population claim. Report the secondary work
+  association beside the primary result regardless of its sign, and do not add further subgroup
+  tests.
+- **Registered:** 2026-12-20, author role Methods Reviewer. The commit that first adds this PR-002
+  entry to `docs/analysis/PREREG.md` is the proof of order; its hash is recorded here by the next
+  commit before any outcome aggregate is read.
