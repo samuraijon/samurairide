@@ -1,8 +1,9 @@
 # DNF hazard — B4
 
-> `DT-110` / `CH-086`, built 2026-12-18. B4 carried a written disposition from rev 66 because
-> the 2010–2020 UCI deposit has no DNF flag. The UCI Competition API (seasons 2024–2026, `SRC-054`,
-> `DS-031`) publishes an explicit mark beside each rider, so the share can now be counted directly.
+> `DT-110` / `CH-086`, built 2026-12-18. B4 carried a written disposition from the rev 66 release
+> (`CHANGELOG.md`, 2026-12-11; PLAN rev 30.1) because the 2010–2020 UCI deposit has no DNF flag.
+> The UCI Competition API (seasons 2024–2026, `SRC-054`, `DS-031`) publishes an explicit mark beside
+> each rider, so the share can now be counted directly.
 
 ## Method
 

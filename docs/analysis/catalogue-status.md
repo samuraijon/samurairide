@@ -123,9 +123,9 @@ requires every unbuilt row to name what was tried, so the next pass can see the 
 A catalogue that says "43 studies" without saying which are blocked reads as backlog. A catalogue
 that says which are blocked, and by what, is a work list. Every "none" above is an invitation; every
 other row names the exact thing that would unblock it, so a future pass can start there instead of
-re-deriving the question. Since rev 66 there is no "blocked" state at all: a row is either a chart,
-an executable study waiting on work, or a written refusal, and a refusal has to survive a reader
-checking its sources.
+re-deriving the question. Since the rev 66 release (`CHANGELOG.md`, 2026-12-11; PLAN rev 30.1) there
+is no "blocked" state at all: a row is either a chart, an executable study waiting on work, or a
+written refusal, and a refusal has to survive a reader checking its sources.
 
 <!-- CHART-REGISTER:BEGIN -->
 ## Chart register — all 90 published charts (90)
