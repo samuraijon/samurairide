@@ -1,8 +1,8 @@
 # STATUS — Samurai Ride rewrite
 
 **Brief:** v23 (11 Dec 2026). **Audit:** AUD-005 (11 Dec 2026), logged in `qms/records/`.
-**Last updated:** 20 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
-**Plan status:** final — content, data and chart engineering complete (2026-12-20). PLAN §31 is the single closure record; this file does not keep a second open-row table. No executable content, data or chart engineering item remains. The 18 stated limits are in `qms/records/limitations.csv`. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, UCI road results 2024–2026 are held and charted, cyclingdata is held as published stage facts, placements are held 2010–2026 (GR-007), and pre-2010 placements are out of scope for release 1 (LIM-017; recorded owner decision 2026-12-08, GR-015). The §25 UCI name join is complete as `DT-117` (race crosswalk) and `DT-118` (team matches); structured Wikipedia roster/winner extraction is out of release-1 scope (CR-058). Post-closure GoldenCheetah work streams the 92 verified timeseries shards one at a time and holds `DT-119` (31,729 rides >= 3,000 kJ from 2,512,109 activities), `DT-120` (27,585 complete rides; PR-002 registered at `73688ad`, charted as `CH-089`) and `DT-121` (18 title-labelled 18–22 km time-trial rides from 7 athletes over 8 of the 92 shards; PR-003 registered at `3bdda55`, charted as `CH-090`; the above-threshold claim failed); no raw shard is held and no repository split is used (CR-059, CR-060, CR-061). The full 46.95 GB GoldenCheetah timeseries table (92 files) is an accepted limit for release 1 (LIM-016): it is out of scope because it does not fit the 32 GB workspace (22 GB free on 2026-12-18), release charts use the GoldenCheetah files already held, and no release step depends on the remaining 92 files. 90 charts; 16-measure table and 90-chart branch table match the files; 42 studies = 29 executed + 0 executable + 13 written dispositions; 9,956 pages build; `qms-check` PASS, 0 warnings.
+**Last updated:** 26 December 2026. **HEAD at last update:** run `git rev-parse --short HEAD`; never quote a commit without reading it first.
+**Plan status:** final — content, data and chart engineering complete (2026-12-26). PLAN §31 is the single closure record; this file does not keep a second open-row table. No executable content, data or chart engineering item remains. The 18 stated limits are in `qms/records/limitations.csv`. The site is published to GitHub Pages by CI at `https://samuraijon.github.io/samurairide/`; ads stay off (LIM-008). Data acquisition is closed: the candidate queue is resolved, the GoldenCheetah activities, raw_json and timeseries_exceptions tables are held, UCI road results 2024–2026 are held and charted, cyclingdata is held as published stage facts, placements are held 2010–2026 (GR-007), and pre-2010 placements are out of scope for release 1 (LIM-017; recorded owner decision 2026-12-08, GR-015). The §25 UCI name join is complete as `DT-117` (race crosswalk) and `DT-118` (team matches); structured Wikipedia roster/winner extraction is out of release-1 scope (CR-058). Post-closure GoldenCheetah work streams the 92 verified timeseries shards one at a time and holds `DT-119` (31,729 rides >= 3,000 kJ from 2,512,109 activities), `DT-120` (27,585 complete rides; PR-002 registered at `73688ad`, charted as `CH-089`) and `DT-121` (18 title-labelled 18–22 km time-trial rides from 7 athletes over 8 of the 92 shards; PR-003 registered at `3bdda55`, charted as `CH-090`; the above-threshold claim failed); no raw shard is held and no repository split is used (CR-059, CR-060, CR-061). The full 46.95 GB GoldenCheetah timeseries table (92 files) is an accepted limit for release 1 (LIM-016): it is out of scope because it does not fit the 32 GB workspace (22 GB free on 2026-12-18), release charts use the GoldenCheetah files already held, and no release step depends on the remaining 92 files. 90 charts; 16-measure table and 90-chart branch table match the files; 42 studies = 29 executed + 0 executable + 13 written dispositions; 9,956 pages build; `qms-check` PASS, 0 warnings.
 
 **Release gate status:** PG-002 is blocked, not signed: PR-005 requires an audit sample covering all 90 release-1 charts (AUD-010 covers 74; CH-075 to CH-090 were added later), a release manifest (site version, data version, script versions), and a signature by a permitted signer who did not author the content; LIM-011 human checks must also pass.
 
@@ -22,9 +22,9 @@
 | QMS and gate updated first | done | `scripts/qms-check.mjs` rules 19–30 |
 | Cleanup (§9.2) | done | 26 root PNGs and 4 `tmp_charts_*.png` removed; `/*.png` ignored |
 | Broken links | done | 2 fixed; rule 19 scans 96 links and passes |
-| `editorial_data` complete | done | 89 of 89; rule 20 makes it mandatory |
+| `editorial_data` complete | done | 90 of 90; rule 20 makes it mandatory |
 | British English | done | rule 21 scans page prose; 0 findings |
-| `make build` / gate pass | done | build 9,955 pages; `node scripts/qms-check.mjs` exits 0 with 0 warnings |
+| `make build` / gate pass | done | build 9,956 pages; `node scripts/qms-check.mjs` exits 0 with 0 warnings |
 | `STATUS.md` | done | this file |
 | AUD-008 brief-vs-measure check | done | `qms/records/audits/AUD-008.md`: the 300–600 guide covers the story layer; 1,074 whole-page vs 371 story at `51f1128`; seven pages fixed; no rule touched |
 | AUD-007 re-audit after the prose trim | done | `qms/records/audits/AUD-007.md`: 74 of 74 chart pages inside 300–600 words, median 371, range 306–582; 0 findings |
@@ -37,10 +37,10 @@
 
 | Item | State | Evidence |
 |---|---|---|
-| Every chart traced to a table | done | `analysis/<slug>/results.json`, 89 of 89 |
+| Every chart traced to a table | done | `analysis/<slug>/results.json`, 90 of 90 |
 | Table hash recorded and checked | done | `table.sha256` plus the recipe's `output_sha256`; rule 24 recomputes both |
-| `n` recomputed from data | 75 of 89 | `n_basis` = `sum:<column>`, `rows`, `coverage:<key>` or `count:<col>=<value>` |
-| `n` published as an aggregate | 14 of 89 | `n_basis: aggregate` with a written `n_note`; no silent pass |
+| `n` recomputed from data | 76 of 90 | `n_basis` = `sum:<column>`, `rows`, `coverage:<key>` or `count:<col>=<value>` |
+| `n` published as an aggregate | 14 of 90 | `n_basis: aggregate` with a written `n_note`; no silent pass |
 | Headline statistic recomputed | done | money-like coverage totals, otherwise the charted-unit count; all column sums, mins, maxes and medians stay in `statistics` |
 | Page shows the computed figure | done | `ChartFrame` reads `results.json`; rule 24 fails when the built page does not show the value, the hash prefix and the small-sample note |
 | Small-sample disclosure | 32 of 32 | each sub-100 chart carries a written `small_n_note`; the page prints it under the caption |
@@ -99,7 +99,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Item | State | Evidence |
 |---|---|---|
 | Table-level descriptives | done | `data/descriptives.csv`: 150 tables, 482,255 rows, variables, year range, empty-cell share and join keys; rebuilt from DT-091 |
-| About the data page | done | `/about-the-data/`: reads `data/register.csv` and `data/descriptives.csv` at build time; 9,955 pages build; gate PASS |
+| About the data page | done | `/about-the-data/`: reads `data/register.csv` and `data/descriptives.csv` at build time; 9,956 pages build; gate PASS |
 
 ## Phase 4 — analysis
 
@@ -115,8 +115,8 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Item | State |
 |---|---|
 | Section 8.1 page template | done for `/charts/profile-taxonomy/`: question title, answer line, density chart, 400-word story, beginner box, nerd box, limits, related charts; 105 KB |
-| `/charts/` thumbnails | done | one range thumbnail per card, drawn from `analysis/<slug>/results.json`; 89 of 89 |
-| Other chart pages to the §8.1 template | done | 89 of 89 carry the order question → answer → chart → story → limits → related; `ChartFrame` limits block and `RelatedCharts` |
+| `/charts/` thumbnails | done | one range thumbnail per card, drawn from `analysis/<slug>/results.json`; 90 of 90 |
+| Other chart pages to the §8.1 template | done | 90 of 90 carry the order question → answer → chart → story → limits → related; `ChartFrame` limits block and `RelatedCharts` |
 | Thin race pages: enrich or `noindex` | done | race template and edition template gained record and limits sections; lowest page 312 words, edition 398 (AUD-010) |
 
 ## Finish pass — 2026-12-18
@@ -129,10 +129,10 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Durability chart | done | `CH-089`, `/charts/durability/`, `DT-120` from `DT-119` (`SRC-027`); PR-002 at `73688ad`; 27,585 complete rides from 2,476 athletes; median change -12.4% (95% athlete-cluster bootstrap CI -13.1% to -11.7%), 76.31% of rides declined; secondary work association +0.1588 (CI 0.1388 to 0.1790), failed as registered |
 | H4 provenance correction | done | `DT-112` carries age 18–60 and binary sex code from `Dem.txt` (10 coded 0, 2 coded 1); phase medians stored to 2 dp with rise/ratio from unrounded medians; median rise 18.27, ratio 2.29, exercise range 28.9–45.55; chart card and copy aligned |
 | H4 single source of truth | done | `/charts/` card, study entry, Rider branch notes and chart page aggregates read `analysis/respiratory-rate/results.json`; no hand-typed H4 summary figures; no stale age/sex or OpenData provenance copy |
-| Catalogue | done | H2 charted as CH-089 from DT-120 and H4 as CH-088 from Sport DB 2.0; 42 studies = 28 executed + 0 executable + 14 written dispositions; summary, register and reconciliation generated from the rows and read by R15, R17 and R18 |
+| Catalogue | done | H2 charted as CH-089 from DT-120 and H4 as CH-088 from Sport DB 2.0; 42 studies = 29 executed + 0 executable + 13 written dispositions; summary, register and reconciliation generated from the rows and read by R15, R17 and R18 |
 | Stale copy | done | `/about-the-data/`, branch gaps, `/charts/` cards and the catalogue prose refreshed to the held tables; hand-typed chart counts removed from `PREREG.md`, the audit checklist and `/method/`; `/charts/` reads counts from the files at build time |
-| Review closeout | done | `ChartThumb` requires an explicit verified column on all 89 cards; CH-086 and CH-087 share `src/lib/csv.ts`; TT-pacing card and H2/H3 text match the held GoldenCheetah tables; legacy cards remapped to their own measure; branch and home counts derived from the register; generated reconciliation prose is count-free |
-| Thumbnail manifest | done | `analysis/chart-thumbs.csv` is the single slug→statistic owner with reader labels; 79 cards show a verified statistic and 9 an explicit no-preview state with a reason; CH-074 previews staff cost per FTE and CH-037 previews KSI casualties; gate R29 checks the manifest, source and built `/charts/` HTML |
+| Review closeout | done | `ChartThumb` requires an explicit verified column on all 90 cards; CH-086 and CH-087 share `src/lib/csv.ts`; TT-pacing card and H2/H3 text match the held GoldenCheetah tables; legacy cards remapped to their own measure; branch and home counts derived from the register; generated reconciliation prose is count-free |
+| Thumbnail manifest | done | `analysis/chart-thumbs.csv` is the single slug→statistic owner with reader labels; 81 cards show a verified statistic and 9 an explicit no-preview state with a reason; CH-074 previews staff cost per FTE and CH-037 previews KSI casualties; gate R29 checks the manifest, source and built `/charts/` HTML |
 
 ## Private Wikipedia kit and team-page corpus — multilingual pass (2026-12-20)
 
@@ -143,7 +143,7 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Derived measurements | done | `DT-113` 4,006 rows (220 season, 2,983 team, 803 kit-parameter; 2,722 `photograph`, 381 `flat_jersey_drawing`, 34 `colour_swatch`, 66 `other`), `DT-114` 15,429 palette rows for 1,941 images, `DT-115` 3,207 decisions (3,203 stored, 4 failed, 0 skipped), all with meta hashes |
 | Multilingual team inventory | done | `DT-116` / `data/derived/wiki-team-pages.csv` 5,213 pages, 3,948 distinct local page/team names; 320 kit-image fields, 2,885 photo fields, 803 kit-parameter pages; 3,192 roster sections (49,307 unique links) and 4,012 results sections (50,808 unique links); heuristic signals only, not verified rosters or winner tables |
 | Sources and privacy | done | `SRC-055`, `SRC-056`, `SRC-057`, `DS-032`, `DT-113`–`DT-116` refreshed; 3,203 image rows = 2,662 free, 265 fair-use analysis-only, 276 unread-licence private-analysis-only; public table privacy scan finds no private path, no image hash and no image bytes; docs `docs/data/wiki-kit-crawl.md` describe scope, classification, limits and reproduce steps |
-| Checks | pass | `wiki_kit_records.py` verifies meta hashes/rows and privacy; `project_figures.py --check`; `qms-check` PASS 0 warnings; `npm run build` 9,955 pages |
+| Checks | pass | `wiki_kit_records.py` verifies meta hashes/rows and privacy; `project_figures.py --check`; `qms-check` PASS 0 warnings; `npm run build` 9,956 pages |
 
 ## Phase 6 — writing and credibility
 
@@ -152,12 +152,12 @@ Also acquired: cyclingdata 0.2.0 (`SRC-053`, `DS-030`, `DT-108`; 11,125 stages �
 | Trust pages | done: imprint, disclaimer, privacy, terms, corrections, accessibility, advertising |
 | IMS and de-identification | done: `qms/ims/` policy, ISO/IEC 27001 subset, 9 inventory rows, 10 privacy risks; AUD-012 has 0 open checklist gaps; 18 stated limitations are now recorded; gate R28 |
 | Methods page to §25 | done (`/method/`) |
-| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 108) |
+| Credits, licences, changelog pages | credits exists; `/changelog/` built from `CHANGELOG.md` at build time (latest rev 109) |
 
 ## Decisions recorded
 
 - **Small samples (MAJ-2):** the brief allows two routes, a complete census or a disclosed small sample. Every sub-100 chart stays published with a written note that says which it is. No data was padded, no chart was withheld, and no `n` was changed to reach 100.
-- **`n` that cannot be rebuilt from an aggregate table:** the record says `n_recomputed: false` and carries the recipe's own explanation. 75 of 89 are rebuilt from the table itself.
+- **`n` that cannot be rebuilt from an aggregate table:** the record says `n_recomputed: false` and carries the recipe's own explanation. 76 of 90 are rebuilt from the table itself.
 - **Headline:** a figure the page must show, written by the generator, not by the page.
 
 ## Standing backlog — closed this pass (2026-12-12)

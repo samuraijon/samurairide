@@ -2,7 +2,7 @@
 
 > `GR-013`. Every row names its artefact or the specific thing that is missing. A phase is not
 > "in progress": it is done with evidence, or blocked with a prerequisite. Final closure record:
-> PLAN §31 (2026-12-19).
+> PLAN §31 (2026-12-20).
 
 | Phase | State | Evidence | Missing prerequisite |
 |---|---|---|---|

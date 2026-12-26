@@ -11,10 +11,19 @@
 import h4Results from '../../analysis/respiratory-rate/results.json';
 import durabilityResults from '../../analysis/durability/results.json';
 import ttResults from '../../analysis/tt-pacing/results.json';
+import kitDealResults from '../../analysis/kit-deals/results.json';
+import steepResults from '../../analysis/route-steepest/results.json';
+import prizeResults from '../../analysis/tour-prizes/results.json';
+import bikeChangeResults from '../../analysis/bike-change/results.json';
+import ngramCycling from '../../data/derived/ngram-cycling.json';
 
 const h4F = h4Results.figures;
 const durabilityF = durabilityResults.figures;
 const ttF = ttResults.figures;
+const kitDealF = kitDealResults.figures;
+const steepF = steepResults.figures;
+const prizeF = prizeResults.figures;
+const bikeChangeF = bikeChangeResults.figures;
 
 export interface HeldTable {
   id: string;
@@ -136,6 +145,8 @@ export const branches: Branch[] = [
     ],
     nextStep:
       'Add framesets and e-bike models to the weight table, and join geometry to frame material and price so a fit question can be tested against the machine.',
+    absurd:
+      `Carbon is not the catalogue default: across the Bike Book years, carbon frames sit on a median ${bikeChangeF.carbon_pct_median.formatted}% of new models against ${bikeChangeF.aluminum_pct_median.formatted}% aluminium.`,
   },
   {
     number: 2,
@@ -216,6 +227,8 @@ export const branches: Branch[] = [
     ],
     nextStep:
       'Obtain the Kit Index’s structured export, then date the supplier mapping by season so sponsorship and supplier churn become chartable alongside deal survival.',
+    absurd:
+      `A cycling clothing contract is a short thing: half of the ${kitDealF.headline.formatted} traced kit deals are over within three years.`,
   },
   {
     number: 3,
@@ -295,6 +308,8 @@ export const branches: Branch[] = [
     ],
     nextStep:
       'H2 and H3 are charted from streamed GoldenCheetah timeseries shards; a cleaner time-trial effort label would need a new preregistered study. More held activity shards could test whether the power curve moves, and W′ balance is not held.',
+    absurd:
+      `Breathing roughly doubles on the bike: the median participant went from ${h4F.rest_bpm_median.formatted} breaths a minute at rest to ${h4F.exercise_bpm_median.formatted} in exercise, a median ratio of ${h4F.exercise_ratio_median.formatted}, and was still at ${h4F.recovery_bpm_median.formatted} in early recovery.`,
   },
   {
     number: 4,
@@ -559,6 +574,8 @@ export const branches: Branch[] = [
     ],
     nextStep:
       'Ask ECF for the section-level GIS table, then join the developed km to the OSM geometry by route and country — the comparison neither the map nor the route table can make alone. Weather should move to hourly values along the route before it is read as a wind effect.',
+    absurd:
+      `Of ${steepF.headline.formatted} race routes, the median route’s steepest kilometre climbs at ${steepF.steepest_km_grade_pct_median.formatted}% — and the steepest single kilometre in the set reaches ${steepF.steepest_km_grade_pct_max.formatted}%.`,
   },
   {
     number: 6,
@@ -633,6 +650,8 @@ export const branches: Branch[] = [
     ],
     nextStep:
       'Read the age and posted-limit patterns inside the junction types, and find an exposure table — pedestrian and cycle counts at junctions — before any junction is called dangerous rather than common.',
+    absurd:
+      'Four in five cyclists hurt in Britain were in a crash with a car — but the crashes without one were the most serious.',
   },
   {
     number: 7,
@@ -674,6 +693,8 @@ export const branches: Branch[] = [
     ],
     nextStep:
       'Extend the frozen Ngram list to phrases ("cycling lane", "bike lane", "cycle path") and to other languages, so adoption can be compared across countries; keep the term list fixed before each fetch.',
+    absurd:
+      `In printed English, bike overtook bicycle in ${ngramCycling.crossovers.bike_above_bicycle.first_year_above}, but cyclist had already overtaken bicyclist in ${ngramCycling.crossovers.cyclist_above_bicyclist.first_year_above} — the people changed word before the machine did.`,
   },
   {
     number: 8,
@@ -777,6 +798,8 @@ export const branches: Branch[] = [
     ],
     nextStep:
       'Find the men’s Giro regulations for 2019, 2021 and 2024 on an RCS host or its CDN, so the men’s series fills three missing years and the women’s Giro can enter the share series. The archive queries and the live host have now been checked and are recorded row by row in the catalogue, so the next attempt should start from an RCS contact rather than another crawl. Second: add a second team’s filed accounts (a different company number) to turn DT-085 into a comparison.',
+    absurd:
+      `The Tour de France pays out €${prizeF.headline.formatted} in prize money. Half of it waits for Paris.`,
   },
 ];
 

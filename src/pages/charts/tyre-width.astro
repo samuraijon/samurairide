@@ -75,13 +75,13 @@ const values = series.flatMap((s) =>
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Chart CH-027 · Machine</p>
-      <h1>The road bike now ships on the tyre that used to be the gravel tyre.</h1>
+      <h1>Road tyres went from {roadFirst.median} mm to {roadLast.median} mm. Gravel went from {gravelFirst.median} mm to {gravelLast.median} mm.</h1>
       <p class="lede">
         The widest tyre a frame accepts is a fact in the catalogue, not a rider's preference. Between
         {roadFirst.year} and {roadLast.year} the median road bike's widest factory tyre moved from
         {roadFirst.median} mm to {roadLast.median} mm. Gravel moved from {gravelFirst.median} mm to
         {gravelLast.median} mm in the same period, and mountain bikes sit at {mountainLast.median} mm.
-        The gap closed, but it did not disappear.
+        The road–gravel gap widened from {gravelFirst.median - roadFirst.median} mm to {gravelLast.median - roadLast.median} mm.
       </p>
     </header>
   </div>

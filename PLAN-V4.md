@@ -1,6 +1,6 @@
 # PLAN-V4.md — Samurai Ride: a cycling handbook, analysed
 
-> **QMS-DOC-001** · rev 64 · owner: Quality Owner · effective 2026-12-20 · approver: Quality Owner
+> **QMS-DOC-001** · rev 65 · owner: Quality Owner · effective 2026-12-26 · approver: Quality Owner
 >
 > Rev 8 adds the Kit Index branch (§24) and the results/physiology dataset register (§25) under CR-004.
 >
@@ -8,7 +8,7 @@
 
 *Master plan. Supersedes `PLAN-GRAPHS.md` (v2, kept for the audit trail). v3 existed only in chat and was never committed; its branch merge and topic map are folded in below.*
 
-> **Plan status: final — content, data and chart engineering complete (2026-12-20).** PLAN §31 is
+> **Plan status: final — content, data and chart engineering complete (2026-12-26).** PLAN §31 is
 > the single closure record; no other file owns or restates its open-row table. No executable
 > content, data or chart engineering item remains. All 42 catalogue studies are charted (29) or
 > carry a written disposition (13); 90 charts are live; 9,956 pages build; `qms-check` passes with
@@ -36,6 +36,7 @@
 
 | Rev | Date | Change | Reason | Record |
 |---|---|---|---|---|
+| 65 | 2026-12-26 | Record-consistency sweep: align the plan text and `STATUS.md` with the 90-chart record (§8.1 register path, §12 absurd-card note, §14 Phase 6 counts, §19 resolutions, §23 final state marks, §27 asset rows, §31 re-check, LIM-015 CR count); add one "absurd but true" card to each of the eight branches from published chart results; correct the CH-027 headline, lede and study conclusion against its own data | The owner asked for a final item-by-item closure sweep against the built and live artifacts; the plan text still carried pre-CH-090 counts and stale asset rows | CR-062 |
 | 64 | 2026-12-20 | Register H3 20 km TT pacing as PR-003 in `docs/analysis/PREREG.md` at `3bdda55` before reading outcomes; add `scripts/goldencheetah_tt_pacing.py` and `DT-121` (18 title-labelled 18–22 km rides from 7 athletes; median first-half power 54.35% of recorded CP, 95% CI 53.40%–107.90%; above-threshold claim failed as registered); chart `CH-090` at `/charts/tt-pacing/`; catalogue 29 executed, 0 executable, 13 dispositions; 89 → 90 charts; Riders branch, study page, thumbnail manifest, catalogues and records updated | The owner asked to finish the plan: H3 was the last executable catalogue study, so an explicit proxy rule was registered before testing and the chart exists even though the claim failed | CR-061, PR-003, DT-121, CH-090 |
 | 63 | 2026-12-20 | Register H2 durability as PR-002 in `docs/analysis/PREREG.md` at `73688ad` before reading outcomes; add `scripts/goldencheetah_durability.py` and `DT-120` (27,585 complete rides from DT-119, 2,476 athletes; median change -12.4%, 95% athlete-cluster bootstrap CI -13.1% to -11.7%; secondary work association +0.1588, failed as registered); chart `CH-089` at `/charts/durability/`; catalogue 28 executed, 0 executable, 14 dispositions; 88 → 89 charts; Riders branch, study page, thumbnail manifest, catalogues and records updated | The owner asked to finish the plan: H2 durability was the first analysis enabled by `DT-119`, so the preregistration gate is satisfied and the chart exists | CR-060, PR-002, DT-120, CH-089 |
 | 62 | 2026-12-20 | Record the GoldenCheetah timeseries storage decision (one repository; no multi-repo split) and add `scripts/goldencheetah_timeseries.py`, which verifies and streams all 92 shards one at a time and builds `DT-119` (31,729 rides >= 3,000 kJ from 2,512,109 activities; 27,585 complete early/late windows); plan in `docs/data/goldencheetah-timeseries-plan.md` | The owner asked whether multiple GitHub repositories would hold the 46.95 GB table and asked to start dataset work; repository count adds no local disk or LFS quota, so the work runs shard-by-shard in one repository | CR-059, DT-119 |
@@ -302,7 +303,7 @@ Brand press terms (KTM, Stromer and similar) grant free, non-exclusive use of **
 | cyclingstage.com GPX | D | Personal use only | Private verification; never redistributed |
 | Open-Meteo · Copernicus DEM | A | CC BY 4.0 / open | Weather and elevation joins by date and start town |
 
-Full register with per-source URL, licence, retrieval date and hash lives in `docs/data-register.md`.
+Full register with per-source URL, licence, retrieval date and hash lives in `data/register.csv`; phase 1 ingest notes are in `docs/data/phase1-ingest.md`.
 
 ---
 
@@ -406,7 +407,7 @@ Components: `ChartFrame`, `Scatter`, `Line`, `Bar`, `Ridgeline`, `ECDF`, `Surviv
 
 Small cards per branch, held to the same standard as charts: **true, sourced, and the joke is in the framing, never in the number.** A made-up funny statistic would sink the handbook's credibility.
 
-From held data alone: slowest Tour (1924, 23.97 km/h) is 55% of the fastest (2026, 43.89) — the fastest edition is 83% quicker; youngest winner 19 (Cornet, 1904), oldest 36 (Lambot, 1922); mean winner age 27.66 across 98 editions. To add: price-per-gram (bike vs car vs gold), "velocipede" vs "bicycle" in Ngrams, bikes-per-person by country.
+From held data alone: slowest Tour (1924, 23.97 km/h) is 55% of the fastest (2026, 43.89) — the fastest edition is 83% quicker; youngest winner 19 (Cornet, 1904), oldest 36 (Lambot, 1922); mean winner age 27.66 across 98 editions. **Rev 65:** one card now sits on each of the eight branches (`src/lib/branches.ts`, rendered on `/branches/<branch>/`), each from a published chart: frame material (CH-045), kit-deal survival (CH-004), breathing rate (CH-088), Tour speed (CH-001), steepest kilometre (CH-011), the other vehicle (CH-035), word history (CH-040, from the seven-term Ngram set that includes velocipede and bicycle) and Tour prize money (CH-062). Price-per-gram and bikes-per-person by country remain ideas, not catalogue studies.
 
 ---
 
@@ -436,7 +437,7 @@ Before a chart is approved, its record states: exact source and stable ID; permi
 | **4. Crossovers** | Cards 1–10 in the stated order | Each card has join key, n, caveat, falsifier | done for executed studies; remaining cards are blocked/deferred in §31 with written dispositions in §23 (`docs/analysis/catalogue-status.md`) |
 | **4a. The Soup** | Pre-registered all-pairs rank screen (§16) | Dictionary frozen before the run; FDR and permutation null reported; nulls published | done |
 | **5. Maps & tools** | Stage explorer (all stages filterable), calculators | Aspect preserved N–S and E–W; known-number checks pass | done |
-| **6. Evidence** | 100 study pages distributed across branches | Citations resolve; no raw tables | done as executed: 27 studies charted, 0 executable, 15 dispositions; 100-page target retired |
+| **6. Evidence** | 100 study pages distributed across branches | Citations resolve; no raw tables | done as executed: 29 studies charted, 0 executable, 13 written dispositions; 100-page target retired |
 | **7. Models** | CP/W′, GAM/Cox, GBM — only where n is sufficient | Baseline beaten or not shipped | deferred — no release-1 chart depends on it; owner choice in §31 |
 | **Q0. QMS foundation** | Manual, policy, scope, process map, document control, ID scheme, register schema | `qms-check` runs and passes rules 1–4, 6 | done |
 | **Q1. Controls** | Risk register, objectives, NC/CR logs, release gate | First audit recorded | done |
@@ -571,6 +572,8 @@ The full system is in [`qms/`](qms/README.md); this section is the plan's summar
 5. **ProCyclingStats licence.** A paid licence is the only clean route to complete stage results. One enquiry decides whether branch 4 is 2017–23 or 1903–2026.
 6. **As-ran distance before 2000.** Older editions have no mid-race-modification record. Decide whether `as_reported` rows are excluded from the speed trend or flagged and kept.
 
+**Resolution (rev 65).** These six were drafting questions, not catalogue rows, and none is an open item. Item 1: geometry is charted from the held Bike Book data (CH-026, CH-042). Item 2: no paid 99spokes licence is held or used. Item 3: eight branches. Item 4: no PBP-based chart is registered; mass participation uses the 13 hand-checked events in `SRC-019` (`DT-030` holds a field size for 9 of them). Item 5: no ProCyclingStats licence; results come from the held UCI and UGent sources. Item 6: the as-ran distance is stored per edition with `distance_basis`, `distance_source` and `distance_note`.
+
 ---
 
 ## 21. Restoration programme
@@ -603,21 +606,21 @@ The prior 840-page build — atlas, `/map/`, `/gran-fondo/`, `/sportives/`, `/in
 
 ## 23. Analysis catalogue — 42 studies
 
-> **Count corrected in rev 18.** This section said 43 and its tables name 42 (41 in the branch rows plus aero-per-euro in the prose). The per-study state and prerequisite are in [`docs/analysis/catalogue-status.md`](docs/analysis/catalogue-status.md): 29 executed, 0 executable from held data, and 13 written dispositions naming the sources, years and URLs searched. The counts are generated from the rows and read by `qms-check` rules 15 and 18, which also refuse any row still described as blocked.
+> **Count corrected in rev 18.** This section said 43 and its tables name 42 (41 in the branch rows plus aero-per-euro in the prose). The per-study state and prerequisite are in [`docs/analysis/catalogue-status.md`](docs/analysis/catalogue-status.md): 29 executed, 0 executable from held data, and 13 written dispositions naming the sources, years and URLs searched. The counts are generated from the rows and read by `qms-check` rules 15 and 18, which also refuse any row still described as blocked. Every row below is now closed: a ✅ row has a chart in `data/charts.csv`; a ✍ row has a written disposition.
 
-✅ supportable from a licensed source · 🔁 needs acquisition · ⛔ blocked, published as blocked
+✅ charted in `data/charts.csv` · ✍ written disposition in `docs/analysis/catalogue-status.md`
 
 | Branch | Studies | Status |
 |---|---|---|
-| **A. Performance and era** | speed vs year · change-point · distance × elevation · decade distribution · Tour/Giro/Vuelta · monuments over a century | ✅ deposit |
-| **B. Careers** | winner age · pro career survival (KM) · reverse survival · DNF hazard · amateur→elite→pro | ✅ except the last, which has no linked career panel |
-| **C. Parcours** | elevation profiles · FPCA taxonomy · race embedding · gradient vs speed · steepest kilometre | ✅ deposit |
-| **D. Crossovers** | The Soup (FDR, permutation null, partial for year, era split-half) · entry fee × field age · quantile speed law · bike price × rider age | ✅ except price × age ⛔ |
-| **E. Money** | prize by race and year · **men vs women prize gap** · prize €/km · **team budgets from filed accounts** · press estimate vs filed accounts · wage bill vs UCI points · salaries | ✅ official rulebooks and statutory filings (§23.1); individual salaries ⛔, aggregate wage bill ✅ via the staff-cost line |
-| **F. Equipment and kit** | price vs mass · stack–reach · kit colours over time · kit sponsors | 🔁 geometry; ✅ colour hex values as facts; aero per euro ⛔ |
-| **G. Safety** | crashes per race-year · severity and DNF cause · casualties per billion km | ✅ press + government, with a stated denominator |
-| **H. Physiology** | power–duration · durability · 20 km TT pacing · respiratory rate | ✅ GoldenCheetah CC0 (no GPS) + Sport DB 2.0 CC BY 4.0 |
-| **I. Infrastructure and touring** | EuroVelo development status · cycleway km · destination month-suitability | ✅ ODbL + your 24 route brochures |
+| **A. Performance and era** | speed vs year · change-point · distance × elevation · decade distribution · Tour/Giro/Vuelta · monuments over a century | ✅ charted: CH-001, CH-006, CH-010, CH-016, CH-015, CH-069 |
+| **B. Careers** | winner age · pro career survival (KM) · reverse survival · DNF hazard · amateur→elite→pro | ✅ charted: CH-002, CH-008, CH-070, CH-086; ✍ B5 |
+| **C. Parcours** | elevation profiles · FPCA taxonomy · race embedding · gradient vs speed · steepest kilometre | ✅ charted: CH-009, CH-072, CH-073, CH-017/CH-018, CH-011 |
+| **D. Crossovers** | The Soup (FDR, permutation null, partial for year, era split-half) · entry fee × field age · quantile speed law · bike price × rider age | ✅ charted: CH-071; ✍ D2, D3, D4 |
+| **E. Money** | prize by race and year · **men vs women prize gap** · prize €/km · **team budgets from filed accounts** · press estimate vs filed accounts · wage bill vs UCI points · salaries | ✅ charted: CH-064, CH-066/CH-067, CH-068, CH-074; ✍ E5, E6, E7 |
+| **F. Equipment and kit** | price vs mass · stack–reach · kit colours over time · kit sponsors | ✅ charted: CH-044, CH-026, CH-005; ✍ F4, F5 |
+| **G. Safety** | crashes per race-year · severity and DNF cause · casualties per billion km | ✅ charted: CH-029; ✍ G1, G2 |
+| **H. Physiology** | power–duration · durability · 20 km TT pacing · respiratory rate | ✅ charted: CH-032, CH-089, CH-090, CH-088 |
+| **I. Infrastructure and touring** | EuroVelo development status · cycleway km · destination month-suitability | ✅ charted: CH-028; ✍ I2, I3 |
 
 **Blocked for reasons no crawl fixes:** bike price × rider age (no dataset carries both), rider salaries (none open), aero per euro (no common protocol). Each ships as a named gap, not as a caveat on a weak chart.
 
@@ -731,7 +734,7 @@ Three things about that deposit are in the data doc and belong here too, because
 
 ## 27. Where the project actually is
 
-> **The remote exists; the release gate still has untested bullets.** §15 requires a commit *and a push* every pass, and since 2026-12-08 both happen: `origin` is `github.com/samuraijon/samurairide` and the handbook publishes to **`handbook/main`** (`e04d4aa`, rev 24); `main` carries a different build owned by another chat of this project. A fresh clone installed from the lockfile and rebuilt CH-006 with no help from this worktree — `NC-004`'s closure test — when the push was `main` = `c9fdcd2`; that closes `GR-001` and R0 of `GR-013`. It does **not** sign a `PG` record: the keyboard, screen-reader, 390 px and comprehension checks are deferred to a person (LIM-011). The route-geometry tolerance now has tables (`DT-012` and the 8,092-route `DT-017`), but that is a machine result, not R5. "Gate PASS" in a log still means *`qms-check` passed* — the check implements rules 1–4, 6, 8–16 and asserts nothing about the remote itself.
+> **The remote exists; the release gate still has untested bullets.** §15 requires a commit *and a push* every pass, and since 2026-12-08 both happen: `origin` is `github.com/samuraijon/samurairide` and the handbook publishes to **`handbook/main`** (first at `e04d4aa`, rev 24; the current plan rev is 65); `main` carries a different build owned by another chat of this project. A fresh clone installed from the lockfile and rebuilt CH-006 with no help from this worktree — `NC-004`'s closure test — when the push was `main` = `c9fdcd2`; that closes `GR-001` and R0 of `GR-013`. It does **not** sign a `PG` record: the keyboard, screen-reader, 390 px and comprehension checks are deferred to a person (LIM-011). The route-geometry tolerance now has tables (`DT-012` and the 8,092-route `DT-017`), but that is a machine result, not R5. "Gate PASS" in a log still means *`qms-check` passed* — the check implements rules 1–4, 6, 8–16 and asserts nothing about the remote itself.
 
 Every figure below is computed by `scripts/project_figures.py` and compared against this block by `qms-check` rule 10. A hand-typed version of this table claimed 2,355 kit rows when the manifests said 860; the point of generating it is that the same drift cannot recur silently.
 
@@ -762,13 +765,12 @@ Read plainly: the corpus is real and large, the kit index is small but structure
 | Branch | Held | Missing |
 |---|---|---|
 | Tour history | winners, age, speed for every edition | team depth, prize money per rider |
-| Pro race corpus | editions and courses, 2017–2023 | everything before 2017 |
-| Race routes | all 8,092 GPX profiles, resampled at 40 points and classified into five shape families | nothing on shape; surface and altitude absent |
-| Kit Index | brands, deals, colours, prices, ownership | most brand images; some team suppliers |
-| Kit colours | one measured hex per jersey, plus a handful of full palettes | the full Commons crawl |
+| Pro race corpus | editions and courses, 2017–2023; road placements 2010–2026 | course geometry before 2017 (LIM-012) |
+| Race routes | all 8,092 GPX profiles, resampled at 40 points and classified into five shape families | surface, altitude and race-day weather along the route |
+| Kit Index | brands, deals, colours, prices, ownership | a dated season-by-season supplier contract (F4); coverage is not a full team-season record |
+| Kit colours | 6,971 measured kit images, 55,706 palette rows and one hex per Kit Index jersey | not every team-season (DT-032 holds 168 teams and 206 team-seasons) |
 | Team finances | two filings parsed rubric by rubric (Ineos FY2025, Captains of Cycling 2022–2025) | a legal-entity map for every other team, and a company number on press budget figures |
-| Routes | the deposit's GPX files, unopened | bounding boxes, point counts, gradients |
-| Results before 2017 | winners only | placements |
+| Results before 2017 | winners for every edition; road placements 2010–2016; top-ten placements before 2010 | road placements before 2010 beyond the top ten (LIM-017) |
 
 Charts by §3 branch, generated from `src/lib/branches.ts` and `data/charts.csv`; the generator fails if a registered chart sits on no branch or a branch names an unregistered chart:
 
@@ -972,7 +974,7 @@ No executable content, data or chart engineering item remains. The §25 UCI name
 | LIM-012 | Owner: Data Steward. Limitation: Course geometry before 2017 is not held. Disposition: Stated limit: course geometry before 2017 is not held; accepted. | None; triggers only if a licensed pre-2017 source is found. |
 | LIM-013 | Owner: Project owner. Limitation: The old main branch is not archived. Disposition: Blocked: the old `main` branch is still on origin; it is not the release branch. | Owner gives yes and archives/renames or deletes `main` in GitHub repository settings (or supplies a repo-admin token for the agent); `handbook/main` stays the release branch. |
 | LIM-014 | Owner: Project owner. Limitation: GitHub failure email depends on owner notification settings. Disposition: Blocked: GitHub Actions failure email delivery depends on the owner's notification settings. | Owner enables and confirms Actions failure email for `samuraijon/samurairide` in GitHub notification settings, and gives the date; no credential. |
-| LIM-015 | Owner: Quality Owner. Limitation: Management review MR-001 is not complete (LIM-016 decision recorded). Disposition: Blocked: management review MR-001 is not complete; `qms/records/management-reviews.csv` records the owner's 2026-12-19 LIM-016 acceptance decision (`MR-001`) and `qms/records/MR-001.md` is a partial minute. Inputs are ready: AUD-012 (0 open checklist gaps), QO-1…15 (`qms/objectives.md`), risk register (22 risks), 25 NC, 21 CA, 58 CR after this pass, and the 18 limits. | Owner as Quality Owner completes MR-001, reviews the prepared inputs and records the date, role, decisions on objectives/risks/resources, any optional step approved (domain, ads, mirror), the LIM-011/LIM-016/LIM-005 review items, the next review date and full MR-001 minutes in the existing `management-reviews.csv` row plus MR-001.md. No credentials. |
+| LIM-015 | Owner: Quality Owner. Limitation: Management review MR-001 is not complete (LIM-016 decision recorded). Disposition: Blocked: management review MR-001 is not complete; `qms/records/management-reviews.csv` records the owner's 2026-12-19 LIM-016 acceptance decision (`MR-001`) and `qms/records/MR-001.md` is a partial minute. Inputs are ready: AUD-012 (0 open checklist gaps), QO-1…15 (`qms/objectives.md`), risk register (22 risks), 25 NC, 21 CA, 59 CR, and the 18 limits. | Owner as Quality Owner completes MR-001, reviews the prepared inputs and records the date, role, decisions on objectives/risks/resources, any optional step approved (domain, ads, mirror), the LIM-011/LIM-016/LIM-005 review items, the next review date and full MR-001 minutes in the existing `management-reviews.csv` row plus MR-001.md. No credentials. |
 | LIM-016 | Owner: Project owner. Limitation: GoldenCheetah timeseries table (46.95 GB, 92 files) is not held; accepted limit for release 1. Disposition: Stated limit: accepted for release 1 (owner decision 2026-12-19; `CR-051`): GoldenCheetah OpenData timeseries table (92 files, 46,950,388,626 bytes; 46.95 GB) is out of scope and not held because the 46.95 GB download does not fit the 32 GB workspace. The workspace filesystem is 32 GB with 22 GB free on 2026-12-18, below the 46.95 GB needed. Release charts use GoldenCheetah activities, raw_json and timeseries_exceptions already held and hash-verified (`DS-027`); nothing in release 1 depends on downloading the remaining 92 files. | None unless reopened. Reopen input: owner supplies a larger workspace, or extends the LIM-010 mirror scope to include the unheld table, with at least 47 GB free plus headroom; a Hugging Face read token only if Hub access requires it. Dataset: <https://huggingface.co/datasets/GoldenCheetah/opendata-test>. |
 | LIM-017 | Owner: Project owner. Limitation: Road placements before 2010 are not held (out of scope for release 1). Disposition: Closed by record: pre-2010 road placements are out of scope for release 1 (owner decision 2026-12-08; `GR-015`; `docs/data/pre-2010-placements.md`). Placements 2010–2026 and winners 1903–2009 are held. | None unless reopened. Reopen input: a written ProCyclingStats licence, a citable 1903–2009 academic compilation with a DOI (derived figures only), or a machine-readable organiser archive. |
 | LIM-018 | Owner: Publisher. Limitation: Release record PG-002 is blocked (not signed) and has no release manifest. Disposition: Blocked, release record: `qms/records/releases.csv` has PG-001 (`released`) and PG-002 (`blocked`, not signed); the §15 gate record is unsigned. PR-005 requires an audit sample covering all 90 release-1 charts (AUD-010 covers 74; CH-075 to CH-090 were added later), a release manifest (site version, data version, script versions), and a signature by a permitted signer who did not author the content; LIM-011 human checks must also pass. | Owner/Publisher: Publisher records the release manifest and the audit sample covering all 90 release-1 charts; LIM-011 human checks pass; a permitted signer who did not author the content signs `PG-002` with role, name and date. No credentials. |
@@ -984,5 +986,7 @@ No executable content, data or chart engineering item remains. The §25 UCI name
 | LR-008 / intelligence | Blocked: `/intelligence/` content is unknown after the loss (LR-008); no surviving source states its purpose. | Owner decision: retire `/intelligence/`, or specify its purpose and a licensed source for a replacement. No engineering work can proceed from held data. |
 
 **Verified for this closure (2026-12-20).** 18 limitation rows present, each with an owner, a trigger and status `stated`; LIM-016 is an accepted out-of-scope limit for release 1 (46.95 GB, 92 files) because it does not fit the 32 GB workspace, release charts use the held GoldenCheetah files and no release step depends on the remaining 92 files; LIM-010 remains blocked only on owner bucket creation and project secrets: four archives (6,262,364,205 bytes), the manifest, mirror script and env template are ready and extract-verified, and the mirror covers held raw data only; `releases.csv` holds PG-001 (`released`) and PG-002 (`blocked`, unsigned, no manifest); 1 management-review row (MR-001 records the LIM-016 acceptance; full review remains open under LIM-015); no `public/CNAME`; `astro.config.mjs` base `/samurairide` and Pages live URL recorded; no AdSense loader or publisher meta tag in built HTML and `dist/ads.txt` comment only; `qms-check` PASS 0 warnings including R23, R28 and R30; figures/branch-table check passes; working tree clean and `origin/handbook/main` = `HEAD` after the closure commit; `DT-117` (11,983 rows), `DT-118` (1,995 rows), `DT-119` (31,729 rows), `DT-120` (27,585 rows) and `DT-121` (18 rows) hash and row counts verified in the register.
+
+**Re-checked 2026-12-26 (rev 65, CR-062).** The built and live artifacts agree with this register: 90 charts, 90 `results.json`, 90 thumbnails = 81 statistics + 9 no-preview, 42 studies = 29 executed + 0 executable + 13 written dispositions, 18 limitation rows, 25 NC, 21 CA, 59 CR, 1 management-review row; `qms-check` PASS 0 warnings; `project_figures.py --check` matches; `handbook/main` matches the working HEAD; the live site serves the rev 109 changelog and the CH-090 chart. Every non-owner item in this plan is closed; the rows above name the only remaining inputs.
 
 **Plan closed.** No further content, data or chart engineering pass is needed. LIM-016 is accepted as an out-of-scope limit for release 1, not a blocker. Work restarts only when one of the owner inputs, human test results or the release-record steps above is supplied.

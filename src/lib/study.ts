@@ -1909,7 +1909,7 @@ export const chartStudies: Record<string, ChartStudy> = {
       'The 2010 gravel median rests on 25 models, so the start of that line is the weakest point on the page.',
     ],
     conclusion:
-      'Road bikes now ship on 28 mm, a tyre that was gravel-width in 2010. Gravel moved further, to 44 mm, so the categories remain distinct in the catalogue.',
+      'Road bikes now ship on 28 mm, up from 23 mm in 2010. Gravel moved further, from 34 mm to 44 mm, so the gap widened and the categories remain distinct in the catalogue.',
   },
 
   '/charts/bike-geometry/': {

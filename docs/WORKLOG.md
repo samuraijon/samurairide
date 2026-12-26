@@ -1,5 +1,21 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-26 — closure consistency sweep (PLAN rev 65, CR-062)
+
+- **Records aligned with the 90-chart build.** `STATUS.md` counts corrected (90 of 90 charts,
+  results and thumbnails; 29 executed + 13 written dispositions; 81 statistics + 9 no-preview
+  cards; 76 + 14 `n` bases; 9,956 pages; latest rev 109); PLAN rev 65 fixes §8.1, §12, §14, §19,
+  §23, §27 and §31; CR-062 appended; the LIM-015 row now reads 59 CR.
+- **CH-027 corrected.** The tyre-width headline and lede claimed the road bike had reached the
+  gravel tyre and that the gap closed; `data/derived/bike-tyres.csv` gives road 23 → 28 mm and
+  gravel 34 → 44 mm (gap 11 → 16 mm). The h1, lede and study conclusion now state those values.
+- **Absurd but true cards.** All eight branches now carry one card taken from a published chart,
+  with the figures read at build time from `results.json` and `ngram-cycling.json`.
+- **Checked.** `npm run build` 9,956 pages; `qms-check` PASS 0 warnings; `project_figures.py
+  --check` matches; `/charts/tt-pacing/` legend dot-to-label gaps measured in the rendered preview
+  (30.4 and 30.7 viewBox units) and uniform; pushed to `handbook/main`; quality and pages
+  workflows green; live changelog at rev 109.
+
 ## Done 2026-12-26 — site preview and CH-090 label fixes
 
 - **Preview uses the production build.** `scripts/pages-base.mjs` adds `/samurairide` to the

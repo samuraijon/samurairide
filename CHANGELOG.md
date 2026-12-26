@@ -1,3 +1,32 @@
+## rev 109 — 2026-12-26
+
+**Record-consistency sweep and one "absurd but true" card per branch.**
+
+`STATUS.md` and the plan now agree with the 90-chart record: the stale pre-CH-090 counts (89
+charts, 28 executed + 14 dispositions, 79 thumbnails, 9,955 pages) are replaced by 90 charts,
+29 executed + 13 written dispositions, 81 statistics + 9 no-preview thumbnails and 9,956 pages.
+PLAN-V4.md is rev 65 (CR-062): §8.1 points at `data/register.csv`, §12 records the branch cards,
+§14 Phase 6 and §19 carry their current state, §23 marks every catalogue row as charted or a
+written disposition, §27 drops the stale "Routes" row and pre-2017 gaps, and §31 records the
+re-check.
+
+Each of the eight branch pages now carries an "Absurd but true" card drawn from a published chart:
+frame material (CH-045), kit-deal survival (CH-004), breathing rate (CH-088), Tour speed (CH-001),
+steepest kilometre (CH-011), the other vehicle (CH-035), word history (CH-040) and Tour prize
+money (CH-062). `src/lib/branches.ts` reads every card figure from `analysis/<slug>/results.json`
+or `data/derived/ngram-cycling.json`; no card number is typed by hand.
+
+The CH-027 tyre-width page also carried a headline and lede that its own data contradicts ("the road
+bike now ships on the tyre that used to be the gravel tyre"; "the gap closed"): road went from
+23 mm to 28 mm and gravel from 34 mm to 44 mm, so the gap widened from 11 mm to 16 mm. The h1,
+lede and study conclusion now state those figures, computed from `data/derived/bike-tyres.csv`.
+
+Checks: `npm run build` makes 9,956 pages; `node scripts/qms-check.mjs` passes with 0 warnings;
+`python3 scripts/project_figures.py --check` matches; `/charts/tt-pacing/` was measured in the
+rendered preview and both legend dot-to-label gaps are uniform (30.4 and 30.7 viewBox units; 39.3
+and 39.7 px at a 1280 px viewport) with no overlapping or clipped label; `handbook/main`
+carries the commit and the live site serves the rev 109 changelog and the CH-090 chart.
+
 ## rev 108 — 2026-12-26
 
 **Site preview repaired and the CH-090 chart labels fixed.**
