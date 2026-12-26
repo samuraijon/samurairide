@@ -147,10 +147,10 @@ const values = [
           Each dot is one ride; the shaded band is the 95% athlete-cluster bootstrap interval for the median.
         </text>
         <g>
-          <circle cx={plotRight - 262} cy="24" r="5" fill="var(--orange)" opacity="0.85" />
-          <text class="annotation-muted" x={plotRight - 250} y="28">first half above recorded CP</text>
-          <circle cx={plotRight - 92} cy="24" r="5" fill="var(--accent)" opacity="0.85" />
-          <text class="annotation-muted" x={plotRight - 80} y="28">first half at or below CP</text>
+          <circle cx={plotRight - 412} cy="24" r="5" fill="var(--orange)" opacity="0.85" />
+          <text class="annotation-muted" x={plotRight - 215} y="28" text-anchor="end">first half above recorded CP</text>
+          <circle cx={plotRight - 180} cy="24" r="5" fill="var(--accent)" opacity="0.85" />
+          <text class="annotation-muted" x={plotRight} y="28" text-anchor="end">first half at or below CP</text>
         </g>
 
         {yTicks.map((t) => (
@@ -186,7 +186,7 @@ const values = [
           stroke-width="1.4"
           stroke-dasharray="5 4"
         />
-        <text class="annotation-muted" x={plotRight} y={yPct(100) - 7} text-anchor="end">recorded CP (100%)</text>
+        <text class="annotation-muted" x={left + 6} y={yPct(100) + 14}>recorded CP (100%)</text>
         <line
           x1={left}
           x2={plotRight}
@@ -272,7 +272,7 @@ const values = [
           stroke="var(--ink)"
           stroke-width="1.8"
         />
-        <text class="annotation" x={plotRight} y={yDiff(meanDiff) - 7} text-anchor="end">
+        <text class="annotation" x={plotRight} y={yDiff(meanDiff) + 14} text-anchor="end">
           mean {F.coverage_bland_altman_mean_diff_w.formatted} W
         </text>
         {[loaLow, loaHigh].map((v) => (

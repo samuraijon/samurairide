@@ -1,5 +1,24 @@
 # Worklog — completed and deferred
 
+## Done 2026-12-26 — site preview and CH-090 label fixes
+
+- **Preview uses the production build.** `scripts/pages-base.mjs` adds `/samurairide` to the
+  hard-coded links in `dist/` after `astro build`, so the dev server served images and links without
+  the base path. The preview now runs `npm run build`, then `astro preview` on port 3001.
+- **Preview-host hook.** `astro.config.mjs` reads the optional `PREVIEW_ALLOWED_HOSTS` environment
+  variable (one hostname or a comma-separated list) and passes those hosts to Astro's
+  `server.allowedHosts`. It is unset in CI and in normal builds, so the default host check is
+  unchanged.
+- **CH-090 labels.** In `src/pages/charts/tt-pacing.astro` the threshold legend is right-aligned
+  inside the plot edge; `recorded CP (100%)` sits below its line at the left of the plot, clear of
+  the material-margin label; and the Bland–Altman mean label sits below the mean line, clear of the
+  zero line. The legend gaps between dot, text and dot were measured in the browser and evened out.
+- **Record pointer.** `STATUS.md` now names `/changelog/` at rev 108.
+- **Checked.** Home, `/charts/` and `/charts/tt-pacing/` answered 200 with no console errors and no
+  failed assets in a headless browser against the production build; the chart showed 36 data dots
+  and no clipped or overlapping label. `qms-check` PASS with 0 warnings;
+  `python3 scripts/project_figures.py --check` matches; build 9,956 pages.
+
 ## Done 2026-12-20 — H3 20 km TT pacing (PR-003, DT-121, CH-090)
 
 - **Preregistration first.** H3 was the last executable catalogue study and had a written disposition

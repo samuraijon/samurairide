@@ -1,3 +1,23 @@
+## rev 108 — 2026-12-26
+
+**Site preview repaired and the CH-090 chart labels fixed.**
+
+The preview now serves the production build (`npm run build`, then `astro preview`), because the
+build step is what adds the `/samurairide` base path to the hard-coded links in the pages. A new
+optional `PREVIEW_ALLOWED_HOSTS` setting in `astro.config.mjs` (one hostname or a comma-separated
+list, supplied per process and never committed) lets the preview proxy reach the server without
+changing the default host check for other runs.
+
+On `/charts/tt-pacing/` the two legend items now sit inside the plot edge, with the text
+right-aligned; the `recorded CP (100%)` label moved below its line at the left of the plot, clear of
+the material-margin label; and the Bland–Altman mean label moved below the mean line, clear of the
+zero line. The home page, `/charts/` and `/charts/tt-pacing/` were checked in a browser against the
+production build: the pages and their assets answered 200, the console had no errors, and the chart
+showed no clipped or overlapping labels.
+
+Checks: `node scripts/qms-check.mjs` passes with 0 warnings; `python3 scripts/project_figures.py
+--check` matches; the build makes 9,956 pages.
+
 ## rev 107 — 2026-12-20
 
 **H3 20 km time-trial pacing preregistered and charted: `PR-003`, `DT-121`, `CH-090`.**
